@@ -33,7 +33,7 @@ import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
   writeProperty, isArrayIndex } from "./execution-context/Heap";
 import { getSymbolicArrayShape, readSymbolicIndex,
-  assertSymbolicIndexedLookup, symbolicIndexPresence } from "./array/symbolic";
+  assertSymbolicIndexedLookup, symbolicIndexPresence, assignSymbolicArray } from "./array/symbolic";
 import { summarizeCall } from "./Function/summaries";
 import { assignBinding, bindingReference, readBinding, hasBinding, initializeBinding } from "./execution-context/bindings";
 import { initializeBindingPattern } from "./Function/binding-patterns";
@@ -390,6 +390,7 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   if (choice) return evaluateBranches(choice.condition, context,
     branch => assignMember(choice.consequent, name, assigned, branch),
     branch => assignMember(choice.alternate, name, assigned, branch));
+  if (getSymbolicArrayShape(object, context)) return assignSymbolicArray(object, name, assigned, context);
   if (isArray(object) && name === "length" && choiceOf(assigned)) {
     return withMemberChoices(assigned, context,
       (length, branch) => assignMember(object, name, length, branch));

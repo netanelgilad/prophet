@@ -315,3 +315,9 @@ inherited read/write metadata list. Cycles reject. Guards precede heap copying;
 these caps do not bound all inherited solver knowledge traversal. Even an index
 already known own currently requires the admitted intrinsic prototype write
 model, a conservative precision boundary.
+
+P051 separately adds numeric overwrites of proved-present concrete indices in
+unknown-length symbolic arrays, with persistent snapshots and guarded symbolic
+reads. It does not expand push/unshift or add symbolic sequence length changes.
+See [sequence stores](wiki/symbolic-array-stores.md). Ordinary vector domains and
+the P050 joined-property domain retain their own method boundaries.

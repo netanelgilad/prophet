@@ -1,0 +1,61 @@
+{
+  "base": "49de0b9f401b61b2d3853b77a5af39577802b18d",
+  "scope": "Final independent source/spec snapshot; no production edits by reviewer",
+  "files": {
+    "src/ASTResolvers.ts": "31f48ca6bcba3dd337685da9c918b1ce9cbb833cbc2ec17cc7773ba0706106b2",
+    "src/Function/summaries.ts": "874dc9463139e77fdedec31ad87f01a05bb84311831149fd668d366e035b6f02",
+    "src/array/symbolic.ts": "0f7736cb548b946f76af61a22c69b830d875bab42db4f2e95c7a81fb95d68f95",
+    "src/execution-context/Heap.ts": "df38fe9d8d283d1a757dc0c7e5e9103178c7063bd179308022f781b0f9907027",
+    "src/execution-context/branches.ts": "39dab0ce7c16bd8332902d52e958b5b7ca32ff37a000f9e2c1b8f1fab3d4a3e5",
+    "src/loops/counter-summary.ts": "712c933e27a402e5936f4b7b6d6148d26789e4f3acd93cb7137a4580e7f09729",
+    "src/loops/unknown-length-summary.ts": "1279037f6171d1471d5cc31eb5a2d6e30cfb7d24ae55080399684887bc6a1b13",
+    "test/adversarial-counters.spec.ts": "00e071c85c6fd5e70edd6831854cb52dcd9aa17c2e73662eed49ef6bdb645376",
+    "test/adversarial-weighted-counters.spec.ts": "2021cc6ea6883d1121e8e5c579c7fc2248a5aef0f1baa696d4134a674a7546a0",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/symbolic-array-index.spec.ts": "6cb8db07bc1fd4456e6393ddb6a64cf15f1db9df147429e90e9f78c0f3255ccc",
+    "test/symbolic-array-stores-review.spec.ts": "4a9e9951c9e65e0b354b63a7cbc1335ca7ce868aa23d962361178a2290ad1228",
+    "test/symbolic-array-stores.spec.ts": "d720c4e96f188a31d00372053eeeda34b9c631de66e3dbef9ef05d221c67ecce",
+    "test/test262/README.md": "5579adfddecc22b6e35aefb4455c2b07c7fef19feb55059ded93e12d248727b8",
+    "test/unknown-length-loop.spec.ts": "16dba60dd40acc0e4ff86ac2586ff4eeb162807fed66b0b3b654cf07c26f5e9e",
+    "test/unknown-length.spec.ts": "d8d5e18aa018a28045e5131f077a92565cfdf79aa450735db19a23890182417a"
+  },
+  "hashesUnchanged": true,
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p035-longcat-environment/prophet",
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "PATHPrefix": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin"
+  },
+  "results": [
+    {
+      "argv": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/symbolic-array-stores.spec.ts",
+        "test/symbolic-array-stores-review.spec.ts",
+        "test/symbolic-array-index.spec.ts",
+        "test/unknown-length.spec.ts",
+        "test/unknown-length-loop.spec.ts",
+        "test/adversarial-counters.spec.ts",
+        "test/adversarial-weighted-counters.spec.ts",
+        "test/loop-min.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 35.761,
+      "log": "/tmp/p051-independent-pre-shared-presence-tests.log",
+      "sha256": "d3fa45d4606d27c69de52f2076f49555beca8fe7cfe17b893a0bc53d43a06845"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 1.837,
+      "log": "/tmp/p051-independent-pre-shared-presence-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

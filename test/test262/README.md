@@ -459,3 +459,10 @@ newly implemented syntax. Total527 files/1045 variants,43 parse-negative files/8
 variants,46 historical skips unchanged. A3_T2 includes Number-wrapper coercion,
 A3_T3 catchable invalid-length RangeError, A2.2/A2.3 constructor overloads, and
 S15.4.5.1_A2.1_T1 Boolean computed keys; all remain inactive whole.
+
+P051 extends symbolic sequence storage, not syntax or concrete Array language
+admission. Existing complete array/index/length cases remain concrete regression
+anchors; no new upstream file or skip is introduced. The selected inventory stays
+527 files/1045 variants, with43 parse-negative files/85 variants and46 historical
+skips. Symbolic snapshot/store proofs have dedicated local specs and native
+controls and do not establish additional Test262 coverage.

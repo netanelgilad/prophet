@@ -3,9 +3,9 @@ import {
   evaluateCode, hasExecutionBoundary, isExecutionBoundary, isForkedCompletion,
   isThrownValue, nodeInitialExecutionContext
 } from "../src";
-import { symbolicArrayRegion, symbolicNumberArray } from "../src/array/symbolic";
+import { symbolicArrayRegion, symbolicNumberArray, readSymbolicIndex } from "../src/array/symbolic";
 import { Array as ESArray } from "../src/array/Array";
-import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { createConsoleModel } from "../src/node/console";
 import { createOpaqueHostFunction } from "../src/node/opaque";
 import { ESNumber, TESBoolean, TESNumber } from "../src/types";
@@ -493,19 +493,28 @@ test("a mutable captured guard cannot reuse coverage after its value changes", (
   expect((unknown.allegedBound as TESBoolean).value).toBeUndefined();
 });
 
-test("a reached symbolic array mutation is rejected before a numeric result", () => {
+test("the original 2..32 mutation domain retains the store beside unfinished loop paths", () => {
   const mutating = minimum.replace("let best = a[0];", "a[0] = 1; let best = a[0];");
-  // The current mutation guard is a legacy host error. The implementation
-  // phase should classify it as a reached boundary before any numeric result.
-  let failure: unknown;
-  try {
-    evaluateCode(mutating + "const value = reduce(input);",
-      setVariablesInScope(nodeInitialExecutionContext, { input: input(2, 32) }));
-  } catch (error) {
-    failure = error;
-  }
-  expect(failure).toBeInstanceOf(Error);
-  expect((failure as Error).message).toMatch(/symbolic array snapshots/);
+  const array = input(2,32);
+  // Store-aware loop induction is not implemented. Bound ordinary exploration,
+  // without narrowing the declared input lengths or claiming all-path completion.
+  const initial = ExecutionContext({...nodeInitialExecutionContext.value, evaluationBudget:{remaining:200}});
+  const [completion, context] = evaluateCode(mutating + "const value = reduce(input);",
+    setVariablesInScope(initial,{input:array}));
+  expect(hasExecutionBoundary(completion)).toBe(true);
+  const inspect = (value:any, current:any):void => {
+    if(isForkedCompletion(value)) {
+      inspect(value.consequent[0],value.consequent[1]); inspect(value.alternate[0],value.alternate[1]);
+    } else expect(readSymbolicIndex(array,0,current)).toMatchObject({value:1});
+  };
+  inspect(completion,context);
+});
+
+test("a reached symbolic array store remains visible to ordinary finite loop execution", () => {
+  const mutating = minimum.replace("let best = a[0];", "a[0] = 1; let best = a[0];");
+  const result = scope(mutating + "const value = reduce(input); const changed = input[0] === 1; const proof = value <= input[0];", input(2, 2));
+  expect(result.changed).toMatchObject({value:true});
+  expect(result.proof).toMatchObject({value:true});
 });
 
 test("empty and possibly NaN arrays never acquire a finite nonempty proof", () => {

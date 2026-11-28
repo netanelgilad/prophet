@@ -1,6 +1,7 @@
 import { Any, TESBoolean, Undefined, WithProperties, isArray,
   isReturnValue, isThrownValue, isBreakValue, isContinueValue,
   ReturnValue, ThrownValue, BreakValue, ContinueValue } from "../types";
+import { getSymbolicArrayShape, mergeSymbolicArrayStores, SymbolicArrayStoreJoinError } from "../array/symbolic";
 import { TArray } from "../array/Array";
 import { assume, resolveBoolean, selectValue } from "../symbolic";
 import { Binding, ExecutionContext, TExecutionContext } from "./ExecutionContext";
@@ -70,6 +71,9 @@ export function mergeContexts(
     entry.presence = presence;
     entry.keyOrder = mergePropertyKeys(condition, getPropertyKeys(object, consequent), getPropertyKeys(object, alternate));
     if (isArray(value)) {
+      const leftShape = getSymbolicArrayShape(value, consequent);
+      const rightShape = getSymbolicArrayShape(value, alternate);
+      if (leftShape && rightShape) entry.symbolicArray = mergeSymbolicArrayStores(condition, leftShape, rightShape, knowledge);
       const yes = getArrayElements(value as TArray<any>, consequent);
       const no = getArrayElements(value as TArray<any>, alternate);
       if (yes && no && yes.length === no.length &&
@@ -167,7 +171,25 @@ export function mergeBranchResults(
     return [{ type: "ForkedCompletion", state: "partial", condition, base,
       consequent: yes, alternate: no }, base];
   }
-  const context = mergeContexts(condition, base, yes[1], no[1]);
+  let context: TExecutionContext;
+  try { context = mergeContexts(condition, base, yes[1], no[1]); } catch (error) {
+    if (!(error instanceof SymbolicArrayStoreJoinError)) throw error;
+    // Both branches have already executed. A store-join budget must retain
+    // their reached states instead of reporting a boundary at the fork base.
+    const stopped = (result: BranchResult): BranchResult => {
+      if (isThrownValue(result[0]) || isReturnValue(result[0]) ||
+          isBreakValue(result[0]) || isContinueValue(result[0])) return result;
+      if (isForkedCompletion(result[0])) {
+        const consequent = stopped(result[0].consequent), alternate = stopped(result[0].alternate);
+        const state = hasExecutionBoundary(consequent[0]) || hasExecutionBoundary(alternate[0]) ? "partial" : undefined;
+        return [{ ...result[0], state, consequent, alternate }, result[1]];
+      }
+      return captureExecutionBoundary(result[1], () => { throw new SymbolicArrayStoreJoinError(error.message); });
+    };
+    const consequent = stopped(yes), alternate = stopped(no);
+    const state = hasExecutionBoundary(consequent[0]) || hasExecutionBoundary(alternate[0]) ? "partial" : undefined;
+    return [{ type: "ForkedCompletion", state, condition, base, consequent, alternate }, base];
+  }
   const select = (a: Any, b: Any) => selectValue(condition, a, b, base.value.knowledge || []);
   if (isReturnValue(yes[0]) && isReturnValue(no[0])) {
     return [ReturnValue(select(yes[0].value, no[0].value)), context];

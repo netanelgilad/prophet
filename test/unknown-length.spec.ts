@@ -185,8 +185,12 @@ test("unknown and segmented array representations do not fabricate undefined rea
   }
 });
 
-test("symbolic snapshots reject writes and concrete arrays retain ordinary execution", () => {
-  expect(() => run(minimum + "const value = reduce(input); input[0] = -1;")).toThrow(/symbolic array snapshots/);
+test("symbolic stores invalidate changed-position facts while concrete arrays retain ordinary execution", () => {
+  const stored = run(minimum + "const value = reduce(input); input[0] = -1; const changed = input[0] === -1; const stale = value <= input[0];");
+  expect(stored.changed).toMatchObject({value:true});
+  // Prior summary does not propagate the template interval to its result;
+  // this stays unknown rather than reusing a stale changed-position lower bound.
+  expect(stored.stale).toMatchObject({value:undefined});
   const [, context] = evaluateCode(minimum + `
     const d = [1, 2];
     const value = reduce(d);

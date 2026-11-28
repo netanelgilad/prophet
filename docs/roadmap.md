@@ -825,3 +825,10 @@ have no shared element vector. This preserves mutation after finite length joins
 and sparse holes, an incremental prerequisite toward unknown-length sequence
 stores. It does not yet change symbolic snapshot mutability or prove compaction
 for arbitrary lengths. See [task](agent-tasks/P050-joined-array-writes/task.md).
+
+P051 follows with persistent numeric overwrites at proved-present concrete indices
+of unknown-length dense arrays, snapshot isolation and symbolic read-over-write.
+It preserves conditional stores through joins and declines immutable-template
+summaries on changed snapshots. Next are symbolic-index stores and mutation-aware
+invariants; full stable compaction over arbitrary lengths remains unproved.
+See [task and review](agent-tasks/P051-symbolic-array-stores/task.md).

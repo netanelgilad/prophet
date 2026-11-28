@@ -1,5 +1,6 @@
 import { Any, WithProperties, ESNumber, TESBoolean, isArray } from "../types";
 import { ESBoolean } from "../boolean/ESBoolean";
+import { SymbolicArrayShape, symbolicOwnIndexPresence } from "../array/symbolic";
 import { TArray } from "../array/Array";
 import { ExecutionContext, TExecutionContext } from "./ExecutionContext";
 import assert from "assert";
@@ -15,6 +16,8 @@ export type HeapEntry = {
   keyOrder?: PropertyKeys;
   // Undefined on an array means its element structure is no longer known.
   elements?: Any[];
+  // Current immutable sequence snapshot for a symbolic array with persistent stores.
+  symbolicArray?: SymbolicArrayShape;
 };
 
 export type Heap = Map<object, HeapEntry>;
@@ -48,6 +51,10 @@ export function getProperties(value: WithProperties, context: TExecutionContext)
 }
 
 export function ownPropertyPresence(value: WithProperties, name: string, context: TExecutionContext): TESBoolean {
+  if (isArrayIndex(name)) {
+    const symbolic = symbolicOwnIndexPresence(value, Number(name), context);
+    if (symbolic) return symbolic;
+  }
   const entry = context.value.heap && context.value.heap.get(value);
   if (entry && entry.presence && Object.prototype.hasOwnProperty.call(entry.presence, name)) return entry.presence[name];
   return ESBoolean(Object.prototype.hasOwnProperty.call(getProperties(value, context), name));
@@ -182,4 +189,11 @@ export function writeJoinedArrayProperty(
   } : { kind: 'keys', keys: current.keys.filter(retained) };
   const keyOrder = truncates ? updateOrder(order) : appendPropertyKey(order, name);
   return writeEntry(value, { properties, presence, keyOrder }, context);
+}
+
+export function writeSymbolicArraySnapshot(
+  value: WithProperties, shape: SymbolicArrayShape, context: TExecutionContext
+): TExecutionContext {
+  const prior = context.value.heap && context.value.heap.get(value);
+  return writeEntry(value, { ...prior, properties: getProperties(value, context), symbolicArray: shape }, context);
 }

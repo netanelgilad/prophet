@@ -69,7 +69,7 @@ export function trySummarizeCounters(ast: ESTree.ForStatement, reached: TExecuti
     const arraySlot=slot(reached,header.arrayName), index=slot(reached,header.indexName);
     if (!arraySlot || !index || !isESNumber(index.binding.value) || index.binding.value.value!==0) return undefined;
     const shape=getSymbolicArrayShape(arraySlot.binding.value,reached), locals=localEnvironments(reached);
-    if (!shape || !locals || shape.offset!==0 || shape.minimumLength===shape.maximumLength ||
+    if (!shape || shape.sequence.stores || !locals || shape.offset!==0 || shape.minimumLength===shape.maximumLength ||
         !isFiniteNumber(shape.sequence.element)) return undefined;
     const array=arraySlot.binding.value as SymbolicNumberArray, length=array.properties.length;
     const candidates: Slot[]=[];

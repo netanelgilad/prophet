@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Persistent symbolic sequence stores — P051
+
+[P051](P051-symbolic-array-stores/task.md) implements writes at proved-present
+concrete indices of unknown-length numeric arrays, persistent snapshots and
+symbolic read-over-write. In progress; full review/validation/publication pending.
+General symbolic stores and mutation-aware induction remain open.
+
 ## Joined ordinary-array stores — P050
 
 [P050](P050-joined-array-writes/task.md) removes the post-join write restriction

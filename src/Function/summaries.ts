@@ -1,6 +1,7 @@
 import { Any, ESNumber, TESNumber, FunctionBinding, WithProperties, isESNumber } from "../types";
 import { ExecutionContext, TExecutionContext, Environment, resolveBinding } from "../execution-context/ExecutionContext";
 import { evaluateThrowableIterator } from "../evaluate";
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { getProperties } from "../execution-context/Heap";
 import { functionDefinition, FunctionDefinition } from "./definition";
 import { getSymbolicArrayShape, symbolicNumberArray, symbolicArrayRegion,
@@ -294,6 +295,7 @@ export function summarizeCall(fn: Any, args: Any[], context: TExecutionContext):
   if (args.length !== 1) unsupported("one array argument is required");
   const shape = getSymbolicArrayShape(args[0], context);
   if (!shape || shape.minimumLength < 1) unsupported("the input must be known nonempty");
+  if (shape.sequence.stores) throw new UnsupportedAnalysisError("Mutable sequence summaries require store-aware inference");
   if (!isFiniteNumber(shape.sequence.element)) unsupported("the input element contract must exclude NaN and infinity");
   const input = args[0] as WithProperties;
   const properties = getProperties(input, context);

@@ -1,0 +1,84 @@
+{
+  "base": "49de0b9f401b61b2d3853b77a5af39577802b18d",
+  "scope": "Final independent source/spec snapshot; no production edits by reviewer",
+  "files": {
+    "src/ASTResolvers.ts": "31f48ca6bcba3dd337685da9c918b1ce9cbb833cbc2ec17cc7773ba0706106b2",
+    "src/Function/summaries.ts": "874dc9463139e77fdedec31ad87f01a05bb84311831149fd668d366e035b6f02",
+    "src/array/symbolic.ts": "f46d99e1f23c9612cf24b2016ee125d1279ae695318cf6f565e799d9a09a830c",
+    "src/execution-context/Heap.ts": "c261d0f76dfa4af3d048fc720d437e8516ced64078056c85789e0779963de99a",
+    "src/execution-context/branches.ts": "39dab0ce7c16bd8332902d52e958b5b7ca32ff37a000f9e2c1b8f1fab3d4a3e5",
+    "src/loops/counter-summary.ts": "712c933e27a402e5936f4b7b6d6148d26789e4f3acd93cb7137a4580e7f09729",
+    "src/loops/unknown-length-summary.ts": "1279037f6171d1471d5cc31eb5a2d6e30cfb7d24ae55080399684887bc6a1b13",
+    "test/symbolic-array-stores-review.spec.ts": "c42031b65c84391e2f22db57a94a5790a74963c50d253262b7b63afae1c8d3d5",
+    "test/symbolic-array-stores.spec.ts": "d720c4e96f188a31d00372053eeeda34b9c631de66e3dbef9ef05d221c67ecce",
+    "test/test262/README.md": "5579adfddecc22b6e35aefb4455c2b07c7fef19feb55059ded93e12d248727b8",
+    "test/unknown-length-loop.spec.ts": "16dba60dd40acc0e4ff86ac2586ff4eeb162807fed66b0b3b654cf07c26f5e9e",
+    "test/unknown-length.spec.ts": "d8d5e18aa018a28045e5131f077a92565cfdf79aa450735db19a23890182417a"
+  },
+  "hashesUnchanged": true,
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p035-longcat-environment/prophet",
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "PATHPrefix": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin"
+  },
+  "results": [
+    {
+      "argv": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/symbolic-array-stores.spec.ts",
+        "test/symbolic-array-stores-review.spec.ts",
+        "test/symbolic-array-index.spec.ts",
+        "test/unknown-length.spec.ts",
+        "test/unknown-length-loop.spec.ts",
+        "test/adversarial-counters.spec.ts",
+        "test/adversarial-weighted-counters.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 18.099,
+      "log": "/tmp/p051-independent-pre-presence-tests.log",
+      "sha256": "dd37055b86cf6e757ade1bd15d346fa6ae0f98625a8b36a63b59e9b066ee1a04"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 1.797,
+      "log": "/tmp/p051-independent-pre-presence-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/loop-min.spec.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 18.966,
+      "log": "/tmp/p051-independent-pre-presence-min.log",
+      "sha256": "17b7dd8ba5140e884696197e8991ab82bdb07b1dd6bb8ffcdff2de7c8a324179"
+    }
+  ],
+  "summary": {
+    "suites": 8,
+    "tests": 149,
+    "testCommands": 2,
+    "typecheckExitCode": 0,
+    "reviewCases": 30,
+    "decision": "approved within declared domains",
+    "notes": [
+      "Initial review fixture returned an execution context to Jest; fixed before corrected baseline10failed2passed.",
+      "Initial untyped recursive-store guard was corrected to UnsupportedAnalysisError.",
+      "First25holdouts were extended to30 after root requested preservation of known abrupt completions at capped joins.",
+      "No production edits made by reviewer.",
+      "Direct index/length mutation of unknown-length arrays beyond concrete proved-present numeric stores remains unsupported; store-aware summaries remain separate."
+    ]
+  }
+}

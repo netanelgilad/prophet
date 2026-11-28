@@ -63,3 +63,12 @@ P047 adds a separate verified two-counter family, reusing P006's private snapsho
 and purity machinery without expanding the min/max family above. It starts at
 index0 with two zero mutable locals and proves their joint sum by executing an
 arbitrary transition. See [adversarial proof domains](../adversarial-proofs.md).
+
+P051 adds persistent concrete-index stores and symbolic read-over-write beside
+these immutable-template summary families. Updated snapshots preserve aliases
+and captured slices, but the existing min/counter/recursive proofs decline them
+before consulting template-based caches or candidate invariants. The old snapshot
+can still support its original proof. Ordinary execution of updated arrays can
+complete for fixed lengths or remain explicitly unfinished under an exploration
+budget. See [store semantics](symbolic-array-stores.md); no mutation-aware induction
+is implied by successful individual stores.

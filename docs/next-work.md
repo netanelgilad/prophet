@@ -1,4 +1,4 @@
-# Next work after P050
+# Next work during P051
 
 ## Current checkpoint
 
@@ -27,13 +27,20 @@ horizon with optional single reentry. Independent semantic review is complete; t
 and exact-candidate CI before publication. All declared binary-search lengths0..4 now pass focused
 checks; unknown controls remain distinct from concrete counterexamples.
 
-P050 implements the first prerequisite: subsequent index/length writes after
-ordinary-array branches retain different lengths or holes. It updates exact
-property/presence storage without reconstructing a vector. Full validation and
-publication are recorded in its task. Next scope mutable sequence/store relations
-for unknown lengths, then verified stable compaction invariants. Broader callback
-horizons are separate work. Harmless-allocation heap equivalence, general loop
-invariants and inherited merge work remain open. Security CLI stays deferred.
+P050 implements subsequent index/length writes after ordinary-array branches
+retain different lengths or holes. P051 now adds persistent concrete-index stores
+for unknown-length numeric arrays and guarded symbolic read-over-write. Aliases
+observe the current snapshot, slices capture their snapshot, and stale template
+or collection facts must not describe replacements. Its task records independent
+review and final validation; implementation is in progress.
+
+First close the demonstrated [equivalent safe-integer guard gap](agent-tasks/P051-symbolic-array-stores/remaining-precision.md)
+with reusable bounded reasoning over remembered inequalities. Then extend stores
+to proved-present symbolic indices, followed by sequence-length
+changes and verified stable-compaction invariants. Current min/counter/recursive
+summaries must decline changed snapshots until their proofs incorporate stores.
+Broader callback horizons and vector-dependent array methods are separate work.
+Security CLI stays deferred; the runtime remains use-case agnostic.
 
 ## Next package execution decision
 

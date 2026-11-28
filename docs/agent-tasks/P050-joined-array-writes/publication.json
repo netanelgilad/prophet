@@ -1,0 +1,8 @@
+{
+  "published": "49de0b9f401b61b2d3853b77a5af39577802b18d",
+  "source": "aebb9f7cba244e3dd5e07b45b418cbb8525fcd1b",
+  "branch": "master",
+  "ci": 40940717362,
+  "ciConclusion": "success",
+  "verification": "Remote master and original candidate CI revalidated at P051 start; previous temporary publication record is no longer available."
+}

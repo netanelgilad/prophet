@@ -241,7 +241,7 @@ export function trySummarizeUnknownLengthLoop(
         indexSlot.binding.value.value !== 1) return undefined;
     const originalArray = arraySlot.binding.value;
     const shape = getSymbolicArrayShape(originalArray, reached);
-    if (!shape || shape.offset !== 0 || shape.minimumLength < 1 ||
+    if (!shape || shape.sequence.stores || shape.offset !== 0 || shape.minimumLength < 1 ||
         shape.minimumLength === shape.maximumLength) return undefined;
     const array = originalArray as SymbolicNumberArray;
     // The real initializer must already have performed this read. Looking up
