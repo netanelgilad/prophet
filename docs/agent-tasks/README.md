@@ -9,7 +9,9 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 [P051](P051-symbolic-array-stores/task.md) implements writes at proved-present
 concrete indices of unknown-length numeric arrays, persistent snapshots and
-symbolic read-over-write. In progress; full review/validation/publication pending.
+symbolic read-over-write. Independent159 tests and typecheck passed; full frozen
+source510e7cc passed230 suites/6332 tests with46 unchanged historical skips.
+Exact-candidate CI/publication follow the evidence commit.
 General symbolic stores and mutation-aware induction remain open.
 
 ## Joined ordinary-array stores — P050

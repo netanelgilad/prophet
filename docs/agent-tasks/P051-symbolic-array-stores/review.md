@@ -96,3 +96,9 @@ join effects/known failures. Root reviewed the final pure shared predicate and
 all production/spec changes. No outstanding blocker in the declared P051 domain;
 the separate dynamic safe-integer guard precision gap remains documented. Full
 frozen-source suite and audit follow.
+
+Full frozen-source validation at510e7cc:230 suites/6332 tests passed in219.086
+seconds,46 historical skips unchanged; typecheck exited0. Source/test hashes
+remained unchanged. The following commit records documentation/evidence only,
+including four gap scans and the complete upstream skip inventory. Publication
+requires exact-candidate CI success followed by fast-forward integration.

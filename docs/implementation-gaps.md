@@ -2250,3 +2250,7 @@ does not always reuse a remembered `i+1 < length` fact. The unchanged clipped-vi
 retains a typed unsupported read although its desired proof is true. Generic
 endpoint equivalence over order facts is the next increment, not a mandatory
 unknown or evidence of a feasible violating input.
+
+P051 join-limit retention follows the existing completion tree recursively.
+The stored-index cap bounds snapshot unions, not completion-tree depth/volume,
+repeated Boolean-expression growth, or all inherited merge/solver work (SYM-004).

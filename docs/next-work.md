@@ -1,4 +1,4 @@
-# Next work during P051
+# Next work after P051
 
 ## Current checkpoint
 
@@ -32,7 +32,7 @@ retain different lengths or holes. P051 now adds persistent concrete-index store
 for unknown-length numeric arrays and guarded symbolic read-over-write. Aliases
 observe the current snapshot, slices capture their snapshot, and stale template
 or collection facts must not describe replacements. Its task records independent
-review and final validation; implementation is in progress.
+review and final validation.
 
 First close the demonstrated [equivalent safe-integer guard gap](agent-tasks/P051-symbolic-array-stores/remaining-precision.md)
 with reusable bounded reasoning over remembered inequalities. Then extend stores

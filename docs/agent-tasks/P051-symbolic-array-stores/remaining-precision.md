@@ -26,3 +26,12 @@ budgets; independently test invalid affine rewrites, swapped comparisons, fresh
 unrelated inputs and the original minimum performance/proofs. P051 supports direct
 view-length guards and concrete own-presence guard/read/store consistency while
 this distinct guard-equivalence gap remains open under SYM-001.
+
+Read-only design review proposes an optional comparison fallback after existing
+order checks: collect bounded primitive facts once, normalize each operand once
+with existing safe-integer endpoint machinery, reuse equivalent explicit truth
+facts and traverse a small local order graph. Keep global value identity unchanged
+and avoid per-edge calls into the general solver. A false remembered comparison
+may be reused but must not become a reversed order edge when NaN is possible.
+Counters cover fractional/unsafe arithmetic, unrelated inputs, branch isolation,
+signed zero, work exhaustion and old minimum runtime. This design is not yet code.
