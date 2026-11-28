@@ -5,13 +5,23 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Equivalent safe-integer guards — P052
+
+[P052](P052-safe-integer-guards/task.md) addresses the demonstrated clipped-slice
+root-guard precision gap without narrowing its input domain. Shared bounded
+comparison inference and independent adversarial specs passed semantic review.
+Independent223 regression tests,17 separate minimum checks and43 supplemental
+tests passed; final typecheck passed after a reviewer-fixture type annotation fix.
+Full frozen-source validation and exact-candidate CI follow.
+
 ## Persistent symbolic sequence stores — P051
 
 [P051](P051-symbolic-array-stores/task.md) implements writes at proved-present
 concrete indices of unknown-length numeric arrays, persistent snapshots and
 symbolic read-over-write. Independent159 tests and typecheck passed; full frozen
 source510e7cc passed230 suites/6332 tests with46 unchanged historical skips.
-Exact-candidate CI/publication follow the evidence commit.
+Published7d21aa9 after exact-candidate CI46114275685 passed both checks;
+see its publication record.
 General symbolic stores and mutation-aware induction remain open.
 
 ## Joined ordinary-array stores — P050
@@ -19,8 +29,8 @@ General symbolic stores and mutation-aware induction remain open.
 [P050](P050-joined-array-writes/task.md) removes the post-join write restriction
 using persistent properties/presence rather than enumerated element vectors.
 Independent review passed98 tests; frozen source aebb9f7 passed228 suites/6281
-tests plus typecheck with46 historical skips unchanged. Exact-head CI precedes
-publication. Unknown-length sequence
+tests plus typecheck with46 historical skips unchanged. Published49de0b9 after
+exact-head CI40940717362; see its publication record. Unknown-length sequence
 mutation and vector-dependent methods remain separate gaps.
 
 ## Adversarial mutable state — P049

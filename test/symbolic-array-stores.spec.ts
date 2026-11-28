@@ -56,20 +56,13 @@ test('symbolic indexed reads select a stored value without stale element bounds'
  expect(context.value.scope.bound).toMatchObject({value:undefined});
 });
 
-test('equivalent shifted root-length guards retain an explicit precision boundary for symbolic reads',()=>{
+test('equivalent shifted root-length guards prove symbolic reads present',()=>{
  const i=ESNumber();i.knowledge=[{kind:'integer',subject:i},{kind:'order',left:ESNumber(0),right:i,strict:false},
  {kind:'order',left:i,right:ESNumber(3),strict:false}];
  const a=symbolicNumberArray({minimumLength:0,maximumLength:5,element:finite()});
  const [completion,context]=run('const t=a.slice(1);let proof=true;if(i+1<a.length){proof=t[i]>=-10 && t[i]<=10;}',{a,i});
- // The intended proof is true, but equivalent safe-integer guard reuse is
- // still incomplete. Keep this original domain and the explicit unfinished
- // result; this is a precision regression fixture, not a semantic unknown.
- expect(hasExecutionBoundary(completion)).toBe(true);
- const messages=(value:any):string[]=>value.type==='ForkedCompletion'?
-  messages(value.consequent[0]).concat(messages(value.alternate[0])):
-  value.type==='ExecutionBoundary'?[value.message]:[];
- expect(messages(completion)).toContain('Symbolic indexed read: index presence in the actual view length is unproved');
- expect(context.value.scope.i).toBe(i);
+ expect(hasExecutionBoundary(completion)).toBe(false);
+ expect(completion).toBe(Undefined);expect(context.value.scope.proof).toMatchObject({value:true});
  const native=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,['-e',`
  let proof=true;for(let length=0;length<=5;length++)for(let i=0;i<=3;i++){
  const a=[-10,0,10,-5,5].slice(0,length),t=a.slice(1);

@@ -832,3 +832,10 @@ It preserves conditional stores through joins and declines immutable-template
 summaries on changed snapshots. Next are symbolic-index stores and mutation-aware
 invariants; full stable compaction over arbitrary lengths remains unproved.
 See [task and review](agent-tasks/P051-symbolic-array-stores/task.md).
+
+P052 adds bounded comparison reuse across equivalent safe-integer operands,
+including remembered false comparisons without inferring reverse order under NaN.
+The shifted root-length guard now establishes slice index presence on its original
+input domain. This is a shared reasoning increment; symbolic-index stores,
+mutation-aware arbitrary-length induction and broader package coverage remain
+open. See [task and evidence](agent-tasks/P052-safe-integer-guards/task.md).

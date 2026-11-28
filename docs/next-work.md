@@ -1,4 +1,4 @@
-# Next work after P051
+# Next work after P052
 
 ## Current checkpoint
 
@@ -34,8 +34,9 @@ observe the current snapshot, slices capture their snapshot, and stale template
 or collection facts must not describe replacements. Its task records independent
 review and final validation.
 
-First close the demonstrated [equivalent safe-integer guard gap](agent-tasks/P051-symbolic-array-stores/remaining-precision.md)
-with reusable bounded reasoning over remembered inequalities. Then extend stores
+P052 addresses the demonstrated [equivalent safe-integer guard gap](agent-tasks/P051-symbolic-array-stores/remaining-precision.md)
+with reusable bounded reasoning over remembered inequalities, preserving the
+original slice domain. Its review/evidence records the validation status. Next extend stores
 to proved-present symbolic indices, followed by sequence-length
 changes and verified stable-compaction invariants. Current min/counter/recursive
 summaries must decline changed snapshots until their proofs incorporate stores.

@@ -35,3 +35,11 @@ and avoid per-edge calls into the general solver. A false remembered comparison
 may be reused but must not become a reversed order edge when NaN is possible.
 Counters cover fractional/unsafe arithmetic, unrelated inputs, branch isolation,
 signed zero, work exhaustion and old minimum runtime. This design is not yet code.
+
+## P052 follow-up
+
+The P052 comparison fallback addresses this exact program/domain; its spec now
+requires normal completion and a true proof. The historical description above
+records the P051 boundary and red evidence. See [P052 review](../P052-safe-integer-guards/review.md)
+for current validation status and the [wiki](../../wiki/safe-integer-guards.md)
+for bounded inference and residual limits.

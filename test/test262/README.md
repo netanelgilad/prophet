@@ -466,3 +466,8 @@ anchors; no new upstream file or skip is introduced. The selected inventory stay
 527 files/1045 variants, with43 parse-negative files/85 variants and46 historical
 skips. Symbolic snapshot/store proofs have dedicated local specs and native
 controls and do not establish additional Test262 coverage.
+
+P052 adds comparison inference for equivalent safe-integer symbolic operands.
+It activates no new concrete language feature or Test262 file. The full527-file /
+1045-variant selected corpus and46 historical skipped files are reconciled in its
+task inventory; symbolic proofs and Node controls remain separate evidence.

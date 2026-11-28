@@ -794,6 +794,85 @@ function assumeDirect(knowledge: Knowledge, condition: TESBoolean, truth: boolea
   return facts;
 }
 
+// Rebuilt safe-integer endpoints may reuse primitive guards without changing
+// value identity (notably signed zero). This optional fallback never invokes
+// Boolean solving or quantified fact instantiation. All caches are query-local.
+function resolveEquivalentIntegerGuard(left: TESNumber, right: TESNumber,
+  operator: NumberOperator, knowledge: Knowledge): boolean | undefined {
+  const arithmetic = (value: TESNumber) => value.expression && value.expression.kind === "binary" &&
+    (value.expression.operator === "+" || value.expression.operator === "-");
+  if ((!arithmetic(left) && !arithmetic(right)) || knowledge.length > maxEndpointFacts) return undefined;
+  const numbers: TESNumber[] = [];
+  let work = 8192, exhausted = false;
+  const add = (value: TESNumber): number => {
+    for (let i = 0; i < numbers.length; i++) {
+      if (--work < 0) { exhausted = true; return -1; }
+      if (sameNumber(numbers[i], value)) return i;
+    }
+    if (numbers.length >= 64) { exhausted = true; return -1; }
+    return numbers.push(value) - 1;
+  };
+  const a = add(left), b = add(right);
+  const remembered: Array<{left:number;right:number;operator:NumberOperator;truth:boolean}> = [];
+  for (const fact of knowledge) {
+    if (fact.kind !== "truth" || (!fact.condition.expression || fact.condition.expression.kind !== "compare")) continue;
+    const expression = fact.condition.expression;
+    const reversed = expression.operator === ">" || expression.operator === ">=";
+    remembered.push({left:add(reversed ? expression.right : expression.left),
+      right:add(reversed ? expression.left : expression.right),
+      operator:reversed ? expression.operator === ">" ? "<" : "<=" : expression.operator,
+      truth:fact.truth});
+    if (exhausted) return undefined;
+  }
+  const facts = numericFacts(numbers, knowledge);
+  if (!facts) return undefined;
+  const edges = facts.orders.map(edge => ({left:add(edge.left),right:add(edge.right),strict:edge.strict}));
+  if (exhausted) return undefined;
+  // At most 64 normalizations, each limited to depth 8 and 128 primitive facts.
+  const normalized = numbers.map(value => normalizeIntegerEndpoint(value, 0, facts));
+  const equivalent = (i:number, j:number): boolean => {
+    if (--work < 0) { exhausted = true; return false; }
+    if (i === j) return true;
+    const x = normalized[i], y = normalized[j];
+    return !!x && !!y && x.offset === y.offset && sameNumber(x.base, y.base);
+  };
+  for (let i = remembered.length - 1; i >= 0; i--) {
+    const prior = remembered[i];
+    if (prior.operator === operator && equivalent(a, prior.left) && equivalent(b, prior.right))
+      return exhausted ? undefined : prior.truth;
+  }
+  // False comparisons are deliberately not order edges: either side may be NaN.
+  const graph: Array<Array<{to:number;strict:boolean}>> = numbers.map(() => []);
+  for (const edge of edges) graph[edge.left].push({to:edge.right,strict:edge.strict});
+  for (let i = 0; i < numbers.length; i++) for (let j = 0; j < numbers.length; j++) {
+    if (i === j) continue;
+    const x = numbers[i].value, y = numbers[j].value;
+    if (equivalent(i,j)) graph[i].push({to:j,strict:false});
+    else if (typeof x === "number" && typeof y === "number" && x <= y)
+      graph[i].push({to:j,strict:x < y});
+    if (exhausted) return undefined;
+  }
+  const reaches = (start:number, end:number, strict:boolean): boolean => {
+    const queue = [{to:start,strict:false}], visited = new Set<number>([start * 2]);
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const current = queue[cursor];
+      if (current.to === end && (!strict || current.strict) &&
+          (normalized[start] || knownNotNaN(numbers[start], facts.orders)) &&
+          (normalized[end] || knownNotNaN(numbers[end], facts.orders))) return true;
+      for (const edge of graph[current.to]) {
+        if (--work < 0) { exhausted = true; return false; }
+        const nextStrict = current.strict || edge.strict;
+        const key = edge.to * 2 + Number(nextStrict);
+        if (!visited.has(key)) { visited.add(key); queue.push({to:edge.to,strict:nextStrict}); }
+      }
+    }
+    return false;
+  };
+  if (reaches(a,b,operator === "<")) return true;
+  if (!exhausted && reaches(b,a,operator === "<=")) return false;
+  return undefined;
+}
+
 function resolveComparison(left: TESNumber, right: TESNumber, operator: NumberOperator, knowledge: Knowledge): boolean | undefined {
   const remembered = truthIn({ ...ESBoolean(), expression: { kind: "compare", left, right, operator } }, knowledge);
   if (remembered !== undefined) return remembered;
@@ -818,6 +897,8 @@ function resolveComparison(left: TESNumber, right: TESNumber, operator: NumberOp
   // recursive selections a shared graph rather than an exponential tree.
   if (hasOrder(left, right, operator === "<", knowledge)) return true;
   if (hasOrder(right, left, operator === "<=", knowledge)) return false;
+  const equivalentGuard = resolveEquivalentIntegerGuard(left, right, operator, knowledge);
+  if (equivalentGuard !== undefined) return equivalentGuard;
   const selected = choiceOf(left) ? left : choiceOf(right) ? right : undefined;
   if (!selected) return undefined;
   const choice = choiceOf(selected)!;

@@ -2254,3 +2254,29 @@ unknown or evidence of a feasible violating input.
 P051 join-limit retention follows the existing completion tree recursively.
 The stored-index cap bounds snapshot unions, not completion-tree depth/volume,
 repeated Boolean-expression growth, or all inherited merge/solver work (SYM-004).
+
+## P052 reconciliation — equivalent safe-integer guards
+
+SYM-001: the demonstrated P051 shifted root-length guard now proves the original
+clipped-slice program for length0..5, integer index0..3 and finite elements in
+[-10,10]. Its typed-boundary spec is replaced by normal completion and true proof,
+with the domain unchanged. Equivalent exact-integer endpoints can reuse explicit
+comparison truth and primitive transitive order. This does not globally alias
+values or reassociate fractional/unsafe arithmetic. False guards involving a
+possibly NaN operand do not establish reverse order. Independent equal-bound
+inputs and different contexts remain distinct. The broader SYM-001 entry remains
+open; nonliteral/multibase arithmetic, deeply nested expressions and general
+Boolean equivalence are not added by this fallback.
+
+SYM-004: optional inference admits at most128 input/collected primitive facts,
+128 primitive-value visits and64 graph operands; normalization remains depth8.
+A shared8192 counter charges operand identity scans, alias checks and traversed
+edges. Preparation is separately bounded by these cardinality/depth limits;
+normalization is not charged to8192. Enqueue dedup bounds each traversal to128
+states. Exhaustion preserves the prior unknown/choice behavior. Existing hasOrder,
+Boolean solving and expression/completion growth are not globally bounded by
+this new helper. No external effect, host-success or scheduling assumption changes.
+
+No Test262 activation or skipped-test change is needed for this inference-only
+increment. Full inventory and the four documented scans accompany final evidence;
+all46 historical skipped files remain implementation/testing gaps.
