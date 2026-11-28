@@ -62,7 +62,7 @@
       ],
       "exitCode": 0,
       "lines": 923,
-      "sha256": "4a783e5db8c062e92f1a94d7501e09ae8591bd2e35f37b93053299f4e401fe5c",
+      "sha256": "45ff1f4ac5f24e628455ec4ce636c1f12895e800994f8e749771ecece99ec30b",
       "log": "/tmp/prophet-p051/audit-guards.log"
     },
     {
@@ -107,8 +107,8 @@
         "test/test262/README.md"
       ],
       "exitCode": 0,
-      "lines": 3045,
-      "sha256": "7a527229c19ecad6aa2cc17ba62a9df9474ad0305532e4f8373a4f7c07eda7d3",
+      "lines": 3047,
+      "sha256": "6d1662e6339fd39453ca6ca27d62c0cc5d66b998bef860d6ecb3b38f39441c1a",
       "log": "/tmp/prophet-p051/audit-boundaries.log"
     }
   ],
