@@ -1,0 +1,187 @@
+{
+  "implementation": "2513684053e5537f9683fa87838d58cea88a1025",
+  "base": "7d21aa9a6067c2a76fcefda946dc2fadcf670c94",
+  "runtime": "v24.21.0",
+  "validation": {
+    "results": [
+      {
+        "name": "full-suite",
+        "argv": [
+          "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+          ".yarn/releases/yarn-3.1.1.cjs",
+          "test",
+          "--runInBand"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 221.95,
+        "log": "/tmp/prophet-p052/full-suite.log",
+        "sha256": "bb3cb29f5c76940ff564cbb2ba78c6531b8173b72d005dc1797a8bb5c1eabffa"
+      },
+      {
+        "name": "typecheck",
+        "argv": [
+          "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+          ".yarn/releases/yarn-3.1.1.cjs",
+          "typecheck"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 2.04,
+        "log": "/tmp/prophet-p052/typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "hashesUnchanged": true,
+    "suites": 232,
+    "passed": 6365,
+    "historicalSkips": 46
+  },
+  "reviewedHashes": {
+    "src/symbolic/index.ts": "9ed6d3e5dc09fae9c3bf89379b0d84482eae02f46c09187d209a1c9ddb896cb5",
+    "test/safe-integer-guards-review.spec.ts": "fb792d1baef0269ceb462ab5c6e2227dec10fd82c05ee339854af91a3e289864",
+    "test/safe-integer-guards.spec.ts": "26fd25e98fc56d3c2d0cfe4429f393a1caefd56aa5e1edcefbc497750356f888",
+    "test/symbolic-array-stores.spec.ts": "8ba3a9a7144231a427b6453f71e2f3fce574aadf9029b565cab11b7dd801c685",
+    "test/test262/README.md": "edea470e172d8f3392250bfa9205731139f0031afb2283e2839aefae31e2faa8"
+  },
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 923,
+      "sha256": "2c543a672cbb5f60d437541c020119ea9872f47f47fef7b2e2e2b0bc6db159ec",
+      "log": "/tmp/prophet-p052/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "2ad2380701923af5d991a90b9aae6134d522ba5e8040959bac0ccd9428051384",
+      "log": "/tmp/prophet-p052/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "d216022531da2671e195e43729f9ac516f7313ba95f94f437fee25dc20b54fab",
+      "log": "/tmp/prophet-p052/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 3072,
+      "sha256": "6abbbc978d5164e4ac70b4af3739cb5046a075156bef9a156488d6ef4e6cc355",
+      "log": "/tmp/prophet-p052/audit-boundaries.log"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/tmp/prophet-p052/red.log",
+      "sha256": "87411ad3482703bd999a8418166f5e33cd02180c5936fa4f29c91585c7096d76"
+    },
+    {
+      "path": "/tmp/prophet-p052/green-final.log",
+      "sha256": "80665c780da42a96a3ae66e4c59fd31afc98f16b42a930700faf5e8a9e1c2ae0"
+    },
+    {
+      "path": "/tmp/p052-review-red2.log",
+      "sha256": "501457881d20fcca21c5b78a69601dd87470358ca17f67b5894e8a80caaa074d"
+    },
+    {
+      "path": "/tmp/p052-review-caps.log",
+      "sha256": "cf371882d67ff279928f8d27072c96b0e27c70583361b81b36724f2fe921e8ae"
+    }
+  ],
+  "test262": {
+    "before": {
+      "activeFiles": 527,
+      "variants": 1045
+    },
+    "activeFiles": 527,
+    "variants": 1045,
+    "parseFiles": 43,
+    "parseVariants": 85,
+    "historic": [
+      "built-ins/Boolean/S15.6.1.1_A1_T1.js",
+      "built-ins/Boolean/S15.6.1.1_A1_T2.js",
+      "built-ins/Boolean/S15.6.1.1_A1_T3.js",
+      "built-ins/Boolean/S15.6.1.1_A1_T4.js",
+      "built-ins/Boolean/S15.6.1.1_A1_T5.js",
+      "built-ins/Boolean/S15.6.1.1_A2.js",
+      "built-ins/Boolean/S15.6.2.1_A1.js",
+      "language/statements/if/if-async-fun-else-async-fun.js",
+      "language/statements/if/if-async-fun-else-stmt.js",
+      "language/statements/if/if-async-fun-no-else.js",
+      "language/statements/if/if-async-gen-else-async-gen.js",
+      "language/statements/if/if-async-gen-else-stmt.js",
+      "language/statements/if/if-async-gen-no-else.js",
+      "language/statements/if/if-cls-else-cls.js",
+      "language/statements/if/if-cls-else-stmt.js",
+      "language/statements/if/if-cls-no-else.js",
+      "language/statements/if/if-const-else-const.js",
+      "language/statements/if/if-decl-else-decl-strict.js",
+      "language/statements/if/if-decl-else-stmt-strict.js",
+      "language/statements/if/if-decl-no-else-strict.js",
+      "language/statements/if/if-fun-else-fun-strict.js",
+      "language/statements/if/if-fun-else-stmt-strict.js",
+      "language/statements/if/if-fun-no-else-strict.js",
+      "language/statements/if/if-gen-else-gen.js",
+      "language/statements/if/if-gen-else-stmt.js",
+      "language/statements/if/if-gen-no-else.js",
+      "language/statements/if/if-let-else-let.js",
+      "language/statements/if/if-let-else-stmt.js",
+      "language/statements/if/if-let-no-else.js",
+      "language/statements/if/if-stmt-else-async-fun.js",
+      "language/statements/if/if-stmt-else-async-gen.js",
+      "language/statements/if/if-stmt-else-cls.js",
+      "language/statements/if/if-stmt-else-const.js",
+      "language/statements/if/if-stmt-else-decl-strict.js",
+      "language/statements/if/if-stmt-else-fun-strict.js",
+      "language/statements/if/if-stmt-else-gen.js",
+      "language/statements/if/if-stmt-else-let.js",
+      "language/statements/if/labelled-fn-stmt-first.js",
+      "language/statements/if/labelled-fn-stmt-lone.js",
+      "language/statements/if/labelled-fn-stmt-second.js",
+      "language/statements/if/let-array-with-newline.js",
+      "language/statements/if/let-block-with-newline.js",
+      "language/statements/if/let-identifier-with-newline.js",
+      "language/types/boolean/S8.3_A1_T1.js",
+      "language/types/boolean/S8.3_A1_T2.js",
+      "language/types/boolean/S8.3_A3.js"
+    ],
+    "skipsUnchanged": true,
+    "addedFiles": []
+  },
+  "review": "Full root and independent semantic review recorded in review.md. Exact-candidate CI follows evidence commit."
+}

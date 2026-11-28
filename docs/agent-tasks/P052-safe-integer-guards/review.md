@@ -1,7 +1,7 @@
 # P052 review record
 
-Status: implementation and independent semantic review in progress. No acceptance
-or publication claim yet. Direct Codex implementation owns shared symbolic
+Status: semantic review and full local validation accepted. Exact-candidate CI
+and publication follow the evidence commit. Direct Codex implementation owns shared symbolic
 comparison code and feature specs; a separate Codex reviewer owns holdout specs.
 Root coordinates review, validation, gap reconciliation and integration.
 
@@ -57,3 +57,19 @@ review accepted the unchanged production source and final specs; all final hashe
 and saved log hashes were verified by root. See independent-review.json, which
 preserves the initial typecheck failure as well as its corrected result. Full
 frozen-source validation and exact-candidate CI follow.
+
+## Frozen full validation and audit
+
+Source2513684 passed232 suites/6365 tests, with46 historical skips unchanged,
+in221.205 seconds; typecheck passed. Frozen source/spec hashes stayed unchanged.
+Comparable P051 full-suite runtime was219.086 seconds; individual minimum and
+compaction timings show no material regression in these observed runs. This is
+measurement, not a universal complexity guarantee.
+
+The four audits retain923 guard lines,22 rejection-assertion lines and one skip
+marker. Documentation-boundary matches include new explanations, shifted line
+numbers and evidence's own patterns; evidence records the final exact scan. The
+complete527-file/1045-variant Test262 corpus,43 parse files/85 parse variants and
+46 historical skipped files are unchanged. SYM-001 and SYM-004 retain the residual
+precision and resource bounds described in the backlog. No host-success, event
+schedule or security claim changed.

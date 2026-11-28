@@ -12,7 +12,8 @@ root-guard precision gap without narrowing its input domain. Shared bounded
 comparison inference and independent adversarial specs passed semantic review.
 Independent223 regression tests,17 separate minimum checks and43 supplemental
 tests passed; final typecheck passed after a reviewer-fixture type annotation fix.
-Full frozen-source validation and exact-candidate CI follow.
+Frozen source2513684 passed232 suites/6365 tests and typecheck, with46
+historical skips unchanged. Exact-candidate CI/publication follow the evidence commit.
 
 ## Persistent symbolic sequence stores — P051
 
