@@ -33,7 +33,8 @@ afterEach(() => removeSync(directory));
 for (const scenario of [
   { name: "ASCII encoded hit", url: "/%61.txt", file: "a.txt" },
   { name: "dev Unicode completes", url: "/%c3%a9.txt", file: "é.txt" },
-  { name: "cached Unicode reaches normalization boundary", url: "/%c3%a9.txt", file: "é.txt" },
+  { name: "cached Unicode completes", url: "/%c3%a9.txt", file: "é.txt" },
+  { name: "cached decomposed filename completes", url: "/%c3%a9.txt", file: "e\u0301.txt" },
   { name: "encoded slash keeps escape spelling", url: "/a%2fb.txt", file: "a%2fb.txt" },
   { name: "malformed escape retains original pathname", url: "/%GG.txt", file: "%GG.txt" },
   { name: "encoded percent decodes once", url: "/%2561.txt", file: "%61.txt" }
@@ -88,27 +89,25 @@ for (const scenario of [
     const server = http.createServer(handler); server.listen(0);`, setVariablesInScope(loaded, { factory, http: http.module }));
   expect(isThrownValue(setup)).toBe(false);
   expect(isForkedCompletion(setup)).toBe(false);
-  if(scenario.name === "cached Unicode reaches normalization boundary") {
-    // Full cached dispatch remains outstanding: unchanged sirv now completes
-    // mrmime lowercase/MIME lookup, then reaches its distinct NFC operation.
-    expect(executionBoundaries(setup).map(boundary=>boundary.message)).toEqual([
-      "String.normalize non-ASCII text is not yet supported"
-    ]);
+  expect(executionBoundaries(setup).map(boundary=>boundary.message)).toEqual([]);
+  expect(hasExecutionBoundary(setup)).toBe(false);
+  if(scenario.name === "cached Unicode completes" || scenario.name === "cached decomposed filename completes") {
     const records=Array.from(started.value.environments.values());
     const mime=records.find(record=>record.has("tmp") && record.has("idx"));
-    expect(mime!.get("tmp")!.value).toMatchObject({value:"é.txt"});
-    expect(mime!.get("idx")!.value).toMatchObject({value:2});
+    expect(mime!.get("tmp")!.value).toMatchObject({value:scenario.file});
+    expect(mime!.get("idx")!.value).toMatchObject({value:scenario.file.lastIndexOf('.')+1});
     const headers=records.find(record=>record.has("ctype"));
     expect(headers!.get("ctype")!.value).toMatchObject({value:"text/plain"});
+    const cache=records.find(record=>record.has("FILES"));
+    const files=getProperties(cache!.get("FILES")!.value as WithProperties,started);
+    expect(Object.keys(files)).toEqual(['/é.txt']);
+    expect(getProperties(files['/é.txt'] as WithProperties,started).abs).toMatchObject({value:'/app/site/'+scenario.file});
     expect(fs.createdReadStreams).toHaveLength(0);
     const histories=effectPaths(started.value.effects,started.value.knowledge);
     expect(histories).toHaveLength(1);
     expect(histories[0].events.filter(event=>event.kind==="call" && event.call.operation.startsWith("fs."))
       .map(event=>event.call.operation)).toEqual(["fs.readdirSync","fs.statSync","fs.Stats.isDirectory"]);
-    return;
   }
-  expect(executionBoundaries(setup).map(boundary=>boundary.message)).toEqual([]);
-  expect(hasExecutionBoundary(setup)).toBe(false);
   const server = started.value.scope.server;
   const [listened, ready] = http.completeListen(server, started);
   expect(hasExecutionBoundary(listened)).toBe(false);expect(isThrownValue(listened)).toBe(false);
@@ -121,6 +120,15 @@ for (const scenario of [
     expect(activation!.get("pathname")!.value).toMatchObject({value:"/é.txt"});
   }
   expect(fs.createdReadStreams).toHaveLength(1);
+  // Keep the native filesystem spelling even when the cached key is composed.
+  if (scenario.name === "cached decomposed filename completes") {
+    const histories = effectPaths(request.result[1].value.effects, request.result[1].value.knowledge);
+    expect(histories).toHaveLength(1);
+    const calls=histories[0].events.filter(event=>event.kind==='call' && event.call.operation==='fs.createReadStream');
+    expect(calls).toHaveLength(1);
+    expect(calls[0].call.args[0]).toMatchObject({value:'/app/site/e\u0301.txt'});
+    expect(getProperties(fs.createdReadStreams[0],request.result[1]).path).toMatchObject({value:'/app/site/e\u0301.txt'});
+  }
   const streamed = fs.deliverReadStream(fs.createdReadStreams[0], request.result[1]);
   expect(hasExecutionBoundary(streamed[0])).toBe(false);expect(isThrownValue(streamed[0])).toBe(false);
   expect(isForkedCompletion(streamed[0])).toBe(false);

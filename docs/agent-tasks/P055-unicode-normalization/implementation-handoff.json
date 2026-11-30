@@ -1,0 +1,146 @@
+{
+  "task": "P055 Unicode17 normalization",
+  "agent": "/root/p053_implementation",
+  "status": "source and owned specs frozen; independent final validation pending",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p055-unicode-normalization/prophet",
+  "base": "83ce7ec11a156cf589e1ed3deae870bc31429bd6",
+  "node": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+  "owned_files": {
+    "src/string/normalize.ts": "298df47820ea70187fea80c321b747d9e4e30df0c839fac05fe91f2b44508200",
+    "src/string/unicode-normalization.ts": "f0735c6299cfb8d2ecc9333f43ee8aba9763048b3b90b4f8273f945eb496cc96",
+    "src/string/unicode-normalization-data.ts": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7",
+    "tools/generate-unicode-normalization.js": "6f3a23f9c4b126802ec044114c07cc7ecfc69d251f36f9e9b59cf89ed70f55a3",
+    "test/unicode-normalization.spec.ts": "94999372b33b73ba270296c739dad428003ebe00888c8a2a0975ddc8f6f8dda4",
+    "test/string-normalize.spec.ts": "1295b578f3854cce9a7b51903485d8d2a1ba9362857c5c65d97084d2e327302d",
+    "test/sirv-decode-uri.spec.ts": "16887e29cb724b7767541e3b1d9817566674ec28e7e318d85df0ec139afe95ea",
+    "test/test262.spec.ts": "37735b745c9541a8354893e64b9f54074177617d9573d32feb1d7fcf058342dd"
+  },
+  "evidence": {
+    "implementation-red.log": "dd2d07807b4611958c3213f376ec1790184ca513cc21e37d7a1d62844b721378",
+    "implementation-green1.log": "c452c9cddc23307802325557c42b1afebe6b2eda14253ad30c05930bd6e06e06",
+    "strengthened-package.log": "b59fb9328af4a6769b223677418282daefd533f4bb7382624c8a7f3e25d78d62",
+    "external-red.log": "3198bd6d50430d4cfbe34f22da5da3e92ddfe4ecc601e2e9861449072dee9f99",
+    "implementation-green2.log": "f769e4dbd40ff9dc61e59ec3ac0438f1310392a67667917d00af2fb05e899c4f",
+    "types1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generation.json": "fd1b396e1319e378ab00331ce828519ce59a45154d4f6abeb358470037696c34",
+    "generator-integrity.json": "883b00aeb682e3c798ab459389f4ab7d042f449f980fdfe95b1f083cfbfa59a1"
+  },
+  "feature_red": {
+    "suites": 4,
+    "failed": 35,
+    "passed": 1068,
+    "historical_skips": 46,
+    "exit": 1
+  },
+  "supplemental_external_effect_red": {
+    "failed": 1,
+    "exit": 1,
+    "baseline_normalize_sha256": "8bbfb8be63b3e38718a3e540f7302da63de861c68609a0e4361a3557ffd43b38"
+  },
+  "final_affected": {
+    "suites": 4,
+    "passed": 1104,
+    "historical_skips": 46,
+    "exit": 0
+  },
+  "typecheck_exit": 0,
+  "diff_check_exit": 0,
+  "generator": {
+    "canonical": 2081,
+    "compatibility": 5914,
+    "combiningClasses": 968,
+    "compositionPairs": 961,
+    "fullExclusions": 1120,
+    "maximumCanonicalExpansion": 4,
+    "maximumCompatibilityExpansion": 18,
+    "sha256": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7"
+  },
+  "generator_integrity": [
+    {
+      "kind": "regeneration",
+      "exit": 0,
+      "sha256": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7"
+    },
+    {
+      "kind": "corrupted-input",
+      "file": "UnicodeData.txt",
+      "exit": 1,
+      "rejected": true
+    },
+    {
+      "kind": "corrupted-input",
+      "file": "DerivedNormalizationProps.txt",
+      "exit": 1,
+      "rejected": true
+    },
+    {
+      "kind": "corrupted-input",
+      "file": "CompositionExclusions.txt",
+      "exit": 1,
+      "rejected": true
+    },
+    {
+      "kind": "corrupted-input",
+      "file": "NormalizationTest.txt",
+      "exit": 1,
+      "rejected": true
+    },
+    {
+      "kind": "corrupted-input",
+      "file": "LICENSE.txt",
+      "exit": 1,
+      "rejected": true
+    }
+  ],
+  "implementation": {
+    "forms": [
+      "NFC",
+      "NFD",
+      "NFKC",
+      "NFKD"
+    ],
+    "unicode": "17.0.0",
+    "max_input_utf16": 65536,
+    "canonical_intermediate_output_utf16": 262144,
+    "compatibility_intermediate_output_utf16": 1179648,
+    "native_normalization_backend": false,
+    "ordering": "Stable bottom-up mergesort within nonstarter runs, with scratch allocated only if a run needs sorting.",
+    "complexity": "Two bounded decomposition passes, binary static lookup, O(M log M) ordering for expanded M points, linear composition/output passes. Base and optional scratch typed buffers total at most10M bytes, excluding static tables/strings/VM state.",
+    "conversion": "Receiver conversion before form selection/conversion; invalid concrete forms guest RangeError before open-text/input-budget boundaries; finite choices/effects/throws retained."
+  },
+  "package_acceptance": [
+    "Original cached \u00e9.txt /%c3%a9.txt scenario completes setup/listen/request/stream/response with status200, MIME and content length.",
+    "New decomposed e+U0301 filename caches composed /\u00e9.txt key while abs and fs.createReadStream argument/path preserve original decomposed spelling.",
+    "Prior MIME lookup, extension index and filesystem observation ordering assertions retained on normal setup.",
+    "Native controls and all earlier URI decoding scenarios preserved."
+  ],
+  "test262": {
+    "activated_whole_files": 7,
+    "activated_variants": 14,
+    "remaining_whole_files": 6,
+    "audited_remaining_variants": 12,
+    "remaining_reasons": [
+      "Two Symbol creation cases",
+      "One array-form conversion case",
+      "Three propertyHelper metadata cases"
+    ]
+  },
+  "harness_notes": [
+    "Initial generator rejected CompositionExclusions ordering across official sections; corrected uniqueness validation, official file sections are not globally sorted.",
+    "Strengthened cached MIME index assertion initially used dot position; package uses ++idx. Corrected expectation to dot position+1, no production change.",
+    "Temporarily restored baseline normalize.ts for coordinated independent review red and supplemental external-effect red, then restored candidate bytes exactly."
+  ],
+  "residuals": [
+    "Open symbolic text/forms and legacy chunks remain unsupported.",
+    "Array/function operands, custom Symbol.toPrimitive, Symbol construction and broader wrapper conversion remain shared gaps.",
+    "Full Test262/Node/application all-path coverage is not established.",
+    "Resource bounds concern normalization algorithm, not global VM/coercion/solver allocations."
+  ],
+  "commands": {
+    "affected": "PROPHET_NODE_BINARY=<pinned-node> <pinned-node> .yarn/releases/yarn-3.1.1.cjs test --runInBand test/unicode-normalization.spec.ts test/string-normalize.spec.ts test/sirv-decode-uri.spec.ts test/test262.spec.ts",
+    "typecheck": "<pinned-node> .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "generation": "<pinned-node> tools/generate-unicode-normalization.js /tmp/prophet-p055/unicode-17.0.0"
+  },
+  "committed_or_pushed": false
+}

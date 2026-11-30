@@ -483,3 +483,10 @@ supplementary_plane.js. Active corpus:531 files /1053 variants, including43
 parse-negative files /85 variants; all46 historical skips are unchanged.
 [Residual lowercase candidate audit](../../docs/agent-tasks/P054-unicode-lowercase/upstream-candidates.md)
 records the13 remaining complete files /26 attempts without adding skips.
+
+P055 activates7 complete normalize files /14 variants: invalid form, abrupt form,
+abrupt receiver, normalized result, default parameter, null receiver and undefined
+receiver. Active corpus538 files /1067 variants;43 parse-negative files /85 variants;
+all46 historical skips unchanged. [Six remaining whole normalize files](../../docs/agent-tasks/P055-unicode-normalization/upstream-candidates.md)
+retain explicit conversion/runner gaps. Official Unicode normalization conformance
+is additional compatibility evidence, not a substitute for language coverage.

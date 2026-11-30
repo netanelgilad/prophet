@@ -50,7 +50,7 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Number-domain unary bitwise NOT](number-bitwise-not.md): late ToNumeric admission, signed32 conversion, callee-before-argument frontier; integrated before this cumulative review.
 - [Bounded Node Stats.size](stats-size.md): declared-fact acquisition, P012-R1 precedence, boundary-marked Stats; frontier now stats.mtime; reviewed in the 2026-10-21 cumulative integration.
 - [Bounded Node Stats.mtime](stats-mtime.md): declared-observation bounded Date, clipped getTime and deterministic toUTCString; frontier now String.prototype.normalize; reviewed in the 2026-10-21 cumulative integration.
-- [Bounded ASCII String.prototype.normalize](string-normalize.md): NFC identity on concrete ASCII, typed boundaries elsewhere; frontier now String.prototype.replace; reviewed in the 2026-10-21 cumulative integration.
+- [Unicode String.prototype.normalize](string-normalize.md): P055 pinned four-form normalization, conversion order, stable canonical ordering, composition and retained open/exotic boundaries; historical P015 checkpoint retained.
 - [Bounded no-match RegExp String.prototype.replace](string-replace.md): replacement coercion and lastIndex bookkeeping before the Boolean matcher's no-match answer; reviewed in the 2026-10-21 cumulative integration.
 - [Bounded Function.prototype.bind](function-bind.md): captured receiver/partials, computed length, forwarding calls; unchanged sirv factory returns its request handler; reviewed in the 2026-10-21 cumulative integration.
 - [Bounded sloppy receiver boxing](sloppy-boxing.md): fresh ToObject wrappers with bounded String primitive slots; bound viaCache handler callable; reviewed in the 2026-10-21 cumulative integration.

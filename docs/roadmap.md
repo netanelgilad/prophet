@@ -794,10 +794,12 @@ P046 adds shared bounded decodeURI and typed intrinsic tag-traversal boundaries.
 Unchanged sirv now resolves encoded ASCII filenames and preserves reserved or
 caught malformed paths. P054 removes the reached lowercase boundary using pinned
 Unicode17 default mappings, contextual sigma, expansions and surrogate preservation.
-Development-mode Unicode dispatch now completes. Cached setup advances to
-`name.normalize()` at unchanged sirv build.js:163 and remains incomplete on its
-original input domain. Next: shared Unicode normalization with independent native
-and upstream validation; the cached completion requirement stays open.
+Development-mode Unicode dispatch completes. P055 removes the next reached
+`name.normalize()` stop with Unicode17 NFC/NFD/NFKC/NFKD. The original cached
+request and an added decomposed-filename request complete on their declared
+domains with native controls and original filesystem spelling preserved. Official
+normalization corpus and every-scalar checks supplement whole upstream tests;
+open strings/forms, exotic conversions and broader application paths remain open.
 RegExp construction for custom ignores remains another demonstrated path.
 
 P047 follows the user's three approved adversarial proof examples. Conditional

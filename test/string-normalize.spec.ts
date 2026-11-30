@@ -1,5 +1,5 @@
 import { execFileSync } from "child_process";
-import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { evaluateCode, hasExecutionBoundary, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESString } from "../src/string/String";
 import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -27,6 +27,8 @@ function run(code: string, inputs: { [name: string]: any } = {}) {
 function compare(code: string) {
   const expected = native(code);
   const result = run(`const answer = (${code});`);
+  expect(hasExecutionBoundary(result.value)).toBe(false);
+  expect(result.value).toBe(Undefined);
   expect(isThrownValue(result.value)).toBe(false);
   expect(isForkedCompletion(result.value)).toBe(false);
   expect(result.context.value.scope.answer).toMatchObject({ value: expected });
@@ -44,18 +46,18 @@ test("nullish receivers are guest TypeErrors, matching native", () => {
   const expected = native('(() => { try { String.prototype.normalize.call(null); } catch (e) { return e.name; } })()');
   expect(expected).toBe("TypeError");
   const result = run('let answer = ""; try { String.prototype.normalize.call(null); } catch (e) { answer = e.name; }');
+  expect(hasExecutionBoundary(result.value)).toBe(false);
+  expect(result.value).toBe(Undefined);
   expect(result.context.value.scope.answer).toMatchObject({ value: "TypeError" });
 });
 
-test("explicit forms, non-ASCII text and symbolic receivers stop as typed boundaries", () => {
-  const cases: Array<[string, string]> = [
-    ['"abc".normalize("NFC")', "String.normalize explicit forms are not yet supported"],
-    ['"caf\\u00e9".normalize()', "String.normalize non-ASCII text is not yet supported"],
-    ['"e\\u0301".normalize()', "String.normalize non-ASCII text is not yet supported"]
-  ];
-  for (const [code, message] of cases) {
-    const { value } = run(code);
-    expect(value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported", message });
+test("explicit NFC and Unicode text produce normalized values; open text remains a boundary", () => {
+  for (const code of ['"abc".normalize("NFC")', '"caf\\u00e9".normalize()', '"e\\u0301".normalize()']) {
+    const expected = native(code);
+    const { value, context } = run('const answer = '+code+';');
+    expect(hasExecutionBoundary(value)).toBe(false);
+    expect(value).toBe(Undefined);
+    expect(context.value.scope.answer).toMatchObject({value: expected});
   }
   const { value } = run("selected.normalize()", { selected: ESString() });
   expect(value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",

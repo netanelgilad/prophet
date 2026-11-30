@@ -143,12 +143,17 @@ streams are declared, with text-safe bytes and no network transport claim.
 P054 replaces the lowercase stop with Unicode17 default conversion on the same
 inputs. Development-mode `/%c3%a9.txt` now completes with the native200 body and
 headers, normal request/stream/response completions, and decoded `/é.txt` state.
-Cached initialization passes mrmime (`tmp="é.txt"`, `idx=2`, text/plain MIME),
-then stops at unchanged build.js:163 `name.normalize()`. Its original cached
-completion requirement remains OPEN: pinned native200 is not a completed VM path.
-The spec retains the exact filesystem call order and absence of a started stream.
-Shared Unicode normalization is the next demonstrated blocker; custom-ignore
-RegExp construction remains separate.
+At P054, cached initialization passed mrmime and stopped at unchanged build.js:163
+`name.normalize()`. P055 completes that SAME original request with shared Unicode17
+normalization and normal setup/listen/request/stream/response stages. MIME state,
+filesystem call order and absence of a stream before dispatch remain asserted.
+The completed mrmime activation has advanced idx past the dot to the extension.
+A decomposed `e\u0301.txt` fixture additionally caches under `/é.txt` while keeping
+`/app/site/e\u0301.txt` in cache abs, createReadStream argument and stream path.
+Native controls use actual files and a Writable adapter; they do not establish
+network transport or all-path package coverage. Existing declared successful
+stream assumptions remain. Custom-ignore RegExp construction is another reached
+shared-language blocker.
 
 ## Incremental acceptance
 

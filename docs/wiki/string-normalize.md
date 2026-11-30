@@ -1,4 +1,6 @@
-# Bounded ASCII String.prototype.normalize
+# Unicode normalization
+
+## Historical P015 checkpoint
 
 Implemented by Instinct in-sandbox on the P014 head; full suite 144/4496/46skip
 and typecheck green. See [specs](../../test/string-normalize.spec.ts) and
@@ -24,3 +26,38 @@ Measured unchanged sirv: name.normalize() on the ASCII filename is the
 identity and the stop moves to String.prototype.replace in the same FILES key
 expression. replace needs a RegExp subset; a bounded slice over concrete
 literal patterns is the natural next capability.
+
+## P055 current contract
+
+The shared operation now implements all four Unicode17 forms. Receiver conversion
+happens before form conversion; undefined selects NFC, invalid concrete forms
+throw guest RangeError, and form effects/errors precede input-size or open-text
+analysis stops. Preserve the already-converted receiver string even if form
+conversion later mutates the receiver. Arrays/functions and custom symbol hooks
+remain explicit unsupported conversions for both operands.
+
+Pinned flattened decomposition tables avoid runtime recursion. Canonical-class
+ordering is stable within nonstarter runs and never crosses starters. Equal-class
+marks can block composition; successful composition does not update the last
+uncomposed class. Hangul needs algorithmic L+V and LV+T handling, including class0
+pairs. Full_Composition_Exclusion is larger than CompositionExclusions.txt; derive
+and cross-check the full set rather than using the smaller file alone.
+
+Retain the65536-unit input domain; expansion needs4x canonical and18x compatibility
+intermediate/output space. Count before allocating typed buffers; stable mergesort
+avoids quadratic reverse-mark behavior. Chunk string output without large argument
+spreads. These local caps do not prove general VM resource safety or allocation
+success. Lone surrogates remain unchanged, independently tested.
+
+[Provenance](../unicode-normalization/README.md), [contract](../symbolic-strings.md#unicode-normalization-p055),
+[primary specs](../../test/unicode-normalization.spec.ts),
+[independent specs](../../test/unicode-normalization-review.spec.ts) and
+[review](../agent-tasks/P055-unicode-normalization/review.md) bind these facts.
+The complete20,034-row official fixture yields400,680 column/form identities.
+NUL-separated batches prevent cross-row composition; all1,112,064 scalars are
+also checked in all4 forms against pinned Node. This is normalization evidence,
+not full JavaScript conformance or an unrestricted symbolic-string proof.
+
+Original cached sirv Unicode dispatch now completes. Its decomposed filename
+control checks the composed cache key AND original filesystem path; body-only
+success would miss an accidental filename rewrite.

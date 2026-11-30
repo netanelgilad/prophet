@@ -5,6 +5,15 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Unicode normalization through cached sirv — P055
+
+[P055](P055-unicode-normalization/task.md) implements pinned Unicode17 four-form
+normalization and completes the original cached Unicode request plus decomposed
+filename control. Spec-first implementation and independent corpus/scalar checks
+pass; final semantic review, full regression validation and publication pending.
+P054's cached target is satisfied by this scoped increment, not by weakening its
+input domain or treating the old frontier assertion as completion.
+
 ## Unicode lowercase through unchanged sirv — P054
 
 [P054](P054-unicode-lowercase/task.md) extends shared default lowercase using

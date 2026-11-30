@@ -1,4 +1,4 @@
-# Next work after P054
+# Next work after P055
 
 ## Current checkpoint
 
@@ -60,15 +60,19 @@ expansions and surrogate preservation. Independent checks cover all Unicode
 scalars, lone surrogates and byte-identical regeneration. Development-mode Unicode
 sirv requests now complete on their original input domain.
 
-Next: implement shared Unicode normalization. Cached setup now passes mrmime and
-stops at unchanged sirv build.js:163, `name.normalize()`. The original encoded
-Unicode cached request has a pinned native200 result and remains an unmet
-completion requirement. Preserve that scenario while adding canonical decomposition,
-ordering and composition (including Hangul), pinned data/provenance, bounded work,
-coercion/effect cases and complete upstream tests. Scope compatibility forms with
-the same reusable operation rather than treating arbitrary non-ASCII text as NFC
-identity. Open symbolic strings, locale casing, uppercase and other intrinsic
-conversion/metadata boundaries remain separate gaps.
+P055 implements shared Unicode17 NFC/NFD/NFKC/NFKD. The original cached é.txt
+request now completes setup/listen/request/stream/response with native body and
+headers. A decomposed filename is cached under its composed key while retaining
+its original filesystem path. This satisfies the cached normalization scenario
+left open by P054, within its existing declared filesystem/stream domain. Final
+validation/publication status is in the task ledger; broader package coverage is
+not implied. Open symbolic strings/forms and exotic conversions remain boundaries.
+
+Next package increment: scope the already-reached custom-ignore RegExp constructor
+against complete upstream and pinned native cases. Preserve valid-but-unsupported
+patterns as analysis boundaries. The independent reasoning track remains symbolic
+sequence length changes and store-aware loop invariants; the Unicode package work
+does not replace those requirements.
 
 A separate path is custom ignores reaching new RegExp(x,'i'). Construction needs
 IsRegExp, call/construct identity, coercion order, source/flags and syntax-validity

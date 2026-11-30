@@ -340,5 +340,38 @@ context, symbolic choice, conversion effects and limits. Four complete unmodifie
 Test262 files add8 variants. The13 remaining whole lowercase files retain
 [explicit candidate boundaries](agent-tasks/P054-unicode-lowercase/upstream-candidates.md).
 Development-mode Unicode sirv dispatch completes; cached setup reaches the
-separate normalization boundary. See [target](sirv-target.md) for its still-open
-original completion requirement and retained filesystem effects.
+separate normalization boundary at P054. P055 below completes that original
+scenario; [target](sirv-target.md) retains its filesystem effects and proof domain.
+
+## Unicode normalization (P055)
+
+String.prototype.normalize supports Unicode17 NFC, NFD, NFKC and NFKD for bounded
+concrete strings and correlated finite choices. Receiver RequireObjectCoercible /
+ToString precedes form conversion; undefined defaults to NFC, other concrete
+invalid forms throw RangeError. Form effects/throws happen before unknown-text
+or input-budget stops. Shared ordinary conversions preserve mutations/throws;
+array/function and nonnull Symbol.toPrimitive hooks on receiver or form remain
+explicit boundaries. Open strings/forms, unknown-number conversions, chunks,
+wrappers and broader metadata support remain gaps.
+
+Official [pinned data](unicode-normalization/README.md) generates flattened
+canonical/compatibility decompositions, combining classes and eligible composition
+pairs. UTF16 decoding preserves lone surrogates. Stable merging orders nonstarter
+runs; blocked composition, exclusions, singletons and algorithmic Hangul are modeled.
+No native normalization, filename recognition or package rewrite is used.
+
+Before any expanded buffers, check65536 input units and count all decomposed units.
+Canonical intermediate/output cap262144; compatibility cap1179648. Fixed data
+maxima4 and18 preserve the full input allowance. Ordering uses bounded typed scratch
+buffers and O(n log n) work; output chunks avoid argument-stack hazards and follow
+a complete size check. Allocation success, parser/branch/coercion/global VM costs
+are still separate limits. There is no extra over-output case within the admitted
+input domain unless the pinned expansion contract changes.
+
+[Independent VM specs](../test/unicode-normalization-review.spec.ts) cover every
+official normalization identity, every scalar in four forms, all lone surrogates,
+contextual/adversarial order and composition, symbolic choices and effects. Seven
+complete Test262 files add14 variants; [six residual files](agent-tasks/P055-unicode-normalization/upstream-candidates.md)
+retain symbol, array conversion and runner-include gaps. Cached Unicode sirv now
+completes the original scenario and a decomposed-name control; existing successful
+stream and declared filesystem assumptions remain visible in its target docs.

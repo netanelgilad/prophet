@@ -13,6 +13,15 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P055: complete normalization and coercion cases.
+  "built-ins/String/prototype/normalize/form-is-not-valid-throws.js",
+  "built-ins/String/prototype/normalize/return-abrupt-from-form.js",
+  "built-ins/String/prototype/normalize/return-abrupt-from-this.js",
+  "built-ins/String/prototype/normalize/return-normalized-string.js",
+  "built-ins/String/prototype/normalize/return-normalized-string-using-default-parameter.js",
+  "built-ins/String/prototype/normalize/this-is-null-throws.js",
+  "built-ins/String/prototype/normalize/this-is-undefined-throws.js",
+
   // P054: complete Unicode default lowercase cases.
   "built-ins/String/prototype/toLowerCase/Final_Sigma_U180E.js",
   "built-ins/String/prototype/toLowerCase/special_casing.js",
