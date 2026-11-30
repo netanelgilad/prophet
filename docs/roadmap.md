@@ -839,3 +839,9 @@ The shifted root-length guard now establishes slice index presence on its origin
 input domain. This is a shared reasoning increment; symbolic-index stores,
 mutation-aware arbitrary-length induction and broader package coverage remain
 open. See [task and evidence](agent-tasks/P052-safe-integer-guards/task.md).
+
+P053 develops proved-present symbolic-index stores with ordered guarded histories,
+correct assignment evaluation order and persistent slice snapshots. This supplies
+shared mutation semantics needed by unknown-length compaction proofs; arbitrary
+length changes and store-aware induction remain subsequent work. See
+[task/review](agent-tasks/P053-symbolic-index-stores/task.md) for current validation.

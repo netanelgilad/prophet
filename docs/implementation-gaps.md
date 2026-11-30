@@ -2280,3 +2280,35 @@ this new helper. No external effect, host-success or scheduling assumption chang
 No Test262 activation or skipped-test change is needed for this inference-only
 increment. Full inventory and the four documented scans accompany final evidence;
 all46 historical skipped files remain implementation/testing gaps.
+
+## P053 reconciliation — symbolic-index stores
+
+SYM-002: P053 adds numeric overwrites at symbolic integer indices proved
+present in the current dense sequence view. Primary proof inputs retain length
+0..5, indices0..3 and finite elements[-10,10]; tests also cover broader capacities.
+No symbolic index enumeration narrows that domain. Receiver/key capture precedes
+RHS evaluation; snapshot acquisition follows it. Ordered guarded write records
+preserve last-write-wins, mixed concrete/symbolic accesses, aliases, old slices,
+branch provenance, assignment results and reached effects before a boundary.
+The sequence length and collection summary contracts do not change. Length writes,
+holes/deletion, nonnumeric replacements, unproved presence, custom descriptors,
+unmodeled lookup/write hooks and mutation-aware induction remain open boundaries.
+
+SYM-001: position equivalence uses safe integer reasoning without globally
+aliasing values. Equal bounds or missing optional IDs cannot identify independent
+inputs. Old reads retain their facts; newly selected values must not inherit base
+element bounds or membership. Inactive store guards do not create unconditional
+presence or order facts. P052 arithmetic limits remain relevant.
+
+SYM-004:128 records bound history and join preparation. Concrete-only branch
+joins retain the prior128-distinct-position union domain; symbolic conditional
+histories may retain multiple guarded records. Repeated unconditional equivalent
+keys compact using proved position equality; branch-local proofs remain guarded
+when snapshots rejoin. Guard DAGs admit256 distinct nodes
+and depth16 with cycle rejection, including shared subtree height; positional
+expressions admit64 nodes/depth8. Admission facts remain128 and indexed terms256.
+These are local checks, not a bound on inherited solver metadata traversal,
+replacement-value growth or completion-tree recursion. New guards must preserve
+reached state and abrupt completions. Final audits record all scans and the full
+historical skipped-file inventory; no Test262 corpus expansion is claimed for
+this symbolic-domain extension.

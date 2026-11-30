@@ -5,6 +5,14 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Persistent symbolic-index stores — P053
+
+[P053](P053-symbolic-index-stores/task.md) extends guarded numeric overwrites to
+symbolic indices with persistent ordered writes, snapshots and branch provenance.
+Cumulative semantic review accepted after the user resumed Nov30:12 affected
+suites/237 tests and typecheck passed, including45 review cases. Frozen full
+validation and exact-candidate CI remain required.
+
 ## Equivalent safe-integer guards — P052
 
 [P052](P052-safe-integer-guards/task.md) addresses the demonstrated clipped-slice
@@ -13,7 +21,8 @@ comparison inference and independent adversarial specs passed semantic review.
 Independent223 regression tests,17 separate minimum checks and43 supplemental
 tests passed; final typecheck passed after a reviewer-fixture type annotation fix.
 Frozen source2513684 passed232 suites/6365 tests and typecheck, with46
-historical skips unchanged. Exact-candidate CI/publication follow the evidence commit.
+historical skips unchanged. Published9a46902 after exact-candidate CI46115380265 passed both checks;
+see its publication record.
 
 ## Persistent symbolic sequence stores — P051
 

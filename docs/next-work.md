@@ -1,4 +1,4 @@
-# Next work after P052
+# Next work after P053
 
 ## Current checkpoint
 
@@ -36,9 +36,10 @@ review and final validation.
 
 P052 addresses the demonstrated [equivalent safe-integer guard gap](agent-tasks/P051-symbolic-array-stores/remaining-precision.md)
 with reusable bounded reasoning over remembered inequalities, preserving the
-original slice domain. Its review/evidence records the validation status. Next extend stores
-to proved-present symbolic indices, followed by sequence-length
-changes and verified stable-compaction invariants. Current min/counter/recursive
+original slice domain. P053 extends stores to proved-present symbolic indices
+with ordered guarded histories and correct reference/RHS ordering. Task evidence
+records final review and validation status. Sequence-length changes and verified
+stable-compaction invariants remain the next reasoning steps. Current min/counter/recursive
 summaries must decline changed snapshots until their proofs incorporate stores.
 Broader callback horizons and vector-dependent array methods are separate work.
 Security CLI stays deferred; the runtime remains use-case agnostic.

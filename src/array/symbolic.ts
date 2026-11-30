@@ -1,7 +1,8 @@
 import { Any, ESNumber, TESNumber, Type, Undefined, WithProperties, isESNull, isESNumber, TESBoolean } from "../types";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { CollectionRegion, Fact, Knowledge } from "../symbolic/model";
-import { compareNumbers, exactIntegerEndpoint, numberBounds, selectValue, strictEquality } from "../symbolic";
+import { compareNumbers, exactIntegerEndpoint, numberBounds, selectValue, strictEquality, negate } from "../symbolic";
+import { ESBoolean } from "../boolean/ESBoolean";
 import { arithmeticNumber } from "../symbolic/arithmetic";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { getProperties, ownPropertyPresence, isArrayIndex, writeSymbolicArraySnapshot } from "../execution-context/Heap";
@@ -18,11 +19,13 @@ const maximumStoredIndices = 128;
 
 // The sequence identifies an immutable snapshot of primitive elements. Reads
 // are memoized by absolute offset, so independent slices retain element identity.
+type SymbolicStore = { index: TESNumber; offset: number; value: TESNumber; guard: TESBoolean };
+
 export type SymbolicSequence = {
   id: object;
   // Store snapshots always refer directly to an immutable base, never a chain.
   base?: SymbolicSequence;
-  stores?: ReadonlyMap<number, TESNumber>;
+  stores?: ReadonlyArray<SymbolicStore>;
   element: TESNumber;
   reads: Map<number, TESNumber>;
   length?: TESNumber;
@@ -222,16 +225,15 @@ export function readSymbolicIndex(
     unsupported("possible inherited indexed lookup");
   }
   if (present.value === false) return Undefined;
-  const element = readSequenceElement(shape.sequence, shape.offset + index);
+  const element = readSequenceElement(shape.sequence, shape.offset + index, knowledge);
   return present.value === true ? element : selectValue(present, element, Undefined, knowledge);
 }
 
-function readSequenceElement(sequence: SymbolicSequence, absoluteIndex: number): TESNumber {
+function readSequenceElement(sequence: SymbolicSequence, absoluteIndex: number, knowledge: Knowledge = []): TESNumber {
   if (sequence.stores) {
     assertStoreSnapshot(sequence);
-    const stored = sequence.stores.get(absoluteIndex);
-    if (stored) return stored;
-    return readSequenceElement(sequence.base!, absoluteIndex);
+    return readStores(sequence.stores, ESNumber(absoluteIndex), 0,
+      readSequenceElement(sequence.base!, absoluteIndex), knowledge);
   }
   let element = sequence.reads.get(absoluteIndex);
   if (!element) {
@@ -271,15 +273,10 @@ function readIndexedTerm(array: Any, index: TESNumber, context: TExecutionContex
 function readIndexedSequence(shape: SymbolicArrayShape, index: TESNumber, knowledge: Knowledge): TESNumber {
   if (shape.sequence.stores) {
     assertStoreSnapshot(shape.sequence);
-    let element = readIndexedSequence({ ...shape, sequence: shape.sequence.base! }, index, knowledge);
-    for (const [absolute, value] of shape.sequence.stores) {
-      const relative = absolute - shape.offset;
-      if (relative < 0 || relative >= shape.maximumLength) continue;
-      element = selectValue(strictEquality(index, ESNumber(relative), knowledge), value, element, knowledge) as TESNumber;
-    }
-    // The selected value has no immutable-base membership or template added.
-    return element;
+    return readStores(shape.sequence.stores, index, shape.offset,
+      readIndexedSequence({ ...shape, sequence: shape.sequence.base! }, index, knowledge), knowledge);
   }
+
   let offsets = shape.sequence.indexedReads.get(index);
   if (offsets && offsets.has(shape.offset)) return offsets.get(shape.offset)!;
   if (shape.sequence.indexedReads.size >= maxIndexedTerms && !offsets ||
@@ -436,45 +433,143 @@ function cloneTemplate(template: TESNumber): TESNumber {
   return result;
 }
 
-function assertStoreSnapshot(sequence: SymbolicSequence): void {
-  if (!sequence.base || sequence.base.base || sequence.base.stores || !sequence.stores ||
-      sequence.stores.size > maximumStoredIndices) {
-    throw new UnsupportedAnalysisError("Symbolic array store snapshot exceeds its supported representation");
-  }
+// Guards and position terms remain bounded before any general solver calls.
+const maximumStoreGuardNodes = 256;
+const maximumStoreGuardDepth = 16;
+function assertStoreTerms(values: ReadonlyArray<Any>, maximumNodes: number, maximumDepth: number): void {
+  const heights = new Map<Any,number>(), active = new Set<Any>();
+  let nodes = 0;
+  const visit = (value: Any, depth: number): number => {
+    const known = heights.get(value);
+    if (depth > maximumDepth || known !== undefined && depth+known > maximumDepth)
+      throw new SymbolicArrayStoreJoinError("Symbolic array store guard depth budget exhausted");
+    if (known !== undefined) return known;
+    if (active.has(value) || ++nodes > maximumNodes)
+      throw new SymbolicArrayStoreJoinError("Symbolic array store guard node budget exhausted");
+    active.add(value);
+    const expression = (value as TESBoolean).expression;
+    const children: Any[] = [];
+    if (expression) switch (expression.kind) {
+      case "select": children.push(expression.condition,expression.consequent,expression.alternate); break;
+      case "compare": children.push(expression.left,expression.right); if(expression.refinement)children.push(expression.refinement); break;
+      case "strict-equal": case "binary": children.push(expression.left,expression.right); break;
+      case "not": case "unary": case "truthy": case "typeof": children.push(expression.operand); break;
+      case "indexed-element": children.push(expression.index); break;
+      case "string-slice": children.push(expression.operand,expression.start); if(expression.end)children.push(expression.end); break;
+      default: break;
+    }
+    let height = 0;
+    for (const child of children) height = Math.max(height,visit(child,depth+1)+1);
+    active.delete(value); heights.set(value,height); return height;
+  };
+  for (const value of values) visit(value,0);
+}
+function assertStoreGuards(stores: ReadonlyArray<SymbolicStore>, extra?: TESBoolean): void {
+  const guards: Any[] = stores.map(store=>store.guard);
+  if (extra) guards.push(extra);
+  assertStoreTerms(guards,maximumStoreGuardNodes,maximumStoreGuardDepth);
+}
+function assertStorePosition(index: TESNumber): void {
+  assertStoreTerms([index],64,8);
 }
 
-function storeSequence(base: SymbolicSequence, stores: ReadonlyMap<number, TESNumber>): SymbolicSequence {
+function assertStoreSnapshot(sequence: SymbolicSequence): void {
+  if (!sequence.base || sequence.base.base || sequence.base.stores || !sequence.stores ||
+      sequence.stores.length > maximumStoredIndices) {
+    throw new UnsupportedAnalysisError("Symbolic array store snapshot exceeds its supported representation");
+  }
+  assertStoreGuards(sequence.stores);
+  for (const store of sequence.stores) assertStorePosition(store.index);
+}
+
+function storeSequence(base: SymbolicSequence, stores: ReadonlyArray<SymbolicStore>): SymbolicSequence {
   return { id: {}, base, stores, element: base.element, length: base.length, reads: new Map(), indexedReads: new Map() };
 }
 
+function storePosition(index: TESNumber, offset: number, knowledge: Knowledge): TESNumber {
+  return offset === 0 ? index : arithmeticNumber("+", index, ESNumber(offset), knowledge);
+}
+
+function sameStorePosition(left: TESNumber, leftOffset: number, right: TESNumber,
+  rightOffset: number, knowledge: Knowledge): TESBoolean {
+  // Translate a literal position into the other view's coordinates. This
+  // preserves the original key equality guard (i === 0, rather than i+2 === 2).
+  if (right.value !== undefined) return strictEquality(left,ESNumber(right.value+rightOffset-leftOffset),knowledge);
+  if (left.value !== undefined) return strictEquality(ESNumber(left.value+leftOffset-rightOffset),right,knowledge);
+  if (leftOffset === rightOffset) {
+    const direct = strictEquality(left,right,knowledge);
+    if (direct.value !== undefined) return direct;
+  }
+  const a = storePosition(left,leftOffset,knowledge), b = storePosition(right,rightOffset,knowledge);
+  const equality = strictEquality(a,b,knowledge);
+  if (equality.value !== undefined) return equality;
+  const first = exactIntegerEndpoint(a,knowledge), second = exactIntegerEndpoint(b,knowledge);
+  if (first && second && (first.base === second.base || !!first.base.id && first.base.id === second.base.id) && first.offset === second.offset)
+    return ESBoolean(true);
+  return equality;
+}
+
+function readStores(stores: ReadonlyArray<SymbolicStore>, index: TESNumber, offset: number,
+  baseValue: TESNumber, knowledge: Knowledge): TESNumber {
+  assertStoreGuards(stores);
+  assertStorePosition(index);
+  let result = baseValue;
+  for (const store of stores) {
+    const matches = sameStorePosition(index,offset,store.index,store.offset,knowledge);
+    const changed = selectValue(matches,store.value,result,knowledge) as TESNumber;
+    result = selectValue(store.guard,changed,result,knowledge) as TESNumber;
+  }
+  // Selected replacement values never acquire immutable-base membership facts.
+  return result;
+}
+
 export function assignSymbolicArray(
-  array: Any, name: string, assigned: Any, context: TExecutionContext
+  array: Any, name: string | TESNumber, assigned: Any, context: TExecutionContext
 ): [Any, TExecutionContext] {
   const shape = getSymbolicArrayShape(array, context)!;
   const receiver = array as WithProperties;
-  if (!isArrayIndex(name) || !isESNumber(assigned)) {
-    throw new UnsupportedAnalysisError("Symbolic array stores require a concrete present index and numeric value");
+  const symbolic = typeof name !== "string";
+  if ((!symbolic && !isArrayIndex(name as string)) || !isESNumber(assigned)) {
+    throw new UnsupportedAnalysisError("Symbolic array stores require a present integer index and numeric value");
   }
   if (receiver.unmodeledOwnPropertyInspection || receiver.unmodeledPropertyWrites && receiver.unmodeledPropertyWrites.length) {
     throw new UnsupportedAnalysisError("Symbolic array stores require ordinary writable own elements");
   }
-  assertSymbolicIndexedLookup(array, name, context);
-  if ((context.value.knowledge || []).length > maxIndexedGuardFacts) {
+  assertSymbolicIndexedLookup(array, symbolic ? undefined : name as string, context);
+  const knowledge = context.value.knowledge || [];
+  const index = symbolic ? name as TESNumber : ESNumber(Number(name));
+  if (knowledge.length > maxIndexedGuardFacts || (index.knowledge || []).length > maxIndexedGuardFacts) {
     throw new UnsupportedAnalysisError("Symbolic array store guard fact budget exhausted");
   }
-  if (symbolicIndexPresence(array, Number(name), context) !== true) {
+  assertStorePosition(index);
+  if (symbolic && (!exactIntegerEndpoint(index,knowledge) ||
+      compareNumbers(index,ESNumber(0),">=",knowledge).value !== true ||
+      compareNumbers(index,ESNumber(0xffffffff),"<",knowledge).value !== true)) {
+    throw new UnsupportedAnalysisError("Symbolic array store index must be a proved nonnegative uint32 integer");
+  }
+  if (indexPresence(shape,index,knowledge).value !== true) {
     throw new UnsupportedAnalysisError("Symbolic array store index presence is unproved");
   }
   if (shape.sequence.stores) assertStoreSnapshot(shape.sequence);
-  const prior = shape.sequence.stores;
-  const absolute = shape.offset + Number(name);
-  if (prior && prior.size >= maximumStoredIndices && !prior.has(absolute)) {
-    throw new UnsupportedAnalysisError("Symbolic array store index budget exhausted");
-  }
-  const stores = new Map(prior || []);
-  stores.set(absolute, assigned);
-  const sequence = storeSequence(shape.sequence.base || shape.sequence, stores);
-  return [assigned, writeSymbolicArraySnapshot(receiver, { ...shape, sequence }, context)];
+  const prior = shape.sequence.stores || [];
+  // Only unconditional identical positions can be superseded without retaining
+  // history. This preserves repeated concrete overwrites at the record cap.
+  const position = storePosition(index,shape.offset,knowledge);
+  const stores = prior.filter(store => {
+    if (store.guard.value !== true) return true;
+    if (store.offset === shape.offset && (store.index === index || !!store.index.id && store.index.id === index.id)) return false;
+    const other = storePosition(store.index,store.offset,knowledge);
+    if (position === other || !!position.id && position.id === other.id ||
+        position.value !== undefined && other.value !== undefined && position.value === other.value) return false;
+    // Reconstructed exact integer expressions can denote the same position
+    // without sharing identity. This write's path facts establish equivalence;
+    // a later branch join guards its resulting snapshot before exposing it.
+    return sameStorePosition(index,shape.offset,store.index,store.offset,knowledge).value !== true;
+  });
+  if (stores.length >= maximumStoredIndices) throw new UnsupportedAnalysisError("Symbolic array store index budget exhausted");
+  stores.push({index,offset:shape.offset,value:assigned,guard:ESBoolean(true)});
+  const sequence = storeSequence(shape.sequence.base || shape.sequence,stores);
+  return [assigned,writeSymbolicArraySnapshot(receiver,{...shape,sequence},context)];
 }
 
 export class SymbolicArrayStoreJoinError extends UnsupportedAnalysisError {}
@@ -489,13 +584,37 @@ export function mergeSymbolicArrayStores(
   if (base !== (right.sequence.base || right.sequence) || left.offset !== right.offset || left.length !== right.length) {
     throw new SymbolicArrayStoreJoinError("Symbolic array store joins require the same base and view length");
   }
-  const indices = new Set<number>();
-  for (const sequence of [left.sequence, right.sequence]) for (const [index] of sequence.stores || []) {
-    indices.add(index);
-    if (indices.size > maximumStoredIndices) throw new SymbolicArrayStoreJoinError("Symbolic array store join index budget exhausted");
+  const first = left.sequence.stores || [], second = right.sequence.stores || [];
+  assertStoreGuards(first,condition); assertStoreGuards(second,condition);
+  // Retain the previous concrete union capacity even when both branches changed
+  // all 128 positions: the conditional values need only one record per key.
+  if (first.every(store=>store.index.value !== undefined) && second.every(store=>store.index.value !== undefined)) {
+    const indices = new Set<number>();
+    for (const store of first.concat(second)) {
+      indices.add(store.index.value!+store.offset);
+      if (indices.size > maximumStoredIndices) throw new SymbolicArrayStoreJoinError("Symbolic array store join index budget exhausted");
+    }
+    const stores: SymbolicStore[] = [];
+    for (const index of indices) stores.push({index:ESNumber(index),offset:0,guard:ESBoolean(true),
+      value:selectValue(condition,readSequenceElement(left.sequence,index,knowledge),
+        readSequenceElement(right.sequence,index,knowledge),knowledge) as TESNumber});
+    return {...left,sequence:storeSequence(base,stores)};
   }
-  const stores = new Map<number, TESNumber>();
-  for (const index of indices) stores.set(index, selectValue(condition,
-    readSequenceElement(left.sequence, index), readSequenceElement(right.sequence, index), knowledge) as TESNumber);
-  return { ...left, sequence: storeSequence(base, stores) };
+  let common = 0;
+  while (common < first.length && common < second.length && first[common] === second[common]) common++;
+  if (first.length + second.length - common > maximumStoredIndices)
+    throw new SymbolicArrayStoreJoinError("Symbolic array store join index budget exhausted");
+  const stores = first.slice(0,common);
+  const append = (tail: ReadonlyArray<SymbolicStore>, guard: TESBoolean) => {
+    for (let i=common;i<tail.length;i++) {
+      // Construct conjunction as a shared Boolean DAG, without opening choices.
+      const prior = tail[i];
+      const combined: TESBoolean = prior.guard.value === true ? guard :
+        {...ESBoolean(),expression:{kind:"select",condition:guard,consequent:prior.guard,alternate:ESBoolean(false)}};
+      stores.push({...prior,guard:combined});
+    }
+  };
+  append(first,condition); append(second,negate(condition,knowledge));
+  assertStoreGuards(stores);
+  return {...left,sequence:storeSequence(base,stores)};
 }

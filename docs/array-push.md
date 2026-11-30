@@ -321,3 +321,9 @@ unknown-length symbolic arrays, with persistent snapshots and guarded symbolic
 reads. It does not expand push/unshift or add symbolic sequence length changes.
 See [sequence stores](wiki/symbolic-array-stores.md). Ordinary vector domains and
 the P050 joined-property domain retain their own method boundaries.
+
+P053 extends sequence stores to proved-present symbolic integer indices with
+ordered guarded writes and shared read-over-write. Receiver/key capture, RHS
+ordering, slice snapshots and aliases are tested explicitly. Sequence length,
+holes and aggregate mutation invariants remain separate work; push/unshift domains
+are unchanged. Final validation status is in the P053 task.

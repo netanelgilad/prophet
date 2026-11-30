@@ -1,0 +1,10 @@
+{
+  "published": "9a4690256d79bc87333552c286ce17bf7c837b1d",
+  "source": "2513684053e5537f9683fa87838d58cea88a1025",
+  "branch": "master",
+  "ci": 46115380265,
+  "ciConclusion": "success",
+  "remoteReadback": "9a4690256d79bc87333552c286ce17bf7c837b1d",
+  "preservedOwnerFiles": 19,
+  "integration": "fast-forward; exact successful CI head; no force"
+}

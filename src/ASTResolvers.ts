@@ -377,13 +377,27 @@ export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpressi
   assert(ast.operator === "=", "Compound assignment is not yet supported");
   if (ast.left.type === "MemberExpression") {
     return withMemberReference(ast.left, context, (object, name, afterReference) =>
-      bindNormal(evaluate(ast.right, afterReference), (value, afterRight) => assignMember(object, name, value, afterRight)));
+      bindNormal(evaluate(ast.right, afterReference), (value, afterRight) => assignMember(object, name, value, afterRight)),
+      (object, index, afterReference) => bindNormal(evaluate(ast.right, afterReference),
+        (value, afterRight) => assignSymbolicMember(object, index, value, afterRight)));
   }
   assert(ast.left.type === "Identifier", "Destructured assignment is not yet supported");
   const name = (ast.left as ESTree.Identifier).name;
   const reference = bindingReference(context, name);
   return bindNormal(evaluate(ast.right, context), (value, after) => assignBinding(after, name, value, reference));
 };
+
+function assignSymbolicMember(object: Any, index: TESNumber, assigned: Any,
+  context: TExecutionContext): BranchResult {
+  const choice = choiceOf(object);
+  if (choice) return evaluateBranches(choice.condition, context,
+    branch => assignSymbolicMember(choice.consequent, index, assigned, branch),
+    branch => assignSymbolicMember(choice.alternate, index, assigned, branch));
+  if (!getSymbolicArrayShape(object, context)) {
+    throw new UnsupportedAnalysisError("Symbolic computed stores require a verified dense array receiver");
+  }
+  return assignSymbolicArray(object, index, assigned, context);
+}
 
 export function assignMember(object: Any, name: string, assigned: Any, context: TExecutionContext): BranchResult {
   const choice = choiceOf(object);

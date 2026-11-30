@@ -471,3 +471,8 @@ P052 adds comparison inference for equivalent safe-integer symbolic operands.
 It activates no new concrete language feature or Test262 file. The full527-file /
 1045-variant selected corpus and46 historical skipped files are reconciled in its
 task inventory; symbolic proofs and Node controls remain separate evidence.
+
+P053 extends dense symbolic-array writes to proved-present numeric symbolic
+indices. It preserves existing concrete assignment behavior and activates no new
+Test262 files. The complete selected corpus and all historical skipped files are
+reconciled in its task inventory; symbolic proofs are not full language coverage.

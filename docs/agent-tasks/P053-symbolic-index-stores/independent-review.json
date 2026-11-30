@@ -1,0 +1,106 @@
+{
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p053-symbolic-index-stores/prophet",
+  "base": "9a4690256d79bc87333552c286ce17bf7c837b1d",
+  "before": {
+    "src/array/symbolic.ts": "c464cf3d2b4488113a57111ef7d2c69dca1f3b221fdd3fc9e624073f9131cbb4",
+    "src/ASTResolvers.ts": "692a5b05323f72811b9c3abe4308501869b4f186a73ff397729b40e63d0f2214",
+    "test/symbolic-index-stores.spec.ts": "88075593b19fbf62df975cc297b464bf048bae1cd93e0e0f3740d570f639f93b",
+    "test/symbolic-index-stores-review.spec.ts": "f2cb43c1369520655bab1743b42fe73c1c03588ca1108aa1c1b3ab3e805e7b63",
+    "test/symbolic-array-stores.spec.ts": "8ba3a9a7144231a427b6453f71e2f3fce574aadf9029b565cab11b7dd801c685",
+    "test/symbolic-array-stores-review.spec.ts": "b49f9ce0bddacb926cc99925d6e568722a12494d0df9fcd4cbf2c4ce8dd744e8",
+    "test/symbolic-array-index.spec.ts": "6cb8db07bc1fd4456e6393ddb6a64cf15f1db9df147429e90e9f78c0f3255ccc",
+    "test/unknown-length.spec.ts": "d8d5e18aa018a28045e5131f077a92565cfdf79aa450735db19a23890182417a",
+    "test/unknown-length-loop.spec.ts": "16dba60dd40acc0e4ff86ac2586ff4eeb162807fed66b0b3b654cf07c26f5e9e",
+    "test/safe-integer-guards.spec.ts": "26fd25e98fc56d3c2d0cfe4429f393a1caefd56aa5e1edcefbc497750356f888",
+    "test/safe-integer-guards-review.spec.ts": "fb792d1baef0269ceb462ab5c6e2227dec10fd82c05ee339854af91a3e289864",
+    "test/adversarial-compaction.spec.ts": "a053c002833542695801b2c0a7cb37c0eb0450fe95a5bd5686d73bd786aea692",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13"
+  },
+  "after": {
+    "src/array/symbolic.ts": "c464cf3d2b4488113a57111ef7d2c69dca1f3b221fdd3fc9e624073f9131cbb4",
+    "src/ASTResolvers.ts": "692a5b05323f72811b9c3abe4308501869b4f186a73ff397729b40e63d0f2214",
+    "test/symbolic-index-stores.spec.ts": "88075593b19fbf62df975cc297b464bf048bae1cd93e0e0f3740d570f639f93b",
+    "test/symbolic-index-stores-review.spec.ts": "f2cb43c1369520655bab1743b42fe73c1c03588ca1108aa1c1b3ab3e805e7b63",
+    "test/symbolic-array-stores.spec.ts": "8ba3a9a7144231a427b6453f71e2f3fce574aadf9029b565cab11b7dd801c685",
+    "test/symbolic-array-stores-review.spec.ts": "b49f9ce0bddacb926cc99925d6e568722a12494d0df9fcd4cbf2c4ce8dd744e8",
+    "test/symbolic-array-index.spec.ts": "6cb8db07bc1fd4456e6393ddb6a64cf15f1db9df147429e90e9f78c0f3255ccc",
+    "test/unknown-length.spec.ts": "d8d5e18aa018a28045e5131f077a92565cfdf79aa450735db19a23890182417a",
+    "test/unknown-length-loop.spec.ts": "16dba60dd40acc0e4ff86ac2586ff4eeb162807fed66b0b3b654cf07c26f5e9e",
+    "test/safe-integer-guards.spec.ts": "26fd25e98fc56d3c2d0cfe4429f393a1caefd56aa5e1edcefbc497750356f888",
+    "test/safe-integer-guards-review.spec.ts": "fb792d1baef0269ceb462ab5c6e2227dec10fd82c05ee339854af91a3e289864",
+    "test/adversarial-compaction.spec.ts": "a053c002833542695801b2c0a7cb37c0eb0450fe95a5bd5686d73bd786aea692",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "name": "affected",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/symbolic-index-stores.spec.ts",
+        "test/symbolic-index-stores-review.spec.ts",
+        "test/symbolic-array-stores.spec.ts",
+        "test/symbolic-array-stores-review.spec.ts",
+        "test/symbolic-array-index.spec.ts",
+        "test/unknown-length.spec.ts",
+        "test/unknown-length-loop.spec.ts",
+        "test/safe-integer-guards.spec.ts",
+        "test/safe-integer-guards-review.spec.ts",
+        "test/adversarial-compaction.spec.ts",
+        "test/min.spec.ts",
+        "test/loop-min.spec.ts",
+        "--verbose"
+      ],
+      "exit": 0,
+      "seconds": 63.309,
+      "log": "/tmp/p053-independent-resume-affected.log",
+      "sha256": "5ef32ad88cbeeaabaf4b8977f671971e36fdfac122fe5abffa1a1c49967210f0"
+    },
+    {
+      "name": "types",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "seconds": 2.071,
+      "log": "/tmp/p053-independent-resume-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "NODE_OPTIONS": "",
+    "NODE_PATH": ""
+  },
+  "attribution": "Inherited pre-pause 33 review cases; resumed reviewer added 12 fresh controls. Full cumulative semantic review and independent rerun; no production edits.",
+  "approval": "Approved cumulative P053 production semantics and final independent holdouts. Root retains full-suite integration/publication.",
+  "counts": {
+    "suites": 12,
+    "tests": 237,
+    "reviewCases": 45,
+    "inheritedReviewCases": 33,
+    "resumedReviewCases": 12
+  },
+  "performance": {
+    "jestSeconds": 62.162,
+    "minimumObservations": [
+      "  \u2713 ten symbolic random elements prove the requested false result without host sampling (2160ms)"
+    ]
+  },
+  "semanticReview": [
+    "Full src/ASTResolvers.ts and src/array/symbolic.ts diff reviewed; captured reference and post-RHS current snapshot preserved.",
+    "Ordered records preserve last-write wins, conditional guards, snapshots, no stale membership/template facts.",
+    "Optional IDs must be present before identity comparisons; inherited no-id false-alias defect corrected and regression rerun.",
+    "Guard graph height memo preserves shared-subtree depths; cycles/nodes/depth decline. Position expression budgets precede new comparison work. Inherited general solver/knowledge/value work is not globally bounded.",
+    "Concrete-only union merge retains prior 128 unique-position capacity. Symbolic shared prefixes are record identities; divergent tails retain old guards and branch predicates.",
+    "Path-proven equality can supersede prior unconditional store only in new path snapshot; rejoin retains sibling history. Conditional records are retained.",
+    "P051 map-to-array graph fixture migration preserves all original identity/key/value assertions and adds offset/guard checks."
+  ]
+}

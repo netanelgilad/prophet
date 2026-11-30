@@ -127,8 +127,10 @@ test('review: graph serializes current heap stores beside the original captured 
  expect(graph.roots.current).not.toEqual(graph.roots.old);
  const currentSequence=field(graph.roots.current,'sequence'),oldSequence=field(graph.roots.old,'sequence');
  expect(currentSequence).not.toEqual(oldSequence);expect(field(currentSequence,'base')).toEqual(oldSequence);
- const stores=node(field(currentSequence,'stores'));expect(stores.kind).toBe('map');expect(stores.entries).toHaveLength(1);
- expect(stores.entries[0][0]).toBe(0);expect(field(stores.entries[0][1],'value')).toBe(99);
+ const stores=node(field(currentSequence,'stores'));expect(stores.kind).toBe('array');expect(stores.entries).toHaveLength(1);
+ expect(stores.entries[0][0]).toBe('0');const store=stores.entries[0][1];
+ expect(field(field(store,'index'),'value')).toBe(0);expect(field(store,'offset')).toBe(0);
+ expect(field(field(store,'value'),'value')).toBe(99);expect(field(field(store,'guard'),'value')).toBe(true);
  const heap=node(field(graph.roots.state,'heap'));const entry=heap.entries.find((e:any)=>e[0].ref===(graph.roots.a as any).ref);
  expect(field(entry[1],'symbolicArray')).toEqual(graph.roots.current);
 });
