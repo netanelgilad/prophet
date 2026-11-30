@@ -61,8 +61,20 @@ test("native excluded BigInt Symbol exotics and oversized string controls",()=>w
 test("operand earlier unsupported bypasses conversion",()=>{const [done,s]=run('let mark=0;function operand(){mark=1;return "x".charAt;}const n=~operand();');expect(done).toMatchObject({type:"ExecutionBoundary",message:"String.prototype.charAt is not yet supported"});expect(s.value.scope.mark).toMatchObject({value:1});});
 test("ordinary prototype snapshots remain persistent",()=>{const [done,before]=run('function C(){}C.prototype.valueOf=function(){return 5;};const x=new C();');expect(done).toBe(Undefined);const [d,after]=evaluateCode('C.prototype.valueOf=function(){return -1;};const n=~x;',before);expect(d).toBe(Undefined);expect(after.value.scope.n).toMatchObject({value:0});const [e,old]=evaluateCode('const n=~x;',before);expect(e).toBe(Undefined);expect(old.value.scope.n).toMatchObject({value:-6});});
 test("other unary and effectful binary behavior remains",()=>{const [done,s]=run('function C(){}const x=new C();const valid=!false&&+"2"===2&&-2===-2&&typeof x==="object"&&void x===undefined&&x instanceof C;');expect(done).toBe(Undefined);expect(s.value.scope.valid).toMatchObject({value:true});});
-// Shared partial-host/cyclic prototype failures remain explicit legacy gaps.
-for(const category of ["partial","cycle"])test("legacy embedding "+category+" retains checkpoint",()=>{const input=ESObject({});if(category==="partial")input.unknownProperties="partial";else input.prototype=input;let error:any;try{run('let mark=1;const n=~input;',{input});}catch(e){error=e;}expect(error).toBeDefined();expect(error.message).toMatch(category==="partial"?/Unmodeled host/:/Cyclic/);expect(analysisFailureContext(error)!.value.scope.mark).toMatchObject({value:1});});
+// Partial-host lookup remains legacy; shared cycle lookup now retains a typed stop.
+for(const category of ["partial","cycle"])test("embedding "+category+" retains checkpoint",()=>{
+ const input=ESObject({});if(category==="partial")input.unknownProperties="partial";else input.prototype=input;
+ const source='let mark=1;const n=~input;';
+ if(category==="cycle"){
+  const [done,context]=run(source,{input});
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringMatching(/Cyclic/)});
+  expect(context.value.scope.mark).toMatchObject({value:1});
+ }else{
+  let error:any;try{run(source,{input});}catch(e){error=e;}
+  expect(error).toBeDefined();expect(error.message).toMatch(/Unmodeled host/);
+  expect(analysisFailureContext(error)!.value.scope.mark).toMatchObject({value:1});
+ }
+});
 
 for(const input of [ESNumber(),ESString(" ".repeat(65536)+"1"),{type:"bigint",value:"1"} as any])test("mixed coercion stop guest-throw and supported histories "+input.type,()=>{
  const console=createConsoleModel();const result=run('let trace="",caught=false,cleaned=false;const box={n:0};const x={valueOf(){trace="v";box.n=7;console.log("v");if(b)throw "G";return a?input:5;}};try{const n=~x;trace=trace+n;}catch(e){caught=e;}finally{cleaned=true;console.log("finally");}',{input,a:ESBoolean(),b:ESBoolean(),console:console.module});

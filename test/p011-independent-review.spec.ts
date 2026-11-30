@@ -136,7 +136,19 @@ test("independent reached BigInt metadata prevents fabricated Number across lite
 
 test("independent prior unsupported operand bypass and disclosed legacy embedding checkpoints",()=>{
  const[d,s]=run('let mark=0;function operand(){mark=1;return "x".charAt;}const n=~operand();');expect(d).toMatchObject({message:"String.prototype.charAt is not yet supported"});expect(s.value.scope.mark).toMatchObject({value:1});
- for(const category of ["partial","cycle"]){const input=ESObject({});if(category==="partial")input.unknownProperties="partial";else input.prototype=input;let error:any;try{run('let mark=1;const n=~input;',{input});}catch(e){error=e;}expect(error).toBeDefined();expect(error.message).toMatch(category==="partial"?/Unmodeled host/:/Cyclic/);expect(analysisFailureContext(error)!.value.scope.mark).toMatchObject({value:1});}
+ for(const category of ["partial","cycle"]){
+  const input=ESObject({});if(category==="partial")input.unknownProperties="partial";else input.prototype=input;
+  const source='let mark=1;const n=~input;';
+  if(category==="cycle"){
+   const [done,context]=run(source,{input});
+   expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringMatching(/Cyclic/)});
+   expect(context.value.scope.mark).toMatchObject({value:1});
+  }else{
+   let error:any;try{run(source,{input});}catch(e){error=e;}
+   expect(error).toBeDefined();expect(error.message).toMatch(/Unmodeled host/);
+   expect(analysisFailureContext(error)!.value.scope.mark).toMatchObject({value:1});
+  }
+ }
 });
 
 test("independent unmarked noncomputed BigInt keys cannot supply fabricated Number operands",()=>{

@@ -81,3 +81,30 @@ All69 selected whole upstream files were attempted in138 variants;25 files/50
 variants pass and activate. The44 residual files/88 variants remain blocked.
 Generic runner unfinished results are retained as unresolved frontiers, not guessed
 specific semantic diagnoses. Final independent review/full suite/CI remain gates.
+
+## Final independent acceptance
+
+Independent25-suite validation passed1895 tests with46 historical skips and
+typecheck; all47 source/spec/dependency/provenance/cache hashes stayed unchanged.
+Ninety-two review cases comprise65 baseline-red cases and27 later holdouts.
+The four branch-allocation/default correction controls first ran after root fixes;
+they are successful independent observations, not falsely claimed independent red.
+A validator spy confirms admission guards precede backend invocation and unexpected
+backend errors are not guest SyntaxErrors. First-class prototype/constructor
+mutation, native grammar/order, typed unknown/cycle/depth and snapshot controls pass.
+Original recursive/loop minimum proofs took2172ms/2164ms in a separate17-test run.
+Root accepts the scoped runtime sourcebacf7ad; full regression, audits and exact
+CI head remain publication gates. Full original package dispatch remains OPEN.
+
+## Full-suite historical expectation correction
+
+Initial full run failed3 tests across3 suites (244 suites/7017 tests passed;46 skips).
+Two prior bitwise-review cases expected a legacy thrown host Error for a symbol
+prototype cycle. The shared lookup now returns the intended typed unsupported leaf.
+Root preserved the exact interpreted source and mark=1 checkpoint, asserting the
+new boundary kind/message and retained state; partial-host legacy controls remain.
+The P007 native corpus helper hard-coded15 selected RegExp files, while P058 adds24
+constructor files to that selection. It now requires all original15 remain present
+and executes all39 complete files/78 variants against pinned Node. This expands
+native validation rather than dropping the original assertion domain. No production
+code was changed for these corrections; renewed independent/full validation follows.

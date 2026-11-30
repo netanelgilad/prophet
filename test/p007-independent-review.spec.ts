@@ -156,15 +156,32 @@ resourceCases.forEach(([label, source, input, boundary]) => test('independent ca
   expect(getProperties(r, after).lastIndex).toMatchObject({ value: 31 });
 }));
 
-test("all fifteen newly activated whole Test262 files also pass pinned Node", () => {
+test("all activated RegExp whole Test262 files retain original corpus and pass pinned Node", () => {
   const selection = readFileSync(join(__dirname, "test262.spec.ts"), "utf8");
   const expression = /"(built-ins\/RegExp\/[^"\n]+\.js)"/g;
   let match: RegExpExecArray | null;
   const sources: Array<[string, string]> = [];
   while ((match = expression.exec(selection))) sources.push([match[1], readFileSync(join(test262Root, 'test', match[1]), 'utf8')]);
-  expect(sources).toHaveLength(15);
+  const originalFiles = [
+  "built-ins/RegExp/regexp-class-chars.js",
+  "built-ins/RegExp/S15.10.2.3_A1_T5.js",
+  "built-ins/RegExp/S15.10.2.7_A1_T9.js",
+  "built-ins/RegExp/S15.10.2.7_A6_T2.js",
+  "built-ins/RegExp/S15.10.2.7_A2_T4.js",
+  "built-ins/RegExp/S15.10.2.7_A3_T3.js",
+  "built-ins/RegExp/S15.10.2.7_A4_T8.js",
+  "built-ins/RegExp/S15.10.2.7_A5_T3.js",
+  "built-ins/RegExp/S15.10.2.6_A1_T1.js",
+  "built-ins/RegExp/S15.10.2.6_A2_T7.js",
+  "built-ins/RegExp/S15.10.2.13_A1_T1.js",
+  "built-ins/RegExp/S15.10.2.13_A2_T6.js",
+  "built-ins/RegExp/S15.10.2.8_A3_T3.js",
+  "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T7.js",
+  "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T8.js"
+];
+  expect(sources.map(([name])=>name)).toEqual(expect.arrayContaining(originalFiles));
   const harness = ['sta.js', 'assert.js'].map(file => readFileSync(join(test262Root, 'harness', file), 'utf8'));
-  expect(native(String.raw`const vm = require("vm"); let count = 0; for (const [name, text] of input.sources) for (const strict of [false, true]) { const context = vm.createContext({}); for (const h of input.harness) vm.runInContext(h, context, {timeout: 1000}); vm.runInContext((strict ? '"use strict";\n' : '') + text, context, {filename: name, timeout: 1000}); count++; } process.stdout.write(JSON.stringify(count));`, { sources, harness })).toBe(30);
+  expect(native(String.raw`const vm = require("vm"); let count = 0; for (const [name, text] of input.sources) for (const strict of [false, true]) { const context = vm.createContext({}); for (const h of input.harness) vm.runInContext(h, context, {timeout: 1000}); vm.runInContext((strict ? '"use strict";\n' : '') + text, context, {filename: name, timeout: 1000}); count++; } process.stdout.write(JSON.stringify(count));`, { sources, harness })).toBe(sources.length * 2);
 });
 
 // Added after observing the worker's later spec-only 4b36d385 commit while
