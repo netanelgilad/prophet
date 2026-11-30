@@ -48,3 +48,25 @@ Implementation frozen after4 suites/1104 tests and types passed. Reviewer40-case
 suite passed; final independent affected/types evidence and root full-suite/audits
 precede publication. Broader symbolic length changes/store-aware induction and
 custom-ignore RegExp construction remain roadmap work.
+
+## Final independent acceptance
+
+Frozen source383a3c9 passed12 affected suites /1414 tests /46 historical skips and
+typecheck;19 before/after hashes unchanged. Forty reviewer cases include the seven
+root-requested conversion additions. Evidence: independent-review.json. Independent
+baseline red was captured after an initial candidate green under coordinated exact
+source substitution; it is not claimed as the implementation's original spec-first
+red. Original ten-symbol minimum proofs took2126ms and2092ms in the affected run.
+Decision: accept bounded four-form normalization and both cached Unicode scenarios;
+root full-suite/audits and exact-head CI remain publication gates.
+
+## Final root validation
+
+Source383a3c9 passed238 suites /6566 tests /46 historical skips in276.249 Jest
+seconds; typecheck0. All src/test/tools/provenance hashes stayed unchanged.
+All four documented scans and the complete historical skip inventory were rerun;
+evidence.json binds exact commands, logs, hashes and final counts. Active Test262
+is538 files/1067 variants with43 parse-negative files/85 variants and no added
+skips. Broad gap IDs stay open with new guards, expansion limits and retained
+conversion/unknown/resource assumptions reconciled in implementation-gaps.md.
+Evidence-only publication candidate follows; both required CI checks must pass.

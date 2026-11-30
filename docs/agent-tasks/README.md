@@ -10,7 +10,9 @@ has run. Review depth changes require a recorded decision, not a growing test co
 [P055](P055-unicode-normalization/task.md) implements pinned Unicode17 four-form
 normalization and completes the original cached Unicode request plus decomposed
 filename control. Spec-first implementation and independent corpus/scalar checks
-pass; final semantic review, full regression validation and publication pending.
+pass. Frozen source383a3c9 passed238 suites/6566 tests and typecheck,46 historical
+skips unchanged; final independent12-suite review passed1414 tests. Exact-candidate
+CI and publication follow evidence commit.
 P054's cached target is satisfied by this scoped increment, not by weakening its
 input domain or treating the old frontier assertion as completion.
 
@@ -21,7 +23,8 @@ pinned Unicode17 data, including contextual sigma and expansions. Independent re
 scalar and lone surrogate compared to pinned Node. Development-mode Unicode
 dispatch completes. Cached setup remains PARTIAL at normalization on the original
 domain; its completion requirement stays open. Frozen correction a1562a4 passed236 suites/6485 tests and typecheck;46 historical
-skips unchanged. Exact-candidate CI/publication follows evidence commit.
+skips unchanged. Published83ce7ec after exact-candidate CI46483891650 passed both checks;
+remote readback and all19 owner-file hashes verified.
 
 ## Persistent symbolic-index stores — P053
 

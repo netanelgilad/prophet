@@ -1,0 +1,196 @@
+{
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p055-unicode-normalization/prophet",
+  "base": "83ce7ec11a156cf589e1ed3deae870bc31429bd6",
+  "before": {
+    "src/string/normalize.ts": "298df47820ea70187fea80c321b747d9e4e30df0c839fac05fe91f2b44508200",
+    "src/string/unicode-normalization.ts": "f0735c6299cfb8d2ecc9333f43ee8aba9763048b3b90b4f8273f945eb496cc96",
+    "src/string/unicode-normalization-data.ts": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7",
+    "tools/generate-unicode-normalization.js": "6f3a23f9c4b126802ec044114c07cc7ecfc69d251f36f9e9b59cf89ed70f55a3",
+    "docs/unicode-normalization/sources.json": "d1b62f12103f9786feec1527e09dc6ec8f68a1c924d2ed0f284d0871d6ac5e71",
+    "docs/unicode-normalization/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "test/fixtures/unicode-17.0.0/NormalizationTest.txt": "5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db",
+    "test/unicode-normalization.spec.ts": "94999372b33b73ba270296c739dad428003ebe00888c8a2a0975ddc8f6f8dda4",
+    "test/unicode-normalization-review.spec.ts": "24a3a1a835e6d350bc96674b3fd75c5143419c484fac15d911c05d9001a16cc5",
+    "test/string-normalize.spec.ts": "1295b578f3854cce9a7b51903485d8d2a1ba9362857c5c65d97084d2e327302d",
+    "test/sirv-decode-uri.spec.ts": "16887e29cb724b7767541e3b1d9817566674ec28e7e318d85df0ec139afe95ea",
+    "test/sirv-dev.spec.ts": "f2b039210062571403caa7899f88925b5ea02f39d2f733733107093abfcd871e",
+    "test/sirv-map.spec.ts": "0189a3ca149521c285067644bf81a873be3de69b92730c84eb620d45dd7eb113",
+    "test/sirv-brotli.spec.ts": "a69c03d3e891e7b74bd865e72a51030acc083c292a66f462bb2c6da147c1b5e9",
+    "test/test262.spec.ts": "37735b745c9541a8354893e64b9f54074177617d9573d32feb1d7fcf058342dd",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/unicode-lowercase-review.spec.ts": "03ea7c4d14e54c3873c8c0782c2937b3b830ea7e9c14eee259d0abd3371597a3",
+    "test/string-lowercase.spec.ts": "bbd3d3af1b5f8d257fef203d1018ba65baee84a0752d799d9e2fc07fe5d2902c"
+  },
+  "after": {
+    "src/string/normalize.ts": "298df47820ea70187fea80c321b747d9e4e30df0c839fac05fe91f2b44508200",
+    "src/string/unicode-normalization.ts": "f0735c6299cfb8d2ecc9333f43ee8aba9763048b3b90b4f8273f945eb496cc96",
+    "src/string/unicode-normalization-data.ts": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7",
+    "tools/generate-unicode-normalization.js": "6f3a23f9c4b126802ec044114c07cc7ecfc69d251f36f9e9b59cf89ed70f55a3",
+    "docs/unicode-normalization/sources.json": "d1b62f12103f9786feec1527e09dc6ec8f68a1c924d2ed0f284d0871d6ac5e71",
+    "docs/unicode-normalization/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "test/fixtures/unicode-17.0.0/NormalizationTest.txt": "5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db",
+    "test/unicode-normalization.spec.ts": "94999372b33b73ba270296c739dad428003ebe00888c8a2a0975ddc8f6f8dda4",
+    "test/unicode-normalization-review.spec.ts": "24a3a1a835e6d350bc96674b3fd75c5143419c484fac15d911c05d9001a16cc5",
+    "test/string-normalize.spec.ts": "1295b578f3854cce9a7b51903485d8d2a1ba9362857c5c65d97084d2e327302d",
+    "test/sirv-decode-uri.spec.ts": "16887e29cb724b7767541e3b1d9817566674ec28e7e318d85df0ec139afe95ea",
+    "test/sirv-dev.spec.ts": "f2b039210062571403caa7899f88925b5ea02f39d2f733733107093abfcd871e",
+    "test/sirv-map.spec.ts": "0189a3ca149521c285067644bf81a873be3de69b92730c84eb620d45dd7eb113",
+    "test/sirv-brotli.spec.ts": "a69c03d3e891e7b74bd865e72a51030acc083c292a66f462bb2c6da147c1b5e9",
+    "test/test262.spec.ts": "37735b745c9541a8354893e64b9f54074177617d9573d32feb1d7fcf058342dd",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/unicode-lowercase-review.spec.ts": "03ea7c4d14e54c3873c8c0782c2937b3b830ea7e9c14eee259d0abd3371597a3",
+    "test/string-lowercase.spec.ts": "bbd3d3af1b5f8d257fef203d1018ba65baee84a0752d799d9e2fc07fe5d2902c"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "name": "affected",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/unicode-normalization.spec.ts",
+        "test/unicode-normalization-review.spec.ts",
+        "test/string-normalize.spec.ts",
+        "test/sirv-decode-uri.spec.ts",
+        "test/sirv-dev.spec.ts",
+        "test/sirv-map.spec.ts",
+        "test/sirv-brotli.spec.ts",
+        "test/test262.spec.ts",
+        "test/min.spec.ts",
+        "test/loop-min.spec.ts",
+        "test/unicode-lowercase-review.spec.ts",
+        "test/string-lowercase.spec.ts",
+        "--verbose"
+      ],
+      "exit": 0,
+      "seconds": 39.091,
+      "log": "/tmp/p055-independent-affected.log",
+      "sha256": "1bbe546fa9905e2963f088657aa8a29be8e0ae5a4fc951db5b0cbe4ab748773f"
+    },
+    {
+      "name": "types",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "seconds": 1.968,
+      "log": "/tmp/p055-independent-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "NODE_OPTIONS": "",
+    "NODE_PATH": ""
+  },
+  "generation": {
+    "checked": [
+      "UnicodeData.txt",
+      "DerivedNormalizationProps.txt",
+      "CompositionExclusions.txt",
+      "NormalizationTest.txt",
+      "LICENSE.txt"
+    ],
+    "manifestSha256": "d1b62f12103f9786feec1527e09dc6ec8f68a1c924d2ed0f284d0871d6ac5e71",
+    "licenseSha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "generatorSha256": "6f3a23f9c4b126802ec044114c07cc7ecfc69d251f36f9e9b59cf89ed70f55a3",
+    "tableSha256": "e3c611e4b9af4cd67806d7acf48e0165d0841f28d682a1cda816d1601ffc59f7",
+    "regeneration": {
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        "tools/generate-unicode-normalization.js",
+        "/tmp/prophet-p055/unicode-17.0.0",
+        "/tmp/p055-review-regenerated.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/p055-review-regenerate.log",
+      "logSha256": "fd1b396e1319e378ab00331ce828519ce59a45154d4f6abeb358470037696c34",
+      "byteIdentical": true
+    },
+    "corruption": {
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        "tools/generate-unicode-normalization.js",
+        "/tmp/p055-review-tampered-u4j5omel",
+        "/tmp/p055-review-tampered-u4j5omel/unexpected.ts"
+      ],
+      "exit": 1,
+      "log": "/tmp/p055-review-tamper.log",
+      "logSha256": "a6917a7709fb8c43816ba9d495f833bb5d55284885bd38ea61d8f16046b1797b",
+      "sameSizeUnicodeDataMutation": true,
+      "noOutputCreated": true
+    }
+  },
+  "acceptance": {
+    "verdict": "Accepted for P055 four-form Unicode normalization and the declared unchanged cached/dev sirv scenarios; no semantic blockers found. Full Unicode string-space or all Node/application-path coverage is not claimed.",
+    "affectedSuites": 12,
+    "passedTests": 1414,
+    "historicalSkippedTests": 46,
+    "reviewTests": 40,
+    "corpus": {
+      "rows": 20034,
+      "identities": 400680,
+      "forms": [
+        "NFC",
+        "NFD",
+        "NFKC",
+        "NFKD"
+      ],
+      "allRowsThroughActualVM": true,
+      "batchSeparator": "NUL: inert class-zero starter, no cross-row interaction",
+      "maximumBatchInputUnits": 60000,
+      "nativeIndependentAllIdentities": true
+    },
+    "scalarControls": {
+      "scalarCount": 1112064,
+      "scalarFormChecks": 4448256,
+      "allScalarsThroughActualVM": true,
+      "maximumBatchInputUnits": 49152,
+      "nativeIndependentHashPerForm": true,
+      "loneSurrogatesPerForm": 2048
+    },
+    "inputMaxUTF16": 65536,
+    "canonicalInclusiveExpansionUTF16": 262144,
+    "compatibilityInclusiveExpansionUTF16": 1179648,
+    "sourceReview": [
+      "Receiver nullish guard and receiver conversion precede form lookup/conversion, undefined selects NFC, invalid concrete form throws guest RangeError before text boundary or input budget.",
+      "Finite choices preserve correlation and reached effects. Ordinary methods execute in VM; exotic hooks/arrays/functions and open text/forms remain explicit unsupported boundaries. Root-requested form-side guards have native controls and exact trace assertions.",
+      "Immutable sorted pinned tables and binary search; recursive flattened decomposition with cycle/closure checks; complete Full_Composition_Exclusion derivation and pair uniqueness checked in generator.",
+      "UTF16 decoder preserves isolated surrogates; algorithmic Hangul correct bounds and class-zero composition; stable bottom-up mergesort only for nonstarter runs; composition respects blocking and output overwrite order.",
+      "Expanded count and UTF16 budget checked before bounded typed-array allocation; scratch arrays bounded by expanded count; final output measured before bounded chunk construction. These are analysis bounds, not Node allocation-failure semantics.",
+      "Same original cached \u00e9.txt and /%c3%a9.txt scenario now completes; decomposed filename caches under composed /\u00e9.txt while original path remains in createReadStream and stream state. Listen/request/stream/response completion checked. Native oracle uses real files and Writable adapter, no transport claim.",
+      "Seven complete Test262 files activated (14 variants); six remaining whole candidates audited as unsupported symbol construction, coerced-array form, or propertyHelper include."
+    ],
+    "remainingGaps": [
+      "Open symbolic/legacy chunk text and forms",
+      "Array/function conversion and nonnull Symbol.toPrimitive hooks",
+      "General Symbol construction and propertyHelper Test262 harness",
+      "Global VM/coercion limits and host-resource assumptions",
+      "Unbounded all-application event histories and larger package coverage"
+    ]
+  },
+  "redEvidence": {
+    "log": "/tmp/p055-review-red.log",
+    "logSha256": "7096d23a26166b6766d5ba5f9f8e89819eef980fc42f4e1872ae1bbf64d5be94",
+    "exit": 1,
+    "failed": 32,
+    "passed": 1,
+    "baselineNormalizeSha256": "8bbfb8be63b3e38718a3e540f7302da63de861c68609a0e4361a3557ffd43b38",
+    "specSha256AtRed": "21c977ba6afe80b48e4546a9c5c436457f7f0e79695646ef442e05f3a14672b8",
+    "scope": "Coordinated temporary baseline normalize installed by implementer; exact candidate restored afterward. Initial candidate run predates this red, and final seven requested guard holdouts were added later. The primary implementation had its own earlier spec-first red."
+  },
+  "harnessCorrection": "Supplemental seven-test first run failed to resolve reviewer ESNumber import; corrected import to ../src/types only, no production change.",
+  "minimumEvidence": [
+    "\u2713 ten symbolic random elements prove the requested false result without host sampling (2126ms)",
+    "\u2713 the loop minimum is no greater than every member, including through an alias (5360ms)",
+    "\u2713 a deliberately wrong reducer cannot borrow the minimum proof (4586ms)",
+    "\u2713 recursive min proves the ten-symbol program without sampling random numbers (2092ms)",
+    "\u2713 the minimum is no greater than every member, including through an alias (5267ms)"
+  ]
+}
