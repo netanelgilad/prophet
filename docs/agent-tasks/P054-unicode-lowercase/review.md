@@ -76,3 +76,19 @@ asserted correlated completed values and final mutation count in P009, and actua
 mrmime results for every original P012 filename. No production source changed.
 Both migrated suites passed57 tests. The failed full run remains hashed evidence;
 independent migration review and a new full run bind the corrected source.
+
+Independent correction acceptance at a1562a4 passed both suites /57 tests with
+six source/spec hashes unchanged; production matches the earlier review. See
+migration-review.json. Root's correction is disclosed, not a hidden holdout.
+
+## Final root validation
+
+Frozen correction a1562a4 passed236 suites /6485 tests,46 historical skips,
+in231.928 Jest seconds; typecheck0. Full src/test hashes stayed unchanged. Four
+scans produced928 guards,22 assertions,1 skip marker and3134 boundary matches.
+The complete Test262 inventory is531 files/1053 variants,43 parse-negative files/
+85 variants,46 historical skips unchanged. Removal of the old non-ASCII guard
+is reconciled with new bounded helper input/output guards under STRING-001/002/003;
+all exotic/open conversion and global resource residuals remain documented.
+Source, generator, provenance and independent-review hash checks passed.
+Evidence-only commit follows; both required CI jobs must pass on that exact head.

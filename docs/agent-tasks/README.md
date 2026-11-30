@@ -11,7 +11,8 @@ has run. Review depth changes require a recorded decision, not a growing test co
 pinned Unicode17 data, including contextual sigma and expansions. Independent review passed12 suites/1403 tests and typecheck, with every Unicode
 scalar and lone surrogate compared to pinned Node. Development-mode Unicode
 dispatch completes. Cached setup remains PARTIAL at normalization on the original
-domain; its completion requirement stays open. Root full-suite/publication pending.
+domain; its completion requirement stays open. Frozen correction a1562a4 passed236 suites/6485 tests and typecheck;46 historical
+skips unchanged. Exact-candidate CI/publication follows evidence commit.
 
 ## Persistent symbolic-index stores — P053
 

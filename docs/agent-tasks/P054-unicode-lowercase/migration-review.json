@@ -1,0 +1,40 @@
+{
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p054-unicode-lowercase/prophet",
+  "head": "a1562a4309e834e1c5a8ad9bd41d2c100e1357c3",
+  "command": [
+    "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    ".yarn/releases/yarn-3.1.1.cjs",
+    "test",
+    "--runInBand",
+    "test/p009-independent-review.spec.ts",
+    "test/p012-independent-review.spec.ts",
+    "--verbose"
+  ],
+  "exit": 0,
+  "seconds": 10.571062083006836,
+  "log": "/tmp/p054-migration-review.log",
+  "logSha256": "7bf29ab03e3438ebee204743edd3d24b53672aeb290a2dc9eb9f47dff4138ea0",
+  "before": {
+    "src/string/toLowerCase.ts": "36d8d66dd8572511acf22daff38075d6faf9f25775a3ec36ef69b567f6ade079",
+    "src/string/unicode-lowercase.ts": "e3612e5764552278582ee3a979b4e3af587e521d45cdcad11a4fdeca9117d62b",
+    "src/string/unicode-lowercase-data.ts": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc",
+    "tools/generate-unicode-lowercase.js": "6e1ed44808fe9467d9011e08133fc6da015c5eb5c7c648951b9a10455e2ddb27",
+    "test/p009-independent-review.spec.ts": "9a8200dca0b0f781ddea6230f04a2d64123ea19b8e5a47ab160c6de93f3872cf",
+    "test/p012-independent-review.spec.ts": "6d6867a9737990ec9af7b2dd7a1b7d474e01df115f8bea731564847693da3d29"
+  },
+  "after": {
+    "src/string/toLowerCase.ts": "36d8d66dd8572511acf22daff38075d6faf9f25775a3ec36ef69b567f6ade079",
+    "src/string/unicode-lowercase.ts": "e3612e5764552278582ee3a979b4e3af587e521d45cdcad11a4fdeca9117d62b",
+    "src/string/unicode-lowercase-data.ts": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc",
+    "tools/generate-unicode-lowercase.js": "6e1ed44808fe9467d9011e08133fc6da015c5eb5c7c648951b9a10455e2ddb27",
+    "test/p009-independent-review.spec.ts": "9a8200dca0b0f781ddea6230f04a2d64123ea19b8e5a47ab160c6de93f3872cf",
+    "test/p012-independent-review.spec.ts": "6d6867a9737990ec9af7b2dd7a1b7d474e01df115f8bea731564847693da3d29"
+  },
+  "unchanged": true,
+  "acceptance": "Accepted when exit 0 and unchanged hashes: only historical Unicode rejection expectations migrated on unchanged receiver names, sizes, branches and mrmime source; pinned native expectations retained; oversized inputs still budget-stop and conversion counts retained. No production change.",
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "NODE_OPTIONS": "",
+    "NODE_PATH": ""
+  }
+}
