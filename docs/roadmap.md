@@ -792,10 +792,12 @@ reached path. Continue generic VM support; security CLI remains deferred.
 
 P046 adds shared bounded decodeURI and typed intrinsic tag-traversal boundaries.
 Unchanged sirv now resolves encoded ASCII filenames and preserves reserved or
-caught malformed paths. Decoded Unicode filenames reach mrmime's ASCII-only
-String.toLowerCase boundary, retained beside completed cases. Next: bounded
-Unicode default lowercase from pinned Unicode data, with contextual sigma,
-expansions, surrogate preservation and independent native/table validation.
+caught malformed paths. P054 removes the reached lowercase boundary using pinned
+Unicode17 default mappings, contextual sigma, expansions and surrogate preservation.
+Development-mode Unicode dispatch now completes. Cached setup advances to
+`name.normalize()` at unchanged sirv build.js:163 and remains incomplete on its
+original input domain. Next: shared Unicode normalization with independent native
+and upstream validation; the cached completion requirement stays open.
 RegExp construction for custom ignores remains another demonstrated path.
 
 P047 follows the user's three approved adversarial proof examples. Conditional

@@ -140,12 +140,15 @@ reserved slash escapes retain their spelling, percent escapes decode once, and
 malformed escapes are caught while preserving the original pathname. Successful
 streams are declared, with text-safe bytes and no network transport claim.
 
-Unicode filenames remain a separate stopped path: cached factory initialization
-hits ASCII-only String.toLowerCase; development mode successfully decodes the
-pathname and later reaches that same limitation inside mrmime. The specs preserve
-the decoded activation state and absence of a started stream. Native success does
-not turn this unfinished VM path into a proof. Broader Unicode casing is the next
-demonstrated package blocker, alongside custom-ignore RegExp construction.
+P054 replaces the lowercase stop with Unicode17 default conversion on the same
+inputs. Development-mode `/%c3%a9.txt` now completes with the native200 body and
+headers, normal request/stream/response completions, and decoded `/é.txt` state.
+Cached initialization passes mrmime (`tmp="é.txt"`, `idx=2`, text/plain MIME),
+then stops at unchanged build.js:163 `name.normalize()`. Its original cached
+completion requirement remains OPEN: pinned native200 is not a completed VM path.
+The spec retains the exact filesystem call order and absence of a started stream.
+Shared Unicode normalization is the next demonstrated blocker; custom-ignore
+RegExp construction remains separate.
 
 ## Incremental acceptance
 

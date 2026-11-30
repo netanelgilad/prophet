@@ -1,4 +1,6 @@
-# Bounded ASCII lowercase
+# Unicode default lowercase
+
+## Historical P009 checkpoint
 
 Independent Astra/high accepts corrected P009 source c52c3f4. [Publication review](../agent-tasks/P009-ascii-lowercase/publication-review.md) records the stale checkpoint and evidence-label corrections; exact-head publication gates are tracked in the draft PR/Atlas.
 [Evidence](../agent-tasks/P009-ascii-lowercase/evidence.json) binds exact frozen
@@ -44,3 +46,26 @@ and every other guard while asserting actual supported lowercase behavior.
 No production change was needed; a second checkpoint/full run was required and
 both source-bound logs remain in evidence. Do not call the first run green or
 attribute this self-correction to independent review.
+
+## P054 current contract
+
+Unicode17 tables now replace the historical ASCII-only rule. Never infer that
+identity lowercase means a character is safe to skip: contextual sigma uses
+original-input Cased and Case_Ignorable properties, and ignorable wins when both
+apply. Two direction passes make long combining runs linear. Full mapping can
+expand one UTF-16 unit to two; size output before allocating it. Preserve lone
+surrogates and conversion effects. The algorithm remains bounded concrete/finite
+choice execution, not general open-string inference.
+
+[Data provenance and generator](../unicode-lowercase/README.md),
+[contract](../symbolic-strings.md#unicode-default-stringprototypetolowercase-p054),
+[review](../agent-tasks/P054-unicode-lowercase/review.md) and executable specs bind
+these facts. Independent verification compares every scalar and lone surrogate to
+pinned Node and regenerates tables byte-identically. A same-length source
+corruption must fail SHA verification before output. Incorrect native expectations
+are harness defects, not evidence of a VM defect. Compact failed-completion
+assertions avoid Jest exhausting memory while rendering an enormous graph.
+
+Unchanged sirv development Unicode requests complete. Cached setup only advances
+to normalize at build.js:163; preserve its original desired-completion red and
+native200 control. A passing frontier observation does not satisfy that target.

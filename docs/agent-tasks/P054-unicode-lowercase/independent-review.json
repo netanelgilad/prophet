@@ -1,0 +1,188 @@
+{
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p054-unicode-lowercase/prophet",
+  "base": "4ec3987ed3ba2fd5d47e4bc9c3f83b58746d72f5",
+  "before": {
+    "src/string/toLowerCase.ts": "36d8d66dd8572511acf22daff38075d6faf9f25775a3ec36ef69b567f6ade079",
+    "src/string/unicode-lowercase.ts": "e3612e5764552278582ee3a979b4e3af587e521d45cdcad11a4fdeca9117d62b",
+    "src/string/unicode-lowercase-data.ts": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc",
+    "tools/generate-unicode-lowercase.js": "6e1ed44808fe9467d9011e08133fc6da015c5eb5c7c648951b9a10455e2ddb27",
+    "docs/unicode-lowercase/sources.json": "4451686373e2818b1603ead8aa69b2b399c96cbd571c46fef232cbdce83468cb",
+    "docs/unicode-lowercase/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "test/unicode-lowercase.spec.ts": "1d7e2364ce2811431a0ffdb9d14dd330c773ac5f4a850670e4f8c39747c1b33f",
+    "test/unicode-lowercase-review.spec.ts": "03ea7c4d14e54c3873c8c0782c2937b3b830ea7e9c14eee259d0abd3371597a3",
+    "test/string-lowercase.spec.ts": "bbd3d3af1b5f8d257fef203d1018ba65baee84a0752d799d9e2fc07fe5d2902c",
+    "test/sirv-decode-uri.spec.ts": "89a8e02d9a266e2fb00754cc7bc206643c3c326fb502990c8a52d4eab59818cf",
+    "test/sirv-dev.spec.ts": "f2b039210062571403caa7899f88925b5ea02f39d2f733733107093abfcd871e",
+    "test/sirv-map.spec.ts": "0189a3ca149521c285067644bf81a873be3de69b92730c84eb620d45dd7eb113",
+    "test/sirv-brotli.spec.ts": "a69c03d3e891e7b74bd865e72a51030acc083c292a66f462bb2c6da147c1b5e9",
+    "test/test262.spec.ts": "b694bc8a5ffcc28098f6795a3aef3427fef582a7799b4e5d387188bee09a7179",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/string-normalize.spec.ts": "f4e99ed2f983379496f7cbac1fc9285660b9d7699ca09b4ba73cb48ce7980a51",
+    "test/decode-uri.spec.ts": "b5a16becc05ccf98cc25ca848b6f0c06bb6e07333bbf7615a7713bc2af6a3e2d"
+  },
+  "after": {
+    "src/string/toLowerCase.ts": "36d8d66dd8572511acf22daff38075d6faf9f25775a3ec36ef69b567f6ade079",
+    "src/string/unicode-lowercase.ts": "e3612e5764552278582ee3a979b4e3af587e521d45cdcad11a4fdeca9117d62b",
+    "src/string/unicode-lowercase-data.ts": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc",
+    "tools/generate-unicode-lowercase.js": "6e1ed44808fe9467d9011e08133fc6da015c5eb5c7c648951b9a10455e2ddb27",
+    "docs/unicode-lowercase/sources.json": "4451686373e2818b1603ead8aa69b2b399c96cbd571c46fef232cbdce83468cb",
+    "docs/unicode-lowercase/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "test/unicode-lowercase.spec.ts": "1d7e2364ce2811431a0ffdb9d14dd330c773ac5f4a850670e4f8c39747c1b33f",
+    "test/unicode-lowercase-review.spec.ts": "03ea7c4d14e54c3873c8c0782c2937b3b830ea7e9c14eee259d0abd3371597a3",
+    "test/string-lowercase.spec.ts": "bbd3d3af1b5f8d257fef203d1018ba65baee84a0752d799d9e2fc07fe5d2902c",
+    "test/sirv-decode-uri.spec.ts": "89a8e02d9a266e2fb00754cc7bc206643c3c326fb502990c8a52d4eab59818cf",
+    "test/sirv-dev.spec.ts": "f2b039210062571403caa7899f88925b5ea02f39d2f733733107093abfcd871e",
+    "test/sirv-map.spec.ts": "0189a3ca149521c285067644bf81a873be3de69b92730c84eb620d45dd7eb113",
+    "test/sirv-brotli.spec.ts": "a69c03d3e891e7b74bd865e72a51030acc083c292a66f462bb2c6da147c1b5e9",
+    "test/test262.spec.ts": "b694bc8a5ffcc28098f6795a3aef3427fef582a7799b4e5d387188bee09a7179",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/string-normalize.spec.ts": "f4e99ed2f983379496f7cbac1fc9285660b9d7699ca09b4ba73cb48ce7980a51",
+    "test/decode-uri.spec.ts": "b5a16becc05ccf98cc25ca848b6f0c06bb6e07333bbf7615a7713bc2af6a3e2d"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "name": "affected",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/unicode-lowercase.spec.ts",
+        "test/unicode-lowercase-review.spec.ts",
+        "test/string-lowercase.spec.ts",
+        "test/sirv-decode-uri.spec.ts",
+        "test/sirv-dev.spec.ts",
+        "test/sirv-map.spec.ts",
+        "test/sirv-brotli.spec.ts",
+        "test/test262.spec.ts",
+        "test/min.spec.ts",
+        "test/loop-min.spec.ts",
+        "test/string-normalize.spec.ts",
+        "test/decode-uri.spec.ts",
+        "--verbose"
+      ],
+      "exit": 0,
+      "seconds": 35.471,
+      "log": "/tmp/p054-independent-affected.log",
+      "sha256": "30cb9c521e76de90fe3824182378f0bb70b43736d94dcc140966ec09a4062e97"
+    },
+    {
+      "name": "types",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "seconds": 2.074,
+      "log": "/tmp/p054-independent-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "NODE_OPTIONS": "",
+    "NODE_PATH": ""
+  },
+  "generation": {
+    "sourceManifest": {
+      "UnicodeData.txt": {
+        "url": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
+        "bytes": 2198209,
+        "sha256": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c"
+      },
+      "SpecialCasing.txt": {
+        "url": "https://www.unicode.org/Public/17.0.0/ucd/SpecialCasing.txt",
+        "bytes": 17049,
+        "sha256": "efc25faf19de21b92c1194c111c932e03d2a5eaf18194e33f1156e96de4c9588"
+      },
+      "DerivedCoreProperties.txt": {
+        "url": "https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt",
+        "bytes": 1134783,
+        "sha256": "24c7fed1195c482faaefd5c1e7eb821c5ee1fb6de07ecdbaa64b56a99da22c08"
+      },
+      "LICENSE.txt": {
+        "url": "https://www.unicode.org/license.txt",
+        "bytes": 1995,
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+      }
+    },
+    "licenseMatches": true,
+    "results": [
+      {
+        "command": [
+          "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+          "tools/generate-unicode-lowercase.js",
+          "/tmp/prophet-p054/unicode-17.0.0",
+          "/tmp/p054-review-regenerated.ts"
+        ],
+        "exit": 0,
+        "seconds": 0.247025917,
+        "log": "/tmp/p054-review-regenerate.log",
+        "sha256": "fe75213e2d4d88d6600f477a4c4f984456d38df75026e40abb97a85203bc0a63",
+        "tableSHA256": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc"
+      },
+      {
+        "command": [
+          "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+          "tools/generate-unicode-lowercase.js",
+          "/var/folders/cb/v29mv24j4xj4z3_gh127lyhr0000gn/T/p054-review-tampered-blruw4kw",
+          "/var/folders/cb/v29mv24j4xj4z3_gh127lyhr0000gn/T/p054-review-tampered-blruw4kw/unexpected.ts"
+        ],
+        "exit": 1,
+        "seconds": 0.032429666999999995,
+        "log": "/tmp/p054-review-tamper.log",
+        "sha256": "3b0a44b42c0a5d4d22f73e6b5c2ff30d1be83ff93ce8ceb1ed885faa42471722",
+        "expectedFailure": "same-byte-length modified UnicodeData SHA256 rejected before output"
+      }
+    ]
+  },
+  "approval": "Approved full Unicode-default lowercase implementation and completed development-mode sirv scenario. Cached Unicode setup/dispatch remains unimplemented after reaching the separate NFC boundary; this is not approval of complete P054 cached-target acceptance. Root retains full-suite and publication.",
+  "counts": {
+    "suites": 12,
+    "passed": 1403,
+    "historicalSkips": 46,
+    "reviewCases": 28,
+    "allScalarComparisons": 1112064,
+    "loneSurrogateUnits": 2048
+  },
+  "performance": {
+    "jestSeconds": 34.372,
+    "minimumObservations": [
+      "  \u2713 ten symbolic random elements prove the requested false result without host sampling (2133ms)"
+    ]
+  },
+  "upstreamObservedCases": [
+    "    \u2713 built-ins/String/prototype/toLowerCase/Final_Sigma_U180E.js (sloppy) (3ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/Final_Sigma_U180E.js (strict) (1ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/special_casing.js (sloppy) (9ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/special_casing.js (strict) (8ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/special_casing_conditional.js (sloppy) (1ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/special_casing_conditional.js (strict) (2ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/supplementary_plane.js (sloppy) (3ms)",
+    "    \u2713 built-ins/String/prototype/toLowerCase/supplementary_plane.js (strict) (3ms)"
+  ],
+  "semanticReview": [
+    "Inspected full converter/helper/generator source and regenerated table bytes; all official manifest lengths/hashes/license match. Same-length UnicodeData corruption fails before output.",
+    "No native casing backend or package recognizer. UTF16 decoding preserves lone surrogates; original-code-point forward/backward context scans correctly skip Case_Ignorable before considering Cased.",
+    "Input cap65536 precedes input allocations/scans; context arrays <=65536 entries; output size is counted before output array/join. Maximum expansion2 independently matches all scalar mappings;131072 output units exactly reached with65536 U+0130 inputs.",
+    "Existing20 Unicode coercion/reversed-choice rejection fixtures became actual complete proofs on unchanged inputs; ordered external effects now preserve conversion/lowercase/finally on both paths. Remaining open/exotic boundaries preserved.",
+    "Four complete unmodified Test262 cases activated; remaining13 complete files/26 variants still fail with recorded compatibility reasons.",
+    "Sirv dev encoded Unicode request reaches normal request/stream/response completions and expected status/body/headers. Cached source reaches build.js163 name.normalize after MIME work with exact FS events and no stream; native200 expected target remains unmet.",
+    "Independent candidate desired-complete red was not captured before migration; implementer red retained. My cached observation is a passing exact-frontier/state test, not proof of completed cached dispatch.",
+    "The initial native oracle caught the wrong SigmaSigma expectation; review also corrected A-Sigma-I-with-dot before production. Both exact expectations were independently confirmed in a separate pinned Node control. Old Node typing error on UTF16 hash update fixed with equivalent Buffer bytes, then final types passed."
+  ],
+  "expectationControls": {
+    "log": "/tmp/p054-review-expectation-controls.log",
+    "sha256": "cd54f84b3e925ac7b2d6940c60906a53efc88c6b183bf11ed8cb82c6598ad206",
+    "command": [
+      "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+      "-e",
+      "console.log(JSON.stringify([\"\u03a3\u03a3\".toLowerCase(),\"A\u03a3\u0130\".toLowerCase()]))"
+    ],
+    "exit": 0
+  }
+}

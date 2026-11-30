@@ -476,3 +476,10 @@ P053 extends dense symbolic-array writes to proved-present numeric symbolic
 indices. It preserves existing concrete assignment behavior and activates no new
 Test262 files. The complete selected corpus and all historical skipped files are
 reconciled in its task inventory; symbolic proofs are not full language coverage.
+
+P054 activates4 complete unmodified lowercase files /8 variants:
+Final_Sigma_U180E.js, special_casing.js, special_casing_conditional.js and
+supplementary_plane.js. Active corpus:531 files /1053 variants, including43
+parse-negative files /85 variants; all46 historical skips are unchanged.
+[Residual lowercase candidate audit](../../docs/agent-tasks/P054-unicode-lowercase/upstream-candidates.md)
+records the13 remaining complete files /26 attempts without adding skips.

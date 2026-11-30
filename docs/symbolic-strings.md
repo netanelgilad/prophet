@@ -196,6 +196,8 @@ are separate from the original failed full-suite handoff.
 
 ## Bounded ASCII String.prototype.toLowerCase (P009)
 
+Historical P009 domain and checkpoint; P054 below supersedes its ASCII restriction.
+
 The shared inherited nonconstructible intrinsic follows
 [RequireObjectCoercible, ToString, then default case conversion](https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.tolowercase)
 for the bounded ASCII subset: U+0041–U+005A map to U+0061–U+007A; all other
@@ -310,3 +312,33 @@ Older P008–P011 checkpoint paragraphs above retain their historical progressio
 substring lookup is no longer the current stop. Copy/open/exotic/metadata and
 shared parser/prototype/allocation limits remain explicit. Independent review is
 pending; factory/server/request completion is not reached.
+
+## Unicode default String.prototype.toLowerCase (P054)
+
+The same intrinsic now implements Unicode17 full default lowercase for concrete
+UTF-16 strings and correlated finite choices. Generated mappings and Cased /
+Case_Ignorable ranges come from [pinned official data](unicode-lowercase/README.md).
+The helper decodes valid surrogate pairs, preserves lone surrogates, expands
+mappings such as U+0130, and computes Final_Sigma context from the ORIGINAL input.
+Case_Ignorable takes precedence over Cased where both apply (U+0345). Forward and
+backward passes avoid rescanning long ignorable spans. No native casing backend,
+locale tailoring, package recognition or source rewriting is used.
+
+The65,536-unit input cap precedes allocations/scans. A complete output-size pass
+precedes output construction;131,072 units admits the pinned maximum expansion2,
+including the exact boundary of65,536 dotted-I inputs. Fixed-table binary searches
+and linear context passes bound this algorithm, not general VM/coercion/branch
+resources or successful host allocation. Existing conversion/effect order,
+throw/choice preservation and exotic receiver guards remain. Open symbolic text,
+unknown numbers, legacy chunks, unsupported hooks/wrappers/metadata and broader
+string APIs remain gaps; no unrestricted-string theorem is claimed.
+
+[Primary specs](../test/unicode-lowercase.spec.ts) and
+[independent specs](../test/unicode-lowercase-review.spec.ts) compare all1,112,064
+Unicode scalars and2,048 lone surrogate units with pinned Node24.21.0, alongside
+context, symbolic choice, conversion effects and limits. Four complete unmodified
+Test262 files add8 variants. The13 remaining whole lowercase files retain
+[explicit candidate boundaries](agent-tasks/P054-unicode-lowercase/upstream-candidates.md).
+Development-mode Unicode sirv dispatch completes; cached setup reaches the
+separate normalization boundary. See [target](sirv-target.md) for its still-open
+original completion requirement and retained filesystem effects.

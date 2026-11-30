@@ -1,5 +1,6 @@
-import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext, hasExecutionBoundary } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
+import { resolveBoolean } from "../src/symbolic";
 import { ESString } from "../src/string/String";
 import { Any, ESNumber, ESNull, Undefined } from "../src/types";
 import { createConsoleModel } from "../src/node/console";
@@ -106,7 +107,17 @@ test("native non-ASCII controls include context, expansion and surrogate units",
     expect(nodeModuleObservation(file)).toEqual({kind: "return", value: {type: "boolean", value: true}});
   }));
 });
-const stoppedInputs: Any[] = [...unicode.map(text => ESString(text)), ESString(), ESString([ESString("ABC")]), ESNumber()];
+unicode.forEach((text, i) => {
+  for (const reverse of [false, true]) test(`Unicode input ${i} preserves conversion effects and sibling (${reverse})`, () => {
+    const [completion, after] = run(`let trace = ""; let caught = false;
+      const receiver = {toString() {trace = "converted"; return ${reverse ? "!selected" : "selected"} ? input : "OK";}};
+      try {const answer = String.prototype.toLowerCase.call(receiver); trace = trace + answer;} catch(e) {caught = true;} finally {trace = trace + "!";}
+      const proof = !caught && (${reverse ? "!selected" : "selected"} ? trace === expected : trace === "convertedok!");`,
+      {input: ESString(text), expected: ESString("converted" + unicodeResults[i] + "!"), selected: ESBoolean()});
+    expect(hasExecutionBoundary(completion)).toBe(false);expect(completion).toBe(Undefined);expect(after.value.scope.proof).toMatchObject({value:true});
+  });
+});
+const stoppedInputs: Any[] = [ESString(), ESString([ESString("ABC")]), ESNumber()];
 stoppedInputs.forEach((input, i) => {
   for (const reverse of [false, true]) test(`late unsupported input ${i} preserves conversion effects and sibling (${reverse})`, () => {
     const [completion] = run(`let trace = ""; let caught = false;
@@ -157,16 +168,17 @@ for (const operation of ['const value = String.prototype.toLowerCase.bind;', 'co
   });
 }
 
-test("reached unsupported casing retains ordered external conversion effects", () => {
-  const console = createConsoleModel();
-  const [completion] = run(`console.log("before"); let caught = false;
+test("Unicode casing retains ordered external conversion effects", () => {
+  const console = createConsoleModel(), selected = ESBoolean();
+  const [completion, after] = run(`console.log("before"); let caught = false;
     try {const result = String.prototype.toLowerCase.call({toString() {console.log("convert"); return selected ? "É" : "OK";}});
-      console.log(result);} catch(e) {caught = true;} finally {console.log("finally");}`, {selected: ESBoolean(), console: console.module});
-  expect(isForkedCompletion(completion)).toBe(true); if (!isForkedCompletion(completion)) throw new Error("expected fork");
-  expect(completion.consequent[0]).toMatchObject({type: "ExecutionBoundary", kind: "unsupported"});
-  expect(completion.consequent[1].value.scope.caught).toMatchObject({value: false});
-  expect(console.inspectOutput(completion.consequent[1])[0].chunks.map(chunk => chunk.value)).toEqual(["before\n", "convert\n"]);
-  expect(console.inspectOutput(completion.alternate[1])[0].chunks.map(chunk => chunk.value)).toEqual(["before\n", "convert\n", "ok\n", "finally\n"]);
+      console.log(result);} catch(e) {caught = true;} finally {console.log("finally");}`, {selected, console: console.module});
+  expect(hasExecutionBoundary(completion)).toBe(false);expect(completion).toBe(Undefined);expect(after.value.scope.caught).toMatchObject({value:false});
+  const output=console.inspectOutput(after);expect(output).toHaveLength(2);
+  for (const path of output) {
+    const taken=resolveBoolean(selected,path.knowledge);expect(typeof taken).toBe("boolean");
+    expect(path.chunks.map(chunk=>chunk.value)).toEqual(["before\n","convert\n",taken?"é\n":"ok\n","finally\n"]);
+  }
 });
 
 test("native customized exotic receiver controls remain outside the VM domain", () => {

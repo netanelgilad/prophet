@@ -5,6 +5,14 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Unicode lowercase through unchanged sirv — P054
+
+[P054](P054-unicode-lowercase/task.md) extends shared default lowercase using
+pinned Unicode17 data, including contextual sigma and expansions. Independent review passed12 suites/1403 tests and typecheck, with every Unicode
+scalar and lone surrogate compared to pinned Node. Development-mode Unicode
+dispatch completes. Cached setup remains PARTIAL at normalization on the original
+domain; its completion requirement stays open. Root full-suite/publication pending.
+
 ## Persistent symbolic-index stores — P053
 
 [P053](P053-symbolic-index-stores/task.md) extends guarded numeric overwrites to
@@ -12,7 +20,8 @@ symbolic indices with persistent ordered writes, snapshots and branch provenance
 Cumulative semantic review accepted after the user resumed Nov30:12 affected
 suites/237 tests and typecheck passed, including45 review cases. Frozen source
 3d588d8 passed234 suites/6426 tests and typecheck with46 historical skips unchanged.
-Exact-candidate CI/publication follow the evidence commit.
+Published4ec3987 after exact-candidate CI46479535248 passed both checks;
+see its publication record.
 
 ## Equivalent safe-integer guards — P052
 

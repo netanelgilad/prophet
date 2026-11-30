@@ -1,4 +1,4 @@
-# Next work after P053
+# Next work after P054
 
 ## Current checkpoint
 
@@ -54,19 +54,21 @@ or transport support; non-ASCII /i remains an explicit boundary.
 
 P046 executes shared decodeURI for percent-encoded paths: ASCII hits, reserved
 escapes, once-decoding and caught malformed paths have pinned native/package
-controls. Unicode filenames still stop in mrmime's toLowerCase, after successful
-decoding in development mode. That is the next demonstrated package blocker.
+controls. P054 adds Unicode17 full default lowercase over bounded concrete strings
+and correlated finite choices, with generated pinned mappings, contextual sigma,
+expansions and surrogate preservation. Independent checks cover all Unicode
+scalars, lone surrogates and byte-identical regeneration. Development-mode Unicode
+sirv requests now complete on their original input domain.
 
-Next: implement bounded locale-insensitive Unicode lowercase. Pinned Node24.21.0
-reports Unicode17.0 and ICU78.3; the installed regenerate-unicode-properties
-package is Unicode12.0 and cannot silently serve as matching data. Acquire and
-hash pinned Unicode17 UnicodeData, SpecialCasing and DerivedCoreProperties;
-retain provenance for generated mappings/Cased/Case_Ignorable tables. Handle
-unconditional expansions, contextual final sigma and lone surrogates, with linear
-context passes and explicit input/output budgets. Compare tables and contextual
-cases independently with pinned Node, activate whole special-casing/supplementary
-Test262 cases, and replace both sirv Unicode stop specs with actual outcomes.
-This is scoped next work, not an implemented capability.
+Next: implement shared Unicode normalization. Cached setup now passes mrmime and
+stops at unchanged sirv build.js:163, `name.normalize()`. The original encoded
+Unicode cached request has a pinned native200 result and remains an unmet
+completion requirement. Preserve that scenario while adding canonical decomposition,
+ordering and composition (including Hangul), pinned data/provenance, bounded work,
+coercion/effect cases and complete upstream tests. Scope compatibility forms with
+the same reusable operation rather than treating arbitrary non-ASCII text as NFC
+identity. Open symbolic strings, locale casing, uppercase and other intrinsic
+conversion/metadata boundaries remain separate gaps.
 
 A separate path is custom ignores reaching new RegExp(x,'i'). Construction needs
 IsRegExp, call/construct identity, coercion order, source/flags and syntax-validity
