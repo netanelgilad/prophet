@@ -85,7 +85,7 @@ migration-review.json. Root's correction is disclosed, not a hidden holdout.
 
 Frozen correction a1562a4 passed236 suites /6485 tests,46 historical skips,
 in231.928 Jest seconds; typecheck0. Full src/test hashes stayed unchanged. Four
-scans produced928 guards,22 assertions,1 skip marker and3134 boundary matches.
+scans produced928 guards,22 assertions,1 skip marker and3135 boundary matches.
 The complete Test262 inventory is531 files/1053 variants,43 parse-negative files/
 85 variants,46 historical skips unchanged. Removal of the old non-ASCII guard
 is reconciled with new bounded helper input/output guards under STRING-001/002/003;
