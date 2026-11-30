@@ -1,0 +1,87 @@
+[
+  {
+    "file": "S15.8.2.15_A1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.8.2.15_A7.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'EPSILON': Number constructor API"
+  },
+  {
+    "file": "S15.8.2.15_A7.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'EPSILON': Number constructor API"
+  },
+  {
+    "file": "length.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "name.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "prop-desc.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

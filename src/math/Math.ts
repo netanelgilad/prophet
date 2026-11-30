@@ -15,12 +15,8 @@ const random: FunctionImplementation = function*(_self, _args, execContext) {
 export const Math = markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
   properties: {
     floor: Object.assign(ESBuiltinFunction(floor), { unknownProperties: "Math.floor function API", modeledInheritedProperties: ["call"] }),
-    random: {
-      implementation: random
-    },
-    round: {
-      implementation: round
-    }
+    random: Object.assign(ESBuiltinFunction(random), { unknownProperties: "Math.random function API", modeledInheritedProperties: ["call"] }),
+    round: Object.assign(ESBuiltinFunction(round), { unknownProperties: "Math.round function API", modeledInheritedProperties: ["call"] })
   },
   modeledPrototype: true,
   knownAbsentOwnSymbols: [hasInstanceSymbol],

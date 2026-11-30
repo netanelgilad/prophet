@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Math.round and shared CLI Math — P057
+
+[P057](P057-math-round/task.md) corrects raw numeric output, conversion and unknown
+concretization; random/round now reject construction. The CLI shares the model with
+verified heap isolation. Spec-first implementation/independent review passed focused
+checks; final hash-bound review, full validation and publication pending.
+
 ## Intrinsic construction and guest failures — P056
 
 [P056](P056-intrinsic-construction/task.md) replaces nonconstructor host assertions

@@ -7,7 +7,6 @@ import { executionBoundaries } from "../execution-context/Completion";
 import { analysisFailureContext, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESInitialGlobal } from "../execution-context/ESInitialGlobal";
 import { ExecutionContext, TExecutionContext } from "../execution-context/ExecutionContext";
-import { ESBuiltinFunction } from "../Function/Function";
 import { bindNormal } from "../evaluate";
 import { createExternalEvents } from "../external-events";
 import { createJobQueue } from "../jobs";
@@ -90,14 +89,8 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   const net = createNetModel(events, { nextTick, externalEvents });
   const http = createHTTPModel(events, { bind: symbolicTCPBind, nextTick, externalEvents,
     requestInput: environment && environment.requestInput });
-  const math = Object.assign(ESObject({
-    floor: ESMath.properties.floor,
-    random: Object.assign(ESBuiltinFunction(ESMath.properties.random.implementation), {
-      unknownProperties: "Math.random function API", modeledInheritedProperties: ["call"]
-    })
-  }, "unmodeled"), { unknownProperties: "Math API" });
   const global = Object.assign(ESObject({
-    ...ESInitialGlobal.properties, Math: math, console: consoleModel.module, process: processModel.process
+    ...ESInitialGlobal.properties, Math: ESMath, console: consoleModel.module, process: processModel.process
   }, "unmodeled"), { unknownProperties: "Node globals not captured by the automatic starting environment" });
   Object.assign(global.properties, { global, globalThis: global });
   Object.assign(global, { hostSlots: Object.freeze({ "node.nextTick": nextTick.state,

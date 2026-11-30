@@ -858,3 +858,11 @@ Next correct the newly exposed preexisting Math.round/legacy method metadata
 unsoundness, then consume the hook for unchanged sirv custom ignores with pinned
 syntax validation. Symbolic length changes and store-aware induction remain open.
 See [construction contract](intrinsic-construction.md) and task evidence.
+
+P057 corrects the preexisting Math.round malformed-result/coercion/unknown-to-NaN
+bugs and random/round native constructibility. Shared CLI Math now exposes the same
+semantics with per-run persistent heap isolation. Known numbers/finite choices,
+signed zero/ties and effects pass; open rounding remains unsupported rather than
+concretized. Next consume intrinsic construction for unchanged sirv custom ignores;
+Number.EPSILON and wider metadata remain conformance gaps, and store-aware symbolic
+sequence induction remains an independent roadmap goal. See [rounding contract](math-round.md).

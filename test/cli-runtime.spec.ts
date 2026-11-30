@@ -61,7 +61,7 @@ test.each(["process.env", "Math.sin(0)", "typeof fetch"])(
   "unsupported startup cannot become an application exception or fabricated absence: %s", operation => {
     const result = run(`console.log("before"); try { ${operation}; } catch (error) { console.log("caught"); } console.log("after");`);
     expect(result.status).toBe("analysis-stop");
-    if (operation === "process.env") expect(result.completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+    if (operation === "process.env" || operation === "Math.sin(0)") expect(result.completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
     else expect(result.completion).toBeUndefined();
     expect(result.diagnostic).toBeTruthy();
     const writes = effectPaths(result.current.value.effects)[0].events.filter(event =>
@@ -125,11 +125,17 @@ test.each([
   `Number("1") === 1`, `Number.MAX_VALUE`, `Function(1)`, `Function()`,
   `new Number(1)`, `new Boolean(false)`,
   `(function() {}).constructor(1)`, `String.constructor("a", 1)`,
-  `Number.prototype.constructor("1")`, `Function.prototype.constructor(1)`, `Math.round(1.1)`
+  `Number.prototype.constructor("1")`, `Function.prototype.constructor(1)`
 ])("known incomplete intrinsic surfaces stop instead of fabricating a result: %s", expression => {
   const result = run(`module.exports = ${expression};`);
   expect(result.status).toBe("analysis-stop");
   expect(result.completion).toBeUndefined();
+});
+
+test("automatic round now returns the actual value for the former unsupported program", () => {
+  const result = run(`module.exports = Math.round(1.1);`);
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({ type: "number", value: 1 });
 });
 
 test.each([

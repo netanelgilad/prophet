@@ -78,3 +78,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Equivalent safe-integer guards](safe-integer-guards.md): bounded comparison-only endpoint reuse, NaN-safe false facts and scoped work limits.
 
 - [Intrinsic construction](intrinsic-construction.md): guest nonconstructor errors, selected identity, stopped callback state, partial Math and own-symbol absence facts (P056).
+
+- [Math.round soundness](math-round.md): Number representation, unknown-input stops, signed zero/ties, builtin construction and shared CLI Math (P057).

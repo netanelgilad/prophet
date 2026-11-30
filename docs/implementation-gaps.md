@@ -2414,3 +2414,37 @@ have76 executed variant failures and5 metadata/include-frontier records. These
 remain wrapper/realm/generator/Symbol/iterator/arguments/accessor/assignment or
 runner gaps, not new skips. Broader JavaScript/Node coverage and global budgets
 remain open. Exact final scans and source hashes follow in task evidence.
+
+## P057 reconciliation — rounding soundness and shared CLI Math
+
+LIB-001/LANG-003/006: the specific P056-discovered Math.round raw-record return,
+missing conversion and unknown-to-NaN defects are repaired. Shared ToNumber/effects
+precede concrete-only primitive rounding and ESNumber output, preserving signed
+zero/NaN/infinities/ties. random/round now have nonconstructible builtin bindings;
+new retains argument effects and skips method conversion. This closes those
+specific implementation defects only, with source/evidence in the P057 task;
+broad library/function metadata and legacy other intrinsic wrappers remain open.
+random/round now guard bind/apply/name/length/prototype under floor-equivalent
+partial metadata, a visible boundary change from legacy raw-wrapper access.
+
+SYM-001/004 and LIB-002: open numeric/text conversion results explicitly stop after
+reached effects, beside completed siblings. General symbolic rounding expressions,
+interval/integer inference and equality-constrained open-value materialization
+remain gaps. Existing exotic/Symbol/wrapper/array conversion limits and some legacy
+untyped errors remain. No global coercion/input/allocation/branch budget is added.
+Random's fresh[0,1) symbolic values remain unchanged; no probability/PRNG-state or
+distinct-output proof is implied.
+
+CLI/REPORT-001: automatic runtime reuses shared partial Math, removing a duplicate
+floor/random facade. Real CLI output remains generic roots/nodes; signed-zero
+encoding, unknown boundary/effects and separate-run/initial-snapshot isolation are
+verified. The original Math.round(1.1) unsupported fixture now returns1; original
+Math.sin fixture becomes a typed stop while preserving prior output/diagnostic.
+Other runtime/host gaps remain unchanged.
+
+TEST-001:6 complete Math.round files/12 variants activate;556 active files/1103
+variants,43 parse-negative files/85 variants,46 historical skips unchanged. All10
+round files audited:14 executed variants (12 pass, A7 pair stops at Number.EPSILON)
+and3 propertyHelper metadata-frontier records. No native diagnostic or sampled
+numeric runs justify full Math/JavaScript conformance. The broad gap IDs stay open;
+retain P056's historical defect discovery alongside P057 implementing evidence.

@@ -39,5 +39,6 @@ Public Symbol construction and generic getter/symbol mutation remain separate ga
 [independent](../test/intrinsic-construction-review.spec.ts) specs keep interpreted
 source, explicit domains and assertions together. Twelve complete upstream new
 files activate; the remaining43 files retain [recorded whole-file frontiers](agent-tasks/P056-intrinsic-construction/upstream-candidates.md).
-Existing Math.round raw-result/coercion defects and legacy random/round constructor
-metadata are deferred to a dedicated increment; this change does not repair them.
+At P056, Math.round raw-result/coercion defects and legacy random/round constructor
+metadata remained deferred. [P057](math-round.md) repairs those specific defects;
+broader Math/metadata/conversion support and RegExp remain separate gaps.

@@ -1,20 +1,19 @@
-import { Any, isESString, NotANumber, TESNumber } from "../types";
-import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { unsafeCast } from "@deaven/unsafe-cast.macro";
+import { FunctionImplementation, ESNumber, TESNumber, Undefined } from "../types";
+import { toNumber } from "../conversion/toNumber";
+import { withValue } from "../conversion/toString";
+import { bindNormal } from "../evaluate";
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 
-export function* round(
-  _self: any,
-  args: [TESNumber, ...Array<Any>],
-  execContext: TExecutionContext
-) {
-  if (!args[0] || isESString(args[0])) {
-    return [NotANumber, execContext];
-  } else {
-    return [
-      {
-        number: Math.round(unsafeCast<number>(args[0].value))
-      },
-      execContext
-    ];
-  }
-}
+// Number-hint conversion stays in the VM, including effects and alternatives.
+// Native primitive rounding is only used after the numeric value is fully known;
+// unlike floor(x + 0.5), it preserves negative zero and neighboring half values.
+export const round: FunctionImplementation = function*(_self, args, context) {
+  return bindNormal(toNumber(args.length ? args[0] : Undefined, context), (converted, after) =>
+    withValue(converted, after, (number, ready) => {
+      const value = (number as TESNumber).value;
+      if (typeof value !== "number") {
+        throw new UnsupportedAnalysisError("Math.round open symbolic Number rounding is not yet supported");
+      }
+      return [ESNumber(Math.round(value)), ready];
+    }));
+};

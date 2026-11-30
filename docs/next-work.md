@@ -1,4 +1,4 @@
-# Next work after P056
+# Next work after P057
 
 ## Current checkpoint
 
@@ -73,11 +73,12 @@ construction dispatch before ordinary prototype allocation. Math becomes a parti
 modeled object; own-symbol absence facts preserve inherited hooks. The hook is
 embedding/test-only until its first production RegExp consumer.
 
-Next soundness correction: review exposed preexisting Math.round raw-result and
-coercion bugs (including false concrete results for unknown numbers), plus legacy
-random/round constructibility metadata. Correct these in a dedicated spec-first
-increment with signed-zero/NaN/tie/coercion and mandatory-unknown controls.
-Then implement the already-reached custom-ignore RegExp constructor against
+P057 corrects Math.round raw-result/coercion/unknown-to-NaN defects and random/round
+constructibility. The CLI now consumes the same partial Math model with independent
+heap isolation. Concrete rounding and finite choices work; open symbolic rounding
+remains a typed stop after effects. Number.EPSILON and broader metadata remain gaps.
+
+Next implement the already-reached custom-ignore RegExp constructor against
 complete upstream and pinned native cases; see the [validator/provenance and
 resource plan](agent-tasks/P056-intrinsic-construction/regexp-followup.md). Preserve valid-but-unsupported
 patterns as analysis boundaries. The independent reasoning track remains symbolic

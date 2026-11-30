@@ -13,6 +13,14 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P057: complete concrete Math.round behavior, including signed zero.
+  "built-ins/Math/round/S15.8.2.15_A1.js",
+  "built-ins/Math/round/S15.8.2.15_A2.js",
+  "built-ins/Math/round/S15.8.2.15_A3.js",
+  "built-ins/Math/round/S15.8.2.15_A4.js",
+  "built-ins/Math/round/S15.8.2.15_A5.js",
+  "built-ins/Math/round/S15.8.2.15_A6.js",
+
   // P056: existing argument ReferenceError regressions, admitted whole.
   "language/expressions/new/spread-err-mult-err-obj-unresolvable.js",
   "language/expressions/new/spread-err-mult-err-unresolvable.js",

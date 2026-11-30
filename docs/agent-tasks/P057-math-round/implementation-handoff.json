@@ -1,0 +1,69 @@
+{
+  "task": "P057",
+  "status": "implementation frozen; independent/root validation pending",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p057-math-round/prophet",
+  "base": "b0cc5fa4ab2f74186effd53ef028d4d0c501cef9",
+  "ownedFiles": {
+    "src/math/round.ts": "897dffa9d945be167d0399c308cee34932d8fbca082b811047f4e17c0c6e7a8c",
+    "src/math/Math.ts": "713d38f62720940ed497c4a55b005365e5546d04726e028094b89c500e7ff1f3",
+    "src/cli/runtime.ts": "be54a74f09138e7bdc3e38cd3a2b96be18f3266668ed428d6164460a8474fe4e",
+    "test/math-round.spec.ts": "c9d2e64f55114f085586f1c08cb09a5d4b64c9791025fa88db5681e71d68f121",
+    "test/cli-math.spec.ts": "59c1fbd0b4f497221e80ff42677c9ffbac99625e8763f5d20844254792bc4b89",
+    "test/cli-runtime.spec.ts": "639de157f330ace057bcaebf8ddef612995f3be4288d14577066d9d754f98920",
+    "test/test262.spec.ts": "b5d2638c527b8cb1371404a3f92d35f664f0b7b05a797198a8fc6569029799a8"
+  },
+  "evidence": {
+    "/tmp/p057-implementation-red.log": "881c08b18aeaa86ce7592b7e9318dff2f36c4c93c13a32107140da9bb126fef1",
+    "/tmp/p057-cli-red.log": "b9a9c320fa7d0252ce3ffae25e3eb22ec54951972efaeb1cc888bee64d83a85f",
+    "/tmp/p057-green1.log": "fb2259afc38402727f33c2b8550f67ddd1439a30b999c56a0658399bf53d49ac",
+    "/tmp/p057-green2.log": "fb01fab850a21f71e38f4b221b6e69044774a0344bce390cce1e73115862decf",
+    "/tmp/p057-types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "validation": {
+    "primaryRed": {
+      "failed": 47,
+      "passed": 2
+    },
+    "cliRed": {
+      "failed": 4
+    },
+    "affectedSuites": 11,
+    "passedTests": 1361,
+    "historicalSkippedTests": 46,
+    "typecheckExit": 0,
+    "diffCheckExit": 0
+  },
+  "changes": [
+    "Math.round uses shared VM ToNumber/branch continuations before elementary concrete rounding and returns ESNumber.",
+    "Preserves NaN, infinities, signed zero and exact half-neighbor behavior; open converted numeric values stop unsupported after prior effects.",
+    "random and round now ESBuiltinFunction nonconstructors; random generator unchanged, aliases and minimum proofs retained.",
+    "Automatic CLI reuses shared Math directly, with independent execution heaps, no duplicate facade.",
+    "Same Math.sin CLI program now retains typed boundary, diagnostic and prior output; former Math.round(1.1) rejection replaced with actual number1 result."
+  ],
+  "upstream": {
+    "wholeFiles": 10,
+    "executedVariants": 14,
+    "metadataBlockedFiles": 3,
+    "activeWholeFiles": 6,
+    "activeVariants": 12,
+    "remainingExecutionBlocker": "S15.8.2.15_A7.js reaches existing Number.EPSILON guard in both variants",
+    "remainingMetadata": "length.js/name.js/prop-desc.js require propertyHelper.js",
+    "records": "/tmp/prophet-p057/upstream-candidates.json",
+    "construction": "No exact new Math.round/random or isConstructor target matches found in pinned upstream tree; native interpreted fixture controls cover both methods."
+  },
+  "redAttribution": [
+    "Primary47 failures demonstrate malformed result/coercion/unknown/constructibility failures; two initial passes are random independence and candidate logging.",
+    "CLI4 failures demonstrate missing shared round surface and context identity before production.",
+    "Candidate1 primary branch-state assertion assumed eager select simplification; corrected inspection with withValue under retained branch knowledge, preserving declared input/domain.",
+    "Candidate1 historical CLI failures were expected same-input boundary migrations, not narrowed tests.",
+    "Reviewer RuntimeOptions literal widening corrected by reviewer; final types green."
+  ],
+  "residuals": [
+    "Open numeric/text rounding inference remains explicitly unsupported.",
+    "Shared ToNumber Symbol.toPrimitive/array/exotic/BigInt gaps remain; no broad conversion closure.",
+    "Math partial APIs/descriptors/tag and Number.EPSILON remain unimplemented.",
+    "Random distribution/entropy properties unchanged; no stronger randomness theorem claimed.",
+    "No new RegExp/package custom-ignore completion claim; P058 RegExp remains next after this soundness correction."
+  ],
+  "ownership": "Reviewer owns math-round-review.spec.ts, root owns docs/full validation/integration. No commits or pushes by implementation agent."
+}

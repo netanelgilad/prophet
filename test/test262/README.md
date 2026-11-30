@@ -497,3 +497,10 @@ spread cases. All55 directory files were audited; [43 residual whole files](../.
 retain language/host/runner gaps. Active corpus550 files/1091 variants,43 parse-
 negative files/85 variants; all46 historical skips unchanged. This is not full
 construction, iterator, wrapper or RegExp conformance.
+
+P057 adds6 complete Math.round files/12 variants (S15.8.2.15_A1 through A6).
+All10 files are [audited](../../docs/agent-tasks/P057-math-round/upstream-candidates.json):
+A7 retains Number.EPSILON frontier,3 metadata files reject propertyHelper includes.
+Active corpus556 files/1103 variants,43 parse-negative files/85 variants; all46
+historical skips unchanged. Known-number semantics are distinct from still-open
+symbolic rounding, conversion and metadata coverage.
