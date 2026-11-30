@@ -10,7 +10,8 @@ has run. Review depth changes require a recorded decision, not a growing test co
 [P056](P056-intrinsic-construction/task.md) replaces nonconstructor host assertions
 with guest TypeErrors and adds generic intrinsic construct dispatch, preserving
 call identity, effects, branches and reached callback state. Independent review passed18 suites/1412 tests and typecheck with45 reviewer cases;
-root full validation and publication remain. Its hook initially serves embedding tests;
+frozen sourcec1695dc passed240 suites/6672 tests and typecheck with46 historical
+skips unchanged. Exact-head CI/publication follows. Its hook initially serves embedding tests;
 RegExp construction remains the [planned next consumer](P056-intrinsic-construction/regexp-followup.md).
 A partial Math object identity is needed for correct new Math behavior, with its
 unknown API/tag/descriptor surface retained. No completion/publication claim yet.

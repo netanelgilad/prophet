@@ -59,3 +59,14 @@ Root inspected all four production files and accepted the scoped corrections.
 No P056 semantic blocker remains; full suite/audits and exact-head CI precede
 publication. Next prioritize the disclosed Math.round/legacy metadata soundness
 correction, then RegExp consumer. The overall package/Node/security goal stays open.
+
+## Final root validation
+
+Frozen sourcec1695dc passed240 suites/6672 tests with46 historical skips in281.936
+Jest seconds; typecheck0. All src/test/tools hashes stayed unchanged. Four complete
+scans use deterministic path ordering; evidence.json records exact output hashes
+and counts. The entire skipped-file inventory is unchanged; active Test262550
+files/1091 variants,43 parse-negative files/85 variants. New guards/internal
+invariants, partial intrinsic facts and residual Math defects are reconciled under
+stable gap IDs. Evidence-only candidate follows; required checks must pass on its
+exact head before FF publication. RegExp and the wider goal remain uncompleted.
