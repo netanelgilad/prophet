@@ -15,7 +15,8 @@ import { effectPaths } from "../src/effects";
 import { analysisFailureContext } from "../src/execution-context/analysis-failure";
 import { loadTest262, runTest262Variant, test262Root } from "./test262/runner";
 
-// Exact-source independent review: 3ef28e197fbfae2b5081346e901d85b780c965e0.
+// Original exact-source independent review: 3ef28e197fbfae2b5081346e901d85b780c965e0.
+// P054 replaces the old Unicode lowercase stop with actual unchanged-mrmime results.
 // Native execution is an oracle only. All guest source stays beside its assertions.
 const root=join(__dirname,"..");
 const logs=process.env.PROPHET_P012_REVIEW_LOG_ROOT||join(root,"logs/p012-independent/manual");
@@ -137,10 +138,10 @@ test('source-bound base versus frozen Stats known-property regression control',(
  save('base-vs-frozen.json',results);expect(results[0]).toMatchObject({completion:'undefined',answer:23,current:23});expect(results[1]).toMatchObject({completion:'ExecutionBoundary',message:"Unmodeled host property 'size': Node Stats fields",current:23});
 },60000);
 
-test('unchanged mrmime native Unicode controls retain predecessor lowercase boundary',()=>{
+test('unchanged mrmime completes the original native Unicode controls',()=>{
  const path=join(root,'test/fixtures/mrmime-2.0.1/package/index.js');const source=readFileSync(path,'utf8');const names=['hello.txt','folder/name.JSON','é.txt','😀.txt','\ud800.txt'];
  const expected=native('const mime=require(input.path);process.stdout.write(JSON.stringify(input.names.map(x=>mime.lookup(x))));',{path,names});expect(expected).toEqual(['text/plain','application/json','text/plain','text/plain','text/plain']);
  const rows:any[]=[];for(let i=0;i<names.length;i++){const entry='const mime=require("./mime");module.exports=mime.lookup('+JSON.stringify(names[i])+');';const[d,s]=createCommonJSLoader({'/entry.cjs':entry,'/mime.js':source}).load('/entry.cjs',nodeInitialExecutionContext);
- rows.push({name:names[i],native:expected[i],completion:(d as any).type,message:(d as any).message,value:(d as any).value,source:s.value.sourceFile});if(i<2){expect(d).toMatchObject({type:'string',value:expected[i]});}else{expect(d).toMatchObject({type:'ExecutionBoundary',kind:'unsupported'});expect((d as any).message).toMatch(/ASCII/);}}
+ rows.push({name:names[i],native:expected[i],completion:(d as any).type,message:(d as any).message,value:(d as any).value,source:s.value.sourceFile});expect(d).toMatchObject({type:'string',value:expected[i]});}
  save('mrmime-controls.json',rows);
 });

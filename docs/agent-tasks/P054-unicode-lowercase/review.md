@@ -65,3 +65,14 @@ scenario. Cached application target is explicitly PARTIAL at normalization, with
 its original completion requirement open. Root full-suite/typecheck, four audits,
 skip inventory and exact-candidate CI precede publication. No trust/concurrency
 gate relaxation or all-path package claim follows from these results.
+
+## Full-suite migration correction
+
+Initial full run at04849a6 passed234 suites/6483 tests and failed2 older
+P009/P012 assertions still requiring the removed Unicode lowercase boundary;
+46 historical skips unchanged, types passed. This was a migration omission, not a
+new production defect. Root preserved both original input sets/native controls,
+asserted correlated completed values and final mutation count in P009, and actual
+mrmime results for every original P012 filename. No production source changed.
+Both migrated suites passed57 tests. The failed full run remains hashed evidence;
+independent migration review and a new full run bind the corrected source.

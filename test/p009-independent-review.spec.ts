@@ -13,7 +13,8 @@ import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { createConsoleModel } from "../src/node/console";
 import { effectPaths } from "../src/effects";
 
-// Independent acceptance for frozen 5b5727af7b7dc5cfff277eb8f0ccf63df0290516.
+// Original independent acceptance for frozen 5b5727af7b7dc5cfff277eb8f0ccf63df0290516.
+// P054 migrates the Unicode stop observations to completed results on the same inputs.
 // Native values are produced before invoking the VM, in a separate pinned process.
 const root = join(__dirname, "..");
 function native(body: string, input: any = null): any {
@@ -108,19 +109,22 @@ test("independent boundary priority, Unicode and output budget with sibling muta
   const texts=["A".repeat(65535),"A".repeat(65536),"A".repeat(65535)+"\u0080","\u0130","ΟΣ","ΟΣΑ","\ud800","\udfff","😀","\x80".repeat(65537),"A".repeat(65537)];
   // Send lengths for the large native controls to avoid OS single-argument limits.
   expect(native('process.stdout.write(JSON.stringify([65535,65536,65537].map(n=>"A".repeat(n).toLowerCase().length)));')).toEqual([65535,65536,65537]);
-  expect(native('process.stdout.write(JSON.stringify(input.map(x=>x.toLowerCase())));',texts.slice(3,9))).toEqual(["i\u0307","ος","οσα","\ud800","\udfff","😀"]);
+  const unicodeExpected=native('process.stdout.write(JSON.stringify(input.map(x=>x.toLowerCase())));',texts.slice(3,9));
+  expect(unicodeExpected).toEqual(["i\u0307","ος","οσα","\ud800","\udfff","😀"]);
+  const expected=["a".repeat(65535),"a".repeat(65536),"a".repeat(65535)+"\u0080",...unicodeExpected];
   for(const text of texts){
     const result=run('let count=0;const x={toString(){count=count+1;return selected?input:"OK";}};const value=String.prototype.toLowerCase.call(x);count=count+1;', {input:ESString(text),selected:ESBoolean()});
     const all=leaves(result);
-    const expectedKind=text.length>65536?"budget":/[^\x00-\x7f]/.test(text)?"unsupported":undefined;
+    const expectedKind=text.length>65536?"budget":undefined;
     if(expectedKind){
       expect(all).toHaveLength(2);const stopped=all.find(([v])=>v.type==="ExecutionBoundary")!;
       expect(stopped[0].kind).toBe(expectedKind);expect(stopped[1].value.scope.count.value).toBe(1);
       expect(all.find(([v])=>v===Undefined)![1].value.scope.count.value).toBe(2);
     }else{
       expect(result[0]).toBe(Undefined);
-      const [done,after]=evaluateCode('const proof=selected?value===expected:value==="ok";',setVariablesInScope(result[1],{expected:ESString("a".repeat(text.length))}));
+      const [done,after]=evaluateCode('const proof=selected?value===expected:value==="ok";',setVariablesInScope(result[1],{expected:ESString(expected[texts.indexOf(text)])}));
       expect(done).toBe(Undefined);expect(after.value.scope.proof).toMatchObject({value:true});
+      expect(after.value.scope.count).toMatchObject({value:2});
     }
   }
 });
