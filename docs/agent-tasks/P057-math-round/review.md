@@ -1,8 +1,8 @@
 # P057 semantic review
 
-Status: implementation frozen, final independent affected run in progress. Root
+Status: implementation frozen and independently accepted; full local validation passed. Root
 owns cumulative review, docs, full validation and publication. Baseb0cc5fa is the
-P056 final candidate; publication precedes this integration. Direct Codex agents
+P056 final candidate; published on master after successful CI46490108832, before this integration. Direct Codex agents
 own disjoint implementation/review specs. No external worker or trust promotion.
 
 Primary spec-first red captured47 failures/2 passes. Independent baseline red
@@ -43,3 +43,18 @@ This is not full intrinsic metadata/rounding-conversion/Test262 coverage. Primar
 Reviewer60-case suite passed; final hash-bound affected/types and root full checks
 remain before exact-candidate CI and FF master publication. RegExp custom ignores,
 store-aware induction and the wider Node/security goal remain outstanding.
+
+## Final independent acceptance
+
+Frozen source7f25c24 passed15 suites/1427 tests/46 historical skips and typecheck;
+22 before/after hashes unchanged. Sixty reviewer cases include43 explicit native
+numeric encodings, symbolic/coercion/constructor controls, CLI heap isolation and
+real graph-only output. Original ten-symbol minima took2125ms/2074ms. Root accepts
+the scoped source; full regression and exact-head CI remain publication gates.
+
+## Root full validation
+
+The frozen source passed the complete suite and typecheck on pinned Node24.21.0.
+Exact counts, commands, hashes, four gap scans and complete unchanged historical
+skip inventory are recorded in evidence.json. No source/test/tools bytes changed
+during validation. Exact candidate CI remains the final publication gate.

@@ -10,7 +10,7 @@ has run. Review depth changes require a recorded decision, not a growing test co
 [P057](P057-math-round/task.md) corrects raw numeric output, conversion and unknown
 concretization; random/round now reject construction. The CLI shares the model with
 verified heap isolation. Spec-first implementation/independent review passed focused
-checks; final hash-bound review, full validation and publication pending.
+checks. Independent15-suite review passed1427 tests; full243-suite validation passed6797 tests and typecheck with46 historical skips unchanged. Exact-head CI/publication pending.
 
 ## Intrinsic construction and guest failures — P056
 
@@ -18,10 +18,10 @@ checks; final hash-bound review, full validation and publication pending.
 with guest TypeErrors and adds generic intrinsic construct dispatch, preserving
 call identity, effects, branches and reached callback state. Independent review passed18 suites/1412 tests and typecheck with45 reviewer cases;
 frozen sourcec1695dc passed240 suites/6672 tests and typecheck with46 historical
-skips unchanged. Exact-head CI/publication follows. Its hook initially serves embedding tests;
+skips unchanged. CI46490108832 passed; publishedb0cc5fa with remote readback and all19 owner-file hashes verified. Its hook initially serves embedding tests;
 RegExp construction remains the [planned next consumer](P056-intrinsic-construction/regexp-followup.md).
 A partial Math object identity is needed for correct new Math behavior, with its
-unknown API/tag/descriptor surface retained. No completion/publication claim yet.
+unknown API/tag/descriptor surface retained. Broader constructor/RegExp coverage remains open.
 
 ## Unicode normalization through cached sirv — P055
 
