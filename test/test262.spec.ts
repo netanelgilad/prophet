@@ -13,6 +13,21 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P056: existing argument ReferenceError regressions, admitted whole.
+  "language/expressions/new/spread-err-mult-err-obj-unresolvable.js",
+  "language/expressions/new/spread-err-mult-err-unresolvable.js",
+  "language/expressions/new/spread-err-sngl-err-obj-unresolvable.js",
+  "language/expressions/new/spread-err-sngl-err-unresolvable.js",
+  // P056: complete guest nonconstructor errors and callee ReferenceError.
+  "language/expressions/new/S11.2.2_A3_T1.js",
+  "language/expressions/new/S11.2.2_A3_T2.js",
+  "language/expressions/new/S11.2.2_A3_T3.js",
+  "language/expressions/new/S11.2.2_A3_T4.js",
+  "language/expressions/new/S11.2.2_A3_T5.js",
+  "language/expressions/new/S11.2.2_A4_T4.js",
+  "language/expressions/new/S11.2.2_A4_T5.js",
+  "language/expressions/new/S11.2.2_A2.js",
+
   // P055: complete normalization and coercion cases.
   "built-ins/String/prototype/normalize/form-is-not-valid-throws.js",
   "built-ins/String/prototype/normalize/return-abrupt-from-form.js",

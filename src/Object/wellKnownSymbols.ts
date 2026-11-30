@@ -20,7 +20,10 @@ export function readWellKnownSymbol(
     const slots = (object as WithProperties).wellKnownSymbols;
     if (slots && slots.has(key)) return [slots.get(key)!, branch];
     const partial = (object as WithProperties).unknownProperties;
-    if (partial) throw unsupportedPropertyError(object, `Unmodeled host ${key.name} read: ${partial}`);
+    const absentOwn = (object as WithProperties).knownAbsentOwnSymbols;
+    if (partial && !(absentOwn && absentOwn.includes(key))) {
+      throw unsupportedPropertyError(object, `Unmodeled host ${key.name} read: ${partial}`);
+    }
     return withInternalPrototype(object, branch, (prototype, after) => isESNull(prototype)
       ? [Undefined, after] : readWellKnownSymbol(prototype, key, after, seen.concat([object])));
   });

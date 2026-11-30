@@ -490,3 +490,10 @@ receiver. Active corpus538 files /1067 variants;43 parse-negative files /85 vari
 all46 historical skips unchanged. [Six remaining whole normalize files](../../docs/agent-tasks/P055-unicode-normalization/upstream-candidates.md)
 retain explicit conversion/runner gaps. Official Unicode normalization conformance
 is additional compatibility evidence, not a substitute for language coverage.
+
+P056 activates12 complete new-expression files/24 variants: seven nonconstructor
+TypeError files, the ordinary ReferenceError case and four unresolvable-before-
+spread cases. All55 directory files were audited; [43 residual whole files](../../docs/agent-tasks/P056-intrinsic-construction/upstream-candidates.md)
+retain language/host/runner gaps. Active corpus550 files/1091 variants,43 parse-
+negative files/85 variants; all46 historical skips unchanged. This is not full
+construction, iterator, wrapper or RegExp conformance.

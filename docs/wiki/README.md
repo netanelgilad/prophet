@@ -76,3 +76,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Adversarial proof lessons](adversarial-proofs.md): exact arithmetic, aliases, verified joint counters, and bounded mutable-state contracts.
 
 - [Equivalent safe-integer guards](safe-integer-guards.md): bounded comparison-only endpoint reuse, NaN-safe false facts and scoped work limits.
+
+- [Intrinsic construction](intrinsic-construction.md): guest nonconstructor errors, selected identity, stopped callback state, partial Math and own-symbol absence facts (P056).

@@ -1,4 +1,4 @@
-# Next work after P055
+# Next work after P056
 
 ## Current checkpoint
 
@@ -68,8 +68,18 @@ left open by P054, within its existing declared filesystem/stream domain. Final
 validation/publication status is in the task ledger; broader package coverage is
 not implied. Open symbolic strings/forms and exotic conversions remain boundaries.
 
-Next package increment: scope the already-reached custom-ignore RegExp constructor
-against complete upstream and pinned native cases. Preserve valid-but-unsupported
+P056 fixes known nonconstructor guest errors and supplies explicit intrinsic
+construction dispatch before ordinary prototype allocation. Math becomes a partial
+modeled object; own-symbol absence facts preserve inherited hooks. The hook is
+embedding/test-only until its first production RegExp consumer.
+
+Next soundness correction: review exposed preexisting Math.round raw-result and
+coercion bugs (including false concrete results for unknown numbers), plus legacy
+random/round constructibility metadata. Correct these in a dedicated spec-first
+increment with signed-zero/NaN/tie/coercion and mandatory-unknown controls.
+Then implement the already-reached custom-ignore RegExp constructor against
+complete upstream and pinned native cases; see the [validator/provenance and
+resource plan](agent-tasks/P056-intrinsic-construction/regexp-followup.md). Preserve valid-but-unsupported
 patterns as analysis boundaries. The independent reasoning track remains symbolic
 sequence length changes and store-aware loop invariants; the Unicode package work
 does not replace those requirements.

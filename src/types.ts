@@ -2,6 +2,7 @@ import { isObject, keys } from "lodash";
 import { TESString } from "./string/String";
 import { ExecutionBoundary, ForkedCompletion } from "./execution-context/Completion";
 import { TExecutionContext } from "./execution-context/ExecutionContext";
+import { BranchResult } from "./execution-context/branches";
 import { unsafeCast } from "@deaven/unsafe-cast.macro";
 import { Expression, Knowledge } from "./symbolic/model";
 
@@ -100,6 +101,10 @@ export function isFunction(arg: any): arg is Function {
 export type FunctionBinding = WithProperties & {
   self?: Any;
   function: Function;
+  // Internal [[Construct]] for modeled intrinsics. This entry owns allocation,
+  // receives the actual selected constructor and never receives fabricated self.
+  // Normal leaves must be objects; guest throws and analysis boundaries pass on.
+  construct?: (args: Any[], context: TExecutionContext, newTarget: FunctionBinding) => BranchResult;
 };
 
 export type WithProperties<
@@ -120,6 +125,9 @@ export type WithProperties<
   // Immutable intrinsic/embedding symbol slots. Public Symbol-key property
   // creation, mutation and descriptors remain separate implementation work.
   wellKnownSymbols?: ReadonlyMap<object, Any>;
+  // Known absent own slots on partial intrinsics do not shadow inherited slots.
+  // Like wellKnownSymbols, keys use identity and declarations are immutable.
+  knownAbsentOwnSymbols?: ReadonlyArray<object>;
   // Immutable identity links for host-state inspection, separate from guest
   // properties. Mutable state and initialization still belong to the heap;
   // these links neither authorize a host receiver nor make graphs resumable.

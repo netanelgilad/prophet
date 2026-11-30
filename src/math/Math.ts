@@ -4,12 +4,15 @@ import { round } from "./round";
 import { FunctionImplementation } from "../types";
 import { randomNumber } from "../number/symbolic";
 import { tuple } from "@deaven/tuple";
+import { ESObject } from "../Object";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 
 const random: FunctionImplementation = function*(_self, _args, execContext) {
   return tuple(randomNumber(), execContext);
 };
 
-export const Math = {
+export const Math = markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
   properties: {
     floor: Object.assign(ESBuiltinFunction(floor), { unknownProperties: "Math.floor function API", modeledInheritedProperties: ["call"] }),
     random: {
@@ -18,5 +21,9 @@ export const Math = {
     round: {
       implementation: round
     }
-  }
-};
+  },
+  modeledPrototype: true,
+  knownAbsentOwnSymbols: [hasInstanceSymbol],
+  unknownProperties: "Math API",
+  modeledInheritedProperties: ["valueOf", "hasOwnProperty", "toString"]
+}));

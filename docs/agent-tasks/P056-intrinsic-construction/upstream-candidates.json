@@ -1,0 +1,407 @@
+[
+  {
+    "file": "S11.2.2_A1.1.js",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A1.1.js",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A1.2.js",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A1.2.js",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T1.js",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T2.js",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T3.js",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "S11.2.2_A4_T3.js",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "non-ctor-err-realm.js",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "non-ctor-err-realm.js",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "spread-err-mult-err-expr-throws.js",
+    "variant": "sloppy",
+    "error": "Error: Generator functions are not yet supported"
+  },
+  {
+    "file": "spread-err-mult-err-expr-throws.js",
+    "variant": "strict",
+    "error": "Error: Generator functions are not yet supported"
+  },
+  {
+    "file": "spread-err-mult-err-iter-get-value.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-iter-get-value.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-get-call.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-get-call.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-get-get.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-get-get.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-step.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-step.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-mult-err-itr-value.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-err-mult-err-itr-value.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-err-sngl-err-expr-throws.js",
+    "variant": "sloppy",
+    "error": "Error: Generator functions are not yet supported"
+  },
+  {
+    "file": "spread-err-sngl-err-expr-throws.js",
+    "variant": "strict",
+    "error": "Error: Generator functions are not yet supported"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-call.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-call.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-get.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-get.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-value.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-get-value.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-step.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-step.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-value.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-err-sngl-err-itr-value.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-mult-empty.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-empty.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-expr.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-expr.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-iter.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-mult-iter.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-mult-literal.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-literal.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-mult-obj-ident.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "spread-mult-obj-null.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-mult-obj-null.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-mult-obj-undefined.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-mult-obj-undefined.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-getter-descriptor.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "spread-obj-getter-init.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-getter-init.js",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-manipulate-outter-obj-in-getter.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-manipulate-outter-obj-in-getter.js",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-mult-spread-getter.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-mult-spread-getter.js",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "spread-obj-mult-spread.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-mult-spread.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-null.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-null.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-override-immutable.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "spread-obj-overrides-prev-properties.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-overrides-prev-properties.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-skip-non-enumerable.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-obj-skip-non-enumerable.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "spread-obj-spread-order.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: compareArray.js"
+  },
+  {
+    "file": "spread-obj-symbol-property.js",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "spread-obj-symbol-property.js",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "spread-obj-undefined.js",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-undefined.js",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "spread-obj-with-overrides.js",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "spread-obj-with-overrides.js",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "spread-sngl-empty.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-empty.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-expr.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-expr.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-iter.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-sngl-iter.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'iterator': Symbol API"
+  },
+  {
+    "file": "spread-sngl-literal.js",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-literal.js",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "spread-sngl-obj-ident.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

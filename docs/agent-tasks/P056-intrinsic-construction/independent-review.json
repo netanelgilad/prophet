@@ -1,0 +1,188 @@
+{
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p056-intrinsic-construction/prophet",
+  "base": "94b94a504347a86d2075d15c3af74849b286b3d3",
+  "before": {
+    "src/types.ts": "d0e9a880eef7d12dd73b47c512b1cd690756968205bf711c4f93f4c5a28589e1",
+    "src/Function/construct.ts": "9b8a85e46eca8d3891e6a859b7852cc94d042ca00aae84202ae1ceced9469ed2",
+    "src/math/Math.ts": "33acacf5f557fd3dd9cfb514d1f68a1b653113673c651d39a50a679beafe9e59",
+    "src/Object/wellKnownSymbols.ts": "05596d7715a1a228e9cd353f9a54536ed7f7fdb3f676b48faf5e3f10d5977f22",
+    "src/evaluate.ts": "81690e34392af683de16add7ba540797d6f537c4dd278e27ab883a54601a8eaf",
+    "src/Object/prototype.ts": "5d49c17cd76ebb5929b399d0427477f65d3f8cdc868a5e332add42a813cacb40",
+    "src/ASTResolvers.ts": "692a5b05323f72811b9c3abe4308501869b4f186a73ff397729b40e63d0f2214",
+    "src/cli/graph.ts": "b59e9c66b70c482c5139d68029ee0286899b3ae78beb506396a136f9b0cbf2d8",
+    "test/intrinsic-construction.spec.ts": "61ea6aa8a9a89ea4d8c02b80eeb65c1372e55de789240aec2b4c2daec67ee1d2",
+    "test/intrinsic-construction-review.spec.ts": "fb2d237f027cc12129ff08216dbe20fc54c2d4c2088b29c5b2c856639ebf1932",
+    "test/test262.spec.ts": "faef34687162ec27829f91286c91aea1676b8190e41ec0d21b50078fdd573bce",
+    "test/error-construction.spec.ts": "ac54622008809d2eddef2677e0a7d45b32244ca5c95745ae28cdd674ebadaaa4",
+    "test/prototype-state.spec.ts": "e5ab6b95993e692382512f3a4c3b3354cda25583c6ff5515a7904d521ef0cb46",
+    "test/instanceof.spec.ts": "ee9ab6ed3a46f459cf98f01b957955c71ab2cd48084e8c682b689500914fb818",
+    "test/instanceof-internal.spec.ts": "cfd9e10d9be5a5b13e2cf8ce0ed108cc999eeb5af861ad69b8a57a86f8ca0cd4",
+    "test/function-bind.spec.ts": "d0d12e2dbb9950d3f3939683a71c5d47650652d523f86fed658973e071d75aaa",
+    "test/arrow-functions.spec.ts": "1b51a271b4cb562fabf6bd85f913dee1c84cb23de2fe659545824161042f019c",
+    "test/function-kind-gaps.spec.ts": "c865f24e233f55995c2e261ff2d2a63e1719cccab569ce3b7fc3dbfea7c70830",
+    "test/execution-boundaries.spec.ts": "95c6025a4748fa9d0858c0970cb20eff968dc792979c1409f2a4da93353536f8",
+    "test/exception-boundaries.spec.ts": "69cf2c17e279800765f93a0ee158ffa57bb79d2a0739d358f5d303cd67f99d50",
+    "test/cli-graph.spec.ts": "87b67fa35116418938b3bf78c04aff491d8d6ab81a0aea29627bd3d5d375b372",
+    "test/host-slots-graph.spec.ts": "b1da2a416af6d5a1c4ac9ca5cd96f892b1b2a91515bbee0d519029b6912a01d9",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/sirv-decode-uri.spec.ts": "16887e29cb724b7767541e3b1d9817566674ec28e7e318d85df0ec139afe95ea",
+    "test/math-floor.spec.ts": "903e8ade788b9e85e266f7b7f304a65764098d8100dd70071dbd2aeb3a61034a"
+  },
+  "after": {
+    "src/types.ts": "d0e9a880eef7d12dd73b47c512b1cd690756968205bf711c4f93f4c5a28589e1",
+    "src/Function/construct.ts": "9b8a85e46eca8d3891e6a859b7852cc94d042ca00aae84202ae1ceced9469ed2",
+    "src/math/Math.ts": "33acacf5f557fd3dd9cfb514d1f68a1b653113673c651d39a50a679beafe9e59",
+    "src/Object/wellKnownSymbols.ts": "05596d7715a1a228e9cd353f9a54536ed7f7fdb3f676b48faf5e3f10d5977f22",
+    "src/evaluate.ts": "81690e34392af683de16add7ba540797d6f537c4dd278e27ab883a54601a8eaf",
+    "src/Object/prototype.ts": "5d49c17cd76ebb5929b399d0427477f65d3f8cdc868a5e332add42a813cacb40",
+    "src/ASTResolvers.ts": "692a5b05323f72811b9c3abe4308501869b4f186a73ff397729b40e63d0f2214",
+    "src/cli/graph.ts": "b59e9c66b70c482c5139d68029ee0286899b3ae78beb506396a136f9b0cbf2d8",
+    "test/intrinsic-construction.spec.ts": "61ea6aa8a9a89ea4d8c02b80eeb65c1372e55de789240aec2b4c2daec67ee1d2",
+    "test/intrinsic-construction-review.spec.ts": "fb2d237f027cc12129ff08216dbe20fc54c2d4c2088b29c5b2c856639ebf1932",
+    "test/test262.spec.ts": "faef34687162ec27829f91286c91aea1676b8190e41ec0d21b50078fdd573bce",
+    "test/error-construction.spec.ts": "ac54622008809d2eddef2677e0a7d45b32244ca5c95745ae28cdd674ebadaaa4",
+    "test/prototype-state.spec.ts": "e5ab6b95993e692382512f3a4c3b3354cda25583c6ff5515a7904d521ef0cb46",
+    "test/instanceof.spec.ts": "ee9ab6ed3a46f459cf98f01b957955c71ab2cd48084e8c682b689500914fb818",
+    "test/instanceof-internal.spec.ts": "cfd9e10d9be5a5b13e2cf8ce0ed108cc999eeb5af861ad69b8a57a86f8ca0cd4",
+    "test/function-bind.spec.ts": "d0d12e2dbb9950d3f3939683a71c5d47650652d523f86fed658973e071d75aaa",
+    "test/arrow-functions.spec.ts": "1b51a271b4cb562fabf6bd85f913dee1c84cb23de2fe659545824161042f019c",
+    "test/function-kind-gaps.spec.ts": "c865f24e233f55995c2e261ff2d2a63e1719cccab569ce3b7fc3dbfea7c70830",
+    "test/execution-boundaries.spec.ts": "95c6025a4748fa9d0858c0970cb20eff968dc792979c1409f2a4da93353536f8",
+    "test/exception-boundaries.spec.ts": "69cf2c17e279800765f93a0ee158ffa57bb79d2a0739d358f5d303cd67f99d50",
+    "test/cli-graph.spec.ts": "87b67fa35116418938b3bf78c04aff491d8d6ab81a0aea29627bd3d5d375b372",
+    "test/host-slots-graph.spec.ts": "b1da2a416af6d5a1c4ac9ca5cd96f892b1b2a91515bbee0d519029b6912a01d9",
+    "test/min.spec.ts": "3c3c51acfa0b8054a96a510a170e8159c836e70e966bf79c35c801bb6f60f815",
+    "test/loop-min.spec.ts": "c8ea4affb8fa1a1f2714393f1ae70eec307128a7bf1b2a6b8e9857afe0b52b13",
+    "test/sirv-decode-uri.spec.ts": "16887e29cb724b7767541e3b1d9817566674ec28e7e318d85df0ec139afe95ea",
+    "test/math-floor.spec.ts": "903e8ade788b9e85e266f7b7f304a65764098d8100dd70071dbd2aeb3a61034a"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "name": "affected",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/intrinsic-construction.spec.ts",
+        "test/intrinsic-construction-review.spec.ts",
+        "test/test262.spec.ts",
+        "test/error-construction.spec.ts",
+        "test/prototype-state.spec.ts",
+        "test/instanceof.spec.ts",
+        "test/instanceof-internal.spec.ts",
+        "test/function-bind.spec.ts",
+        "test/arrow-functions.spec.ts",
+        "test/function-kind-gaps.spec.ts",
+        "test/execution-boundaries.spec.ts",
+        "test/exception-boundaries.spec.ts",
+        "test/cli-graph.spec.ts",
+        "test/host-slots-graph.spec.ts",
+        "test/min.spec.ts",
+        "test/loop-min.spec.ts",
+        "test/sirv-decode-uri.spec.ts",
+        "test/math-floor.spec.ts",
+        "--verbose"
+      ],
+      "exit": 0,
+      "seconds": 35.869,
+      "log": "/tmp/p056-independent-affected.log",
+      "sha256": "4a1f9a8300b6f2106a4c2ec4017e1b03f139d68f4eda9bbc5a97d4b2cd796a07"
+    },
+    {
+      "name": "types",
+      "command": [
+        "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "seconds": 2.082,
+      "log": "/tmp/p056-independent-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "NODE_OPTIONS": "",
+    "NODE_PATH": ""
+  },
+  "acceptance": {
+    "verdict": "Accepted for modeled nonconstructor TypeError semantics, generic intrinsic construction hook dispatch, and explicit partial Math/own-symbol-absence metadata; no unresolved P056 semantic blocker. Hook consumers remain embedding/tests, not RegExp support.",
+    "affectedSuites": 18,
+    "passedTests": 1412,
+    "historicalSkippedTests": 46,
+    "reviewTests": 45,
+    "frozenFileHashes": 26,
+    "sourceReview": [
+      "Callee selected and arguments evaluated first; known nonconstructor kinds throw guest TypeError, unclassified embeddings stop rather than asserting invented knowledge. Error class/name known, expression-dependent diagnostic stays unknown.",
+      "nonConstructible and unmodeledConstruct markers precede optional hook. Hook dispatch before prototype read/receiver allocation passes selected constructor identity; ordinary calls ignore construct capability.",
+      "Hooks accept reference normal values, guest throws and captured analysis boundaries. Primitive and Return/Break/Continue results raise internal contract errors, never ordinary receiver fallback. Conditional result arms checked under branch knowledge.",
+      "Completed object/throw leaves restore caller this while preserving environment, heap and ordered external effects. mapCompletions skips analysis boundaries, retaining actual reached callback activation/current this/local state and completed siblings.",
+      "Ordinary constructor prototype read follows argument effects while selected constructor identity remains captured. Object/array/function explicit returns and primitive fallback preserve predecessor semantics.",
+      "Math now carries object identity/known prototype with exact predecessor method values, unmodeled descriptors and partial API/tag guards; no assumption of full Math support.",
+      "knownAbsentOwnSymbols is identity-key own-absence only: explicit own slots win, then partial own guard may be bypassed for the declared key only, then actual shared prototype traversal. Inherited hooks receive actual original receiver and operand effects; unknown other symbol/prototype remains stopped.",
+      "No graph schema or evaluator source rewrite: hook retained as existing opaque host function data, not a resume capability or already-analyzed future behavior."
+    ],
+    "upstream": {
+      "newExpressionWholeFiles": 55,
+      "activeWholeFiles": 12,
+      "activeVariants": 24,
+      "inactiveWholeFiles": 43,
+      "attemptedInactiveVariants": 76,
+      "metadataBlockedWholeFiles": 5,
+      "note": "Four newly activated spread-named files only prove earlier ReferenceError behavior, not spread support."
+    },
+    "residualGaps": [
+      "No RegExp constructor consumer implemented",
+      "No Reflect.construct, bound/subclass constructor or general new.target AST support",
+      "Unclassified embeddings and partial symbol/prototype descriptions remain explicit boundaries",
+      "Public Symbol mutation/descriptors and remaining whole new-expression upstream cases",
+      "Exact native TypeError diagnostics remain unknown",
+      "Preexisting Math.round raw {number:...} return and legacy random/round construction metadata remain deferred; no full Math fidelity claim"
+    ]
+  },
+  "redEvidence": [
+    {
+      "log": "/tmp/p056-review-red.log",
+      "logSha256": "496723d4818326c4480d9bbe9861eba5987dae9b28bdd02e477b10678b382f04",
+      "exit": 1,
+      "failed": 24,
+      "passed": 4,
+      "baselineConstructSha256": "a739c97c20237693eea29feb4c0fb4239f024b00ab822683db7ecba74385ec6a",
+      "specSha256AtRed": "3b27a7d7c96de933aba82b1dfec838e7a40c6124ba9c91d2b1096c2a0d99a6d0",
+      "qualification": "23 failures concern intended construction changes; one initial fixture used unrelated unsupported ++member syntax and was rewritten as an argument function performing equivalent assignment before candidate validation."
+    },
+    {
+      "log": "/tmp/p056-review-symbol-red.log",
+      "logSha256": "acacde06622ee1f8385a64e1814b75664fc58e6aeb2341da52f44be214434c8c",
+      "exit": 1,
+      "failed": 3,
+      "passed": 42,
+      "baselineSymbolReaderSha256": "55b5399ce3150aaa70bb0450afa4abfd26c15a8fb1bccff153be5278b51f4642",
+      "specSha256AtRed": "fb2d237f027cc12129ff08216dbe20fc54c2d4c2088b29c5b2c856639ebf1932",
+      "qualification": "Before shared symbol-reader change; inherited hook, precise unknown-prototype frontier, and Math instanceof failed. Own-slot and negative controls already passed."
+    }
+  ],
+  "reviewAttribution": [
+    "Reviewer authored45 independent tests; root requested explicit stopped-callback context distinction, diagnostic uncertainty, post-argument prototype ordering, and expanded absent-own-symbol coverage.",
+    "Root originated correction of fabricated concrete TypeError diagnostic; pinned native null/value counterexample independently reproduced, and candidate1/2 independently failed the unknown-message control before implementation fix.",
+    "Reviewer flagged ESObject default enumerable-data as unsuitable for Math; implementer preserved unmodeled descriptor policy and guarded partial API/tag surface.",
+    "Root authorized Math representation and minimal generic own-symbol absence expansion after demonstrated active instanceof regression; implementer authored source.",
+    "Reviewer temporary TypeScript tuple/AST cast/unused import errors were fixed in review spec only.",
+    "Reviewer extra Math.round assertion exposed unchanged legacy raw-value bug; removed that unrelated assertion from construction fixture, retained exact source diagnosis and deferred gap. No round production code changed."
+  ],
+  "minimumEvidence": [
+    "\u2713 ten symbolic random elements prove the requested false result without host sampling (2295ms)",
+    "\u2713 recursive min proves the ten-symbol program without sampling random numbers (2198ms)"
+  ],
+  "implementationAudit": {
+    "path": "/tmp/prophet-p056/implementation-handoff.json",
+    "sha256": "817b8635c5cc5f5c665fc8d48c15f0af3c5276712368c45bf634f2b1ae8e3a78",
+    "newExpressionCandidatesPath": "/tmp/prophet-p056/new-expression-candidates.json",
+    "newExpressionCandidatesSha256": "51e1c56ff2051fe0190f17ef119d02b200ed935894af4928d62eaf14ad43c5e1",
+    "attribution": "Implementer corpus inventory cross-checked against active list, observed final affected run and residuals; not separately authored reviewer inventory."
+  }
+}

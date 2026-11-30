@@ -1,0 +1,86 @@
+{
+  "task": "P056",
+  "status": "implementation frozen; independent review and root full validation pending",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p056-intrinsic-construction/prophet",
+  "base": "94b94a504347a86d2075d15c3af74849b286b3d3",
+  "ownedFiles": {
+    "src/Function/construct.ts": "9b8a85e46eca8d3891e6a859b7852cc94d042ca00aae84202ae1ceced9469ed2",
+    "src/types.ts": "d0e9a880eef7d12dd73b47c512b1cd690756968205bf711c4f93f4c5a28589e1",
+    "src/math/Math.ts": "33acacf5f557fd3dd9cfb514d1f68a1b653113673c651d39a50a679beafe9e59",
+    "src/Object/wellKnownSymbols.ts": "05596d7715a1a228e9cd353f9a54536ed7f7fdb3f676b48faf5e3f10d5977f22",
+    "test/intrinsic-construction.spec.ts": "61ea6aa8a9a89ea4d8c02b80eeb65c1372e55de789240aec2b4c2daec67ee1d2",
+    "test/test262.spec.ts": "faef34687162ec27829f91286c91aea1676b8190e41ec0d21b50078fdd573bce"
+  },
+  "evidence": {
+    "implementation-red.log": {
+      "path": "/tmp/prophet-p056/implementation-red.log",
+      "sha256": "804fc1f4fb020cbee5edda25ba180c954778d1e9090599da1538b3aec750306c"
+    },
+    "unknown-red.log": {
+      "path": "/tmp/prophet-p056/unknown-red.log",
+      "sha256": "c449aa104b477eb9834116914b72b51dabd938f7cd05dcaffc4c9099acc4a013"
+    },
+    "diagnostics-red.log": {
+      "path": "/tmp/prophet-p056/diagnostics-red.log",
+      "sha256": "b3c3f2e02deba4cecf567b191a9bde00a352949641aa5f866bf21f8012a1a73a"
+    },
+    "math-red.log": {
+      "path": "/tmp/prophet-p056/math-red.log",
+      "sha256": "e9c6e664b9c7c3e204738ddb933783bed9e45ae2b11bf239469059933da21d81"
+    },
+    "absent-symbol-red.log": {
+      "path": "/tmp/prophet-p056/absent-symbol-red.log",
+      "sha256": "775774236453611fba4aa58f9fbd77d81f30b2ca39098a1906c58f3ca5e4d3da"
+    },
+    "implementation-green4.log": {
+      "path": "/tmp/prophet-p056/implementation-green4.log",
+      "sha256": "5157b1f0d79485612f35b3590a4ae2766e1e3b68c560ccad5aef62fceb048f71"
+    },
+    "types3.log": {
+      "path": "/tmp/prophet-p056/types3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "validation": {
+    "affectedSuites": 14,
+    "passedTests": 1369,
+    "historicalSkippedTests": 46,
+    "typecheckExit": 0,
+    "diffCheckExit": 0
+  },
+  "changes": [
+    "Guest TypeError for modeled primitive/object/array nonconstructors; unknown diagnostics preserve name/prototype without false message precision.",
+    "Optional binding construct hook before prototype read/allocation receives explicit selected newTarget; object leaves only, throw/boundary preservation, invalid embedding results internal errors.",
+    "Completed hook leaves restore caller this; stopped activations retain exact reached context.",
+    "Math now known object with original methods, explicit prototype, unmodeled descriptors and guarded partial APIs/tag.",
+    "Identity-key knownAbsentOwnSymbols permits real prototype lookup through a partial own surface; own slot still wins, unknown prototypes remain guarded."
+  ],
+  "upstream": {
+    "newExpressionFilesTotal": 55,
+    "activeWholeFiles": 12,
+    "activeVariants": 24,
+    "inactiveWholeFiles": 43,
+    "attemptedInactiveVariants": 76,
+    "metadataBlockedFiles": 5,
+    "details": "/tmp/prophet-p056/new-expression-candidates.json",
+    "note": "Four ReferenceError-before-spread whole files admitted as regressions, not a spread feature claim."
+  },
+  "redAttribution": [
+    "Initial primary/upstream red demonstrates nonconstructor/hook failures.",
+    "Reviewer initial red included unrelated ++member unsupported syntax; reviewer replaced with equivalent assignment preserving effects before candidate validation.",
+    "Supplemental diagnostics red rejects invented concrete TypeError message.",
+    "Math red covers representation/prototype and partial-surface handling.",
+    "Absent-own-symbol red covers inherited hook lookup rather than fake own undefined."
+  ],
+  "residuals": [
+    "Hooks currently embedding/test-only; no RegExp constructor consumer yet.",
+    "No Reflect.construct/subclass/newTarget AST/bound constructor extension.",
+    "Unclassified embedding values remain typed unsupported; exact nonconstructor diagnostics unknown.",
+    "Math APIs/descriptors/Symbol.toStringTag remain partial, ordinary object identity/prototype known.",
+    "Preexisting Math.round emits raw {number:...}, not modeled Number; left untouched.",
+    "Legacy native method wrappers (including random/round) lack nonConstructible metadata; broad builtin constructor fidelity not claimed.",
+    "Public symbol mutation/descriptors remain unsupported; symbol slot declarations are immutable embedding facts.",
+    "Remaining 43 complete upstream files retain wrapper, realm, generators, Symbol/iterator, arguments, accessors/compound assignment and harness include frontiers."
+  ],
+  "ownership": "Root owns documentation, reviewer owns independent spec; no commits or pushes performed."
+}

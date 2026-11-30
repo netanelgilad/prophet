@@ -5,6 +5,16 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## Intrinsic construction and guest failures — P056
+
+[P056](P056-intrinsic-construction/task.md) replaces nonconstructor host assertions
+with guest TypeErrors and adds generic intrinsic construct dispatch, preserving
+call identity, effects, branches and reached callback state. Independent review passed18 suites/1412 tests and typecheck with45 reviewer cases;
+root full validation and publication remain. Its hook initially serves embedding tests;
+RegExp construction remains the [planned next consumer](P056-intrinsic-construction/regexp-followup.md).
+A partial Math object identity is needed for correct new Math behavior, with its
+unknown API/tag/descriptor surface retained. No completion/publication claim yet.
+
 ## Unicode normalization through cached sirv — P055
 
 [P055](P055-unicode-normalization/task.md) implements pinned Unicode17 four-form
@@ -12,7 +22,8 @@ normalization and completes the original cached Unicode request plus decomposed
 filename control. Spec-first implementation and independent corpus/scalar checks
 pass. Frozen source383a3c9 passed238 suites/6566 tests and typecheck,46 historical
 skips unchanged; final independent12-suite review passed1414 tests. Exact-candidate
-CI and publication follow evidence commit.
+CI46485518136 passed; published94b94a5 with remote readback and all19 owner-file
+hashes verified.
 P054's cached target is satisfied by this scoped increment, not by weakening its
 input domain or treating the old frontier assertion as completion.
 

@@ -849,3 +849,12 @@ correct assignment evaluation order and persistent slice snapshots. This supplie
 shared mutation semantics needed by unknown-length compaction proofs; arbitrary
 length changes and store-aware induction remain subsequent work. See
 [task/review](agent-tasks/P053-symbolic-index-stores/task.md) for current validation.
+
+P056 adds catchable TypeErrors for known nonconstructors and generic intrinsic
+construction dispatch with explicit selected identity before ordinary allocation.
+Partial Math object and own-symbol absence facts preserve inherited hooks and
+unknown metadata. This is a shared prerequisite; RegExp is still unimplemented.
+Next correct the newly exposed preexisting Math.round/legacy method metadata
+unsoundness, then consume the hook for unchanged sirv custom ignores with pinned
+syntax validation. Symbolic length changes and store-aware induction remain open.
+See [construction contract](intrinsic-construction.md) and task evidence.
