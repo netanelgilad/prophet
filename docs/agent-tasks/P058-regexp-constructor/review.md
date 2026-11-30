@@ -108,3 +108,19 @@ constructor files to that selection. It now requires all original15 remain prese
 and executes all39 complete files/78 variants against pinned Node. This expands
 native validation rather than dropping the original assertion domain. No production
 code was changed for these corrections; renewed independent/full validation follows.
+
+The corrected three-spec run passes261 tests; independent correction review also
+passes3 suites/261 tests and typecheck with7 unchanged hashes. Original15 native
+files remain included and all39 current selected files execute78 variants.
+Corrected source/spec commit85a7a76 has unchanged production code frombacf7ad;
+root repeats the full suite/typecheck before final evidence and CI.
+
+## Final root validation
+
+Corrected source85a7a76 passed247 suites/7020 tests/46 historical skips and
+typecheck on pinned Node24.21.0, with all tracked source/spec/dependency/cache
+hashes unchanged. The full initial failing run and focused/independent migrations
+remain evidence. Exact four-scan counts, complete historical skip inventory and
+command/log/source hashes are in evidence.json. The corpus now has581 active
+files/1153 variants, including43 parse-negative files/85 variants. Final exact-head
+CI/publication follows; original HTML target stays open for P059.

@@ -7,7 +7,7 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 ## RegExp constructor and custom sirv ignores — P058
 
-[P058](P058-regexp-constructor/task.md) has frozen sourcebacf7ad and independent acceptance (25 suites/1895 tests/types,47 hashes unchanged). Full validation/CI/publication pending. Exact regexpp4.12.2 is pinned and installed without build
+[P058](P058-regexp-constructor/task.md) has frozen sourcebacf7ad and independent acceptance (25 suites/1895 tests/types,47 hashes unchanged). Corrected source85a7a76 passed247 suites/7020 tests/types,46 historical skips unchanged. Exact-head CI/publication pending. Exact regexpp4.12.2 is pinned and installed without build
 scripts in an isolated worktree; source/license hashes are retained. Constructor ordering and syntax versus matching boundaries pass focused controls.
 Original HTML custom-ignore dispatch remains OPEN at build.js107 +=, with the
 same inputs and desired-completion red retained for P059. P057 is published.
