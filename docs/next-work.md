@@ -1,4 +1,4 @@
-# Next work after P057
+# Next work after P058
 
 ## Current checkpoint
 
@@ -70,27 +70,30 @@ not implied. Open symbolic strings/forms and exotic conversions remain boundarie
 
 P056 fixes known nonconstructor guest errors and supplies explicit intrinsic
 construction dispatch before ordinary prototype allocation. Math becomes a partial
-modeled object; own-symbol absence facts preserve inherited hooks. The hook is
-embedding/test-only until its first production RegExp consumer.
+modeled object; own-symbol absence facts preserve inherited hooks. P058 supplies its first production consumer, bounded RegExp construction.
 
 P057 corrects Math.round raw-result/coercion/unknown-to-NaN defects and random/round
 constructibility. The CLI now consumes the same partial Math model with independent
 heap isolation. Concrete rounding and finite choices work; open symbolic rounding
 remains a typed stop after effects. Number.EPSILON and broader metadata remain gaps.
 
-Next implement the already-reached custom-ignore RegExp constructor against
-complete upstream and pinned native cases; see the [validator/provenance and
-resource plan](agent-tasks/P056-intrinsic-construction/regexp-followup.md). Preserve valid-but-unsupported
-patterns as analysis boundaries. The independent reasoning track remains symbolic
-sequence length changes and store-aware loop invariants; the Unicode package work
-does not replace those requirements.
+P058 adds bounded RegExp construction and independent syntax validation, with
+explicit parser/resource/compatibility boundaries. The original unchanged
+single:true/index.html custom-ignore request target is still OPEN: construction
+now succeeds, then sirv build.js107 reaches string `ctype += ';charset=utf-8'`.
+Keep the desired /PRIVATE404 and /public fallback200 scenarios and their domains;
+P059 should implement shared compound assignment and complete those same tests.
+See [constructor boundaries](regexp-constructor.md) and the task evidence.
 
-A separate path is custom ignores reaching new RegExp(x,'i'). Construction needs
-IsRegExp, call/construct identity, coercion order, source/flags and syntax-validity
-handling beyond the matcher's supported grammar; do not turn an unsupported valid
-pattern into SyntaxError. Sparse unshift deletion, implicit arguments/rest and
-other syntax remain open. Older includes/startsWith conversion and lookup limits
-are not globally repaired by P046's scoped and intrinsic tag guards.
+Shared compound assignment must evaluate a reference once, read its old value
+before RHS effects, perform correct primitive/string/numeric dispatch and write
+through the original reference. Scope complete Test262 files and boundary/effect/
+symbolic controls before implementation; do not recognize the sirv expression.
+RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
+exclusions, source/flag getters and public metadata remain separate gaps.
+The independent reasoning track remains symbolic sequence length changes and
+store-aware loop invariants. Sparse unshift deletion, implicit arguments/rest and
+other syntax remain open; package increments do not replace those requirements.
 
 ## Pending network event decision
 

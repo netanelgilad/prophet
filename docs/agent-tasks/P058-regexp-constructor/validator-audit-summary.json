@@ -1,0 +1,74 @@
+{
+  "status": "Scoped validator audit accepted only with additional decimal-run compatibility guard; no production files edited",
+  "finding": {
+    "pattern": "a{2147483648,2147483647}",
+    "flags": [
+      "",
+      "u",
+      "v"
+    ],
+    "regexpp": "SyntaxError",
+    "node": "normal construction",
+    "rootCause": "Pinned V8 saturates parsed quantifier bounds at RegExpTree::kInfinity before comparing; regexpp retains larger Number values"
+  },
+  "recommendation": {
+    "decimalRunMaximum": 2147483647,
+    "algorithm": "For each contiguous raw ASCII decimal run, reset value at nondigit; before multiply check value >214748364 or equal with digit>7. Stop analysis on overflow. Leading zeros remain admitted. Preserve length cap before scan, flags/conversions before pattern admission.",
+    "limits": "Conservative across escaped/class/literal/name text, not just quantifiers; no direct matcher expansion or numeric backreference claims."
+  },
+  "evidence": {
+    "firstComparison": {
+      "cases": 22294,
+      "mismatches": 42,
+      "allMismatchesHugeRepeatBounds": true,
+      "unexpectedExceptions": 0
+    },
+    "afterDecimalGuard": {
+      "admitted": 22096,
+      "excluded": 198,
+      "mismatches": 0
+    },
+    "targetedThresholdMatrix": {
+      "cases": 714,
+      "admitted": 210,
+      "allMismatchesOutsideAdmission": 96,
+      "admittedMismatches": 0,
+      "unexpectedExceptions": 0
+    },
+    "identifierTables": {
+      "codePoints": 1114112,
+      "scalarCodePoints": 1112064,
+      "loneSurrogateCodePoints": 2048,
+      "mismatches": 0,
+      "properties": [
+        "ID_Start",
+        "ID_Continue"
+      ]
+    },
+    "stress": {
+      "validatorCalls": 9000,
+      "patterns": 9,
+      "repetitionsEach": 1000,
+      "matchingExecuted": false
+    }
+  },
+  "resourceReview": [
+    "No native RegExp construction/matching in validator implementation; RegExpSyntaxError extends native SyntaxError only. Use RegExpValidator without visitor callbacks or AST builder.",
+    "Repeated-name BranchID.separatedFrom path requires an already registered same name; <=1 raw actual-or-potential named prefix prevents it even across second pass because group state is cleared.",
+    "Recursive descent only follows group/lookaround and v nested-class structure; <=32 total raw opening markers bounds recursion conservatively.",
+    "Remaining unbounded-looking loops consume finite source or fixed Unicode tables; decimal quantifiers do not expand repetitions. String accumulation may be quadratic but source<=512 bounds it.",
+    "Non-u named captures trigger at most one second pattern pass; fixed tables initialize once with bounded constants.",
+    "No unexpected non-RegExpSyntaxError from bounded probes; catch the exported RegExpSyntaxError only, allowing internal errors to remain implementation failures."
+  ],
+  "caveats": [
+    "Finite syntax comparisons and stress runs are not exhaustive grammar conformance or a formal worst-case performance proof.",
+    "Identifier code-point comparison is exhaustive only for the two raw Unicode property tables, not complete parser or group-name semantics.",
+    "Caps do not bound external coercion, symbolic branching, total program work, allocation failure, or legacy Cherow native literal compilation.",
+    "Pinned native runtime may have implementation behavior differing from ECMA grammar; unsupported boundaries must avoid silently attributing validator grammar to Node."
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/nodejs/node/v24.21.0/deps/v8/src/regexp/regexp-parser.cc",
+    "https://raw.githubusercontent.com/nodejs/node/v24.21.0/deps/v8/src/regexp/regexp-ast.h"
+  ],
+  "localEvidence": "/tmp/prophet-p058/resource-audit/evidence.json"
+}

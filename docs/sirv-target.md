@@ -178,3 +178,16 @@ bytes, or equate these concrete references with all-path proofs. Track residuals
 in LANG-001, CJS-001, FS-001, HTTP-008, TARGET-001 and TARGET-002 in the
 [implementation backlog](implementation-gaps.md); add precise IDs if those groups
 cannot describe a newly reached gap.
+
+## Custom-ignore constructor and retained HTML frontier (P058)
+
+Bounded shared RegExp construction now handles the custom `^/private(?:/|$)`
+pattern with i. The original single:true/index.html scenarios still require full
+completion: setup reaches unchanged build.js107 string `ctype += ';charset=utf-8'`.
+Native /PRIVATE404 and /public fallback200 controls retain their original domains;
+P058 exact-frontier assertions are progress evidence, not request-completion proof.
+A separate malformed-pattern setup witness throws SyntaxError. The original
+conditional valid/error program reaches the legacy compound-assignment frontier;
+joined completion remains OPEN rather than established by separate witnesses. P059 compound assignment
+is the shared prerequisite. Broader matcher, parser and stream/transport boundaries
+remain as described in [RegExp construction](regexp-constructor.md).

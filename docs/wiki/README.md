@@ -80,3 +80,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Intrinsic construction](intrinsic-construction.md): guest nonconstructor errors, selected identity, stopped callback state, partial Math and own-symbol absence facts (P056).
 
 - [Math.round soundness](math-round.md): Number representation, unknown-input stops, signed zero/ties, builtin construction and shared CLI Math (P057).
+
+- [RegExp constructor](regexp-constructor.md): call/brand/order, branch-local identity, validator compatibility and explicit admission (P058).

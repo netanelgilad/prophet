@@ -1,8 +1,11 @@
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
 import { getObjectPrototype } from "../Object/prototype";
-import { Any, ESNumber } from "../types";
+import { Any, ESNumber, Undefined } from "../types";
 import { getRegExpTest } from "./intrinsic";
+import { ESBuiltinFunction } from "../Function/Function";
+import { matchSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 
 export type TESRegExp = TESObject & {
   // ECMAScript internal source/flags, separate from guest properties. No native
@@ -11,10 +14,14 @@ export type TESRegExp = TESObject & {
 };
 
 let prototype: TESObject | undefined;
-function getRegExpPrototype(): TESObject {
+export function getRegExpPrototype(): TESObject {
   if (!prototype) prototype = markUnsupportedBoundaryObject(Object.assign(ESObject({ test: getRegExpTest() }, "unmodeled"), {
     prototype: getObjectPrototype(), modeledPrototype: true,
     unknownProperties: "RegExp prototype API",
+    knownAbsentOwnSymbols: [toPrimitiveSymbol],
+    wellKnownSymbols: new Map([[matchSymbol, markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*() {
+      throw new UnsupportedAnalysisError("RegExp Symbol.match execution is not yet supported");
+    }), { unknownProperties: "RegExp Symbol.match API", modeledInheritedProperties: ["call"] }))]]),
     unmodeledPropertyWrites: ["test"],
     unmodeledOwnPropertyInspection: "RegExp prototype descriptors"
   }));
@@ -32,15 +39,25 @@ export function hasIntrinsicRegExpPrototype(value: TESRegExp): boolean {
   return value.prototype === getRegExpPrototype();
 }
 
-export function createRegExpLiteral(pattern: string, flags: string): TESRegExp {
-  const value = markUnsupportedBoundaryObject(Object.assign(ESObject({ lastIndex: ESNumber(0) }, "unmodeled"), {
-    regexpData: Object.freeze({ originalSource: pattern, originalFlags: flags }),
-    prototype: getRegExpPrototype(), modeledPrototype: true,
+export function allocateRegExp(prototype: Any): TESObject {
+  const value = markUnsupportedBoundaryObject(Object.assign(ESObject({ lastIndex: Undefined }, "unmodeled"), {
+    prototype, modeledPrototype: true,
+    knownAbsentOwnSymbols: [matchSymbol, toPrimitiveSymbol],
     unknownProperties: "RegExp instance API",
-    modeledInheritedProperties: ["test"],
+    modeledInheritedProperties: ["test", "constructor"],
     unmodeledPropertyWrites: ["test"],
     unmodeledOwnPropertyInspection: "RegExp instance descriptors"
   }));
-  instances.add(value);
   return value;
+}
+
+export function initializeRegExp(value: TESObject, pattern: string, flags: string): TESRegExp {
+  const initialized = Object.assign(value, { regexpData: Object.freeze({ originalSource: pattern, originalFlags: flags }) });
+  initialized.properties.lastIndex = ESNumber(0);
+  instances.add(initialized);
+  return initialized;
+}
+
+export function createRegExpLiteral(pattern: string, flags: string): TESRegExp {
+  return initializeRegExp(allocateRegExp(getRegExpPrototype()), pattern, flags);
 }

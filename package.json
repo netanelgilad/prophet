@@ -14,6 +14,7 @@
     "@deaven/bottomdash": "^1.0.0",
     "@deaven/tuple": "^1.0.0",
     "@deaven/unimplemented": "^1.0.1",
+    "@eslint-community/regexpp": "4.12.2",
     "cherow": "1.5.4",
     "immer": "^1.12.1",
     "lodash": "^4.17.13"

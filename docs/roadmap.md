@@ -866,3 +866,13 @@ signed zero/ties and effects pass; open rounding remains unsupported rather than
 concretized. Next consume intrinsic construction for unchanged sirv custom ignores;
 Number.EPSILON and wider metadata remain conformance gaps, and store-aware symbolic
 sequence induction remains an independent roadmap goal. See [rounding contract](math-round.md).
+
+### P058: RegExp constructor prerequisite and retained HTML target
+
+[P058](regexp-constructor.md) supplies shared RegExp call/new, IsRegExp, clone and
+bounded independent syntax validation. Its conservative grammar/resource exclusions
+remain visible, and matching stays in the existing domain. The SAME unchanged sirv
+single:true/index.html custom-ignore scenarios advance to string += at build.js107.
+Their desired request completion remains open; P059 should add shared compound
+assignment and rerun the original domains. Neither an exact frontier assertion nor
+native reference output establishes completed symbolic request execution.

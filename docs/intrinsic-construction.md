@@ -42,3 +42,5 @@ files activate; the remaining43 files retain [recorded whole-file frontiers](age
 At P056, Math.round raw-result/coercion defects and legacy random/round constructor
 metadata remained deferred. [P057](math-round.md) repairs those specific defects;
 broader Math/metadata/conversion support and RegExp remain separate gaps.
+
+P058 adds the first production hook consumer: [bounded RegExp construction](regexp-constructor.md), with call/construct ordering and independent branch-local initialization. Historical embedding-only status above describes P056.

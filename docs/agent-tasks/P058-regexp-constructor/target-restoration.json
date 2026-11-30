@@ -1,0 +1,17 @@
+{
+  "originalDesiredSpec": "/tmp/prophet-p058/sirv-desired-complete.spec.ts.txt",
+  "sha256": "42c52ea9cfbe3d5bafe07556d886f69afa76429238c3bdb81b663955a08ed935",
+  "status": "OPEN: P058 same-input frontier does not satisfy request completion; restore and finish in P059",
+  "inputs": {
+    "file": "index.html",
+    "single": true,
+    "ignores": [
+      "^/private(?:/|$)"
+    ],
+    "requests": [
+      "/PRIVATE",
+      "/public"
+    ],
+    "conditional": "same unknown Boolean valid/invalid pattern choice"
+  }
+}

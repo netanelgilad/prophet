@@ -1,0 +1,55 @@
+{
+  "url": "https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.2.tgz",
+  "integrity": "sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==",
+  "tarballBytes": 73417,
+  "tarballSHA256": "b5cb22e604ad47f511e96b7aa57910995994f3e48744fbc507018da9efae0f12",
+  "gitHead": "11f93e01a21638fc2b95dfcd750ff1385ed9c5f1",
+  "files": {
+    "package/LICENSE": {
+      "bytes": 1071,
+      "sha256": "fcf6eabf68ca96988a6b506b4fdc6cc32535d80eb2e11c79724af5ac6f50262b"
+    },
+    "package/index.js": {
+      "bytes": 109704,
+      "sha256": "8f9526195a26cb0d47a48528e61f0083596d397092296a44fc1c1ac470aba336"
+    },
+    "package/package.json": {
+      "bytes": 2783,
+      "sha256": "63a3c5c082235b46ac213fe91d4b8869d16b0e90d8047f5fe50aefa2dd11d292"
+    },
+    "package/index.js.map": {
+      "bytes": 103754,
+      "sha256": "12faf4cad465f87c4df7b9648e6b7430ad52751997222b49b9949d37b46a33e1"
+    },
+    "package/index.mjs.map": {
+      "bytes": 103745,
+      "sha256": "27596035d52e1777443855a42656917913823655a2a7b38aa46b47d9b28b6b30"
+    },
+    "package/README.md": {
+      "bytes": 5663,
+      "sha256": "711a373313841ec60eee6bebdf1a5a07a0e290cb25e3fdbbd16fb8165861283e"
+    },
+    "package/index.mjs": {
+      "bytes": 109467,
+      "sha256": "48785b8d5347601f1be180d0ff0ea1d87b51cb7886790c3caae8795f4339a1f3"
+    },
+    "package/index.d.ts": {
+      "bytes": 37807,
+      "sha256": "aca61784f6440624deb451957e49633daa8e8d6009625f8f30b9b56e67bda265"
+    }
+  },
+  "installedVersion": "4.12.2",
+  "installedFilesVerified": true,
+  "installCommand": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node .yarn/releases/yarn-3.1.1.cjs add --exact --mode skip-build @eslint-community/regexpp@4.12.2",
+  "installExitCode": 0,
+  "installLog": "/tmp/prophet-p058/dependency-install.log",
+  "installLogSHA256": "1e7e38a4fc84a21bc3fc2c360df3121eb0286a722e361cdb9367a4536bec3236",
+  "isolation": "Fresh worktree with its own node_modules; no lifecycle build scripts; existing dependency resolutions unchanged",
+  "yarnCache": {
+    "path": ".yarn/cache/@eslint-community-regexpp-npm-4.12.2-3d54624470-1770bc81f6.zip",
+    "bytes": 74460,
+    "sha256": "1cf3aed380c597d41fef46d34465e9d71e69f15d32133066097b31c1da842b93",
+    "sha512": "1770bc81f676a72f65c7200b5675ff7a349786521f30e66125faaf767fde1ba1c19c3790e16ba8508a62a3933afcfc806a893858b3b5906faf693d862b9e4120",
+    "allPackageFilesVerified": true
+  }
+}

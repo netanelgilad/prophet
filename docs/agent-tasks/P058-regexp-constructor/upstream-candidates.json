@@ -1,0 +1,692 @@
+[
+  {
+    "file": "15.10.4.1-1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "15.10.4.1-1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "15.10.4.1-2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "15.10.4.1-2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "15.10.4.1-3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "15.10.4.1-3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "15.10.4.1-4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "15.10.4.1-4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.3.1_A1_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T3.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T4.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A1_T5.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.3.1_A2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.3.1_A2_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.3.1_A2_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.3.1_A3_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A3_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A3_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.3.1_A3_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T3.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T4.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A1_T5.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A2_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A2_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A2_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A2_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A3_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T3.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T4.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A3_T5.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T3.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T4.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A4_T5.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A5_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A5_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A6_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A6_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A7_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A7_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A7_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A7_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T1.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T10.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T10.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T11.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T11.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T12.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T12.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T13.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T13.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T2.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T3.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T4.js",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "S15.10.4.1_A8_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "S15.10.4.1_A8_T5.js",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "S15.10.4.1_A8_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A8_T9.js",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "S15.10.4.1_A8_T9.js",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "S15.10.4.1_A9_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A9_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A9_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A9_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A9_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "S15.10.4.1_A9_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "call_with_non_regexp_same_constructor.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "call_with_non_regexp_same_constructor.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "call_with_regexp_match_falsy.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "call_with_regexp_match_falsy.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "call_with_regexp_not_same_constructor.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "call_with_regexp_not_same_constructor.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "duplicate-flags.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "duplicate-flags.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "from-regexp-like-flag-override.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-flag-override.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-ctor-err.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-ctor-err.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-flags-err.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-flags-err.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-source-err.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-get-source-err.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "from-regexp-like-short-circuit.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "from-regexp-like-short-circuit.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "from-regexp-like.js",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "from-regexp-like.js",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "proto-from-ctor-realm.js",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "proto-from-ctor-realm.js",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "valid-flags-y.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "valid-flags-y.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/regexp/S7.8.5_A4.1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/regexp/S7.8.5_A4.1.js",
+    "variant": "strict",
+    "error": ""
+  }
+]

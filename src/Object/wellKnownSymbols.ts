@@ -1,4 +1,4 @@
-import { unsupportedPropertyError } from "../execution-context/analysis-failure";
+import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { Any, isESNull, Undefined, WithProperties } from "../types";
 import { withValue } from "../conversion/toString";
 import { BranchResult } from "../execution-context/branches";
@@ -16,7 +16,8 @@ export function readWellKnownSymbol(
   value: Any, key: { name: string }, context: TExecutionContext, seen: Any[] = []
 ): BranchResult {
   return withValue(value, context, (object, branch) => {
-    if (seen.includes(object)) throw new Error("Cyclic symbol lookup prototypes are not yet supported");
+    if (seen.length >= 256) throw new ExecutionBudgetError("Symbol lookup exceeds 256 prototype objects");
+    if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic symbol lookup prototypes are not yet supported");
     const slots = (object as WithProperties).wellKnownSymbols;
     if (slots && slots.has(key)) return [slots.get(key)!, branch];
     const partial = (object as WithProperties).unknownProperties;

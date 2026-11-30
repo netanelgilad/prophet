@@ -13,6 +13,32 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P058: complete RegExp construction and literal prototype cases.
+  "built-ins/RegExp/15.10.4.1-2.js",
+  "built-ins/RegExp/15.10.4.1-3.js",
+  "built-ins/RegExp/15.10.4.1-4.js",
+  "built-ins/RegExp/S15.10.3.1_A2_T1.js",
+  "built-ins/RegExp/S15.10.3.1_A2_T2.js",
+  "built-ins/RegExp/S15.10.4.1_A2_T2.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T1.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T3.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T4.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T6.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T7.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T8.js",
+  "built-ins/RegExp/S15.10.4.1_A5_T9.js",
+  "built-ins/RegExp/S15.10.4.1_A8_T12.js",
+  "built-ins/RegExp/S15.10.4.1_A8_T13.js",
+  "built-ins/RegExp/S15.10.4.1_A8_T6.js",
+  "built-ins/RegExp/S15.10.4.1_A8_T7.js",
+  "built-ins/RegExp/S15.10.4.1_A8_T8.js",
+  "built-ins/RegExp/S15.10.4.1_A9_T1.js",
+  "built-ins/RegExp/S15.10.4.1_A9_T2.js",
+  "built-ins/RegExp/S15.10.4.1_A9_T3.js",
+  "built-ins/RegExp/call_with_regexp_not_same_constructor.js",
+  "built-ins/RegExp/duplicate-flags.js",
+  "built-ins/RegExp/valid-flags-y.js",
+  "language/literals/regexp/S7.8.5_A4.1.js",
   // P057: complete concrete Math.round behavior, including signed zero.
   "built-ins/Math/round/S15.8.2.15_A1.js",
   "built-ins/Math/round/S15.8.2.15_A2.js",

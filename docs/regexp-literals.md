@@ -17,16 +17,17 @@ nonconfigurable in ECMAScript; the current enumerable-data descriptor model
 cannot represent that, so own inspection, Object.keys/spread and descriptor
 operations are guarded instead of treating it as an ordinary enumerable field.
 The inherited `test` method now supports the bounded domain below. Unmodeled
-members, including exec/source/flags/constructor, RegExp string coercion and
+members, including exec/source/flags, RegExp string coercion and
 additional property writes stop at typed execution boundaries. Writing `test`
 still stops; exposing its read does not admit method replacement.
 Normal siblings continue; catch/finally do not recover a stopped leaf.
 
-The global RegExp constructor, matching outside the domain below, match results,
-other public prototype getters/methods, dynamic construction, species, symbol dispatch, replacement,
-iteration, descriptor definition/deletion and full prototype mutation remain
-unfinished. This slice does not expose RegExp.prototype for mutation, and does
-not relax the existing Node URL model's unchanged-intrinsics assumption. It
+P058 adds [bounded RegExp call/new construction](regexp-constructor.md), exposes
+constructor/prototype identity and shared IsRegExp facts. Matching outside the
+domain below, results, other getters/methods, species, public symbol execution,
+replacement, iteration, descriptors and full prototype mutation remain unfinished.
+The exposed prototype retains mutation guards, preserving the Node URL model's
+unchanged-intrinsics assumption. It
 adds no native matching backend or claim about target-engine regex performance.
 
 ## Parser admission and source retention
@@ -37,7 +38,8 @@ compiler, first without flags and then with them. That existing compilation
 step is not matching or execution of a guest program. Its result can depend on
 the host engine version and Unicode database. Validation in this increment uses
 Node v24.21.0 (V8 13.6.233.17-node.53, Unicode 17.0); Prophet does not enforce that
-host version or implement an independent portable RegExp grammar. This is an
+host version for literal compilation. P058 constructor validation uses a separate
+pinned independent validator; it does not replace Cherow literal admission. This is an
 explicit parser gap, not complete Node 24 grammar conformance.
 
 Cherow silently returns a null literal value when flag-sensitive compilation
@@ -75,7 +77,8 @@ The complete `inequality.js` is not selected in this increment; its historical
 for-loop prerequisite has since gained bounded shared support and awaits a
 separate whole-file reassessment. `lastIndex.js` requires propertyHelper.js, writable and
 nonconfigurable/nonenumerable descriptor inspection, and deletion semantics.
-`S7.8.5_A4.1.js` requires the actual RegExp constructor/prototype for instanceof.
+`S7.8.5_A4.1.js` historically required constructor/prototype identity; P058 records
+its reassessment alongside constructor candidates.
 The source/flag getter cases (`S7.8.5_A1.1_T1.js`, `S7.8.5_A3.1_T1.js`) and
 `y-assertion-start.js` require public getters or actual matching. The complete
 `language/expressions/typeof/built-in-exotic-objects-no-call.js` also requires
@@ -103,7 +106,7 @@ ordinary `.call`, and is not constructible. Primitive receivers throw TypeError
 before input conversion; an ordinary receiver without callable exec throws after
 conversion. Callable custom exec dispatch stops as unsupported, even though it
 is valid JavaScript. Actual public exec and result objects are still absent.
-Guest writes to exec/test and exposure/mutation of RegExp.prototype remain guarded;
+Guest writes to exec/test and unmodeled mutation of RegExp.prototype remain guarded;
 custom embedding layouts or custom Symbol.toPrimitive hooks are rejected.
 Input/lastIndex conversion admits primitives and ordinary objects; arrays and
 functions (including customized ones) stop before conversion as an explicit

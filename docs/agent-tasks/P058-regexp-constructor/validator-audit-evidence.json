@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "/tmp/prophet-p058/resource-audit/probe.js"
+  ],
+  "exit": 0,
+  "seconds": 0.909,
+  "files": {
+    "/tmp/prophet-p058/resource-audit/probe.js": "7d048bf2ef5b05dca830015397b486e706407a7367713e683e6cf5203d618094",
+    "/tmp/prophet-p058/resource-audit/probe.stdout.json": "7e8f12001c2119cc953abac3b92d4f15839f476271aa23a669ab6b3542d1d671",
+    "/tmp/prophet-p058/resource-audit/probe.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "threshold": {
+    "argv": [
+      "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+      "/tmp/prophet-p058/resource-audit/threshold.js"
+    ],
+    "exit": 0,
+    "seconds": 0.216,
+    "files": {
+      "/tmp/prophet-p058/resource-audit/threshold.js": "a731e326d1fbd74cda266a8daa1aa17996e170897750cad5aacb2b830f78587e",
+      "/tmp/prophet-p058/resource-audit/threshold.stdout.json": "9e575082e68dbce1295e9378c64e250bb5a584ddb6bd700f2cd22a1fca69be2f",
+      "/tmp/prophet-p058/resource-audit/threshold.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "filteredComparison": {
+    "argv": [
+      "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+      "/tmp/prophet-p058/resource-audit/probe-v2.js"
+    ],
+    "exit": 0,
+    "seconds": 0.755,
+    "files": {
+      "/tmp/prophet-p058/resource-audit/probe-v2.js": "a1c0a99862b243fa98cd681aada415cb3eed98dc0fd042c6ab1a304e048a986c",
+      "/tmp/prophet-p058/resource-audit/probe-v2.stdout.json": "3eed5752d34441161e965de0ddbe25dbf09456cb84adba2b2c1262e9592ad8e3",
+      "/tmp/prophet-p058/resource-audit/probe-v2.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "task": "P058",
+  "status": "source and implementation specs frozen; independent final/root full validation pending; original sirv response target remains partial",
+  "base": "45e9953a76a79f94c5212afbdd052237d4b7f802",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p058-regexp-constructor/prophet",
+  "ownedFiles": {
+    "src/regexp/constructor.ts": "58d5c2955d231d8ff2ebec0a0f82744e3dedf575ddb6b18dcfac1f2bde6d16e7",
+    "src/regexp/syntax.ts": "a7784d50b16f1dfad00e6c9489dc6bfe24b7f87bcf3fc4e98a1233fbe8ef16ae",
+    "src/regexp/protocol.ts": "4e294a34660a6373472239e55a0d6b8a58a9090f2624647d49a74dfd303ec715",
+    "src/regexp/RegExp.ts": "924ce17383e936b48dd2e2996e0543961bc06171620d6c38b7fd2692c2d0fc5e",
+    "src/regexp/intrinsic.ts": "c66749d33dadbbe7c9dac67a600fffc5a14bd418aec279228c8457a40d88b581",
+    "src/execution-context/ESInitialGlobal.ts": "64d7b3030b0e8049d731525c9e1ac51c86240c78caa223bf0eabcf7882febef5",
+    "src/Object/wellKnownSymbols.ts": "b3f0632081fa602a4d780e22040f125e066098c801dd48c2f173aea402332134",
+    "src/string/startsWith.ts": "9022dcc947d52ce84f7fc8c5dbccacf0d2c605814ebb920b3ef27f662ebf7d37",
+    "src/string/includes.ts": "baecdc9728146ee52723a5bade6007a50811676b5bb167c8a9f6237eb39453af",
+    "test/regexp-constructor.spec.ts": "58218f1a648820f387355ded6d880ff8cad5ef65c07695e8e4f6fb79d76488a4",
+    "test/regexp-syntax.spec.ts": "d61e5f97fc141709586a5785fa78800baa62296f9ac3b3c34602a356896538c9",
+    "test/sirv-custom-ignore.spec.ts": "89fc5eb8576eb58a62917a7b584a3e9313006dc58fdb674336cd7cd7ca4dd2bb",
+    "test/regexp-literals.spec.ts": "132cc14312d9a4e27b68fd9db50859c684dfe03935af3562d930de1344985408",
+    "test/test262.spec.ts": "c36a8bafbce855a00040ca7da4599f467548f7a60a8635ac32099d2adfd04230"
+  },
+  "logs": {
+    "implementation-red2.log": {
+      "path": "/tmp/prophet-p058/implementation-red2.log",
+      "sha256": "81969fb914486d5e17b6965b360e578c2092d3ce321eb9c318615a735e81223e"
+    },
+    "sirv-red.log": {
+      "path": "/tmp/prophet-p058/sirv-red.log",
+      "sha256": "77528c8e69f932c5b9a734a445c1895a273344faee9182148d69005fa4492561"
+    },
+    "green1.log": {
+      "path": "/tmp/prophet-p058/green1.log",
+      "sha256": "6fb269ba91604133c7478604d6e0a6e2748323cc7c7bed5eb929dcf2c0433d52"
+    },
+    "branch-state-red.log": {
+      "path": "/tmp/prophet-p058/branch-state-red.log",
+      "sha256": "583381d3b79b683fb96924fbb83275dee25870d826c43e59da08595c556edfaa"
+    },
+    "large-quantifier-red.log": {
+      "path": "/tmp/prophet-p058/large-quantifier-red.log",
+      "sha256": "5ac67b7e6930ae00c3fc47499b296a6ae6ae27f5db036aa7058bf4c7f4b3e14a"
+    },
+    "prototype-admission-red.log": {
+      "path": "/tmp/prophet-p058/prototype-admission-red.log",
+      "sha256": "005667b23ee6e4277f8264bb0d6ccf1a0342f4f2e2657ab834063c4b4baf52fb"
+    },
+    "affected-final.log": {
+      "path": "/tmp/prophet-p058/affected-final.log",
+      "sha256": "fe59d124c752edb7796de4c140aa86a4d4a20af9ac4e3e24823c1f1680edd8d7"
+    },
+    "types-final.log": {
+      "path": "/tmp/prophet-p058/types-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sirv-desired-complete.spec.ts.txt": {
+      "path": "/tmp/prophet-p058/sirv-desired-complete.spec.ts.txt",
+      "sha256": "42c52ea9cfbe3d5bafe07556d886f69afa76429238c3bdb81b663955a08ed935"
+    }
+  },
+  "commands": {
+    "node": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node",
+    "jestPrefix": "PROPHET_NODE_BINARY=/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node /tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node .yarn/releases/yarn-3.1.1.cjs test --runInBand",
+    "affectedSpecs": [
+      "test/regexp-constructor.spec.ts",
+      "test/regexp-syntax.spec.ts",
+      "test/regexp-constructor-review.spec.ts",
+      "test/sirv-custom-ignore.spec.ts",
+      "test/regexp-literals.spec.ts",
+      "test/regexp-test.spec.ts",
+      "test/regexp-ignorecase.spec.ts",
+      "test/string-startswith.spec.ts",
+      "test/string-includes.spec.ts",
+      "test/string-replace.spec.ts",
+      "test/test262.spec.ts",
+      "test/intrinsic-construction.spec.ts",
+      "test/intrinsic-construction-review.spec.ts",
+      "test/instanceof-internal.spec.ts",
+      "test/instanceof.spec.ts",
+      "test/sirv-decode-uri.spec.ts",
+      "test/sirv-brotli.spec.ts",
+      "test/sirv-dev.spec.ts",
+      "test/min.spec.ts",
+      "test/loop-min.spec.ts"
+    ],
+    "typecheck": "/tmp/prophet-node-24.21.0/node-v24.21.0-darwin-arm64/bin/node .yarn/releases/yarn-3.1.1.cjs typecheck"
+  },
+  "validation": {
+    "affectedExit": 0,
+    "suites": 20,
+    "passedTests": 1823,
+    "historicalSkippedTests": 46,
+    "typecheckExit": 0,
+    "diffCheckExit": 0,
+    "primaryBaselineRed": {
+      "failed": 65,
+      "passed": 1
+    },
+    "sirvBaselineRed": 3,
+    "rootBranchCorrectionsRed": 3,
+    "largeQuantifierRedFailed": 5,
+    "selfReviewPrototypeRedFailed": 2
+  },
+  "upstream": {
+    "wholeFiles": 69,
+    "executedVariants": 138,
+    "metadataRecords": 0,
+    "passingWholeFiles": 25,
+    "activeFiles": [
+      "15.10.4.1-2.js",
+      "15.10.4.1-3.js",
+      "15.10.4.1-4.js",
+      "S15.10.3.1_A2_T1.js",
+      "S15.10.3.1_A2_T2.js",
+      "S15.10.4.1_A2_T2.js",
+      "S15.10.4.1_A5_T1.js",
+      "S15.10.4.1_A5_T3.js",
+      "S15.10.4.1_A5_T4.js",
+      "S15.10.4.1_A5_T6.js",
+      "S15.10.4.1_A5_T7.js",
+      "S15.10.4.1_A5_T8.js",
+      "S15.10.4.1_A5_T9.js",
+      "S15.10.4.1_A8_T12.js",
+      "S15.10.4.1_A8_T13.js",
+      "S15.10.4.1_A8_T6.js",
+      "S15.10.4.1_A8_T7.js",
+      "S15.10.4.1_A8_T8.js",
+      "S15.10.4.1_A9_T1.js",
+      "S15.10.4.1_A9_T2.js",
+      "S15.10.4.1_A9_T3.js",
+      "call_with_regexp_not_same_constructor.js",
+      "duplicate-flags.js",
+      "language/literals/regexp/S7.8.5_A4.1.js",
+      "valid-flags-y.js"
+    ],
+    "remainingWholeFiles": 44,
+    "inventory": "/tmp/prophet-p058/upstream-candidates.json",
+    "scope": "All68 root-level constructor-family files selected by S15.10.[34].1_*,15.10.4.1-*,from-regexp*,call_with_*,proto-from-ctor*, duplicate-flags.js and valid-flags-y.js; plus language/literals/regexp/S7.8.5_A4.1.js."
+  },
+  "correctionsAttribution": [
+    "Primary first red had fixture missing brace; use corrected red2, not red1 collection failure, as baseline evidence.",
+    "Root review caught mutable shared allocation after conversion forks and selected undefined defaults. Three primary red controls preceded per-final-leaf initialization/default-dispatch fixes; reviewer independently covers identities/snapshots.",
+    "Resource auditor found V8/regexpp huge-quantifier divergence. Raw numeric value cap adopted with primary red/native comparisons; no native guest validator.",
+    "Implementation self-review found unclassified newTarget prototype fallback and explicit unknown array prototype admission; two red controls preceded typed guards.",
+    "Existing regexp.test diagnostic strings preserved after helper extraction. Literal constructor rejection replaced with actual same-domain completed branch/state assertions.",
+    "Sirv desired-complete file archived before migrating assertions to exact newly reached legacy compound-assignment frontier."
+  ],
+  "admission": {
+    "patternUTF16": 512,
+    "rawOpeningMarkers": 32,
+    "rawPotentialNamedCaptures": 1,
+    "rawDecimalRunMaximum": 2147483647,
+    "prototypeLookupObjects": 256,
+    "falseStops": "Raw opening/name/numeric markers can occur in sequential, escaped, literal or class text; leading decimal zeros are admitted if numeric value remains within ceiling.",
+    "order": "IsRegExp, call identity, branded fields/regexp-like property reads, prototype capture, pattern and flags conversion, flags check, pattern admission and independent validator."
+  },
+  "package": {
+    "unchangedSource": "sirv3.0.2+three pinned dependencies",
+    "domain": "single:true,index.html,ignores:[^/private(?:/|$)],/PRIVATE and/public",
+    "nativeResponses": "404 empty and200 fallback body",
+    "vmReached": "Complete custom ignore RegExp construction with i, then build.js107 ctype+=charset at text/html; exact3FScalls retained,noHTTP/noStreams.",
+    "symbolic": "Original Boolean valid/malformed input retained; legacy += exits at valid-branch checkpoint. Separate malformed witness proves guest SyntaxError before FS. Not a completed symbolic join.",
+    "pending": "P059 shared compound assignment, then original listen/request/stream/response acceptance; archived desired spec and green1 red retained."
+  },
+  "remaining": [
+    "General source/flags/getter/descriptor/exec/@@match APIs and supported matcher limits unchanged.",
+    "RegExp prototype test/exec/toString/prototype writes remain guarded; constructor link reads/writes modeled through heap.",
+    "Public Symbols, custom Symbol.toPrimitive and array/function conversion remain unsupported; shared IsRegExp replaces startsWith/includes divergent shortcuts.",
+    "Dynamic unknown/unclassified prototypes stay explicit boundaries; custom known object prototypes construct but matching layout may stop.",
+    "Syntax guards are conservative analysis boundaries; admitted regexpp SyntaxError yields guest SyntaxError with unknown message; internal/resource errors not caught as guest errors.",
+    "Cherow literal parsing/native literal validation remains separate existing pipeline; modern constructor d/v admission is not literal-parser expansion.",
+    "44 constructor-family whole files still blocked by getters, wrappers, public Symbols/accessors, realms/harness or other APIs.",
+    "Original sirv custom-ignore full response objective remains open until compound assignment support."
+  ],
+  "ownership": "Root owns dependency/lock/cache/provenance/docs/publication; reviewer owns independent spec. Implementation made no commits or pushes."
+}

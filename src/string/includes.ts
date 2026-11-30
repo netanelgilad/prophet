@@ -1,13 +1,12 @@
-import { Any, FunctionImplementation, isESNull, isUndefined, TESNumber, ThrownValue, Undefined } from "../types";
-import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
+import { Any, TESBoolean, FunctionImplementation, isESNull, isUndefined, TESNumber, ThrownValue, Undefined } from "../types";
+import { ESBoolean } from "../boolean/ESBoolean";
 import { ESString, TESString } from "./String";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { toNumber } from "../conversion/toNumber";
-import { readWellKnownSymbol, toPrimitiveSymbol, matchSymbol } from "../Object/wellKnownSymbols";
+import { readWellKnownSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { createError } from "../error/Error";
-import { prototypeOf } from "../Object/prototype";
-import { isRegExp } from "../regexp/RegExp";
+import { isRegExpValue } from "../regexp/protocol";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -37,28 +36,8 @@ function convert(input: Any, context: TExecutionContext, numeric: boolean): Bran
 }
 
 function rejectRegExp(input: Any, context: TExecutionContext, proceed: (context: TExecutionContext) => BranchResult): BranchResult {
-  return withValue(input, context, (value, branch) => {
-    const reject = (current: TExecutionContext): BranchResult => [ThrownValue(createError("TypeError", ESString("First argument to String.prototype.includes must not be a regular expression"))), current];
-    if (isRegExp(value)) {
-      // Intrinsic RegExp models carry an intentionally partial prototype. Its
-      // default @@match is known, but any declared override wins first.
-      let holder: Any = value;
-      const seen = new Set<Any>();
-      while (!isESNull(holder)) {
-        if (seen.has(holder)) throw new UnsupportedAnalysisError("Cyclic RegExp match lookup is not yet supported");
-        seen.add(holder);
-        const slots = (holder as {wellKnownSymbols?: Map<object, Any>}).wellKnownSymbols;
-        if (slots && slots.has(matchSymbol)) return withValue(slots.get(matchSymbol)!, branch, (hook, after) =>
-          isUndefined(hook) ? reject(after) : evaluateBranches(coerceToBoolean(hook), after, reject, proceed));
-        holder = prototypeOf(holder);
-      }
-      return reject(branch);
-    }
-    if (!isObjectValue(value)) return proceed(branch);
-    return bindNormal(readWellKnownSymbol(value, matchSymbol, branch), (hook, afterHook) =>
-      withValue(hook, afterHook, (selected, current) => isUndefined(selected) ? proceed(current) :
-        evaluateBranches(coerceToBoolean(selected), current, reject, proceed)));
-  });
+  return bindNormal(isRegExpValue(input, context), (classification, after) => evaluateBranches(classification as TESBoolean, after,
+    rejected => [ThrownValue(createError("TypeError", ESString("First argument to String.prototype.includes must not be a regular expression"))), rejected], proceed));
 }
 
 export const stringIncludes: FunctionImplementation = function*(self, args, context) {

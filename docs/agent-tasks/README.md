@@ -5,12 +5,20 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## RegExp constructor and custom sirv ignores — P058
+
+[P058](P058-regexp-constructor/task.md) is in spec-first implementation and
+independent review. Exact regexpp4.12.2 is pinned and installed without build
+scripts in an isolated worktree; source/license hashes are retained. Constructor
+ordering, syntax versus matching boundaries and unchanged custom-ignore request
+paths are acceptance targets, not completed claims. P057 is published.
+
 ## Math.round and shared CLI Math — P057
 
 [P057](P057-math-round/task.md) corrects raw numeric output, conversion and unknown
 concretization; random/round now reject construction. The CLI shares the model with
 verified heap isolation. Spec-first implementation/independent review passed focused
-checks. Independent15-suite review passed1427 tests; full243-suite validation passed6797 tests and typecheck with46 historical skips unchanged. Exact-head CI/publication pending.
+checks. Independent15-suite review passed1427 tests; full243-suite validation passed6797 tests and typecheck with46 historical skips unchanged. CI46492494378 passed; published45e9953 with remote readback and all19 owner files preserved.
 
 ## Intrinsic construction and guest failures — P056
 

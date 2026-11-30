@@ -13,6 +13,7 @@ import { getObjectPrototype } from "../Object/prototype";
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
 import { getArrayConstructor } from "../array/prototype";
+import { getRegExpConstructor } from "../regexp/constructor";
 
 ObjectConstructor.properties.prototype = getObjectPrototype();
 Object.assign(ObjectConstructor.properties.prototype.properties, { constructor: ObjectConstructor });
@@ -45,6 +46,7 @@ export const ESInitialGlobal = ESObject({
   Object: ObjectConstructor,
   Array: getArrayConstructor(),
   Symbol: unavailableSymbol,
+  RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
   EvalError: getErrorConstructor("EvalError"),
   RangeError: getErrorConstructor("RangeError"),

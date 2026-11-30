@@ -51,7 +51,7 @@ test("lastIndex writes retain aliases, symbolic correlation and earlier snapshot
 });
 
 for (const operation of [
-  'value.exec("a")', 'value.test("a")', 'value.source', 'value.flags', 'value.global', 'value.constructor',
+  'value.exec("a")', 'value.test("a")', 'value.source', 'value.flags', 'value.global',
   'value.extra', 'value.extra = 1', 'value.source = "other"', 'String(value)',
   'Object.prototype.toString.call(value)', 'Object.prototype.hasOwnProperty.call(value, "lastIndex")',
   '({ ...value })', 'Object.keys(value)'
@@ -89,4 +89,13 @@ for (const flag of ["d", "v"]) test(`modern ${flag} flag remains a parser bounda
     expect(nodeModuleObservation(filename)).toEqual({ kind: "return", value: { type: "string", value: "object" } });
   });
   expect(() => parseECMACompliant(`/a/${flag};`)).toThrow(/parser.*not yet supported/i);
+});
+
+test("RegExp constructor access now completes both original symbolic histories", () => {
+  const [done, context] = evaluateCode(`const value=/a/g;let caught=false,ctor;
+    try { if(selected) {value.lastIndex=5;ctor=value.constructor;} else value.lastIndex=9; }
+    catch(error){caught=true;}finally{value.lastIndex=12;}
+    const finished=true;const proof=!caught&&value.lastIndex===12&&(selected?ctor===RegExp:ctor===undefined);`,
+    setVariablesInScope(nodeInitialExecutionContext,{selected:ESBoolean()}));
+  expect(done===Undefined).toBe(true);expect(context.value.scope.proof).toMatchObject({value:true});expect(context.value.scope.finished).toMatchObject({value:true});
 });

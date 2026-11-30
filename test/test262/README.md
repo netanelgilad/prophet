@@ -504,3 +504,10 @@ A7 retains Number.EPSILON frontier,3 metadata files reject propertyHelper includ
 Active corpus556 files/1103 variants,43 parse-negative files/85 variants; all46
 historical skips unchanged. Known-number semantics are distinct from still-open
 symbolic rounding, conversion and metadata coverage.
+
+P058 adds25 complete RegExp constructor/literal prototype files (50 variants).
+All69 selected constructor-family/literal candidates were attempted whole;44
+residual files remain blocked, with exact raw runner failures recorded in
+[the task inventory](../../docs/agent-tasks/P058-regexp-constructor/upstream-candidates.json).
+The46 historical skipped files remain unchanged; constructor evidence is not
+full grammar, matcher, public-symbol/getter/descriptor or Test262 coverage.
