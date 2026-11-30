@@ -10,8 +10,9 @@ has run. Review depth changes require a recorded decision, not a growing test co
 [P053](P053-symbolic-index-stores/task.md) extends guarded numeric overwrites to
 symbolic indices with persistent ordered writes, snapshots and branch provenance.
 Cumulative semantic review accepted after the user resumed Nov30:12 affected
-suites/237 tests and typecheck passed, including45 review cases. Frozen full
-validation and exact-candidate CI remain required.
+suites/237 tests and typecheck passed, including45 review cases. Frozen source
+3d588d8 passed234 suites/6426 tests and typecheck with46 historical skips unchanged.
+Exact-candidate CI/publication follow the evidence commit.
 
 ## Equivalent safe-integer guards — P052
 

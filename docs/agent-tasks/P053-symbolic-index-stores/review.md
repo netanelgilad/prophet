@@ -1,7 +1,7 @@
 # P053 review record
 
-Status: cumulative semantic review accepted; frozen full-suite and exact-head CI
-validation follow.
+Status: cumulative semantic review and frozen full validation accepted;
+exact-head CI/publication follow the evidence commit.
 Root selected the next mutable-sequence capability after P052's unchanged-domain
 guard proof. Direct Codex implementer and independent Codex reviewer own disjoint
 spec files; root owns docs, validation, gap reconciliation and publication.
@@ -71,3 +71,18 @@ All14 recorded source/spec hashes remained unchanged; root verified those hashes
 and every recorded log hash before integration. Independent review approved the
 final cumulative source. The original ten-symbol loop-min proof took2160ms in
 this run. Full suite and publication remain separate gates.
+
+## Full validation and final audit
+
+Frozen source3d588d8 passed234 suites/6426 tests in258.63 seconds, with46
+historical skips unchanged; typecheck passed. Source/spec hashes stayed stable.
+This is an observed runtime, not a global complexity guarantee.
+
+Four scans found928 guard lines,22 rejection-assertion lines and one skip marker.
+New receiver/index admission and guard-depth/node limits map to SYM-002/SYM-004;
+record/join guards preserve the residual capacities documented in the backlog.
+Documentation matches include evidence patterns and shifted line numbers; the
+final evidence records exact contents/hashes. The selected Test262 corpus remains
+527 complete files/1045 variants, including43 parse files/85 variants, and the
+complete46-file historical skip inventory is unchanged. No scope is closed from
+these counts alone. Exact-candidate CI and root publication are the final gates.
