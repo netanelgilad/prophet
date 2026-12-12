@@ -1,21 +1,22 @@
 import { Any, FunctionImplementation, isESNull, isESString, isUndefined, ThrownValue, Undefined, WithProperties, ESNumber } from "../types";
 import { ESString, TESString } from "./String";
 import { bindNormal } from "../evaluate";
-import { isObjectValue, toString, withValue } from "../conversion/toString";
+import { isObjectValue, ordinaryStringHint, toString, withValue } from "../conversion/toString";
 import { readWellKnownSymbol, toPrimitiveSymbol, replaceSymbol } from "../Object/wellKnownSymbols";
+import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { createError } from "../error/Error";
 import { toNumber } from "../conversion/toNumber";
 import { getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { getProperties, writeProperty } from "../execution-context/Heap";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
-import { isRegExp, hasIntrinsicRegExpPrototype } from "../regexp/RegExp";
+import { ExecutionBudgetError, UnsupportedAnalysisError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
+import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
 import { readMember } from "../ASTResolvers";
-import { matches } from "../regexp/matcher";
+import { matches, orderedMatcher } from "../regexp/matcher";
 
 
-// GetSubstitution for a string search value: without capture groups, $n and
+// GetSubstitution for a capture-free search value: without capture groups, $n and
 // $<name> are literal text; $$ escapes a dollar, $& is the matched string,
 // $` the preceding text and $' the following text.
 function substituteStringPattern(replacement: string, text: string, position: number, matched: string): string {
@@ -71,7 +72,7 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
             // Bounded string slice: a concrete string search value replaces the
             // first literal occurrence, with the bounded GetSubstitution forms
             // ($$, $&, $`, $'); $n/$< stay literal without capture groups.
-            // Function replacements and non-string conversions stay out.
+            // Literal search excludes function replacements and non-string conversions.
             if (isESString(search) && typeof search.value === "string") {
               const searchString = search.value;
               if (text.length > 65536 || searchString.length > 65536) throw new ExecutionBudgetError("String.replace operand exceeds 65536 UTF-16 units");
@@ -90,53 +91,10 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
                 throw new UnsupportedAnalysisError("String.replace non-string replacement values are not yet supported");
               });
             }
-            // Bounded slice: an intrinsic-layout RegExp search value. Custom
-            // Symbol.replace and non-RegExp objects stay out.
             if (!isRegExp(search)) {
               throw new UnsupportedAnalysisError("String.replace non-string search values are not yet supported");
             }
-            const prototype = search.prototype as WithProperties;
-            if (!hasIntrinsicRegExpPrototype(search) || search.propertyAccess || !prototype || prototype.propertyAccess ||
-                (search.unmodeledPropertyReads && search.unmodeledPropertyReads.includes("exec")) ||
-                Object.prototype.hasOwnProperty.call(getProperties(search, afterSearch), "exec") ||
-                Object.prototype.hasOwnProperty.call(getProperties(prototype, afterSearch), "exec") ||
-                Object.prototype.hasOwnProperty.call(getProperties(getObjectPrototype(), afterSearch), "exec")) {
-              throw new UnsupportedAnalysisError("String.replace custom exec dispatch or regexp layout is not yet supported");
-            }
-            // The Boolean matcher is flagless, so only flagless and g layouts
-            // can reuse its no-match answer after replacement conversion and
-            // lastIndex bookkeeping. A match needs ordered match positions,
-            // which the Boolean matcher must not provide.
-            const flags = search.regexpData.originalFlags;
-            if (flags !== "" && flags !== "g") {
-              throw new UnsupportedAnalysisError("String.replace regexp flags other than g are not yet supported");
-            }
-            const finish = (current: TExecutionContext): BranchResult => {
-              if (text.length > 65536 || search.regexpData.originalSource.length > 65536) throw new ExecutionBudgetError("String.replace operand exceeds 65536 UTF-16 units");
-              const prepared = flags === "g" ? writeProperty(search, "lastIndex", ESNumber(0), current) : current;
-              return bindNormal(readMember(search, "lastIndex", prepared), (lastIndex, afterRead) =>
-                withValue(lastIndex, afterRead, (selectedIndex, selectedContext) => {
-                  if (!["undefined", "null", "number", "boolean", "string"].includes((selectedIndex as {type: string}).type)) {
-                    throw new UnsupportedAnalysisError("String.replace object or exotic lastIndex conversion is not yet supported");
-                  }
-                  return bindNormal(toNumber(selectedIndex, selectedContext), (_index, afterIndex) => {
-                  if (matches(search.regexpData.originalSource, text)) {
-                    throw new UnsupportedAnalysisError("String.replace matched substitutions are not yet supported");
-                  }
-                  return [ESString(text), afterIndex];
-                });
-                }));
-            };
-            return withValue(args.length > 1 ? args[1] : Undefined, afterSearch, (replacement, afterReplacement) => {
-              if ((replacement as {function?: unknown}).function) return finish(afterReplacement);
-              const convertReplacement = (ready: TExecutionContext) => bindNormal(toString(replacement, ready), (_text, converted) => finish(converted));
-              if (!isObjectValue(replacement)) return convertReplacement(afterReplacement);
-              return bindNormal(readWellKnownSymbol(replacement, toPrimitiveSymbol, afterReplacement), (hook, afterHook) =>
-                withValue(hook, afterHook, (resolved, final) => {
-                  if (!isUndefined(resolved) && !isESNull(resolved)) throw new UnsupportedAnalysisError("String.replace custom replacement conversion is not yet supported");
-                  return convertReplacement(final);
-                }));
-            });
+            return replaceRegExp(search, text, args[1] || Undefined, afterSearch);
           });
         }));
     return withValue(args.length ? args[0] : Undefined, branch, (search, beforeSearch) => preflightSearch(search, beforeSearch, afterSearch => {
@@ -153,3 +111,98 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
     }));
   });
 };
+
+// https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-regexp.prototype-@@replace
+// Get flags and exec only after replacement conversion. The intrinsic layout
+// is the proof that neither read invokes guest code during the match loop.
+function replaceRegExp(search: TESRegExp, text: string, replacement: Any, context: TExecutionContext): BranchResult {
+  function finish(converted: Any | undefined, current: TExecutionContext): BranchResult {
+    const prototype = search.prototype as WithProperties;
+    if (!hasIntrinsicRegExpPrototype(search) || search.propertyAccess || prototype.propertyAccess ||
+        search.unmodeledPropertyReads || prototype.unmodeledPropertyReads || search.unmodeledPrototype ||
+        Object.keys(getProperties(search, current)).some(key => key !== "lastIndex") ||
+        Object.keys(getProperties(prototype, current)).some(key => key !== "constructor" && key !== "test") ||
+        Object.prototype.hasOwnProperty.call(getProperties(getObjectPrototype(), current), "exec")) {
+      throw new UnsupportedAnalysisError("String.replace custom exec dispatch or regexp layout is not yet supported");
+    }
+    const { originalFlags: flags, originalSource: source } = search.regexpData;
+    if (flags !== "" && flags !== "g" && flags !== "i" && flags !== "gi" && flags !== "ig") {
+      throw new UnsupportedAnalysisError("String.replace regexp flags other than g and i are not yet supported");
+    }
+    const global = flags.includes("g"), ignoreCase = flags.includes("i");
+    const prepared = global ? writeProperty(search, "lastIndex", ESNumber(0), current) : current;
+    return bindNormal(readMember(search, "lastIndex", prepared), (lastIndex, afterRead) =>
+      withValue(lastIndex, afterRead, (selectedIndex, selectedContext) => {
+        if (!["undefined", "null", "number", "boolean", "string"].includes((selectedIndex as {type: string}).type)) {
+          throw new UnsupportedAnalysisError("String.replace object or exotic lastIndex conversion is not yet supported");
+        }
+        return bindNormal(toNumber(selectedIndex, selectedContext), (_index, afterIndex) => {
+          // Preserve the existing no-match proof even for capturing groups.
+          // Only the ordered matcher can supply observable match boundaries.
+          if (!matches(source, text, ignoreCase)) return [ESString(text), afterIndex];
+          const match = orderedMatcher(source, text, ignoreCase);
+          const spans: [number, number][] = [];
+          let state = afterIndex;
+          for (let position = 0; position <= text.length;) {
+            const end = withAnalysisFailureContext(state, () => match(position));
+            if (end === undefined) { position++; continue; }
+            spans.push([position, end]);
+            if (!global) break;
+            // AdvanceStringIndex moves one UTF-16 unit after an empty match.
+            position = end === position ? end + 1 : end;
+            state = writeProperty(search, "lastIndex", ESNumber(position), state);
+          }
+          // The final failed global exec resets lastIndex before substitutions
+          // or callbacks run. Non-global, non-sticky exec never writes it.
+          if (global) state = writeProperty(search, "lastIndex", ESNumber(0), state);
+          return withAnalysisFailureContext(state, () => {
+            if (!converted) throw new UnsupportedAnalysisError("String.replace matched functions are not yet supported");
+            if (!isESString(converted) || typeof converted.value !== "string") {
+              throw new UnsupportedAnalysisError("String.replace open replacement text is not yet supported");
+            }
+            return [ESString(substituteMatches(converted.value, text, spans)), state] as BranchResult;
+          });
+        });
+      }));
+  }
+  return withValue(replacement, context, (value, branch) => {
+    if ((value as {function?: unknown}).function) return finish(undefined, branch);
+    const convert = (primitive: Any, ready: TExecutionContext) => {
+      if (!["undefined", "null", "number", "boolean", "string"].includes((primitive as {type:string}).type)) {
+        throw new UnsupportedAnalysisError("String.replace unclassified replacement primitive");
+      }
+      return bindNormal(toString(primitive, ready), (string, after) => withValue(string, after, finish));
+    };
+    if (!isObjectValue(value)) return convert(value, branch);
+    if ((value as {type:string}).type !== "object" || (value as {stringData?:boolean}).stringData) {
+      throw new UnsupportedAnalysisError("String.replace exotic replacement conversion is not yet supported");
+    }
+    return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, "String.replace"), (hook, after) =>
+      withValue(hook, after, (resolved, final) => {
+        if (!isUndefined(resolved) && !isESNull(resolved)) {
+          throw new UnsupportedAnalysisError("String.replace custom replacement conversion is not yet supported");
+        }
+        return ordinaryStringHint(value, final, convert, 0, (object, key, current) =>
+          readMember(object, key, current, { operation: "String.replace" }));
+      }));
+  });
+}
+
+function substituteMatches(replacement: string, text: string, spans: [number, number][]) {
+  if (replacement.length > 65536) throw new ExecutionBudgetError("String.replace replacement exceeds 65536 UTF-16 units");
+  // Output size alone does not bound work: $& may expand to an empty string.
+  if (spans.length * replacement.length > 200000) throw new ExecutionBudgetError("String.replace exceeded substitution scan budget");
+  let result = "", previous = 0;
+  for (const [start, end] of spans) {
+    const piece = substituteStringPattern(replacement, text, start, text.slice(start, end));
+    if (result.length + start - previous + piece.length > 65536) {
+      throw new ExecutionBudgetError("String.replace result exceeds 65536 UTF-16 units");
+    }
+    result += text.slice(previous, start) + piece;
+    previous = end;
+  }
+  if (result.length + text.length - previous > 65536) {
+    throw new ExecutionBudgetError("String.replace result exceeds 65536 UTF-16 units");
+  }
+  return result + text.slice(previous);
+}

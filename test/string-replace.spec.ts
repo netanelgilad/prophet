@@ -3,6 +3,8 @@ import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from ".
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESString } from "../src/string/String";
 import { ExecutionContext } from "../src/execution-context/ExecutionContext";
+import { getProperties } from "../src/execution-context/Heap";
+import { createRegExpLiteral, TESRegExp } from "../src/regexp/RegExp";
 import { ESObject } from "../src/Object";
 import { isThrownValue, Undefined } from "../src/types";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -25,9 +27,7 @@ function run(code: string, inputs: { [name: string]: any } = {}) {
   return { value, context };
 }
 
-// Bounded slice: intrinsic-layout RegExp search value with flagless or g
-// flags and no match in concrete text - replace is then the identity and the
-// replacement (string or function) is never observed, matching native.
+// The oracle is pinned independently of VM matching.
 function compare(code: string) {
   const expected = native(code);
   const result = run(`const answer = (${code});`);
@@ -51,12 +51,10 @@ test("nullish receivers are guest TypeErrors, matching native", () => {
   expect(result.context.value.scope.answer).toMatchObject({ value: "TypeError" });
 });
 
-test("matches, non-string searches, other flags and symbolic inputs stop as typed boundaries", () => {
+test("non-string searches, unsupported flags and open inputs stop as typed boundaries", () => {
   const cases: Array<[string, string]> = [
-    ['"aa".replace(/a+/, "b")', "String.replace matched substitutions are not yet supported"],
-    ['"aa".replace(/a+/g, "b")', "String.replace matched substitutions are not yet supported"],
     ['"a1c".replace(1, "-")', "String.replace non-string search values are not yet supported"],
-    ['"ABC".replace(/z/i, "x")', "String.replace regexp flags other than g are not yet supported"]
+    ['"ABC".replace(/z/y, "x")', "String.replace regexp flags other than g and i are not yet supported"]
   ];
   for (const [code, message] of cases) {
     const { value } = run(code);
@@ -147,4 +145,109 @@ describe("string search values", () => {
     expect(value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
       message: "String.replace non-string replacement values are not yet supported" });
   });
+});
+
+describe("ordered RegExp replacement", () => {
+  for (const code of [
+    '"aa".replace(/a+/, "b")',
+    '"aa".replace(/a+/g, "b")',
+    String.raw`"api:*:route*".replace(/\*/g, ".*?")`,
+    '"aba".replace(/a/, "-")',
+    '"abcabc".replace(/a|ab/g, "_")',
+    '"abcabc".replace(/ab|a/g, "_")',
+    '"xaabxaab".replace(/a+ab/g, "[$&]")',
+    '"aAxaA".replace(/a+?/ig, "_")',
+    '"ABC".replace(/z/i, "x")',
+    '"abc".replace(/(?:)/g, "-")',
+    '"".replace(/^$/g, "0")',
+    '"baaa".replace(/a*/g, "_")',
+    '"abba".replace(/^|$/g, "x")',
+    String.raw`"aXbXc".replace(/X/g,"[$\u0060|$&|$'|$$|$1|$<name>]")`,
+    '"a,a".replace(/a/g, 7)',
+    '"1a2".replace(/a/)',
+    '"bbb".replace(/(a)/g, () => {throw "unreached";})',
+    '(() => {const r=/a/g;r.lastIndex=2;const text="aaa".replace(r,"b");return text+":"+r.lastIndex;})()',
+    '(() => {const r=/a/;r.lastIndex=2;const text="aaa".replace(r,"b");return text+":"+r.lastIndex;})()',
+    '(() => {const r=/a/g;r.lastIndex=2;let s="";const text=String.prototype.replace.call({toString(){s+="t";return "aa";}},r,{toString(){s+=r.lastIndex;return "x";}});return s+text+r.lastIndex;})()',
+    '(() => {const r=/a/g;r.lastIndex=3;try{"x".replace(r,{toString(){throw 7;}});}catch(e){return e+r.lastIndex;}})()'
+  ]) test(code, () => { compare(code); });
+
+  test("finite input, search and replacement choices stay correlated", () => {
+    const {value,context}=run(`
+      const text=flag?"aaa":"aba";
+      const answer=text.replace(flag?/a+/g:/b/,{toString(){return flag?"one":"two";}});
+      const proof=flag?answer==="one":answer==="atwoa";
+      const uncertain=answer==="one";
+    `,{flag:ESBoolean()});
+    expect(value).toBe(Undefined);
+    expect(context.value.scope.proof).toMatchObject({value:true});
+    expect(context.value.scope.uncertain).toMatchObject({value:undefined});
+  });
+
+  test("matched callbacks remain stopped while non-matching siblings complete", () => {
+    const {value}=run(`
+      const r=/a/g;r.lastIndex=2;let called=false;
+      const answer=(flag?"a":"b").replace(r,()=>{called=true;return "x";});
+    `,{flag:ESBoolean()});
+    if (!isForkedCompletion(value)) throw Error("missing fork");
+    expect(value.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(value.alternate[1].value.scope.answer).toMatchObject({value:"b"});
+    for(const [,context] of [value.consequent,value.alternate]){
+      expect(context.value.scope.called).toMatchObject({value:false});
+      expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
+    }
+  });
+
+  test("open replacement text, custom layout and capture results stay explicit", () => {
+    const custom=createRegExpLiteral("a","g");
+    custom.properties.flags=ESString("y");
+    for(const code of ['"a".replace(/(a)/,"$1");','"a".replace(/a/,open);',
+      '"a".replace(custom,"b");','"a".replace(/(?=a)/,"b");','"é".replace(/a/i,"b");']){
+      expect(run(code,{custom,open:ESString()}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    }
+  });
+
+  test("bounded output and substitution work retain global reset and preceding effects", () => {
+    for(const [expression, text, replacement] of [
+      ["text.replace(r,object);","aa","x".repeat(32769)],
+      ["text.replace(r,object);","a".repeat(1024),"$&".repeat(1000)],
+      ["text.replace(r,object);","a".repeat(1024),"$'".repeat(2)],
+      ["text.replace(r,object);","a".repeat(4097),"x"]
+    ]) {
+      const {value, context}=run(`const r=/a/g;r.lastIndex=7;let seen=0;
+        const object={toString(){seen+=1;return rep;}};`+expression,{text:ESString(text),rep:ESString(replacement)});
+      expect(value).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+      expect(context.value.scope.seen).toMatchObject({value:1});
+      expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
+    }
+  });
+});
+
+test("an interrupted later global match retains the last completed match index", () => {
+  const {value,context}=run('const r=/a|(?:x|xx)+z/g;r.lastIndex=5;text.replace(r,"-");',
+    {text:ESString("a"+"x".repeat(40))});
+  expect(value).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:1});
+});
+
+test("empty matched substitutions charge scanning even if no output is added", () => {
+  const {value}=run('text.replace(/(?:)/g,rep);',{text:ESString("q".repeat(200)),rep:ESString("$&".repeat(500))});
+  expect(value).toMatchObject({type:"ExecutionBoundary",kind:"budget",message:expect.stringContaining("scan")});
+});
+
+test("unknown conversion kinds and partial replacement layouts retain an explicit boundary", () => {
+  for(const rep of [{type:"other"},Object.assign(ESObject(),{unknownProperties:"partial"})]){
+    expect(run('"abc".replace(/a/g,rep);',{rep}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  }
+});
+
+test("wildcard substitutions produce a pattern usable by the VM", () => {
+  const {value,context}=run(String.raw`
+    const pattern = new RegExp("^" + (flag?"api:*":"api:v2").replace(/\*/g,".*?") + "$");
+    const matched = pattern.test("api:v1");
+    const proof = flag?matched:!matched;
+  `,{flag:ESBoolean()});
+  expect(value).toBe(Undefined);
+  expect(context.value.scope.proof).toMatchObject({value:true});
+  expect(context.value.scope.matched).toMatchObject({value:undefined});
 });

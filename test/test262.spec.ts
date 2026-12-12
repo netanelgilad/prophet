@@ -13,6 +13,23 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P082 complete String.prototype.replace cases.
+  "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T1.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T10.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T2.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T3.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T4.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T5.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T6.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T7.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T8.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A2_T9.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A6.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A7.js",
+  "built-ins/String/prototype/replace/this-value-not-obj-coercible.js",
   // P078 complete delete cases, including existing strict parse negatives.
   "language/expressions/delete/11.4.1-3-2.js",
   "language/expressions/delete/11.4.1-3-3.js",
