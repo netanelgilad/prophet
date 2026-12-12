@@ -98,3 +98,15 @@ test("enumeration supports the full entry limit and leaves excessive branching u
   expect(completePaths.every(path=>path.events.length===2)).toBe(true);
   expect(effectPaths(unfinished.value.effects,unfinished.value.knowledge)[0].events.map(e=>e.kind)).toEqual(["call"]);
 });
+
+test("complete keys do not imply the ordinary Object constructor",()=>{
+  const source="module.exports=process.env.constructor===Object;";
+  const result=run(source,{envComplete:true,env:{}});
+  const native=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+    ["--no-global-search-paths","-e","process.stdout.write(String(require('./entry.cjs')))"],
+    {cwd:directory,env:{},encoding:"utf8",timeout:10000});
+  expect(native).toBe("false");
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toMatch(/constructor/);
+  expect(effectPaths(result.current.value.effects)[0].events.map(e=>e.kind)).toEqual(["call"]);
+});

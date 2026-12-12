@@ -96,6 +96,10 @@ export function createProcessModel(options: ProcessModelOptions) {
       } else properties[key] = value;
     }
     const env = options.envComplete ? Object.assign(ESObject(properties, "readonly-host-data"), {
+      // Node inserts a distinct prototype with a non-enumerable constructor.
+      // Preserve its identity and stop before falling through to Object.
+      prototype: ESObject({}),
+      unmodeledPropertyReads: ["constructor"],
       unmodeledOwnPropertyInspection: "process.env descriptors"
     }) :
       Object.assign(ESObject(properties, "unmodeled"), {
