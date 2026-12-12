@@ -359,3 +359,19 @@ test("a descriptor choice preserves a known pipe beside an unclassified terminal
   }
   expect(alternatives.filter(([done])=>isExecutionBoundary(done))).toHaveLength(1);
 });
+
+test("Node rejects invalid descriptor types and ranges without consulting a terminal",()=>{
+  const source=`
+    const isatty=require("node:tty").isatty;
+    const obj={valueOf(){throw "must not convert";}};
+    module.exports=!isatty() && !isatty(-1) && !isatty(1.1) && !isatty(2147483648) &&
+      !isatty(Infinity) && !isatty(NaN) && !isatty("1") && !isatty(obj) &&
+      !isatty(function(){}) && !isatty(null) && !isatty(true);
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+  const events=effectPaths(result.current.value.effects)[0].events;
+  expect(events.filter(e=>e.kind==="return")).toHaveLength(11);
+});

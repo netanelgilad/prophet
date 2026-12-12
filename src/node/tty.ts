@@ -14,7 +14,14 @@ export function createTTYModule(pipes: ReadonlyArray<"stdout" | "stderr"> = []) 
   const isatty = markUnsupportedBoundaryObject(Object.assign(createHostFunction("tty.isatty",
     (call, context) => withValue(call.args[0] || Undefined, context, (fd, current) =>
       captureExecutionBoundary(current, () => {
-        if (isESNumber(fd) && typeof fd.value === "number" && descriptors.has(fd.value)) {
+        // Node checks Number.isInteger and signed int32 range without
+        // coercing the argument. A valid undeclared fd remains unknown.
+        const kind = (fd as {type?:string}).type;
+        if (kind && ["undefined","null","string","boolean","object","array","function"].includes(kind)) {
+          return [ESBoolean(false), current];
+        }
+        if (isESNumber(fd) && typeof fd.value === "number" &&
+            (!Number.isInteger(fd.value) || fd.value < 0 || fd.value > 0x7fffffff || descriptors.has(fd.value))) {
           return [ESBoolean(false), current];
         }
         throw new UnsupportedAnalysisError("tty.isatty requires a declared pipe descriptor");
