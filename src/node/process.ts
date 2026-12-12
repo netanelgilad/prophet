@@ -1,5 +1,5 @@
 import { Array as ESArray } from "../array/Array";
-import { createHostFunction } from "../effects";
+import { createHostFunction, observeHostProperties } from "../effects";
 import { getProperties } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
@@ -85,6 +85,7 @@ export function createProcessModel(options: ProcessModelOptions) {
       unmodeledPropertyWrites: names
     });
     markUnsupportedBoundaryObject(env);
+    observeHostProperties(env, "process.env");
     Object.assign(process.properties, { env });
     process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("env");
   }

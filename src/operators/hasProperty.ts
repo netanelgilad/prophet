@@ -1,3 +1,4 @@
+import { withPropertyObservation } from "../effects";
 import { readMember } from "../ASTResolvers";
 import { ArrayValue } from "../array/Array";
 import { hasDefaultArrayPrototypeIndexedLookup } from "../array/prototype";
@@ -61,37 +62,42 @@ function presence(value: Any, name: string, context: TExecutionContext, seen: An
     if (!isObjectValue(receiver) || seen.includes(receiver)) {
       throw new UnsupportedAnalysisError("Invalid or cyclic prototype in property presence lookup");
     }
-    const model = receiver as WithProperties;
-    if (!model.properties || (model.propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(receiver)) ||
-        (model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name))) {
-      throw new UnsupportedAnalysisError("Unmodeled property presence for '" + name + "'");
-    }
-    if (isArray(receiver) && isArrayIndex(name)) {
-      const shape = (receiver as ArrayValue).shape;
-      if (!shape || (shape.kind !== "elements" && shape.kind !== "symbolic")) {
-        throw new UnsupportedAnalysisError("Unmodeled indexed property presence");
-      }
-    }
-    return evaluateBranches(ownPropertyPresence(model, name, branch), branch,
-      present => [ESBoolean(true), present],
-      absent => {
-        assertModeledOwnAbsence(model, name);
-        const inherited = model.modeledInheritedProperties && model.modeledInheritedProperties.includes(name);
-        if (model.unknownProperties && !inherited) {
-          throw new UnsupportedAnalysisError("Unmodeled host property presence '" + name + "': " + model.unknownProperties);
-        }
-        if (model.unmodeledPrototype || (isArray(receiver) && !model.modeledPrototype)) {
-          throw new UnsupportedAnalysisError("Unmodeled prototype in property presence lookup");
-        }
-        if ((receiver === getObjectPrototype() && deferredObjectNames.includes(name)) ||
-            (receiver === getFunctionPrototype() && deferredFunctionNames.includes(name)) ||
-            ((receiver as {type:string}).type === "function" && receiver !== getFunctionPrototype() &&
-              !functionDefinition(receiver) && !inherited)) {
-          throw new UnsupportedAnalysisError("Unmodeled intrinsic property presence '" + name + "'");
-        }
-        return presence(prototypeOf(receiver), name, absent, seen.concat([receiver]));
-      });
+    return withPropertyObservation(receiver, "has", name, branch,
+      current => selectedPresence(receiver, name, current, seen));
   });
+}
+
+function selectedPresence(receiver: Any, name: string, branch: TExecutionContext, seen: Any[]): BranchResult {
+  const model = receiver as WithProperties;
+  if (!model.properties || (model.propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(receiver)) ||
+      (model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name))) {
+    throw new UnsupportedAnalysisError("Unmodeled property presence for '" + name + "'");
+  }
+  if (isArray(receiver) && isArrayIndex(name)) {
+    const shape = (receiver as ArrayValue).shape;
+    if (!shape || (shape.kind !== "elements" && shape.kind !== "symbolic")) {
+      throw new UnsupportedAnalysisError("Unmodeled indexed property presence");
+    }
+  }
+  return evaluateBranches(ownPropertyPresence(model, name, branch), branch,
+    present => [ESBoolean(true), present],
+    absent => {
+      assertModeledOwnAbsence(model, name);
+      const inherited = model.modeledInheritedProperties && model.modeledInheritedProperties.includes(name);
+      if (model.unknownProperties && !inherited) {
+        throw new UnsupportedAnalysisError("Unmodeled host property presence '" + name + "': " + model.unknownProperties);
+      }
+      if (model.unmodeledPrototype || (isArray(receiver) && !model.modeledPrototype)) {
+        throw new UnsupportedAnalysisError("Unmodeled prototype in property presence lookup");
+      }
+      if ((receiver === getObjectPrototype() && deferredObjectNames.includes(name)) ||
+          (receiver === getFunctionPrototype() && deferredFunctionNames.includes(name)) ||
+          ((receiver as {type:string}).type === "function" && receiver !== getFunctionPrototype() &&
+            !functionDefinition(receiver) && !inherited)) {
+        throw new UnsupportedAnalysisError("Unmodeled intrinsic property presence '" + name + "'");
+      }
+      return presence(prototypeOf(receiver), name, absent, seen.concat([receiver]));
+    });
 }
 
 // ECMA-262 relational operators, "in": check the RHS before coercing the key.

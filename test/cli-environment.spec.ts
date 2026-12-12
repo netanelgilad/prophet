@@ -9,7 +9,7 @@ import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { BranchResult } from "../src/execution-context/branches";
 import { getProperties } from "../src/execution-context/Heap";
-import { ESString } from "../src/string/String";
+import { ESString, TESString } from "../src/string/String";
 import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
 import { ESNumber, isESString, isThrownValue, TESBoolean, WithProperties } from "../src/types";
 
@@ -576,7 +576,13 @@ test("supports-color keeps an undeclared environment lookup unfinished beside a 
       expect(isExecutionBoundary(done) && done.message).toMatch(/FORCE_COLOR/);
       const paths = effectPaths(ctx.value.effects,ctx.value.knowledge);
       expect(paths).toHaveLength(1);
-      expect(paths[0].events.filter(e=>e.kind==="call").map(e=>e.call.operation)).toEqual(["console.log","console.stdout.write"]);
+      expect(paths[0].events.filter(e=>e.kind==="call").map(e=>e.call.operation)).toEqual([
+        "process.env.get","console.log","console.stdout.write","process.env.has"
+      ]);
+      const attempt = paths[0].events[paths[0].events.length-1];
+      expect(attempt.kind).toBe("call");
+      expect(attempt.call.args[0]).toMatchObject({value:"FORCE_COLOR"});
+      expect(attempt.call.origin.sourceFile).toBe(realpathSync(join(directory,"node_modules/supports-color/index.js")));
     } else expect(done).toMatchObject({value:"skipped"});
   }
 });
@@ -665,5 +671,82 @@ test("supports-color leaves a reached undeclared CI marker unresolved beside a d
     if (resolveBoolean(on,ctx.value.knowledge)) {
       expect(isExecutionBoundary(done) && done.message).toMatch(/CIRCLECI/);
     } else expect(done).toMatchObject({value:false});
+  }
+});
+
+test("declared environment observations preserve input identity, presence and alias read order", () => {
+  const script = join(directory,"entry.cjs");
+  writeFileSync(script,`
+    const env = require("node:process").env;
+    const fake = { MODE:"test" };
+    const ignored = fake.MODE;
+    function lookup(key) { return key in env ? env[key] : undefined; }
+    module.exports = [lookup("MODE"), lookup("EMPTY"), lookup("MISSING"), env.MISSING, env.MODE];
+  `);
+  const {roots} = cli(script,{version:1,values:{mode:{symbolic:"string"}},process:{
+    env:{MODE:{ref:"mode"},EMPTY:"",MISSING:null}
+  }},0);
+  const paths = effectPaths(roots.current.value.effects);
+  expect(paths).toHaveLength(1);
+  const events = paths[0].events;
+  expect(events.map(e=>[e.kind,e.call.operation,(e.call.args[0] as TESString).value])).toEqual([
+    ["has","MODE"],["get","MODE"],["has","EMPTY"],["get","EMPTY"],["has","MISSING"],
+    ["get","MISSING"],["get","MODE"]
+  ].reduce<string[][]>((list,[op,key])=>list.concat([["call","process.env."+op,key],
+    ["return","process.env."+op,key]]),[]));
+  const env = roots.initial.value.global.properties.process.properties.env;
+  const mode = roots.initial.value.global.hostSlots["node.environment"].values.get("mode");
+  for (let i=0;i<events.length;i+=2) {
+    const call = events[i].call;
+    expect(events[i+1].call).toBe(call);
+    expect(call.receiver).toBe(env);
+    expect(call.target).toBe(env);
+    expect(call.origin.sourceFile).toBe(realpathSync(script));
+    if (i<10) expect(call.origin.activation).toBeDefined();
+  }
+  const values = events.map(event=>event.kind==="return" ? event.value : undefined);
+  expect(values[1]).toMatchObject({value:true});
+  expect(values[3]).toBe(mode);
+  expect(values[7]).toMatchObject({type:"string",value:""});
+  expect(values[9]).toMatchObject({value:false});
+  expect(values[11]).toMatchObject({type:"undefined"});
+  expect(values[13]).toBe(mode);
+  expect(events[2].call).not.toBe(events[12].call);
+},40000);
+
+test("an unfinished aliased environment read preserves its attempt without a fabricated result", () => {
+  const result = run('const e=process.env;console.log("before");e.UNKNOWN;console.log("after");',
+    {version:1,process:{env:{}}},0);
+  expect(result.status).toBe("analysis-stop");
+  const paths = effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(1);
+  const events = paths[0].events;
+  expect(events.map(e=>e.kind+" "+e.call.operation)).toEqual([
+    "call console.log","call console.stdout.write","return console.stdout.write",
+    "return console.log","call process.env.get"
+  ]);
+  expect(events[4].call.args[0]).toMatchObject({value:"UNKNOWN"});
+});
+
+test("conditional environment reads stay visible when both branches return the same value", () => {
+  const result = run(`
+    const e = process.env;
+    if (e.MODE === "first") { const { FIRST } = e; }
+    else { const other = e.SECOND; }
+    module.exports = true;
+  `,{version:1,values:{first:{symbolic:"boolean"}},process:{env:{
+    MODE:{select:{condition:{ref:"first"},then:"first",else:"second"}},FIRST:"same",SECOND:"same"
+  }}},0);
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({value:true});
+  const first = (result.initial.value.global.hostSlots!["node.environment"] as any).values.get("first");
+  const paths = effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  expect(paths[0].events[0]).toBe(paths[1].events[0]);
+  for (const path of paths) {
+    const choice = resolveBoolean(first,path.knowledge);
+    expect(choice).toBeDefined();
+    const keys = path.events.filter(e=>e.kind==="call").map(e=>(e.call.args[0] as TESString).value);
+    expect(keys).toEqual(["MODE",choice?"FIRST":"SECOND"]);
   }
 });

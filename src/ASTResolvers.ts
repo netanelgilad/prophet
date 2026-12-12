@@ -9,6 +9,7 @@ import {
   TESNumber, ESNumber, ESNull,
   isESNumber, isESString, isArray, isUndefined, isESNull, isESBoolean
 } from "./types";
+import { withPropertyObservation } from "./effects";
 import { evaluate, evaluateThrowableIterator, evaluateStatements, mapCompletions, bindNormal } from "./evaluate";
 import { BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers, UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus } from "./operators";
 import {
@@ -226,6 +227,12 @@ export function readMember(object: Any, name: string, context: TExecutionContext
       throw new UnsupportedAnalysisError(lookup.operation + " lookup has an invalid prototype model");
     }
   }
+  return withPropertyObservation(object, "get", name, context,
+    current => readSelectedMember(object, name, current, lookup));
+}
+
+function readSelectedMember(object: Any, name: string, context: TExecutionContext,
+  lookup?: ClassifiedMemberLookup): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
   if (isArrayIndex(name) && getSymbolicArrayShape(object, context)) {
     assertSymbolicIndexedLookup(object, name, context);

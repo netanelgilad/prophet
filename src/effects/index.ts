@@ -1,3 +1,5 @@
+import { ESString } from "../string/String";
+import { Any } from "../types";
 import { ESBuiltinFunction } from "../Function/Function";
 import { isReturnValue, isThrownValue } from "../types";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -21,20 +23,40 @@ export type HostModel = (call: HostCall, context: TExecutionContext) => BranchRe
 export function createHostFunction(operation: string, model?: HostModel) {
   const fn = ESBuiltinFunction(function*(receiver, args, context) {
     if (!model) throw new Error(`Unmodeled host operation '${operation}'`);
-    const call: HostCall = Object.freeze({ id: {}, operation, target: fn, receiver,
-      args: Object.freeze(args.slice()),
-      origin: Object.freeze({ sourceFile: context.value.sourceFile, activation: context.value.activation,
-        ...(context.value.scheduledBy && { scheduledBy: context.value.scheduledBy }) }) });
-    const snapshot = (current: TExecutionContext) => ({ call,
-      heap: current.value.heap, knowledge: current.value.knowledge || [] });
-    const started = appendEffect({ ...snapshot(context), kind: "call" }, context);
-    return withAnalysisFailureContext(started, () => mapCompletions(model(call, started), (completion, after) => {
-      if (isReturnValue(completion)) throw new Error("Host models must return a value, not a ReturnValue completion");
-      return [completion, appendEffect({ ...snapshot(after),
-        kind: isThrownValue(completion) ? "throw" : "return",
-        value: isThrownValue(completion) ? completion.value : completion
-      }, after)];
-    }));
+    return traceOperation(operation, fn, receiver, args, context, model);
   });
   return fn;
+}
+
+// Host-backed properties can be observed without fabricating a guest function
+// or changing the receiver's ordinary lookup and presence rules.
+const observed = new WeakMap<object, string>();
+export function observeHostProperties(target: Any, namespace: string) {
+  observed.set(target, namespace);
+}
+
+export function withPropertyObservation(target: Any, kind: "get" | "has", key: string,
+  context: TExecutionContext, lookup: (current: TExecutionContext) => BranchResult): BranchResult {
+  const namespace = observed.get(target);
+  if (namespace === undefined) return lookup(context);
+  return traceOperation(namespace + "." + kind, target, target, [ESString(key)], context,
+    (_call, started) => lookup(started));
+}
+
+function traceOperation(operation: string, target: Any, receiver: Any, args: Any[],
+  context: TExecutionContext, model: HostModel): BranchResult {
+  const call: HostCall = Object.freeze({ id: {}, operation, target, receiver,
+    args: Object.freeze(args.slice()),
+    origin: Object.freeze({ sourceFile: context.value.sourceFile, activation: context.value.activation,
+      ...(context.value.scheduledBy && { scheduledBy: context.value.scheduledBy }) }) });
+  const snapshot = (current: TExecutionContext) => ({ call,
+    heap: current.value.heap, knowledge: current.value.knowledge || [] });
+  const started = appendEffect({ ...snapshot(context), kind: "call" }, context);
+  return withAnalysisFailureContext(started, () => mapCompletions(model(call, started), (completion, after) => {
+    if (isReturnValue(completion)) throw new Error("Host models must return a value, not a ReturnValue completion");
+    return [completion, appendEffect({ ...snapshot(after),
+      kind: isThrownValue(completion) ? "throw" : "return",
+      value: isThrownValue(completion) ? completion.value : completion
+    }, after)];
+  }));
 }

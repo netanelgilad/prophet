@@ -636,6 +636,16 @@ test("a transitive update introduces a conditional local status check identified
       else expect(local).toBeUndefined();
       expect(messages(events)).toEqual(!active ? ["returned"] :
         local === false ? ["detected"] : ["detected","returned"]);
+      const reads = calls(events,"process.env.get").map(event=>event.call);
+      const rule = reads.filter(c=>c.args[0].value==="TRAVIS");
+      expect(rule).toHaveLength(1);
+      expect(rule[0].origin.sourceFile).toBe(join(callerDirectory,"node_modules/ci-info/index.js"));
+      const host = reads.filter(c=>c.args[0].value==="STATUS_HOST");
+      expect(host).toHaveLength(active && updated ? 1 : 0);
+      if (host.length) {
+        expect(host[0].origin.sourceFile).toBe(adapter);
+        expect(events.findIndex(e=>e.call===host[0])).toBeLessThan(events.findIndex(e=>e.call.operation==="net.connect"));
+      }
       const network = events.filter(e=>e.kind==="call" && e.call.operation.startsWith("net."));
       if (!active || !updated) {
         expect(network).toHaveLength(0);

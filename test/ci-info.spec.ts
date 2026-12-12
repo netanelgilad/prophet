@@ -1,5 +1,6 @@
+import { TESString } from "../src/string/String";
 import { spawnSync } from "child_process";
-import { mkdtempSync, writeFileSync } from "fs";
+import { mkdtempSync, realpathSync, writeFileSync } from "fs";
 import { removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join } from "path";
@@ -13,7 +14,7 @@ import { absentCiVariables, installCiInfo } from "./commonjs/ci-info";
 
 let directory: string;
 beforeAll(() => {
-  directory = mkdtempSync(join(tmpdir(),"prophet-ci-info-"));
+  directory = realpathSync(mkdtempSync(join(tmpdir(),"prophet-ci-info-")));
   assertPinnedNode();
   installCiInfo(directory);
 });
@@ -65,8 +66,16 @@ for (const {variable,vendor,flag,extra} of cases) {
       const facts = assume([],enabled,choice);
       const paths = effectPaths(result.current.value.effects,facts);
       expect(paths).toHaveLength(1);
-      expect(paths[0].events.filter(e=>e.kind==="call").map(e=>e.call.operation))
-        .toEqual(choice ? ["console.log","console.stdout.write"] : []);
+      const calls = paths[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+      const reads = calls.filter(c=>c.operation.startsWith("process.env."));
+      expect(reads.some(c=>c.operation==="process.env.get" && (c.args[0] as TESString).value===variable)).toBe(true);
+      expect(reads.every(c=>c.origin.sourceFile===join(directory,"node_modules/ci-info/index.js"))).toBe(true);
+      if (variable === "TRAVIS") {
+        expect(reads.filter(c=>(c.args[0] as TESString).value==="TRAVIS_PULL_REQUEST").map(c=>c.operation))
+          .toEqual(choice ? ["process.env.has","process.env.get"] : []);
+      }
+      if (variable === "BUILD_ID") expect(reads.some(c=>(c.args[0] as TESString).value==="CHANGE_ID")).toBe(false);
+      expect(calls.slice(reads.length).map(c=>c.operation)).toEqual(choice ? ["console.log","console.stdout.write"] : []);
       const recognized = choice && vendor !== "";
       expect(reference).toEqual({detected:choice,vendor:recognized,pr:recognized,matches:recognized,hidden:true});
       for (const name of Object.keys(reference)) {
