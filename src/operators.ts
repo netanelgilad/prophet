@@ -15,6 +15,8 @@ import { ArithmeticOperator, arithmeticNumber, negateNumber } from "./symbolic/a
 import { concatenateStrings } from "./string/concat";
 import { bitwiseNot } from "./number/bitwise-not";
 import { instanceOf } from "./Function/instanceof";
+import { UnsupportedAnalysisError } from "./execution-context/analysis-failure";
+import { isObjectValue, withValue } from "./conversion/toString";
 import { addValues } from "./operators/addition";
 
 export type BinaryOperatorResolver = (
@@ -151,10 +153,19 @@ export const equal: BinaryOperatorResolver = (left, right, context) =>
   liftBinary(left, right, context && context.value.knowledge || [], (a, b, knowledge) => {
     const x = concrete(a), y = concrete(b);
     if (x.known && y.known) return ESBoolean(x.value == y.value);
+    // In Node there is no [[IsHTMLDDA]]. Abstract equality with a nullish
+    // operand never converts an object or needs an open primitive's payload.
+    if (isESNull(a) || isUndefined(a) || isESNull(b) || isUndefined(b)) {
+      const other = isESNull(a) || isUndefined(a) ? b : a;
+      if (isESNumber(other) || isESBoolean(other) || isESString(other) || isObjectValue(other)) {
+        return ESBoolean(false);
+      }
+      throw new UnsupportedAnalysisError("Abstract equality with an unclassified nullish comparison operand");
+    }
     if ((a as Type<string>).type === (b as Type<string>).type) {
       return strictEquality(a, b, knowledge);
     }
-    throw new Error("Symbolic loose-equality coercion is not yet supported");
+    throw new UnsupportedAnalysisError("Symbolic loose-equality coercion is not yet supported");
   });
 
 export const notEqual: BinaryOperatorResolver = (left, right, context) =>
@@ -219,11 +230,20 @@ export const BinaryOperatorResolvers = new Map<string, BinaryOperatorResolver>([
   ["===", exactEquality], ["!==", notExactEquality], ["!=", notEqual], ["==", equal]
 ]);
 
+// Isolate unsupported coercions at their selected leaves, so sibling
+// comparisons still return their results and continue execution.
+function compareAbstract(operator: BinaryOperatorResolver) {
+  return (left: Any, right: Any, context: TExecutionContext): BranchResult =>
+    withValue(left, context, (a, afterLeft) =>
+      withValue(right, afterLeft, (b, branch) => [operator(a, b, branch), branch]));
+}
+
 // Operators with observable lookup/calls can fork or throw and return state.
 // Keep these continuations out of the pure symbolic arithmetic lifting above.
 export const EffectfulBinaryOperatorResolvers = new Map<string,
   (left: Any, right: Any, context: TExecutionContext) => BranchResult>([
-  ["instanceof", instanceOf], ["+", addValues]
+  ["instanceof", instanceOf], ["+", addValues],
+  ["==", compareAbstract(equal)], ["!=", compareAbstract(notEqual)]
 ]);
 
 export const LogicalOperatorResolvers = new Map<string, LogicalOperatorResolver>([

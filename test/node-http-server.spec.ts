@@ -1,11 +1,13 @@
 import { execFileSync } from "child_process";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { ESBoolean } from "../src/boolean/ESBoolean";
+import { resolveBoolean, selectValue, strictEquality } from "../src/symbolic";
 import { effectPaths } from "../src/effects";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { getProperties } from "../src/execution-context/Heap";
 import { createHTTPModel } from "../src/node/http";
 import { ESString, TESString } from "../src/string/String";
-import { isESNumber, isESString, isThrownValue, WithProperties } from "../src/types";
+import { ESNumber, isESNumber, isESString, isThrownValue, WithProperties } from "../src/types";
 import { assertPinnedNode, withModuleFixture } from "./commonjs/oracle";
 
 // The North Star is this entire application, including builtin loading,
@@ -95,9 +97,9 @@ interface ServerObservation {
   trace: object[];
 }
 
-function realServerObservation(method: string, path: string): ServerObservation {
+function realServerObservation(method: string, path: string, source = healthServerSource): ServerObservation {
   assertPinnedNode();
-  return withModuleFixture(healthServerSource, filename => JSON.parse(execFileSync(
+  return withModuleFixture(source, filename => JSON.parse(execFileSync(
     process.env.PROPHET_NODE_BINARY || process.execPath,
     ["--no-global-search-paths", "-e", nodeReference, filename, method, path],
     {
@@ -107,10 +109,10 @@ function realServerObservation(method: string, path: string): ServerObservation 
   )));
 }
 
-function modeledServer(method: TESString, url: TESString) {
+function modeledServer(method: TESString, url: TESString, source = healthServerSource) {
   const model = createHTTPModel();
   const filename = "/app/health-server.cjs";
-  const [server, loaded] = createCommonJSLoader({ [filename]: healthServerSource },
+  const [server, loaded] = createCommonJSLoader({ [filename]: source },
     { builtins: { http: model.module } }).load(filename, nodeInitialExecutionContext);
   expect(isThrownValue(server)).toBe(false);
   expect(isForkedCompletion(server)).toBe(false);
@@ -138,7 +140,7 @@ function modeledServer(method: TESString, url: TESString) {
     expect(path.events.filter(event => event.kind === "call" && event.call.operation === "http.response.finish"))
       .toHaveLength(1);
   }
-  return { model, server, response: delivery.response, context,
+  return { model, server, request: delivery.request, response: delivery.response, context,
     wire: model.inspectResponse(delivery.response, context) };
 }
 
@@ -200,5 +202,38 @@ test("the entire HTTP app proves its routing and wire response for unknown metho
   }
   for (const name of ["healthy", "uncertainStatus", "uncertainBody"]) {
     expect(proved.value.scope[name]).toMatchObject({ value: undefined });
+  }
+});
+
+test("a shared URL and method choice dispatches once per path and retains listener mutations", () => {
+  assertPinnedNode();
+  const source = `
+    const server = require('node:http').createServer(function(req,res) {
+      if (req.url === '/probe') req.url = '/changed';
+      res.statusCode = req.method === 'HEAD' && req.url === '/changed' ? 202 :
+        req.method === 'GET' && req.url === '/read' ? 200 : 409;
+      res.end(req.url);
+    });
+    server.listen(0, '127.0.0.1');
+    module.exports = server;
+  `;
+  const flag = ESBoolean();
+  const method = selectValue(flag,ESString('HEAD'),ESString('GET')) as TESString;
+  const url = selectValue(flag,ESString('/probe'),ESString('/read')) as TESString;
+  const { request, response, context, wire } = modeledServer(method,url,source);
+  const paths = effectPaths(context.value.effects,context.value.knowledge);
+  expect(paths.map(path=>resolveBoolean(flag,path.knowledge)).sort()).toEqual([false,true]);
+  for (const path of paths) {
+    const head = resolveBoolean(flag,path.knowledge);
+    const observed = realServerObservation(head ? 'HEAD' : 'GET',head ? '/probe' : '/read',source);
+    expect(observed.response).toEqual(head ? {status:202,body:''} : {status:200,body:'/read'});
+    const dispatches = path.events.filter(e=>e.kind==='call' && e.call.operation==='http.server.request');
+    expect(dispatches).toHaveLength(1);
+    expect(dispatches[0].call.args[1]).toBe(request);
+    expect(dispatches[0].call.args[2]).toBe(response);
+    const current = getProperties(request,context).url;
+    expect(resolveBoolean(strictEquality(current,ESString(head?'/changed':'/read'),path.knowledge),path.knowledge)).toBe(true);
+    expect(resolveBoolean(strictEquality(wire.body,ESString(observed.response.body),path.knowledge),path.knowledge)).toBe(true);
+    expect(resolveBoolean(strictEquality(wire.statusCode,ESNumber(observed.response.status),path.knowledge),path.knowledge)).toBe(true);
   }
 });

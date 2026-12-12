@@ -13,6 +13,11 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P060: nullish abstract equality and inequality.
+  "language/expressions/equals/S11.9.1_A6.1.js",
+  "language/expressions/equals/S11.9.1_A6.2_T1.js",
+  "language/expressions/does-not-equals/S11.9.2_A6.1.js",
+  "language/expressions/does-not-equals/S11.9.2_A6.2_T1.js",
   // P059: complete addition and compound-addition semantics.
   "language/expressions/addition/S11.6.1_A2.2_T1.js",
   "language/expressions/addition/S11.6.1_A2.4_T3.js",

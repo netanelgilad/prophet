@@ -641,7 +641,14 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       responses.set(response, state);
       response.hostSlots = Object.freeze({ "node.http.response": state });
       const initialized = events.attach(response, context, responseEvents);
-      return { request, response, result: invoke(requestEvent, [server, request, response], initialized) };
+      // Select a conditional parsed URL once for the entire listener dispatch.
+      // Keep request/response identities shared, but retain each URL's precise
+      // string facts and cache writes through nested calls before the join.
+      // The original value remains on the request. The path condition alone
+      // selects its alternative, preserving shared inputs across arrivals.
+      const result = withValue(input.url, initialized, (_url, branch) =>
+        invoke(requestEvent, [server, request, response], branch));
+      return { request, response, result };
   }
 
   return {
