@@ -5,7 +5,8 @@ import { closeSync, constants, fstatSync, lstatSync, openSync, readSync } from "
 import { resolve, sep } from "path";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { ESString, TESString } from "../string/String";
-import { selectValue } from "../symbolic";
+import { ProcessVariable } from "../node/process";
+import { negate, resolveBoolean, selectValue } from "../symbolic";
 import { Any, TESBoolean } from "../types";
 
 // Bounded authoring limits. These are rejected input domains, not execution
@@ -44,12 +45,13 @@ export type Environment = {
   execPath?: string;
   platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
-  processEnv?: ReadonlyMap<string, TESString | null>;
+  processEnv?: ReadonlyMap<string, ProcessVariable>;
   requestInput?: () => IncomingRequestInput;
 };
 
 type ValueKind = "boolean" | "string";
 type Expr =
+  | { kind: "absent" }
   | { kind: "literal"; type: "boolean" | "string"; value: boolean | string }
   | { kind: "symbolic"; type: "boolean" | "string" }
   | { kind: "ref"; name: string }
@@ -230,7 +232,10 @@ function readEnvironmentFile(path: string): { bytes: Buffer; sha256: string } {
   }
 }
 
-function parseExpr(value: unknown, label: string): Expr {
+function parseExpr(value: unknown, label: string, envArm = false): Expr {
+  // Only process.env value arms can express absence. A condition, named
+  // expression or other root never acquires a general-purpose null value.
+  if (envArm && value === null) return { kind: "absent" };
   if (typeof value === "boolean") return { kind: "literal", type: "boolean", value };
   if (typeof value === "string") {
     if (Buffer.byteLength(value, "utf8") > MAX_STRING_BYTES) fail(`${label} string too long`);
@@ -255,8 +260,8 @@ function parseExpr(value: unknown, label: string): Expr {
     if (bodyKeys.length !== 3 || bodyKeys.indexOf("condition") === -1 ||
         bodyKeys.indexOf("then") === -1 || bodyKeys.indexOf("else") === -1) fail(`${label} select keys`);
     const condition = parseExpr(body.condition, `${label} select condition`);
-    const then = parseExpr(body.then, `${label} select then`);
-    const alternate = parseExpr(body.else, `${label} select else`);
+    const then = parseExpr(body.then, `${label} select then`, envArm);
+    const alternate = parseExpr(body.else, `${label} select else`, envArm);
     // Reference types are resolved only after all definitions are collected.
     return { kind: "select", condition, then, else: alternate };
   }
@@ -267,7 +272,7 @@ function countExpr(expr: Expr): { nodes: number; refs: number; literalBytes: num
   if (expr.kind === "literal") {
     return { nodes: 1, refs: 0, literalBytes: expr.type === "string" ? Buffer.byteLength(expr.value as string, "utf8") : 0 };
   }
-  if (expr.kind === "symbolic") return { nodes: 1, refs: 0, literalBytes: 0 };
+  if (expr.kind === "symbolic" || expr.kind === "absent") return { nodes: 1, refs: 0, literalBytes: 0 };
   if (expr.kind === "ref") return { nodes: 1, refs: 1, literalBytes: 0 };
   const condition = countExpr(expr.condition);
   const then = countExpr(expr.then);
@@ -349,7 +354,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     envExpressions = new Map();
     for (const key of ownKeys(env)) {
       if (!validName(key) || key in Object.prototype) fail("invalid process.env name");
-      envExpressions.set(key, env[key] === null ? null : parseExpr(env[key], "process.env." + key));
+      envExpressions.set(key, env[key] === null ? null : parseExpr(env[key], "process.env." + key, true));
     }
   }
 
@@ -457,6 +462,8 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     return measured;
   };
   const measureExpr = (expr: Expr): Measure => {
+    // Within an environment value the only inhabited leaf type is string.
+    if (expr.kind === "absent") return { weight: 1, depth: 0, type: "string" };
     if (expr.kind === "literal" || expr.kind === "symbolic") return { weight: 1, depth: 0, type: expr.type };
     if (expr.kind === "ref") {
       const definition = measureDefinition(expr.name);
@@ -516,6 +523,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     return value;
   };
   const compileExpr = (expr: Expr): Any => {
+    if (expr.kind === "absent") return fail("unexpected absence outside process.env");
     if (expr.kind === "literal") {
       return expr.type === "boolean" ? ESBoolean(expr.value as boolean) : ESString(expr.value as string);
     }
@@ -536,6 +544,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   if (requestTemplate !== undefined) {
     const template = requestTemplate;
     const freshExpr = (expr: Expr): Any => {
+      if (expr.kind === "absent") return fail("unexpected absence outside process.env");
       if (expr.kind === "literal") {
         return expr.type === "boolean" ? ESBoolean(expr.value as boolean) : ESString(expr.value as string);
       }
@@ -582,7 +591,33 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   if (platform !== undefined) result.platform = platform;
   if (execPath !== undefined) result.execPath = execPath;
   if (!envExpressions) return result;
-  const processEnv = new Map<string, TESString | null>();
-  for (const [name, expr] of envExpressions) processEnv.set(name, expr === null ? null : compileExpr(expr) as TESString);
+  // Compile each condition just once. The stored string only has meaning
+  // on paths where its own-property guard holds. Never synthesize an empty
+  // string or a distinct Boolean for the missing arm.
+  const binding = (expr: Expr): { present: TESBoolean; text: TESString } | null => {
+    if (expr.kind === "absent") return null;
+    if (expr.kind !== "select") return { present: ESBoolean(true), text: compileExpr(expr) as TESString };
+    const guard = compileExpr(expr.condition) as TESBoolean;
+    const known = resolveBoolean(guard);
+    if (known !== undefined) return binding(known ? expr.then : expr.else);
+    const yes = binding(expr.then);
+    const no = binding(expr.else);
+    if (yes && no) {
+      const present = selectValue(guard, yes.present, no.present) as TESBoolean;
+      if (present.value === false) return null;
+      return { present, text: selectValue(guard, yes.text, no.text) as TESString };
+    }
+    const item = yes || no;
+    if (!item) return null;
+    const selected = yes ? guard : negate(guard);
+    const present = item.present.value === true ? selected :
+      selectValue(selected, item.present, ESBoolean(false)) as TESBoolean;
+    return present.value === false ? null : { present, text: item.text };
+  };
+  const processEnv = new Map<string, ProcessVariable>();
+  for (const [name, expr] of envExpressions) {
+    const item = expr && binding(expr);
+    processEnv.set(name, item && item.present.value === true ? item.text : item);
+  }
   return { ...result, processEnv };
 }

@@ -1,18 +1,20 @@
 import { Array as ESArray } from "../array/Array";
 import { createHostFunction, observeHostProperties } from "../effects";
-import { getProperties } from "../execution-context/Heap";
+import { getProperties, Heap } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESString, TESString } from "../string/String";
-import { ESNumber } from "../types";
+import { ESNumber, TESBoolean } from "../types";
 import { createWarningModel } from "./warnings";
+
+export type ProcessVariable = TESString | null | { present: TESBoolean; text: TESString };
 
 export type ProcessModelOptions = {
   cwd: string;
   launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
   platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
-  env?: ReadonlyMap<string, TESString | null>;
+  env?: ReadonlyMap<string, ProcessVariable>;
   warnings?: ReturnType<typeof createWarningModel>;
 };
 
@@ -69,14 +71,23 @@ export function createProcessModel(options: ProcessModelOptions) {
     Object.assign(process.properties, { [name]: stream });
     process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat(name);
   }
+  // Conditional bindings require this heap in the initial execution context.
+  // Absent alternatives consult the normal prototype chain, like joined writes.
+  let initialHeap: Heap | undefined;
   if (options.env !== undefined) {
+    const presence: Record<string, TESBoolean> = Object.create(null);
     const properties: Record<string, TESString> = Object.create(null);
     const absent: string[] = [];
     const names: string[] = [];
     for (const [key, value] of options.env) {
       names.push(key);
       if (value === null) absent.push(key);
-      else properties[key] = value;
+      else if ("present" in value) {
+        // On a missing branch this name is known absent, not undeclared.
+        absent.push(key);
+        presence[key] = value.present;
+        properties[key] = value.text;
+      } else properties[key] = value;
     }
     const env = Object.assign(ESObject(properties, "unmodeled"), {
       unknownProperties: "Undeclared process.env variable",
@@ -84,6 +95,7 @@ export function createProcessModel(options: ProcessModelOptions) {
       unmodeledOwnPropertyInspection: "Partial process.env descriptors",
       unmodeledPropertyWrites: names
     });
+    if (Object.keys(presence).length) initialHeap = new Map([[env, { properties, presence }]]);
     markUnsupportedBoundaryObject(env);
     observeHostProperties(env, "process.env");
     Object.assign(process.properties, { env });
@@ -91,5 +103,5 @@ export function createProcessModel(options: ProcessModelOptions) {
   }
   Object.assign(process.properties, { cwd: method });
   process.hostSlots = Object.freeze({ ...previousSlots, "node.process.environment": state });
-  return { process, state, warnings };
+  return { process, state, warnings, initialHeap };
 }

@@ -466,7 +466,7 @@ test("CLI preserves the symlink spelling in argv while executing the resolved so
   expect(values).toEqual([link,...args]);
 },40000);
 
-function setupSupportsColor() {
+function setupSupportsColor(version: "5.5.0" | "6.1.0" = "6.1.0") {
   assertPinnedNode();
   const binary = process.env.PROPHET_NODE_BINARY || process.execPath;
   const script = join(directory,"colors.cjs");
@@ -476,9 +476,13 @@ function setupSupportsColor() {
     "has-flag/index.js":"dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
     "has-flag/package.json":"5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984"
   };
-  for (const name of ["supports-color","has-flag"]) {
-    copySync(resolve("node_modules",name),join(directory,"node_modules",name));
+  if (version === "5.5.0") {
+    files["supports-color/index.js"]="2626aab9a13dc645b1746d6ff1c919b7d27adee60729825404f24e70d982acb3";
+    files["supports-color/package.json"]="34c434b27dc21bd0de7b5edca42fa0d9ebf72d2ac823c72865a334cb8fcfb9b5";
   }
+  const modules = version === "5.5.0" ? "node_modules/chalk/node_modules" : "node_modules";
+  copySync(resolve(modules,"supports-color"),join(directory,"node_modules/supports-color"));
+  copySync(resolve("node_modules/has-flag"),join(directory,"node_modules/has-flag"));
   for (const file of Object.keys(files)) {
     expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(files[file]);
   }
@@ -750,3 +754,68 @@ test("conditional environment reads stay visible when both branches return the s
     expect(keys).toEqual(["MODE",choice?"FIRST":"SECOND"]);
   }
 });
+
+test("an empty or absent CI variable changes which environment keys unchanged supports-color consults", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const common = {TERM:"xterm",FORCE_COLOR:"2",TRAVIS:"",COLORTERM:"truecolor"};
+  const {roots} = cli(script,{version:1,values:{present:{symbolic:"boolean"}},process:{
+    platform:process.platform,execPath:binary,stdout:"pipe",stderr:"pipe",
+    env:{...common,TEAMCITY_VERSION:null,CI:{select:{condition:{ref:"present"},then:"",else:null}}}
+  }},0,[]);
+  const present = roots.initial.value.global.hostSlots["node.environment"].values.get("present");
+  const answer = getProperties(roots.completion,roots.current);
+  for (const choice of [true,false]) {
+    const level = choice ? 1 : 3;
+    expect(native([],choice ? {...common,CI:""} : common)).toEqual({stdout:level,stderr:level,identity:true});
+    const facts = assume([],present,choice);
+    const paths = effectPaths(roots.current.value.effects,facts);
+    expect(paths).toHaveLength(1);
+    const keys = paths[0].events.filter(e=>e.kind==="call")
+      .map(e=>[e.call.operation,(e.call.args[0] as TESString).value])
+      .filter(([,key])=>typeof key==="string" && ["CI","TRAVIS","TEAMCITY_VERSION","COLORTERM"].includes(key));
+    const perStream = choice ? [["process.env.has","CI"],["process.env.has","TRAVIS"]] :
+      [["process.env.has","CI"],["process.env.has","TEAMCITY_VERSION"],["process.env.get","COLORTERM"]];
+    expect(keys).toEqual(perStream.concat(perStream));
+    for (const name of ["stdout","stderr"]) {
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),facts),facts)).toBe(true);
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),[]),[])).toBeUndefined();
+    }
+  }
+},40000);
+
+for (const version of ["5.5.0","6.1.0"] as Array<"5.5.0" | "6.1.0">) {
+  test("supports-color " + version + " environment footprint on the same dumb terminal", () => {
+    const {binary,script,native} = setupSupportsColor(version);
+    const common = {TERM:"dumb",FORCE_COLOR:"2",TRAVIS:"",COLORTERM:"truecolor"};
+    const {roots} = cli(script,{version:1,values:{present:{symbolic:"boolean"}},process:{
+      platform:process.platform,execPath:binary,stdout:"pipe",stderr:"pipe",
+      env:{...common,TEAMCITY_VERSION:null,CI:{select:{condition:{ref:"present"},then:"",else:null}}}
+    }},0,[]);
+    const modulePath = realpathSync(join(directory,"node_modules/supports-color/index.js"));
+    expect(roots.program.sources.get(modulePath).sha256)
+      .toBe(createHash("sha256").update(readFileSync(modulePath)).digest("hex"));
+    const present = roots.initial.value.global.hostSlots["node.environment"].values.get("present");
+    const answer = getProperties(roots.completion,roots.current);
+    const newer = version === "6.1.0";
+    for (const choice of [true,false]) {
+      const level = newer ? 2 : choice ? 1 : 3;
+      expect(native([],choice ? {...common,CI:""} : common)).toEqual({stdout:level,stderr:level,identity:true});
+      const facts = assume([],present,choice);
+      const paths = effectPaths(roots.current.value.effects,facts);
+      expect(paths).toHaveLength(1);
+      const calls = paths[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+      expect(calls.every(c=>c.origin.sourceFile===modulePath)).toBe(true);
+      const keys = calls.map(c=>[c.operation,(c.args[0] as TESString).value])
+        .filter(([,key])=>key!=="FORCE_COLOR");
+      const stream = newer ? [["process.env.get","TERM"]] : choice ?
+        [["process.env.has","CI"],["process.env.has","TRAVIS"]] :
+        [["process.env.has","CI"],["process.env.has","TEAMCITY_VERSION"],["process.env.get","COLORTERM"]];
+      expect(keys).toEqual(stream.concat(stream));
+      for (const name of ["stdout","stderr"]) {
+        const equal = strictEquality(answer[name],ESNumber(level),facts);
+        expect(resolveBoolean(equal,facts)).toBe(true);
+        expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),[]),[])).toBe(newer ? true : undefined);
+      }
+    }
+  },40000);
+}

@@ -103,6 +103,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
     "node.fs": filesystem.state, "node.url.deprecation": url.state, externalEvents: externalEvents.state,
     ...(environment === undefined ? {} : { "node.environment": environment.state }) }) });
   const initial = ExecutionContext({ global, thisValue: global,
+    ...(processModel.initialHeap && { heap: processModel.initialHeap }),
     evaluationBudget: { remaining: options.maxSteps } });
   try {
     if (!filename.endsWith(".cjs") && !filename.endsWith(".js")) {

@@ -5,8 +5,9 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { effectPaths, isForkedCompletion } from "../src";
 import { runFile } from "../src/cli/runtime";
-import { resolveBoolean } from "../src/symbolic";
-import { TESBoolean } from "../src/types";
+import { assume, resolveBoolean } from "../src/symbolic";
+import { getProperties, ownPropertyPresence } from "../src/execution-context/Heap";
+import { TESBoolean, WithProperties } from "../src/types";
 import { assertPinnedNode } from "./commonjs/oracle";
 
 let directory: string;
@@ -116,4 +117,119 @@ test("a shared open string preserves alias equality and leaves a particular spel
   const unknown = execute("module.exports = process.env.LEFT === 'value';",inputs,values);
   expect(unknown.status).toBe("evaluated");
   expect(unknown.completion).toMatchObject({type:"boolean",value:undefined});
+});
+
+test("a shared guard controls environment presence, including the empty string, through aliases and joins", () => {
+  const source = `
+    const alias = require("node:process").env;
+    const hit = "FEATURE" in alias;
+    const box = {};
+    if (hit) box.value=process.env.FEATURE;
+    else box.value=alias.BACKUP;
+    module.exports = {
+      hit, missing: alias.FEATURE === undefined,
+      proof: hit ? box.value==="" && !("BACKUP" in alias) :
+        box.value==="fallback" && process.env.BACKUP==="fallback"
+    };
+  `;
+  const condition = {ref:"on"};
+  const result = execute(source, {
+    FEATURE:{select:{condition,then:"",else:null}},
+    BACKUP:{select:{condition,then:null,else:"fallback"}}
+  },{on:{symbolic:"boolean"}});
+  expect(result.status).toBe("evaluated");
+  const initial = result.initial.value.global;
+  const flag = (initial.hostSlots!["node.environment"] as any).values.get("on") as TESBoolean;
+  const env = (initial.properties.process as WithProperties).properties.env as WithProperties;
+  expect(result.initial.value.heap!.get(env)!.presence!.FEATURE).toBe(flag);
+  const answer = getProperties(result.completion as WithProperties,result.current);
+  expect(resolveBoolean(answer.hit as TESBoolean)).toBeUndefined();
+  const paths = effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  for (const present of [true,false]) {
+    const facts = assume([],flag,present);
+    const node = execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+      ["--no-global-search-paths","-e","process.stdout.write(JSON.stringify(require('./entry.cjs')))"],
+      {cwd:directory,encoding:"utf8",timeout:10000,env:present ? {FEATURE:""} : {BACKUP:"fallback"}});
+    const reference = JSON.parse(node);
+    expect(reference).toEqual({hit:present, missing:!present, proof:true});
+    for (const key of Object.keys(reference)) {
+      expect(resolveBoolean(answer[key] as TESBoolean,facts)).toBe(reference[key]);
+    }
+    for (const context of [result.initial,result.current]) {
+      expect(resolveBoolean(ownPropertyPresence(env,"FEATURE",context),facts)).toBe(present);
+      expect(resolveBoolean(ownPropertyPresence(env,"BACKUP",context),facts)).toBe(!present);
+    }
+    const path = paths.find(p=>resolveBoolean(flag,p.knowledge)===present)!;
+    expect(path.events[0].call.operation).toBe("process.env.has");
+    const reads = path.events.filter(e=>e.kind==="call" && e.call.operation==="process.env.get");
+    expect((reads[0].call.args[0] as {value:string}).value).toBe(present ? "FEATURE" : "BACKUP");
+  }
+});
+
+test("nested absence follows both guards and preserves a named unknown string when present", () => {
+  const result = execute(`
+    const e = process.env;
+    module.exports = {present:"OPTION" in e, missing:e.OPTION===undefined,
+      same:e.OPTION===e.OPEN, other:e.OPTION==="other"};
+  `, {OPTION:{select:{condition:{ref:"a"},
+    then:{select:{condition:{ref:"b"},then:null,else:{ref:"text"}}},
+    else:{select:{condition:{ref:"b"},then:"other",else:null}}}},OPEN:{ref:"text"}},
+  {a:{symbolic:"boolean"},b:{symbolic:"boolean"},text:{symbolic:"string"}});
+  expect(result.status).toBe("evaluated");
+  const names = (result.initial.value.global.hostSlots!["node.environment"] as any).values;
+  const answer = getProperties(result.completion as WithProperties,result.current);
+  for (const a of [true,false]) for (const b of [true,false]) {
+    const facts = assume(assume([],names.get("a"),a),names.get("b"),b);
+    expect(resolveBoolean(answer.present as TESBoolean,facts)).toBe(a!==b);
+    expect(resolveBoolean(answer.missing as TESBoolean,facts)).toBe(a===b);
+    expect(resolveBoolean(answer.same as TESBoolean,facts)).toBe(a===b ? false : a ? true : undefined);
+    expect(resolveBoolean(answer.other as TESBoolean,facts)).toBe(a===b ? false : a ? undefined : true);
+  }
+});
+
+test("conditional absence cannot authorize unknown reads, mutation or enumeration", () => {
+  const opt = {select:{condition:{ref:"on"},then:"yes",else:null}};
+  for (const operation of ["e.A='x'", "Object.keys(e)", "e.UNKNOWN"]) {
+    const result = execute(`const e=process.env; if ("A" in e) { ${operation}; }
+      module.exports = e.A === undefined;`, {A:opt},{on:{symbolic:"boolean"}});
+    expect(result.status).toBe("analysis-stop");
+    const fork = result.completion;
+    if (!isForkedCompletion(fork)) throw Error("missing conditional stop");
+    expect(fork.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(fork.alternate[0]).toMatchObject({value:true});
+  }
+});
+
+test("validate null only as a process.env value arm, including unreachable alternatives", () => {
+  for (const bad of [true,42,{ref:"missing"},{symbolic:"boolean"},"bad\0",
+    {select:{condition:null,then:"yes",else:null}},
+    {select:{condition:"text",then:null,else:null}}]) {
+    expect(()=>execute("",{A:{select:{condition:true,then:null,else:bad}}})).toThrow(/Environment input/);
+  }
+  expect(()=>execute("",{A:{ref:"invalid"}},{invalid:{select:{condition:true,then:"ok",else:null}}}))
+    .toThrow(/Environment input/);
+  expect(execute('module.exports = !("A" in process.env) && process.env.A===undefined;',
+    {A:{select:{condition:{symbolic:"boolean"},then:null,else:null}}}).completion).toMatchObject({value:true});
+  const values: Record<string,object> = {b0:{symbolic:"boolean"}};
+  for (let i=1;i<=7;i++) {
+    const ref={ref:"b"+(i-1)};
+    values["b"+i]={select:{condition:false,then:ref,else:ref}};
+  }
+  const item={select:{condition:{ref:"b7"},then:null,else:null}};
+  expect(()=>execute("",{A:item,B:item,C:item,D:item,E:item},values)).toThrow(/expanded work/);
+});
+
+test("a repeated environment guard cannot admit an unreachable value", () => {
+  const condition={ref:"on"};
+  const result=execute(`
+    const env=process.env;
+    module.exports = !("NEVER" in env) && env.NEVER===undefined &&
+      ("ALWAYS" in env) && env.ALWAYS==="ok";
+  `,{
+    NEVER:{select:{condition,then:{select:{condition,then:null,else:"impossible"}},else:null}},
+    ALWAYS:{select:{condition,then:{select:{condition,then:"ok",else:null}},else:"ok"}}
+  },{on:{symbolic:"boolean"}});
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({value:true});
 });
