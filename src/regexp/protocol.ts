@@ -1,9 +1,11 @@
+import { ordinaryNumberHint, toNumber } from "../conversion/toNumber";
+import { readMember } from "../ASTResolvers";
 import { Any, isESNull, isUndefined } from "../types";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult } from "../execution-context/branches";
 import { bindNormal } from "../evaluate";
-import { isObjectValue, withValue } from "../conversion/toString";
+import { isObjectValue, withValue, ordinaryStringHint, toString } from "../conversion/toString";
 import { matchSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { isRegExp } from "./RegExp";
@@ -28,7 +30,8 @@ export function isRegExpValue(value: Any, context: TExecutionContext): BranchRes
 }
 
 export function withoutRegExpPrimitive(value: Any, context: TExecutionContext,
-  next: (value: Any, context: TExecutionContext) => BranchResult, operation = "RegExp.test"): BranchResult {
+  kind: "string" | "number", operation = "RegExp.test"): BranchResult {
+  const next = kind === "string" ? toString : toNumber;
   return withValue(value, context, (input, branch) => {
     if (!["undefined", "null", "number", "boolean", "string", "object"].includes((input as {type:string}).type)) {
       const kind = (input as {type:string}).type;
@@ -41,7 +44,15 @@ export function withoutRegExpPrimitive(value: Any, context: TExecutionContext,
         if (!isUndefined(hook) && !isESNull(hook)) {
           throw new UnsupportedAnalysisError(operation + " is not yet supported: custom Symbol.toPrimitive conversion");
         }
-        return next(input, ready);
+        // Check the result of each interpreted conversion too. An embedding
+        // may supply an unclassified value on just one of the return paths.
+        const hint = kind === "string" ? ordinaryStringHint : ordinaryNumberHint;
+        return hint(input, ready, (primitive, converted) => {
+          if (!["undefined", "null", "number", "boolean", "string"].includes((primitive as {type:string}).type)) {
+            throw new UnsupportedAnalysisError(operation + " unclassified conversion result");
+          }
+          return next(primitive, converted);
+        }, 0, (object, key, current) => readMember(object, key, current, { operation }));
       }));
   });
 }

@@ -3,8 +3,7 @@ import { Any, ESNumber, ThrownValue, Undefined, WithProperties } from "../types"
 import { ESBoolean } from "../boolean/ESBoolean";
 import { ESString, TESString } from "../string/String";
 import { ESBuiltinFunction } from "../Function/Function";
-import { isObjectValue, toString, withValue } from "../conversion/toString";
-import { toNumber } from "../conversion/toNumber";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { readMember } from "../ASTResolvers";
 import { bindNormal } from "../evaluate";
 import { createError } from "../error/Error";
@@ -24,7 +23,7 @@ function test(receiver: Any, args: Any[], context: TExecutionContext): BranchRes
   return withValue(receiver, context, (value, branch) => {
     // Test checks Object before ToString; RegExpExec's brand check follows it.
     if (!isObjectValue(value)) return typeError(branch);
-    return bindNormal(withoutRegExpPrimitive(args[0] || Undefined, branch, toString), (string, afterString) => {
+    return bindNormal(withoutRegExpPrimitive(args[0] || Undefined, branch, "string"), (string, afterString) => {
       if (!isRegExp(value)) return bindNormal(readMember(value, "exec", afterString), (exec, afterExec) =>
         withValue(exec, afterExec, (method, after) => (method as { function?: object }).function
           ? regexpBoundary("custom exec dispatch") : typeError(after)));
@@ -39,7 +38,7 @@ function test(receiver: Any, args: Any[], context: TExecutionContext): BranchRes
         return regexpBoundary("custom exec dispatch or receiver layout");
       }
       return bindNormal(readMember(value, "lastIndex", afterString), (lastIndex, afterRead) =>
-        bindNormal(withoutRegExpPrimitive(lastIndex, afterRead, toNumber), (number, afterIndex) => {
+        bindNormal(withoutRegExpPrimitive(lastIndex, afterRead, "number"), (number, afterIndex) => {
           if (value.regexpData.originalFlags !== "" && value.regexpData.originalFlags !== "i") {
             return withValue(string, afterIndex, (input, ready) =>
               withValue(number, ready, (index, final) => executeAt(value, input, index, final, true)));

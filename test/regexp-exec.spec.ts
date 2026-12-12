@@ -1,4 +1,4 @@
-import { evaluateCode, nodeInitialExecutionContext } from "../src";
+import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESNumber, Undefined } from "../src/types";
 import { ESString } from "../src/string/String";
@@ -48,3 +48,19 @@ test("match metadata survives indexed mutation and remains independent across ma
       b.index===1 && b[1]==="a" && r.lastIndex===2;
   `).loaded).toMatchObject({value:true});
 });
+
+for(const method of ["exec","test"]) for(const field of ["input","index"]) {
+  test(method+" preserves a completed sibling after unclassified "+field+" conversion",()=>{
+    const source='const r=/a/g;let visits=0;'+(field==="input"
+      ? 'r.'+method+'({toString(){visits++;return flag?unknown:"a";}});'
+      : 'r.lastIndex={valueOf(){visits++;return flag?unknown:0;}};r.'+method+'("a");')+
+      'const finished=r.lastIndex===1;';
+    const [done]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,
+      {unknown:{type:"unclassified"},flag:ESBoolean()}));
+    expect(done).toMatchObject({type:"ForkedCompletion",state:"partial"});
+    if (!isForkedCompletion(done)) throw new Error("expected sibling paths");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(done.consequent[1].value.scope.visits).toMatchObject({value:1});
+    expect(done.alternate[1].value.scope.finished).toMatchObject({value:true});
+  });
+}

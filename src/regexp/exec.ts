@@ -3,8 +3,7 @@ import { ESBoolean } from "../boolean/ESBoolean";
 import { ESString } from "../string/String";
 import { Array as ESArray } from "../array/Array";
 import { ESBuiltinFunction } from "../Function/Function";
-import { toString, withValue } from "../conversion/toString";
-import { toNumber } from "../conversion/toNumber";
+import { withValue } from "../conversion/toString";
 import { readMember } from "../ASTResolvers";
 import { bindNormal } from "../evaluate";
 import { createError } from "../error/Error";
@@ -62,10 +61,10 @@ export function getRegExpExec() {
   intrinsic = markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*(self, args, context) {
     return withValue(self, context, (re, branch) => {
       if (!isRegExp(re)) return [ThrownValue(createError("TypeError", ESString("RegExp.exec requires a RegExp"))), branch];
-      return bindNormal(withoutRegExpPrimitive(args[0] || Undefined, branch, toString, "RegExp.exec"), (string, after) =>
+      return bindNormal(withoutRegExpPrimitive(args[0] || Undefined, branch, "string", "RegExp.exec"), (string, after) =>
         withValue(string, after, (input, ready) =>
           bindNormal(readMember(re, "lastIndex", ready), (lastIndex, current) =>
-            bindNormal(withoutRegExpPrimitive(lastIndex, current, toNumber, "RegExp.exec"), (number, converted) =>
+            bindNormal(withoutRegExpPrimitive(lastIndex, current, "number", "RegExp.exec"), (number, converted) =>
               withValue(number, converted, (index, final) => executeAt(re, input, index, final, false))))));
     });
   }), {

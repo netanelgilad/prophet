@@ -1,7 +1,7 @@
 import { Any, FunctionBinding, TESBoolean, isUndefined, ThrownValue, Undefined } from "../types";
 import { ESFunction } from "../Function/Function";
 import { ESString, TESString } from "../string/String";
-import { toString, isObjectValue, withValue } from "../conversion/toString";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { bindNormal } from "../evaluate";
@@ -28,7 +28,7 @@ function initialize(newTarget: FunctionBinding, pattern: Any, flags: Any, contex
       }
       const allocatedPrototype = isObjectValue(selected) ? selected : getRegExpPrototype();
       const string = (value: Any, branch: TExecutionContext): BranchResult => withValue(value, branch, (input, ready) =>
-        isUndefined(input) ? [ESString(""), ready] : withoutRegExpPrimitive(input, ready, toString, "RegExp construction"));
+        isUndefined(input) ? [ESString(""), ready] : withoutRegExpPrimitive(input, ready, "string", "RegExp construction"));
       return bindNormal(string(pattern, allocated), (patternValue, afterPattern) =>
         bindNormal(string(flags, afterPattern), (flagsValue, afterFlags) =>
           withValue(flagsValue, afterFlags, (flagValue, ready) => {
