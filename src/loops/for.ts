@@ -11,21 +11,27 @@ import {
 } from "../execution-context/ExecutionContext";
 import { readBinding } from "../execution-context/bindings";
 import { boundNames } from "../Function/binding-patterns";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { coerceToBoolean } from "../boolean/ESBoolean";
 import { resolveBoolean } from "../symbolic";
 import {
-  Any, TESBoolean, Undefined, isReturnValue, isThrownValue, isBreakValue, isContinueValue
+  Any, TESBoolean, Undefined, isReturnValue, isThrownValue, isBreakValue, isContinueValue,
+  isESBoolean, isESNumber, isESString, isESNull, isUndefined
 } from "../types";
 import { tuple } from "@deaven/tuple";
 import { trySummarizeCounters } from "./counter-summary";
 import { trySummarizeUnknownLengthLoop } from "./unknown-length-summary";
 
-// Bounded ordinary ForStatement following the ECMA ForStatement evaluation,
+// Bounded ForStatement and WhileStatement following the ECMA iteration,
 // ForBodyEvaluation, CreatePerIterationEnvironment and LoopContinues
 // algorithms (unlabeled break/continue only):
 // https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html#sec-for-statement-runtime-semantics-evaluation
 //
-// Initialization runs once; the test guards each body; the update runs after
+// WhileStatement enters directly at the test and returns there after normal
+// completion or continue. It has no loop-local bindings or summary shortcut.
+// https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html#sec-while-statement
+//
+// ForStatement initialization runs once; the test guards each body; the update runs after
 // a normal body or an applicable continue, never after break/return/throw.
 // An omitted test is true. Nested loops consume their own unlabeled jumps:
 // the driver converts its own break leaves to normal completion and never
@@ -58,8 +64,8 @@ import { trySummarizeUnknownLengthLoop } from "./unknown-length-summary";
 // implies termination. Merges, joins, allocation and host-stack depth remain
 // separate residual limits (see SYM-004): the visit count bounds driver
 // traversal and phase evaluations, not merge or collapse work.
-const maximumForIterations = 1024;
-const maximumForSteps = 8192;
+const maximumLoopIterations = 1024;
+const maximumLoopSteps = 8192;
 
 function budgetBoundary(message: string): ExecutionBoundary {
   return { type: "ExecutionBoundary", kind: "budget", message, frames: [], pendingStatements: [] };
@@ -93,12 +99,17 @@ function assertSupportedLoopPattern(declaration: ESTree.VariableDeclaration): vo
   declaration.declarations.forEach(candidate => check(candidate.id));
 }
 
-export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecutionContext): BranchResult {
+export function evaluateTestLoop(ast: ESTree.ForStatement | ESTree.WhileStatement,
+  context: TExecutionContext, captureValue = false): BranchResult {
+  const forLoop = ast.type === "ForStatement" ? ast : undefined;
+  const loopName = forLoop ? "For loop" : "While loop";
+  const afterBody: Phase = forLoop ? "copy" : "test";
   const outer = context.value.environment;
   const savedLoopBudget = context.value.loopBudget;
   let sharedSteps = 0;
 
-  const declaration = ast.init && ast.init.type === "VariableDeclaration" ? ast.init : undefined;
+  const init = forLoop && forLoop.init;
+  const declaration = init && init.type === "VariableDeclaration" ? init : undefined;
   const lexical = declaration && declaration.kind !== "var" ? declaration : undefined;
   if (lexical) assertSupportedLoopPattern(lexical);
   const perIterationLets: string[] = [];
@@ -140,6 +151,21 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
     return readAll(0, [], current);
   };
 
+  // The shared statement driver discards normal statement values. When eval
+  // needs a while result, only zero trips or a provably empty body establish
+  // undefined. Retain reached effects before stopping on a missing value.
+  const finish = (current: TExecutionContext): Frontier => {
+    const exited = setEnvironment(current, outer);
+    if (captureValue && current.value.loopBudget && current.value.loopBudget.remaining < maximumLoopIterations &&
+        ast.body.type !== "EmptyStatement" && ast.body.type !== "BreakStatement" &&
+        !(ast.body.type === "BlockStatement" && ast.body.body.length === 0)) {
+      return { kind: "done", result: [{ type: "ExecutionBoundary", kind: "unsupported",
+        message: loopName + " completion value in eval is not yet supported",
+        frames: [], pendingStatements: [] }, exited] };
+    }
+    return { kind: "done", result: tuple(Undefined, exited) };
+  };
+
   // Branch a single test value, deferring the merge like statement sequences
   // do: each side keeps its enriched path knowledge while it runs, and the
   // recorded condition/base join the completed sides when the tree collapses.
@@ -150,13 +176,13 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
         const branch = assumeInContext(base, condition, known);
         return known
           ? { kind: "active", phase: "body", context: branch }
-          : { kind: "done", result: tuple(Undefined, setEnvironment(branch, outer)) };
+          : finish(branch);
       }
       const yesContext = assumeInContext(base, condition, true);
       const noContext = assumeInContext(base, condition, false);
       return { kind: "fork", condition, base,
         consequent: { kind: "active", phase: "body", context: yesContext },
-        alternate: { kind: "done", result: tuple(Undefined, setEnvironment(noContext, outer)) } };
+        alternate: finish(noContext) };
     };
     // Boolean coercion of the values this driver handles is pure; the guard
     // below only preserves a classified stop if a future operand can produce
@@ -195,27 +221,35 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
       return branchTest(value, evaluated[1]);
     }
     if (phase === "body") {
-      if (isBreakValue(value)) {
-        return { kind: "done", result: tuple(Undefined, setEnvironment(evaluated[1], outer)) };
-      }
-      // Continue advances to the per-iteration copy and update; only return,
-      // throw and stops finish the loop from the body.
-      if (isContinueValue(value)) return { kind: "active", phase: "copy", context: evaluated[1] };
+      if (isBreakValue(value)) return finish(evaluated[1]);
+      if (isContinueValue(value)) return { kind: "active", phase: afterBody, context: evaluated[1] };
     }
     if (isDoneValue(value)) return { kind: "done", result: evaluated };
     const next: Phase = phase === "init" ? "copy0" : phase === "copy0" ? "test" :
-      phase === "body" ? "copy" : phase === "copy" ? "update" : "test";
+      phase === "body" ? afterBody : phase === "copy" ? "update" : "test";
     return { kind: "active", phase: next, context: evaluated[1] };
   };
 
   const evaluatePhase = (phase: Phase, current: TExecutionContext): BranchResult => {
-    if (phase === "init") return ast.init ? evaluate(ast.init, current) : tuple(Undefined, current);
+    if (phase === "init") return init ? evaluate(init, current) : tuple(Undefined, current);
     if (phase === "copy0" || phase === "copy") return copyIterationEnvironment(current);
-    if (phase === "test") return ast.test ? evaluate(ast.test, current) : tuple(Undefined, current);
-    if (phase === "update") return ast.update ? evaluate(ast.update, current) : tuple(Undefined, current);
-    const remaining = current.value.loopBudget ? current.value.loopBudget.remaining : maximumForIterations;
+    if (phase === "test") {
+      if (!ast.test) return tuple(Undefined, current);
+      const result = evaluate(ast.test, current);
+      // Keep typed values intact for the ordinary Boolean reasoner. Mixed
+      // choices can include opaque inputs, which must stop only their path.
+      const supported = (v: Any) => isObjectValue(v) || isESBoolean(v) || isESNumber(v) ||
+        isESString(v) || isESNull(v) || isUndefined(v);
+      if (supported(result[0])) return result;
+      return bindNormal(result, (operand, after) => withValue(operand, after, (value, branch) => {
+        if (!supported(value)) throw new UnsupportedAnalysisError(loopName + " test has an unclassified value");
+        return tuple(value, branch);
+      }));
+    }
+    if (phase === "update") return forLoop && forLoop.update ? evaluate(forLoop.update, current) : tuple(Undefined, current);
+    const remaining = current.value.loopBudget ? current.value.loopBudget.remaining : maximumLoopIterations;
     if (remaining <= 0) {
-      return tuple(budgetBoundary("For loop exceeded its per-path iteration budget"), current);
+      return tuple(budgetBoundary(loopName + " exceeded its per-path iteration budget"), current);
     }
     const budgeted = ExecutionContext({ ...current.value, loopBudget: { remaining: remaining - 1 } });
     return evaluate(ast.body, budgeted);
@@ -229,7 +263,7 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
     if (frontier.kind === "done") return frontier;
     if (frontier.kind === "active") {
       return { kind: "done", result: tuple(
-        budgetBoundary("For loop exceeded its shared evaluation step budget"), frontier.context) };
+        budgetBoundary(loopName + " exceeded its shared evaluation step budget"), frontier.context) };
     }
     return { kind: "fork", condition: frontier.condition, base: frontier.base,
       consequent: stopAllActives(frontier.consequent), alternate: stopAllActives(frontier.alternate) };
@@ -244,11 +278,11 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
     sharedSteps++;
     if (frontier.kind === "done") return [frontier, false];
     if (frontier.kind === "active") {
-      if (frontier.phase === "test" &&
+      if (forLoop && frontier.phase === "test" &&
           frontier.context.value.loopBudget &&
-          frontier.context.value.loopBudget.remaining === maximumForIterations) {
-        const summarized = trySummarizeUnknownLengthLoop(ast, frontier.context,
-          copyIterationEnvironment) || trySummarizeCounters(ast, frontier.context, copyIterationEnvironment);
+          frontier.context.value.loopBudget.remaining === maximumLoopIterations) {
+        const summarized = trySummarizeUnknownLengthLoop(forLoop, frontier.context,
+          copyIterationEnvironment) || trySummarizeCounters(forLoop, frontier.context, copyIterationEnvironment);
         if (summarized) return [{ kind: "done", result: tuple(
           Undefined, setEnvironment(summarized, outer)) }, true];
       }
@@ -270,7 +304,7 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
       return mergeBranchResults(frontier.condition, frontier.base,
         collapse(frontier.consequent), collapse(frontier.alternate));
     }
-    throw new Error("For loop frontier still holds an active leaf after its budgets were exhausted");
+    throw new Error(loopName + " frontier still holds an active leaf after its budgets were exhausted");
   };
 
   // Restore the caller's per-path loop budget on every leaf, including stops:
@@ -295,15 +329,15 @@ export function evaluateForStatement(ast: ESTree.ForStatement, context: TExecuti
     return [value, restore(node[1])];
   };
 
-  const entered = ExecutionContext({ ...initial.value, loopBudget: { remaining: maximumForIterations } });
-  let frontier: Frontier = { kind: "active", phase: "init", context: entered };
+  const entered = ExecutionContext({ ...initial.value, loopBudget: { remaining: maximumLoopIterations } });
+  let frontier: Frontier = { kind: "active", phase: forLoop ? "init" : "test", context: entered };
   for (;;) {
-    // Check the shared cap between advances: once maximumForSteps visits
+    // Check the shared cap between advances: once maximumLoopSteps visits
     // have run, no further walk starts. A single walk's own visits can
     // overshoot the cap, bounded by the tree at firing time. Everything
     // still active then stops here in one pass with its reached context,
     // beside already completed siblings.
-    if (sharedSteps >= maximumForSteps) {
+    if (sharedSteps >= maximumLoopSteps) {
       frontier = stopAllActives(frontier);
       break;
     }

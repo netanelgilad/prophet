@@ -13,6 +13,35 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P089 bounded while loops and early errors.
+  "language/statements/while/S12.6.2_A1.js",
+  "language/statements/while/S12.6.2_A10.js",
+  "language/statements/while/S12.6.2_A11.js",
+  "language/statements/while/S12.6.2_A14_T1.js",
+  "language/statements/while/S12.6.2_A14_T2.js",
+  "language/statements/while/S12.6.2_A15.js",
+  "language/statements/while/S12.6.2_A2.js",
+  "language/statements/while/S12.6.2_A3.js",
+  "language/statements/while/S12.6.2_A4_T1.js",
+  "language/statements/while/S12.6.2_A6_T1.js",
+  "language/statements/while/S12.6.2_A6_T2.js",
+  "language/statements/while/S12.6.2_A6_T3.js",
+  "language/statements/while/S12.6.2_A6_T4.js",
+  "language/statements/while/S12.6.2_A6_T5.js",
+  "language/statements/while/S12.6.2_A6_T6.js",
+  "language/statements/while/S12.6.2_A9.js",
+  "language/statements/while/cptn-no-iter.js",
+  "language/statements/while/decl-async-fun.js",
+  "language/statements/while/decl-async-gen.js",
+  "language/statements/while/decl-cls.js",
+  "language/statements/while/decl-const.js",
+  "language/statements/while/decl-fun.js",
+  "language/statements/while/decl-gen.js",
+  "language/statements/while/decl-let.js",
+  "language/statements/while/labelled-fn-stmt.js",
+  "language/statements/while/let-array-with-newline.js",
+  "language/statements/while/let-block-with-newline.js",
+  "language/statements/while/let-identifier-with-newline.js",
   // P085 bitwise OR, left shift and captured compound assignments.
   "language/expressions/bitwise-not/S9.5_A2.2_T2.js",
   "language/expressions/bitwise-or/S11.10.3_A1.js",
@@ -1400,9 +1429,8 @@ const activeCorpus = [
   // initializers/tests/updates, var heads, truthy/falsy test coercion, eval
   // with break and the Undefined loop completion, unlabeled break/continue in
   // nested let-bound loops, and per-iteration lexical environments. Files
-  // needing labels, while/do-while/for-in/of, switch, sequence expressions,
-  // compound assignment, wrapper construction or completion values stay
-  // inactive rather than trimmed. Parse negatives pin the malformed-head and
+  // needing labels, do-while, for-of, wrapper construction or unsupported
+  // completion values stay inactive. Parse negatives pin the malformed-head and
   // stray-jump parser boundaries the loop driver relies on.
   "language/statements/for/S12.6.3_A2.1.js",
   "language/statements/for/S12.6.3_A2.2.js",

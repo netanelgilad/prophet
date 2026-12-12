@@ -44,7 +44,7 @@ import { initializeBindingPattern } from "./Function/binding-patterns";
 import { instantiateDeclarations, globalDeclarationError, hasUseStrict, identifierName } from "./Function/instantiate";
 import { evalFn, evaluateEval } from "./eval/eval";
 import { evaluateSwitch } from "./switch";
-import { evaluateForStatement } from "./loops/for";
+import { evaluateTestLoop } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
 import { prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
@@ -806,7 +806,10 @@ export const ContinueStatementResolver: ASTResolver<ESTree.ContinueStatement> = 
 };
 
 export const ForStatementResolver: ASTResolver<ESTree.ForStatement> = (ast, context) =>
-  evaluateForStatement(ast, context);
+  evaluateTestLoop(ast, context);
+
+export const WhileStatementResolver: ASTResolver<ESTree.WhileStatement> = (ast, context, captureValue) =>
+  evaluateTestLoop(ast, context, captureValue);
 
 export const ForInStatementResolver: ASTResolver<ESTree.ForInStatement> = (ast, context) =>
   evaluateForInStatement(ast, context);
@@ -877,7 +880,8 @@ export const ASTResolvers = new Map<string, ASTResolver<any>>([
   ["BlockStatement", BlockStatementResolver], ["NewExpression", NewExpressionResolver],
   ["LogicalExpression", LogicalExpressionResolver], ["TryStatement", TryStatementResolver],
   ["ThrowStatement", ThrowStatementResolver], ["DoWhileStatement", DoWhileStatementResolver],
-  ["ForStatement", ForStatementResolver], ["ForInStatement", ForInStatementResolver], ["BreakStatement", BreakStatementResolver],
+  ["WhileStatement", WhileStatementResolver], ["ForStatement", ForStatementResolver],
+  ["ForInStatement", ForInStatementResolver], ["BreakStatement", BreakStatementResolver],
   ["ContinueStatement", ContinueStatementResolver],
   ["UpdateExpression", UpdateExpressionResolver], ["UnaryExpression", UnaryExpressionResolver],
   ["SequenceExpression", SequenceExpressionResolver]

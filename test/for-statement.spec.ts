@@ -188,11 +188,13 @@ describe("for statement break and continue", () => {
       const proof = n === 6;`);
   });
 
-  test("labeled statements and while loops remain honest unsupported boundaries", () => {
+  test("labeled statements remain unsupported", () => {
     const labeled = run(`foo: for (;;) { break foo; }`);
     expect(hasExecutionBoundary(labeled[0])).toBe(true);
-    const loop = run(`let i = 0; while (i < 2) { i = i + 1; }`);
-    expect(hasExecutionBoundary(loop[0])).toBe(true);
+  });
+
+  test("while uses the same bounded iteration semantics", () => {
+    compare(`let i = 0; while (i < 2) { i = i + 1; } const proof = i === 2;`);
   });
 });
 
