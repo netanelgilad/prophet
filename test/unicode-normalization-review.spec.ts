@@ -63,8 +63,22 @@ test('review inclusive canonical and compatibility expansion maxima',()=>{
 test('review reverse-class long combining sequence reorders stably without quadratic insertion work',()=>{
  const input='a'+'\u0315'.repeat(21845)+'\u0300'.repeat(21845)+'\u0327'.repeat(21845);
  expect(input.length).toBe(65536);
- const expected=native(`const input=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(input.normalize('NFD')));`,input);
- expect(normalize(input,'NFD')).toBe(expected);
+ // Keep the full adversarial sequence in one normalization call. Transfer
+ // runs instead of large synchronous stdin/stdout payloads on macOS.
+ const runs:[string,number][]=[['a',1],['\u0315',21845],['\u0300',21845],['\u0327',21845]];
+ const expected=native(`
+   const runs=JSON.parse(require('fs').readFileSync(0,'utf8'));
+   const input=runs.map(([ch,n])=>ch.repeat(n)).join('');
+   const output=[];
+   for(const ch of input.normalize('NFD')){
+     const last=output[output.length-1];
+     if(last && last[0]===ch)last[1]++;
+     else output.push([ch,1]);
+   }
+   process.stdout.write(JSON.stringify(output));`,runs);
+ const expand=(items:[string,number][])=>items.map(([ch,n])=>ch.repeat(n)).join('');
+ expect(expand(runs)).toBe(input);
+ expect(normalize(input,'NFD')).toBe(expand(expected));
 },30000);
 test('review invalid form and form throws take precedence over open or oversized text after both conversion effects',()=>{
  for(const input of [ESString(),ESString('A'.repeat(65537))]){
