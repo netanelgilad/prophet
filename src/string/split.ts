@@ -8,7 +8,7 @@ import { getProperties } from "../execution-context/Heap";
 import { toString, withValue } from "../conversion/toString";
 import { toNumber } from "../conversion/toNumber";
 import { bindNormal } from "../evaluate";
-import { orderedMatcher } from "../regexp/matcher";
+import { orderedCaptureMatcher } from "../regexp/matcher";
 import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
 import { getRegExpConstructor } from "../regexp/constructor";
 import { matchSymbol } from "../Object/wellKnownSymbols";
@@ -39,20 +39,25 @@ function checkSplitter(re: TESRegExp, context: TExecutionContext) {
 // https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-regexp.prototype-@@split
 function regexpParts(input: string, re: TESRegExp, limit: number) {
   const { originalSource, originalFlags } = re.regexpData;
-  const match = orderedMatcher(originalSource, input, originalFlags.includes("i"));
+  const match = orderedCaptureMatcher(originalSource, input, originalFlags.includes("i"));
   if (!input.length) return match(0) === undefined ? [""] : [];
-  const parts: string[] = [];
+  const parts: (string | undefined)[] = [];
+  const append = (piece: string | undefined) => {
+    if (parts.length >= 16384) throw new ExecutionBudgetError("String.split exceeds 16384 RegExp pieces");
+    parts.push(piece);
+    return parts.length === limit;
+  };
   let previous = 0, position = 0;
   while (position < input.length) {
-    const end = match(position);
+    const result = match(position);
     // Empty matches at the previous cut cannot add a piece. Unicode mode
     // is excluded, so AdvanceStringIndex always consumes one code unit.
-    if (end === undefined || end === previous) { position++; continue; }
-    parts.push(input.slice(previous, position));
-    if (parts.length === limit) return parts;
-    previous = position = end;
+    if (!result || result.end === previous) { position++; continue; }
+    if (append(input.slice(previous, position))) return parts;
+    for (const capture of result.captures) if (append(capture)) return parts;
+    previous = position = result.end;
   }
-  parts.push(input.slice(previous));
+  append(input.slice(previous));
   return parts;
 }
 
@@ -113,9 +118,9 @@ export const split: FunctionImplementation<TESString> = function*(self, args, co
         if (text.length > 65536 || typeof separator === "string" && separator.length > 65536) {
           throw new ExecutionBudgetError("String.split operand exceeds 65536 UTF-16 units");
         }
-        const pieces = !limit ? [] : separator === undefined ? [text] :
+        const pieces: (string | undefined)[] = !limit ? [] : separator === undefined ? [text] :
           typeof separator === "string" ? text.split(separator, limit) : regexpParts(text, separator, limit);
-        return [ESArray(pieces.map(piece => ESString(piece)), "elements"), ready];
+        return [ESArray<Any>(pieces.map(piece => piece === undefined ? Undefined : ESString(piece)), "elements"), ready];
       }));
   });
 };

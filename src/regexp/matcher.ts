@@ -18,7 +18,8 @@ type SetPart = { ranges: Range[]; invert: boolean };
 type AtomSet = { parts: SetPart[]; invert: boolean };
 type Node = { kind: "set"; set: AtomSet } | { kind: "start" | "end" } |
   { kind: "sequence" | "alternative"; children: Node[] } |
-  { kind: "repeat"; child: Node; min: number; max: number; lazy: boolean };
+  { kind: "capture"; child: Node; slot: number } |
+  { kind: "repeat"; child: Node; min: number; max: number; lazy: boolean; firstSlot: number; pastSlot: number };
 const singleton = (code: number): SetPart => ({ ranges: [[code, code]], invert: false });
 const digit = (c: string) => c >= "0" && c <= "9";
 const whitespace: Range[] = [[9, 13], [32, 32], [160, 160], [5760, 5760],
@@ -26,8 +27,9 @@ const whitespace: Range[] = [[9, 13], [32, 32], [160, 160], [5760, 5760],
 
 class Parser {
   private index = 0;
+  captureCount = 0;
   constructor(private source: string, private ignoreCase: boolean,
-    private boundary = regexpBoundary, private exhausted = budget, private rejectCaptures = false) {}
+    private boundary = regexpBoundary, private exhausted = budget, private captures: "ignore" | "reject" | "record" = "ignore") {}
   private character(code: number): SetPart {
     if (this.ignoreCase && code > 127) return this.boundary("ignoreCase non-ASCII pattern characters");
     return singleton(code);
@@ -43,6 +45,7 @@ class Parser {
     do {
       const children: Node[] = [];
       while (this.index < this.source.length && this.peek() !== ")" && this.peek() !== "|") {
+        const firstSlot = this.captureCount;
         const atom = this.atom(depth);
         const c = this.peek();
         if (c === "*" || c === "+" || c === "?" || c === "{") {
@@ -60,7 +63,7 @@ class Parser {
           }
           const lazy = this.peek() === "?";
           if (lazy) this.index++;
-          children.push({ kind: "repeat", child: atom, min, max, lazy });
+          children.push({ kind: "repeat", child: atom, min, max, lazy, firstSlot, pastSlot: this.captureCount });
         } else children.push(atom);
       }
       choices.push({ kind: "sequence", children });
@@ -82,13 +85,18 @@ class Parser {
   private atom(depth: number): Node {
     const c = this.source[this.index++];
     if (c === "(") {
+      let slot: number | undefined;
       if (this.peek() === "?") {
         this.index++;
         if (this.source[this.index++] !== ":") return this.boundary("lookaround or named groups");
-      } else if (this.rejectCaptures) return this.boundary("capturing groups");
+      } else if (this.captures === "reject") return this.boundary("capturing groups");
+      else if (this.captures === "record") {
+        if (this.captureCount >= 32) return this.exhausted("capture count");
+        slot = this.captureCount++; // Number by opening parenthesis, before nested groups.
+      }
       const child = this.disjunction(depth + 1);
       if (this.source[this.index++] !== ")") return this.boundary("group syntax");
-      return child;
+      return slot === undefined ? child : { kind: "capture", child, slot };
     }
     if (c === "^") return { kind: "start" };
     if (c === "$") return { kind: "end" };
@@ -236,11 +244,27 @@ export function matches(source: string, input: string, ignoreCase = false): bool
   return false;
 }
 
-// Ordered, capture-free, sticky matching for consumers that observe match
-// length. A LIFO worklist implements ordered backtracking. Every transition,
-// including returning from a group or a repeat, goes through the worklist.
-// Only the parser and character tests are shared with the Boolean NFA.
+// Consumers of match lengths alone must still reject observable captures.
 export function orderedMatcher(source: string, input: string, ignoreCase = false) {
+  const match = ordered(source, input, ignoreCase, "reject");
+  return (start: number) => {
+    const result = match(start);
+    return result && result.end;
+  };
+}
+
+export type CaptureMatch = { end: number; captures: (string | undefined)[] };
+
+// Sticky UTF-16 offsets, captures in opening-parenthesis order. The full
+// match is input.slice(start, end), separate from the numbered captures.
+export function orderedCaptureMatcher(source: string, input: string, ignoreCase = false) {
+  return ordered(source, input, ignoreCase, "record");
+}
+
+// A LIFO worklist implements ordered backtracking. Every transition, including
+// returning from a group or a repeat, goes through the worklist. Only the
+// parser and character tests are shared with the Boolean NFA.
+function ordered(source: string, input: string, ignoreCase: boolean, mode: "reject" | "record") {
   function boundary(detail: string): never {
     throw new UnsupportedAnalysisError("Ordered RegExp matching does not yet support " + detail);
   }
@@ -252,44 +276,73 @@ export function orderedMatcher(source: string, input: string, ignoreCase = false
   if (ignoreCase) for (let i = 0; i < input.length; i++) {
     if (input.charCodeAt(i) > 127) return boundary("ignoreCase non-ASCII input characters");
   }
-  const tree = new Parser(source, ignoreCase, boundary, exhausted, true).parse();
+  const parser = new Parser(source, ignoreCase, boundary, exhausted, mode);
+  const tree = parser.parse();
   // Charge the complete scan, including unsuccessful starts, to one budget.
-  let remaining = limits.work;
+  let remaining = limits.work, slots = 262144, units = 65536;
   const tick = () => { if (--remaining < 0) exhausted("work"); };
-  type Continue = (position: number) => void;
-  return (start: number): number | undefined => {
+  type Span = [number, number] | undefined;
+  type Registers = ReadonlyArray<Span>;
+  type Continue = (position: number, values: Registers) => void;
+  const initial = new Array<Span>(parser.captureCount).fill(undefined);
+  // Backtracking branches share snapshots. Copy only at writes and resets.
+  function copy(values: Registers) {
+    if ((slots -= values.length) < 0) exhausted("capture slots");
+    return values.slice();
+  }
+  return (start: number): CaptureMatch | undefined => {
+    if (!Number.isInteger(start) || start < 0 || start > input.length) return undefined;
     const stack: (() => void)[] = [];
     const push = (step: () => void) => {
       tick();
       if (stack.length >= 8192) exhausted("pending continuations");
       stack.push(step);
     };
-    function visit(node: Node, position: number, next: Continue, index = 0) {
+    function visit(node: Node, position: number, values: Registers, next: Continue, index = 0) {
       if (node.kind === "set") {
         if (position < input.length && accepts(node.set, input.charCodeAt(position), ignoreCase, tick)) {
-          push(() => next(position + 1));
+          push(() => next(position + 1, values));
         }
       } else if (node.kind === "start" || node.kind === "end") {
-        if (position === (node.kind === "start" ? 0 : input.length)) push(() => next(position));
+        if (position === (node.kind === "start" ? 0 : input.length)) push(() => next(position, values));
       } else if (node.kind === "alternative") {
-        for (let i = node.children.length - 1; i >= 0; i--) push(() => visit(node.children[i], position, next));
+        for (let i = node.children.length - 1; i >= 0; i--) push(() => visit(node.children[i], position, values, next));
       } else if (node.kind === "sequence") {
-        if (index === node.children.length) push(() => next(position));
-        else push(() => visit(node.children[index], position, end => visit(node, end, next, index + 1)));
-      } else if (node.kind === "repeat") {
-        // RepeatMatcher rejects a zero-width iteration once the minimum
-        // has been met. Other alternatives in the child can still succeed.
-        const mayStop = index >= node.min;
-        if (mayStop && !node.lazy) push(() => next(position));
-        if (index < node.max) push(() => visit(node.child, position, end => {
-          if (!mayStop || end !== position) visit(node, end, next, index + 1);
+        if (index === node.children.length) push(() => next(position, values));
+        else push(() => visit(node.children[index], position, values, (end, updated) =>
+          visit(node, end, updated, next, index + 1)));
+      } else if (node.kind === "capture") {
+        push(() => visit(node.child, position, values, (end, updated) => {
+          const saved = copy(updated);
+          saved[node.slot] = [position, end];
+          push(() => next(end, saved));
         }));
-        if (mayStop && node.lazy) push(() => next(position));
+      } else if (node.kind === "repeat") {
+        const mayStop = index >= node.min;
+        if (mayStop && !node.lazy) push(() => next(position, values));
+        if (index < node.max) push(() => {
+          // RepeatMatcher clears only captures inside this atom on each
+          // attempt. The stop continuation retains the previous iteration.
+          const cleared = node.firstSlot === node.pastSlot ? values :
+            copy(values).fill(undefined, node.firstSlot, node.pastSlot);
+          visit(node.child, position, cleared, (end, updated) => {
+            // Reject an empty optional iteration without discarding sibling alternatives.
+            if (!mayStop || end !== position) visit(node, end, updated, next, index + 1);
+          });
+        });
+        if (mayStop && node.lazy) push(() => next(position, values));
       }
     }
-    let end: number | undefined;
-    push(() => visit(tree, start, position => { end = position; }));
-    while (stack.length && end === undefined) stack.pop()!();
-    return end;
+    let result: CaptureMatch | undefined;
+    push(() => visit(tree, start, initial, (end, values) => {
+      if ((slots -= values.length) < 0) exhausted("capture slots");
+      result = { end, captures: values.map(span => {
+        if (!span) return undefined;
+        if ((units -= span[1] - span[0]) < 0) exhausted("capture text");
+        return input.slice(span[0], span[1]);
+      }) };
+    }));
+    while (stack.length && result === undefined) stack.pop()!();
+    return result;
   };
 }
