@@ -400,3 +400,66 @@ test("logger color uses the full UTF-16 namespace including overflow",()=>{
     expect(result.completion).toMatchObject({value:expected});
   }
 });
+
+function installExpressLayer() {
+  installDebug();
+  for(const name of ["express","path-to-regexp"]) {
+    copySync(resolve("node_modules",name),join(directory,"node_modules",name),{
+      filter:source=>source!==resolve("node_modules",name,"node_modules")
+    });
+  }
+  const files:Record<string,string>={
+    "express/package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+    "express/lib/router/layer.js": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02",
+    "path-to-regexp/package.json": "643e7a3db344a1513c1c7797d2aff9c50fc52cab665233e11768cfbca9f8c0f9",
+    "path-to-regexp/index.js": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7"
+};
+  for(const name of Object.keys(files)) {
+    const path=join(directory,"node_modules",name);
+    expect(createHash("sha256").update(readFileSync(path)).digest("hex")).toBe(files[name]);
+  }
+}
+
+test("Express router layer imports its real logger and path compiler",()=>{
+  installExpressLayer();
+  const source='module.exports=typeof require("express/lib/router/layer");';
+  expect(native(source)).toBe("function");
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:"function"});
+  for(const name of ["express/lib/router/layer.js","path-to-regexp/index.js","debug/src/node.js","debug/node_modules/ms/index.js"]) {
+    const path=join(directory,"node_modules",name);
+    expect(result.input.sources.get(path)!.sha256).toBe(createHash("sha256").update(readFileSync(path)).digest("hex"));
+  }
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+  expect(calls.map(call=>call.operation)).toEqual([
+    "process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"
+  ]);
+  for(const call of calls) expect(call.origin.sourceFile).toBe(join(directory,"node_modules/debug/src/node.js"));
+});
+
+test("the imported Layer request helper forwards only the thrown branch to next",()=>{
+  installExpressLayer();
+  const source=`
+    const Layer=require("express/lib/router/layer");
+    let trace="";
+    const layer={handle:function handler(req,res,next){
+      trace+="enter";
+      if(req.fail) throw new Error("selected");
+      trace+=":done";
+    }};
+    Layer.prototype.handle_request.call(layer,{fail:process.env.FAIL==="yes"},{},
+      function next(error){trace+=":next:"+error.message;});
+    module.exports=trace;
+  `;
+  const result=analyze(source,{envComplete:true,stdout:"pipe",stderr:"pipe",env:{
+    FAIL:{select:{condition:{ref:"fail"},then:"yes",else:"no"}}}},{fail:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("fail");
+  for(const fail of [false,true]) {
+    const observed=native(source,{FAIL:fail?"yes":"no"});
+    expect(observed).toBe(fail?"enter:next:selected":"enter:done");
+    const facts=assume([],flag,fail);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
+  }
+});
