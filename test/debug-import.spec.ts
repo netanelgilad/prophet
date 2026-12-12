@@ -375,3 +375,28 @@ test("Node rejects invalid descriptor types and ranges without consulting a term
   const events=effectPaths(result.current.value.effects)[0].events;
   expect(events.filter(e=>e.kind==="return")).toHaveLength(11);
 });
+
+test("creating a debug logger preserves disabled behavior and pipe color selection",()=>{
+  installDebug();
+  const source=`
+    const log=require("debug")("example:router");
+    module.exports=log.namespace==="example:router" && !log.enabled && !log.useColors &&
+      log("discarded")===undefined;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("logger color uses the full UTF-16 namespace including overflow",()=>{
+  installDebug();
+  for(const namespace of ["express:router:layer","app:😀","long:"+ "a".repeat(64)]) {
+    const source='module.exports=require("debug")('+JSON.stringify(namespace)+').color;';
+    const expected=native(source);
+    expect(typeof expected).toBe("number");
+    const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+    expect(result.diagnostic).toBeUndefined();
+    expect(result.completion).toMatchObject({value:expected});
+  }
+});
