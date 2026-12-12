@@ -31,7 +31,7 @@ test("finite case-insensitive choices preserve proof and unknown", () => {
   expect(resolveBoolean(after.value.scope.answer as any, after.value.knowledge)).toBeUndefined();
 });
 
-for (const expression of ['/a/i.test(input)', '/\\u00e9/i.test("a")', '/é/i.test("a")', '/a/gi.test("a")']) {
+for (const expression of ['/a/i.test(input)', '/\\u00e9/i.test("a")', '/é/i.test("a")']) {
   test(`boundary retains conversion effects and sibling: ${expression}`, () => {
     const [result] = evaluateCode(`let log = ""; const input = {toString() { log = log + "s"; return "é"; }};
       if (selected) { log = "before"; ${expression}; log = "wrong"; } else log = "sibling";`,
@@ -79,4 +79,17 @@ for (const {label, input} of [{label: "nonASCII", input: ESString("é")}, {label
 test("input cap precedes ASCII domain scan", () => {
   const [result] = evaluateCode('/a/i.test(input);', setVariablesInScope(nodeInitialExecutionContext, {input: ESString("é".repeat(4097))}));
   expect(result).toMatchObject({type: "ExecutionBoundary", kind: "budget", message: "RegExp.test exceeded its input length budget"});
+});
+
+test("global ASCII ignoreCase advances, resets and preserves both symbolic inputs",()=>{
+  const [result,after]=evaluateCode(`
+    const r=/a/gi;
+    const matched=r.test(selected?"bA":"bc");
+    const proof=selected ? matched && r.lastIndex===2 : !matched && r.lastIndex===0;
+    const failed=!r.test("bc") && r.lastIndex===0;
+  `,setVariablesInScope(nodeInitialExecutionContext,{selected:ESBoolean()}));
+  expect(result).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+  expect(after.value.scope.failed).toMatchObject({value:true});
+  expect(after.value.scope.matched).toMatchObject({value:undefined});
 });
