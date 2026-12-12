@@ -8,6 +8,8 @@ import {ESString} from '../src/string/String';
 import {ESObject} from '../src/Object';
 import {ESFunction} from '../src/Function/Function';
 import {toPrimitiveSymbol} from '../src/Object/wellKnownSymbols';
+import {selectValue} from '../src/symbolic';
+import {ESNull} from '../src/types';
 import {symbolicNumberArray} from '../src/array/symbolic';
 import {assertPinnedNode,compareModule} from './commonjs/oracle';
 
@@ -111,7 +113,29 @@ test('compound own GetValue does not inspect unused cyclic prototype',()=>{
 test('conditional own method does not prove absence on a partial object',()=>{
  const parent=ESObject({valueOf:ESFunction(function*(){throw Error('unmodeled own method cannot be bypassed');})});
  const input=Object.assign(ESObject({valueOf:ESFunction(function*(_self,_args,context){return tuple(ESNumber(2),context);})}),{unknownProperties:'partial own methods',modeledPrototype:true,prototype:parent});input.wellKnownSymbols=new Map([[toPrimitiveSymbol,Undefined]]);
- const flag=ESBoolean(),heap=new Map(nodeInitialExecutionContext.value.heap);heap.set(input,{properties:input.properties,presence:{valueOf:flag}});
+ const flag=ESBoolean(),heap=new Map(nodeInitialExecutionContext.value.heap || []);heap.set(input,{properties:input.properties,presence:{valueOf:flag}});
  const [done]=evaluateCode('const result=input+1;',setVariablesInScope(ExecutionContext({...nodeInitialExecutionContext.value,heap}),{input,flag}));
  expect(isForkedCompletion(done)).toBe(true);if(!isForkedCompletion(done))throw Error('expected alternatives');expect(done.consequent[0]===Undefined).toBe(true);expect(done.consequent[1].value.scope.result).toMatchObject({value:3});expect(done.alternate[0]).toMatchObject({type:'ExecutionBoundary',kind:'unsupported'});
+});
+
+test('a null prototype alternative ends method lookup normally', () => {
+  const flag = ESBoolean();
+  const input = ESObject();
+  input.wellKnownSymbols = new Map([[toPrimitiveSymbol, Undefined]]);
+  const good = ESObject({ valueOf: ESFunction(function*(_self, _args, context) {
+    return tuple(ESNumber(4), context);
+  }) });
+  input.prototype = selectValue(flag, ESNull, good, []);
+  const context = normal(`let caught=false, sum;
+    try { sum=input+1; } catch (e) { caught=e instanceof TypeError; }
+    const proof=flag ? caught && sum===undefined : !caught && sum===5;`, {flag, input});
+  expect(context.value.scope.proof).toMatchObject({value:true});
+});
+
+test('string addition preserves both spellings of a symbolic Boolean', () => {
+  const context = normal(`let x='p'; x+=flag; const y=flag+'q';
+    const proof=flag ? x==='ptrue' && y==='trueq' : x==='pfalse' && y==='falseq';
+    const unknown=x==='ptrue';`, {flag:ESBoolean()});
+  expect(context.value.scope.proof).toMatchObject({value:true});
+  expect(context.value.scope.unknown).toMatchObject({value:undefined});
 });

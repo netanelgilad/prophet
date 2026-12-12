@@ -277,8 +277,10 @@ export function readMember(object: Any, name: string, context: TExecutionContext
       }
     }
     const prototype = prototypeOf(object);
-    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch,
-      lookup && { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) });
+    if (lookup) return withValue(prototype, branch, (parent, after) =>
+      isESNull(parent) ? tuple(Undefined, after) : readMember(parent, name, after,
+        { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) }));
+    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch);
   });
 }
 

@@ -1,5 +1,4 @@
 import { Any, isESNumber, isESString, isESBoolean, isESNull, isUndefined } from "../types";
-import { TESString } from "../string/String";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult } from "../execution-context/branches";
 import { bindNormal } from "../evaluate";
@@ -8,7 +7,6 @@ import { ordinaryNumberHint, toNumber } from "../conversion/toNumber";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
-import { concatenateStrings } from "../string/concat";
 import { plus } from "../operators";
 import { readMember } from "../ASTResolvers";
 
@@ -44,7 +42,7 @@ export function addValues(left: Any, right: Any, context: TExecutionContext): Br
       // Both ToPrimitive operations finish before the dispatch decision. In
       // particular, a left string never changes the right object's hint.
       if (isESString(a) || isESString(b)) return bindNormal(toString(a, ready), (x, afterX) =>
-        bindNormal(toString(b, afterX), (y, afterY) => [concatenateStrings(x as TESString, y as TESString), afterY]));
+        bindNormal(toString(b, afterX), (y, afterY) => [plus(x, y, afterY), afterY]));
       return bindNormal(toNumber(a, ready), (x, afterX) =>
         bindNormal(toNumber(b, afterX), (y, afterY) => [plus(x, y, afterY), afterY]));
     }))));

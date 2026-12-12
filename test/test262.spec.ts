@@ -68,6 +68,12 @@ const activeCorpus = [
   "language/expressions/new/spread-err-mult-err-unresolvable.js",
   "language/expressions/new/spread-err-sngl-err-obj-unresolvable.js",
   "language/expressions/new/spread-err-sngl-err-unresolvable.js",
+  "language/expressions/new/spread-mult-obj-null.js",
+  "language/expressions/new/spread-mult-obj-undefined.js",
+  "language/expressions/new/spread-obj-mult-spread.js",
+  "language/expressions/new/spread-obj-null.js",
+  "language/expressions/new/spread-obj-overrides-prev-properties.js",
+  "language/expressions/new/spread-obj-undefined.js",
   // P056: complete guest nonconstructor errors and callee ReferenceError.
   "language/expressions/new/S11.2.2_A3_T1.js",
   "language/expressions/new/S11.2.2_A3_T2.js",
