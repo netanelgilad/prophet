@@ -1,10 +1,11 @@
 import { spawnSync } from "child_process";
 import { createHash } from "crypto";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "fs";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "fs";
 import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, resolve } from "path";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { BranchResult } from "../src/execution-context/branches";
 import { getProperties } from "../src/execution-context/Heap";
@@ -73,10 +74,10 @@ function decodeGraph(graph: any): any {
   for (const [key, value] of Object.entries(graph.roots)) roots[key] = decode(value);
   return roots;
 }
-function cli(script: string, environment: object, maxEvents = 1) {
+function cli(script: string, environment: object, maxEvents = 1, args: string[] = []) {
   const filename = writeEnvironment(environment);
   const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-    [resolve("bin/prophet.js"), "--environment", filename, "--max-events", String(maxEvents), "--", script],
+    [resolve("bin/prophet.js"), "--environment", filename, "--max-events", String(maxEvents), "--", script, ...args],
     { encoding: "utf8", timeout: 30000, maxBuffer: 32 * 1024 * 1024,
       env: { ...process.env, NODE_OPTIONS: "", NODE_PATH: "" } });
   expect(child.error).toBeUndefined();
@@ -369,3 +370,98 @@ test("declared process env rejects unsupported names, nonstrings and invalid POS
   }
   expect(() => run("", {version:1,process:{env:{},argv:[]}}, 0)).toThrow(/Environment input/);
 });
+
+test("CLI launch arguments reach unchanged has-flag with symbolic queries and a real terminator", () => {
+  assertPinnedNode();
+  const binary = process.env.PROPHET_NODE_BINARY || process.execPath;
+  const script = join(directory, "flags.cjs");
+  const pkg = join(directory, "node_modules/has-flag");
+  copySync(resolve("node_modules/has-flag"), pkg);
+  const hashes: Record<string,string> = {
+    "index.js":"dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+    "package.json":"5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984",
+    "license":"48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+    "readme.md":"9855507d638613cbb56c6e43b5aa3c8c18e0263be9a08c1c0cacfc002ab7fc25"
+  };
+  for (const name of Object.keys(hashes)) {
+    expect(createHash("sha256").update(readFileSync(join(pkg,name))).digest("hex")).toBe(hashes[name]);
+  }
+  const args = ["-v", "--color", "", "é", "--", "--quiet", "--color"];
+  writeFileSync(script, `
+    const hasFlag = require("has-flag");
+    const argv = process.argv;
+    const selected = hasFlag(process.env.QUERY);
+    const proof = hasFlag("v") && hasFlag("--color") && !hasFlag("quiet") &&
+      require("node:process").argv === argv && argv[0] === process.execPath &&
+      argv[2] === "-v" && argv[4] === "" && argv[5] === "é" && argv.length === 9;
+    module.exports = { selected, proof };
+  `);
+  const {roots} = cli(script, {version:1, values:{before:{symbolic:"boolean"}},
+    process:{execPath:binary, env:{QUERY:{select:{condition:{ref:"before"},then:"color",else:"quiet"}}}}}, 0, args);
+  const flag = roots.initial.value.global.hostSlots["node.environment"].values.get("before");
+  const answer = getProperties(roots.completion, roots.current);
+  expect(answer.proof).toMatchObject({value:true});
+  expect(resolveBoolean(answer.selected as TESBoolean, [])).toBeUndefined();
+  writeFileSync(join(directory, "native.cjs"), "process.stdout.write(JSON.stringify(require('./flags.cjs')));");
+  for (const before of [true,false]) {
+    const native = spawnSync(binary, ["--no-global-search-paths","native.cjs",...args], {
+      cwd:directory, encoding:"utf8", timeout:10000, env:{QUERY:before?"color":"quiet"}
+    });
+    expect(native.status).toBe(0);
+    expect(JSON.parse(native.stdout)).toEqual({selected:before,proof:true});
+    expect(resolveBoolean(answer.selected as TESBoolean, assume([],flag,before))).toBe(before);
+  }
+}, 40000);
+
+test("CLI argv shares an open executable identity by default and preserves its initial snapshot", () => {
+  const result = run(`
+    const args = process.argv;
+    const same = args[0] === process.execPath;
+    const unknown = args[0] === "/opt/node";
+    args[0] = "other";
+    module.exports = { same, unknown, file:args[1], changed:require('process').argv[0] };
+  `, {version:1}, 0);
+  expect(result.status).toBe("evaluated");
+  const answer = getProperties(result.completion as WithProperties,result.current);
+  expect(answer.same).toMatchObject({value:true});
+  expect(answer.unknown).toMatchObject({value:undefined});
+  expect(answer.file).toMatchObject({value:join(directory,"entry.cjs")});
+  expect(answer.changed).toMatchObject({value:"other"});
+  const initial = (result.initial.value.global.properties.process as WithProperties).properties;
+  expect(getProperties(initial.argv as WithProperties,result.initial)[0]).toBe(initial.execPath);
+});
+
+test("CLI executable declarations reject relative paths, invalid text and unrelated process overrides", () => {
+  for (const execPath of [false, null, 1, "", "/", "/bin//node", "/bin/../node", "bin/node", "/node\0", "/\ud800", { symbolic:"string" }]) {
+    expect(() => run("", {version:1,process:{execPath}}, 0)).toThrow(/Environment input/);
+  }
+  expect(() => run("", {version:1,process:{execPath:"/node",argv:[]}}, 0)).toThrow(/Environment input/);
+});
+
+test("CLI preserves the symlink spelling in argv while executing the resolved source", () => {
+  assertPinnedNode();
+  const script = join(realpathSync(directory),"actual.cjs");
+  const link = join(realpathSync(directory),"alias.cjs");
+  writeFileSync(script, `
+    const argv = process.argv;
+    console.log(argv[1]);
+    console.log(argv[2]);
+    console.log(argv[3]);
+    module.exports = argv[0] === process.execPath;
+  `);
+  symlinkSync(script,link);
+  const args = ["--environment","--max-events"];
+  const native = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    ["--no-global-search-paths",link,...args],{encoding:"utf8",timeout:10000,env:{}});
+  expect(native.status).toBe(0);
+  expect(native.stdout).toBe([link,...args,""].join("\n"));
+  const {roots} = cli(link,{version:1,process:{execPath:"/opt/runtime/node"}},0,args);
+  expect(roots.completion).toMatchObject({value:true});
+  expect(roots.program.sources.has(script)).toBe(true);
+  expect(roots.initial.value.global.properties.process.properties.execPath.value).toBe("/opt/runtime/node");
+  const paths = effectPaths(roots.current.value.effects,roots.current.value.knowledge);
+  expect(paths).toHaveLength(1);
+  const values = paths[0].events.filter(e=>e.kind==="call" && e.call.operation==="console.log")
+    .map(e=>(e.call.args[0] as {value:string}).value);
+  expect(values).toEqual([link,...args]);
+},40000);

@@ -9,6 +9,7 @@ import { push } from './push';
 import { unshift } from './unshift';
 import { concat } from './concat';
 import { forEach } from './forEach';
+import { indexOf } from './indexOf';
 import { map } from './map';
 import { reverse } from './reverse';
 import { join } from './join';
@@ -48,7 +49,7 @@ export function arrayBoundary(detail: string): never {
 // the shared Symbol boundary. Arbitrary absent string properties stay absent.
 const deferred = ['at', 'copyWithin', 'entries', 'every', 'fill', 'filter',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
-  'includes', 'indexOf', 'keys', 'lastIndexOf', 'pop', 'reduce', 'reduceRight',
+  'includes', 'keys', 'lastIndexOf', 'pop', 'reduce', 'reduceRight',
   'shift', 'some', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
   'toSpliced', 'toString', 'values', 'with', '__proto__'];
 
@@ -88,6 +89,7 @@ export function getArrayPrototype(): ArrayValue {
     }),
     concat: method('concat', 1, function*(self, args, context) { return concat(self, args, context); }),
     forEach: method('forEach', 1, function*(self, args, context) { return forEach(self, args, context); }),
+    indexOf: method('indexOf', 1, function*(self, args, context) { return indexOf(self, args, context); }),
     map: method('map', 1, function*(self, args, context) { return map(self, args, context); })
   });
   // Both lazy getters publish identities before following the constructor link.

@@ -41,6 +41,7 @@ export type EnvironmentState = {
 export type Environment = {
   state: EnvironmentState;
   filesystem: { descriptorAvailable?: TESBoolean; emptyPathBeforeOpenDescriptorCheck?: TESBoolean };
+  execPath?: string;
   processEnv?: ReadonlyMap<string, TESString | null>;
   requestInput?: () => IncomingRequestInput;
 };
@@ -311,11 +312,24 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   // A partial set of declared POSIX reads. Null declares absence, whereas
   // an omitted name carries no information about the target environment.
   let envExpressions: Map<string, Expr | null> | undefined;
+  let execPath: string | undefined;
   if (root.process !== undefined) {
-    if (!isRecord(root.process) || ownKeys(root.process).length !== 1 || !isRecord(root.process.env)) {
-      fail("process requires only an env object");
+    if (!isRecord(root.process) || !ownKeys(root.process).length ||
+        ownKeys(root.process).some(key => key !== "env" && key !== "execPath")) {
+      fail("process requires env or execPath");
     }
+    const path = root.process.execPath;
+    if (path !== undefined) {
+      if (typeof path !== "string" || !path.startsWith("/") || path.includes("\0") ||
+          Buffer.from(path).toString() !== path || path.slice(1).split("/").some(part => !part || part === "." || part === "..")) {
+        fail("process.execPath must be a canonical absolute UTF-8 POSIX file path");
+      }
+      execPath = path;
+    }
+  }
+  if (isRecord(root.process) && root.process.env !== undefined) {
     const env = root.process.env;
+    if (!isRecord(env)) fail("process.env requires an object");
     if (ownKeys(env).length > MAX_NAMED) fail("too many process.env entries");
     envExpressions = new Map();
     for (const key of ownKeys(env)) {
@@ -397,8 +411,9 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
 
   let totalNodes = 0;
   let totalRefs = 0;
-  let totalLiteralBytes = requestTemplate === undefined ? 0 :
-    Object.values(requestTemplate.headers).reduce((sum, value) => sum + Buffer.byteLength(value, "utf8"), 0);
+  let totalLiteralBytes = execPath === undefined ? 0 : Buffer.byteLength(execPath, "utf8");
+  if (requestTemplate) totalLiteralBytes += Object.values(requestTemplate.headers)
+    .reduce((sum, value) => sum + Buffer.byteLength(value, "utf8"), 0);
   for (const root of roots) {
     const counted = countExpr(root.expr);
     totalNodes += counted.nodes;
@@ -547,8 +562,10 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     provenance: Object.freeze({ path: resolved, version: 1, sha256 })
   });
 
-  if (!envExpressions) return { state, filesystem, requestInput };
+  const result: Environment = { state, filesystem, requestInput };
+  if (execPath !== undefined) result.execPath = execPath;
+  if (!envExpressions) return result;
   const processEnv = new Map<string, TESString | null>();
   for (const [name, expr] of envExpressions) processEnv.set(name, expr === null ? null : compileExpr(expr) as TESString);
-  return { state, filesystem, requestInput, processEnv };
+  return { ...result, processEnv };
 }

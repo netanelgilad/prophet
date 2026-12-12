@@ -62,7 +62,8 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   // Validate the complete declaration before observing the target, including
   // its real path. Declared facts do not imply an arrival or successful bind.
   const environment = options.environment === undefined ? undefined : parseEnvironment({ path: options.environment, cwd });
-  const filename = realpathSync(resolve(cwd, options.script));
+  const entryPath = resolve(cwd, options.script);
+  const filename = realpathSync(entryPath);
   const captured = captureModuleSources();
   if (captured.source.readFile(filename) === undefined) {
     throw new Error("CLI entry disappeared before source acquisition");
@@ -80,7 +81,10 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   if (!isESString(cwdValue) || typeof cwdValue.value !== "string") {
     throw new Error("Automatic filesystem acquisition did not capture a concrete cwd");
   }
-  const processModel = createProcessModel({ cwd: cwdValue.value, warnings, env: environment && environment.processEnv });
+  const processModel = createProcessModel({
+    cwd: cwdValue.value, warnings, env: environment && environment.processEnv,
+    launch: { entryPath, args: input.args, execPath: environment && environment.execPath }
+  });
   const path = createPosixPathModel({ process: processModel.process });
   const url = createLegacyURLModel(warnings);
   markUnsupportedBoundaryObject(filesystem.module);

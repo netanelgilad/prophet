@@ -1,3 +1,4 @@
+import { Array as ESArray } from "../array/Array";
 import { createHostFunction } from "../effects";
 import { getProperties } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
@@ -8,6 +9,7 @@ import { createWarningModel } from "./warnings";
 
 export type ProcessModelOptions = {
   cwd: string;
+  launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
   env?: ReadonlyMap<string, TESString | null>;
   warnings?: ReturnType<typeof createWarningModel>;
 };
@@ -41,6 +43,14 @@ export function createProcessModel(options: ProcessModelOptions) {
     unmodeledPropertyWrites: ["name", "length", "prototype", "caller", "arguments"]
   });
   Object.assign(method.properties, { name: ESString("wrappedCwd"), length: ESNumber(0) });
+  if (options.launch) {
+    // Node resolves argv[1] against cwd without dereferencing the entry
+    // symlink. The target executable is independent of the analyzer binary.
+    const { entryPath, args, execPath } = options.launch;
+    const executable = ESString(execPath);
+    const argv = ESArray<TESString>([executable, ESString(entryPath), ...args.map(arg => ESString(arg))]);
+    Object.assign(process.properties, { execPath: executable, argv });
+  }
   if (options.env !== undefined) {
     const properties: Record<string, TESString> = Object.create(null);
     const absent: string[] = [];
