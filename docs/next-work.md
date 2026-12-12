@@ -1,4 +1,4 @@
-# Next work after P062
+# Next work after P064
 
 ## Current checkpoint
 
@@ -80,9 +80,10 @@ remains a typed stop after effects. Number.EPSILON and broader metadata remain g
 P060 preserves both [sirv responses and open input paths](sirv-target.md#p060-one-symbolic-get).
 P061 supplies [partial environment reads](node-process.md#declared-processenv-reads)
 through the CLI. P062 connects a symbolic flag to the [nested helper](node-notifier-target.md#p062-conditional-transitive-submission).
-Next retain scheduling origins for FIFO work without reviving returned
-activations. Verify queue identity across the CLI graph, including long chains.
-External event registration and open URL search remain future work.
+P063 and P064 add [queue origins](interpreted-activations.md#fifo-scheduling-origins)
+and iterative graph export. Next use real has-flag with process.argv and shared
+Array.indexOf, preserving unknown search outcomes. External event registration
+and open URL search remain future work.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.
 The independent reasoning track remains symbolic sequence length changes and

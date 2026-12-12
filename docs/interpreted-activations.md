@@ -56,8 +56,7 @@ A synchronous callback receives its dynamic interpreted caller. A future HTTP
 or startup-queue callback is attributed only when delivered, using current state.
 Its lexical source remains known, but a completed registration wrapper is no
 longer its parent. Waiting/preserved callbacks are not analyzed invocations.
-Asynchronous causal lineage would require separate generic state; this slice
-makes no claim to reconstruct it or native/V8 stacks.
+See the separate FIFO cause below. General event attribution and native stacks remain open.
 
 ## Graph and resource boundary
 
@@ -71,7 +70,7 @@ known file labels to acquired byte hashes; unknown generated files remain unknow
 
 Each frame adds O(1) work and one shared parent link; entry does not copy/walk
 ancestors. There is no new activation-specific depth cap. General VM host-stack
-depth and recursive graph encoding remain unbounded resource gaps (SYM-004,
+depth and graph storage remain unbounded resource gaps (SYM-004,
 REPORT-001, SECURITY-002), even with an AST evaluation budget. A moderate 25-frame
 probe under an external timeout checks frame identity and graph deduplication;
 it is not an arbitrary-depth or adversarial resource guarantee. Ancestry must
@@ -87,3 +86,26 @@ Independent branch/proof/resource probes:
 This metadata is Prophet-specific, so no Test262/native stack equivalence claim
 follows; the full existing language and pinned host compatibility suites remain
 regressions. Complete upstream candidate lists and historical skips are unchanged.
+
+## FIFO scheduling origins
+
+Every queued job has a distinct frozen `hostSlots.scheduledBy` record.
+Its optional `sourceFile` and `activation` identify the enqueue context.
+Its optional `parent` points to the active scheduling origin at enqueue time.
+While that job runs, `ExecutionContext.value.scheduledBy` and each new
+`HostCall.origin.scheduledBy` share the record. Ordinary completion and guest
+throw restore the previous context. An analysis stop keeps the active job
+and its cause. A pending job records scheduling only.
+
+In the [nested dependency](node-notifier-target.md#p062-conditional-transitive-submission)
+the deferred socket submission has no current interpreted activation. Its
+scheduling record links to the original checkGrowl activation with the wrapper
+and application above it. A separate external completion does not inherit
+that record. The link captures FIFO enqueue ancestry only. It does not
+identify an exact enclosing host operation or all listener registrations.
+
+One enqueue adds one constant-size record. Deep chains retain ancestors and
+their reachable identities. The encoder uses an explicit work stack, retaining
+depth-first IDs and preserving aliases. Memory and output size remain finite
+resource concerns. [Queue tests](../test/job-origin.spec.ts) and the
+[budget checkpoint](../test/jobs.spec.ts) cover execution and serialization.

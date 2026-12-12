@@ -1,0 +1,112 @@
+{
+  "started": "2026-12-12T19:42:12.094547+02:00",
+  "reviewer": "Codex p064_review",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p064-graph/prophet",
+  "baseline": "9fdc6803d9bf20856a56479efafd3298dfe55dcd",
+  "before": {
+    "test/p011-correction-review.spec.ts": "78a8e0e72ced214355819e445853ff79776c25ee32873bb2ee5f7aeb3d731b3c"
+  },
+  "node": "v24.21.0",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "PATH_prepend": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin",
+  "PROPHET_REVIEW_RUN": "p064-review",
+  "runs": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "9fdc680",
+        "--",
+        "test/p011-correction-review.spec.ts"
+      ],
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p064/batch-review-diff.log",
+      "summary": [],
+      "hashes_match": true
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "--runTestsByPath",
+        "test/p011-correction-review.spec.ts"
+      ],
+      "exit": 0,
+      "sha256": "22cc0e82a83873ca7055c29cc1f869002b0a5a3230992217cf34a5a762eeab90",
+      "log": "/tmp/prophet-p064/batch-review-focused.log",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       18 passed, 18 total",
+        "Time:        5.466s, estimated 6s"
+      ],
+      "hashes_match": true
+    }
+  ],
+  "finished": "2026-12-12T19:42:18.251303+02:00",
+  "after": {
+    "test/p011-correction-review.spec.ts": "78a8e0e72ced214355819e445853ff79776c25ee32873bb2ee5f7aeb3d731b3c"
+  },
+  "headAfter": "9fdc6803d9bf20856a56479efafd3298dfe55dcd",
+  "oracleComparison": {
+    "beforeSpecSHA256": "4161744a254b154e22e22ce4c840ce60944c33ae35214474efdc783491d04193",
+    "beforeLogs": "/Users/netanelgilad/.codex/worktrees/p063-jobs/prophet/logs/p011-correction-review/manual",
+    "afterLogs": "logs/p011-correction-review/p064-review",
+    "matrixComparison": {
+      "object": {
+        "matrixSHA256": "68c394296b958eef72e1e28a92e7c9dd16c78a7386a2e5c06e57225cece182b7",
+        "identicalBytes": 174017,
+        "rows": 450,
+        "uniqueCombinations": 450,
+        "matchingOrderedInputsAndResults": true,
+        "batchInputBytes": [
+          13789,
+          18379,
+          14509,
+          14419,
+          14374
+        ],
+        "originalInputBytes": 75466
+      },
+      "binding": {
+        "matrixSHA256": "34d586275bcfa4ff8fa78bed00ee0aca1b34eafe01cc82c906238725a0aca89d",
+        "identicalBytes": 194267,
+        "rows": 450,
+        "uniqueCombinations": 450,
+        "matchingOrderedInputsAndResults": true,
+        "batchInputBytes": [
+          17839,
+          22429,
+          18559,
+          18469,
+          18424
+        ],
+        "originalInputBytes": 95716
+      },
+      "method": {
+        "matrixSHA256": "f852116ed9140e96078bcba41e6914b070fffe0c3dfe466f5a33d7577e1fc4a1",
+        "identicalBytes": 176717,
+        "rows": 450,
+        "uniqueCombinations": 450,
+        "matchingOrderedInputsAndResults": true,
+        "batchInputBytes": [
+          14329,
+          18919,
+          15049,
+          14959,
+          14914
+        ],
+        "originalInputBytes": 78166
+      }
+    }
+  },
+  "review": [
+    "Original spec bytes on 9fdc680 match the earlier successful unbatched P063 worktree file. Its recorded native inputs, outputs and matrix JSON are the comparison controls.",
+    "All three 450-row matrix files match byte for byte after batching, including each parsed source, native n and mark and VM result. Concatenated native inputs and outputs match their original sequences. Each route covers 450 unique key/gap/prefix combinations.",
+    "Pinned Node, per-call timeout, native expression and actual VM assertions are unchanged. Each source executes in its own Function with local state. Dividing rows across processes introduces no shared source state dependency. Five 90-row batches per route add child startup overhead. No general guarantee about future spawnSync liveness."
+  ],
+  "result": "Independent single-spec run and preservation checks passed."
+}

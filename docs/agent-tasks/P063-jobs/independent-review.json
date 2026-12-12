@@ -1,0 +1,125 @@
+{
+  "reviewer": "Codex p063_review",
+  "started": "2026-12-12T19:34:08.205507+02:00",
+  "baseline": "93dfd20e234615113191918954820deb83b408ab",
+  "head": "93dfd20e234615113191918954820deb83b408ab",
+  "before": {
+    "src/cli/graph.ts": "c062cb531ab56fc29e74699dc8d0c90a631d50a6dcc957dcb6baeb431c134236",
+    "src/effects/index.ts": "1c0aa80f927412214d403e1e1352a2eb1ae0e8459f92bbb22efbc1f9cea789f8",
+    "src/effects/model.ts": "73a271ba51786474c75e1d1c6b93cf9dfc4fb839b479df5553a026adc0d6419c",
+    "src/execution-context/ExecutionContext.ts": "8edb1ae514a33639b758d95bb8177fb685f16d68292cf886ca77909ab8d4aa9e",
+    "src/execution-context/branches.ts": "92f6193b9d850bc418531976abbd3e8d5f460b0936fcea1a12a5c68c4aa7a397",
+    "src/jobs.ts": "f8d3215fc7112ef6117c243cd70a8d34c20ff0b17aaf482d8b92e73d772e4e37",
+    "test/job-origin.spec.ts": "6cbfa13ed13642f61f2002fd79777e3860c8ffc5557a16eaa4aabf79660a6f8b",
+    "test/node-notifier-startup.spec.ts": "c1e9d62bf8b0842755b02b5567a4c7c8bcebb148fb8a9cec1072f50e6389717d"
+  },
+  "node": "v24.21.0",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p063-jobs/prophet",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "PATH_prepend": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin",
+  "runs": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "93dfd20"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/review-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "hashes_match": true
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/review-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "hashes_match": true
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "--runTestsByPath",
+        "test/cli-environment.spec.ts",
+        "test/cli-graph.spec.ts",
+        "test/cli-program-integration.spec.ts",
+        "test/cli-program-review.spec.ts",
+        "test/cli-program.spec.ts",
+        "test/effect-origin-integration.spec.ts",
+        "test/execution-boundaries.spec.ts",
+        "test/external-event-sequences.spec.ts",
+        "test/external-events.spec.ts",
+        "test/host-effects.spec.ts",
+        "test/host-slots-graph.spec.ts",
+        "test/interpreted-activation-review.spec.ts",
+        "test/interpreted-activation.spec.ts",
+        "test/job-origin.spec.ts",
+        "test/jobs.spec.ts",
+        "test/node-net-completion-integration.spec.ts",
+        "test/node-net-completion-review.spec.ts",
+        "test/node-net-completion.spec.ts",
+        "test/node-net-end-integration.spec.ts",
+        "test/node-net-end-review.spec.ts",
+        "test/node-net-end.spec.ts",
+        "test/node-net-integration.spec.ts",
+        "test/node-net-read-start-integration.spec.ts",
+        "test/node-net-read-start-review.spec.ts",
+        "test/node-net-read-start.spec.ts",
+        "test/node-net-review.spec.ts",
+        "test/node-net-shutdown-integration.spec.ts",
+        "test/node-net-shutdown-review.spec.ts",
+        "test/node-net-shutdown.spec.ts",
+        "test/node-net-timeout-review.spec.ts",
+        "test/node-net-timeout.spec.ts",
+        "test/node-notifier-startup.spec.ts",
+        "test/node-url-warning-order.spec.ts",
+        "test/node-warning-jobs.spec.ts",
+        "test/node-warnings.spec.ts",
+        "test/symbolic-exceptions.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/review-focused.log",
+      "sha256": "2df27f437976dec827342b9e327e666c40d19e1cf0c70ccc68cf4d4f8b0b8a82",
+      "summary": [
+        "Test Suites: 36 passed, 36 total",
+        "Tests:       442 passed, 442 total",
+        "Time:        109.737s"
+      ],
+      "hashes_match": true
+    }
+  ],
+  "after": {
+    "src/cli/graph.ts": "c062cb531ab56fc29e74699dc8d0c90a631d50a6dcc957dcb6baeb431c134236",
+    "src/effects/index.ts": "1c0aa80f927412214d403e1e1352a2eb1ae0e8459f92bbb22efbc1f9cea789f8",
+    "src/effects/model.ts": "73a271ba51786474c75e1d1c6b93cf9dfc4fb839b479df5553a026adc0d6419c",
+    "src/execution-context/ExecutionContext.ts": "8edb1ae514a33639b758d95bb8177fb685f16d68292cf886ca77909ab8d4aa9e",
+    "src/execution-context/branches.ts": "92f6193b9d850bc418531976abbd3e8d5f460b0936fcea1a12a5c68c4aa7a397",
+    "src/jobs.ts": "f8d3215fc7112ef6117c243cd70a8d34c20ff0b17aaf482d8b92e73d772e4e37",
+    "test/job-origin.spec.ts": "6cbfa13ed13642f61f2002fd79777e3860c8ffc5557a16eaa4aabf79660a6f8b",
+    "test/node-notifier-startup.spec.ts": "c1e9d62bf8b0842755b02b5567a4c7c8bcebb148fb8a9cec1072f50e6389717d"
+  },
+  "finished": "2026-12-12T19:36:02.097764+02:00",
+  "frozen": "01a953ef809416799355238fb6c9c5d609045c0e",
+  "unchanged": true,
+  "result": "Independent review passed for eight files. Commit made during focused tests matched the before and after hashes. Typecheck clean, 36 suites / 442 passing, and git diff --check clean against 93dfd20 including the newly tracked spec.",
+  "attribution": "No repository edits by independent reviewer. Root supplied CLI proof and Codex p063_jobs supplied generic queue and graph changes.",
+  "review": [
+    "The immutable enqueue record keeps the current file and activation identity separately from later dynamic callers. Distinct registrations and nested scheduling retain correct identities via host slots and shared parent links, without saving an execution-context snapshot.",
+    "Both ordinary exits and guest throws restore the prior scheduledBy and clear active state. Partial stops retain the exact active job and cause, and a budget hit before dequeue preserves the pending head. Mismatched active causes reject joins. Proof-session call interception still prevents unsupported host work from becoming guest scheduling facts.",
+    "Serialized CLI controls tie the deferred initiate and submission calls to the unchanged helper through the original connect activation while leaving dynamic activation absent. A later external completion does not inherit this FIFO cause."
+  ],
+  "limits": [
+    "The cause identifies FIFO scheduling, not a particular enclosing host operation, every external event registration or full asynchronous stack.",
+    "The linked chain adds constant parent-link work and may retain O(depth) records plus their reachable identities. The 3,000-job budget test checks iterative execution only. Graph traversal remains recursive and no deep serialization or global resource guarantee follows."
+  ]
+}

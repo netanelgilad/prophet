@@ -909,3 +909,10 @@ and the absence of network calls on the disabled path. Use modeled transport.
 now demonstrates disabled import, unsupported host, actual submission and
 callback histories. Next preserve who queued deferred work as a separate link
 from the current dynamic caller. Require graph export to survive long chains.
+
+### P063 and P064 queue origins and deep graphs
+
+[Queued effects](interpreted-activations.md#fifo-scheduling-origins) can now be
+traced to their scheduling activations. Long histories survive graph export.
+Next run unchanged has-flag through the CLI to evaluate launch arguments,
+symbolic queries and first-match ordering around the option terminator.

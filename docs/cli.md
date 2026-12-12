@@ -340,6 +340,11 @@ with deterministic traversal-local IDs (`n0`, `n1`, ...). A reference is
 `{ "ref": "n0" }`; it always refers to a node in this result. IDs preserve
 sharing/cycles within a result, not identities across separate runs.
 
+The [FIFO origin](interpreted-activations.md#fifo-scheduling-origins) on a job,
+active execution context and host call uses ordinary shared references. Graph
+encoding uses an explicit depth-first stack. Memory, graph size and output
+volume remain unbounded by the evaluation step budget.
+
 JSON strings, booleans, null and ordinary numbers represent themselves. Values
 JSON cannot preserve use `{ "primitive": TAG }`, where TAG is `undefined`,
 `NaN`, `Infinity`, `-Infinity` or `-0`. These are transport primitives: a VM

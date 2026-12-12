@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+      "/Users/netanelgilad/.codex/worktrees/p063-jobs/prophet/bin/prophet.js",
+      "--runtime",
+      "node@24.21.0",
+      "--max-events",
+      "0",
+      "--",
+      "test/fixtures/pico-static-server-3.0.3/package/examples/pico-http-server.js"
+    ],
+    "exit": 0,
+    "stderrBytes": 0,
+    "bytes": 470558,
+    "sha256": "7baa0969eca599b72f784a4f0ee64928c3797bb31be947d788ec4b8d645ca926",
+    "graphTS": "c062cb531ab56fc29e74699dc8d0c90a631d50a6dcc957dcb6baeb431c134236",
+    "kinds": {
+      "execution-context": 5,
+      "record": 4268,
+      "opaque-function": 97,
+      "array": 305,
+      "map": 32
+    },
+    "definitions": 7
+  },
+  {
+    "argv": [
+      "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+      "/Users/netanelgilad/.codex/worktrees/p064-graph/prophet/bin/prophet.js",
+      "--runtime",
+      "node@24.21.0",
+      "--max-events",
+      "0",
+      "--",
+      "test/fixtures/pico-static-server-3.0.3/package/examples/pico-http-server.js"
+    ],
+    "exit": 0,
+    "stderrBytes": 0,
+    "bytes": 470558,
+    "sha256": "7baa0969eca599b72f784a4f0ee64928c3797bb31be947d788ec4b8d645ca926",
+    "graphTS": "690497e506c7f49aa00e7a9a056bf963a54ea7c6662482f2f634744e989dcc99",
+    "kinds": {
+      "execution-context": 5,
+      "record": 4268,
+      "opaque-function": 97,
+      "array": 305,
+      "map": 32
+    },
+    "definitions": 7
+  }
+]

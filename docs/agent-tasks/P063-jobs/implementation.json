@@ -1,0 +1,107 @@
+{
+  "implementer": "Codex p063_jobs",
+  "base": "93dfd20e234615113191918954820deb83b408ab",
+  "sha256": {
+    "src/cli/graph.ts": "c062cb531ab56fc29e74699dc8d0c90a631d50a6dcc957dcb6baeb431c134236",
+    "src/effects/index.ts": "1c0aa80f927412214d403e1e1352a2eb1ae0e8459f92bbb22efbc1f9cea789f8",
+    "src/effects/model.ts": "73a271ba51786474c75e1d1c6b93cf9dfc4fb839b479df5553a026adc0d6419c",
+    "src/execution-context/ExecutionContext.ts": "8edb1ae514a33639b758d95bb8177fb685f16d68292cf886ca77909ab8d4aa9e",
+    "src/execution-context/branches.ts": "92f6193b9d850bc418531976abbd3e8d5f460b0936fcea1a12a5c68c4aa7a397",
+    "src/jobs.ts": "f8d3215fc7112ef6117c243cd70a8d34c20ff0b17aaf482d8b92e73d772e4e37",
+    "test/job-origin.spec.ts": "6cbfa13ed13642f61f2002fd79777e3860c8ffc5557a16eaa4aabf79660a6f8b"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "results": [
+    {
+      "name": "red",
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/job-origin.spec.ts"
+      ],
+      "exit": 1,
+      "log": "/tmp/prophet-p063/red.log",
+      "sha256": "6510122cf35a3227f598eb9872bbd44e2a2f28280db8c0225a9a91e3b5ae7909",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       7 failed, 7 total",
+        "Time:        2.838s"
+      ],
+      "baseline": "1ad237af6cf5ed0fe9bc57175c5afc3df25bed4b"
+    },
+    {
+      "name": "green",
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/job-origin.spec.ts",
+        "test/jobs.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/green.log",
+      "sha256": "ebc6ce6629c356f5e2e67704a2e0c6bdd17a20b00a766d121a6c0f44a7e5a280",
+      "summary": [
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       23 passed, 23 total",
+        "Time:        0.657s, estimated 3s"
+      ]
+    },
+    {
+      "name": "types",
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "affected",
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "--runTestsByPath",
+        "test/job-origin.spec.ts",
+        "test/jobs.spec.ts",
+        "test/host-effects.spec.ts",
+        "test/host-slots-graph.spec.ts",
+        "test/interpreted-activation.spec.ts",
+        "test/interpreted-activation-review.spec.ts",
+        "test/effect-origin-integration.spec.ts",
+        "test/cli-graph.spec.ts",
+        "test/node-warning-jobs.spec.ts",
+        "test/node-warnings.spec.ts",
+        "test/node-url-warning-order.spec.ts",
+        "test/node-http-startup.spec.ts",
+        "test/node-net-integration.spec.ts",
+        "test/node-notifier-startup.spec.ts",
+        "test/cli-environment.spec.ts",
+        "test/cli-environment-review.spec.ts",
+        "test/execution-boundaries.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p063/affected.log",
+      "sha256": "d3ff53d8c6dd29462a9a223c802249e07d3f2c3f70493ca5bc71f02e1740a4d1",
+      "summary": [
+        "Test Suites: 17 passed, 17 total",
+        "Tests:       203 passed, 203 total",
+        "Time:        57.974s"
+      ]
+    }
+  ],
+  "limits": [
+    "FIFO scheduling provenance only. External events and asynchronous registration outside this queue are not covered.",
+    "Per-enqueue O(1) metadata, graph recursion and retained memory remain unbounded."
+  ],
+  "attribution": "Red predates P062 fast-forward by 3 seconds. Only node-notifier-startup.spec.ts changed in that fast-forward. Root owns subsequent node-notifier edits. Implementation hashes cover only the seven files owned by p063_jobs."
+}

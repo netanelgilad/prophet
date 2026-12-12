@@ -2586,3 +2586,22 @@ configuration includes localhost. The zero-event case permits waiting and
 submission failure. No real connection, new operation, scheduling assumption,
 language activation or skip change. The [inventory](agent-tasks/P062-transitive/test262-inventory.json)
 preserves all historical skips.
+
+## P063 and P064 reconciliation — scheduling origins and graph traversal
+
+HOST-001/HOST-002 and REPORT-001 retain incomplete event ancestry. The new
+[origin record](interpreted-activations.md#fifo-scheduling-origins) applies to
+FIFO jobs. Distinct active origins cannot join. Registration, future delivery,
+external event causation, exact host call IDs and package ownership remain
+separate. No additional operations, arrivals or success assumptions.
+
+SYM-004/SECURITY-002 retain VM stack, allocation, serialization work, total
+graph bytes and external resource limits. P064 replaces recursive edge traversal
+in encodeGraph with explicit depth-first work. The 3,000-job checkpoint and
+15,000 nested mixed containers now serialize, with deep accessor rejection
+preserved. Record and closure reachability can grow with chain depth. Other
+serializers and evaluators receive no stack guarantee. The P011 oracle keeps
+the 20-second child bound and all 1,350 comparisons in smaller batches.
+
+TEST-001 retains [the 46 historical skips](agent-tasks/P064-graph/test262-inventory.json).
+No new host API, language case or skipped file. No stable gap is closed.

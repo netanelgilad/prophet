@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P063 and P064 scheduling and graph export
+
+[Job origin review](P063-jobs/review.md) and [graph review](P064-graph/review.md).
+Codex p063_jobs and root implemented the changes. Codex p063_review and
+p064_review independently checked them. Frozen commits 4cec189, 9fdc680 and
+112fa7f share [combined validation](P064-graph/evidence.json).
+
 ## P062 conditional transitive submission
 
 [Task](P062-transitive/task.md) and [review](P062-transitive/review.md).
@@ -14,11 +21,15 @@ See [validation](P062-transitive/evidence.json).
 
 ## P061 partial process environment
 
+[Published at af27454](P061-declared-process-env/publication.json).
+
 [Task](P061-declared-process-env/task.md) and [review](P061-declared-process-env/review.md).
 Root implementation and independent Codex p061_review. Unchanged tiny-invariant
 runs under shared symbolic modes through the CLI. See [validation](P061-declared-process-env/evidence.json).
 
 ## P060 symbolic URL dispatch
+
+[Published at 759b127](P060-symbolic-routes/publication.json).
 
 [Task](P060-symbolic-routes/task.md) and [review](P060-symbolic-routes/review.md).
 Codex p060_routes and p060_review supplied seven reviewed files, frozen at

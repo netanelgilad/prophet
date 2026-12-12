@@ -210,8 +210,9 @@ host invocation. Returns and guest throws restore the caller; analysis stops
 retain active leaf checkpoints. Function creation and callback registration
 are not invocation. Generated/eval source can remain unknown, and proof trial
 executions do not become application activations. The graph preserves target
-and parent aliases. Package identity, source coordinates, asynchronous causal
-lineage and native stack reconstruction remain separate work.
+and parent aliases. [FIFO scheduling records](interpreted-activations.md#fifo-scheduling-origins)
+link a delivered job to its enqueue origin. Package identity, source coordinates,
+general asynchronous lineage and native stack reconstruction remain separate work.
 
 ## Conditional history and callback knowledge
 
