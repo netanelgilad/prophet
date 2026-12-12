@@ -1,3 +1,4 @@
+import { absentCiVariables, installCiInfo } from "./commonjs/ci-info";
 import { spawnSync } from "child_process";
 import { createHash } from "crypto";
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "fs";
@@ -578,3 +579,96 @@ for (const maxEvents of [0, 1]) test(`a declared flag controls a nested dependen
   if (maxEvents === 1) expected.push("dns","connection completion failure","partial readable","partial writable","connected");
   expect(histories.sort()).toEqual(expected.sort());
 }, 40000);
+
+// Only the nested adapter changes version. Both trees use the same application,
+// parent module, published package sources, input domain and zero-event horizon.
+test("a transitive update introduces a conditional local status check identified by package and origin", () => {
+  const parent = join(directory,"node_modules/status-indicator");
+  const callerDirectory = join(parent,"node_modules/status-adapter");
+  mkdirSync(callerDirectory,{recursive:true});
+  installCiInfo(callerDirectory);
+  writeFileSync(join(directory,"package.json"),JSON.stringify({
+    name:"desktop-fixture",version:"1.0.0",dependencies:{"status-indicator":"1.0.0"}
+  }));
+  writeFileSync(join(parent,"package.json"),JSON.stringify({
+    name:"status-indicator",version:"1.0.0",main:"index.js",dependencies:{"status-adapter":"^1.0.0"}
+  }));
+  writeFileSync(join(parent,"index.js"),'module.exports = require("status-adapter");');
+  const adapter = join(callerDirectory,"index.js");
+  const entry = 'const update = require("status-indicator"); update(); console.log("returned");';
+  const environment = {version:1,values:{enabled:{symbolic:"boolean"},local:{symbolic:"boolean"}},process:{env:{
+    ...absentCiVariables(),TRAVIS:{select:{condition:{ref:"enabled"},then:"true",else:""}},
+    TRAVIS_PULL_REQUEST:"12",STATUS_HOST:{select:{condition:{ref:"local"},then:"127.0.0.1",else:"localhost"}}
+  }}};
+  const versions = ["1.0.0","1.1.0"];
+  const origins: string[] = [];
+  for (const version of versions) {
+    const updated = version === "1.1.0";
+    const manifest = join(callerDirectory,"package.json");
+    writeFileSync(manifest,JSON.stringify({name:"status-adapter",version,main:"index.js",
+      dependencies:{"node-notifier":"5.4.0","is-ci":"2.0.0"}}));
+    writeFileSync(adapter,`
+      const ci = require("is-ci");
+      const check = require("node-notifier/lib/checkGrowl");
+      module.exports = function update() {
+        if (ci) {
+          console.log("detected");
+          ${updated ? 'check({host:process.env.STATUS_HOST,port:23053},function(){});' : ""}
+        }
+      };
+    `);
+    const {roots,target} = cli(entry,updated?2:0,0,{callerDirectory,environment});
+    const values = roots.initial.value.global.hostSlots["node.environment"].values;
+    const enabled = values.get("enabled");
+    const helper = join(target,"lib/checkGrowl.js");
+    for (const path of [adapter,manifest,helper,join(parent,"index.js"),
+      join(callerDirectory,"node_modules/is-ci/index.js"),join(callerDirectory,"node_modules/ci-info/index.js"),
+      join(callerDirectory,"node_modules/ci-info/vendors.json")]) {
+      expect(roots.program.sources.get(path).sha256).toBe(hash(readFileSync(path)));
+    }
+    origins.push(roots.program.sources.get(adapter).sha256);
+    const outcomes: string[] = [];
+    for (const {events,context,completion} of paths(roots)) {
+      const active = resolveBoolean(enabled,context.value.knowledge);
+      expect(active).toBeDefined();
+      const local = resolveBoolean(values.get("local"),context.value.knowledge);
+      if (updated && active) expect(local).toBeDefined();
+      else expect(local).toBeUndefined();
+      expect(messages(events)).toEqual(!active ? ["returned"] :
+        local === false ? ["detected"] : ["detected","returned"]);
+      const network = events.filter(e=>e.kind==="call" && e.call.operation.startsWith("net."));
+      if (!active || !updated) {
+        expect(network).toHaveLength(0);
+        expect(isExecutionBoundary(completion)).toBe(false);
+        outcomes.push(active ? "detected" : "disabled");
+        continue;
+      }
+      if (local === false) {
+        expect(network.map(e=>e.call.operation)).toEqual(["net.connect"]);
+        expect(network[0].call.origin.sourceFile).toBe(helper);
+        expect(completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+        expect(completion.message).toMatch(/canonical IPv4/);
+        outcomes.push("dns");
+        continue;
+      }
+      expect(network.map(e=>e.call.operation)).toEqual([
+        "net.connect","net.socket.setTimeout","net.socket.initiate","net.socket.submit"
+      ]);
+      const connect = network[0].call, submit = network[3].call;
+      expect(connect.origin.sourceFile).toBe(helper);
+      expect(connect.origin.activation.parent.sourceFile).toBe(adapter);
+      expect(submit.origin.scheduledBy.activation).toBe(connect.origin.activation);
+      expect(submit.receiver).toBe(socketOf(events));
+      const facts = context.value.knowledge;
+      for (const [i,expected] of [ESString("127.0.0.1"),ESNumber(23053),ESNumber(4)].entries()) {
+        expect(resolveBoolean(strictEquality(submit.args[i],expected,facts),facts)).toBe(true);
+      }
+      const state = phase(submit.receiver,context);
+      if (isExecutionBoundary(completion)) expect(completion.message).toMatch(/immediate submission failure/);
+      else expect(state.completionPending.value).toBe(true);
+      outcomes.push(state.phase.value);
+    }
+    expect(outcomes.sort()).toEqual(updated ? ["disabled","dns","submission-failed","submitted"] : ["detected","disabled"]);
+  }
+  expect(origins[0]).not.toBe(origins[1]);
+},90000);
