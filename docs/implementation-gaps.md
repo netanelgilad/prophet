@@ -2779,3 +2779,14 @@ A return records a key snapshot. Heap costs and resumption limits remain.
 TEST-001 retains [all historical skips](agent-tasks/P076-env-keys/test262-inventory.json).
 Node candidates still require spawning, mutation or the inspector.
 No stable gap closes.
+
+## P077 reconciliation — parseInt and delete references
+
+LANG-001/002 and SYM-001 retain open inputs and radices, custom
+Symbol.toPrimitive, unclassified or exotic conversions, the 65,536
+UTF-16 unit bound after coercion, and member deletion after reference
+evaluation. Cherow can round a long decimal token incorrectly before
+evaluation, including a [survey case](agent-tasks/P077-parse-int/candidates.json)
+comparing a parsed hexadecimal value to a decimal literal. TEST-001/004
+retain 15 unselected files and [46 historical skips](agent-tasks/P077-parse-int/test262-inventory.json).
+PROCESS-001 retains mutation and partial environments. No stable gap closes.

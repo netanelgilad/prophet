@@ -1,0 +1,75 @@
+{
+  "task": "P077 global parseInt",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p077-parse-int/prophet",
+  "base": "5d818bf3a644ea283cc2da2e50ba171f0f9d0980",
+  "worker": "Codex p075_reduce",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/number/parse-int.ts": "4e52c6b26f15e1c1ca73b6bd0cb331392bce8d88fcf16fac557c265f268f39d7",
+    "test/parse-int.spec.ts": "b8eababfc036ce5575b519e7900426fc47c886d84418acc10069701514967951",
+    "test/test262.spec.ts": "8f77a68330499230ba4fdfc622f08cc139c9d4b155b06581bfe0815e41f38ab9"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/parse-int.spec.ts test/parse-int-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "685eb2cd0aaf4972f2a8bf4200fda34c208126c5246be13093f907547e29eb6e"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/parse-int.spec.ts test/parse-int-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "b540bcb6206df279946a6e7409e420971318eaf4ed44d95aba1e6001370bb437"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/parse-int.spec.ts ",
+      "exit": 0,
+      "logSHA256": "816efc6082bb738a00f78a617fb489fae84350518f16ea79c5d91fcc0fe011d1"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/parse-int.spec.ts test/test262.spec.ts test/integration-independent-review.spec.ts test/sirv-request.spec.ts",
+      "exit": 0,
+      "logSHA256": "eded4415134f9df146df7893e42b629d5ae7b63b162eeefb8b7fbb53ba78f7f9"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "Archive SHA512 matched yarn.lock and raw candidate SHA256 matched all archive files. All variants passing required per file.",
+    "surveySHA256": "e08637ff5a46c2b599199df508940b280a10993920de673cf543bb6853f46c7f",
+    "red": {
+      "files": 59,
+      "variants": 115,
+      "passingFiles": 37,
+      "passingVariants": 74,
+      "completeVariants": 74,
+      "sha256": "7584c1e5d4a57ac6c552cc04894ab3b0f4f0629feb130df3a68e8ce4f2e329b1"
+    },
+    "final": {
+      "files": 59,
+      "variants": 115,
+      "passingFiles": 44,
+      "passingVariants": 88,
+      "completeVariants": 88,
+      "sha256": "4ec9a3485f272865c622fba868623fed68da663df73fdf87c8043b5e85f9ddac"
+    }
+  },
+  "summary": "Before implementation 8 failures out of 17 local specs. All 19 final local specs passing with 12 native Node comparisons. 4 suites 2820 passed, 46 existing skips. git diff --check passed. Full suite delegated to root.",
+  "guards": [
+    "open input string or radix",
+    "exotic string or numeric conversion including arrays/functions/wrappers",
+    "custom primitive conversion or unclassified primitive",
+    "shared protocol guard and classified member lookup",
+    "input longer than 65536 UTF-16 units after conversion"
+  ],
+  "scope": "Modeled primitives and ordinary-object conversion on global parseInt. Number.parseInt and host integrations out of scope."
+}

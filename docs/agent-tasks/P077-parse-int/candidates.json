@@ -1,0 +1,692 @@
+[
+  {
+    "file": "built-ins/parseInt/15.1.2.2-2-1.js",
+    "sha256": "9bbfe0299f0fb161c48ce4e3b0ab443a9d88e1bc83e7ae02934339c905ce04a1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/15.1.2.2-2-1.js",
+    "sha256": "9bbfe0299f0fb161c48ce4e3b0ab443a9d88e1bc83e7ae02934339c905ce04a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T1.js",
+    "sha256": "f856e52eae75874bc978ae9f656dcdbd83c74fa5ae43d8858ccbaa2aad05db57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T1.js",
+    "sha256": "f856e52eae75874bc978ae9f656dcdbd83c74fa5ae43d8858ccbaa2aad05db57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T2.js",
+    "sha256": "7a9c67176a7cc41c8ddc0baef47ed38e3b426fa051859603ffca9c3e1dd10c55",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T2.js",
+    "sha256": "7a9c67176a7cc41c8ddc0baef47ed38e3b426fa051859603ffca9c3e1dd10c55",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T3.js",
+    "sha256": "9b283112ed9c7dd230c2a3e4a7efd90f482f42c4f1d6390fe69cec5260b7dc6e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T3.js",
+    "sha256": "9b283112ed9c7dd230c2a3e4a7efd90f482f42c4f1d6390fe69cec5260b7dc6e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T4.js",
+    "sha256": "155cfa4c1d12d9a4a68c4d19c9d3827a1bd378c3bf0d85ac48ab88405f643e20",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T4.js",
+    "sha256": "155cfa4c1d12d9a4a68c4d19c9d3827a1bd378c3bf0d85ac48ab88405f643e20",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T5.js",
+    "sha256": "2af22ed684794821fd46cca7baf45c0e05a384868be87070f07fe49ead1f3993",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T5.js",
+    "sha256": "2af22ed684794821fd46cca7baf45c0e05a384868be87070f07fe49ead1f3993",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T6.js",
+    "sha256": "871c21fd71735290a12347d4fca0715a4fa801dedf019832f79fd5c003f44199",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T6.js",
+    "sha256": "871c21fd71735290a12347d4fca0715a4fa801dedf019832f79fd5c003f44199",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T7.js",
+    "sha256": "e3bed9d32086f7ba3382b679e8b80ea685de3ac3e145f230782b5a3c838ef935",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T7.js",
+    "sha256": "e3bed9d32086f7ba3382b679e8b80ea685de3ac3e145f230782b5a3c838ef935",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T1.js",
+    "sha256": "63d50723cb62b24ad175fc033c227a48874df87fcdad53c0a82c6d8229a03bbb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T1.js",
+    "sha256": "63d50723cb62b24ad175fc033c227a48874df87fcdad53c0a82c6d8229a03bbb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10.js",
+    "sha256": "73913c660a5cfea4065c5d953cddb445c8d55a836e517a6be0848a463bf04e33",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10.js",
+    "sha256": "73913c660a5cfea4065c5d953cddb445c8d55a836e517a6be0848a463bf04e33",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10_U180E.js",
+    "sha256": "fb0569d49cdeac28184f48dcb264c2dbfcb3b23efbea341facfa8bfccc64ed12",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10_U180E.js",
+    "sha256": "fb0569d49cdeac28184f48dcb264c2dbfcb3b23efbea341facfa8bfccc64ed12",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T2.js",
+    "sha256": "6957cc0e4d6ebbc783f5a181ae9e1909de9b39e4a01abc723e3d97141f5f6c8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T2.js",
+    "sha256": "6957cc0e4d6ebbc783f5a181ae9e1909de9b39e4a01abc723e3d97141f5f6c8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T3.js",
+    "sha256": "e03acd178d83cb7ebaeb9a71072e5c2b53438e069a04ed903e9e48e218897e5b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T3.js",
+    "sha256": "e03acd178d83cb7ebaeb9a71072e5c2b53438e069a04ed903e9e48e218897e5b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T4.js",
+    "sha256": "46e6093b4e24e1aa0f451376a28db8ba744aca6011ea9be97c7de2508faab1b6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T4.js",
+    "sha256": "46e6093b4e24e1aa0f451376a28db8ba744aca6011ea9be97c7de2508faab1b6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T5.js",
+    "sha256": "98b45855ffaeac9a9327c13632c4e3454a8eccb8b755c154873ff17af1beff54",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T5.js",
+    "sha256": "98b45855ffaeac9a9327c13632c4e3454a8eccb8b755c154873ff17af1beff54",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T6.js",
+    "sha256": "af614702030aeff85f070c988365a48b963cd9d72576aa5ac60208ccb618dc90",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T6.js",
+    "sha256": "af614702030aeff85f070c988365a48b963cd9d72576aa5ac60208ccb618dc90",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T7.js",
+    "sha256": "8ac40f972ca39b27c08a8ce119c9fc767dfdcea7f3c72a7799fa0ab4567fc702",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T7.js",
+    "sha256": "8ac40f972ca39b27c08a8ce119c9fc767dfdcea7f3c72a7799fa0ab4567fc702",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T8.js",
+    "sha256": "4b0fc1ab3be7bb47bf1dd71a88eb0750e9a328e10fbdbfeb193d17126eb1d641",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T8.js",
+    "sha256": "4b0fc1ab3be7bb47bf1dd71a88eb0750e9a328e10fbdbfeb193d17126eb1d641",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T9.js",
+    "sha256": "755aea31cfaa38ae555c12522480c76b0c1b4ef8a0cd3346b35cebdd9aecfa4c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T9.js",
+    "sha256": "755aea31cfaa38ae555c12522480c76b0c1b4ef8a0cd3346b35cebdd9aecfa4c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T1.js",
+    "sha256": "27d6d3355ef93bada00c3819ee8d66a523ae5815572a25ee23be6de7e96f9eb8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T1.js",
+    "sha256": "27d6d3355ef93bada00c3819ee8d66a523ae5815572a25ee23be6de7e96f9eb8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T2.js",
+    "sha256": "1466f7b70b275f55b8225666a2f0ce866f3ccda8c61a64048fa1377c836c481d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T2.js",
+    "sha256": "1466f7b70b275f55b8225666a2f0ce866f3ccda8c61a64048fa1377c836c481d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T3.js",
+    "sha256": "7479ba95f669c9e06f845081c1a75e56101660a7564f8ff15a7de721fd739e59",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T3.js",
+    "sha256": "7479ba95f669c9e06f845081c1a75e56101660a7564f8ff15a7de721fd739e59",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T4.js",
+    "sha256": "cc198bddeaead2b580ae05ad1427702751cbf38852b06d7681b39edd53fe83f5",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T4.js",
+    "sha256": "cc198bddeaead2b580ae05ad1427702751cbf38852b06d7681b39edd53fe83f5",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T5.js",
+    "sha256": "e02abcecb8df48cf4eade2d738f307a3aeb32ea254f65fa798cb28fdb9c01ecb",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T5.js",
+    "sha256": "e02abcecb8df48cf4eade2d738f307a3aeb32ea254f65fa798cb28fdb9c01ecb",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T6.js",
+    "sha256": "315a1ba579cf775998b0ae33bb64b40c278dc944171db1475f7530e0a1e3d8df",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T6.js",
+    "sha256": "315a1ba579cf775998b0ae33bb64b40c278dc944171db1475f7530e0a1e3d8df",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T7.js",
+    "sha256": "0168cabfc08bc1469ff78b1e406c96c871cb83793049a17c7bb1aa9a0f87135e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T7.js",
+    "sha256": "0168cabfc08bc1469ff78b1e406c96c871cb83793049a17c7bb1aa9a0f87135e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+    "sha256": "0aef6f4172471ab8154406f09aa47552662920befaa6f0088c1859343756bf31",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+    "sha256": "0aef6f4172471ab8154406f09aa47552662920befaa6f0088c1859343756bf31",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T2.js",
+    "sha256": "7361c2d246e29ba54d6bc0ca09fadce23bbf77ddf254c5137a973d6a526f9531",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T2.js",
+    "sha256": "7361c2d246e29ba54d6bc0ca09fadce23bbf77ddf254c5137a973d6a526f9531",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+    "sha256": "0359e66395e1720d06c0d5a301a02e9171d68f2825a5525bd53801e397d0cd57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+    "sha256": "0359e66395e1720d06c0d5a301a02e9171d68f2825a5525bd53801e397d0cd57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+    "sha256": "5a20e0ae081584d31854c2dd811772228a097bc21e41f0bd99be6c8effae6091",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+    "sha256": "5a20e0ae081584d31854c2dd811772228a097bc21e41f0bd99be6c8effae6091",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+    "sha256": "62968e7be9c49d4da8cfd408f19eec4f32b42b1fe8e71ffb156530e408f2e222",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+    "sha256": "62968e7be9c49d4da8cfd408f19eec4f32b42b1fe8e71ffb156530e408f2e222",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+    "sha256": "a4c2a062e9dddb371d653127012df0ba1c0178509c13c2ff91578ee91af6f5ed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+    "sha256": "a4c2a062e9dddb371d653127012df0ba1c0178509c13c2ff91578ee91af6f5ed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+    "sha256": "db502a728eda1489016bdb4a32475511e0998628c5d9aed59b03313e1e4987c1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+    "sha256": "db502a728eda1489016bdb4a32475511e0998628c5d9aed59b03313e1e4987c1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.1_T1.js",
+    "sha256": "483ce0e7d3212f436d29fa7cdca1aae8e07d57814f7a04086e3e11a44342be8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.1_T1.js",
+    "sha256": "483ce0e7d3212f436d29fa7cdca1aae8e07d57814f7a04086e3e11a44342be8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+    "sha256": "da3c7973df95920dc54356e9ce61cee7abb9c73793a97f4f9eb772fb64e120a8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+    "sha256": "da3c7973df95920dc54356e9ce61cee7abb9c73793a97f4f9eb772fb64e120a8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+    "sha256": "ee36c97f8d0fe6af083e7cad093ff011dc8191675285c3ce3dc9de621a357ca7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+    "sha256": "ee36c97f8d0fe6af083e7cad093ff011dc8191675285c3ce3dc9de621a357ca7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T1.js",
+    "sha256": "4ce2192da950b6297f398cb670ded05b1689439476079129a84e0b5dacb44dda",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T1.js",
+    "sha256": "4ce2192da950b6297f398cb670ded05b1689439476079129a84e0b5dacb44dda",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T2.js",
+    "sha256": "1e16c9937dd56135ebcb7947f6e4ba67baca0d4ca0db4c568de4ce76633a5463",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T2.js",
+    "sha256": "1e16c9937dd56135ebcb7947f6e4ba67baca0d4ca0db4c568de4ce76633a5463",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T3.js",
+    "sha256": "f8b87060ef41cedd6c872c67e9872aa78bbd4c8314bd452b033decd70e1f5b12",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T3.js",
+    "sha256": "f8b87060ef41cedd6c872c67e9872aa78bbd4c8314bd452b033decd70e1f5b12",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T4.js",
+    "sha256": "d708e28ee77276d872913e4d4fc13aa33ac657895306380124023abad12345ca",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T4.js",
+    "sha256": "d708e28ee77276d872913e4d4fc13aa33ac657895306380124023abad12345ca",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T5.js",
+    "sha256": "5306ae22b8961bb12f89401649455c30bb830964d0ffd756aaa9be4b606e667a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T5.js",
+    "sha256": "5306ae22b8961bb12f89401649455c30bb830964d0ffd756aaa9be4b606e667a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+    "sha256": "974500232628be3670574a0646e65819c0caf373996995725aa615d389b6aa74",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+    "sha256": "974500232628be3670574a0646e65819c0caf373996995725aa615d389b6aa74",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T1.js",
+    "sha256": "25d8231f4bdb3c687a26fb72daa610d369ffeb850d3a8e00f0885985fb612675",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T1.js",
+    "sha256": "25d8231f4bdb3c687a26fb72daa610d369ffeb850d3a8e00f0885985fb612675",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+    "sha256": "13263de186cb6b8d3b93bdb6763137eb62b879e37842661b87ab1dae250c4366",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+    "sha256": "13263de186cb6b8d3b93bdb6763137eb62b879e37842661b87ab1dae250c4366",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T1.js",
+    "sha256": "d76899f63574eb9f9039bfaf6978bfdc20fa49bf82585fa7b119ccc6f61e373e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T1.js",
+    "sha256": "d76899f63574eb9f9039bfaf6978bfdc20fa49bf82585fa7b119ccc6f61e373e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+    "sha256": "7f95befec1e034e77e507e494af3f3ae5e6256310cd9cc18c1779162c397e8e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+    "sha256": "7f95befec1e034e77e507e494af3f3ae5e6256310cd9cc18c1779162c397e8e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+    "sha256": "08808ffd342cc072082be03c271b144e072e21319e74b6ea75389382d707ba24",
+    "variant": "sloppy",
+    "error": "Error: #16: parseInt(\"0x1000000000000000\", 16) === 1152921504606846976. Actual: 1152921504606847000"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+    "sha256": "08808ffd342cc072082be03c271b144e072e21319e74b6ea75389382d707ba24",
+    "variant": "strict",
+    "error": "Error: #16: parseInt(\"0x1000000000000000\", 16) === 1152921504606846976. Actual: 1152921504606847000"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T1.js",
+    "sha256": "4cf0a00e2dde84414bc2893946d29e3e036371ca9801c9add407a98690a2bee1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T1.js",
+    "sha256": "4cf0a00e2dde84414bc2893946d29e3e036371ca9801c9add407a98690a2bee1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+    "sha256": "c61ba71d7aa6fb2827d419334dd425b45b10e8fd34fd57a9f6f50765d122d632",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+    "sha256": "c61ba71d7aa6fb2827d419334dd425b45b10e8fd34fd57a9f6f50765d122d632",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+    "sha256": "da35e9c93d2ba46d21167aa88e0d198a9a90dd2125d160945d47b1496a5079bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+    "sha256": "da35e9c93d2ba46d21167aa88e0d198a9a90dd2125d160945d47b1496a5079bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A8.js",
+    "sha256": "ee62382a5ac4a219ad10ed97f7af6c388a48c0693ad865522233f00d981994db",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.1.js",
+    "sha256": "be706a46d78fafa3a422a25eb4ebc74c5fe091e97b27a0406d0a1819576b29f5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.1.js",
+    "sha256": "be706a46d78fafa3a422a25eb4ebc74c5fe091e97b27a0406d0a1819576b29f5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.2.js",
+    "sha256": "f8c2694f1acbf223c1cf54ae2bd1d5140b0bec100284cd91d9e378fb763bf36b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.2.js",
+    "sha256": "f8c2694f1acbf223c1cf54ae2bd1d5140b0bec100284cd91d9e378fb763bf36b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.3.js",
+    "sha256": "889b2f634a218e855a5a30fdeebf9ed4ccb2a7e5a6ae7dc688853419f1466169",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.4.js",
+    "sha256": "42f45f790ac829959588de123b2164256acac276ff006a049856e3e1d07d3885",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.4.js",
+    "sha256": "42f45f790ac829959588de123b2164256acac276ff006a049856e3e1d07d3885",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.5.js",
+    "sha256": "c12e896e5e4b178278451d97e6bf2a5167a16a1a1f6e26370161cef028eb1bb9",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.5.js",
+    "sha256": "c12e896e5e4b178278451d97e6bf2a5167a16a1a1f6e26370161cef028eb1bb9",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.6.js",
+    "sha256": "76607f11e42d8e2a764bcdeaf36261765e47217e8d15b608900473ccdb278bcb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.6.js",
+    "sha256": "76607f11e42d8e2a764bcdeaf36261765e47217e8d15b608900473ccdb278bcb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.7.js",
+    "sha256": "593c3dc6dee636003e477f399e1e606ef4a34f456aaa3364506f14d6eb264824",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.7.js",
+    "sha256": "593c3dc6dee636003e477f399e1e606ef4a34f456aaa3364506f14d6eb264824",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/name.js",
+    "sha256": "be6d001d2b22dfbcbf52a4916ee8826bda7a83a8701d497e126c2fbd26cfbf5f",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

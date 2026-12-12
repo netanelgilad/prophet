@@ -1,0 +1,52 @@
+{
+  "reviewer": "Codex p075_review",
+  "base": "d59fd5a00816c1845c34b07582fb370c09de49f1",
+  "verified": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "head": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p077-parse-int/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "116456d6bdc2f6edac73c45bb6762c507b8ad394c8672fe626e5fb7510f9e3b5",
+    "src/number/parse-int.ts": "4e52c6b26f15e1c1ca73b6bd0cb331392bce8d88fcf16fac557c265f268f39d7",
+    "test/cli-env-keys.spec.ts": "fdf0470952a50a7298ebece4968bbca95fd91ecdecc6032ccd5666de9c587e89",
+    "test/debug-import.spec.ts": "22a01d8e516c54ac9133b1ef8f91ae559fff5dd2c709ab03a1b5c5297b2ad177",
+    "test/parse-int.spec.ts": "b8eababfc036ce5575b519e7900426fc47c886d84418acc10069701514967951",
+    "test/test262.spec.ts": "8f77a68330499230ba4fdfc622f08cc139c9d4b155b06581bfe0815e41f38ab9"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "116456d6bdc2f6edac73c45bb6762c507b8ad394c8672fe626e5fb7510f9e3b5",
+    "src/number/parse-int.ts": "4e52c6b26f15e1c1ca73b6bd0cb331392bce8d88fcf16fac557c265f268f39d7",
+    "test/cli-env-keys.spec.ts": "fdf0470952a50a7298ebece4968bbca95fd91ecdecc6032ccd5666de9c587e89",
+    "test/debug-import.spec.ts": "22a01d8e516c54ac9133b1ef8f91ae559fff5dd2c709ab03a1b5c5297b2ad177",
+    "test/parse-int.spec.ts": "b8eababfc036ce5575b519e7900426fc47c886d84418acc10069701514967951",
+    "test/test262.spec.ts": "8f77a68330499230ba4fdfc622f08cc139c9d4b155b06581bfe0815e41f38ab9"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check d59fd5a fcc7447",
+    "git diff --name-only d59fd5a | xargs shasum -a 256 | tee /tmp/prophet-p077/review-before",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck > /tmp/prophet-p077/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/parse-int.spec.ts test/debug-import.spec.ts test/cli-env-keys.spec.ts test/cli-process-env-review.spec.ts test/test262.spec.ts > /tmp/prophet-p077/review-suite.log 2>&1",
+    "python3 /tmp/prophet-p077/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts test/review-survey.spec.ts >/tmp/prophet-p077/review-extra.log 2>&1 (detached disposable fcc7447, copies retained at /tmp/prophet-p077/review.spec.ts and /tmp/prophet-p077/survey.txt with output renamed to review-candidates.json)",
+    "cmp /tmp/prophet-p077/{,review-}candidates.json",
+    "node -e 'const s=\"1152921504606846976\"; console.log(require(\"cherow\").parseScript(s,{loc:true,raw:true,ranges:true}).body[0].expression.value,Number(s),parseInt(\"0x1000000000000000\",16));'",
+    "git diff --name-only d59fd5a fcc7447 | xargs shasum -a 256 > /tmp/prophet-p077/review-after",
+    "cmp /tmp/prophet-p077/review-before /tmp/prophet-p077/review-after"
+  ],
+  "results": "Typecheck and 5 suites passed with 2820 passed, 46 skipped. Six extra differential controls agreed with native Node. Additional conditional delete checkpoint and full survey passed. SHA512 against lock and SHA256 against installed sources matched 59 parseInt, 17 debug and 4 nested ms files. All 115 survey records reproduced exactly with 44 files and 88 variants activated.",
+  "probes": [
+    "Signed radix wrapping",
+    "Exponential numeric text",
+    "Conditional noncallable toString",
+    "Mutating the radix conversion during string conversion",
+    "Conditional ordinary primitive fallback",
+    "Throwing deletion key after base evaluation",
+    "Conditional delete stops after base and key without target read"
+  ],
+  "review": "No blocker identified. Checked hint order, conditional conversion effects, throwing conversions, primitive classification, unsupported custom hooks, budget after conversions, no GetValue for deleted member, and nested debug import through DEBUG read to member delete. All six files match merged snapshot.",
+  "limitations": [
+    "Focused suite plus complete parseInt directory survey. 15 files inactive. S15.1.2.2_A7.2_T3 check 16 exposes a preexisting Cherow decimal literal mismatch. Literal 1152921504606846976 gives 1152921504606846700 through Cherow and 1152921504606847000 through native Number and hexadecimal parseInt.",
+    "Open digits, open radix, exotic objects and unsupported conversion protocols remain boundaries. Member delete stops before mutation. Full debug import remains incomplete."
+  ]
+}

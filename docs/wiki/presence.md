@@ -27,3 +27,8 @@ A complete environment gives known own variable names. Its prototype is
 distinct from Object.prototype in pinned Node. Never infer constructor
 identity from a complete key list. In a mixed budget result, inspect each
 forked completion context for the history of that branch.
+
+Delete evaluates its base and computed key without reading the target
+property. A second DEBUG read in debug.save was a VM artifact. The
+[computed reference control](../../test/cli-env-keys.spec.ts) distinguishes
+a legitimate key lookup from accidental GetValue on the target.

@@ -990,3 +990,9 @@ once the launch can specify a complete environment.
 [debug](debug-target.md) reaches the absent file descriptor setting
 through a complete empty environment. The next language operation is
 parseInt coercion. A partial declaration remains a required control.
+
+### P077 ordered coercion
+
+The [debug import](debug-target.md) now reaches a delete reference after
+coercing an absent DEBUG_FD. Preserve member-reference order, conditional
+presence and the exact effect prefix when modeling removal.
