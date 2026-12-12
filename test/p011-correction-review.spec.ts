@@ -44,7 +44,16 @@ for(const route of ['object','binding','method'])test('correction independent to
    `function rhs(){mark=1;return {${JSON.stringify(names[i])}:9};}const {first:prior=(mark=2),${key}${gap}:x=(mark=9)}=rhs();const n=~x;`;
   rows.push({key,gap,prefix,source:prefix+'let mark=0;'+expression});
  })));
- const expected=native('process.stdout.write(JSON.stringify(input.map(r=>Function(r.source+";return {n,mark};")())));',rows);
+ // Keep the same 450 native cases and order. A single 75–96 KB stdin
+ // payload has intermittently stalled spawnSync on macOS.
+ const expected:any[]=[];
+ for(let start=0;start<rows.length;start+=90){
+  const batch=rows.slice(start,start+90);
+  const results=native('process.stdout.write(JSON.stringify(input.map(r=>Function(r.source+";return {n,mark};")())));',batch);
+  expect(results).toHaveLength(batch.length);
+  expected.push(...results);
+ }
+ expect(expected).toHaveLength(450);
  expect(expected.every((r:any)=>r.n===-10)).toBe(true);
  rows.forEach((r,i)=>{
   const original:any=parseScript(r.source,{raw:true,loc:true,ranges:true});
