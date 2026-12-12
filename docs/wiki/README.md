@@ -15,6 +15,8 @@ not add fields to Prophet's runtime output.
 
 - [Data descriptors and enumeration](data-descriptors.md)
 
+- [Switch selection and conditional effects](switch.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

@@ -1,0 +1,118 @@
+{
+  "base": "6dd8aee3be11ef1724d88230ee775c09152d15f8",
+  "head": "27dfc2d8425ed1f95f3e5d30bea2eaafd3bcfdae",
+  "before": {
+    "src/ASTResolvers.ts": "47980fc234ec2ef3a6ef01e4a0aa52fc315d98efa5baed278b3386dd60a1202c",
+    "src/eval/eval.ts": "291aaf50d93d36926290e70537bf9d23d7b05fd38a16627a4f5ff23b2438d0a5",
+    "src/evaluate.ts": "0a07579e374059e3585870eb2de07252c8e1e4907b84125d0a78e27845fa840e",
+    "src/parseECMACompliant.ts": "f1af4bd0b9cee08f81700c0f4ad0369c4c5a3b46ad1cea22aba27f8b7aca4ac2",
+    "src/switch.ts": "bbccbb2da5455a69b3d3fe3038b1f234a6a97ccd6a82944a24e57bd8cf3e003c",
+    "src/symbolic/index.ts": "7e0d1944d6f70d5ee801c56f6cbdb170850c8df6c5e66af50671f99dcccc24a5",
+    "src/types.ts": "b999b21ca286217affb6beb9f55307355eb2eb2b4eac1f9015392e9e3c835795",
+    "test/ci-info.spec.ts": "1f644bef139173b2cbaccf9162a85795ea487d2a92110ee4d6f3d151610d63ef",
+    "test/commonjs/ci-info.ts": "bd94ee594f4c73f44b2eaa23e9e818fff2b3f2a888e3d3b53be8d6fa30a231c1",
+    "test/node-notifier-startup.spec.ts": "499101dd45d86b8781257eff0e5bdff2e157bce40cfb561529de6e4e6a1a1696",
+    "test/switch.spec.ts": "28502be5dc868bb78e1511e00e2c7a12086158e009d930a345d3dd413a84dae1",
+    "test/test262.spec.ts": "c3d92ccd45796d915c8ef49380c222593e5294c4debdb9551a599931ff35acc5"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "47980fc234ec2ef3a6ef01e4a0aa52fc315d98efa5baed278b3386dd60a1202c",
+    "src/eval/eval.ts": "291aaf50d93d36926290e70537bf9d23d7b05fd38a16627a4f5ff23b2438d0a5",
+    "src/evaluate.ts": "0a07579e374059e3585870eb2de07252c8e1e4907b84125d0a78e27845fa840e",
+    "src/parseECMACompliant.ts": "f1af4bd0b9cee08f81700c0f4ad0369c4c5a3b46ad1cea22aba27f8b7aca4ac2",
+    "src/switch.ts": "bbccbb2da5455a69b3d3fe3038b1f234a6a97ccd6a82944a24e57bd8cf3e003c",
+    "src/symbolic/index.ts": "7e0d1944d6f70d5ee801c56f6cbdb170850c8df6c5e66af50671f99dcccc24a5",
+    "src/types.ts": "b999b21ca286217affb6beb9f55307355eb2eb2b4eac1f9015392e9e3c835795",
+    "test/ci-info.spec.ts": "1f644bef139173b2cbaccf9162a85795ea487d2a92110ee4d6f3d151610d63ef",
+    "test/commonjs/ci-info.ts": "bd94ee594f4c73f44b2eaa23e9e818fff2b3f2a888e3d3b53be8d6fa30a231c1",
+    "test/node-notifier-startup.spec.ts": "499101dd45d86b8781257eff0e5bdff2e157bce40cfb561529de6e4e6a1a1696",
+    "test/switch.spec.ts": "28502be5dc868bb78e1511e00e2c7a12086158e009d930a345d3dd413a84dae1",
+    "test/test262.spec.ts": "c3d92ccd45796d915c8ef49380c222593e5294c4debdb9551a599931ff35acc5"
+  },
+  "reviewer": "Codex p071_review",
+  "node": "v24.21.0",
+  "commands": [
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/review-types.log 2>&1; echo $? >$T/review-types.exit",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/{switch,eval-environments,evaluation-sequences,lexical-boundaries,lexical-completions,lexical-environments,strict-directives,symbolic-choice-equality,symbolic-nullish-equality,ci-info,node-notifier-startup,test262,for-in}.spec.ts >$T/review-focus.log 2>&1; echo $? >$T/review-focus.exit",
+    "git diff --check 6dd8aee HEAD",
+    "python3 $T/review-verify.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p071-review.spec.ts in isolated checkout"
+  ],
+  "runs": {
+    "types": {
+      "exit": 0,
+      "log": "review-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "focus": {
+      "exit": 0,
+      "log": "review-focus.log",
+      "sha256": "038d663cd11d183dd883856f7e9a80ac820771b380d590a612331e3e4436af42",
+      "summary": [
+        "Test Suites: 13 passed, 13 total",
+        "Tests:       46 skipped, 2439 passed, 2485 total"
+      ]
+    },
+    "probes": {
+      "exit": 0,
+      "log": "review-probes.log",
+      "sha256": "caf83274d504f5530daf9de4bc0a9f0c92dfe93aaa264249c3384111b556d76d",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       18 passed, 18 total"
+      ]
+    },
+    "diff": {
+      "exit": 0,
+      "log": "review-diff.log"
+    }
+  },
+  "probes": "import {execFileSync} from \"child_process\";\nimport {evaluateCode,nodeInitialExecutionContext,isExecutionBoundary} from \"../src\";\nimport {ESBoolean} from \"../src/boolean/ESBoolean\";\nimport {setVariablesInScope} from \"../src/execution-context/ExecutionContext\";\nimport {Undefined} from \"../src/types\";\n\nfor(const [i,source] of [\n 'const proof=eval(\"switch(1){case 1: 7;break;};\")===7;',\n 'const proof=eval(\"switch(1){case 1: 8;break;}var t;\")===8;',\n 'const proof=eval(\"switch(1){case 1: 8;break;}undefined;\")===undefined;',\n 'let a=1;switch(7){case 5:var z;default: a+=2;case 8:a+=4;} const proof=a===7 && z===undefined;',\n 'let x=5; function go(){switch(x){case 5: let x=7;return ()=>x;}}const proof=go()()===7 && x===5;',\n 'let p=0;switch(false){case 0:throw 1;case false:p=2;break;default:throw 2;} const proof=p===2;',\n 'function g(){let x=2; switch(x){case 2:let x=7;try{return x;}finally{x=4;}}}const proof=g()===7;'\n].entries())test(\"concrete \"+i,()=>{\n expect(execFileSync(process.env.PROPHET_NODE_BINARY!,[\"-e\",source+\"process.stdout.write(String(proof));\"],{encoding:\"utf8\"})).toBe(\"true\");\n const [d,c]=evaluateCode(source,nodeInitialExecutionContext);\n expect(d).toBe(Undefined);\n expect(c.value.scope.proof).toMatchObject({value:true});\n});\nfor(const [i,source] of [\n 'let a=false;switch(true){case flag:a=true;break;default:a=false;} const proof=flag?a:!a;',\n 'let n=0;function f(){n+=1; if(flag)throw 2; return 4;}try{switch(4){case f():n+=3; break; default:throw 3;}} catch(e){n+=e;} const proof=flag?n===3:n===4;',\n 'let a=0;function f(){switch(flag){case true:return 1;default:a+=1;break;}return 2;}const y=f();const proof=flag ? y===1&&a===0 : y===2&&a===1;',\n 'let x=0;switch(flag){case false: x=3;case true: x+=1;break;} const proof=flag?x===1:x===4;'\n].entries())test(\"symbolic \"+i,()=>{\n for(const flag of [false,true])expect(execFileSync(process.env.PROPHET_NODE_BINARY!,[\"-e\",\"const flag=\"+flag+\";\"+source+\"process.stdout.write(String(proof));\"],{encoding:\"utf8\"})).toBe(\"true\");\n const [d,c]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));\n expect(d).toBe(Undefined);\n expect(c.value.scope.proof).toMatchObject({value:true});\n});\nfor(const [i,source] of [\n  'const proof = eval(\"3;switch(7){case 6:4;} var q;\")===undefined;',\n  'const proof = eval(\"switch(2){case 2:3;break;} var t=(1+1); function x(){};\")===3;',\n  'const proof = eval(\"switch(2){case 2:3;break;}switch(7){case 1:4;};\")===undefined;',\n  'const proof = eval(\"switch(2){case 2:3;break;} 4; var t=(1+1);\")===4;',\n  'let msg=\"\"; function f(){msg+=\"!\";throw 5;}try{eval(\"switch(1){case 1:7;break;}var t=f();\");}catch(e){msg+=e;} const proof=msg===\"!5\";',\n  'function f(){switch(true){case true:var a=7;break;default:a=1;}return a;}const proof=f()===7;',\n  'let x=0;switch(1){case 1:switch(2){case 2:x=6;break;default:throw 1;} x+=1;break;default:throw 1;}const proof=x===7;'\n].entries())test(\"completion \"+i,()=>{\n expect(execFileSync(process.env.PROPHET_NODE_BINARY!,[\"-e\",source+\"process.stdout.write(String(proof));\"],{encoding:\"utf8\"})).toBe(\"true\");\n const [d,c]=evaluateCode(source,nodeInitialExecutionContext);\n expect(d).toBe(Undefined);\n expect(c.value.scope.proof).toMatchObject({value:true});\n});\n",
+  "archive": {
+    "test262": {
+      "archive": "test262-https-8fd721f358-6d7931ea3c.zip",
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "verified": 105,
+      "files": {},
+      "variants": 204,
+      "passingFiles": 89,
+      "passingVariants": 175
+    },
+    "ci-info": {
+      "archive": "ci-info-npm-2.0.0-78012236a1-3b374666a8.zip",
+      "sha512": "3b374666a85ea3ca43fa49aa3a048d21c9b475c96eb13c133505d2324e7ae5efd6a454f41efe46a152269e9b6a00c9edbe63ec7fa1921957165aae16625acd67",
+      "verified": 3,
+      "files": {
+        "index.js": "cba465042558c6b144cc4b3c2f9c6466933f6b8f8ad7ecd25ecfc50ae85e2bcf",
+        "package.json": "82e9dfa8d4a1864b0adee0e55d189e18c2165b09cedf3d5de6a7dc0b70b55368",
+        "vendors.json": "4fe4d20c7baad870e5e6dff8b4d36c64fcb84e5b10e3109b4561b42bbc9f71c7"
+      }
+    },
+    "is-ci": {
+      "archive": "is-ci-npm-2.0.0-8662a0f445-77b8690575.zip",
+      "sha512": "77b869057510f3efa439bbb36e9be429d53b3f51abd4776eeea79ab3b221337fe1753d1e50058a9e2c650d38246108beffb15ccfd443929d77748d8c0cc90144",
+      "verified": 2,
+      "files": {
+        "index.js": "e1bf087a1d609af29278aa41f50093967bfd311163558d9c096743df50508e42",
+        "package.json": "79335a989058a0e2061a792f816eb3b6f77bdb3c75e704ef0d31d2f885cb7b9a"
+      }
+    },
+    "node-notifier": {
+      "archive": "node-notifier-npm-5.4.0-11e1acc831-72e66e03fd.zip",
+      "sha512": "72e66e03fd0544c23302ba3d53c1a502809aee15b8c9406c79d5294e9bcfe04b43dc39c7b208c1f72912e6ddf93d6f9e0e830b135f424604b3d9e5822090d831",
+      "verified": 2,
+      "files": {
+        "lib/checkGrowl.js": "6d8fdba983f2589ac744b68437918c63e679a962c4e06007b4f81cb089fdb103",
+        "package.json": "6e14169f6c3301bcb7746ed4816760dccbdf8362616f06b68c3e0f740dd9c5c9"
+      }
+    }
+  },
+  "observations": [
+    "Five CI inputs checked in both symbolic projections against native Node.",
+    "Tested nested adapter update at zero event horizon. Identity and scheduling references link submission to earlier checkGrowl. DNS and immediate submission failure remain incomplete. No real networking or production update was exercised.",
+    "Reviewed conditional and abrupt selector control flow, lexical scope, hoisting, strict equality and early errors.",
+    "Direct eval of switch followed by an empty statement or var declaration can lose its value at 6f83b2e. Two independent probes disagreed with pinned Node on that initial commit. The 27dfc2d correction tracks the capture position through later initializer effects, throws and empty completions. All 18 probes passed after correction. General compound eval results remain a documented gap."
+  ],
+  "outcome": "passed"
+}

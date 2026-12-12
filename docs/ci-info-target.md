@@ -12,3 +12,14 @@ console.stdout.write, the second produces neither. Neither identifies Travis
 or a pull request. Pinned Node checks the output and returned booleans.
 Only the console operations are modeled here. Native success does not establish
 real output availability. This scenario covers a specific import and caller.
+
+## Vendor-specific detection
+
+Select one variable between "true" and "" in each run. In addition to the
+generic CI scenario, test TRAVIS with TRAVIS_PULL_REQUEST=12, CIRCLECI with
+CIRCLE_PULL_REQUEST=yes, DRONE with DRONE_BUILD_EVENT=pull_request and
+BUILD_ID with JENKINS_URL=yes and ghprbPullId=1. Each recognized vendor has
+a distinct branch through the switch. Jenkins uses both every and some,
+so an undeclared CHANGE_ID stays unreachable after the first PR marker.
+All ten concrete projections agree with Node. The [transitive fixture](transitive-update.md)
+uses the Travis condition and inspects the resulting deferred operations.

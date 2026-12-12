@@ -2705,3 +2705,19 @@ TEST-001/004 retain the [defineProperty survey](agent-tasks/P070-descriptors/can
 and [46 historical skips](agent-tasks/P070-descriptors/test262-inventory.json).
 PROCESS-001 and REPORT-001 retain declared inputs, partial host semantics and
 console delivery assumptions. No stable gap closes.
+
+## P071 reconciliation — switch and transitive effects
+
+LANG-001/002/007 and SYM-001 retain classes, sloppy case functions,
+labels, general compound eval completions and unimplemented statement
+forms. Search allows 64 unresolved selector continuations. Direct eval
+switch completion supports up to 128 reached simple statements. Trailing
+empty statements and declarations preserve the value. Unknown exceptions
+and parser gaps elsewhere remain. TEST-001/002 retain 16 excluded files
+in the [survey](agent-tasks/P071-switch/candidates.json) and all 46
+[historical skips](agent-tasks/P071-switch/test262-inventory.json).
+
+SECURITY-001/002 and REPORT-001 remain open. The [synthetic adapter](transitive-update.md)
+runs one caller at zero external arrivals. It establishes neither package
+inventory nor lifecycle coverage. Existing DNS, TCP submission failure,
+pending completion and output delivery limitations remain.

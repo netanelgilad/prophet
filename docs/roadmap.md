@@ -953,3 +953,10 @@ hidden list and the conditional output of a caller under pinned Node.
 The [CI fallback](ci-info-target.md) now distinguishes conditional output
 through two unchanged modules. Next follow the vendor-specific switch
 and trace conditional effects through an additional dependency.
+
+### P071 switch and a transitive dependency change
+
+[Two installed trees](transitive-update.md) isolate a nested adapter version
+change. Shared JavaScript and host behavior explain the conditions and
+origin of the new operation. Unknown DNS and immediate failure remain
+visible. Next attribute environment accesses to their actual source.

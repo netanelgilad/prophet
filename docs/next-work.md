@@ -1,11 +1,12 @@
-# Next work after P070
+# Next work after P071
 
 ## Current checkpoint
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
 skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. [Generic CI detection](ci-info-target.md) now completes through hidden
-exports. Continue through switch and the vendor-specific pull request rules.
+exports. The [transitive update](transitive-update.md) now connects vendor detection to a
+conditional network attempt. Next retain host property observations with source identity.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.
@@ -87,9 +88,8 @@ P061 supplies [partial environment reads](node-process.md#declared-processenv-re
 through the CLI. P062 connects a symbolic flag to the [nested helper](node-notifier-target.md#p062-conditional-transitive-submission).
 P063 and P064 add [queue origins](interpreted-activations.md#fifo-scheduling-origins)
 and iterative graph export. P065 supplies [launch arguments and first-match search](array-indexof.md).
-Next run unchanged supports-color and has-flag as a pair. Test presence of
-declared process variables and forced color against parsed arguments while
-preserving unresolved host choices. External event registration and open URL
+The [supports-color pair](supports-color-target.md) now covers conditional
+overrides and CI markers. Compare pinned versions with the same inputs. External event registration and open URL
 search remain future work.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.

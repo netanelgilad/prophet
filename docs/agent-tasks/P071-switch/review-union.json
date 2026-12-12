@@ -1,0 +1,17 @@
+{
+  "original": "27dfc2d8425ed1f95f3e5d30bea2eaafd3bcfdae",
+  "recheckedHashCount": 12,
+  "changedHashes": [
+    "test/test262.spec.ts"
+  ],
+  "priorActive": 1081,
+  "previousActive": 1170,
+  "baseActive": 1083,
+  "currentActive": 1172,
+  "inheritedDescriptorFiles": [
+    "language/expressions/call/spread-obj-skip-non-enumerable.js",
+    "language/expressions/new/spread-obj-skip-non-enumerable.js"
+  ],
+  "sameSwitchAddition": 89,
+  "duplicates": 0
+}

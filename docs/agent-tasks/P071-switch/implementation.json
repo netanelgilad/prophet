@@ -1,0 +1,154 @@
+{
+  "base": "03546501d722badd00c7fac064ebc212507aa0c1",
+  "root": "/Users/netanelgilad/.codex/worktrees/p071-switch/prophet",
+  "owner": "Codex p071_switch",
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "nodeVersion": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "environment": "Pinned Node binary first in PATH and PROPHET_NODE_BINARY",
+  "files": {
+    "src/ASTResolvers.ts": "0480caa558d6de889b92e581e797e7da6745cdfe79a0dc70f88e4a48939c99cb",
+    "src/eval/eval.ts": "77315979ac5d27cbefab70ac251990c809c826b26365dc98a840ac223eb4e46e",
+    "src/evaluate.ts": "0a07579e374059e3585870eb2de07252c8e1e4907b84125d0a78e27845fa840e",
+    "src/parseECMACompliant.ts": "f1af4bd0b9cee08f81700c0f4ad0369c4c5a3b46ad1cea22aba27f8b7aca4ac2",
+    "src/symbolic/index.ts": "7e0d1944d6f70d5ee801c56f6cbdb170850c8df6c5e66af50671f99dcccc24a5",
+    "src/types.ts": "b999b21ca286217affb6beb9f55307355eb2eb2b4eac1f9015392e9e3c835795",
+    "src/switch.ts": "bbccbb2da5455a69b3d3fe3038b1f234a6a97ccd6a82944a24e57bd8cf3e003c",
+    "test/switch.spec.ts": "cf7d0a2ae83176b19ca1b3f26abfdc2d3745c2f5e728a25d1faeb96a27f50f43",
+    "test/test262.spec.ts": "6370ec050f5ee226099b95d6200fca38ee148698114e5affef0390e83e612cbb"
+  },
+  "runs": [
+    {
+      "name": "red",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/switch.spec.ts test/switch-survey.spec.ts",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p071/red.log",
+      "sha256": "50e7e4bacacbc484ac8f64f8f57b9c93077104958939b718b046b3da7103377c",
+      "summary": [
+        "Test Suites: 1 failed, 1 passed, 2 total",
+        "Tests:       11 failed, 1 passed, 12 total",
+        "Time:        3.056s"
+      ]
+    },
+    {
+      "name": "first",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/switch.spec.ts test/switch-survey.spec.ts",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p071/first.log",
+      "sha256": "48940bec876fa28e59c6e26c79f2f9d7610c65c91ad86844a98c8601061716bc",
+      "summary": [
+        "Test Suites: 1 failed, 1 passed, 2 total",
+        "Tests:       1 failed, 11 passed, 12 total",
+        "Time:        0.983s, estimated 3s"
+      ]
+    },
+    {
+      "name": "first-types",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/first-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "red2",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/switch.spec.ts",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p071/red2.log",
+      "sha256": "e94d2650e455e81fa16790749ceaa2635b38d718b994b3a1193f58a61d9d1b4f",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       3 failed, 12 passed, 15 total",
+        "Time:        1.231s"
+      ]
+    },
+    {
+      "name": "second",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/switch.spec.ts test/switch-survey.spec.ts",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/second.log",
+      "sha256": "2e48a8ba4c81dd90a9323f5c4f8107c81ccc46f8fd9c4422afbdab73e11305a8",
+      "summary": [
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       16 passed, 16 total",
+        "Time:        1.072s, estimated 2s"
+      ]
+    },
+    {
+      "name": "second-types",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/second-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "types",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "name": "target",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/switch.spec.ts test/test262.spec.ts test/test262/runner.spec.ts test/for-statement.spec.ts test/lexical-environments.spec.ts test/lexical-completions.spec.ts test/eval-environments.spec.ts test/symbolic-choice-equality.spec.ts test/symbolic-soundness.spec.ts test/symbolic-values.spec.ts test/symbolic-selection-membership.spec.ts test/symbolic-nullish-equality.spec.ts test/function-early-errors.spec.ts test/for-in.spec.ts test/symbolic-exceptions.spec.ts test/cli-environment.spec.ts",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/target.log",
+      "sha256": "9d282663e9f9af53bfbb8ca20027937f04d278e38a440331c12210dfd8816e86",
+      "summary": [
+        "Test Suites: 16 passed, 16 total",
+        "Tests:       46 skipped, 2300 passed, 2346 total",
+        "Time:        50.265s"
+      ]
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p071/diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  ],
+  "archive": {
+    "path": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "rawSha256Checked": true,
+    "files": 105,
+    "activated": 89,
+    "variants": 175,
+    "parse": 69,
+    "parseVariants": 137,
+    "excluded": [
+      "language/statements/switch/S12.11_A1_T2.js",
+      "language/statements/switch/S12.11_A1_T4.js",
+      "language/statements/switch/S12.11_A4_T1.js",
+      "language/statements/switch/cptn-a-abrupt-empty.js",
+      "language/statements/switch/cptn-a-fall-thru-abrupt-empty.js",
+      "language/statements/switch/cptn-b-abrupt-empty.js",
+      "language/statements/switch/cptn-b-fall-thru-abrupt-empty.js",
+      "language/statements/switch/cptn-dflt-abrupt-empty.js",
+      "language/statements/switch/cptn-dflt-b-abrupt-empty.js",
+      "language/statements/switch/cptn-dflt-b-fall-thru-abrupt-empty.js",
+      "language/statements/switch/cptn-dflt-fall-thru-abrupt-empty.js",
+      "language/statements/switch/cptn-no-dflt-match-abrupt-empty.js",
+      "language/statements/switch/cptn-no-dflt-match-fall-thru-abrupt-empty.js",
+      "language/statements/switch/tco-case-body-dflt.js",
+      "language/statements/switch/tco-case-body.js",
+      "language/statements/switch/tco-dftl-body.js"
+    ]
+  },
+  "survey": {
+    "temporarySource": "/tmp/prophet-p071/survey.txt",
+    "sha256": "b1502354b06f0db9f135e9b8b8cb66b8b6c81069cebdf75693ec2430d9f4b652",
+    "red": "0b77842d420bf9632be21a5346e60e2574a135ace3cbd4ed333fe69c6eb00142",
+    "green": "a26e8977ccc81e3ab286b8ecea9e04dcb85727822e5535fbe4e79b9d25baa97a",
+    "scope": "All whole pinned language/statements/switch files recursively. Unsupported harness metadata represented once per file, other rows per variant."
+  },
+  "observations": [
+    "11 initial local failures, 95 parse variants missing syntax errors. First pass still lacked literal guard identity, second red also showed early-error gaps. Corrected shared parser and Boolean equality guard propagation.",
+    "Eight concrete programs independently checked with pinned Node. Symbolic branch outcomes include uncertainty and a partial lookup.",
+    "Remaining boundaries include sloppy block functions, class declarations, labels, 64 unresolved selectors, 128 direct eval statements and compound case completions in eval, do-while, number wrapper/conversion, unsupported compound assignment, and tcoHelper.js."
+  ]
+}

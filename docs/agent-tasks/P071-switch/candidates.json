@@ -1,0 +1,1226 @@
+[
+  {
+    "file": "language/statements/switch/S12.11_A1_T1.js",
+    "sha256": "4d7263db4000b46fc5f1aefad48afbf7a0ebc024e105aba6a74f07467b056601",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T1.js",
+    "sha256": "4d7263db4000b46fc5f1aefad48afbf7a0ebc024e105aba6a74f07467b056601",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T2.js",
+    "sha256": "9e63c22678e84e97cb2944812804d33522f38a3ff3256c1cb85d76680703c817",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T2.js",
+    "sha256": "9e63c22678e84e97cb2944812804d33522f38a3ff3256c1cb85d76680703c817",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T3.js",
+    "sha256": "e3993380eb129c250691ce51f5d90cef57f267dfd9d588d420bd67237fd241e6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T3.js",
+    "sha256": "e3993380eb129c250691ce51f5d90cef57f267dfd9d588d420bd67237fd241e6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T4.js",
+    "sha256": "772b5cfdc146245f3d735946631e16e61599801c3c57de612e0db294f410db74",
+    "variant": "sloppy",
+    "error": "Error: Number conversion is not yet supported except for an existing number value"
+  },
+  {
+    "file": "language/statements/switch/S12.11_A1_T4.js",
+    "sha256": "772b5cfdc146245f3d735946631e16e61599801c3c57de612e0db294f410db74",
+    "variant": "strict",
+    "error": "Error: Number conversion is not yet supported except for an existing number value"
+  },
+  {
+    "file": "language/statements/switch/S12.11_A2_T1.js",
+    "sha256": "587d6e776266d8f51f77c747ea81951b29417c24495dbf8125af01787b79f5de",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A2_T1.js",
+    "sha256": "587d6e776266d8f51f77c747ea81951b29417c24495dbf8125af01787b79f5de",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T1.js",
+    "sha256": "c34de5c81e7f758720f8cc9553d2c2c9067243c3830482c6f7582712ab4f191a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T1.js",
+    "sha256": "c34de5c81e7f758720f8cc9553d2c2c9067243c3830482c6f7582712ab4f191a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T2.js",
+    "sha256": "b3c13d4d1e6f3a52aa2d71574639e07977ce270068404b4e34b0ecd05a400c43",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T2.js",
+    "sha256": "b3c13d4d1e6f3a52aa2d71574639e07977ce270068404b4e34b0ecd05a400c43",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T3.js",
+    "sha256": "e11843b07514cf126d1b0d277faa30e8cc92dd4e20fae95904b84c500f97a226",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T3.js",
+    "sha256": "e11843b07514cf126d1b0d277faa30e8cc92dd4e20fae95904b84c500f97a226",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T4.js",
+    "sha256": "96303d1fab6cb2bc55c874caaf38ae18789be335d463f7cd5130b69e97d60d15",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T4.js",
+    "sha256": "96303d1fab6cb2bc55c874caaf38ae18789be335d463f7cd5130b69e97d60d15",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T5.js",
+    "sha256": "068ea46ac78b7fd8d7d63f02bd8f9c2c52940b1f7c0fff3d1a05ebabe4d582d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A3_T5.js",
+    "sha256": "068ea46ac78b7fd8d7d63f02bd8f9c2c52940b1f7c0fff3d1a05ebabe4d582d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/S12.11_A4_T1.js",
+    "sha256": "615e7a8f96be6e5f6f34d939a9b43f3da2963560ef09951b5b3c0251a565e121",
+    "variant": "sloppy",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/S12.11_A4_T1.js",
+    "sha256": "615e7a8f96be6e5f6f34d939a9b43f3da2963560ef09951b5b3c0251a565e121",
+    "variant": "strict",
+    "error": "Error: Compound assignment is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-a-abrupt-empty.js",
+    "sha256": "78c1f80d342d532028124bb1b6003d5871ef968d814ea63628c205fca2bafd63",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-a-abrupt-empty.js",
+    "sha256": "78c1f80d342d532028124bb1b6003d5871ef968d814ea63628c205fca2bafd63",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-a-fall-thru-abrupt-empty.js",
+    "sha256": "8a6602a78eafa7708586ec2f17ae821866b2d438118191a8e8e00ccfa1091884",
+    "variant": "sloppy",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-a-fall-thru-abrupt-empty.js",
+    "sha256": "8a6602a78eafa7708586ec2f17ae821866b2d438118191a8e8e00ccfa1091884",
+    "variant": "strict",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-a-fall-thru-nrml.js",
+    "sha256": "9cfa3975cdfcc75341ecf7dfd9f63ea5ac6256e726a5d1927063b0e0a494c7de",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-a-fall-thru-nrml.js",
+    "sha256": "9cfa3975cdfcc75341ecf7dfd9f63ea5ac6256e726a5d1927063b0e0a494c7de",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-abrupt-empty.js",
+    "sha256": "c54a1c8216c82b443fa55ffc25bdac7728fac1e5ebae5bba9b00d39ce68ff30c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-abrupt-empty.js",
+    "sha256": "c54a1c8216c82b443fa55ffc25bdac7728fac1e5ebae5bba9b00d39ce68ff30c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-b-abrupt-empty.js",
+    "sha256": "3922983d17b5ff1165d711440796cfc93873e6c2f495a03b1791c71c21aafbbf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-b-abrupt-empty.js",
+    "sha256": "3922983d17b5ff1165d711440796cfc93873e6c2f495a03b1791c71c21aafbbf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-b-fall-thru-abrupt-empty.js",
+    "sha256": "a8b30b7ce9016ed2613ef7ab374d1a97cf059c8280dc4e130cf95bad669c7225",
+    "variant": "sloppy",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-b-fall-thru-abrupt-empty.js",
+    "sha256": "a8b30b7ce9016ed2613ef7ab374d1a97cf059c8280dc4e130cf95bad669c7225",
+    "variant": "strict",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-b-fall-thru-nrml.js",
+    "sha256": "b2cef9314506e72e1c3c4282d08eabc5937adb060b84e0feca4a194f9dc1a114",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-b-fall-thru-nrml.js",
+    "sha256": "b2cef9314506e72e1c3c4282d08eabc5937adb060b84e0feca4a194f9dc1a114",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-b-final.js",
+    "sha256": "c031281770ad695b4d466cad98816d49a7a99ed22a45c5e2aa4a25b853730f65",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-b-final.js",
+    "sha256": "c031281770ad695b4d466cad98816d49a7a99ed22a45c5e2aa4a25b853730f65",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-abrupt-empty.js",
+    "sha256": "5b59bc29c8a63bc2222cf5522ea3f5db34018777aff70b4270f45945fe64f82f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-abrupt-empty.js",
+    "sha256": "5b59bc29c8a63bc2222cf5522ea3f5db34018777aff70b4270f45945fe64f82f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-abrupt-empty.js",
+    "sha256": "7f9af37e1e6e5c4c36780c17a133fe208057a7e2c5fe681bd2424f1239e34a1a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-abrupt-empty.js",
+    "sha256": "7f9af37e1e6e5c4c36780c17a133fe208057a7e2c5fe681bd2424f1239e34a1a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-fall-thru-abrupt-empty.js",
+    "sha256": "2e580abe7f21779c0f15ecdad133a517347704136f2561115649677530522f32",
+    "variant": "sloppy",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-fall-thru-abrupt-empty.js",
+    "sha256": "2e580abe7f21779c0f15ecdad133a517347704136f2561115649677530522f32",
+    "variant": "strict",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-fall-thru-nrml.js",
+    "sha256": "fa2d05b9cfbd2dcf101fcdc07da9a6f8b62e3ee97d9ead18b95da42b16ad9cbb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-fall-thru-nrml.js",
+    "sha256": "fa2d05b9cfbd2dcf101fcdc07da9a6f8b62e3ee97d9ead18b95da42b16ad9cbb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-final.js",
+    "sha256": "ec6b6e27ed2e877e5c891e9ce4a4ffe1602f6e9112df61536fc9b3739290fc50",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-b-final.js",
+    "sha256": "ec6b6e27ed2e877e5c891e9ce4a4ffe1602f6e9112df61536fc9b3739290fc50",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-fall-thru-abrupt-empty.js",
+    "sha256": "2140489f5ea665bdd9402eaa4edd1550188b22dea585ed1cfb2a0a5405f22815",
+    "variant": "sloppy",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-fall-thru-abrupt-empty.js",
+    "sha256": "2140489f5ea665bdd9402eaa4edd1550188b22dea585ed1cfb2a0a5405f22815",
+    "variant": "strict",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-fall-thru-nrml.js",
+    "sha256": "022c7b42e7262e41c380a87da460de9083611da9853a9caa9272d730c665a375",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-fall-thru-nrml.js",
+    "sha256": "022c7b42e7262e41c380a87da460de9083611da9853a9caa9272d730c665a375",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-final.js",
+    "sha256": "58b6c4c407d2e78efb9127998a3dc8e815857f0e370ba496d06cb8c127158d8a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-dflt-final.js",
+    "sha256": "58b6c4c407d2e78efb9127998a3dc8e815857f0e370ba496d06cb8c127158d8a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-abrupt-empty.js",
+    "sha256": "0e9f332613b10bad29174f12cd2787017c8fcff70a75946e5704d78178c3302d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-abrupt-empty.js",
+    "sha256": "0e9f332613b10bad29174f12cd2787017c8fcff70a75946e5704d78178c3302d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-fall-thru-abrupt-empty.js",
+    "sha256": "de552d163ff437124534488da95ac75abcd2ffccf2bbd58557ab7f7aaf858af0",
+    "variant": "sloppy",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-fall-thru-abrupt-empty.js",
+    "sha256": "de552d163ff437124534488da95ac75abcd2ffccf2bbd58557ab7f7aaf858af0",
+    "variant": "strict",
+    "error": "Error: Do-while evaluation is not yet supported"
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-fall-thru-nrml.js",
+    "sha256": "b69edb93c199a4b2e4b8dc56f735395d6b0fb99ddcd677c3e5384d82d648cf86",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-fall-thru-nrml.js",
+    "sha256": "b69edb93c199a4b2e4b8dc56f735395d6b0fb99ddcd677c3e5384d82d648cf86",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-final.js",
+    "sha256": "54a41bc9e986b74324fdc6b250e94d2c0039460fb8e78bb1e8c2666dc0891365",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-match-final.js",
+    "sha256": "54a41bc9e986b74324fdc6b250e94d2c0039460fb8e78bb1e8c2666dc0891365",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-no-match.js",
+    "sha256": "e5fe4345003b20ad5a9ed928782d66cc559d356d768a0079f15955e16888b781",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/cptn-no-dflt-no-match.js",
+    "sha256": "e5fe4345003b20ad5a9ed928782d66cc559d356d768a0079f15955e16888b781",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-close-case.js",
+    "sha256": "02a26f8fa47665a6febce2ca1a81020c18a4b3b67893bb4b1c5c859ec9c4b090",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-close-case.js",
+    "sha256": "02a26f8fa47665a6febce2ca1a81020c18a4b3b67893bb4b1c5c859ec9c4b090",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-close-dflt.js",
+    "sha256": "363332435ce19d0bf548bf1891aafd7886d4c9b1183b4ceec081b5f1a1edc882",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-close-dflt.js",
+    "sha256": "363332435ce19d0bf548bf1891aafd7886d4c9b1183b4ceec081b5f1a1edc882",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-open-case.js",
+    "sha256": "6fd3a3b591b9e7460904c1c3d4deca2181c8653ef432ead76fd680e8321a714b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-open-case.js",
+    "sha256": "6fd3a3b591b9e7460904c1c3d4deca2181c8653ef432ead76fd680e8321a714b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-open-dflt.js",
+    "sha256": "f8907fb43727ef2796d891d274b4637e874cfbced74c1065bd131289c8cbb214",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-lex-open-dflt.js",
+    "sha256": "f8907fb43727ef2796d891d274b4637e874cfbced74c1065bd131289c8cbb214",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-var-none-case.js",
+    "sha256": "9c78d35d1aafb6b3e55800661a4ad178eace890c43582dc8cddbb376b85c4c49",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/scope-var-none-dflt.js",
+    "sha256": "020a47060232672db3fe6de79c49e75a875b5749964f616f63f25a9f4aab92cb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "552d08c58f80443ad1179e9661a4ff16a5c80306b8925e3454ed43f553ef39e3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "552d08c58f80443ad1179e9661a4ff16a5c80306b8925e3454ed43f553ef39e3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "dae05a214f8f1292f5fef0b6ff4a20c08af82ffff767df693b67ecfa8cca9978",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "dae05a214f8f1292f5fef0b6ff4a20c08af82ffff767df693b67ecfa8cca9978",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-class.js",
+    "sha256": "0eb4c84ed9e704436266fc56e5626f70dae801d5d92becfc2d9922dd68c19cc9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-class.js",
+    "sha256": "0eb4c84ed9e704436266fc56e5626f70dae801d5d92becfc2d9922dd68c19cc9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-const.js",
+    "sha256": "6660d2de59dfdce84740f59a69b407edc6173bb19a75d90109bda73201babd98",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-const.js",
+    "sha256": "6660d2de59dfdce84740f59a69b407edc6173bb19a75d90109bda73201babd98",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-function.js",
+    "sha256": "7db25898bcc40783655ff9453767b575a8f4dd4b2eb1bc5aa0d90ab4a91bc997",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-function.js",
+    "sha256": "7db25898bcc40783655ff9453767b575a8f4dd4b2eb1bc5aa0d90ab4a91bc997",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-generator.js",
+    "sha256": "36bd2e03078bf9376a29ef92402507ea750e567f97b976daa1a90f935a5cda47",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-generator.js",
+    "sha256": "36bd2e03078bf9376a29ef92402507ea750e567f97b976daa1a90f935a5cda47",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-let.js",
+    "sha256": "a7848d217534be67e5234192ee2e110c95990c75a53e222d3f8504be452e3a33",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-let.js",
+    "sha256": "a7848d217534be67e5234192ee2e110c95990c75a53e222d3f8504be452e3a33",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-var.js",
+    "sha256": "26944764d3f69092d6afc05939f555335009f85545d05796e7459e424917ed71",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-function-name-redeclaration-attempt-with-var.js",
+    "sha256": "26944764d3f69092d6afc05939f555335009f85545d05796e7459e424917ed71",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "76a1e87e36bea655dbfe52e5af86b6706847965ae96d230398348cfd627aca2b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "76a1e87e36bea655dbfe52e5af86b6706847965ae96d230398348cfd627aca2b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "161e8d489854fd10b27bbf762107ed2faab13dd0046768bc64f1878fae65b7a8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "161e8d489854fd10b27bbf762107ed2faab13dd0046768bc64f1878fae65b7a8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-class.js",
+    "sha256": "367cf02c8cd3972fb6fd34d1071487d3f5c063d7b7e49d95e49e10c01878de47",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-class.js",
+    "sha256": "367cf02c8cd3972fb6fd34d1071487d3f5c063d7b7e49d95e49e10c01878de47",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-const.js",
+    "sha256": "ffd621347988c858ce347de852de0e72733a30fec59db435f57bd6d301447a4b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-const.js",
+    "sha256": "ffd621347988c858ce347de852de0e72733a30fec59db435f57bd6d301447a4b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-function.js",
+    "sha256": "c939a4159d116c1bc4f856b7e7920a2d165f37b01b95970c8bc765009687ebd2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-function.js",
+    "sha256": "c939a4159d116c1bc4f856b7e7920a2d165f37b01b95970c8bc765009687ebd2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-generator.js",
+    "sha256": "308d305f4aefa38892e22f86b3bdfe49cedcdc1a7162556b8e3637f76e30376e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-generator.js",
+    "sha256": "308d305f4aefa38892e22f86b3bdfe49cedcdc1a7162556b8e3637f76e30376e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-let.js",
+    "sha256": "391d397b20233696b52e1ed52059a6af84b9ad3bed2e0caed0b2c96000e56195",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-let.js",
+    "sha256": "391d397b20233696b52e1ed52059a6af84b9ad3bed2e0caed0b2c96000e56195",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-var.js",
+    "sha256": "85ee4ad3b1bd0ca1322564efcf8bba76edce115ac5b404404742f687e4e19874",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/async-generator-name-redeclaration-attempt-with-var.js",
+    "sha256": "85ee4ad3b1bd0ca1322564efcf8bba76edce115ac5b404404742f687e4e19874",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "88c4721bc7a70b6a1927f2fb8332d28f41ac377b217c06de50debef398c8bab9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "88c4721bc7a70b6a1927f2fb8332d28f41ac377b217c06de50debef398c8bab9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "9050a1f87d26727b469ba15160ed3f031f63e402c84dd6c915515b88c5b02f44",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "9050a1f87d26727b469ba15160ed3f031f63e402c84dd6c915515b88c5b02f44",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-class.js",
+    "sha256": "a0cc377f8dccb4f6be3daf854742e51b3bb8b2d06c629625f8d13e52157c1069",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-class.js",
+    "sha256": "a0cc377f8dccb4f6be3daf854742e51b3bb8b2d06c629625f8d13e52157c1069",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-const.js",
+    "sha256": "9fe3c7e01e15bebb5a8b24121e4037b6fdcb45ac318599a11c6bce5cd241cdc5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-const.js",
+    "sha256": "9fe3c7e01e15bebb5a8b24121e4037b6fdcb45ac318599a11c6bce5cd241cdc5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-function.js",
+    "sha256": "2dfcccc017d27da181b1e18ee2879b7059a47ea6cd3ce5475b0a4c480e221bd7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-function.js",
+    "sha256": "2dfcccc017d27da181b1e18ee2879b7059a47ea6cd3ce5475b0a4c480e221bd7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-generator.js",
+    "sha256": "e3ea644124216f99d9a24552c9cdbdb801d027db0967142e2aaca11767143848",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-generator.js",
+    "sha256": "e3ea644124216f99d9a24552c9cdbdb801d027db0967142e2aaca11767143848",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-let.js",
+    "sha256": "970ced965a370a145766776589a323162e35477be9e85155f388e3f19ba0fad5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-let.js",
+    "sha256": "970ced965a370a145766776589a323162e35477be9e85155f388e3f19ba0fad5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-var.js",
+    "sha256": "a4974c63725e317ad2acef0de1d2f2ec600a57a0edacb24f4207f8c8b2b055cf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/class-name-redeclaration-attempt-with-var.js",
+    "sha256": "a4974c63725e317ad2acef0de1d2f2ec600a57a0edacb24f4207f8c8b2b055cf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "43c6294033650edb4d0662631b682678c3657cd04304f8a4b05fd65002fa2dbd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "43c6294033650edb4d0662631b682678c3657cd04304f8a4b05fd65002fa2dbd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "95271d2c347682280040f0ddfcfe3d95a377b211afdebb5fd15bad312d02e804",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "95271d2c347682280040f0ddfcfe3d95a377b211afdebb5fd15bad312d02e804",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-class.js",
+    "sha256": "8a3160009a62dd20c09e0a0df92699e60ca951ef99146b0810c76f5b16bcb464",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-class.js",
+    "sha256": "8a3160009a62dd20c09e0a0df92699e60ca951ef99146b0810c76f5b16bcb464",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-const.js",
+    "sha256": "1972cdeb86260fb5ea56f52817bad942b2cac6292daffb13946ae6409bbc4e46",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-const.js",
+    "sha256": "1972cdeb86260fb5ea56f52817bad942b2cac6292daffb13946ae6409bbc4e46",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-function.js",
+    "sha256": "cf6c65c2f4c8d46369e77beedfba68e92533b318826b352f1f35c5fa205b542d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-function.js",
+    "sha256": "cf6c65c2f4c8d46369e77beedfba68e92533b318826b352f1f35c5fa205b542d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-generator.js",
+    "sha256": "6b73d11fde8bcb616ad1f0f5d5fe6116f945e2a4aa31ae16d395588ef6fd101b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-generator.js",
+    "sha256": "6b73d11fde8bcb616ad1f0f5d5fe6116f945e2a4aa31ae16d395588ef6fd101b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-let.js",
+    "sha256": "a2c2ec8b722dd2fd45b29dd7cf6baed7f4211ec6715995f72f9e49aa775d814e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-let.js",
+    "sha256": "a2c2ec8b722dd2fd45b29dd7cf6baed7f4211ec6715995f72f9e49aa775d814e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-var.js",
+    "sha256": "97d8005d5207bd5c04fc61021152a96cfd3012403dba20531a5363ccb5a67c35",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/const-name-redeclaration-attempt-with-var.js",
+    "sha256": "97d8005d5207bd5c04fc61021152a96cfd3012403dba20531a5363ccb5a67c35",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "a6684468eca62b42dccbea9d84b38484f422fb074a3f0012cf23c17a9ef086a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "a6684468eca62b42dccbea9d84b38484f422fb074a3f0012cf23c17a9ef086a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "70b646361362820b475c128faf970ec66f1c697caa82158cf73b1c74d69d5f5c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "70b646361362820b475c128faf970ec66f1c697caa82158cf73b1c74d69d5f5c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-class.js",
+    "sha256": "2d7447eec5c8d311e4979983583d02dcdf74386dcc86763171bcc4cd708e3ef9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-class.js",
+    "sha256": "2d7447eec5c8d311e4979983583d02dcdf74386dcc86763171bcc4cd708e3ef9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-const.js",
+    "sha256": "9adb2baae86e9c25b2694003bc6d5292d6257b795646afb15a79f78c86103987",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-const.js",
+    "sha256": "9adb2baae86e9c25b2694003bc6d5292d6257b795646afb15a79f78c86103987",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-function.js",
+    "sha256": "906069835950c5ebb4794b1b808f0b28676c48656df73aae059770e53285f37e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9cb1b48194aabd92bf1749de9e01cd120fcd20af9e5c46f99e402b9444e1b892",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9cb1b48194aabd92bf1749de9e01cd120fcd20af9e5c46f99e402b9444e1b892",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-let.js",
+    "sha256": "4279e6ada6ddc854e006c51371f5a2469bd12bf41b1d44ee77f3b13e326d0ec3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-let.js",
+    "sha256": "4279e6ada6ddc854e006c51371f5a2469bd12bf41b1d44ee77f3b13e326d0ec3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-var.js",
+    "sha256": "39e77a5cf71f19ca363597cb6c48ef8522b52fb2a3cb35b19fbf7c5a1d83b161",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/function-name-redeclaration-attempt-with-var.js",
+    "sha256": "39e77a5cf71f19ca363597cb6c48ef8522b52fb2a3cb35b19fbf7c5a1d83b161",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "f8474afc03ee0254c2738c9441f7c151bd509e0724315b3d3073ab1ddbe59e7f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "f8474afc03ee0254c2738c9441f7c151bd509e0724315b3d3073ab1ddbe59e7f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "f571a36e81483778e77ee4bdb33e6ebd5b5041c1eb2b16645855bfd93c77397b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "f571a36e81483778e77ee4bdb33e6ebd5b5041c1eb2b16645855bfd93c77397b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-class.js",
+    "sha256": "c38d28bf8211dc657bb451a9228d10c17078dc723a46a265bf686e2389c58162",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-class.js",
+    "sha256": "c38d28bf8211dc657bb451a9228d10c17078dc723a46a265bf686e2389c58162",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-const.js",
+    "sha256": "53d530f6ea5aca93eadd8ed0dbca0e36db8eeed3ec065fc5d5e19796a97e48e6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-const.js",
+    "sha256": "53d530f6ea5aca93eadd8ed0dbca0e36db8eeed3ec065fc5d5e19796a97e48e6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-function.js",
+    "sha256": "8f865e0b3e0a9795bf8551ff54938432a1f5dc2d345d99f0030c8bff4c3ffc1e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-function.js",
+    "sha256": "8f865e0b3e0a9795bf8551ff54938432a1f5dc2d345d99f0030c8bff4c3ffc1e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9d8bf6ef232a9926fc6d3f8057cb4d6ce1f4548c26203c963395021bb0a1b122",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9d8bf6ef232a9926fc6d3f8057cb4d6ce1f4548c26203c963395021bb0a1b122",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-let.js",
+    "sha256": "2c1573265adae39eb77622006678e3c5f047d1c0b257b2f2c7a90bea20e4847f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-let.js",
+    "sha256": "2c1573265adae39eb77622006678e3c5f047d1c0b257b2f2c7a90bea20e4847f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-var.js",
+    "sha256": "e8c9d4be00c1374c37dfc4d52f7ae063546ab2418f24c9e92f3c703dec3a50c3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/generator-name-redeclaration-attempt-with-var.js",
+    "sha256": "e8c9d4be00c1374c37dfc4d52f7ae063546ab2418f24c9e92f3c703dec3a50c3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "f4b106f621eb424d05f06e1026c84be61fccb32afae35f9bdbbabc70faea57ed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "f4b106f621eb424d05f06e1026c84be61fccb32afae35f9bdbbabc70faea57ed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "495aeb49115308ff357b6988f1bd018eecf50573e440ebce60cedcc1595e38a2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "495aeb49115308ff357b6988f1bd018eecf50573e440ebce60cedcc1595e38a2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-class.js",
+    "sha256": "13477ed7d5c65e0a35f8fac5f206297ead1d55532b0b1935d15b936cdf448c8c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-class.js",
+    "sha256": "13477ed7d5c65e0a35f8fac5f206297ead1d55532b0b1935d15b936cdf448c8c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-const.js",
+    "sha256": "a4e04b39dbb8f565ce57dfd02ce862b2509943a400459339cb0060d7d91f0caa",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-const.js",
+    "sha256": "a4e04b39dbb8f565ce57dfd02ce862b2509943a400459339cb0060d7d91f0caa",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-function.js",
+    "sha256": "835f81bc288ac140d831c66b0b8933fc7f4375928de5e514b09e81efb6fa0a7c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-function.js",
+    "sha256": "835f81bc288ac140d831c66b0b8933fc7f4375928de5e514b09e81efb6fa0a7c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9b96dfdd23ba30e99dcccaefe4ac12b7fd5e4d5e25373862b720026ff7f27ac5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9b96dfdd23ba30e99dcccaefe4ac12b7fd5e4d5e25373862b720026ff7f27ac5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-let.js",
+    "sha256": "37a4a1182de10846bd17c7b61a2ab476c57660bc699a9b54e1e527eb752e2ea9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-let.js",
+    "sha256": "37a4a1182de10846bd17c7b61a2ab476c57660bc699a9b54e1e527eb752e2ea9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-var.js",
+    "sha256": "831135b6568ce1b34d4e32e41b1e3c75e83a9d8d67b06dd4ed7f31f33a2d14b0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-var.js",
+    "sha256": "831135b6568ce1b34d4e32e41b1e3c75e83a9d8d67b06dd4ed7f31f33a2d14b0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "16ec629685615dd2178254ce5eacff105b744482c738cfc780d86f531cc3d42b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-async-function.js",
+    "sha256": "16ec629685615dd2178254ce5eacff105b744482c738cfc780d86f531cc3d42b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "c927a1fbc1e0e27f0e5e70199322d1c0e698ad9b0e45e1b25ccf7903ca658341",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-async-generator.js",
+    "sha256": "c927a1fbc1e0e27f0e5e70199322d1c0e698ad9b0e45e1b25ccf7903ca658341",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-class.js",
+    "sha256": "40536cb6686cfd8a5dedc66b0397fe7a081d58d331cd6bc346c4d0ef18746f6d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-class.js",
+    "sha256": "40536cb6686cfd8a5dedc66b0397fe7a081d58d331cd6bc346c4d0ef18746f6d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-const.js",
+    "sha256": "f82fd3fb6396bc5db0047a95892a8a530cfbe6bd7aeafeaf931f95e0b2cd6cb0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-const.js",
+    "sha256": "f82fd3fb6396bc5db0047a95892a8a530cfbe6bd7aeafeaf931f95e0b2cd6cb0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-function.js",
+    "sha256": "48e1457a164c2badc86742553d199f7817235d4f9086cf4d5112db1c9c000a16",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-function.js",
+    "sha256": "48e1457a164c2badc86742553d199f7817235d4f9086cf4d5112db1c9c000a16",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9b363d95bdc50df5cafce4877e57ca56da5345ccc97d929a855dfb3c51b0cda0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-generator.js",
+    "sha256": "9b363d95bdc50df5cafce4877e57ca56da5345ccc97d929a855dfb3c51b0cda0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-let.js",
+    "sha256": "79f0032721919e2b77520dad57cf8f4762bfbb290ea6a77a8ecf7b8e41dea299",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-let.js",
+    "sha256": "79f0032721919e2b77520dad57cf8f4762bfbb290ea6a77a8ecf7b8e41dea299",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-var.js",
+    "sha256": "5f51d9c3390aac9fdbb887b7e4c915e5141a2f2d66e5cc7c76830cd23ed701a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/syntax/redeclaration/var-name-redeclaration-attempt-with-var.js",
+    "sha256": "5f51d9c3390aac9fdbb887b7e4c915e5141a2f2d66e5cc7c76830cd23ed701a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/switch/tco-case-body-dflt.js",
+    "sha256": "92e9db0365a24bd49f5b92e35e1935a1f8418f8b10a09c1faa4ee424243ab75c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: tcoHelper.js"
+  },
+  {
+    "file": "language/statements/switch/tco-case-body.js",
+    "sha256": "13cb16d7a0243f518f26fb6447befdf5667fd7943312b9e8140f1a72301de90a",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: tcoHelper.js"
+  },
+  {
+    "file": "language/statements/switch/tco-dftl-body.js",
+    "sha256": "9a54b1ef1826ae9fecfef18cd2523ffacc5665bc9dfe6158d52003230bd09076",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: tcoHelper.js"
+  }
+]
