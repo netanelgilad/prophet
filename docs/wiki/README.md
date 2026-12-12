@@ -85,3 +85,4 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Addition and captured references](addition-assignment.md) covers assignment timing, conditional conversion and the pinned eval discrepancy.
 - [Conditional URL dispatch](symbolic-routes.md) covers shared identity, comparison stops and path-specific streams.
 - [Declared process variables](declared-process-env.md) covers partial inputs, names, aliases and uncertainty.
+- [Imported, called and submitted](transitive-submission.md) distinguishes source presence, invocation and transport attempts.

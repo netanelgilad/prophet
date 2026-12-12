@@ -2569,3 +2569,20 @@ Only initial state authoring changes. No new schedule or resource assumptions.
 TEST-001 retains the complete unchanged historical inventory. Host coverage
 uses pinned Node children. The three newly listed upstream candidates still
 need child processes, inspector or mutation support and are not counted.
+
+## P062 reconciliation — nested dependency integration
+
+SECURITY-001/REPORT-001/CJS-001 retain an authored parent and a single pinned
+dependency subpath. Captured bytes establish source identities across a union,
+not an installation history, package ownership, lifecycle reachability or a
+permission decision. Caller activation is synchronous. The transitive
+[experiment](node-notifier-target.md#p062-conditional-transitive-submission)
+correlates deferred work by socket identity and checks the actual effect path.
+
+PROCESS-001/NET-001/HOST-002 retain an explicit finite environment, modeled
+transport, admitted IPv4 address and port, DNS and failure stops, unresolved
+partial connections and no timer or arbitrary event proof. Only the one-event
+configuration includes localhost. The zero-event case permits waiting and
+submission failure. No real connection, new operation, scheduling assumption,
+language activation or skip change. The [inventory](agent-tasks/P062-transitive/test262-inventory.json)
+preserves all historical skips.

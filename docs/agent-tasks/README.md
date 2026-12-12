@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P062 conditional transitive submission
+
+[Task](P062-transitive/task.md) and [review](P062-transitive/review.md).
+Codex p062_transitive and p062_review verified a nested helper through the CLI,
+including three startup and eight bounded completion histories.
+See [validation](P062-transitive/evidence.json).
+
 ## P061 partial process environment
 
 [Task](P061-declared-process-env/task.md) and [review](P061-declared-process-env/review.md).

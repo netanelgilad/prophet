@@ -1,0 +1,125 @@
+{
+  "author": "Codex p062_transitive",
+  "base": "1ad237af6cf5ed0fe9bc57175c5afc3df25bed4b",
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "frozen": {
+    "test/node-notifier-startup.spec.ts": "05e377e2609f0ea575ab065cb4f0feffbaece3acfea83aff5054619ae93d3590"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/node-notifier-startup.spec.ts",
+        "-t",
+        "declared flag"
+      ],
+      "exit": 1,
+      "log": "/tmp/prophet-p062/first.log",
+      "sha256": "b0c70eb5ba380d1978ca6fbd6d1827523ed21afd0f9110643e2e51fd2ac2bfbd",
+      "frozen": false,
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 9 skipped, 10 total",
+        "Time:        4.717s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/node-notifier-startup.spec.ts",
+        "-t",
+        "declared flag"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/projection.log",
+      "sha256": "4dcf9dab83c7f565d2b37114b83f0f9f781f8d59ef1afb7411f7a4a06778b7a6",
+      "frozen": false,
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       9 skipped, 1 passed, 10 total",
+        "Time:        2.724s, estimated 5s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/node-notifier-startup.spec.ts",
+        "-t",
+        "declared flag"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/expanded.log",
+      "sha256": "4a84e281ee450cc76173f1e070398723684bb14bca13e9126ad53739b4b07752",
+      "frozen": false,
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       9 skipped, 2 passed, 11 total",
+        "Time:        4.254s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/node-notifier-startup.spec.ts",
+        "-t",
+        "declared flag"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/strong.log",
+      "sha256": "97dce252775ae38b51e29618f41a4d3e935995b9095d1428e7458ac4a5dedbb1",
+      "frozen": true,
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       9 skipped, 2 passed, 11 total",
+        "Time:        4.187s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frozen": true,
+      "summary": []
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/node-notifier-startup.spec.ts",
+        "test/node-net-integration.spec.ts",
+        "test/cli-process-env-review.spec.ts",
+        "test/cli-program.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/affected.log",
+      "sha256": "e6514de1bf61de99894eb80824a9af654f5f1f54aeb9d8e4fb3591d86a6af6f7",
+      "frozen": true,
+      "summary": [
+        "Test Suites: 4 passed, 4 total",
+        "Tests:       44 passed, 44 total",
+        "Time:        35.677s"
+      ]
+    }
+  ],
+  "finding": "First inspection red used raw .value on a joined address and port. Projection under path knowledge proved their actual values. No production edit needed."
+}

@@ -1,0 +1,97 @@
+{
+  "started": "2026-12-12T19:31:19.327315+02:00",
+  "reviewer": "Codex p062_review",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p062-transitive/prophet",
+  "baseline": "1ad237af6cf5ed0fe9bc57175c5afc3df25bed4b",
+  "head": "1ad237af6cf5ed0fe9bc57175c5afc3df25bed4b",
+  "before": {
+    "test/node-notifier-startup.spec.ts": "05e377e2609f0ea575ab065cb4f0feffbaece3acfea83aff5054619ae93d3590"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "--runTestsByPath",
+        "test/node-notifier-startup.spec.ts",
+        "test/node-net.spec.ts",
+        "test/node-net-completion.spec.ts",
+        "test/node-net-completion-review.spec.ts",
+        "test/node-net-completion-integration.spec.ts",
+        "test/node-net-end.spec.ts",
+        "test/node-net-integration.spec.ts",
+        "test/node-net-timeout.spec.ts",
+        "test/cli-process-env-review.spec.ts",
+        "test/cli-program.spec.ts",
+        "test/cli-program-integration.spec.ts",
+        "test/interpreted-activation.spec.ts",
+        "test/interpreted-activation-review.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/review-focused.log",
+      "sha256": "81726dbf349d87eebd681db5931f17bd6385a40a9d175881a53c02f334f9bc38",
+      "summary": [
+        "Test Suites: 13 passed, 13 total",
+        "Tests:       173 passed, 173 total",
+        "Time:        66.361s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/review-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "1ad237af6cf5ed0fe9bc57175c5afc3df25bed4b",
+        "--",
+        "src",
+        "test"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p062/review-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  ],
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "node_sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "cache": {
+    "path": ".yarn/cache/node-notifier-npm-5.4.0-11e1acc831-72e66e03fd.zip",
+    "sha512": "72e66e03fd0544c23302ba3d53c1a502809aee15b8c9406c79d5294e9bcfe04b43dc39c7b208c1f72912e6ddf93d6f9e0e830b135f424604b3d9e5822090d831"
+  },
+  "archiveVerifiedFiles": 25,
+  "packageHashes": {
+    "node_modules/node-notifier/package.json": "6e14169f6c3301bcb7746ed4816760dccbdf8362616f06b68c3e0f740dd9c5c9",
+    "node_modules/node-notifier/lib/checkGrowl.js": "6d8fdba983f2589ac744b68437918c63e679a962c4e06007b4f81cb089fdb103"
+  },
+  "after": {
+    "test/node-notifier-startup.spec.ts": "05e377e2609f0ea575ab065cb4f0feffbaece3acfea83aff5054619ae93d3590"
+  },
+  "finished": "2026-12-12T19:32:29.005070+02:00",
+  "unchanged": true,
+  "result": "pass",
+  "findings": [
+    "The package files match the pinned Yarn cache. All three package manifests and the wrapper/caller/helper paths are checked in the CLI graph. Source and caller identity stay distinct from policy.",
+    "The helper is loaded unconditionally. The disabled path has no network calls and leaves the direct flag unresolved. Enabled localhost stops at the IPv4 admission guard before submission.",
+    "Enabled IPv4 preserves the package activation, caller and entry. Deferred submission occurs after return on the original socket with no synthetic activation. Waiting, failure, partial and successful completion paths stay distinct under explicit bounded horizons.",
+    "Control strengthened during review to check normal exports and exact operation counts. The final frozen spec executes through the CLI. The existing native timer control intercepts transport before exercising Node builtins. No native execution of node-notifier in these fixtures."
+  ],
+  "limits": [
+    "Synthetic wrapper around one unchanged nested helper. No lifecycle/install proof or whole graph inference.",
+    "One event is the largest new horizon. Hostname resolution, immediate/late failure cleanup and partial socket semantics stay unfinished. No network permission verdict or complete asynchronous causality."
+  ],
+  "provenanceVerification": "Python hashlib.sha512 of cached zip appears as checksum in yarn.lock. All 25 non-directory zip entries compared byte-for-byte to installed files via zipfile. Installed file set equals archive file set."
+}

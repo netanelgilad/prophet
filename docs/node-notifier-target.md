@@ -67,3 +67,32 @@ P043's second arrival may consume the helper's pending shutdown and complete
 writable finalization, leaving input and timer work unresolved. Its earlier
 cb(null,true) is unchanged and still only the package's own report. The ignored
 native shutdown status cannot justify successful syscall or service claims.
+
+## P062 conditional transitive submission
+
+The [CLI tests](../test/node-notifier-startup.spec.ts) load an authored
+desktop-fixture application, its status-indicator package, and an unchanged
+node-notifier 5.4.0 inside that package's node_modules. All three manifests
+and interpreted source files have checked byte identities. The wrapper loads
+the real checkGrowl helper before testing CHECK_STATUS. The disabled branch
+proves that loading this helper alone does not submit a connection here.
+
+| Declared condition | Terminal history within this experiment |
+| --- | --- |
+| Disabled | Normal return, no net operations, host flag unresolved |
+| Enabled, localhost | net.connect entered, DNS unsupported before submission |
+| Enabled, IPv4, rejected | Immediate submission failure with incomplete cleanup |
+| Enabled, IPv4, accepted, no completion | Pending socket |
+| Selected completion failure | Unfinished failure handling |
+| Selected partial readable or partial writable state | Two distinct unfinished histories |
+| Selected full duplex success | Helper calls end and the wrapper reports availability |
+
+Horizon zero supplies 127.0.0.1 only, so it retains disabled, rejected and
+pending outcomes. Horizon one adds an independent host choice and a possible
+completion, for eight histories. The modeled port is 23053. The CLI graph
+retains the direct helper, calling wrapper and application activations at
+connect. The returned socket links that call to deferred submission, after
+the wrapper has returned. A separately delivered completion runs a fresh
+listener. Successful callback delivery does not establish shutdown, peer
+reads or timeout handling. This experiment does not execute the package
+natively or send traffic.

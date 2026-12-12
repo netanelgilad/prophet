@@ -902,3 +902,10 @@ one production flag across a dependency's initialization and lazy callback.
 Next follow a declared mode into a nested dependency's deferred TCP attempt.
 Check source identity, initiating callers, submission, unfinished siblings
 and the absence of network calls on the disabled path. Use modeled transport.
+
+### P062 transitive behavior under declared inputs
+
+[One nested helper](node-notifier-target.md#p062-conditional-transitive-submission)
+now demonstrates disabled import, unsupported host, actual submission and
+callback histories. Next preserve who queued deferred work as a separate link
+from the current dynamic caller. Require graph export to survive long chains.
