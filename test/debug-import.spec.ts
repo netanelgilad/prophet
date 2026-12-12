@@ -1,0 +1,108 @@
+import { execFileSync } from "child_process";
+import { createHash } from "crypto";
+import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "fs";
+import { copySync, removeSync } from "fs-extra";
+import { join, resolve } from "path";
+import { tmpdir } from "os";
+import { assertPinnedNode } from "./commonjs/oracle";
+import { runFile } from "../src/cli/runtime";
+import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { resolveBoolean } from "../src/symbolic";
+
+let directory: string;
+beforeAll(assertPinnedNode);
+beforeEach(()=>{directory=realpathSync(mkdtempSync(join(tmpdir(),"prophet-debug-")));});
+afterEach(()=>removeSync(directory));
+
+function analyze(source:string,processInput:object={env:{}}) {
+  writeFileSync(join(directory,"entry.cjs"),source);
+  const environment=join(directory,"env.json");
+  writeFileSync(environment,JSON.stringify({version:1,process:processInput}));
+  return runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:0,environment},directory);
+}
+
+function native(source:string,env:Record<string,string>={}) {
+  writeFileSync(join(directory,"entry.cjs"),source);
+  return JSON.parse(execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    ["--no-global-search-paths","-e","process.stdout.write(JSON.stringify(require('./entry.cjs')))"],
+    {env,cwd:directory,encoding:"utf8",timeout:10000}));
+}
+
+test("ordinary Node script launch has no process type and shares tty and util builtin aliases",()=>{
+  const source=`
+    module.exports = !("type" in process) && process.type === undefined &&
+      typeof require("tty") === "object" && require("tty") === require("node:tty") &&
+      typeof require("util") === "object" && require("util") === require("node:util") &&
+      require("util") !== require("tty");
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+  for(const code of ['require("tty").isatty(1)','require("util").inspect({})',
+    'process.type="renderer"','require("node:tty").x=true']) {
+    const stopped=analyze(code);
+    expect(stopped.status).toBe("analysis-stop");
+    expect(isExecutionBoundary(stopped.completion!)).toBe(true);
+  }
+});
+
+function installDebug() {
+  const files:Record<string,string>={
+    "package.json":"6c3d2c892db282317913ce7c340dd2edccd326bcafd18b644b8738144967d6ee",
+    "src/index.js":"9a34fedeb2d269c46ed94e6f13039eb0d16d866dd460ec66fa3acd78122fa9fe",
+    "src/node.js":"a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0",
+    "src/debug.js":"d8d1c1d6c387ab67c3f28d78fd0b20b9becd69442db9d3efe110ca464b509c8a",
+    "node_modules/ms/package.json":"30fbfaa3840b2f63978ad4bcd7ed8dc24d277b818e4755fe93eda8cb1bc8b74c",
+    "node_modules/ms/index.js":"4bd92209cb9dacf3e3773e725acb7aaec43ea9e78540324e4d0f73e5ce9adef7"
+  };
+  const target=join(directory,"node_modules/debug");
+  copySync(resolve("node_modules/debug"),target);
+  for(const name of Object.keys(files)) {
+    expect(createHash("sha256").update(readFileSync(join(target,name))).digest("hex")).toBe(files[name]);
+  }
+  return target;
+}
+
+test("unchanged debug and nested ms reach the incomplete environment enumeration",()=>{
+  const target=installDebug();
+  const source='module.exports = typeof require("debug");';
+  expect(native(source)).toBe("function");
+  const result=analyze(source,{env:{DEBUG:null},stdout:"pipe",stderr:"pipe"});
+  expect(result.status).toBe("analysis-stop");
+  for (const path of ["src/index.js","src/node.js","src/debug.js","node_modules/ms/index.js"]) {
+    const filename=join(target,path);
+    expect(result.input.sources.get(filename)!.sha256)
+      .toBe(createHash("sha256").update(readFileSync(filename)).digest("hex"));
+  }
+  expect(result.diagnostic).toMatch(/enumeration/i);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+test("a conditional debug import retains the skipped path beside the enumeration boundary",()=>{
+  installDebug();
+  const source=`
+    let loaded = false;
+    if (process.env.ENABLE_LOGGING === "yes") loaded = typeof require("debug") === "function";
+    module.exports = loaded;
+  `;
+  for (const enabled of [true,false]) {
+    expect(native(source,{ENABLE_LOGGING:enabled?"yes":"no"})).toBe(enabled);
+  }
+  const result=analyze(source,{env:{
+    ENABLE_LOGGING:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}
+  }});
+  if(!result.completion || !isForkedCompletion(result.completion)) throw Error("expected conditional import");
+  const completion=result.completion;
+  for(const [done,ctx] of [completion.consequent,completion.alternate]){
+    const paths=effectPaths(ctx.value.effects,ctx.value.knowledge);
+    expect(paths).toHaveLength(1);
+    const calls=paths[0].events.filter(event=>event.kind==="call");
+    expect(calls[0].call.operation).toBe("process.env.get");
+    expect(calls[0].call.args[0]).toMatchObject({value:"ENABLE_LOGGING"});
+    const active=resolveBoolean(completion.condition,ctx.value.knowledge);
+    expect(active).toBeDefined();
+    if(active) expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringMatching(/enumeration/i)});
+    else expect(done).toMatchObject({value:false});
+  }
+});

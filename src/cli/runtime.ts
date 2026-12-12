@@ -126,6 +126,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       // Filesystem facts are acquired separately from program source.
       https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
       os: createOpaqueBuiltinModule("os"),
+      tty: createOpaqueBuiltinModule("tty"), util: createOpaqueBuiltinModule("util"),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,
       querystring: createOpaqueBuiltinModule("querystring")
     } });

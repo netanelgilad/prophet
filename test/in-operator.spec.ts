@@ -114,7 +114,10 @@ test("modeled inheritance on partial objects is per key and distinct from unknow
 });
 
 test("deferred intrinsics, partial surfaces and unsupported keys are not negative evidence", () => {
-  for (const source of ['"filter" in [];','"ceil" in Math;', '"isPrototypeOf" in {};','"defineProperties" in Object;',
+  const [done,after]=run('const proof = "filter" in [] && ![].hasOwnProperty("filter");');
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+  for (const source of ['"ceil" in Math;', '"isPrototypeOf" in {};','"defineProperties" in Object;',
     'key in {};','numeric in {};','0 in array;','"x" in unknown;','"x" in broken;']) {
     expect(run(source,{key:ESString(),numeric:ESNumber(),array:ESArray(),unknown:{},
       broken:Object.assign(ESObject({}),{unmodeledPrototype:"unknown"})})[0])

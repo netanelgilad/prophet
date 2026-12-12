@@ -14,9 +14,12 @@ import { Any, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefine
 import { ArrayValue } from "./Array";
 import { arrayBoundary, hasDefaultArrayPrototypeIndexedLookup } from "./prototype";
 
-interface Search {
-  method: "indexOf" | "some" | "every";
+interface IndexedVisitor {
+  method: "indexOf" | "some" | "every" | "filter";
   test(element: Any, index: number, context: TExecutionContext): BranchResult;
+}
+
+interface Search extends IndexedVisitor {
   result(index: number): Any;
 }
 
@@ -35,7 +38,7 @@ export function integer(method: Search["method"], value: Any, context: TExecutio
 
 // HasProperty followed by Get for ordinary data. A hole only becomes a
 // miss after all reachable prototype objects establish own absence.
-function atIndex(receiver: Any, index: number, search: Search, context: TExecutionContext,
+export function atIndex(receiver: Any, index: number, search: IndexedVisitor, context: TExecutionContext,
   seen: Any[] = []): BranchResult {
   const name = String(index), operation = "Array." + search.method;
   return withValue(receiver, context, (value, branch) => {

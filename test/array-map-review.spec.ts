@@ -87,10 +87,19 @@ test('review: symbolic callback returns retain correlations and result allocatio
   expect(resolveBoolean(context.value.scope.proof as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBe(true);
 });
 
+test('review: empty filter allows the other branch of a throwing callback to finish', () => {
+  const [,after]=run(`let seen=0,caught=false;
+    try { [1,2].map(function(value){seen+=1;
+      if(flag)throw 9; [].filter(function(x){return x;}); return value;
+    }); } catch(error){caught=true;}
+    const proof=flag ? caught && seen===1 : !caught && seen===2;`,{flag:ESBoolean()});
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
 test('review: symbolic guest throw and unsupported callback preserve independent prefixes', () => {
   const outcomes = leaves(run(`let seen = 0, caught = false;
     try { [1, 2].map(function(value) { seen = seen + 1;
-      if (flag) throw 9; [].filter(function(x) { return x; }); return value;
+      if (flag) throw 9; Array.from([]); return value;
     }); } catch (error) { caught = true; }`, { flag: ESBoolean() }));
   expect(outcomes).toHaveLength(2);
   expect(outcomes.filter(([value]) => isExecutionBoundary(value))).toHaveLength(1);

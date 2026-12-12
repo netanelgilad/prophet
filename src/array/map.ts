@@ -44,22 +44,24 @@ export function map(receiver: Any, args: Any[], context: TExecutionContext): Bra
       // Bound work before result allocation or any index scan. This is an
       // analysis limit, not a language exception or inferred allocation failure.
       if (count > maximumMapElements) return arrayBoundary('map exceeds the supported element limit');
-      assertDefaultSpecies(array, afterCallable);
+      assertDefaultSpecies(array, afterCallable, 'map');
       return visitInOrder(array, callback, args.length > 1 ? args[1] : Undefined,
         0, count, ESArray<Any>(new Array(count)), afterCallable);
     });
   });
 }
 
-function assertDefaultSpecies(array: ArrayValue, context: TExecutionContext): void {
+export function assertDefaultSpecies(array: ArrayValue, context: TExecutionContext, method: 'map' | 'filter'): void {
   const arrayPrototype = getArrayPrototype(), constructor = getArrayConstructor();
   const inheritedConstructor: Any = getProperties(arrayPrototype, context).constructor;
-  if (resolveBoolean(ownPropertyPresence(array, 'constructor', context), context.value.knowledge) !== false ||
+  if ((array !== arrayPrototype && (array.prototype !== arrayPrototype || array.propertyAccess || array.unknownProperties ||
+      array.unmodeledPrototype || (array.unmodeledPropertyReads && array.unmodeledPropertyReads.includes('constructor')) ||
+      resolveBoolean(ownPropertyPresence(array, 'constructor', context), context.value.knowledge) !== false)) ||
     !hasDefaultArrayPrototypeIndexedLookup(arrayPrototype) || arrayPrototype.unknownProperties ||
     arrayPrototype.unmodeledPrototype ||
     (arrayPrototype.unmodeledPropertyReads && arrayPrototype.unmodeledPropertyReads.includes('constructor')) ||
     inheritedConstructor !== constructor) {
-    return arrayBoundary('custom or unresolved constructor/species in map receivers');
+    return arrayBoundary('custom or unresolved constructor/species in ' + method + ' receivers');
   }
   // The intrinsic constructor's species lookup follows its Function/Object
   // prototype chain. Public symbols are deferred; only the unrelated known
@@ -67,13 +69,13 @@ function assertDefaultSpecies(array: ArrayValue, context: TExecutionContext): vo
   if (prototypeOf(constructor) !== getFunctionPrototype() ||
     prototypeOf(getFunctionPrototype()) !== getObjectPrototype() ||
     !isESNull(prototypeOf(getObjectPrototype()))) {
-    return arrayBoundary('custom constructor prototype/species in map receivers');
+    return arrayBoundary('custom constructor prototype/species in ' + method + ' receivers');
   }
   for (const link of [constructor, getFunctionPrototype(), getObjectPrototype()]) {
     const model = link as WithProperties;
     if (model.unknownProperties || model.unmodeledPrototype ||
       (model.wellKnownSymbols && Array.from(model.wellKnownSymbols.keys()).some(key => key !== hasInstanceSymbol))) {
-      return arrayBoundary('unresolved constructor species state in map receivers');
+      return arrayBoundary('unresolved constructor species state in ' + method + ' receivers');
     }
   }
 }

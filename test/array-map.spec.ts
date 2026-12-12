@@ -105,8 +105,12 @@ test('throwing and unsupported callback branches preserve their prefixes beside 
   expect(results).toHaveLength(2);
   expect(results.some(([value]) => isThrownValue(value))).toBe(true);
   for (const [, context] of results) expect(context.value.scope.count).toMatchObject({ value: 2 });
+  const [,after] = run(`let count=0; const result=[1,2].map(v=>{
+      count+=1; if(flag && v===2) [].filter(v=>v); return v+1;
+    }); const proof=count===2 && result[1]===3;`, {flag: ESBoolean()});
+  expect(after.value.scope.proof).toMatchObject({value:true});
   const stopped = leaves(run(`let count = 0; const result = [1, 2].map(v => {
-      count = count + 1; if (flag && v === 2) [].filter(v => v); return v + 1;
+      count = count + 1; if (flag && v === 2) Array.from([]); return v + 1;
     });`, { flag: ESBoolean() }));
   expect(stopped).toHaveLength(2);
   expect(stopped.some(([value]) => isExecutionBoundary(value))).toBe(true);

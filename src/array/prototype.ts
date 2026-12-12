@@ -14,6 +14,7 @@ import { concat } from './concat';
 import { forEach } from './forEach';
 import { arrayPredicate } from './predicate';
 import { indexOf } from './indexOf';
+import { filter } from './filter';
 import { map } from './map';
 import { reverse } from './reverse';
 import { join } from './join';
@@ -51,7 +52,7 @@ export function arrayBoundary(detail: string): never {
 // Complete standard method names for this intrinsic surface. Missing supported
 // methods are not ordinary undefined properties; Symbol APIs remain guarded by
 // the shared Symbol boundary. Arbitrary absent string properties stay absent.
-const deferred = ['at', 'copyWithin', 'entries', 'fill', 'filter',
+const deferred = ['at', 'copyWithin', 'entries', 'fill',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduce', 'reduceRight',
   'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
@@ -96,6 +97,7 @@ export function getArrayPrototype(): ArrayValue {
     some: method('some', 1, function*(self, args, context) { return arrayPredicate('some', self, args, context); }),
     every: method('every', 1, function*(self, args, context) { return arrayPredicate('every', self, args, context); }),
     indexOf: method('indexOf', 1, function*(self, args, context) { return indexOf(self, args, context); }),
+    filter: method('filter', 1, function*(self, args, context) { return filter(self, args, context); }),
     map: method('map', 1, function*(self, args, context) { return map(self, args, context); })
   });
   // Both lazy getters publish identities before following the constructor link.

@@ -52,6 +52,10 @@ export function createProcessModel(options: ProcessModelOptions) {
     process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("platform");
   }
   if (options.launch) {
+    // Plain Node launches have no Electron-style process.type. As with
+    // other modeled absences, inherited properties remain observable.
+    process.modeledInheritedProperties = (process.modeledInheritedProperties || []).concat("type");
+    process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("type");
     // Node resolves argv[1] against cwd without dereferencing the entry
     // symlink. The target executable is independent of the analyzer binary.
     const { entryPath, args, execPath } = options.launch;

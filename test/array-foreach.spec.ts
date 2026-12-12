@@ -199,10 +199,17 @@ test('a guest throw on one symbolic path survives beside its normal sibling', ()
   expect(normal[0][1].value.scope.count).toMatchObject({ value: 2 });
 });
 
+test('empty filter nested in a conditional callback skips its predicate', () => {
+  const [,after]=run(`let calls=0;
+    [0].forEach(selected ? value=>{calls+=1;} : value=>{calls+=1; [].filter(()=>{calls+=1;});});
+    const proof=calls===1;`,{selected:ESBoolean()});
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
 test('a supported sibling survives a typed unsupported conditional callback', () => {
   const selected = ESBoolean();
   const seen = ESArray([]);
-  const outcomes = leaves(run(`[0].forEach(selected ? (value) => { seen.push(value); } : (value) => { seen.push(value); [].filter((item) => item); });`,
+  const outcomes = leaves(run(`[0].forEach(selected ? (value) => { seen.push(value); } : (value) => { seen.push(value); Array.from([]); });`,
     { selected, seen }));
   expect(outcomes.some(([value]) => isExecutionBoundary(value))).toBe(true);
   const survived = outcomes.filter(([value]) => !isExecutionBoundary(value));
@@ -319,7 +326,8 @@ test('typed unsupported, budget and guest-throw completions stay distinct', () =
   const thrown = run('[1, 2, 3].forEach((value, index) => { if (index === 1) throw 9; });');
   expect(isExecutionBoundary(thrown[0])).toBe(false);
   expect(isThrownValue(thrown[0])).toBe(true);
-  const unsupported = run('[1].forEach(() => [].filter((item) => item));');
+  expect(run('[1].forEach(() => [].filter((item) => item));')[0]).toBe(Undefined);
+  const unsupported = run('[1].forEach(() => Array.from([]));');
   expect(isThrownValue(unsupported[0])).toBe(false);
   expect(unsupported[0]).toMatchObject({ type: 'ExecutionBoundary', kind: 'unsupported' });
   const [, base] = run('const cb = (value) => value;');
@@ -354,7 +362,7 @@ test.each([
   'Array(1)', 'new Array(1, 2)', 'Array.prototype.forEach.call({ length: 1, 0: 7 }, () => {})',
   'Array.prototype.forEach.call("text", () => {})', 'Array.prototype.forEach.call(Array.prototype, () => {})',
   'Array.prototype.forEach = function() {}', 'Array.prototype[0] = 1',
-  '[].filter', 'Array.from'
+  'Array.from'
 ])('remaining constructor, receiver, prototype and descriptor boundary: %s', source => {
   const result = run(source);
   expect(isExecutionBoundary(result[0])).toBe(true);
@@ -475,4 +483,10 @@ test('foreach results inherit Array.prototype.every and stop on a counterexample
     let visits = 0;
     const all = a.every(x => { visits += 1; return x < 3; });
     const proof = a.every === Array.prototype.every && !all && visits === 2;`);
+});
+
+test('foreach results inherit filter and compact selected indices', () => {
+  compare(`const a=[];[1,3,4].forEach(v=>a.push(v));
+    const b=a.filter(v=>v>1);
+    const proof=a.filter===Array.prototype.filter && b!==a && b.length===2 && b[0]===3 && b[1]===4;`);
 });
