@@ -91,14 +91,14 @@ the same resource state.
 
 The current supported authoring format is bounded strict JSON, with named
 Boolean/string values, references and typed finite selections. Named values are
-shared across filesystem facts and incoming fields; inline request-template
+shared across declared process reads, filesystem facts and incoming fields; inline request-template
 unknowns are fresh per selected arrival. The complete named Map, normalized
 request domain and exact-file identity remain in the global `node.environment`
 host slot, including unused values and a horizon-zero template. Without an
 environment file, that slot is absent. Its state schema and capture limits are
 [documented with the CLI](cli.md#declaring-a-starting-environment).
 
-Process variables/argv/cwd overrides, arbitrary filesystem trees and heap
+[Declared process variables](node-process.md#declared-processenv-reads) are part of the initial global process object. Full process snapshots, argv/cwd overrides, arbitrary filesystem trees and heap
 snapshots remain future authoring work; there is no JavaScript/shell builder.
 Any future builder must prepare initial state without becoming an implicit
 native-execution fallback for the target. Explicit authoring does not supply

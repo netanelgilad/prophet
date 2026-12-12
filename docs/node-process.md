@@ -41,8 +41,8 @@ metadata writes and broader function APIs remain guarded.
 Composition happens once, before interpreted execution. Reconfiguring an already
 composed warning process rejects instead of mutating earlier declared process
 state. This assembly API must not retrofit a process into previously executed
-snapshots. The process still exposes only its modeled cwd/warning members:
-argv, env, execPath, chdir, signals, exit/lifecycle behavior and the rest of Node's
+snapshots. The default process exposes modeled cwd and warning members. Without an explicit declaration, env is unavailable.
+Arguments, execPath, chdir, signals, exit/lifecycle behavior and the rest of Node's
 process/EventEmitter API are neither invented nor read from the host.
 
 [Process specs](../test/node-process-environment.spec.ts) compare metadata,
@@ -66,6 +66,39 @@ Complete upstream process tests remain inactive:
 These complete cases are not reduced to the local fixtures or counted passing.
 
 The shared warning process now opts into typed partial-object boundaries, so
-reached absent APIs such as env/chdir preserve supported branch siblings. The
+reached absent APIs such as chdir preserve supported branch siblings. The
 cwd function itself retains its existing unmarked constructor/metadata guards;
 this does not implement those APIs or broaden the declared environment.
+
+## Declared process.env reads
+
+The optional version 1 CLI section `process` accepts exactly one member,
+`env`. Supply up to 256 case-sensitive POSIX names using the named value
+grammar, also excluding names on Object.prototype. Each entry accepts a string
+expression or literal JSON null for a known absent key. Null is only allowed
+as an entire entry. All syntactic and expanded expression limits apply.
+String literals reached through references and both alternatives must round
+trip through UTF-8 and contain no NUL. An open string overapproximates POSIX
+text and can include impossible values. The internal embedding API trusts its
+input maps. The CLI validates the JSON before assembly.
+
+The declared object belongs to the shared process. Named references retain
+their VM identity. Known absence is represented separately from the partial
+property table. Omission of the whole section retains the default process.
+An empty env object allows access to its identity but supplies no names.
+Undeclared reads, enumeration, writes and replacement stop the affected path.
+The current slice does not model mutation, startup interpretation of environment
+flags, Windows key folding, or OS updates. Reads use the ordinary property model.
+They do not add a separate host event for every read.
+
+[CLI scenarios](../test/cli-environment.spec.ts) compare unchanged tiny-invariant
+with pinned Node. [Additional controls](../test/cli-process-env-review.spec.ts)
+cover absent and empty values, isolation, correlated names and partial outcomes.
+Complete upstream candidates still need additional support.
+
+- [test-process-env.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env.js) exercises process spawning, mutation and own-key behavior.
+- [test-process-env-delete.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env-delete.js) exercises assignment, conversion of undefined and deletion.
+- [test-process-env-sideeffects.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env-sideeffects.js) requires the inspector and initial mutation.
+
+None of these complete Node tests is counted as passing. Test262 does not cover
+this host API.

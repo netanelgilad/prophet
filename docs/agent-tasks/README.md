@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P061 partial process environment
+
+[Task](P061-declared-process-env/task.md) and [review](P061-declared-process-env/review.md).
+Root implementation and independent Codex p061_review. Unchanged tiny-invariant
+runs under shared symbolic modes through the CLI. See [validation](P061-declared-process-env/evidence.json).
+
 ## P060 symbolic URL dispatch
 
 [Task](P060-symbolic-routes/task.md) and [review](P060-symbolic-routes/review.md).
@@ -14,11 +20,13 @@ recorded in [evidence](P060-symbolic-routes/evidence.json).
 
 ## P059 addition and custom-ignore dispatch
 
+[Published at cdf4848](P059-addition-assignment/publication.json).
+
 [Task](P059-addition-assignment/task.md) and [review](P059-addition-assignment/review.md).
 Codex inherited draft, root corrections and independent addition_final_review.
 Source and tests frozen at 6f61a67 on 53a1229. Both original HTML routes now
 complete. See [evidence](P059-addition-assignment/evidence.json) for local gates.
-Publication requires matching remote CI and master readback.
+Publication verified by remote readback after matching CI.
 
 ## RegExp constructor and custom sirv ignores — P058
 

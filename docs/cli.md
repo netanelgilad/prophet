@@ -67,7 +67,7 @@ and path/posix identities and reads the current cwd method when needed. The
 [legacy URL model](node-url.md) uses this same process warning environment;
 warnings schedule presentation through the same next-tick FIFO as HTTP startup.
 Their persistent states remain linked through host slots. This does not supply
-process.argv, process.env, chdir, full URL parsing, warning configuration or
+process.argv, ambient process variables, chdir, full URL parsing, warning configuration or
 complete host metadata. These reached gaps remain explicit.
 
 The [net model](node-net.md) retains pending IPv4 connection startup, deferred
@@ -164,7 +164,7 @@ diagnostic and no graph. The file is data, never executable configuration.
 }
 ```
 
-`version: 1` is required. `values`, `filesystem` and `http` are optional. Each
+`version: 1` is required. `values`, `process`, `filesystem` and `http` are optional. Each
 value expression is a Boolean or string literal, `{"symbolic":"boolean"}`,
 `{"symbolic":"string"}`, `{"ref":"name"}`, or a `select` with exactly
 `condition`, `then` and `else`. Conditions must be Boolean and both branches
@@ -173,6 +173,32 @@ must have the same kind. Numbers are not value expressions. Names match
 Forward references work; missing references, cycles, wrong types, duplicate JSON
 keys and unknown keys at every level reject. Every definition and both selection
 branches are validated, including unused values and branches behind constant guards.
+
+Use `process.env` for [declared reads](node-process.md#declared-processenv-reads).
+For example, this environment lets a dependency inspect two modes in one run.
+
+```json
+{
+  "version": 1,
+  "values": { "release": { "symbolic": "boolean" } },
+  "process": {
+    "env": {
+      "NODE_ENV": { "select": {
+        "condition": { "ref": "release" },
+        "then": "production",
+        "else": "development"
+      } },
+      "DEBUG": null,
+      "PREFIX": ""
+    }
+  }
+}
+```
+
+Here `DEBUG` reads as undefined and `PREFIX` as the empty string. A read of
+`process.env.PATH` stops that path because the declaration says nothing about
+it. The analyzer never copies its shell variables into the model. Values are
+visible in the output graph, so use synthetic inputs for sensitive variables.
 
 `filesystem` accepts only `descriptorAvailable` and
 `emptyPathBeforeOpenDescriptorCheck`, each a Boolean expression. Omission keeps
@@ -247,7 +273,7 @@ This is non-atomic capture, not a complete symlink-safe ancestor walk or protect
 against every concurrent mutation. The recorded path is resolved, not necessarily
 an ancestor-canonicalized real path.
 
-This authoring slice does not accept process environment/argv/cwd overrides,
+This authoring slice does not accept argv/cwd overrides,
 shell commands, arbitrary heap snapshots, bind profiles, file trees, request
 bodies, transport outcomes or event sequences longer than the explicit horizon.
 It does not load the output graph as a resumable snapshot. Unsupported future

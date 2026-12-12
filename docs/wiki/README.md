@@ -84,3 +84,4 @@ until review is recorded; a model-generated article is not independent evidence.
 - [RegExp constructor](regexp-constructor.md): call/brand/order, branch-local identity, validator compatibility and explicit admission (P058).
 - [Addition and captured references](addition-assignment.md) covers assignment timing, conditional conversion and the pinned eval discrepancy.
 - [Conditional URL dispatch](symbolic-routes.md) covers shared identity, comparison stops and path-specific streams.
+- [Declared process variables](declared-process-env.md) covers partial inputs, names, aliases and uncertainty.

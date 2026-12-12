@@ -1,4 +1,4 @@
-# Next work after P060
+# Next work after P061
 
 ## Current checkpoint
 
@@ -78,11 +78,12 @@ heap isolation. Concrete rounding and finite choices work; open symbolic roundin
 remains a typed stop after effects. Number.EPSILON and broader metadata remain gaps.
 
 P060 preserves both [sirv responses and open input paths](sirv-target.md#p060-one-symbolic-get).
-Next make process.env reads available to real CLI programs from explicit
-environment declarations. Use unchanged tiny-invariant and one symbolic flag
-to check development and production behavior against pinned Node. Distinguish
-absence, undeclared values and empty strings. Keep arbitrary URL search and
-other unresolved paths visible.
+P061 supplies [partial environment reads](node-process.md#declared-processenv-reads)
+through the CLI. Next combine a symbolic process flag with a real nested
+dependency and prove when a TCP operation reaches submission. Keep disabled,
+failed, pending and unfinished paths separate. Check caller identity at the
+synchronous call and socket continuity across the queue. Open URL search
+and general asynchronous attribution remain future work.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.
 The independent reasoning track remains symbolic sequence length changes and

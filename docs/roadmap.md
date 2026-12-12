@@ -894,3 +894,11 @@ through both a normal join and a partial result. Open strings reach indexOf.
 Next extend the declared environment to partial process.env reads through the
 CLI and compare a real dependency under two modes sharing one flag. A variable
 omitted from the declaration must never acquire the analyst's machine value.
+
+### P061 process.env through the CLI
+
+The [declared process model](node-process.md#declared-processenv-reads) preserves
+one production flag across a dependency's initialization and lazy callback.
+Next follow a declared mode into a nested dependency's deferred TCP attempt.
+Check source identity, initiating callers, submission, unfinished siblings
+and the absence of network calls on the disabled path. Use modeled transport.
