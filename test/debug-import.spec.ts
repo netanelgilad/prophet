@@ -7,18 +7,19 @@ import { tmpdir } from "os";
 import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { ESString } from "../src/string/String";
 import { TESBoolean } from "../src/types";
-import { resolveBoolean } from "../src/symbolic";
+import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
 
 let directory: string;
 beforeAll(assertPinnedNode);
 beforeEach(()=>{directory=realpathSync(mkdtempSync(join(tmpdir(),"prophet-debug-")));});
 afterEach(()=>removeSync(directory));
 
-function analyze(source:string,processInput:object={env:{}}) {
+function analyze(source:string,processInput:object={env:{}},values:object={}) {
   writeFileSync(join(directory,"entry.cjs"),source);
   const environment=join(directory,"env.json");
-  writeFileSync(environment,JSON.stringify({version:1,process:processInput}));
+  writeFileSync(environment,JSON.stringify({version:1,process:processInput,values}));
   return runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:0,environment},directory);
 }
 
@@ -172,4 +173,41 @@ test("the same debug import conditionally enables a namespace and changes its ho
     return [calls[3].call.operation,enabled];
   });
   expect(choices).toEqual(expect.arrayContaining([["process.env.set",true],["process.env.delete",false]]));
+});
+
+test("debug resolves wildcard inclusion and an exclusion before enabling a namespace",()=>{
+  installDebug();
+  const source=`
+    const log=require("debug");
+    module.exports=log.enabled("app:read") && !log.enabled("app:private") && !log.enabled("other");
+  `;
+  const env={DEBUG:"app:*, -app:private"};
+  expect(native(source,env)).toBe(true);
+  const result=analyze(source,{envComplete:true,env,stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("a symbolic namespace exclusion controls the result after wildcard expansion",()=>{
+  installDebug();
+  const source='module.exports=require("debug").enabled("app:private");';
+  const include="app:*", exclude="app:*, -app:private";
+  const result=analyze(source,{envComplete:true,stdout:"pipe",stderr:"pipe",
+    env:{DEBUG:{select:{condition:{ref:"include"},then:include,else:exclude}}}},
+    {include:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("include");
+  const answer=result.completion as TESBoolean;
+  expect(resolveBoolean(answer)).toBeUndefined();
+  // Both alternatives produce the same operation sequence with a symbolic argument.
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(1);
+  const write=paths[0].events.find(e=>e.kind==="call" && e.call.operation==="process.env.set")!;
+  for(const enabled of [true,false]) {
+    const name=enabled?include:exclude;
+    expect(native(source,{DEBUG:name})).toBe(enabled);
+    const knowledge=assume([],flag,enabled);
+    expect(resolveBoolean(strictEquality(write.call.args[1],ESString(name),knowledge),knowledge)).toBe(true);
+    expect(resolveBoolean(answer,knowledge)).toBe(enabled);
+  }
 });

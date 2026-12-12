@@ -233,9 +233,37 @@ export function readMember(object: Any, name: string, context: TExecutionContext
     current => readSelectedMember(object, name, current, lookup));
 }
 
+// StringGetOwnProperty exposes individual UTF-16 code units. A miss
+// still falls through to the current prototype. Traverse legacy chunks
+// only as far as needed to identify the requested unit.
+function stringUnit(text: TESString, index: number): TESString | undefined {
+  const pending = [text];
+  let remaining = 4096;
+  while (pending.length) {
+    const part = pending.pop()!;
+    if (--remaining < 0) throw new ExecutionBudgetError("String index exceeds 4096 segments");
+    if (typeof part.value === "string") {
+      if (index < part.value.length) return ESString(part.value[index]);
+      index -= part.value.length;
+    } else if (Array.isArray(part.value)) {
+      if (part.value.length + pending.length > remaining) {
+        throw new ExecutionBudgetError("String index exceeds 4096 segments");
+      }
+      for (let i = part.value.length - 1; i >= 0; --i) pending.push(part.value[i]);
+    } else {
+      throw new UnsupportedAnalysisError("Indexed string read crosses an unknown segment");
+    }
+  }
+  return undefined;
+}
+
 function readSelectedMember(object: Any, name: string, context: TExecutionContext,
   lookup?: ClassifiedMemberLookup): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
+  if (isESString(object) && isArrayIndex(name)) {
+    const unit = stringUnit(object, Number(name));
+    if (unit) return tuple(unit, context);
+  }
   if (isArrayIndex(name) && getSymbolicArrayShape(object, context)) {
     assertSymbolicIndexedLookup(object, name, context);
     if (symbolicIndexPresence(object, Number(name), context) !== false) {

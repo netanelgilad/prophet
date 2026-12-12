@@ -13,6 +13,20 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  "built-ins/String/15.5.5.5.2-3-6.js",
+  "built-ins/String/15.5.5.5.2-3-7.js",
+  "built-ins/String/15.5.5.5.2-7-2.js",
+  "built-ins/String/15.5.5.5.2-7-4.js",
+  "language/line-terminators/7.3-15.js",
+  "language/line-terminators/7.3-5.js",
+  "language/line-terminators/7.3-6.js",
+  // P082 Annex B String.prototype.substr on primitive strings.
+  "annexB/built-ins/String/prototype/substr/length-falsey.js",
+  "annexB/built-ins/String/prototype/substr/length-negative.js",
+  "annexB/built-ins/String/prototype/substr/length-positive.js",
+  "annexB/built-ins/String/prototype/substr/length-undef.js",
+  "annexB/built-ins/String/prototype/substr/start-negative.js",
+  "annexB/built-ins/String/prototype/substr/surrogate-pairs.js",
   // P082 complete String.prototype.replace cases.
   "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
   "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
