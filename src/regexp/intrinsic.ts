@@ -1,3 +1,4 @@
+import { executeAt, intrinsicExecLayout } from "./exec";
 import { Any, ESNumber, ThrownValue, Undefined, WithProperties } from "../types";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { ESString, TESString } from "../string/String";
@@ -29,19 +30,21 @@ function test(receiver: Any, args: Any[], context: TExecutionContext): BranchRes
           ? regexpBoundary("custom exec dispatch") : typeError(after)));
       // Guest writes/descriptor changes/RegExp.prototype exposure are guarded.
       // Also reject embedding-provided custom exec or exotic layouts rather than
-      // silently bypass RegExpExec's Get. The intrinsic exec remains private.
+      // silently bypass RegExpExec's Get.
       const prototype = value.prototype as WithProperties;
       if (!hasIntrinsicRegExpPrototype(value) || value.propertyAccess || !prototype || prototype.propertyAccess ||
           (value.unmodeledPropertyReads && value.unmodeledPropertyReads.includes("exec")) ||
           Object.prototype.hasOwnProperty.call(getProperties(value, afterString), "exec") ||
-          Object.prototype.hasOwnProperty.call(getProperties(prototype, afterString), "exec")) {
+          !intrinsicExecLayout(prototype, afterString)) {
         return regexpBoundary("custom exec dispatch or receiver layout");
       }
       return bindNormal(readMember(value, "lastIndex", afterString), (lastIndex, afterRead) =>
-        bindNormal(withoutRegExpPrimitive(lastIndex, afterRead, toNumber), (_number, afterIndex) => {
-          // ToLength's pure clamp is unobservable here: with neither g nor y,
-          // BuiltinExec replaces the local index with zero and never writes it.
-          if (value.regexpData.originalFlags !== "" && value.regexpData.originalFlags !== "i") return regexpBoundary("flags (including global/sticky state)");
+        bindNormal(withoutRegExpPrimitive(lastIndex, afterRead, toNumber), (number, afterIndex) => {
+          if (value.regexpData.originalFlags !== "" && value.regexpData.originalFlags !== "i") {
+            return withValue(string, afterIndex, (input, ready) =>
+              withValue(number, ready, (index, final) => executeAt(value, input, index, final, true)));
+          }
+          // With neither g nor y, ignore the converted index and avoid allocating captures.
           return withValue(string, afterIndex, (input, after) => {
             if (typeof (input as TESString).value !== "string") return regexpBoundary("open symbolic input strings");
             return [ESBoolean(matches(value.regexpData.originalSource, (input as TESString).value as string, value.regexpData.originalFlags === "i")), after];

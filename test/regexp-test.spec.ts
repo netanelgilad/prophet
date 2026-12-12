@@ -91,7 +91,7 @@ test("open numeric lastIndex is coerced but need not be concretized without g/y"
 });
 
 for (const expression of [
-  '/a/g.test("a")', '/a/y.test("a")', '/a/mi.test("a")', '/a/m.test("a")', '/a/s.test("a")', '/a/u.test("a")',
+  '/a/mi.test("a")', '/a/m.test("a")', '/a/s.test("a")', '/a/u.test("a")',
   '/(?=a)a/.test("a")', '/a|(?=b)/.test("a")', '/(a)\\1/.test("aa")', '/\\bword/.test("word")', '/\\cA/.test("a")', '/\\q/.test("q")',
   '/a/.test(open)', '/a/.test.call({exec() { return {}; }}, "a")',
   'r.exec = function() {}', 'r.test = function() {}'
@@ -175,13 +175,14 @@ test("deterministic matching matrix agrees with pinned Node", () => {
   }));
 });
 
-for (const flag of ["g", "y"]) test(`${flag} boundary occurs after both conversions without reset`, () => {
+for (const flag of ["g", "y"]) test(`${flag} failed match resets lastIndex after both conversions`, () => {
   const [completion, after] = evaluateCode(`const r = /a/${flag}; let order = "";
     const marker = {valueOf() { order = order + "i"; return 8; }}; r.lastIndex = marker;
-    const input = {toString() { order = order + "s"; return "a"; }}; r.test(input);`, nodeInitialExecutionContext);
-  expect(completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+    const input = {toString() { order = order + "s"; return "a"; }}; const matched=r.test(input);`, nodeInitialExecutionContext);
+  expect(completion).toBe(Undefined);
+  expect(after.value.scope.matched).toMatchObject({ value: false });
   expect(after.value.scope.order).toMatchObject({ value: "si" });
-  expect(getProperties(after.value.scope.r as WithProperties, after).lastIndex).toBe(after.value.scope.marker);
+  expect(getProperties(after.value.scope.r as WithProperties, after).lastIndex).toMatchObject({ value: 0 });
 });
 
 for (const field of ["input", "index"]) test(`custom primitive hook in ${field} remains a typed boundary`, () => {

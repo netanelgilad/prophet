@@ -1,3 +1,4 @@
+import { intrinsicExecLayout } from "../regexp/exec";
 import { Any, FunctionImplementation, isESNull, isESString, isUndefined, ThrownValue, Undefined, WithProperties, ESNumber } from "../types";
 import { ESString, TESString } from "./String";
 import { bindNormal } from "../evaluate";
@@ -138,7 +139,7 @@ function replaceRegExp(search: TESRegExp, text: string, replacement: Any, contex
     if (!hasIntrinsicRegExpPrototype(search) || search.propertyAccess || prototype.propertyAccess ||
         search.unmodeledPropertyReads || prototype.unmodeledPropertyReads || search.unmodeledPrototype ||
         Object.keys(getProperties(search, current)).some(key => key !== "lastIndex") ||
-        Object.keys(getProperties(prototype, current)).some(key => key !== "constructor" && key !== "test") ||
+        !intrinsicExecLayout(prototype, current) ||
         Object.prototype.hasOwnProperty.call(getProperties(getObjectPrototype(), current), "exec")) {
       throw new UnsupportedAnalysisError("String.replace custom exec dispatch or regexp layout is not yet supported");
     }

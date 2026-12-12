@@ -1,3 +1,4 @@
+import { intrinsicExecLayout } from "../regexp/exec";
 import { Any, FunctionImplementation, isESBoolean, isESNull, isESNumber, isESString, isUndefined, Undefined, WithProperties } from "../types";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TESString, ESString } from "./String";
@@ -17,7 +18,7 @@ function unsupported(detail: string): never {
   throw new UnsupportedAnalysisError("String.split does not yet support " + detail);
 }
 
-// Trusted intrinsic @@split, flags, species and exec are private. Only admit
+// Trusted intrinsic @@split, flags and species are private. Only admit
 // the original layout. Do not consult (or coerce) the caller's lastIndex.
 function checkSplitter(re: TESRegExp, context: TExecutionContext) {
   const proto = re.prototype as WithProperties;
@@ -28,7 +29,7 @@ function checkSplitter(re: TESRegExp, context: TExecutionContext) {
       proto.wellKnownSymbols.size !== 1 || !proto.wellKnownSymbols.has(matchSymbol) ||
       getProperties(ctor, context).prototype !== proto || getProperties(proto, context)["constructor"] !== ctor ||
       Object.keys(getProperties(re, context)).some(key => key !== "lastIndex") ||
-      Object.keys(getProperties(proto, context)).some(key => key !== "constructor" && key !== "test")) {
+      !intrinsicExecLayout(proto, context)) {
     return unsupported("custom RegExp dispatch or layout");
   }
   for (const flag of re.regexpData.originalFlags) {

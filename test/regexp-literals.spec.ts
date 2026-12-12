@@ -51,7 +51,7 @@ test("lastIndex writes retain aliases, symbolic correlation and earlier snapshot
 });
 
 for (const operation of [
-  'value.exec("a")', 'value.test("a")', 'value.source', 'value.flags', 'value.global',
+  'value.source', 'value.flags', 'value.global',
   'value.extra', 'value.extra = 1', 'value.source = "other"', 'String(value)',
   'Object.prototype.toString.call(value)', 'Object.prototype.hasOwnProperty.call(value, "lastIndex")',
   '({ ...value })', 'Object.keys(value)'
