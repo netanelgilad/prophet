@@ -876,3 +876,13 @@ single:true/index.html custom-ignore scenarios advance to string += at build.js1
 Their desired request completion remains open; P059 should add shared compound
 assignment and rerun the original domains. Neither an exact frontier assertion nor
 native reference output establishes completed symbolic request execution.
+
+### P059 shared addition and unchanged HTML fallback
+
+[Addition](wiki/addition-assignment.md) completes the original custom-ignore
+[request scenarios](sirv-target.md#p059-custom-ignore-and-html-fallback).
+Next deliver one parsed GET with a symbolic URL to the same server. Prove that
+the status, stream path, headers and body depend on the route. Also include
+an independent open-string mode and preserve any stopped paths and prior
+effects without inventing completed responses. Continue generic runtime work
+with policy and package approval deferred.

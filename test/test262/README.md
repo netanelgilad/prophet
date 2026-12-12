@@ -235,8 +235,7 @@ the same enumeration operation used by `Object.keys`.
 
 The complete positive `language/expressions/call/spread-obj-null.js`,
 `spread-obj-undefined.js`, `spread-obj-mult-spread.js`, and
-`spread-obj-overrides-prev-properties.js` still require `+=` compound assignment
-in their call-count checks. That source is not rewritten to simpler assignment.
+`spread-obj-overrides-prev-properties.js` now pass with the original `+=` call-count checks (P059).
 Descriptor/getter cases additionally need accessors, `Object.defineProperty`,
 and the property-helper harness; symbol cases need Symbols and symbol keys.
 Array-wrapper variants need `Function.prototype.apply`. None of these complete
@@ -511,3 +510,10 @@ residual files remain blocked, with exact raw runner failures recorded in
 [the task inventory](../../docs/agent-tasks/P058-regexp-constructor/upstream-candidates.json).
 The46 historical skipped files remain unchanged; constructor evidence is not
 full grammar, matcher, public-symbol/getter/descriptor or Test262 coverage.
+
+P059 adds 26 complete files, 48 variants, including six call and six constructor
+spread cases. The [addition survey](../../docs/agent-tasks/P059-addition-assignment/upstream-candidates.json)
+retains results for all 37 direct compound files containing += and six addition
+files. Two passing files were already active. The [manifest](../../docs/agent-tasks/P059-addition-assignment/test262-inventory.json)
+now covers 607 files and 1,201 variants, including 45 parse files with 87 variants.
+The eval shadowing exception to pinned Node parity is [documented](../../docs/wiki/addition-assignment.md).

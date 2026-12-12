@@ -1,4 +1,4 @@
-# Next work after P058
+# Next work after P059
 
 ## Current checkpoint
 
@@ -77,18 +77,12 @@ constructibility. The CLI now consumes the same partial Math model with independ
 heap isolation. Concrete rounding and finite choices work; open symbolic rounding
 remains a typed stop after effects. Number.EPSILON and broader metadata remain gaps.
 
-P058 adds bounded RegExp construction and independent syntax validation, with
-explicit parser/resource/compatibility boundaries. The original unchanged
-single:true/index.html custom-ignore request target is still OPEN: construction
-now succeeds, then sirv build.js107 reaches string `ctype += ';charset=utf-8'`.
-Keep the desired /PRIVATE404 and /public fallback200 scenarios and their domains;
-P059 should implement shared compound assignment and complete those same tests.
-See [constructor boundaries](regexp-constructor.md) and the task evidence.
-
-Shared compound assignment must evaluate a reference once, read its old value
-before RHS effects, perform correct primitive/string/numeric dispatch and write
-through the original reference. Scope complete Test262 files and boundary/effect/
-symbolic controls before implementation; do not recognize the sirv expression.
+P058 and P059 complete both original HTML custom-ignore requests and conditional
+pattern setup. Next exercise a single symbolic GET on the same server. Compare
+the finite /PRIVATE and /public alternatives to pinned Node and repeat with an
+independent open input mode. Inspect per-path stream effects, response completion
+and unfinished alternatives. The open input may overlap either concrete URL.
+Keep the [addition boundaries](wiki/addition-assignment.md) visible.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.
 The independent reasoning track remains symbolic sequence length changes and

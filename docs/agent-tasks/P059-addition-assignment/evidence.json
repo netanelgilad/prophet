@@ -1,0 +1,119 @@
+{
+  "implementation": "6f61a6787c6ae733889b2297aaec075bc4c3ac49",
+  "base": "53a1229970dfd3bc5f8ec501062d6c9bf5ebdad6",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/ASTResolvers.ts": "4420473fb0e8b4c523cd3bc9e534efb09d4e3b37c2474eef7677f3e51548f266",
+    "src/Object/symbol-protocol.ts": "1fd75595686ee18c3002846e7e4f6ea5233c03d8bbab07adff3ce15a90817ac7",
+    "src/conversion/toNumber.ts": "a0944947aa42dd7b69ab6626fb6c0508371c9555f7b2c2bc25d1cb52dad54d67",
+    "src/operators.ts": "f2e780381d428e5ad4effb94161d0e48f5e64858390dc4669030a4f07a78746f",
+    "src/operators/addition.ts": "a98ffea51dee7e4dde881764274421fbe211158b0828b5d63f5a93a0d1389810",
+    "src/regexp/protocol.ts": "e9dbaef770b77bc8493ba06329edfdfcc6cc0a23c425d362d7019aabaab13e49",
+    "test/addition-assignment-review.spec.ts": "2ff9fd05850f52d6484b8ba55d08576540e995e78ad1eb7a9b91d1896a67b0a0",
+    "test/addition-assignment.spec.ts": "e90f88fe50368e5ad07993a423e0786c60db99aa6ab58f8e967ddd821937c5a1",
+    "test/control-flow.spec.ts": "8f0b77240919a3eb08db6d1075b77b75747dc770025ed4a9d53d0775c06200aa",
+    "test/intrinsic-construction.spec.ts": "73fe6f515fcbf15a7590f7f4abf182f9bab9db844ad733b0e20411e7f3cc3cff",
+    "test/sirv-custom-ignore.spec.ts": "f69ff106cd41b8ba76b9eb13cf60e64c9cc8f09e57786ee0d1d5c0df333cf376",
+    "test/test262.spec.ts": "b8d3c287bfdad5b7ab821e02a4ff2eae617d71ee548339ba5d5cc15da5c4c25b"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p059/frozen-full.log",
+      "sha256": "783e2656cc2f6926230f500fc6e565e86f0c399de0b71a466bc67e218e38cc16"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p059/frozen-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 960,
+      "sha256": "fb446ae15fa27041dbad6ce91b93a779c913e5a8f2a18c274911b99bd5e5366f",
+      "log": "/tmp/prophet-p059/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "409699ef8856e5e3328595f3dda9a283505a4fe061077cbfbf9abe2e0c3ca857",
+      "log": "/tmp/prophet-p059/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "56ebaa840304dc5971e4b676b16177cbc515853edb0f1e5679f56ad34c2e570a",
+      "log": "/tmp/prophet-p059/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 3531,
+      "sha256": "0ec39dd22ee5dca211d8d2bd7e2388fd30cc3b3792470b3dca4a690d90d5c1c4",
+      "log": "/tmp/prophet-p059/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 249 passed, 249 total",
+    "Tests:       46 skipped, 7183 passed, 7229 total",
+    "Time:        322.307s"
+  ]
+}

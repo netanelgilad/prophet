@@ -1,0 +1,372 @@
+[
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-19-s.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-19-s.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-26-s.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-37-s.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-4-s.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-4-s.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-48-s.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.1.js",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.1.js",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.2.js",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.2.js",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.3.js",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.3.js",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.4.js",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.4.js",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.1.js",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.1.js",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.2.js",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.2.js",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.3.js",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.3.js",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.4.js",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.4.js",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.5.js",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.5.js",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.6.js",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.6.js",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.7.js",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.7.js",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.8.js",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.8.js",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.9.js",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.9.js",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T5.js",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T5.js",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T1.js",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T1.js",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T2.js",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T2.js",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T3.js",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T3.js",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-arguments-strict.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-eval-strict.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-non-simple.js",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 negative: parse/ReferenceError"
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-whitespace.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-whitespace.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/S11.6.1_A2.4_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/addition/order-of-evaluation.js",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/addition/order-of-evaluation.js",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  }
+]

@@ -191,3 +191,15 @@ conditional valid/error program reaches the legacy compound-assignment frontier;
 joined completion remains OPEN rather than established by separate witnesses. P059 compound assignment
 is the shared prerequisite. Broader matcher, parser and stream/transport boundaries
 remain as described in [RegExp construction](regexp-constructor.md).
+
+## P059 custom ignore and HTML fallback
+
+The original single:true fixture now executes the charset addition in build.js.
+The [compatibility spec](../test/sirv-custom-ignore.spec.ts) checks the unchanged
+factory, registration, listen, request and completion against pinned Node.
+GET /PRIVATE matches the case-insensitive ignore and returns 404 with no file
+stream. GET /public returns 200, reads /app/site/index.html and sends nine bytes
+with the HTML charset and content length. The test also inspects the cached file entry. The pattern choice also retains valid
+setup and malformed SyntaxError under their respective conditions. The two URL
+checks use separate deliveries with explicit successful I/O. Combining them
+and retaining an unfinished open URL branch is the next experiment.

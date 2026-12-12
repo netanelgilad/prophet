@@ -2501,3 +2501,33 @@ TEST-001: retain complete upstream candidate activation/frontier inventory and46
 historical skipped files, plus full four-scan reconciliation in task evidence.
 Independent validator comparison/table/resource evidence is scoped, not a claim
 of full grammar or Node/Test262 conformance. All broad gap IDs remain open.
+
+## P059 reconciliation — addition and captured references
+
+LANG-001/LANG-003 now admit shared binary addition and identifier/member +=
+(0a9ec57, 0343488). Other compound and logical assignments, plain assignment
+timing, general key conversion, descriptor failures and legacy write paths
+remain separate. The direct eval shadowing case in S11.13.2_A6.4_T1 follows
+ECMAScript and diverges from pinned Node as recorded in the
+[review](wiki/addition-assignment.md). Native agreement cannot be assumed there.
+
+OBJ-001/LANG-009 cover typed lookup stops on partial, invalid or cyclic models,
+and budget exhaustion beyond 256 objects per classified traversal. Only reached
+lookups are charged. Addition opts in for concrete member reads and ordinary
+conversion. The shared symbol traversal retains RegExp behavior. Other legacy
+reads and symbolic index paths do not gain general prototype support. Custom
+primitive hooks, Date default conversion, array/function and wrapper coercion,
+BigInt and wider Symbol semantics remain outside this domain.
+
+LANG-006/SYM-004/STRING-001 retain finite branch and string allocation limits,
+dense index restrictions and incomplete solver correlations. Saving a result
+can preserve identity where recomputing the same arithmetic stays unknown.
+No general termination or total allocation bound follows from traversal limits.
+
+TARGET-002 now covers the original two custom-ignore requests and conditional
+setup in test/sirv-custom-ignore.spec.ts under the same successful bind, read,
+stream delivery and response completion assumptions. Arbitrary URLs and
+transport failures remain open. No new host capabilities or scheduler defaults.
+The [inventory](agent-tasks/P059-addition-assignment/test262-inventory.json)
+preserves all 46 historical skips. Candidate failures, including metadata,
+are retained separately. No backlog ID closes.

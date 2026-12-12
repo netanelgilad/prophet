@@ -1,0 +1,239 @@
+{
+  "scope": "Read-only += candidate inventory, substring selection includes all direct .js files containing +=; no upstream execution/activation claim",
+  "directCompoundFiles": 408,
+  "relevantFiles": 37,
+  "remainingOtherCompoundFiles": 371,
+  "records": [
+    {
+      "file": "language/expressions/compound-assignment/11.13.2-19-s.js",
+      "sha256": "50d9dd666fab10f620eae91d814921d7c2b03d3343fbbb203b9892e517ed9cb1",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/11.13.2-26-s.js",
+      "sha256": "2d48f2b21e3c8557645cdaf8788b47e798679e7f2ecef736431a49da6c2f79be",
+      "classification": "Residual: descriptors/accessors/nonextensibility",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/11.13.2-37-s.js",
+      "sha256": "2b90ce31e2fc8190f9095b1e86114729f907495a322a7c8d94f6813436aef129",
+      "classification": "Residual: descriptors/accessors/nonextensibility",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/11.13.2-4-s.js",
+      "sha256": "0fa130b05397cbc4f6ed3cdba9d0d9c57bef70e874d1b3ecfacfe0a0f33cac49",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/11.13.2-48-s.js",
+      "sha256": "5eb505f03ae054a340931413a22e85ebe039165fa765720f164ab3d29d95f1f3",
+      "classification": "Residual: descriptors/accessors/nonextensibility",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+      "sha256": "aa5d6391d9204b5198cd1e597b4a8301fb2f011826af7f18ee34f1c1914978e0",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+      "sha256": "00cff40c9ead55b39a863632a0a534f2803288fbaa4db0883acf0ab0bedfb35a",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+      "sha256": "a832dd096ae870169ffd6cf4204249c108dd502d9d283a781ffb8075a6e85636",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+      "sha256": "74de188a25aecd5e4f1f1bc25726084fead518f488516a2a1b1d8388261045e1",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+      "sha256": "367a0626b0823ab225e40b7de7f1f262e8047dbac3b67fc21a5cf55b167d833a",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.1.js",
+      "sha256": "8e7ef16e139ce0dff13777a0f395ea7b7230e112f02fce41a9cd70d194b60252",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.2.js",
+      "sha256": "2282be4209e401e2ee99ab064dede094ad395f28095bc8d1b217de6d460e14db",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.3.js",
+      "sha256": "dcbc69ab0cb0cd64e8288187a610440ba3b2ef78bb55c462d6c8c7004e847dcb",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.4.js",
+      "sha256": "40634ddd0b91799f1b0a47334c4c9b79a57aacd7077d7fe1bd753c9af50eb1d1",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.1.js",
+      "sha256": "c0e5452ef69d7814f37d1874b74090e45f01a6e52c17a178b0d934001b771ec6",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.2.js",
+      "sha256": "e2311e829de9c2a4e35cf74cccc0bf0290ccb74135f0625a00474097f6ad7549",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.3.js",
+      "sha256": "29e3d25e9d8847eb228c04a8188d8489f48a703f72cfa60dcc8bc2bf90e33c58",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.4.js",
+      "sha256": "c7cb29f816ef5b9db5781f17ebea96e9934c781fa0f4153a32ee4391dd088394",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.5.js",
+      "sha256": "27aa2a61720dfa3661d083a31e9d6b72c40d48cd473ff2abfe8088d55104baa6",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.6.js",
+      "sha256": "4abaf4b8d79a9e365e8913c9140fa0be434014a8520ba3ca9ee92f5ff52cbe9d",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.7.js",
+      "sha256": "2e49791857a784bb88c9a2751546d6ded546218ccbcf73d97c52e2efe0e2b999",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.8.js",
+      "sha256": "9dc6c7634ceb3b821be2a50700a5514a4628417892232726b55034fe8c16ff5f",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.9.js",
+      "sha256": "111528536e4fc24bf1e18cddac5458dc19c47379baef7fd943dfb5f75a32615e",
+      "classification": "Residual: wrapper construction and/or global isNaN",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T1.js",
+      "sha256": "dcfb04e8f7c3d90959163d783e185806dcef24eb8aef0672e8119c55a8991db2",
+      "classification": "Residual: with/accessors/delete/defineProperty",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T2.js",
+      "sha256": "96cff1d3132904bb60ea79c70e1bfce209b6beb661bf24a391b3094c4969a6ee",
+      "classification": "Residual: with/accessors/delete/defineProperty",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T3.js",
+      "sha256": "e81dec213e7f2d1503054148418cfe924311eaedd0c763e717b472e05b38b124",
+      "classification": "Residual: with/accessors/delete/defineProperty",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T4.js",
+      "sha256": "39796f7d6475aca998c62cd9819c7d2a167c2019c22fb126b04b9c81eadb8c7b",
+      "classification": "Residual: with/accessors/delete/defineProperty",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T5.js",
+      "sha256": "6caa84ebd3bae6f1783da390d30b3bc6833d5c473939f5c451657b0e54772d7f",
+      "classification": "Residual: with/accessors/delete/defineProperty",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+      "sha256": "37fc2b731a23e2ab0bcaf86e1557fe88dda07a8503955e901a3a9ca587ae3ab7",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T1.js",
+      "sha256": "add38662d85a587f167345052fc1c536856dff854e4d6aa1afda8a5494ed6b2f",
+      "classification": "Residual: nullish guest errors and/or ToPropertyKey",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T2.js",
+      "sha256": "7ac3f4b18e6ffaba0c07e903f73188cecec6c08171ec72fc6170c1e0b1206ec2",
+      "classification": "Residual: nullish guest errors and/or ToPropertyKey",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T3.js",
+      "sha256": "dd05d306e9cacd9a7d60ddb512fd62057dfdf8b1915bbd06dc6b5f5af7b13081",
+      "classification": "Residual: nullish guest errors and/or ToPropertyKey",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+      "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+      "classification": "Residual: nullish guest errors and/or ToPropertyKey",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/add-arguments-strict.js",
+      "sha256": "ce2bc914b50a972c29f3edad8911fa79a9de61e103362ba2eeb6ff5e5a29f4d6",
+      "classification": "Parse-negative candidate; verify parser/runner error semantics",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/add-eval-strict.js",
+      "sha256": "353ae8da25bb73ae999e6ffc814287251060e42e20bde076a225427f03c94f9c",
+      "classification": "Parse-negative candidate; verify parser/runner error semantics",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/add-non-simple.js",
+      "sha256": "ad933dcc4ad6b41d266aef3eae64cab4bb9c59178b9453be90137fc04e440007",
+      "classification": "Parse-negative candidate; verify parser/runner error semantics",
+      "executed": false
+    },
+    {
+      "file": "language/expressions/compound-assignment/add-whitespace.js",
+      "sha256": "073f91b9b48543010ceecabd4d809869b950e23665a790339d2d113628e62e6b",
+      "classification": "Whole-file execution candidate, not yet tested",
+      "executed": false
+    }
+  ],
+  "additionalCandidates": [
+    "language/expressions/addition/S11.6.1_A2.2_T1.js",
+    "language/expressions/addition/S11.6.1_A2.4_T3.js",
+    "language/expressions/addition/S11.6.1_A2.4_T4.js"
+  ],
+  "existingRegressions": [
+    "language/expressions/addition/S11.6.1_A2.4_T1.js",
+    "language/expressions/addition/S11.6.1_A2.4_T2.js"
+  ]
+}

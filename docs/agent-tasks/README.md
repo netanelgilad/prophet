@@ -5,9 +5,17 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P059 addition and custom-ignore dispatch
+
+[Task](P059-addition-assignment/task.md) and [review](P059-addition-assignment/review.md).
+Codex inherited draft, root corrections and independent addition_final_review.
+Source and tests frozen at 6f61a67 on 53a1229. Both original HTML routes now
+complete. See [evidence](P059-addition-assignment/evidence.json) for local gates.
+Publication requires matching remote CI and master readback.
+
 ## RegExp constructor and custom sirv ignores — P058
 
-[P058](P058-regexp-constructor/task.md) has frozen sourcebacf7ad and independent acceptance (25 suites/1895 tests/types,47 hashes unchanged). Corrected source85a7a76 passed247 suites/7020 tests/types,46 historical skips unchanged. Exact-head CI/publication pending. Exact regexpp4.12.2 is pinned and installed without build
+[P058](P058-regexp-constructor/task.md) has frozen sourcebacf7ad and independent acceptance (25 suites/1895 tests/types,47 hashes unchanged). Corrected source85a7a76 passed247 suites/7020 tests/types,46 historical skips unchanged. [Published at 53a1229](P058-regexp-constructor/publication.json). Exact regexpp4.12.2 is pinned and installed without build
 scripts in an isolated worktree; source/license hashes are retained. Constructor ordering and syntax versus matching boundaries pass focused controls.
 Original HTML custom-ignore dispatch remains OPEN at build.js107 +=, with the
 same inputs and desired-completion red retained for P059. P057 is published.

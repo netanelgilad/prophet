@@ -82,3 +82,4 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Math.round soundness](math-round.md): Number representation, unknown-input stops, signed zero/ties, builtin construction and shared CLI Math (P057).
 
 - [RegExp constructor](regexp-constructor.md): call/brand/order, branch-local identity, validator compatibility and explicit admission (P058).
+- [Addition and captured references](addition-assignment.md) covers assignment timing, conditional conversion and the pinned eval discrepancy.
