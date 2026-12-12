@@ -32,3 +32,8 @@ Delete evaluates its base and computed key without reading the target
 property. A second DEBUG read in debug.save was a VM artifact. The
 [computed reference control](../../test/cli-env-keys.spec.ts) distinguishes
 a legitimate key lookup from accidental GetValue on the target.
+
+When an ordinary configurable own property is removed, drop its
+attributes and key position on that branch. Subsequent lookup can reveal
+an inherited property. Creation after removal appends a new string key.
+A nonconfigurable own property instead returns false or throws in strict code.

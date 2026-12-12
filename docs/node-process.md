@@ -102,8 +102,13 @@ Spread also reads each selected value. A partial enumeration records an
 attempt only. Conditional presence permits 16 nested choices and 128
 splits per enumeration. Reaching the budget leaves unfinished branches
 beside completed ones. The CLI limit remains 256 declared variables.
-Writes and replacement stop the affected path.
-The current slice does not model mutation, startup interpretation of environment
+Deletion through an alias uses process.env.delete with one key argument.
+The POSIX model assumes successful removal for supported variable names
+in a complete environment. Removing a missing variable returns true.
+The return heap reflects removal. The attempt heap retains the old value.
+Partial or unsupported keys stop after the attempt. Assignment and
+replacement still stop the affected path. The current slice does not
+model operating-system mutation, startup interpretation of environment
 flags, Windows key folding, or OS updates. Reads use the ordinary property model.
 The host records `process.env.get` for concrete member reads and
 `process.env.has` for presence checks through `in`. The receiver and target

@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P078 member deletion
+
+[Task](P078-delete/task.md), [review](P078-delete/review.md) and
+[validation](P078-delete/evidence.json). Codex p075_reduce and root
+implemented the operation. Codex p074_filter independently verified it.
+
 ## P077 parseInt coercions
 
 [Task](P077-parse-int/task.md), [review](P077-parse-int/review.md) and
@@ -18,6 +24,8 @@ implemented the change and p075_review independently verified it.
 the model. Codex p074_review found the constructor issue and checked the fix.
 
 ## P075 reduction
+
+[Published at b73d03e](P075-reduce/publication.json).
 
 [Task](P075-reduce/task.md), [review](P075-reduce/review.md) and
 [validation](P075-reduce/evidence.json). Codex p075_reduce implemented

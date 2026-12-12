@@ -1,0 +1,84 @@
+{
+  "task": "P078 ordinary object member delete",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p078-delete/prophet",
+  "base": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "worker": "Codex p075_reduce",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/operators/delete.ts": "38219f83f5cb477ca2d84da017d578a34f9437c0b4c38ccddde1a6feb6b9cf20",
+    "src/execution-context/Heap.ts": "bda6c227682c47447b9a4df15a763c1061eb0e0007496e68ee3af0d2bcd79236",
+    "test/delete.spec.ts": "79867d98c9b3f1a6053e42295743330d6d16704bac54aca669511ed94dc3bf51",
+    "test/test262.spec.ts": "57b6f903bcd0b6d13bdc95d7d897b04c8b97b4903a1d5e5c3c3e0e6fe677f4c1"
+  },
+  "rootChangesAtTargetStart": {
+    "src/ASTResolvers.ts": "b41aec40925919c2b325d42b7786905dd10b2c156a2a538e0209b63b6397849a",
+    "src/effects/index.ts": "12eedad11977a76fda5c780af1c906355442d0513608ef993d7238ccff704a14",
+    "src/node/process.ts": "972aa556a19824ed4d45d6959014eebb1a3797ab887205c8892db73f08cd55c6"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/delete.spec.ts test/delete-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "a9dc2271a857879815dc4d1ad57ed3d7409639061275acb119e32001a0b80f4b"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/delete.spec.ts test/delete-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "1bbf5e4c2b6ff16b1a68dd182e3be10b1c73e98fc08e9471b406d51ec46f79c7"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/delete.spec.ts ",
+      "exit": 1,
+      "logSHA256": "498c5b5a273fd319d06c59d2e36b9033f7011b7a67cac8eb6442e3c5d3144e07"
+    },
+    "second": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/delete.spec.ts test/delete-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "a9451bc085d7ee44f7dbcda05a30293c291ffc8a4c181d4eed8c856731610b81"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/delete.spec.ts test/test262.spec.ts test/define-property.spec.ts test/cli-env-keys.spec.ts test/debug-import.spec.ts",
+      "exit": 0,
+      "logSHA256": "1287fa9cb874783a069acd8c83914fc419d348c55c311df211387ee176a85755"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "Archive SHA512 matched yarn.lock and raw candidate SHA256 matched all archive files. All variants passing required per file.",
+    "surveySHA256": "e5591457f7bf9edbe4e3fdcebb0995c2cde6012f3dd39d895bda8b045cefc17b",
+    "red": {
+      "files": 60,
+      "variants": 85,
+      "passingFiles": 3,
+      "passingVariants": 4,
+      "completeVariants": 4,
+      "sha256": "6ecf8208d8c4a986f5a158cd66af1a981665e125bd3e3b5ba3e126c13d960d97"
+    },
+    "final": {
+      "files": 60,
+      "variants": 85,
+      "passingFiles": 17,
+      "passingVariants": 27,
+      "completeVariants": 27,
+      "sha256": "88c34caae98ec93182299180e48f4c104fe447e22ba37769727e95db187102ae"
+    }
+  },
+  "summary": "Before implementation 11 failures out of 11 local specs. First 11 passed after implementation, expanded specs caught deferred intrinsic absence. All 14 final local specs passing after guard, 7 native Node comparisons. 5 suites 2848 passed, 46 existing skips. git diff --check passed on tracked worker files. Full suite delegated to root.",
+  "guards": [
+    "Only complete ordinary enumerable-data object targets. No primitive boxing, arrays, functions, unknown properties, unmodeled reads/writes/own inspection/prototype, exotic property access, host or symbol slots.",
+    "Deferred intrinsic absent own name requires modeled absence.",
+    "Direct storage removal requires proven configurable if descriptor exists. Member deletion handles strict TypeError versus sloppy false."
+  ],
+  "scope": "Member deletion only. Root owns AST and host deletion wiring. No identifier or non-reference operand execution support. Strict parse negatives included in complete files."
+}

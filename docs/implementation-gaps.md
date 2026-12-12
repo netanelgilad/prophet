@@ -2790,3 +2790,15 @@ evaluation, including a [survey case](agent-tasks/P077-parse-int/candidates.json
 comparing a parsed hexadecimal value to a decimal literal. TEST-001/004
 retain 15 unselected files and [46 historical skips](agent-tasks/P077-parse-int/test262-inventory.json).
 PROCESS-001 retains mutation and partial environments. No stable gap closes.
+
+## P078 reconciliation — member delete
+
+LANG-001/009 and ARRAY-001 retain identifier and non-reference deletion,
+arrays, primitive boxing, exotic and partial targets, unknown keys and
+unmodeled symbol protocols. PROCESS-001/HOST-002 retain incomplete inputs,
+ordinary POSIX name restrictions, assignment, OS errors, special variable
+side effects and the assumption of successful modeled removal.
+TEST-001/004 retain 43 unselected [cases](agent-tasks/P078-delete/candidates.json)
+and [46 historical skips](agent-tasks/P078-delete/test262-inventory.json).
+Complete Node environment candidates still need process and conversion
+support. No stable gap closes.

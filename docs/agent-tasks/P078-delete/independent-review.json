@@ -1,0 +1,85 @@
+{
+  "reviewer": "Codex p074_filter",
+  "base": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "verified": "5cff1fbdd3aa661457462a85a44b4f4733aa4e24",
+  "head": "5cff1fbdd3aa661457462a85a44b4f4733aa4e24",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p078-delete/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "b41aec40925919c2b325d42b7786905dd10b2c156a2a538e0209b63b6397849a",
+    "src/effects/index.ts": "12eedad11977a76fda5c780af1c906355442d0513608ef993d7238ccff704a14",
+    "src/execution-context/Heap.ts": "bda6c227682c47447b9a4df15a763c1061eb0e0007496e68ee3af0d2bcd79236",
+    "src/node/process.ts": "972aa556a19824ed4d45d6959014eebb1a3797ab887205c8892db73f08cd55c6",
+    "src/operators/delete.ts": "38219f83f5cb477ca2d84da017d578a34f9437c0b4c38ccddde1a6feb6b9cf20",
+    "test/cli-env-keys.spec.ts": "238da313b002ff91a318460190bd5c9ffc9d60dfd77e7b56fa69f5fa02862f2e",
+    "test/debug-import.spec.ts": "d53805d6cdbda0cb511a44f888141eb10b83741ddf129602befae22dcd132696",
+    "test/delete.spec.ts": "79867d98c9b3f1a6053e42295743330d6d16704bac54aca669511ed94dc3bf51",
+    "test/test262.spec.ts": "57b6f903bcd0b6d13bdc95d7d897b04c8b97b4903a1d5e5c3c3e0e6fe677f4c1"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "b41aec40925919c2b325d42b7786905dd10b2c156a2a538e0209b63b6397849a",
+    "src/effects/index.ts": "12eedad11977a76fda5c780af1c906355442d0513608ef993d7238ccff704a14",
+    "src/execution-context/Heap.ts": "bda6c227682c47447b9a4df15a763c1061eb0e0007496e68ee3af0d2bcd79236",
+    "src/node/process.ts": "972aa556a19824ed4d45d6959014eebb1a3797ab887205c8892db73f08cd55c6",
+    "src/operators/delete.ts": "38219f83f5cb477ca2d84da017d578a34f9437c0b4c38ccddde1a6feb6b9cf20",
+    "test/cli-env-keys.spec.ts": "238da313b002ff91a318460190bd5c9ffc9d60dfd77e7b56fa69f5fa02862f2e",
+    "test/debug-import.spec.ts": "d53805d6cdbda0cb511a44f888141eb10b83741ddf129602befae22dcd132696",
+    "test/delete.spec.ts": "79867d98c9b3f1a6053e42295743330d6d16704bac54aca669511ed94dc3bf51",
+    "test/test262.spec.ts": "57b6f903bcd0b6d13bdc95d7d897b04c8b97b4903a1d5e5c3c3e0e6fe677f4c1"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "count": 60,
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4"
+    }
+  },
+  "commands": [
+    "git diff --name-only fcc7447 5cff1fb |xargs shasum -a 256 >/tmp/prophet-p078/rev-before",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-delete-survey.spec.ts test/delete.spec.ts test/cli-env-keys.spec.ts test/debug-import.spec.ts test/test262.spec.ts test/cli-process-env-review.spec.ts test/host-effects.spec.ts test/node-process-environment.spec.ts >/tmp/prophet-p078/review-target.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >/tmp/prophet-p078/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-delete-extra.spec.ts >/tmp/prophet-p078/review-extra.log 2>&1",
+    "python3 /tmp/prophet-p078/review-archives.py",
+    "git diff --check fcc7447 5cff1fb",
+    "git diff --name-only fcc7447 5cff1fb |xargs shasum -a 256 >/tmp/prophet-p078/rev-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p078/review-archives.py": "263f9cd42c5405d3ac7d3261907d87d3be32c356894273d9b0bc10d69e7e210c",
+    "/tmp/prophet-p078/review-candidates.json": "88c34caae98ec93182299180e48f4c104fe447e22ba37769727e95db187102ae",
+    "/tmp/prophet-p078/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p078/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p078/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p078/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p078/review-survey.txt": "877b3c7113db67e848adad692e35ccc9d988b6db12c60d5fce25066e362a1c6d",
+    "/tmp/prophet-p078/review-extra.txt": "a827402adc1c60a2bea61b15c6095fda02a9f89ad7bb4f00c47527ba62ef392c",
+    "/tmp/prophet-p078/review-target.log": "e9f1dd059cbd57fd9874dfaa29b0c839e677ca82ad8d2cf9e72ce19dc02249f1",
+    "/tmp/prophet-p078/review-extra.log": "2aa3d139975b5c5f520a0d310fc740f2d483fa329407650ad77a11aaba365b6c"
+  },
+  "temporarySpecs": "Temporary untracked test/review-delete-{survey,extra}.spec.ts retained in /tmp/prophet-p078/review-{survey,extra}.txt respectively. Survey reran original enumeration writing an independent output. Extra controls authored independently.",
+  "results": "Typecheck passed. 8 suites including survey passed with 2870 passed and 46 skipped. 8 independent extra checks passed. Locked archives validated against yarn.lock SHA512, installed files against archive SHA256 for all 60 delete, 17 debug and 4 nested ms files. All 85 survey records reproduced byte for byte and all 17 complete passing files, 27 variants, activated.",
+  "probes": [
+    "Replace base binding during key evaluation",
+    "toString object result followed by valueOf numeric key",
+    "Key throw before null base TypeError",
+    "Throwing base prevents key effects",
+    "Conditional base and sibling isolation",
+    "Conditional absent vs fixed data property",
+    "Conditional insertion order after recreation",
+    "Complementary optional and always-present process.env targets chosen via conditional key, comparing both projections and ordered effects against pinned Node"
+  ],
+  "review": "No blocker identified. Reviewed all nine changed files, own data configurability, strict exception vs sloppy false, computed reference order, immutable heap removal, conditional projections and attempt-only host stops. Unchanged debug import with complete empty env and pipes reaches process.env.delete(DEBUG), returns true then stops at String.split non-string. All nine before and after hashes match the frozen commit.",
+  "limitations": [
+    "Focused validation, 43 inactive delete files. Nonmember deletion, unsupported receivers, open keys, and custom symbol protocols remain outside the modeled subset.",
+    "Host deletion requires a complete environment and supported names. Partial environments stop with a retained attempt. Live environment mutation is not performed.",
+    "debug import remains incomplete."
+  ]
+}

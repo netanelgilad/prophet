@@ -996,3 +996,9 @@ parseInt coercion. A partial declaration remains a required control.
 The [debug import](debug-target.md) now reaches a delete reference after
 coercing an absent DEBUG_FD. Preserve member-reference order, conditional
 presence and the exact effect prefix when modeling removal.
+
+### P078 member delete
+
+The [debug import](debug-target.md) now reaches regexp splitting with
+the preceding removal visible. Preserve conditional names and insertion
+order when adding assignments. Validate both against isolated Node launches.

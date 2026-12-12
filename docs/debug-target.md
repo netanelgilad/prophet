@@ -15,7 +15,8 @@ does not establish which log messages would be emitted.
 
 With a complete empty environment, the package now filters and reduces
 the empty key list and reads DEBUG_FD. parseInt(undefined, 10) yields NaN and the package uses its fallback.
-It reads DEBUG and stops at member deletion. Evaluating a delete
+It reads DEBUG and removes it from the modeled environment, including
+when already absent. String.split then stops at a regexp separator. Evaluating a delete
 reference does not fetch the target value a second time.
 The partial control remains unfinished at enumeration. Exercise the
 filter and reduce callbacks on real option names, including disabled

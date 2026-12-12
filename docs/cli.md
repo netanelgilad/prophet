@@ -469,3 +469,7 @@ For [debug](debug-target.md), ordinary Node launches assume no own
 process.type. Inherited lookup remains possible. The CLI provides opaque
 tty and util module identities. Importing one establishes no terminal
 capability or formatting behavior.
+
+In a complete POSIX environment, deleting a supported variable produces
+a `process.env.delete` attempt and a modeled return of true. An absent
+variable also returns true. No OS variable is changed.

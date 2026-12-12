@@ -1,0 +1,512 @@
+[
+  {
+    "file": "language/expressions/delete/11.4.1-0-1.js",
+    "sha256": "010754d9a3b01d959a68dad8d4fcb1492bfb755449f399425d84c1b054dec590",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-2-2.js",
+    "sha256": "32db37bca07b0936f69f91089d1920d5167b60ecaa6ca73a01e44b34fe5bb50c",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-2-2.js",
+    "sha256": "32db37bca07b0936f69f91089d1920d5167b60ecaa6ca73a01e44b34fe5bb50c",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-3-1.js",
+    "sha256": "8277258542da95d2d8437ccbcb6c32ffa5330e22e389708ec8b805e5b381c9bb",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-3-2.js",
+    "sha256": "e2b1049d07d6f8c2d131f11c28565cc0d2de4a333a35b12fc8a0014469f7535a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-3-2.js",
+    "sha256": "e2b1049d07d6f8c2d131f11c28565cc0d2de4a333a35b12fc8a0014469f7535a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-3-3.js",
+    "sha256": "6a1e7aa74ce002b987b394d395bc7afff9b9a87d8149542b8380fbcf02430820",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-3-3.js",
+    "sha256": "6a1e7aa74ce002b987b394d395bc7afff9b9a87d8149542b8380fbcf02430820",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-1-s.js",
+    "sha256": "32985c147e00eaf935f2c6b024c2e2a46006c5e87009c27f7b051843d471284e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-2-s.js",
+    "sha256": "8d158da06e3940ad79e0b060d26d4dc7ed11886d6d1180419a57b922904d1065",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-3-s.js",
+    "sha256": "aba76a2759c8b42fcb6d80de36cc11fef0935c6b989916b1117dab50c6724a54",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-3-s.js",
+    "sha256": "aba76a2759c8b42fcb6d80de36cc11fef0935c6b989916b1117dab50c6724a54",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-4-s.js",
+    "sha256": "5f24a8df2e86357de7b447fc8a2f0eb9c3c7345bcd7329da99d33df3715a8b66",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4-a-4-s.js",
+    "sha256": "5f24a8df2e86357de7b447fc8a2f0eb9c3c7345bcd7329da99d33df3715a8b66",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-1.js",
+    "sha256": "afe726ba781a7549faf2fbc7e33d72eb0edd0b3b525efc078c099dfd037047ea",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-1.js",
+    "sha256": "afe726ba781a7549faf2fbc7e33d72eb0edd0b3b525efc078c099dfd037047ea",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-10.js",
+    "sha256": "c30d8bfdf0176cf28f395eabf3c7aa6d8b6d26aa8e399ecb288963797ab4e137",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-10.js",
+    "sha256": "c30d8bfdf0176cf28f395eabf3c7aa6d8b6d26aa8e399ecb288963797ab4e137",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-11.js",
+    "sha256": "e8aa0ec22e7d02461cf74f5e9d377f719ec998f328c3c4133b2c983ce56ace3e",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-12.js",
+    "sha256": "1ff3e5eb1ae4d789a56983c4539dd4a49479720a8449bb61b85913073e1bc949",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-13.js",
+    "sha256": "f959bfc4943f9ea4b4fb39c89f90381324082f234fe27e5c787069d34a7fdbbd",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-14.js",
+    "sha256": "6424a7b471c1412b6d687d0bdcfa9836c3413c257b2a2ea49b35ad0eed314780",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-14.js",
+    "sha256": "6424a7b471c1412b6d687d0bdcfa9836c3413c257b2a2ea49b35ad0eed314780",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-15.js",
+    "sha256": "f64838898af2e52477b647e49438b324e5a2625075fb57b2a5aac21d48aa9b7b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-15.js",
+    "sha256": "f64838898af2e52477b647e49438b324e5a2625075fb57b2a5aac21d48aa9b7b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-16.js",
+    "sha256": "bf081dd2b7c4225c5200c61035e140024a1100e73737647fda42b146a342ea08",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-17.js",
+    "sha256": "24f8bbf3c06a9efb8791e04b612c8280eb6e22b6687795b053717a4410e4d575",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-17.js",
+    "sha256": "24f8bbf3c06a9efb8791e04b612c8280eb6e22b6687795b053717a4410e4d575",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-2.js",
+    "sha256": "08cdf505f31c81b75f89049d2f5fd517769feed32e2b5e9ab2e18ef42d219345",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-2.js",
+    "sha256": "08cdf505f31c81b75f89049d2f5fd517769feed32e2b5e9ab2e18ef42d219345",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-3-s.js",
+    "sha256": "1ecdbbc3ed8dee71a8d5e4d318d9cbd266f586ddc12925b75331154e9aac9f80",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-3.js",
+    "sha256": "e920e0bd0212cc829585a1ca69130e699207f9aea766199f49809cd5279a9b35",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-4.js",
+    "sha256": "d8854a05d53ea5fe1faf21f12bced92067a36a29868355bc05cb634cb6bd6594",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-5.js",
+    "sha256": "8f29d08383c3288ba5730bbadbc256be67eceb0a48cf87900a5d1bf7b40a86ff",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-6.js",
+    "sha256": "50435dcb9b0e269f3d3b65a7ae9019abb26178848fe54b8aa3ee2867a87a9e32",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-7.js",
+    "sha256": "73f6549ee26cadf640be79fce62ae3b93221f98ae0cd011fde499c8c816afa32",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-8-s.js",
+    "sha256": "eca1b95587ac0812cd8f4c345984a18c72775c0c3ad32cf6effda86eae2c9b56",
+    "variant": "strict",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-8.js",
+    "sha256": "3ac8a152b12b53e3f46d486bfdfc0480b5a9ebdec1ed4a7897dd97a05470bacd",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-9-s.js",
+    "sha256": "a7e2c0f57dffad4b4a8b857cf517a2a44741791d9979ee203a83359ea769382b",
+    "variant": "strict",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-4.a-9.js",
+    "sha256": "8a7806e22aa097a7483a59d5b1a3d91f258da1eca49e961d16873c9fc7372b24",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-1.js",
+    "sha256": "117d8786f8f4d4ef3c8bb551cb7ae13e992bc41e316ed1a5625d46f22938ceec",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-2.js",
+    "sha256": "afca921722c86d47bd815801134f50693e2da4c8a0e6f51844b558e2cd96af6e",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-3.js",
+    "sha256": "8ddc66afb4f04fba04403c8f967a1cdcdb8c28bec2a02528facf37a2eb86d54d",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-a-27-s.js",
+    "sha256": "0b6224a06a3ac41f3269cf6570af595ffbdec82a05bb5e567c45b9ff6fc7bddf",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-a-28-s.js",
+    "sha256": "ff420f0697e6f2bfb02ea3c23bab419de7cc47e8c94c85753ad5f940715d8b71",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-a-28-s.js",
+    "sha256": "ff420f0697e6f2bfb02ea3c23bab419de7cc47e8c94c85753ad5f940715d8b71",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/11.4.1-5-a-5gs.js",
+    "sha256": "a26df6e264251db094b866ae1f1a44292dfc5d1552f360ac96a2225fba01a5a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/11.4.4-4.a-3-s.js",
+    "sha256": "c2c0841201dd8704b1f748fe99478c09ba5b3cb1474ac367892743252db53bda",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.1.js",
+    "sha256": "ab69512128f81f3699e5a2fd8ec2be50dcb723f0f3336e25b9664c0c07a347de",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.1.js",
+    "sha256": "ab69512128f81f3699e5a2fd8ec2be50dcb723f0f3336e25b9664c0c07a347de",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.2_T1.js",
+    "sha256": "c78e011a86bfb047c3936834321312faced53ece3415c2abe47ca56f2a7e5f92",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.2_T2.js",
+    "sha256": "a3ae86f7a8d6a66dcf229d24139563db7908cbc977493ec0d028d0424a5c3e5a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.2_T2.js",
+    "sha256": "a3ae86f7a8d6a66dcf229d24139563db7908cbc977493ec0d028d0424a5c3e5a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.2_T3.js",
+    "sha256": "3398300d8bdf7e9463f25b568ce9d748c1871fc693c3b7e2f3d9221b6aba3dae",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A2.2_T3.js",
+    "sha256": "3398300d8bdf7e9463f25b568ce9d748c1871fc693c3b7e2f3d9221b6aba3dae",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.1.js",
+    "sha256": "0dd9e747fa949c5155e35a0d18c1e91775a28cf8c703602f059babc9ff7dd1f6",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.2_T1.js",
+    "sha256": "43ca478634f639009bdf80a85711839ff0ada60d6182fa0ce1320097e9385693",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.2_T2.js",
+    "sha256": "7993d05daa31ed35791346a5ca5cc893e7d0dec3afb2d66ca61d32ceeaf0eb9c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.2_T2.js",
+    "sha256": "7993d05daa31ed35791346a5ca5cc893e7d0dec3afb2d66ca61d32ceeaf0eb9c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.2_T3.js",
+    "sha256": "a0090a4279e517b6c37f5056adbd673e50953c310ab8c394b5d2948f2ce037c0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.2_T3.js",
+    "sha256": "a0090a4279e517b6c37f5056adbd673e50953c310ab8c394b5d2948f2ce037c0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T1.js",
+    "sha256": "d939c4b1bf398dee36dbb5c1dd4f270564da0e4e4431883e40e3250a96b53964",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T2.js",
+    "sha256": "afc39ed2bdb3efaec4ad4cfea670144b75c27512918671e103a8ab1564c89884",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T2.js",
+    "sha256": "afc39ed2bdb3efaec4ad4cfea670144b75c27512918671e103a8ab1564c89884",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T3.js",
+    "sha256": "b2143bb21a52c40f4446827d235cdb9c02132d89ed2476271aae11d0fa3d6755",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T3.js",
+    "sha256": "b2143bb21a52c40f4446827d235cdb9c02132d89ed2476271aae11d0fa3d6755",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T4.js",
+    "sha256": "2d1ac6c4a6fc84b67b4d66cc390b851672aa6d268e9617c34945a2e213bde117",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T5.js",
+    "sha256": "ff62f3d65cb04c14bb3a87f8816371b8cbbbb1caf0c10bacd0fe84b23fd9e56d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A3.3_T6.js",
+    "sha256": "863617cf4ac4ad8a5f1a13eb9c4bd158f4af6f1f8ee8f18c33350835e12e413e",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A4.js",
+    "sha256": "6179f2c5115d7a91e4c1583c025489a93913bc39ebb7a8512043ce7499e6dfbc",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/S11.4.1_A5.js",
+    "sha256": "3c697aa152205332fcfe160d52ddf4392783fb5a8714cb8fcdaf7e70c6ee059b",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A1.js",
+    "sha256": "f034831c2544daf74fbea80d9a8689dbfe248674019b7cbad0f28f7eab0888de",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A2_T1.js",
+    "sha256": "72ae85c3593205ac2373cdc958d1b56f9cd1e59e7bace2094e790ee4e7b0c661",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A2_T1.js",
+    "sha256": "72ae85c3593205ac2373cdc958d1b56f9cd1e59e7bace2094e790ee4e7b0c661",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A2_T2.js",
+    "sha256": "46ee9298d7ad4f461022418f95c149dc16c3b0c904f8889d25505ada583a5041",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A2_T2.js",
+    "sha256": "46ee9298d7ad4f461022418f95c149dc16c3b0c904f8889d25505ada583a5041",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A3.js",
+    "sha256": "b91684cc5c346f618424c58b200f89ad8e82d68a1ffd062409687e0f21c69442",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/S8.12.7_A3.js",
+    "sha256": "b91684cc5c346f618424c58b200f89ad8e82d68a1ffd062409687e0f21c69442",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/identifier-strict.js",
+    "sha256": "2574f4a7d3f9a03e17d0b56829968756ec8d9435c662a8e47a6c5b3d097e702e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/delete/non-reference-return-true.js",
+    "sha256": "e2b76b2fbc381866b25ec7b44bd9ec67eb18e6a0d6b150cd071c0623d73075e7",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/non-reference-return-true.js",
+    "sha256": "e2b76b2fbc381866b25ec7b44bd9ec67eb18e6a0d6b150cd071c0623d73075e7",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/super-property.js",
+    "sha256": "d3a49c10dd5f9f150948a0e28046637fb4732018849d98c0d24eafa08d6843cd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/super-property.js",
+    "sha256": "d3a49c10dd5f9f150948a0e28046637fb4732018849d98c0d24eafa08d6843cd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/delete/white-space-line-terminator-between-delete-unaryexpression-allowed.js",
+    "sha256": "a082397808e6930e37fc52bc09e73375200ad6e1fdd9a0552a5f1c2b9669c081",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "language/expressions/delete/white-space-line-terminator-between-delete-unaryexpression-allowed.js",
+    "sha256": "a082397808e6930e37fc52bc09e73375200ad6e1fdd9a0552a5f1c2b9669c081",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  }
+]
