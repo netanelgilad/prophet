@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P085 signed hashing
+
+[Task](P085-hash/task.md), [review](P085-hash/review.md)
+and [validation](P085-hash/evidence.json). Root integrated Codex
+p074_filter and p075_review contributions. Codex p075_reduce reviewed.
+
 ## P084 terminal observations
 
 [Task](P084-debug-factory/task.md), [review](P084-debug-factory/review.md)
@@ -18,6 +24,8 @@ and [validation](P083-debug-releases/evidence.json). Root implemented the
 comparison. Codex p075_reduce independently verified it.
 
 ## P082 wildcard exclusions
+
+[Published at d31167c](P082-replace/publication.json).
 
 [Task](P082-replace/task.md), [review](P082-replace/review.md) and
 [validation](P082-replace/evidence.json). Root, Codex p075_review and

@@ -2867,3 +2867,15 @@ descriptors, open numeric inputs, construction and stream APIs.
 [Node candidates](node-process.md#pipe-descriptor-queries) remain inactive.
 TEST-001 retains [all historical skips](agent-tasks/P084-debug-factory/test262-inventory.json).
 No stable gap closes.
+
+## P085 reconciliation — signed hashing
+
+LANG-001/006, LIB-001/002 and SYM-001 retain BigInt, arbitrary hooks,
+open property writes, other compound operators, metadata and incomplete
+bit-vector inference. Only +=, <<= and |= use the captured reference here.
+Signed bounds on open results cannot establish arbitrary bit identities.
+[Nine pinned Node divergences](agent-tasks/P085-hash/review.md) remain.
+TEST-001/004 retain 111 incomplete [operator files](agent-tasks/P085-hash/candidates.json),
+three [Math.abs cases](agent-tasks/P085-hash/abs/candidates.json) and
+[46 historical skips](agent-tasks/P085-hash/test262-inventory.json).
+No stable gap closes.

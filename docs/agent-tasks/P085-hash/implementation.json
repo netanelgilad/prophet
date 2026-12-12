@@ -1,0 +1,200 @@
+{
+  "worker": "Codex p074_filter",
+  "base": "c8a01db36d1dd21b24d653f1df004491a2e1fd49",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/number/bitwise-binary.ts": "2144d016957828243610c1be81defe2a4833d4639216b5bacf1ae132088b6c3f",
+    "src/operators.ts": "2c9433d6c0d3d26a908fe6f70c2bcc632fb311106cf9444d3e1e17dbddd875f0",
+    "src/ASTResolvers.ts": "6c6d46d7b45223669e8565cc76be8a453dad8f13a4ceb38a7c5b5b8d7bdc9f5d",
+    "test/bitwise-binary.spec.ts": "66d596739cbbb6dab7b9d5a73a52f120a4113c60e246101f8189127e9c55b1c0",
+    "test/test262.spec.ts": "5cc1ff89d566105184c67a0755340c9e20aa579a47456ffbfeb7bdc821d3eb86"
+  },
+  "runs": {
+    "red": {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-binary.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p085/red.log",
+      "logSHA256": "2a6669e791db1f20bba18441f332cd5746db6e5b7688257c92fca4ecb0b9fa89",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       13 failed, 13 total"
+      ]
+    },
+    "correction-red": {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-binary.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p085/correction-red.log",
+      "logSHA256": "30a1874b01aaf5913bfc19185f99a7df4a43ffff0c0306586c892efb13a54524",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       4 failed, 12 passed, 16 total"
+      ]
+    },
+    "red-survey": {
+      "cwd": "/tmp/prophet-p085/base",
+      "command": "SURVEY=red- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-binary-survey.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p085/red-survey.log",
+      "logSHA256": "122de214dee2f1b7f1aba8d54033c6b592e4212dc5ed1da857d334ea33899691",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total"
+      ]
+    },
+    "survey": {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+      "command": "SURVEY='' node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-binary.spec.ts test/bitwise-binary-survey.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p085/survey.log",
+      "logSHA256": "4ae31e5aaee1fe056dd74077cdab7cd4ce7bb29ffb63423ff592c489d8d35280",
+      "summary": [
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       19 passed, 19 total"
+      ]
+    },
+    "target": {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-binary.spec.ts test/bitwise-not.spec.ts test/addition-assignment.spec.ts test/addition-assignment-review.spec.ts test/conditional-member-keys.spec.ts test/symbolic-index-stores.spec.ts test/symbolic-index-stores-review.spec.ts test/symbolic-array-index.spec.ts test/in-operator.spec.ts test/math-abs.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p085/target.log",
+      "logSHA256": "211cb87e836dd7d822668fe81159af6d61f31754042d997bd1015c2c7bbeacb6",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       46 skipped, 3706 passed, 3752 total"
+      ]
+    },
+    "types": {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/tmp/prophet-p085/types.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "survey": {
+    "locked": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "totals": {
+      "red-candidates": {
+        "sha256": "fac54eb582bef9f7886034bb059f368d6acb11d1e25662c7526db2784ff05001",
+        "files": 202,
+        "records": 369,
+        "metadataFailures": 3,
+        "passingFiles": 32,
+        "passingVariants": 56,
+        "passingWholeVariants": 56,
+        "newFiles": 12,
+        "newVariants": 19
+      },
+      "candidates": {
+        "sha256": "eeaf80c323022cc67244242c00ee94ee9f3c23f3d6fa5fbbb584d044f98f6048",
+        "files": 202,
+        "records": 369,
+        "metadataFailures": 3,
+        "passingFiles": 91,
+        "passingVariants": 168,
+        "passingWholeVariants": 168,
+        "newFiles": 71,
+        "newVariants": 131
+      },
+      "native": {
+        "sha256": "8bca202c35204544725c60f21eb02809b8708f6f350b4f998f2497654d50169f",
+        "files": 202,
+        "records": 372,
+        "metadataFailures": 0,
+        "passingFiles": 178,
+        "passingVariants": 339,
+        "passingWholeVariants": 339,
+        "newFiles": 159,
+        "newVariants": 303
+      }
+    },
+    "disputedActiveVariants": [
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A6.11_T1.js",
+        "sha256": "0136cc71ba40a79d0086a19099c5b83f24edcefd958d39b2e78a0ee1a71cdff8",
+        "variant": "sloppy",
+        "error": "Test262Error: #1: innerX === 2. Actual: 5"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+        "sha256": "37fc2b731a23e2ab0bcaf86e1557fe88dda07a8503955e901a3a9ca587ae3ab7",
+        "variant": "sloppy",
+        "error": "Test262Error: #1: innerX === 2. Actual: 4"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A6.6_T1.js",
+        "sha256": "82984a04df3f378a12b6a99fefead2f24cc31b32bf99ad18ab413b41b751aa20",
+        "variant": "sloppy",
+        "error": "Test262Error: #1: innerX === 2. Actual: 8"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+        "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+        "variant": "sloppy",
+        "error": "Test262Error: Expected true but got false"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+        "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+        "variant": "strict",
+        "error": "Test262Error: Expected true but got false"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+        "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+        "variant": "sloppy",
+        "error": "Test262Error: Expected true but got false"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+        "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+        "variant": "strict",
+        "error": "Test262Error: Expected true but got false"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+        "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+        "variant": "sloppy",
+        "error": "Test262Error: Expected true but got false"
+      },
+      {
+        "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+        "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+        "variant": "strict",
+        "error": "Test262Error: Expected true but got false"
+      }
+    ],
+    "activationSHA256": "748572b77bb9525416e533f0c5f27a495b1fe8b95c2a5092326d8e6b1d7f2ebb",
+    "mathFiles": [
+      "built-ins/Math/abs/S15.8.2.1_A1.js",
+      "built-ins/Math/abs/S15.8.2.1_A2.js",
+      "built-ins/Math/abs/S15.8.2.1_A3.js",
+      "built-ins/Math/abs/absolute-value.js"
+    ],
+    "surveySHA256": "379a4349144982e4b3c4531581764ce6754297ed663228b347a6f68c014747ee",
+    "nativeSHA256": "afb66429e94154b8d73dd026a42367fbb36b6c0b474f14ae95362d45ecf612cf",
+    "nativeCommand": "node /tmp/prophet-p085/native.js >/tmp/prophet-p085/native.json",
+    "scope": "All locked left-shift, bitwise-or and bitwise-not files plus compound-assignment files containing <<=, |= or +=. Whole files unmodified. Installed bytes and native harness sta.js and assert.js match the lock. Three unsupported parse/ReferenceError cases appear as one metadata row each in the VM, two native variants each."
+  },
+  "notes": [
+    "Red before editing implementation: 13 tests failed. Four corrective tests failed for repeated key conversion before single-conversion correction. The revised local suite adds explicit native differential and late conversion checks.",
+    "Survey script restored temporarily as test/bitwise-binary-survey.spec.ts on clean base archive and final worktree. Expanded survey includes += and ~ after their shared behavior was affected. Parent owns Math.abs and related P011 stale guard. Full proof, review and integration left to parent.",
+    "ECMA-262 2025 GetValue updates the reference key reused in PutValue. Native Node 24.21.0 converts twice and also disagrees for direct eval shadowing. Active Test262 expectations retained for these nine disputed variants. https://tc39.es/ecma262/2025/multipage/ecmascript-data-types-and-values.html#sec-getvalue",
+    "No new script or tracked runner. Native Test262 control uses fresh vm.Script contexts with the locked harness. Activation adds 71 language files (131 variants) and four Math.abs files (8 variants)."
+  ],
+  "gaps": [
+    "Number domain only. Unsupported BigInt, Symbol, custom hooks, array/function coercion, wrappers and opaque models. Shared classified conversions preserve inherited limits and unbounded primitive string scanning.",
+    "Conditional operands fork and open Numbers retain integer signed bounds and binary provenance. No full bit-vector reasoning.",
+    "Only +=, |= and <<= use captured compound references. Open keys require verified dense shapes for symbolic indexing, and primitive receiver writes, array-length and other legacy write domains retain limitations.",
+    "111 surveyed files incomplete. See per-variant errors. Node differential evidence cannot establish agreement for the two disputed Test262 families."
+  ]
+}

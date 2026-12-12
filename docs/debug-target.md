@@ -72,3 +72,10 @@ launches, lifecycle scripts, emitted logs or intent.
 With an empty environment and both standard outputs declared as pipes,
 debug.useColors() queries descriptor 2 and returns false. Logger creation
 also needs a numeric hash of the namespace.
+
+## Logger creation
+
+The disabled logger factory now chooses a color from the namespace hash
+and returns its function. UTF-16 units, signed wrapping and absolute
+value matter here. Creation and the disabled return leave enabled
+formatting, stream writes and successful delivery untested.

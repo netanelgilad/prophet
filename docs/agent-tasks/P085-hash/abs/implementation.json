@@ -1,0 +1,85 @@
+{
+  "task": "P085 Math.abs",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+  "base": "c8a01db36d1dd21b24d653f1df004491a2e1fd49",
+  "worker": "Codex p075_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/math/Math.ts": "46e185248be4c0e64ec6d0756c043ba6e215f998b468754c095478742c0499e9",
+    "src/math/abs.ts": "4f48c7fce5b9dc2de59fffa1144101fbcb38ebe6ae2d3dfad69cbaeaace77dd2",
+    "test/math-abs.spec.ts": "6b48aa616155cafa6fc7dcdafb1512664fcb39aacc9123b85d6a022b4947574b"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-abs.spec.ts test/math-abs-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "7ef2551f819801fcf7ddf7c80c31a77821c316da1867ace42a46fa9182e98098",
+      "log": "/tmp/prophet-p085/abs/red.log"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-abs.spec.ts test/math-abs-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "9715cd8b1181c46c2a545f68e87ff1ad59599f14f918bc4e91562cad65618e43",
+      "log": "/tmp/prophet-p085/abs/first.log"
+    },
+    "edges-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-abs.spec.ts",
+      "exit": 1,
+      "logSHA256": "803374858e1d8570b732331355c0ebcd8a1241a8b4db7bcaeb25662c92f762ae",
+      "log": "/tmp/prophet-p085/abs/edges-red.log"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-abs.spec.ts test/math-abs-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "b8e842be184ff9fe09552bb39caa967b2f172036c91d6fceddff7a1dfe645f93",
+      "log": "/tmp/prophet-p085/abs/extra.log"
+    },
+    "check-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p085/abs/check-types.log"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-abs.spec.ts test/math-abs-survey.spec.ts test/math-extrema.spec.ts test/math-floor.spec.ts test/math-round.spec.ts test/math-round-review.spec.ts test/symbolic-values.spec.ts",
+      "exit": 0,
+      "logSHA256": "f2886e04b5eddcd3c730e8c2dc9f5dc44c86f9390de6e85f06118d0dd13f440a",
+      "log": "/tmp/prophet-p085/abs/target.log"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "SHA512 matched yarn.lock. SHA256 matched raw archive and installed source for all 7 files. 4 files and 8 variants proposed to root in activation.txt. Detached survey reproduced 11 records byte-for-byte.",
+    "surveySHA256": "9329515fec6420ff7396d9b929f9af159bb319ed094c86fc6efb90d3d0b76a61",
+    "red": {
+      "files": 7,
+      "variants": 11,
+      "passingFiles": 0,
+      "passingVariants": 0,
+      "completeVariants": 0,
+      "sha256": "a74f044e584dc5119752943fa577e7049ae67094b768c54e940e498ee4702560"
+    },
+    "final": {
+      "files": 7,
+      "variants": 11,
+      "passingFiles": 4,
+      "passingVariants": 8,
+      "completeVariants": 8,
+      "sha256": "a2cb558f922f3dde7118939774604f11750fe4da1f7074fc0ed7cca71c4c90a1"
+    }
+  },
+  "summary": "9 initial failures. 12 final local checks passed including 22 primitive input comparisons and 2 native module comparisons. 7 focused suites 157 passed, 157 total including temporary survey. Typecheck and git diff --check passed. Root handles full suite.",
+  "scope": "Shared classified ToNumber for Math.abs. Primitive, finite alternatives, ordinary object coercion, guest throws and typed unsupported boundaries. Symbolic expression retains order only if NaN excluded. Exact reflection of negative bounds and strictness at tied endpoints. Integer and finite facts retained where established. Signed zero resolved to +0.",
+  "guards": [
+    "Shared classified numeric conversion excludes unsupported exotic input types, boxed values and custom conversion protocols.",
+    "No order claims on maybe-NaN inputs. Direct integer facts retained. Input identity preserved under strictly positive lower bound or nested absolute value, avoiding -0 identity errors.",
+    "Metadata descriptors remain unsupported. Three inactive Math.abs propertyHelper files."
+  ],
+  "notes": "Additional red integer preservation control drove propagation of direct integer facts. Initial development in shared worktree concurrent with bitwise operator changes. check-types and target ran in a detached copy of c8a01db plus three assigned files, checked before and after. Activation rows supplied for root. No commit by worker."
+}

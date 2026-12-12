@@ -1,6 +1,8 @@
-# Next work after P084
+# Next work after P085
 
 ## Current checkpoint
+
+Disabled logger creation passes. Follow the Express router layer into its path compiler.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

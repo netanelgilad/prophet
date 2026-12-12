@@ -1,0 +1,180 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "2610df252eec188c64b1b4896eb56e8cc0393d73",
+  "verified": "a08e3a9296f9d908c7c5f1af9ba804cca1f48e1b",
+  "head": "a08e3a9296f9d908c7c5f1af9ba804cca1f48e1b",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p085-hash/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "6c6d46d7b45223669e8565cc76be8a453dad8f13a4ceb38a7c5b5b8d7bdc9f5d",
+    "src/math/Math.ts": "46e185248be4c0e64ec6d0756c043ba6e215f998b468754c095478742c0499e9",
+    "src/math/abs.ts": "4f48c7fce5b9dc2de59fffa1144101fbcb38ebe6ae2d3dfad69cbaeaace77dd2",
+    "src/number/bitwise-binary.ts": "2144d016957828243610c1be81defe2a4833d4639216b5bacf1ae132088b6c3f",
+    "src/operators.ts": "2c9433d6c0d3d26a908fe6f70c2bcc632fb311106cf9444d3e1e17dbddd875f0",
+    "test/bitwise-binary.spec.ts": "66d596739cbbb6dab7b9d5a73a52f120a4113c60e246101f8189127e9c55b1c0",
+    "test/bitwise-not.spec.ts": "fd28d9c5bf977d6cebf9de114368a9ae7ccf81bd22241462990927ce3e34fac8",
+    "test/debug-import.spec.ts": "af20d71738b5e686f1071ea3736d4daf56c3eef5a50e88b77239d2032f9fdad0",
+    "test/math-abs.spec.ts": "6b48aa616155cafa6fc7dcdafb1512664fcb39aacc9123b85d6a022b4947574b",
+    "test/test262.spec.ts": "5cc1ff89d566105184c67a0755340c9e20aa579a47456ffbfeb7bdc821d3eb86"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "6c6d46d7b45223669e8565cc76be8a453dad8f13a4ceb38a7c5b5b8d7bdc9f5d",
+    "src/math/Math.ts": "46e185248be4c0e64ec6d0756c043ba6e215f998b468754c095478742c0499e9",
+    "src/math/abs.ts": "4f48c7fce5b9dc2de59fffa1144101fbcb38ebe6ae2d3dfad69cbaeaace77dd2",
+    "src/number/bitwise-binary.ts": "2144d016957828243610c1be81defe2a4833d4639216b5bacf1ae132088b6c3f",
+    "src/operators.ts": "2c9433d6c0d3d26a908fe6f70c2bcc632fb311106cf9444d3e1e17dbddd875f0",
+    "test/bitwise-binary.spec.ts": "66d596739cbbb6dab7b9d5a73a52f120a4113c60e246101f8189127e9c55b1c0",
+    "test/bitwise-not.spec.ts": "fd28d9c5bf977d6cebf9de114368a9ae7ccf81bd22241462990927ce3e34fac8",
+    "test/debug-import.spec.ts": "af20d71738b5e686f1071ea3736d4daf56c3eef5a50e88b77239d2032f9fdad0",
+    "test/math-abs.spec.ts": "6b48aa616155cafa6fc7dcdafb1512664fcb39aacc9123b85d6a022b4947574b",
+    "test/test262.spec.ts": "5cc1ff89d566105184c67a0755340c9e20aa579a47456ffbfeb7bdc821d3eb86"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/debug-npm-2.3.3-bfc84f6b33-68290c94f3.zip": {
+      "count": 13,
+      "sha512": "68290c94f334ed2442f755b2f3591bbcc6f4009abb77085e0c59113a662d22c7ed34b61acb09dc88e42d286505c6a1b1e14868198168ae24caace4a7aa0c7831",
+      "installed": "node_modules/socket.io/node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-0.7.2-9e78adb0ad-de888ec3c9.zip": {
+      "count": 4,
+      "sha512": "de888ec3c9821b53b94ff2f3ccb24a8de6f3d74755a61205e7852ad6fc0bf0bc88609f1d53cbe70a174d2e8a155b1fe31aab468e37c1a48f8791803d4d6b643d",
+      "installed": "node_modules/socket.io/node_modules/ms"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "installed": "node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "installed": "node_modules/debug/node_modules/ms"
+    },
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+    }
+  },
+  "surveys": {
+    "abs": {
+      "files": 7,
+      "variants": 11,
+      "active": 4,
+      "newFiles": 4,
+      "newVariants": 8,
+      "nativeExceptions": []
+    },
+    "bitwise": {
+      "files": 202,
+      "variants": 369,
+      "active": 91,
+      "newFiles": 71,
+      "newVariants": 131,
+      "nativeExceptions": [
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A6.11_T1.js",
+          "sha256": "0136cc71ba40a79d0086a19099c5b83f24edcefd958d39b2e78a0ee1a71cdff8",
+          "variant": "sloppy",
+          "error": "Test262Error: #1: innerX === 2. Actual: 5"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+          "sha256": "37fc2b731a23e2ab0bcaf86e1557fe88dda07a8503955e901a3a9ca587ae3ab7",
+          "variant": "sloppy",
+          "error": "Test262Error: #1: innerX === 2. Actual: 4"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A6.6_T1.js",
+          "sha256": "82984a04df3f378a12b6a99fefead2f24cc31b32bf99ad18ab413b41b751aa20",
+          "variant": "sloppy",
+          "error": "Test262Error: #1: innerX === 2. Actual: 8"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+          "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+          "variant": "sloppy",
+          "error": "Test262Error: Expected true but got false"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+          "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+          "variant": "strict",
+          "error": "Test262Error: Expected true but got false"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+          "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+          "variant": "sloppy",
+          "error": "Test262Error: Expected true but got false"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+          "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+          "variant": "strict",
+          "error": "Test262Error: Expected true but got false"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+          "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+          "variant": "sloppy",
+          "error": "Test262Error: Expected true but got false"
+        },
+        {
+          "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+          "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+          "variant": "strict",
+          "error": "Test262Error: Expected true but got false"
+        }
+      ]
+    }
+  },
+  "commands": [
+    "git diff --name-only 2610df2 a08e3a9 |xargs shasum -a 256 >$T/review-before",
+    "git diff --check 2610df2 a08e3a9",
+    "SURVEY=review-bitwise- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p085-review-*.spec.ts test/debug-import.spec.ts test/bitwise-binary.spec.ts test/bitwise-not.spec.ts test/math-abs.spec.ts test/test262.spec.ts test/addition*.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node $T/native.js >$T/review-native.json",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p085-review-extra.spec.ts",
+    "node $T/review-native-abs.js >$T/review-native-abs.json",
+    "python3 /tmp/prophet-p085/review-archives.py",
+    "git diff --name-only 2610df2 a08e3a9 |xargs shasum -a 256 >$T/review-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p085/review-abs-candidates.json": "a2cb558f922f3dde7118939774604f11750fe4da1f7074fc0ed7cca71c4c90a1",
+    "/tmp/prophet-p085/review-abs.txt": "0f3b386651ab702cbdf4b2de7980b510ab488894947a05e024fb693060d07b04",
+    "/tmp/prophet-p085/review-after": "de1bdbafce00557d23f4f589d4e826c966ac6858d7da5509b364850b4003a3a1",
+    "/tmp/prophet-p085/review-archives.json": "22db387918ddeec44762313588605074d34ce9416a0a21645b118be3f2a24eb3",
+    "/tmp/prophet-p085/review-archives.py": "7123c70b2d417f22aa488a6c36da3d08bd704bea2c0ac1aa55d150d10b49101b",
+    "/tmp/prophet-p085/review-before": "de1bdbafce00557d23f4f589d4e826c966ac6858d7da5509b364850b4003a3a1",
+    "/tmp/prophet-p085/review-bitwise-candidates.json": "eeaf80c323022cc67244242c00ee94ee9f3c23f3d6fa5fbbb584d044f98f6048",
+    "/tmp/prophet-p085/review-bitwise.txt": "379a4349144982e4b3c4531581764ce6754297ed663228b347a6f68c014747ee",
+    "/tmp/prophet-p085/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p085/review-extra.log": "63c65868579a4f6e878e6838b813c436c6aad34ace0eb790639c9b2d19fd1b44",
+    "/tmp/prophet-p085/review-extra.txt": "d3b84d8f2453c8aaf7188d6afba1c95c08d60ce55972e2e75cf1b61d3da768e4",
+    "/tmp/prophet-p085/review-native-abs.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p085/review-native-abs.js": "322c26a41136275ce3334729c75e5ee8558f6f87c192743973c4c499db719acf",
+    "/tmp/prophet-p085/review-native-abs.json": "6158b83a4547aaa7c6bee76a1e77a85b2329a0755a6e52e1d867dfcdbcb31288",
+    "/tmp/prophet-p085/review-native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p085/review-native.json": "8bca202c35204544725c60f21eb02809b8708f6f350b4f998f2497654d50169f",
+    "/tmp/prophet-p085/review-report.py": "83722a8c69e776b204cd963a3895f4172a9598fd865c1b50054417ab742e4fef",
+    "/tmp/prophet-p085/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p085/review-target.log": "83eb3fc2487f04f80650ff1d6be5498ad4de262d337d0a9d0adb913d0473d618",
+    "/tmp/prophet-p085/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p085/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporarySpecs": "Untracked test/p085-review-{abs,bitwise,extra}.spec.ts retained as review-{abs,bitwise,extra}.txt. Reused candidate enumeration, debug installation and run helpers. Extra probes authored independently.",
+  "results": "Typecheck and git diff --check passed. 3613 tests passed with 46 existing skips across 9 suites, plus 5 independent controls. Both VM surveys and original native survey reproduced byte for byte, supplemental native Math.abs survey passed. Test262 raw files and standard harness verified against locked archive. 38 package files verified against previous debug manifests.",
+  "probes": [
+    "324 pairs of numbers covering shifts, OR and three magnitudes per pair, including negative zero, Infinity, NaN, wrapping and subnormals",
+    "610 signed range samples against resolved facts for open or closed bounds, finite, infinite and crossing zero",
+    "Abrupt key and right-hand side conversion order",
+    "Direct eval binding shadowing and effectful key coercion contrasts across +=, |= and <<=",
+    "Five namespaces on unchanged debug 2.6.9 including surrogate pairs, disabled logger return, selected color, source and operation order"
+  ],
+  "review": "No blocker. All ten before and after hashes match a08e3a9 as do both worker frozen manifests. The 2025 GetValue algorithm updates the reference key, reused by PutValue. Resolving the identifier before RHS eval preserves the original binding. All nine pinned Node mismatches within active files are explicitly disputed cases. See https://tc39.es/ecma262/2025/multipage/ecmascript-data-types-and-values.html#sec-getvalue",
+  "limitations": [
+    "Node 24.21.0 re-coerces compound object keys and differs on direct eval shadowing. Test262 semantics take precedence for these cases. Numeric facts are bounded in precision. No BigInt or arbitrary conversion hooks.",
+    "Focused logger tests cover disabled output only. Samples provide differential controls, not all-input validation."
+  ]
+}

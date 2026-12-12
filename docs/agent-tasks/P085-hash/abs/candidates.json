@@ -1,0 +1,68 @@
+[
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A1.js",
+    "sha256": "c5b508cdc6130c8670e8ac6d822ca93e5dbead7566543cb65b793602b7203d7c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A1.js",
+    "sha256": "c5b508cdc6130c8670e8ac6d822ca93e5dbead7566543cb65b793602b7203d7c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A2.js",
+    "sha256": "a625e117f7858319c2ff25b959539266a6f29473925bb47ad5d8bbfe88e7b31e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A2.js",
+    "sha256": "a625e117f7858319c2ff25b959539266a6f29473925bb47ad5d8bbfe88e7b31e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A3.js",
+    "sha256": "3840aac525386338194b7408db06b513883de1756da61ba679735d464d489117",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/S15.8.2.1_A3.js",
+    "sha256": "3840aac525386338194b7408db06b513883de1756da61ba679735d464d489117",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/absolute-value.js",
+    "sha256": "3f45dfc27bdc81899ab1d9d0646502abc21aa29a722bcebac29b09f0f0245aff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/absolute-value.js",
+    "sha256": "3f45dfc27bdc81899ab1d9d0646502abc21aa29a722bcebac29b09f0f0245aff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/abs/length.js",
+    "sha256": "83b43089bd537fd862698b96645bc16a9e6f71fa473724e22d892687952ee7a6",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/abs/name.js",
+    "sha256": "3eb920c24b0a5e9b2fce5dbeb2b36ed81f466b14db08d61a0a7fd03c4e382426",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/abs/prop-desc.js",
+    "sha256": "ab2ad185ab0272fa3176cb5715e933985fab9b98beaece6966590ce9ea29391e",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

@@ -15,3 +15,8 @@ runtime conversions to original literal spellings. Rounding individual
 digits repeatedly can change a comparison before the VM runs. Restore
 admitted tokens once, keeping legacy octal separate. Some octal member
 expressions are swallowed by Cherow as a single token and must stop.
+
+For [absolute value](../agent-tasks/P085-hash/review.md), reflect both
+range endpoints. Equal magnitudes yield a closed upper bound if either
+endpoint is included. A nonnegative input may still be negative zero,
+so returning the input unchanged can expose the wrong sign.

@@ -1036,3 +1036,7 @@ through pipe detection and namespace hashing before importing consumers.
 
 The [color predicate](debug-target.md#color-selection) queries descriptor
 2. Next reach the namespace calculation and verify creation against Node.
+
+P085 reaches [disabled logger creation](debug-target.md#logger-creation).
+Keep real package probes through the next caller, including the route
+compiler in Express, with unfinished paths beside successful calls.

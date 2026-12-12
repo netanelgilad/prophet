@@ -1,0 +1,2216 @@
+[
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A1.js",
+    "sha256": "768fb5f1cc68ebb35d5d823449b54a77b8bdafbfb88f696eb8729e129af70a6a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A1.js",
+    "sha256": "768fb5f1cc68ebb35d5d823449b54a77b8bdafbfb88f696eb8729e129af70a6a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T1.js",
+    "sha256": "e7e34bc39775aa55796c7e87c9320251671fe11640600a9af58736884cd152b6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T1.js",
+    "sha256": "e7e34bc39775aa55796c7e87c9320251671fe11640600a9af58736884cd152b6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T2.js",
+    "sha256": "4a9c9e7ab8d9e89b6b9a65495c2f5e01b77ff881aba4ca7c341beca686b23d42",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T2.js",
+    "sha256": "4a9c9e7ab8d9e89b6b9a65495c2f5e01b77ff881aba4ca7c341beca686b23d42",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T3.js",
+    "sha256": "40e0bcce21216ba9851416a79eeca084008d835f16fda1b442b9571f9960eb2a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.1_T3.js",
+    "sha256": "40e0bcce21216ba9851416a79eeca084008d835f16fda1b442b9571f9960eb2a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.2_T1.js",
+    "sha256": "d5d8c6eb422b941762b49114dec850b8a8d5201ab8faaa1db9dc9ceb52722e3f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.2_T1.js",
+    "sha256": "d5d8c6eb422b941762b49114dec850b8a8d5201ab8faaa1db9dc9ceb52722e3f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.3_T1.js",
+    "sha256": "9006b1750430569c8b4df6b22185df2f3cf7586cd28902a69a00cddd7a4f8d94",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.3_T1.js",
+    "sha256": "9006b1750430569c8b4df6b22185df2f3cf7586cd28902a69a00cddd7a4f8d94",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T1.js",
+    "sha256": "90ffede6c725279e69f0a660d68482c327955baf374bea81e60b4bc9749d068d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T1.js",
+    "sha256": "90ffede6c725279e69f0a660d68482c327955baf374bea81e60b4bc9749d068d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T2.js",
+    "sha256": "4f6c5e06cafdedfcd4f9c486febe1b763c4f5fb61f4a2bf7fcdb9f92924bdd63",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T2.js",
+    "sha256": "4f6c5e06cafdedfcd4f9c486febe1b763c4f5fb61f4a2bf7fcdb9f92924bdd63",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T3.js",
+    "sha256": "2521c92e0c9b0548dc9bfea7643c79e0cb8ef394f4e97641353072db1801e3b3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T3.js",
+    "sha256": "2521c92e0c9b0548dc9bfea7643c79e0cb8ef394f4e97641353072db1801e3b3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A2.4_T4.js",
+    "sha256": "0479d583d4bc66c7ed25953e0c72cb48a375e3aee9ad61a5f8eab40767571392",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.1.js",
+    "sha256": "cde93091d7201639dcb730fd5b8b7ae05e45a22d9db1d74fb3bc8b303f3ac749",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.1.js",
+    "sha256": "cde93091d7201639dcb730fd5b8b7ae05e45a22d9db1d74fb3bc8b303f3ac749",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.2.js",
+    "sha256": "29aef49766cc72938929709fd4c00a49456d4cbd1c7afb1b2b472ce5a058fbc5",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.2.js",
+    "sha256": "29aef49766cc72938929709fd4c00a49456d4cbd1c7afb1b2b472ce5a058fbc5",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.3.js",
+    "sha256": "1946a62d0403716376260785b2187c399d52bbd887d0d88509d97a10a152d122",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.3.js",
+    "sha256": "1946a62d0403716376260785b2187c399d52bbd887d0d88509d97a10a152d122",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.4.js",
+    "sha256": "256b5481bd279eeff79e0644c5bd96bae6b00996e5e7aa4f91530f3d25e77683",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.4.js",
+    "sha256": "256b5481bd279eeff79e0644c5bd96bae6b00996e5e7aa4f91530f3d25e77683",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.5.js",
+    "sha256": "b948fdeb3cac13f743d65123a1d1258b6e442bf79072f818925c639438037f28",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T1.5.js",
+    "sha256": "b948fdeb3cac13f743d65123a1d1258b6e442bf79072f818925c639438037f28",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.1.js",
+    "sha256": "bced4ea259ddb52dde7dc947870d2f228921501b72f778d9c9cd3cd8cce6b397",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.1.js",
+    "sha256": "bced4ea259ddb52dde7dc947870d2f228921501b72f778d9c9cd3cd8cce6b397",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.2.js",
+    "sha256": "6aad444fbbc21833f60404ac4753e60557d0ad676edd9d09dedba09ae7f0657c",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.2.js",
+    "sha256": "6aad444fbbc21833f60404ac4753e60557d0ad676edd9d09dedba09ae7f0657c",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.3.js",
+    "sha256": "596d9983a192a08838f0fc4168c54e96025c7d6c8036e81e1411a11d22f0e3cb",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.3.js",
+    "sha256": "596d9983a192a08838f0fc4168c54e96025c7d6c8036e81e1411a11d22f0e3cb",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.4.js",
+    "sha256": "6e69e1bb160c7ec3795b7aab74813d0328e3f68de26bb1aab04cb1187a52d37c",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.4.js",
+    "sha256": "6e69e1bb160c7ec3795b7aab74813d0328e3f68de26bb1aab04cb1187a52d37c",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.5.js",
+    "sha256": "4c9ab64eb089caad587f9d6d46faf093dd6b64a2343dfab5423a1bd9d8982548",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.5.js",
+    "sha256": "4c9ab64eb089caad587f9d6d46faf093dd6b64a2343dfab5423a1bd9d8982548",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.6.js",
+    "sha256": "3e2f1a94835553f101ff5ef9a3e84c81fd085764689bfe950b3e7f540c935bfa",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.6.js",
+    "sha256": "3e2f1a94835553f101ff5ef9a3e84c81fd085764689bfe950b3e7f540c935bfa",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.7.js",
+    "sha256": "f95e3cbda1d62401a63c67ddd83a3314cdf29036a3dc99e727d81777f3cd99e5",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.7.js",
+    "sha256": "f95e3cbda1d62401a63c67ddd83a3314cdf29036a3dc99e727d81777f3cd99e5",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.8.js",
+    "sha256": "a061ffde44a8bfc917cab50bc25e7f349b89f46b31b1eeae42bbb93e3b3944e5",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.8.js",
+    "sha256": "a061ffde44a8bfc917cab50bc25e7f349b89f46b31b1eeae42bbb93e3b3944e5",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.9.js",
+    "sha256": "06e3a22c0c032a11d28bdfd7d8bbdac8c897b65d1532dc761c95d5fc639b9dec",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A3_T2.9.js",
+    "sha256": "06e3a22c0c032a11d28bdfd7d8bbdac8c897b65d1532dc761c95d5fc639b9dec",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T1.js",
+    "sha256": "c36a11a56c294e6c226730066fc339ce8d729b92fd898fc8f1a60d4ac4a7e565",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T1.js",
+    "sha256": "c36a11a56c294e6c226730066fc339ce8d729b92fd898fc8f1a60d4ac4a7e565",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T2.js",
+    "sha256": "2d732484088d6554130d014b9591ef3909e6adfff04b676b38f189b7fc05a9e1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T2.js",
+    "sha256": "2d732484088d6554130d014b9591ef3909e6adfff04b676b38f189b7fc05a9e1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T3.js",
+    "sha256": "ffac4afa120740a34d452a748020f3f8483a6ac287cdeb6aab323955ca764cc0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T3.js",
+    "sha256": "ffac4afa120740a34d452a748020f3f8483a6ac287cdeb6aab323955ca764cc0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T4.js",
+    "sha256": "41ddb14fba7375ff2e83745dc098477d58de82723680f514600075c2a348df9a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A4_T4.js",
+    "sha256": "41ddb14fba7375ff2e83745dc098477d58de82723680f514600075c2a348df9a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A5.1_T1.js",
+    "sha256": "42cc9150ea4ce17f25562e06d1e62c7ee4648d806f4494b633c7a490519e573b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A5.1_T1.js",
+    "sha256": "42cc9150ea4ce17f25562e06d1e62c7ee4648d806f4494b633c7a490519e573b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A5.2_T1.js",
+    "sha256": "1b7bdfdc3c04b40573afeed0ac53ae7424dddaaa7cbaaff97009a6f5ac7298fb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S11.7.1_A5.2_T1.js",
+    "sha256": "1b7bdfdc3c04b40573afeed0ac53ae7424dddaaa7cbaaff97009a6f5ac7298fb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A1_T1.js",
+    "sha256": "3482c043fd9a1f64f92eca1b6a7cca2b609630ebf78941694248685537cde122",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'NaN': Number constructor API"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A1_T1.js",
+    "sha256": "3482c043fd9a1f64f92eca1b6a7cca2b609630ebf78941694248685537cde122",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'NaN': Number constructor API"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.1_T1.js",
+    "sha256": "15143c9e92dc8e49f3746f4f7f9758981f25e2cb857116abe861317d29fb924b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.1_T1.js",
+    "sha256": "15143c9e92dc8e49f3746f4f7f9758981f25e2cb857116abe861317d29fb924b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.2_T1.js",
+    "sha256": "4d5f363963378c9817816acb1697eff2e56fbf9f7de848638368e42a34218549",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.2_T1.js",
+    "sha256": "4d5f363963378c9817816acb1697eff2e56fbf9f7de848638368e42a34218549",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.3_T1.js",
+    "sha256": "fb9ff5eda1a711edd7e4a86180a668a1420206b8867ec5fbb0e7e98c2b7ee632",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A2.3_T1.js",
+    "sha256": "fb9ff5eda1a711edd7e4a86180a668a1420206b8867ec5fbb0e7e98c2b7ee632",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T1.js",
+    "sha256": "4ec61b3eff8048ef95bdad3f5e111ff5d7f242e67b144872672f739f7c30379f",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T1.js",
+    "sha256": "4ec61b3eff8048ef95bdad3f5e111ff5d7f242e67b144872672f739f7c30379f",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T2.js",
+    "sha256": "c7bbc350b6610a098729d71eb62fecac9dc619dbc52beba1c7a3cee9fdc74f3c",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T2.js",
+    "sha256": "c7bbc350b6610a098729d71eb62fecac9dc619dbc52beba1c7a3cee9fdc74f3c",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T3.js",
+    "sha256": "9d82652fb2fd301371d138fccd1f51865ba1c7fb0032e381c17030f633d4a942",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.1_T3.js",
+    "sha256": "9d82652fb2fd301371d138fccd1f51865ba1c7fb0032e381c17030f633d4a942",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.2_T1.js",
+    "sha256": "4230044b0185da40c87921cafab3fb32ca9c9980504ae5dfbbaf406d8f884b96",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/S9.5_A3.2_T1.js",
+    "sha256": "4230044b0185da40c87921cafab3fb32ca9c9980504ae5dfbbaf406d8f884b96",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-and-number.js",
+    "sha256": "b45df3c32cecbbf1f51c9e0163d80b39eb38f1d110bdeda3c3bf6d1105ff8776",
+    "variant": "sloppy",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-and-number.js",
+    "sha256": "b45df3c32cecbbf1f51c9e0163d80b39eb38f1d110bdeda3c3bf6d1105ff8776",
+    "variant": "strict",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-errors.js",
+    "sha256": "5284dbb5eefbccb040667129b5326fb294e3bbd9c1a5b84e243b73c8bca62a3f",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-errors.js",
+    "sha256": "5284dbb5eefbccb040667129b5326fb294e3bbd9c1a5b84e243b73c8bca62a3f",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-non-primitive.js",
+    "sha256": "d4b05646aa6292234626bbff349893f68a4013ba1d9fe01ad2af0b85d4bca2ff",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-non-primitive.js",
+    "sha256": "d4b05646aa6292234626bbff349893f68a4013ba1d9fe01ad2af0b85d4bca2ff",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-toprimitive.js",
+    "sha256": "763b4d221841c2bcd22b746faae716596df8d3f60dc83099f31193ba36473df9",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'toPrimitive': Symbol API"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-toprimitive.js",
+    "sha256": "763b4d221841c2bcd22b746faae716596df8d3f60dc83099f31193ba36473df9",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'toPrimitive': Symbol API"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-wrapped-values.js",
+    "sha256": "753745e8e696ed3771412e8083dee8c2b2c9c8c878bbb1b4ff02657403a810af",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint-wrapped-values.js",
+    "sha256": "753745e8e696ed3771412e8083dee8c2b2c9c8c878bbb1b4ff02657403a810af",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint.js",
+    "sha256": "e310a8ca729829971699beacb8d35d4c75bf7af4df180679e27a7a3b5c6db345",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/bigint.js",
+    "sha256": "e310a8ca729829971699beacb8d35d4c75bf7af4df180679e27a7a3b5c6db345",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/left-shift/order-of-evaluation.js",
+    "sha256": "a336882cf8cc8934524d1304d2195463bff27e7a836415cd18614f0c8cbf55b5",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/left-shift/order-of-evaluation.js",
+    "sha256": "a336882cf8cc8934524d1304d2195463bff27e7a836415cd18614f0c8cbf55b5",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A1.js",
+    "sha256": "b4c91cc994872986ce0c016317eec5f806b8238f109e6faea2b698f893da54e7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A1.js",
+    "sha256": "b4c91cc994872986ce0c016317eec5f806b8238f109e6faea2b698f893da54e7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T1.js",
+    "sha256": "ae12ec8fe026e2e1316eac6b54d06d8a86a15d5703ec02c7a49997963f765df7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T1.js",
+    "sha256": "ae12ec8fe026e2e1316eac6b54d06d8a86a15d5703ec02c7a49997963f765df7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T2.js",
+    "sha256": "489aa7a933af14fd4aeae8b712c12af925f444df4d1dff7c1220710f8259839d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T2.js",
+    "sha256": "489aa7a933af14fd4aeae8b712c12af925f444df4d1dff7c1220710f8259839d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T3.js",
+    "sha256": "48087cdbfc5122946ab140df270dabaec8007b9537ce5a594263425cf6cc1274",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.1_T3.js",
+    "sha256": "48087cdbfc5122946ab140df270dabaec8007b9537ce5a594263425cf6cc1274",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.2_T1.js",
+    "sha256": "e4ebf2a8c5683fd95cad11f2cf6691cfc063e87d2241c39cdb3c7cd1f1ecb7b8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.2_T1.js",
+    "sha256": "e4ebf2a8c5683fd95cad11f2cf6691cfc063e87d2241c39cdb3c7cd1f1ecb7b8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.3_T1.js",
+    "sha256": "25ec7f5a380e51bbe98f80cd5c617c9a1a483e93ddcf1daa7fedf7273cd8ca16",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.3_T1.js",
+    "sha256": "25ec7f5a380e51bbe98f80cd5c617c9a1a483e93ddcf1daa7fedf7273cd8ca16",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.4_T1.js",
+    "sha256": "9547ea335ca528317e95216086dd2dc3cb4815f375aa7ab289597ec8d5159980",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.4_T1.js",
+    "sha256": "9547ea335ca528317e95216086dd2dc3cb4815f375aa7ab289597ec8d5159980",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.4_T2.js",
+    "sha256": "b05c6ba6839c473569e1749fa2055ed011b409e7ee1b820408abb063cc6e052e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.4_T2.js",
+    "sha256": "b05c6ba6839c473569e1749fa2055ed011b409e7ee1b820408abb063cc6e052e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A2.4_T3.js",
+    "sha256": "4d2c77afe78625e275f0a33d6a2be7cf1fee368b8307ec615b7d2e34274955e3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.1.js",
+    "sha256": "e4a92b82b19df7681eb704348b7a270585982d2b027a342e617c1e3ce5c339e4",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.1.js",
+    "sha256": "e4a92b82b19df7681eb704348b7a270585982d2b027a342e617c1e3ce5c339e4",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.2.js",
+    "sha256": "e46adfd43b928303f4b377d114a6cd5414325870aadeab92fb6e044b0a12a243",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.2.js",
+    "sha256": "e46adfd43b928303f4b377d114a6cd5414325870aadeab92fb6e044b0a12a243",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.3.js",
+    "sha256": "96a65a9c81a50b56346ae63ecd21d08d51bff4eb6ac2b6d35140e92e09ceb2ea",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.3.js",
+    "sha256": "96a65a9c81a50b56346ae63ecd21d08d51bff4eb6ac2b6d35140e92e09ceb2ea",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.4.js",
+    "sha256": "b470cd9db6ec3c0c3b74f3f4e9359b894e427509e2b08d43e311182675102df3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.4.js",
+    "sha256": "b470cd9db6ec3c0c3b74f3f4e9359b894e427509e2b08d43e311182675102df3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.5.js",
+    "sha256": "cb334747ec3580048918e82099c7308312bc219c66d46a9169293ebe1d74afcd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T1.5.js",
+    "sha256": "cb334747ec3580048918e82099c7308312bc219c66d46a9169293ebe1d74afcd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.1.js",
+    "sha256": "4100835fac8e1fb0eca12b9d2b14359dfc04e3dbc06936d17b2e211d74f01b9f",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.1.js",
+    "sha256": "4100835fac8e1fb0eca12b9d2b14359dfc04e3dbc06936d17b2e211d74f01b9f",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.2.js",
+    "sha256": "0ee0fe5cb012b949e72b4f446acd14fe99cbb40e0384b5a947f2ee03bca27ca9",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.2.js",
+    "sha256": "0ee0fe5cb012b949e72b4f446acd14fe99cbb40e0384b5a947f2ee03bca27ca9",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.3.js",
+    "sha256": "7fa6fe67382ac7e9efe6ef80f4a64d0f94b7be85229921607785ce338e830d8c",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.3.js",
+    "sha256": "7fa6fe67382ac7e9efe6ef80f4a64d0f94b7be85229921607785ce338e830d8c",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.4.js",
+    "sha256": "e892ee4356683e2a56ea1a639b15d4975b5a9aed32d539731cdcbd199d3a10b1",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.4.js",
+    "sha256": "e892ee4356683e2a56ea1a639b15d4975b5a9aed32d539731cdcbd199d3a10b1",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.5.js",
+    "sha256": "48d55b90f492c9d577e6355a48bbf3aa07adbe507dafdec859080d7b27e9789d",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.5.js",
+    "sha256": "48d55b90f492c9d577e6355a48bbf3aa07adbe507dafdec859080d7b27e9789d",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.6.js",
+    "sha256": "27f842b5b1028edcb911d8d09d37a3c635d11e5c760d8e9d4f8cab7da143d758",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.6.js",
+    "sha256": "27f842b5b1028edcb911d8d09d37a3c635d11e5c760d8e9d4f8cab7da143d758",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.7.js",
+    "sha256": "3fbf787804cdf19bb1667b62a2541ff6afdf4ca63f634bb770eeaec7d7da0582",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.7.js",
+    "sha256": "3fbf787804cdf19bb1667b62a2541ff6afdf4ca63f634bb770eeaec7d7da0582",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.8.js",
+    "sha256": "efdf1d7acdccb41fbbc5e02380a7edf5a1dc849850931b0a31ced4b8f6ee00b1",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.8.js",
+    "sha256": "efdf1d7acdccb41fbbc5e02380a7edf5a1dc849850931b0a31ced4b8f6ee00b1",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.9.js",
+    "sha256": "3d3a10fd56e8af8b2259bf738f3a5faf743ad7eeafe422abcd089d999b741be1",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/S11.10.3_A3_T2.9.js",
+    "sha256": "3d3a10fd56e8af8b2259bf738f3a5faf743ad7eeafe422abcd089d999b741be1",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-and-number.js",
+    "sha256": "35a8798a847d42e02e4b6b93ce4d4616f45e2edbb87c8df9f8bd7b57e872498a",
+    "variant": "sloppy",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-and-number.js",
+    "sha256": "35a8798a847d42e02e4b6b93ce4d4616f45e2edbb87c8df9f8bd7b57e872498a",
+    "variant": "strict",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-errors.js",
+    "sha256": "6a0f283aa0eb07f68ed480456d361a8e35601dcb90b97698e0944a141d4b5c08",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-errors.js",
+    "sha256": "6a0f283aa0eb07f68ed480456d361a8e35601dcb90b97698e0944a141d4b5c08",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-non-primitive.js",
+    "sha256": "b1cbcc2c1b5b7c1252c0d5df69b459b6caba7fec8fa084fbae8ea0c0818bd6a4",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-non-primitive.js",
+    "sha256": "b1cbcc2c1b5b7c1252c0d5df69b459b6caba7fec8fa084fbae8ea0c0818bd6a4",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-toprimitive.js",
+    "sha256": "b2a291ffe95febdf580d3fd187e70837113cc2a322032ebccc7ddd58160449c4",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'toPrimitive': Symbol API"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-toprimitive.js",
+    "sha256": "b2a291ffe95febdf580d3fd187e70837113cc2a322032ebccc7ddd58160449c4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'toPrimitive': Symbol API"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-wrapped-values.js",
+    "sha256": "7fe192c1cce6c3715d72a2a6433ca04e61bc169f9f576175e42d532823c2b330",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint-wrapped-values.js",
+    "sha256": "7fe192c1cce6c3715d72a2a6433ca04e61bc169f9f576175e42d532823c2b330",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint.js",
+    "sha256": "cffe4579297700a00329532e586fe2327d87b26cb720cc775256fa3ae2f7dac2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/bigint.js",
+    "sha256": "cffe4579297700a00329532e586fe2327d87b26cb720cc775256fa3ae2f7dac2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-or/order-of-evaluation.js",
+    "sha256": "5b053ab580e6c585fcda2873cfe25db91050cdfd6a1a946ce674f8e17a8a411e",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-or/order-of-evaluation.js",
+    "sha256": "5b053ab580e6c585fcda2873cfe25db91050cdfd6a1a946ce674f8e17a8a411e",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A1.js",
+    "sha256": "b2435804604e788a7f03b9c694e79b5ee3c15a644bde5fadfb913dd6dfb3678e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A1.js",
+    "sha256": "b2435804604e788a7f03b9c694e79b5ee3c15a644bde5fadfb913dd6dfb3678e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.1_T1.js",
+    "sha256": "c479930f370e76a5fa902494e02c98732ec93eda77e181de1b36c75fb443dab7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.1_T1.js",
+    "sha256": "c479930f370e76a5fa902494e02c98732ec93eda77e181de1b36c75fb443dab7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.1_T2.js",
+    "sha256": "b30e074db4eaac79e1bb6d459984a68a617fc6e2d274cbc30fab910b04e2f327",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.1_T2.js",
+    "sha256": "b30e074db4eaac79e1bb6d459984a68a617fc6e2d274cbc30fab910b04e2f327",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.2_T1.js",
+    "sha256": "2341722abb9c2e222f811f09e55926a9acaa8ca5ccfaf90fe60e69297d8868e1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A2.2_T1.js",
+    "sha256": "2341722abb9c2e222f811f09e55926a9acaa8ca5ccfaf90fe60e69297d8868e1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T1.js",
+    "sha256": "6a4a29aa5cd8f8c0f26a53ffdb82947f99ef55c00e45304e5b907c24805374a4",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T1.js",
+    "sha256": "6a4a29aa5cd8f8c0f26a53ffdb82947f99ef55c00e45304e5b907c24805374a4",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T2.js",
+    "sha256": "8c8d5ced3f0b7955fd4924908202c5352c3ff962050cf01c187fceafcb5344a8",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T2.js",
+    "sha256": "8c8d5ced3f0b7955fd4924908202c5352c3ff962050cf01c187fceafcb5344a8",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T3.js",
+    "sha256": "4424f2900ca07ce3c2dd55cbefa652b39b36a7eeaa0d6df3eafe7501734466b7",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T3.js",
+    "sha256": "4424f2900ca07ce3c2dd55cbefa652b39b36a7eeaa0d6df3eafe7501734466b7",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T4.js",
+    "sha256": "5c0e4def30b04af0b5cb7a99eb896efa6d780002d5931c39ad49785f8c0ff9cf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T4.js",
+    "sha256": "5c0e4def30b04af0b5cb7a99eb896efa6d780002d5931c39ad49785f8c0ff9cf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T5.js",
+    "sha256": "1899008798a45b3b93370648528545154e9bdaee0b4007aa9fee80b0eb0def25",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S11.4.8_A3_T5.js",
+    "sha256": "1899008798a45b3b93370648528545154e9bdaee0b4007aa9fee80b0eb0def25",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.1_T2.js",
+    "sha256": "e578525ca0fb43405e56dee1ab6786d79009a89093e7a693cee0c065b0edf151",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.1_T2.js",
+    "sha256": "e578525ca0fb43405e56dee1ab6786d79009a89093e7a693cee0c065b0edf151",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.2_T2.js",
+    "sha256": "4a57abde05dae552ebc5d44b256ff78c4470fc4dceeccef56312b2e2b027cc0f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.2_T2.js",
+    "sha256": "4a57abde05dae552ebc5d44b256ff78c4470fc4dceeccef56312b2e2b027cc0f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.3_T2.js",
+    "sha256": "80bb1b7b5d16d219926655793c2c8b2635e2d62ff6866c776e3dbe99342fa9d9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A2.3_T2.js",
+    "sha256": "80bb1b7b5d16d219926655793c2c8b2635e2d62ff6866c776e3dbe99342fa9d9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A3.1_T4.js",
+    "sha256": "e617892b3d69b08621b91dc2dc75f816938ad7fc74e0582040acdf807cc375e0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A3.1_T4.js",
+    "sha256": "e617892b3d69b08621b91dc2dc75f816938ad7fc74e0582040acdf807cc375e0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A3.2_T2.js",
+    "sha256": "80d3dcf0635ffb996091c09f0bf7824ac6743aa3934adacc3f37d8f511196495",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/S9.5_A3.2_T2.js",
+    "sha256": "80d3dcf0635ffb996091c09f0bf7824ac6743aa3934adacc3f37d8f511196495",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/bitwise-not/bigint-non-primitive.js",
+    "sha256": "ca3b7006198adf5c687f79cc1a4ff1a3b505bc94515c2372ba4bca79c301348d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-not/bigint-non-primitive.js",
+    "sha256": "ca3b7006198adf5c687f79cc1a4ff1a3b505bc94515c2372ba4bca79c301348d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-not/bigint.js",
+    "sha256": "ca939ffef576feaba4bd7ed69a437118384daed506c7285cc4e750fdda7e1f83",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/bitwise-not/bigint.js",
+    "sha256": "ca939ffef576feaba4bd7ed69a437118384daed506c7285cc4e750fdda7e1f83",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-11-s.js",
+    "sha256": "d8268662741a95bc2a6c6f021354477ed4874dbda384eec99b89bc40afbb90d4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-11-s.js",
+    "sha256": "d8268662741a95bc2a6c6f021354477ed4874dbda384eec99b89bc40afbb90d4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-17-s.js",
+    "sha256": "1cc14113ca0cb950b56232ea6dcd92712fd431a64a2f218efb7c6a704a0041f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-17-s.js",
+    "sha256": "1cc14113ca0cb950b56232ea6dcd92712fd431a64a2f218efb7c6a704a0041f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-19-s.js",
+    "sha256": "50d9dd666fab10f620eae91d814921d7c2b03d3343fbbb203b9892e517ed9cb1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-19-s.js",
+    "sha256": "50d9dd666fab10f620eae91d814921d7c2b03d3343fbbb203b9892e517ed9cb1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-22-s.js",
+    "sha256": "eccc16d2bcb1a34eaa93a61853b5bbb147075d366a5d13770fe8bc7f26c91d7e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-22-s.js",
+    "sha256": "eccc16d2bcb1a34eaa93a61853b5bbb147075d366a5d13770fe8bc7f26c91d7e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-26-s.js",
+    "sha256": "2d48f2b21e3c8557645cdaf8788b47e798679e7f2ecef736431a49da6c2f79be",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-28-s.js",
+    "sha256": "a3a35968a6f29fb6f29094516fb71ffbaf2bd24f75468be6bacda4a1f6b4948b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-33-s.js",
+    "sha256": "55a256d849e86d32ab5896f5e25a899d86997d10cb88a128261c0add648a5136",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-37-s.js",
+    "sha256": "2b90ce31e2fc8190f9095b1e86114729f907495a322a7c8d94f6813436aef129",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-39-s.js",
+    "sha256": "63e535cfe1e12e7d82c468c24bc0804da79bc948ac88e8b09429ebc5b7ddffff",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-4-s.js",
+    "sha256": "0fa130b05397cbc4f6ed3cdba9d0d9c57bef70e874d1b3ecfacfe0a0f33cac49",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-4-s.js",
+    "sha256": "0fa130b05397cbc4f6ed3cdba9d0d9c57bef70e874d1b3ecfacfe0a0f33cac49",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-44-s.js",
+    "sha256": "8819e7ba765e75b52206ff2ee996f25e11dd445f271fbf1ba14238004b12f391",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-48-s.js",
+    "sha256": "5eb505f03ae054a340931413a22e85ebe039165fa765720f164ab3d29d95f1f3",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-50-s.js",
+    "sha256": "4c02c1687f2cd92aa2b68a119e4427a9666cd652fe0c3013bdf84f4cbebfb3e6",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-55-s.js",
+    "sha256": "779701f264686f12b2984fba3ae133e30a20201fc79b09c5fd97531688fb40ae",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-6-s.js",
+    "sha256": "5512efeb298132c68f78139094b10ec0ae0f11c5f1755b079b986236f3045b7c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/11.13.2-6-s.js",
+    "sha256": "5512efeb298132c68f78139094b10ec0ae0f11c5f1755b079b986236f3045b7c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.11.js",
+    "sha256": "081d8342d92c0c1d121e89c337c956b1853b5795f947930a9ccf9bcb1cadf896",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.11.js",
+    "sha256": "081d8342d92c0c1d121e89c337c956b1853b5795f947930a9ccf9bcb1cadf896",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+    "sha256": "aa5d6391d9204b5198cd1e597b4a8301fb2f011826af7f18ee34f1c1914978e0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+    "sha256": "aa5d6391d9204b5198cd1e597b4a8301fb2f011826af7f18ee34f1c1914978e0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.6.js",
+    "sha256": "01597d00a3298736470fa6710ac3a8072a532390c26c51c44d8a270bf98619cb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T1.6.js",
+    "sha256": "01597d00a3298736470fa6710ac3a8072a532390c26c51c44d8a270bf98619cb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.11.js",
+    "sha256": "a22b6f8a8c9f9fff4c5d8a127beb5c6f075575d20492e288edc9514428be804c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.11.js",
+    "sha256": "a22b6f8a8c9f9fff4c5d8a127beb5c6f075575d20492e288edc9514428be804c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+    "sha256": "00cff40c9ead55b39a863632a0a534f2803288fbaa4db0883acf0ab0bedfb35a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+    "sha256": "00cff40c9ead55b39a863632a0a534f2803288fbaa4db0883acf0ab0bedfb35a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.6.js",
+    "sha256": "5156f3ee7071b4023c2b03013cae5fc7ada1c1d4b06b54baecb85ff95ba9e578",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T2.6.js",
+    "sha256": "5156f3ee7071b4023c2b03013cae5fc7ada1c1d4b06b54baecb85ff95ba9e578",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.11.js",
+    "sha256": "4d2d84b23e47a22dd23129a1afadb3ea37b507cf030f8b89fe98adcef3f6a258",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.11.js",
+    "sha256": "4d2d84b23e47a22dd23129a1afadb3ea37b507cf030f8b89fe98adcef3f6a258",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+    "sha256": "a832dd096ae870169ffd6cf4204249c108dd502d9d283a781ffb8075a6e85636",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+    "sha256": "a832dd096ae870169ffd6cf4204249c108dd502d9d283a781ffb8075a6e85636",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.6.js",
+    "sha256": "5fe0596087499fa5e427f9ff77a5aa245c9f1c977869385c2a72489d093d79b9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A2.1_T3.6.js",
+    "sha256": "5fe0596087499fa5e427f9ff77a5aa245c9f1c977869385c2a72489d093d79b9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T11.js",
+    "sha256": "760d0a39d71f49a2c9c3d7198088b73a0ec858272dff849d542fc7e2650be503",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T11.js",
+    "sha256": "760d0a39d71f49a2c9c3d7198088b73a0ec858272dff849d542fc7e2650be503",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+    "sha256": "74de188a25aecd5e4f1f1bc25726084fead518f488516a2a1b1d8388261045e1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+    "sha256": "74de188a25aecd5e4f1f1bc25726084fead518f488516a2a1b1d8388261045e1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T6.js",
+    "sha256": "0deb8276904b1e83e90a9ce3aa9e2c11543450a55a759752097c55eaf5f3ff2c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.1_T6.js",
+    "sha256": "0deb8276904b1e83e90a9ce3aa9e2c11543450a55a759752097c55eaf5f3ff2c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T11.js",
+    "sha256": "035a300c53ea10a37365db5038b8582fd8a9bc8e14fc33c79e4d23005b8afb2d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T11.js",
+    "sha256": "035a300c53ea10a37365db5038b8582fd8a9bc8e14fc33c79e4d23005b8afb2d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+    "sha256": "367a0626b0823ab225e40b7de7f1f262e8047dbac3b67fc21a5cf55b167d833a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+    "sha256": "367a0626b0823ab225e40b7de7f1f262e8047dbac3b67fc21a5cf55b167d833a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T6.js",
+    "sha256": "9a80119f72c6071479416391436e9e054830981ab880883d005e95cff7ba45e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A3.2_T6.js",
+    "sha256": "9a80119f72c6071479416391436e9e054830981ab880883d005e95cff7ba45e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.1.js",
+    "sha256": "a9813f1e45856935d949caceda35df786c8a9063ecc9c4e3102c47f45dc5791e",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.1.js",
+    "sha256": "a9813f1e45856935d949caceda35df786c8a9063ecc9c4e3102c47f45dc5791e",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.2.js",
+    "sha256": "a2fdb1776dffc460676e39eac4436c5e472be9a6655120d74b5a3e05c34a21fe",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.2.js",
+    "sha256": "a2fdb1776dffc460676e39eac4436c5e472be9a6655120d74b5a3e05c34a21fe",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.3.js",
+    "sha256": "54918b84940bd7b2f06268c9515786bc2f73be97c6bcd6359d30e9e71aa60a63",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.3.js",
+    "sha256": "54918b84940bd7b2f06268c9515786bc2f73be97c6bcd6359d30e9e71aa60a63",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.4.js",
+    "sha256": "e26f98f86ad664044fa7f64fe1470e177fb31352953419505081de26ec7d74e0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T1.4.js",
+    "sha256": "e26f98f86ad664044fa7f64fe1470e177fb31352953419505081de26ec7d74e0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.1.js",
+    "sha256": "832d5370d14f0e339e0a41885b977114d6234a33cbfbefbf49cd3340f8be1a3b",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.1.js",
+    "sha256": "832d5370d14f0e339e0a41885b977114d6234a33cbfbefbf49cd3340f8be1a3b",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.2.js",
+    "sha256": "fad3271a4a24de8cc4bdf38c8c7d18a56887e49e674032e63c005e5531bee528",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.2.js",
+    "sha256": "fad3271a4a24de8cc4bdf38c8c7d18a56887e49e674032e63c005e5531bee528",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.3.js",
+    "sha256": "f5e738e9b1bf37ece01d2f93069f237b1c1a4cdf9c1812879d2e3daef3991fb6",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.3.js",
+    "sha256": "f5e738e9b1bf37ece01d2f93069f237b1c1a4cdf9c1812879d2e3daef3991fb6",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.4.js",
+    "sha256": "0aec1395708588af338cac2f9db9a153e2ae9256f80aa350ca60176e3c895f0c",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.4.js",
+    "sha256": "0aec1395708588af338cac2f9db9a153e2ae9256f80aa350ca60176e3c895f0c",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.5.js",
+    "sha256": "8fdd13f0cafb3d5ac20c9512495f4b85d03a91095d3bbd17dd2c88bfddad5e9e",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.5.js",
+    "sha256": "8fdd13f0cafb3d5ac20c9512495f4b85d03a91095d3bbd17dd2c88bfddad5e9e",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.6.js",
+    "sha256": "d346e0dbc8a33cbc80440dc170b763900081cdc800a71519a605e291922bfebf",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.6.js",
+    "sha256": "d346e0dbc8a33cbc80440dc170b763900081cdc800a71519a605e291922bfebf",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.7.js",
+    "sha256": "986c0cb2c29aad7fe6d7e68f3cc0fc2b05932660603b5e5cfcdce8eeef64eeee",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.7.js",
+    "sha256": "986c0cb2c29aad7fe6d7e68f3cc0fc2b05932660603b5e5cfcdce8eeef64eeee",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.8.js",
+    "sha256": "c7126b26df300770aa8a2aabdbe8340cfd80da58c6f6a2cf9d052b08bec4e253",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.8.js",
+    "sha256": "c7126b26df300770aa8a2aabdbe8340cfd80da58c6f6a2cf9d052b08bec4e253",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.9.js",
+    "sha256": "3633adafe1e25b1003d76db3f795ea21f747ad41b370b3a81cfd596ff43a8394",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.11_T2.9.js",
+    "sha256": "3633adafe1e25b1003d76db3f795ea21f747ad41b370b3a81cfd596ff43a8394",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.1.js",
+    "sha256": "8e7ef16e139ce0dff13777a0f395ea7b7230e112f02fce41a9cd70d194b60252",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.1.js",
+    "sha256": "8e7ef16e139ce0dff13777a0f395ea7b7230e112f02fce41a9cd70d194b60252",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.2.js",
+    "sha256": "2282be4209e401e2ee99ab064dede094ad395f28095bc8d1b217de6d460e14db",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.2.js",
+    "sha256": "2282be4209e401e2ee99ab064dede094ad395f28095bc8d1b217de6d460e14db",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.3.js",
+    "sha256": "dcbc69ab0cb0cd64e8288187a610440ba3b2ef78bb55c462d6c8c7004e847dcb",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.3.js",
+    "sha256": "dcbc69ab0cb0cd64e8288187a610440ba3b2ef78bb55c462d6c8c7004e847dcb",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.4.js",
+    "sha256": "40634ddd0b91799f1b0a47334c4c9b79a57aacd7077d7fe1bd753c9af50eb1d1",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T1.4.js",
+    "sha256": "40634ddd0b91799f1b0a47334c4c9b79a57aacd7077d7fe1bd753c9af50eb1d1",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.1.js",
+    "sha256": "c0e5452ef69d7814f37d1874b74090e45f01a6e52c17a178b0d934001b771ec6",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.1.js",
+    "sha256": "c0e5452ef69d7814f37d1874b74090e45f01a6e52c17a178b0d934001b771ec6",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.2.js",
+    "sha256": "e2311e829de9c2a4e35cf74cccc0bf0290ccb74135f0625a00474097f6ad7549",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.2.js",
+    "sha256": "e2311e829de9c2a4e35cf74cccc0bf0290ccb74135f0625a00474097f6ad7549",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.3.js",
+    "sha256": "29e3d25e9d8847eb228c04a8188d8489f48a703f72cfa60dcc8bc2bf90e33c58",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.3.js",
+    "sha256": "29e3d25e9d8847eb228c04a8188d8489f48a703f72cfa60dcc8bc2bf90e33c58",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.4.js",
+    "sha256": "c7cb29f816ef5b9db5781f17ebea96e9934c781fa0f4153a32ee4391dd088394",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.4.js",
+    "sha256": "c7cb29f816ef5b9db5781f17ebea96e9934c781fa0f4153a32ee4391dd088394",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.5.js",
+    "sha256": "27aa2a61720dfa3661d083a31e9d6b72c40d48cd473ff2abfe8088d55104baa6",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.5.js",
+    "sha256": "27aa2a61720dfa3661d083a31e9d6b72c40d48cd473ff2abfe8088d55104baa6",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.6.js",
+    "sha256": "4abaf4b8d79a9e365e8913c9140fa0be434014a8520ba3ca9ee92f5ff52cbe9d",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.6.js",
+    "sha256": "4abaf4b8d79a9e365e8913c9140fa0be434014a8520ba3ca9ee92f5ff52cbe9d",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.7.js",
+    "sha256": "2e49791857a784bb88c9a2751546d6ded546218ccbcf73d97c52e2efe0e2b999",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.7.js",
+    "sha256": "2e49791857a784bb88c9a2751546d6ded546218ccbcf73d97c52e2efe0e2b999",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.8.js",
+    "sha256": "9dc6c7634ceb3b821be2a50700a5514a4628417892232726b55034fe8c16ff5f",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.8.js",
+    "sha256": "9dc6c7634ceb3b821be2a50700a5514a4628417892232726b55034fe8c16ff5f",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.9.js",
+    "sha256": "111528536e4fc24bf1e18cddac5458dc19c47379baef7fd943dfb5f75a32615e",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.4_T2.9.js",
+    "sha256": "111528536e4fc24bf1e18cddac5458dc19c47379baef7fd943dfb5f75a32615e",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.1.js",
+    "sha256": "0d5a636b44ee4b3be7a5da83ade9da6af8414d816fdc954b1cff36ab8c5a7c29",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.1.js",
+    "sha256": "0d5a636b44ee4b3be7a5da83ade9da6af8414d816fdc954b1cff36ab8c5a7c29",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.2.js",
+    "sha256": "a71fc3a37ce5b9a5b15ad7227cd34086336779119c8a364c066318b16dd660cd",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.2.js",
+    "sha256": "a71fc3a37ce5b9a5b15ad7227cd34086336779119c8a364c066318b16dd660cd",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.3.js",
+    "sha256": "39b3927234080d014f7363bac4b12095490624ffc9231eba902d2ec2098d5af3",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.3.js",
+    "sha256": "39b3927234080d014f7363bac4b12095490624ffc9231eba902d2ec2098d5af3",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.4.js",
+    "sha256": "15e925708a56e4473b4e4f1ec9a2e61cf281fe96f42d680f0f5fc043dab3b640",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T1.4.js",
+    "sha256": "15e925708a56e4473b4e4f1ec9a2e61cf281fe96f42d680f0f5fc043dab3b640",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.1.js",
+    "sha256": "959705fe9e59551734344ab6778978eef48243839804f0c5d01f136e67b54777",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.1.js",
+    "sha256": "959705fe9e59551734344ab6778978eef48243839804f0c5d01f136e67b54777",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.2.js",
+    "sha256": "0e184d4cefd6446990695cc8d8b95e7fd5f4682f8464b872a447221f0828b854",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.2.js",
+    "sha256": "0e184d4cefd6446990695cc8d8b95e7fd5f4682f8464b872a447221f0828b854",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.3.js",
+    "sha256": "b225eef4e2346f29fbf775497c2db263d6c24c153192e4306758481f6147272b",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.3.js",
+    "sha256": "b225eef4e2346f29fbf775497c2db263d6c24c153192e4306758481f6147272b",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.4.js",
+    "sha256": "c7961e4d5a1ab8371f434c8412193bb2fc4e44dcd6ed46ceec35b78f2c4e83ad",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.4.js",
+    "sha256": "c7961e4d5a1ab8371f434c8412193bb2fc4e44dcd6ed46ceec35b78f2c4e83ad",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.5.js",
+    "sha256": "d14cef204328e7cc2864923cd7615ba8eb5e704fac1950d9b7729a028277b6ce",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.5.js",
+    "sha256": "d14cef204328e7cc2864923cd7615ba8eb5e704fac1950d9b7729a028277b6ce",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.6.js",
+    "sha256": "1901cbd72419a076e3843f776a9ebf09ff6c473dac0855319f808df4bd7ebe8c",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.6.js",
+    "sha256": "1901cbd72419a076e3843f776a9ebf09ff6c473dac0855319f808df4bd7ebe8c",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.7.js",
+    "sha256": "09b55c468eb6007faa37a92e1d9c1cb6726b7f9a186aa23b155214990c94b391",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.7.js",
+    "sha256": "09b55c468eb6007faa37a92e1d9c1cb6726b7f9a186aa23b155214990c94b391",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.8.js",
+    "sha256": "a20be235cb80d16c86a7d077460c4eb83d82a328cea7835e00695fb72e98b3c5",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.8.js",
+    "sha256": "a20be235cb80d16c86a7d077460c4eb83d82a328cea7835e00695fb72e98b3c5",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.9.js",
+    "sha256": "88e94adafec3459e0e2dd1692a16c840faef25a67e50aa8c8e3420b50b646c7a",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A4.6_T2.9.js",
+    "sha256": "88e94adafec3459e0e2dd1692a16c840faef25a67e50aa8c8e3420b50b646c7a",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T1.js",
+    "sha256": "45c1b3d068f3ebad53cb9662df4a485b77e1d052677abc4f64cc83caa383e05c",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T2.js",
+    "sha256": "f9a9fa834bf0efd11b5b502c497df0b158fc1da30aa76a69446a984ab1e88aa1",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T3.js",
+    "sha256": "3947c370e31614dc74a9b5bf456492c7bc28e358dd4bf5cae0a713767af502e6",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T4.js",
+    "sha256": "0c95117a579ecd875c71d001b09c34ce6203fb9f3b39e38f9b4c20836dd06afb",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T5.js",
+    "sha256": "ada98bfd778c9c5f51b19e62b244f95a26bac1b5e20077d5f3fc2a8c3dcc82ef",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.11_T5.js",
+    "sha256": "ada98bfd778c9c5f51b19e62b244f95a26bac1b5e20077d5f3fc2a8c3dcc82ef",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T1.js",
+    "sha256": "dcfb04e8f7c3d90959163d783e185806dcef24eb8aef0672e8119c55a8991db2",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T2.js",
+    "sha256": "96cff1d3132904bb60ea79c70e1bfce209b6beb661bf24a391b3094c4969a6ee",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T3.js",
+    "sha256": "e81dec213e7f2d1503054148418cfe924311eaedd0c763e717b472e05b38b124",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T4.js",
+    "sha256": "39796f7d6475aca998c62cd9819c7d2a167c2019c22fb126b04b9c81eadb8c7b",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T5.js",
+    "sha256": "6caa84ebd3bae6f1783da390d30b3bc6833d5c473939f5c451657b0e54772d7f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.4_T5.js",
+    "sha256": "6caa84ebd3bae6f1783da390d30b3bc6833d5c473939f5c451657b0e54772d7f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T1.js",
+    "sha256": "270f8ba96910bca7cc0c8d73b726ca10766131cca01cc322fefca5eb82132192",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T2.js",
+    "sha256": "9c6719788b21fda904d9a6cdf4ad71a489dcb3a6c22cf71850d91ddcbd191831",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T3.js",
+    "sha256": "abb7f74d3f1d8d96ca1c145388d2f4269de7fab508f8c5b5171ca87dab2805c3",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T4.js",
+    "sha256": "5380ad06b441f973f076ae5950303bc9984b27804ced1863cc27312408dd6900",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T5.js",
+    "sha256": "38f1849fb622a0d5dc4207ccd749b54cc8cef89eb0e4297cb92022d504e41915",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A5.6_T5.js",
+    "sha256": "38f1849fb622a0d5dc4207ccd749b54cc8cef89eb0e4297cb92022d504e41915",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A6.11_T1.js",
+    "sha256": "0136cc71ba40a79d0086a19099c5b83f24edcefd958d39b2e78a0ee1a71cdff8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+    "sha256": "37fc2b731a23e2ab0bcaf86e1557fe88dda07a8503955e901a3a9ca587ae3ab7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A6.6_T1.js",
+    "sha256": "82984a04df3f378a12b6a99fefead2f24cc31b32bf99ad18ab413b41b751aa20",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T1.js",
+    "sha256": "3ecb6ca97b0efd91bad8b0dafda4f03c16ded7a249c5bcb703dbf5d5143b3056",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T1.js",
+    "sha256": "3ecb6ca97b0efd91bad8b0dafda4f03c16ded7a249c5bcb703dbf5d5143b3056",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T2.js",
+    "sha256": "e5d21381332dbdf3e50f7d55f417c081b7a5c0196e2bdb21886be219be9f57d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T2.js",
+    "sha256": "e5d21381332dbdf3e50f7d55f417c081b7a5c0196e2bdb21886be219be9f57d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T3.js",
+    "sha256": "4efed9547eb237663d5818fc0cfd808fa892e1f2e950769f7e0c4a0db81c6947",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T3.js",
+    "sha256": "4efed9547eb237663d5818fc0cfd808fa892e1f2e950769f7e0c4a0db81c6947",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+    "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.11_T4.js",
+    "sha256": "8535a14a16e6789d353b65594778deddcae9cea6a9adc5a206a3f8b6f26a1b55",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T1.js",
+    "sha256": "add38662d85a587f167345052fc1c536856dff854e4d6aa1afda8a5494ed6b2f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T1.js",
+    "sha256": "add38662d85a587f167345052fc1c536856dff854e4d6aa1afda8a5494ed6b2f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T2.js",
+    "sha256": "7ac3f4b18e6ffaba0c07e903f73188cecec6c08171ec72fc6170c1e0b1206ec2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T2.js",
+    "sha256": "7ac3f4b18e6ffaba0c07e903f73188cecec6c08171ec72fc6170c1e0b1206ec2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T3.js",
+    "sha256": "dd05d306e9cacd9a7d60ddb512fd62057dfdf8b1915bbd06dc6b5f5af7b13081",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T3.js",
+    "sha256": "dd05d306e9cacd9a7d60ddb512fd62057dfdf8b1915bbd06dc6b5f5af7b13081",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+    "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.4_T4.js",
+    "sha256": "e99728365ad5e92fe4d9457bd4cc70078b9ee8818f70a528f884d523ffa7f4f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T1.js",
+    "sha256": "a9465dfcb762d2c120605fcae3d04de8105ebaed3e640400b9afb2349b55c55f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T1.js",
+    "sha256": "a9465dfcb762d2c120605fcae3d04de8105ebaed3e640400b9afb2349b55c55f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T2.js",
+    "sha256": "1ddebd14771b57566d39cc77e1d6a5df13378fe69ecc32871030db30f351b321",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T2.js",
+    "sha256": "1ddebd14771b57566d39cc77e1d6a5df13378fe69ecc32871030db30f351b321",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T3.js",
+    "sha256": "e3ecf263e478237b63a9240337be7b0cfdd07da5f491f552c1827b5f201b3324",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T3.js",
+    "sha256": "e3ecf263e478237b63a9240337be7b0cfdd07da5f491f552c1827b5f201b3324",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+    "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/S11.13.2_A7.6_T4.js",
+    "sha256": "909d2d5d8745a58756c502dfa980a7ffc3e21bf24530571534d6d412091d06dc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-arguments-strict.js",
+    "sha256": "ce2bc914b50a972c29f3edad8911fa79a9de61e103362ba2eeb6ff5e5a29f4d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-eval-strict.js",
+    "sha256": "353ae8da25bb73ae999e6ffc814287251060e42e20bde076a225427f03c94f9c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-non-simple.js",
+    "sha256": "ad933dcc4ad6b41d266aef3eae64cab4bb9c59178b9453be90137fc04e440007",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 negative: parse/ReferenceError"
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-whitespace.js",
+    "sha256": "073f91b9b48543010ceecabd4d809869b950e23665a790339d2d113628e62e6b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/add-whitespace.js",
+    "sha256": "073f91b9b48543010ceecabd4d809869b950e23665a790339d2d113628e62e6b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/btws-or-non-simple.js",
+    "sha256": "ed4852b58d3bf8db5f0231885354c4ea5fa44bcd497ea6e2844cab30f412df51",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 negative: parse/ReferenceError"
+  },
+  {
+    "file": "language/expressions/compound-assignment/left-shift-non-simple.js",
+    "sha256": "539f87c0f2576638ca0d96a02a2f2108addf81d3678b916e6529b0d3847f527c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 negative: parse/ReferenceError"
+  },
+  {
+    "file": "language/expressions/compound-assignment/lshift-arguments-strict.js",
+    "sha256": "e538d2167343fe651a579656f21242ff92d8b89eea6e278cbb6ff4b18dc15298",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/lshift-eval-strict.js",
+    "sha256": "60906c8969e92f8541ae8c1b9c8ab510d2cf54f4e2f6d01b7af92d8f4ce6de67",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/lshift-whitespace.js",
+    "sha256": "190a4bd144591a0b4c319ac31fd5d7e179e66a093b88636d67ac500efa329fa7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/lshift-whitespace.js",
+    "sha256": "190a4bd144591a0b4c319ac31fd5d7e179e66a093b88636d67ac500efa329fa7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/or-arguments-strict.js",
+    "sha256": "a5b9957d12aad391ada64d36f331d77ecac653c77036554f8e7ac8a3fc688417",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/or-eval-strict.js",
+    "sha256": "b9607401aeffc5db8ed3a8d512ea0116b6320df3c6cfe95734bd7a3418ea8211",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/or-whitespace.js",
+    "sha256": "c103d560867116b428dbe138ce62bae1c5e6bb04a0e27cef47063079edcc5020",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/compound-assignment/or-whitespace.js",
+    "sha256": "c103d560867116b428dbe138ce62bae1c5e6bb04a0e27cef47063079edcc5020",
+    "variant": "strict",
+    "error": ""
+  }
+]
