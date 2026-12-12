@@ -1190,6 +1190,12 @@ export function strictEquality(left: Any, right: Any, knowledge: Knowledge = [])
       const finite = finiteChoiceRelation(left,right,"===",knowledge);
       if (finite) return finite;
     }
+    // An equality test against a concrete Boolean is the guard itself
+    // (or its negation). Reuse its facts on either side of the comparison.
+    if (isESBoolean(left) && isESBoolean(right)) {
+      if (typeof right.value === "boolean") return right.value ? left : negate(left, knowledge);
+      if (typeof left.value === "boolean") return left.value ? right : negate(right, knowledge);
+    }
     result.expression = { kind: "strict-equal", left, right };
   }
   return result;

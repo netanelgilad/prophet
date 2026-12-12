@@ -209,8 +209,8 @@ export function isThrownValue(arg: any): arg is TThrownValue {
 // throw, so ordinary finally handling and branch composition observe them.
 // They carry no value: BreakStatement and ContinueStatement have no operand,
 // and the loop result keeps the existing Undefined statement-value residual.
-// The parser rejects jumps outside an iteration statement, so only the
-// innermost loop driver consumes these; they never cross a function boundary.
+// The innermost switch or loop consumes an unlabeled break. A continue
+// passes through switches to its loop. Neither crosses a function boundary.
 export type TBreakValue = {
   type: "BreakValue";
 };

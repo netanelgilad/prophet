@@ -63,7 +63,7 @@ export function evaluateEval(args: Any[], caller: TExecutionContext, direct: boo
     }
   }
   local = instantiateDeclarations(statements, local, true, variableEnvironment);
-  // Preserve the existing evaluator's last-expression result while routing
+  // Preserve the last-expression and direct switch results while routing
   // each completion through normal scope restoration. General statement
   // completion values (e.g. an if as eval's last statement) remain a gap.
   const resume = (index: number, context: TExecutionContext): BranchResult => {
@@ -71,7 +71,7 @@ export function evaluateEval(args: Any[], caller: TExecutionContext, direct: boo
     const statement = statements[index];
     const node = index === statements.length - 1 && statement.type === "ExpressionStatement"
       ? statement.expression : statement;
-    const result = retainPendingStatements(evaluate(node, context), statements.slice(index + 1), context.value.sourceFile);
+    const result = retainPendingStatements(evaluate(node, context, index === statements.length - 1), statements.slice(index + 1), context.value.sourceFile);
     return mapCompletions(result, (value, after) => {
       if (index === statements.length - 1 || isThrownValue(value)) return [value, after];
       return resume(index + 1, after);

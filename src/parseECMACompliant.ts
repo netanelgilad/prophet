@@ -33,7 +33,7 @@ export function parseECMACompliant(code: string): ESTree.Program {
   restoreBigIntStaticKeyMetadata(program, code);
   sanitizeRegExpLiterals(program);
   correctStringLiteralValues(program);
-  validateFunctionDeclarations(program);
+  validateDeclarations(program, false);
   return program;
 }
 
@@ -163,8 +163,19 @@ function correctStringLiteralValues(node: any): void {
 // Cherow 1.5.4 accepts formal parameters that collide with the function body's
 // lexical declarations. Check that early error in the shared parser, before
 // any source effects, including for nested functions that are never called.
-function validateFunctionDeclarations(node: any): void {
+function validateDeclarations(node: any, strict: boolean): void {
   if (!node || typeof node !== "object") return;
+  if (node.type === "ClassBody") strict = true;
+  const statements = node.type === "Program" ? node.body :
+    (node.type === "FunctionDeclaration" || node.type === "FunctionExpression" ||
+      node.type === "ArrowFunctionExpression") && node.body.type === "BlockStatement" ? node.body.body : undefined;
+  if (statements && !strict) {
+    for (const statement of statements) {
+      if (typeof statement.directive !== "string") break;
+      if (statement.directive === "use strict") { strict = true; break; }
+    }
+  }
+  if (node.type === "SwitchStatement") validateCaseBlock(node, strict);
   if ((node.type === "FunctionDeclaration" || node.type === "FunctionExpression" ||
       node.type === "ArrowFunctionExpression") && node.body.type === "BlockStatement") {
     const parameters = new Set<string>();
@@ -187,12 +198,57 @@ function validateFunctionDeclarations(node: any): void {
   Object.keys(node).forEach(key => {
     if (key === "loc") return;
     const child = node[key];
-    if (Array.isArray(child)) child.forEach(validateFunctionDeclarations);
-    else validateFunctionDeclarations(child);
+    if (Array.isArray(child)) child.forEach(item => validateDeclarations(item, strict));
+    else validateDeclarations(child, strict);
   });
 }
 
-function collectBoundNames(pattern: any, names: Set<string>): void {
+// All clauses share a single lexical scope. A nested block contributes its
+// var declarations but owns its lexical names. Nested functions and classes
+// cannot contribute vars to this switch. Annex B admits duplicate ordinary
+// functions only in sloppy code.
+function validateCaseBlock(node: ESTree.SwitchStatement, strict: boolean): void {
+  const lexical = new Map<string, boolean>();
+  const variables = new Set<string>();
+  function collectVars(child: any): void {
+    if (!child || typeof child !== "object" ||
+        ["FunctionDeclaration", "FunctionExpression", "ArrowFunctionExpression",
+          "ClassDeclaration", "ClassExpression"].includes(child.type)) return;
+    if (child.type === "VariableDeclaration") {
+      if (child.kind === "var") {
+        for (const declaration of child.declarations) collectBoundNames(declaration.id, variables);
+      }
+      return;
+    }
+    for (const key of Object.keys(child)) {
+      if (key === "loc") continue;
+      if (Array.isArray(child[key])) child[key].forEach(collectVars);
+      else collectVars(child[key]);
+    }
+  }
+  const declare = (name: string, ordinaryFunction = false) => {
+    if (lexical.has(name) && (strict || !ordinaryFunction || !lexical.get(name))) {
+      throw new SyntaxError(`Identifier '${name}' has already been declared`);
+    }
+    lexical.set(name, ordinaryFunction);
+  };
+  for (const clause of node.cases) {
+    for (const statement of clause.consequent) {
+      if (statement.type === "VariableDeclaration" && statement.kind !== "var") {
+        for (const d of statement.declarations) collectBoundNames(d.id, { add: declare });
+      } else if (statement.type === "FunctionDeclaration" && statement.id) {
+        declare(statement.id.name, !statement.async && !statement.generator);
+      } else if (statement.type === "ClassDeclaration" && statement.id) {
+        declare(statement.id.name);
+      } else collectVars(statement);
+    }
+  }
+  variables.forEach(name => {
+    if (lexical.has(name)) throw new SyntaxError(`Identifier '${name}' has already been declared`);
+  });
+}
+
+function collectBoundNames(pattern: any, names: { add(name: string): void }): void {
   if (!pattern) return;
   switch (pattern.type) {
     case "Identifier":

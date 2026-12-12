@@ -44,7 +44,7 @@ export type NodeEvaluationResult<
 
 export function evaluate<T extends ESTree.Node>(
   ast: T,
-  execContext: TExecutionContext
+  execContext: TExecutionContext, captureValue = false
 ): NodeEvaluationResult<T> {
   try {
     const result = captureExecutionBoundary(execContext, () => {
@@ -54,7 +54,7 @@ export function evaluate<T extends ESTree.Node>(
       }
       const resolver = ASTResolvers.get(ast.type);
       if (!resolver) throw new UnsupportedAnalysisError(`Can't resolve type of ast type ${ast.type}`);
-      return resolver(ast, execContext || ExecutionContext({}));
+      return resolver(ast, execContext || ExecutionContext({}), captureValue);
     });
     const annotate = (branch: BranchResult): BranchResult => {
       const value = branch[0];

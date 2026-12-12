@@ -39,6 +39,7 @@ import { assignBinding, bindingReference, readBinding, hasBinding, initializeBin
 import { initializeBindingPattern } from "./Function/binding-patterns";
 import { instantiateDeclarations, globalDeclarationError, hasUseStrict, identifierName } from "./Function/instantiate";
 import { evalFn, evaluateEval } from "./eval/eval";
+import { evaluateSwitch } from "./switch";
 import { evaluateForStatement } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
@@ -52,7 +53,7 @@ import { addValues } from "./operators/addition";
 import { createError } from "./error/Error";
 
 export type ASTResolver<TAST extends ESTree.Node> = (
-  ast: TAST, context: TExecutionContext
+  ast: TAST, context: TExecutionContext, captureValue?: boolean
 ) => BranchResult;
 
 export const IdentifierResolver: ASTResolver<ESTree.Identifier> = (ast, context) =>
@@ -764,7 +765,7 @@ export const ASTResolvers = new Map<string, ASTResolver<any>>([
   ["FunctionExpression", FunctionExpressionResolver], ["ExpressionStatement", ExpressionStatementResolver],
   ["ArrowFunctionExpression", ArrowFunctionExpressionResolver],
   ["VariableDeclaration", VariableDeclarationResolver], ["FunctionDeclaration", FunctionDeclarationResolver],
-  ["IfStatement", IfStatementResolver], ["EmptyStatement", EmptyStatementResolver],
+  ["SwitchStatement", evaluateSwitch], ["IfStatement", IfStatementResolver], ["EmptyStatement", EmptyStatementResolver],
   ["BlockStatement", BlockStatementResolver], ["NewExpression", NewExpressionResolver],
   ["LogicalExpression", LogicalExpressionResolver], ["TryStatement", TryStatementResolver],
   ["ThrowStatement", ThrowStatementResolver], ["DoWhileStatement", DoWhileStatementResolver],
