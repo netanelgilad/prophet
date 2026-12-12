@@ -9,7 +9,9 @@ import {
   TESNumber, ESNumber, ESNull,
   isESNumber, isESString, isArray, isUndefined, isESNull, isESBoolean
 } from "./types";
-import { withPropertyObservation } from "./effects";
+import { propertyKey } from "./operators/hasProperty";
+import { deleteMember } from "./operators/delete";
+import { deleteHostProperty, withPropertyObservation } from "./effects";
 import { evaluate, evaluateThrowableIterator, evaluateStatements, mapCompletions, bindNormal } from "./evaluate";
 import { BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers, UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus } from "./operators";
 import {
@@ -747,13 +749,28 @@ export const UpdateExpressionResolver: ASTResolver<ESTree.UpdateExpression> = (a
 };
 
 export const UnaryExpressionResolver: ASTResolver<ESTree.UnaryExpression> = (ast, context) => {
-  // Delete evaluates a reference, never GetValue on the target. Preserve
-  // effects of evaluating its base and key up to the mutation boundary.
   if (ast.operator === "delete" && ast.argument.type === "MemberExpression") {
-    return withMemberReference(ast.argument, context, (_object, _key, after) =>
-      withAnalysisFailureContext(after, () => {
-        throw new UnsupportedAnalysisError("Member delete is not yet modeled");
-      }));
+    // Evaluate the key expression even on a nullish base, but perform
+    // ToPropertyKey only after RequireObjectCoercible. Never GetValue on
+    // the target itself (which could cause an observable host read).
+    const member = ast.argument;
+    return bindNormal(evaluate(member.object, context), (base, afterBase) => {
+      const remove = (raw: Any, afterKey: TExecutionContext): BranchResult =>
+        withMemberChoices(base, afterKey, (object, branch) => {
+          if (isESNull(object) || isUndefined(object)) {
+            return [ThrownValue(createError("TypeError", ESString("Cannot convert undefined or null to object"))), branch];
+          }
+          return bindNormal(propertyKey(raw, branch, "delete"), (key, ready) =>
+            withValue(key, ready, (name, current) => {
+              if (!isESString(name) || typeof name.value !== "string") {
+                throw new UnsupportedAnalysisError("Member delete requires a concrete property key");
+              }
+              return deleteHostProperty(object, name.value, current) || deleteMember(object, name.value, current);
+            }));
+        });
+      return member.computed ? bindNormal(evaluate(member.property, afterBase), remove)
+        : remove(ESString(unsafeCast<ESTree.Identifier>(member.property).name), afterBase);
+    });
   }
   if (ast.operator === "typeof" && ast.argument.type === "Identifier") {
     return evaluateBranches(hasBinding(context, ast.argument.name), context,

@@ -1,8 +1,9 @@
 import { Array as ESArray } from "../array/Array";
 import { createHostFunction, observeHostProperties } from "../effects";
-import { getProperties, Heap } from "../execution-context/Heap";
+import { getProperties, Heap, removeProperty } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
-import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
+import { ESBoolean } from "../boolean/ESBoolean";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESString, TESString } from "../string/String";
 import { ESNumber, TESBoolean } from "../types";
 import { createWarningModel } from "./warnings";
@@ -110,7 +111,15 @@ export function createProcessModel(options: ProcessModelOptions) {
     });
     if (Object.keys(presence).length) initialHeap = new Map([[env, { properties, presence }]]);
     markUnsupportedBoundaryObject(env);
-    observeHostProperties(env, "process.env");
+    const complete = options.envComplete;
+    observeHostProperties(env, "process.env", (key, context) => {
+      if (!complete || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || key in Object.prototype) {
+        throw new UnsupportedAnalysisError("process.env delete requires a complete environment and a supported variable name");
+      }
+      // Node's POSIX environment deleter also succeeds for a missing variable.
+      // Only the VM heap changes. Never forward the operation to this process.
+      return [ESBoolean(true), removeProperty(env, key, context)];
+    });
     Object.assign(process.properties, { env });
     process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("env");
   }

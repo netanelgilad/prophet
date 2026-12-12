@@ -31,8 +31,20 @@ export function createHostFunction(operation: string, model?: HostModel) {
 // Host-backed properties can be observed without fabricating a guest function
 // or changing the receiver's ordinary lookup and presence rules.
 const observed = new WeakMap<object, string>();
-export function observeHostProperties(target: Any, namespace: string) {
+type HostDelete = (key: string, context: TExecutionContext) => BranchResult;
+const deletions = new WeakMap<object, HostDelete>();
+export function observeHostProperties(target: Any, namespace: string, remove?: HostDelete) {
+  if (remove) deletions.set(target, remove);
   observed.set(target, namespace);
+}
+
+// Dispatch by live host identity, including aliases. An unsupported removal
+// retains its attempt without a fabricated Boolean result.
+export function deleteHostProperty(target: Any, key: string, context: TExecutionContext): BranchResult | undefined {
+  const remove = deletions.get(target);
+  if (!remove) return undefined;
+  return traceOperation(observed.get(target) + ".delete", target, target, [ESString(key)], context,
+    (_call, started) => remove(key, started));
 }
 
 export function withPropertyObservation(target: Any, kind: "get" | "has", key: string,

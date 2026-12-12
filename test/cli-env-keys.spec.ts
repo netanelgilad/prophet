@@ -3,6 +3,7 @@ import { mkdtempSync, writeFileSync } from "fs";
 import { removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join } from "path";
+import { WithProperties } from "../src/types";
 import { effectPaths, isForkedCompletion } from "../src";
 import { runFile } from "../src/cli/runtime";
 import { getArrayElements } from "../src/execution-context/Heap";
@@ -114,9 +115,50 @@ test("complete keys do not imply the ordinary Object constructor",()=>{
 test("delete evaluates the reference key without fetching the target value",()=>{
   const result=run("module.exports=delete process.env[process.env.KEY];",
     {envComplete:true,env:{KEY:"TARGET",TARGET:"old"}});
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/delete/);
-  const calls=effectPaths(result.current.value.effects)[0].events.filter(event=>event.kind==="call");
-  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.get"]);
+  expect(result.completion).toMatchObject({value:true});
+  const events=effectPaths(result.current.value.effects)[0].events;
+  const calls=events.filter(event=>event.kind==="call");
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.get","process.env.delete"]);
   expect(calls[0].call.args[0]).toMatchObject({value:"KEY"});
+  expect(calls[1].call.args[0]).toMatchObject({value:"TARGET"});
+  const target=calls[1].call.target;
+  expect(target).toBe(calls[0].call.target);
+  const before=events[2].heap && events[2].heap.get(target);
+  expect((before || target as WithProperties).properties.TARGET).toMatchObject({value:"old"});
+  expect(events[3].heap!.get(target)!.properties).not.toHaveProperty("TARGET");
+});
+
+test("conditional deletion changes aliases and key order only on the selected path",()=>{
+  const source=`
+    const e=require("node:process").env;
+    if (e.FLAG==="yes") { delete e.TARGET; delete e.TARGET; }
+    module.exports=Object.keys(process.env).join(",")+"|"+("TARGET" in e)+"|"+e.TARGET;
+  `;
+  const result=run(source,{envComplete:true,env:{FIRST:"1",TARGET:"old",FLAG:{select:{
+    condition:{ref:"on"},then:"yes",else:"no"}}}});
+  expect(result.diagnostic).toBeUndefined();
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  const on=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("on");
+  for(const path of paths) {
+    const deleted=resolveBoolean(on,path.knowledge);
+    expect(deleted).toBeDefined();
+    const native=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+      ["--no-global-search-paths","-e","delete process.env.__CF_USER_TEXT_ENCODING;process.stdout.write(require('./entry.cjs'))"],
+      {cwd:directory,env:{FIRST:"1",TARGET:"old",FLAG:deleted?"yes":"no"},encoding:"utf8",timeout:10000});
+    expect(native).toBe(deleted?"FIRST,FLAG|false|undefined":"FIRST,TARGET,FLAG|true|old");
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(native),path.knowledge),path.knowledge)).toBe(true);
+    const operations=path.events.filter(e=>e.kind==="call").map(e=>e.call.operation);
+    expect(operations).toEqual(["process.env.get",...(deleted?["process.env.delete","process.env.delete"]:[]),
+      "process.env.keys","process.env.has","process.env.get"]);
+  }
+});
+
+test("unsupported environment deletion retains the attempt without inventing a return",()=>{
+  for (const [key,complete] of [["TARGET",false],["A=B",true],["A\0B",true]]) {
+    const result=run("module.exports=delete process.env["+JSON.stringify(key)+"];",{envComplete:complete,env:{}});
+    expect(result.status).toBe("analysis-stop");
+    const events=effectPaths(result.current.value.effects)[0].events;
+    expect(events.map(e=>[e.kind,e.call.operation])).toEqual([["call","process.env.delete"]]);
+  }
 });

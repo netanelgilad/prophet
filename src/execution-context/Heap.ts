@@ -116,8 +116,8 @@ export function writeArrayElements(
   return writeEntry(value, { properties, presence, elements: elements.slice() }, context);
 }
 
-// Host-side removal mirroring writeProperty's entry bookkeeping: properties,
-// presence and every key-order branch drop the name together.
+// Drop the own value, descriptor, presence and key-order entry together.
+// Guest callers handle strict and sloppy rejection before reaching storage.
 export function removeProperty(
   value: WithProperties,
   name: string,
@@ -125,9 +125,14 @@ export function removeProperty(
 ): TExecutionContext {
   const properties = getProperties(value, context);
   const prior = context.value.heap && context.value.heap.get(value);
-  const attributes = prior && prior.attributes;
+  let attributes = prior && prior.attributes;
   if (attributes && attributes.has(name)) {
-    throw new UnsupportedAnalysisError("Removing defined data properties is not yet supported");
+    if (resolveBoolean(attributes.get(name)!.configurable, context.value.knowledge) !== true) {
+      throw new UnsupportedAnalysisError("Direct removal requires a configurable data property");
+    }
+    const retained = new Map(attributes);
+    retained.delete(name);
+    attributes = retained.size ? retained : undefined;
   }
   const nextProperties = { ...properties };
   delete nextProperties[name];

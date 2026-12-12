@@ -13,6 +13,24 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P078 complete delete cases, including existing strict parse negatives.
+  "language/expressions/delete/11.4.1-3-2.js",
+  "language/expressions/delete/11.4.1-3-3.js",
+  "language/expressions/delete/11.4.1-4-a-1-s.js",
+  "language/expressions/delete/11.4.1-4-a-3-s.js",
+  "language/expressions/delete/11.4.1-4.a-1.js",
+  "language/expressions/delete/11.4.1-4.a-3-s.js",
+  "language/expressions/delete/11.4.1-4.a-3.js",
+  "language/expressions/delete/11.4.1-5-a-5gs.js",
+  "language/expressions/delete/11.4.4-4.a-3-s.js",
+  "language/expressions/delete/S11.4.1_A2.2_T2.js",
+  "language/expressions/delete/S11.4.1_A3.2_T3.js",
+  "language/expressions/delete/S11.4.1_A3.3_T3.js",
+  "language/expressions/delete/S11.4.1_A3.3_T5.js",
+  "language/expressions/delete/S8.12.7_A2_T1.js",
+  "language/expressions/delete/S8.12.7_A2_T2.js",
+  "language/expressions/delete/S8.12.7_A3.js",
+  "language/expressions/delete/identifier-strict.js",
   // P077 complete global parseInt cases.
   "built-ins/parseInt/15.1.2.2-2-1.js",
   "built-ins/parseInt/S15.1.2.2_A1_T1.js",
