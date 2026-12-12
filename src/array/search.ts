@@ -15,7 +15,7 @@ import { ArrayValue } from "./Array";
 import { arrayBoundary, hasDefaultArrayPrototypeIndexedLookup } from "./prototype";
 
 interface Search {
-  method: "indexOf" | "some";
+  method: "indexOf" | "some" | "every";
   test(element: Any, index: number, context: TExecutionContext): BranchResult;
   result(index: number): Any;
 }

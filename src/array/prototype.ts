@@ -2,14 +2,17 @@ import { tuple } from '@deaven/tuple';
 import { ESBuiltinFunction, ESFunction } from '../Function/Function';
 import { getObjectPrototype } from '../Object/prototype';
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from '../execution-context/analysis-failure';
-import { Any, ESNumber, FunctionBinding, isArray } from '../types';
+import { withValue } from '../conversion/toString';
+import { ESBoolean } from '../boolean/ESBoolean';
+import { isSearchValue } from './search';
+import { Any, ESNumber, FunctionBinding, isArray, Undefined } from '../types';
 import { ESString } from '../string/String';
 import { Array as ESArray, ArrayValue, TArray } from './Array';
 import { push } from './push';
 import { unshift } from './unshift';
 import { concat } from './concat';
 import { forEach } from './forEach';
-import { some } from './some';
+import { arrayPredicate } from './predicate';
 import { indexOf } from './indexOf';
 import { map } from './map';
 import { reverse } from './reverse';
@@ -48,7 +51,7 @@ export function arrayBoundary(detail: string): never {
 // Complete standard method names for this intrinsic surface. Missing supported
 // methods are not ordinary undefined properties; Symbol APIs remain guarded by
 // the shared Symbol boundary. Arbitrary absent string properties stay absent.
-const deferred = ['at', 'copyWithin', 'entries', 'every', 'fill', 'filter',
+const deferred = ['at', 'copyWithin', 'entries', 'fill', 'filter',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduce', 'reduceRight',
   'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
@@ -90,7 +93,8 @@ export function getArrayPrototype(): ArrayValue {
     }),
     concat: method('concat', 1, function*(self, args, context) { return concat(self, args, context); }),
     forEach: method('forEach', 1, function*(self, args, context) { return forEach(self, args, context); }),
-    some: method('some', 1, function*(self, args, context) { return some(self, args, context); }),
+    some: method('some', 1, function*(self, args, context) { return arrayPredicate('some', self, args, context); }),
+    every: method('every', 1, function*(self, args, context) { return arrayPredicate('every', self, args, context); }),
     indexOf: method('indexOf', 1, function*(self, args, context) { return indexOf(self, args, context); }),
     map: method('map', 1, function*(self, args, context) { return map(self, args, context); })
   });
@@ -106,10 +110,18 @@ export function getArrayConstructor(): FunctionBinding {
     return tuple(ESArray([]), context);
   }));
   Object.assign(constructor, {
-    unmodeledPropertyReads: ['from', 'fromAsync', 'isArray', 'of', 'caller', 'arguments'],
+    unmodeledPropertyReads: ['from', 'fromAsync', 'of', 'caller', 'arguments'],
     unmodeledPropertyWrites: ['prototype', 'length', 'name', 'caller', 'arguments', 'from', 'fromAsync', 'isArray', 'of'],
     unmodeledOwnPropertyInspection: 'Array constructor descriptors'
   });
-  Object.assign(constructor.properties, { prototype: getArrayPrototype(), name: ESString('Array'), length: ESNumber(1) });
+  Object.assign(constructor.properties, {
+    prototype: getArrayPrototype(), name: ESString('Array'), length: ESNumber(1),
+    isArray: method('isArray', 1, function*(_self, args, context) {
+      return withValue(args[0] || Undefined, context, (value, branch) => {
+        if (!isSearchValue(value)) return arrayBoundary('isArray unclassified value');
+        return [ESBoolean(isArray(value)), branch];
+      });
+    })
+  });
   return constructor;
 }
