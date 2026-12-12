@@ -10,7 +10,7 @@ import { toString, withValue } from "../conversion/toString";
 import { toNumber } from "../conversion/toNumber";
 import { bindNormal } from "../evaluate";
 import { orderedCaptureMatcher } from "../regexp/matcher";
-import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
+import { ordinaryRegExpName, isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
 import { getRegExpConstructor } from "../regexp/constructor";
 import { matchSymbol } from "../Object/wellKnownSymbols";
 
@@ -28,7 +28,7 @@ function checkSplitter(re: TESRegExp, context: TExecutionContext) {
       re.wellKnownSymbols || ctor.wellKnownSymbols || !proto.wellKnownSymbols ||
       proto.wellKnownSymbols.size !== 1 || !proto.wellKnownSymbols.has(matchSymbol) ||
       getProperties(ctor, context).prototype !== proto || getProperties(proto, context)["constructor"] !== ctor ||
-      Object.keys(getProperties(re, context)).some(key => key !== "lastIndex") ||
+      Object.keys(getProperties(re, context)).some(key => key !== "lastIndex" && !ordinaryRegExpName(key)) ||
       !intrinsicExecLayout(proto, context)) {
     return unsupported("custom RegExp dispatch or layout");
   }

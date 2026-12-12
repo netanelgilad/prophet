@@ -1,3 +1,4 @@
+import { registerOrdinaryNames } from "../Object/ordinary-names";
 import { getRegExpExec } from "./exec";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -14,9 +15,18 @@ export type TESRegExp = TESObject & {
   readonly regexpData: { readonly originalSource: string; readonly originalFlags: string };
 };
 
+// Reserve the built-in string names, including the legacy compile method
+// and Object.prototype members whose ordinary behavior is not fully modeled.
+const reserved = new Set(["lastIndex", "constructor", "exec", "test", "compile", "dotAll", "flags",
+  "global", "hasIndices", "ignoreCase", "multiline", "source", "sticky", "unicode", "unicodeSets",
+  "valueOf", "toString", "toLocaleString", "hasOwnProperty", "propertyIsEnumerable", "isPrototypeOf",
+  "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"]);
+export function ordinaryRegExpName(key: string) { return !reserved.has(key); }
+
 let prototype: TESObject | undefined;
 export function getRegExpPrototype(): TESObject {
-  if (!prototype) prototype = markUnsupportedBoundaryObject(Object.assign(ESObject({ test: getRegExpTest(), exec: getRegExpExec() }, "unmodeled"), {
+  if (prototype) return prototype;
+  prototype = markUnsupportedBoundaryObject(Object.assign(ESObject({ test: getRegExpTest(), exec: getRegExpExec() }, "unmodeled"), {
     prototype: getObjectPrototype(), modeledPrototype: true,
     unknownProperties: "RegExp prototype API",
     knownAbsentOwnSymbols: [toPrimitiveSymbol],
@@ -26,6 +36,7 @@ export function getRegExpPrototype(): TESObject {
     unmodeledPropertyWrites: ["exec", "test"],
     unmodeledOwnPropertyInspection: "RegExp prototype descriptors"
   }));
+  registerOrdinaryNames(prototype, ordinaryRegExpName, false);
   return prototype;
 }
 
@@ -56,6 +67,7 @@ export function initializeRegExp(value: TESObject, pattern: string, flags: strin
   const initialized = Object.assign(value, { regexpData: Object.freeze({ originalSource: pattern, originalFlags: flags }) });
   initialized.properties.lastIndex = ESNumber(0);
   instances.add(initialized);
+  if (hasIntrinsicRegExpPrototype(initialized)) registerOrdinaryNames(initialized, ordinaryRegExpName, true);
   return initialized;
 }
 

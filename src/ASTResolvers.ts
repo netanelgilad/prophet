@@ -1,3 +1,4 @@
+import { hasOrdinaryName } from "./Object/ordinary-names";
 /// <reference types="node" />
 
 import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisError } from "./execution-context/analysis-failure";
@@ -548,7 +549,7 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   const access = (object as WithProperties).propertyAccess;
   const exotic = access && access.write(name, assigned, context);
   if (exotic) return exotic;
-  assertModeledProperty(object, name, getProperties(unsafeCast<WithProperties>(object), context));
+  assertModeledProperty(object, name, getProperties(unsafeCast<WithProperties>(object), context), undefined, true);
   assert(!(isESNumber(object) || isESString(object) || isESBoolean(object)),
     "Property assignment on primitive values is not yet supported");
   assert(!getSymbolicArrayShape(object, context), "Writes to symbolic array snapshots are not yet supported");
@@ -572,10 +573,10 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     name === "__proto__" ? withoutPrototypeSetter(object, branch, write) : write(branch));
 }
 
-function assertModeledProperty(object: Any, name: string, properties: { [name: string]: Any }, operation?: string): void {
+function assertModeledProperty(object: Any, name: string, properties: { [name: string]: Any }, operation?: string, write = false): void {
   const reason = (object as WithProperties).unknownProperties;
   const inherited = (object as WithProperties).modeledInheritedProperties || [];
-  if (reason && !inherited.includes(name) && !Object.prototype.hasOwnProperty.call(properties, name)) {
+  if (reason && !inherited.includes(name) && !hasOrdinaryName(object as WithProperties, name, write) && !Object.prototype.hasOwnProperty.call(properties, name)) {
     if (operation) throw new UnsupportedAnalysisError(operation + ` has an unmodeled host property '${name}': ${reason}`);
     throw unsupportedPropertyError(object, `Unmodeled host property '${name}': ${reason}`);
   }

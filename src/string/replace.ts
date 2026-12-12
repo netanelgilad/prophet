@@ -12,7 +12,7 @@ import { getProperties, writeProperty } from "../execution-context/Heap";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ExecutionBudgetError, UnsupportedAnalysisError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
-import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
+import { ordinaryRegExpName, isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
 import { invoke, readMember } from "../ASTResolvers";
 import { matches, orderedCaptureMatcher } from "../regexp/matcher";
 
@@ -138,7 +138,7 @@ function replaceRegExp(search: TESRegExp, text: string, replacement: Any, contex
     const prototype = search.prototype as WithProperties;
     if (!hasIntrinsicRegExpPrototype(search) || search.propertyAccess || prototype.propertyAccess ||
         search.unmodeledPropertyReads || prototype.unmodeledPropertyReads || search.unmodeledPrototype ||
-        Object.keys(getProperties(search, current)).some(key => key !== "lastIndex") ||
+        Object.keys(getProperties(search, current)).some(key => key !== "lastIndex" && !ordinaryRegExpName(key)) ||
         !intrinsicExecLayout(prototype, current) ||
         Object.prototype.hasOwnProperty.call(getProperties(getObjectPrototype(), current), "exec")) {
       throw new UnsupportedAnalysisError("String.replace custom exec dispatch or regexp layout is not yet supported");

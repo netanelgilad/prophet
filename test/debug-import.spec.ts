@@ -464,7 +464,7 @@ test("the imported Layer request helper forwards only the thrown branch to next"
   }
 });
 
-test("the original Layer constructor reaches metadata assignment after path compilation",()=>{
+test("the original Layer constructor reaches parameter decoding after successful route matching",()=>{
   installExpressLayer();
   const source=`
     const Layer=require("express/lib/router/layer");
@@ -474,8 +474,9 @@ test("the original Layer constructor reaches metadata assignment after path comp
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/Unmodeled host property .fast_star./);
-  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(result.diagnostic).toMatch(/decodeURIComponent/);
+  // The missing global currently gives a launch diagnostic without a guest completion.
+  expect(result.completion).toBeUndefined();
 });
 
 test("debug converts underscored options with its actual replacement callback",()=>{
@@ -528,5 +529,45 @@ test("the unchanged path compiler distinguishes a captured route and an unrelate
     expect(observed).toBe(item?"42":"miss");
     const facts=assume([],flag,item);
     expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
+  }
+});
+
+test("an unchanged Express Layer matches a literal route and clears state after a miss",()=>{
+  installExpressLayer();
+  const source=`
+    const Layer=require("express/lib/router/layer");
+    const layer=new Layer("/health",{},function check(){});
+    const hit=layer.match("/HEALTH/") && layer.path==="/HEALTH/" && layer.name==="check";
+    module.exports=hit && !layer.match("/elsewhere") &&
+      layer.params===undefined && layer.path===undefined;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("the original Layer only invokes a handler for the selected literal route",()=>{
+  installExpressLayer();
+  const source=`
+    const Layer=require("express/lib/router/layer");
+    let trace="";
+    const layer=new Layer("/health",{},function check(req,res,next){
+      trace+=req.path;
+    });
+    const path=process.env.REQUEST_PATH;
+    if(layer.match(path)) layer.handle_request({path:layer.path},{},function next(){trace+="next";});
+    module.exports=trace;
+  `;
+  const result=analyze(source,{envComplete:true,stdout:"pipe",stderr:"pipe",env:{
+    REQUEST_PATH:{select:{condition:{ref:"hit"},then:"/HEALTH",else:"/other"}}
+  }},{hit:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("hit");
+  for(const hit of [false,true]) {
+    const expected=native(source,{REQUEST_PATH:hit?"/HEALTH":"/other"});
+    expect(expected).toBe(hit?"/HEALTH":"");
+    const facts=assume([],flag,hit);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
   }
 });

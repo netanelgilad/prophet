@@ -1,3 +1,4 @@
+import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
 import { ESBuiltinFunction } from "../Function/Function";
@@ -183,7 +184,7 @@ export function hasProperty(value: Any, name: string, context: TExecutionContext
   const own = ownPropertyPresence(object, name, context);
   const known = resolveBoolean(own, context.value.knowledge);
   if (known === true) return ESBoolean(true);
-  if (object.unknownProperties && !(object.modeledInheritedProperties || []).includes(name)) {
+  if (object.unknownProperties && !hasOrdinaryName(object, name) && !(object.modeledInheritedProperties || []).includes(name)) {
     throw unsupportedPropertyError(object, `Unmodeled host property presence '${name}'`);
   }
   const prototype = prototypeOf(value);

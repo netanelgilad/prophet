@@ -1,3 +1,4 @@
+import { hasOrdinaryName } from "../Object/ordinary-names";
 import { withPropertyObservation } from "../effects";
 import { readMember } from "../ASTResolvers";
 import { ArrayValue } from "../array/Array";
@@ -84,7 +85,7 @@ function selectedPresence(receiver: Any, name: string, branch: TExecutionContext
     absent => {
       assertModeledOwnAbsence(model, name);
       const inherited = model.modeledInheritedProperties && model.modeledInheritedProperties.includes(name);
-      if (model.unknownProperties && !inherited) {
+      if (model.unknownProperties && !inherited && !hasOrdinaryName(model, name)) {
         throw new UnsupportedAnalysisError("Unmodeled host property presence '" + name + "': " + model.unknownProperties);
       }
       if (model.unmodeledPrototype || (isArray(receiver) && !model.modeledPrototype)) {
