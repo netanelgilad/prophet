@@ -18,6 +18,7 @@ import { createEventEmitterModel } from "../node/events";
 import { createHTTPModel } from "../node/http";
 import { createOpaqueBuiltinModule } from "../node/opaque";
 import { createUtilModule } from "../node/util";
+import { createTTYModule } from "../node/tty";
 import { createPosixPathModel } from "../node/path";
 import { createProcessModel } from "../node/process";
 import { createLegacyURLModel } from "../node/url";
@@ -128,7 +129,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       // Filesystem facts are acquired separately from program source.
       https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
       os: createOpaqueBuiltinModule("os"),
-      tty: createOpaqueBuiltinModule("tty"), util: createUtilModule(),
+      tty: createTTYModule(environment && environment.pipes), util: createUtilModule(),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,
       querystring: createOpaqueBuiltinModule("querystring")
     } });

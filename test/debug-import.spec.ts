@@ -307,3 +307,55 @@ test("util.inspect exposes stable metadata and explicitly stops before formattin
   expect(effectPaths(call.current.value.effects)[0].events.map(e=>[e.kind,e.call.operation]))
     .toEqual([["call","util.inspect"]]);
 });
+
+test("unchanged debug consults the declared stderr pipe before selecting color",()=>{
+  installDebug();
+  const source='module.exports=require("debug").useColors();';
+  expect(native(source)).toBe(false);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:false});
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
+  expect(calls[calls.length-1].call).toMatchObject({operation:"tty.isatty",args:[{value:2}]});
+});
+
+test("isatty follows declared stdout and stderr pipe identities and leaves other descriptors unknown",()=>{
+  const source=`
+    const tty=require("tty");
+    module.exports=tty.isatty===require("node:tty").isatty && tty.isatty.name==="isatty" &&
+      tty.isatty.length===1 && tty.isatty(1)===false && tty.isatty(2)===false;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+  const events=effectPaths(result.current.value.effects)[0].events;
+  expect(events.map(e=>[e.call.operation,e.kind])).toEqual([
+    ["tty.isatty","call"],["tty.isatty","return"],["tty.isatty","call"],["tty.isatty","return"]
+  ]);
+  for(const code of ['require("tty").isatty(0)','require("tty").isatty(2)',
+    'require("tty").isatty(99)']) {
+    const unknown=analyze(code,{stdout:"pipe"});
+    expect(unknown.status).toBe("analysis-stop");
+    expect(effectPaths(unknown.current.value.effects)[0].events.map(e=>e.kind)).toEqual(["call"]);
+  }
+});
+
+test("a descriptor choice preserves a known pipe beside an unclassified terminal",()=>{
+  const source='module.exports=require("tty").isatty(process.env.FLAG==="yes"?1:2);';
+  const result=analyze(source,{stdout:"pipe",env:{FLAG:{select:{
+    condition:{symbolic:"boolean"},then:"yes",else:"no"}}}});
+  if(!result.completion || !isForkedCompletion(result.completion)) throw Error("expected a mixed result");
+  const alternatives=[result.completion.consequent,result.completion.alternate];
+  for(const [completion,ctx] of alternatives) {
+    const events=effectPaths(ctx.value.effects,ctx.value.knowledge)[0].events.filter(e=>e.call.operation==="tty.isatty");
+    if(isExecutionBoundary(completion)) {
+      expect(completion.kind).toBe("unsupported");
+      expect(events.map(e=>e.kind)).toEqual(["call"]);
+    } else {
+      expect(completion).toMatchObject({value:false});
+      expect(events.map(e=>e.kind)).toEqual(["call","return"]);
+    }
+  }
+  expect(alternatives.filter(([done])=>isExecutionBoundary(done))).toHaveLength(1);
+});
