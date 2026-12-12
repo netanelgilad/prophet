@@ -1,0 +1,2516 @@
+[
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-1.js",
+    "sha256": "018b93afc4aa55923b02db6c22d866891a780919a1c999927b73eed177145633",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-1.js",
+    "sha256": "018b93afc4aa55923b02db6c22d866891a780919a1c999927b73eed177145633",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-10.js",
+    "sha256": "f852bde6e9bf9347d19e61e64726b745d6e6899c11f84050ae871754e088965f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-10.js",
+    "sha256": "f852bde6e9bf9347d19e61e64726b745d6e6899c11f84050ae871754e088965f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-11.js",
+    "sha256": "db3b85d0b87a517c0b156c28a6c97e34d76415465ed741588e47ed0fde8ccf3b",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-11.js",
+    "sha256": "db3b85d0b87a517c0b156c28a6c97e34d76415465ed741588e47ed0fde8ccf3b",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-12.js",
+    "sha256": "98f88148be873af6547c9e93ad1db937e945e0fcb48ce49990ed656280e06768",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-12.js",
+    "sha256": "98f88148be873af6547c9e93ad1db937e945e0fcb48ce49990ed656280e06768",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-13.js",
+    "sha256": "226bc3f5d4fdd734f7723e702144878abba8a34214137111322713ec09724562",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-13.js",
+    "sha256": "226bc3f5d4fdd734f7723e702144878abba8a34214137111322713ec09724562",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-14.js",
+    "sha256": "b77c45052677377a43045a04c2ca0dcdef3c84b984f8761b6c043fe27d6ac8d8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-14.js",
+    "sha256": "b77c45052677377a43045a04c2ca0dcdef3c84b984f8761b6c043fe27d6ac8d8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-15.js",
+    "sha256": "a8748b0ec75ba2d005cae5b195602e3afd7f652459d15f91b6ea1c52eb4d181e",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-15.js",
+    "sha256": "a8748b0ec75ba2d005cae5b195602e3afd7f652459d15f91b6ea1c52eb4d181e",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-2.js",
+    "sha256": "3d5cc4226a09f572f881993c8e2a797f3cab6ab19255df1957ab826d6350c619",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-2.js",
+    "sha256": "3d5cc4226a09f572f881993c8e2a797f3cab6ab19255df1957ab826d6350c619",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-3.js",
+    "sha256": "195101157ce633ade6144e5d2ee2f186d08d901ffd5e78db34f171df81ed073d",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property '0': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-3.js",
+    "sha256": "195101157ce633ade6144e5d2ee2f186d08d901ffd5e78db34f171df81ed073d",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property '0': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-4.js",
+    "sha256": "ba07d3de2a5f6ad98660ce313460d47160794d16775eb06165d6d99fd7268649",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-4.js",
+    "sha256": "ba07d3de2a5f6ad98660ce313460d47160794d16775eb06165d6d99fd7268649",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-5.js",
+    "sha256": "6553025dfd1c87d60b35765df87f2c4e8f267a6a001442cd2a8d3ab9ca14aaa7",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property '1': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-5.js",
+    "sha256": "6553025dfd1c87d60b35765df87f2c4e8f267a6a001442cd2a8d3ab9ca14aaa7",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property '1': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-6.js",
+    "sha256": "2a73ca59cddf8a7b57363b9c1309627ab1e6e9b45280cd5229b8165ecd2cb970",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-6.js",
+    "sha256": "2a73ca59cddf8a7b57363b9c1309627ab1e6e9b45280cd5229b8165ecd2cb970",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-7.js",
+    "sha256": "e3e6631fbb09a1786a191e9cb31a3702c530155cf6c62926cbb3d76f324eb046",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-7.js",
+    "sha256": "e3e6631fbb09a1786a191e9cb31a3702c530155cf6c62926cbb3d76f324eb046",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-8.js",
+    "sha256": "8137c3957e7b7f977e5a8a9a3e1fdf0119ba930c0fb6e2c64952cde107d269d8",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-8.js",
+    "sha256": "8137c3957e7b7f977e5a8a9a3e1fdf0119ba930c0fb6e2c64952cde107d269d8",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-9.js",
+    "sha256": "46f75b85b901a10f69559359f8667bbdaa09ff719d63f77ad78ea047afaffc35",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-1-9.js",
+    "sha256": "46f75b85b901a10f69559359f8667bbdaa09ff719d63f77ad78ea047afaffc35",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-1.js",
+    "sha256": "c7807cb014ee55be25696892c40c12d960e810786605384ef345d729e332b9bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-1.js",
+    "sha256": "c7807cb014ee55be25696892c40c12d960e810786605384ef345d729e332b9bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-10.js",
+    "sha256": "fd2a6079da4759e6ae643cc42bbec042284c192262fcaa3e7804bbd3a8fe52b3",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-10.js",
+    "sha256": "fd2a6079da4759e6ae643cc42bbec042284c192262fcaa3e7804bbd3a8fe52b3",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-11.js",
+    "sha256": "6f7ee114003be7c9b0ae12645b7c0398c87401c967af1f7f1fa250b7e2f6332b",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-11.js",
+    "sha256": "6f7ee114003be7c9b0ae12645b7c0398c87401c967af1f7f1fa250b7e2f6332b",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-12.js",
+    "sha256": "30b7ab747905e298f244a4bd1b3022c8cf4bd29448100a24386283514d330e40",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-12.js",
+    "sha256": "30b7ab747905e298f244a4bd1b3022c8cf4bd29448100a24386283514d330e40",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-13.js",
+    "sha256": "5185c8a3390b2cab42c17beb087d7a43126d705d48702907b537827974e79458",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-13.js",
+    "sha256": "5185c8a3390b2cab42c17beb087d7a43126d705d48702907b537827974e79458",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-14.js",
+    "sha256": "6177872f6e2c1da144ef59cda366ce01ee91e292cfdcef64e1fb3dc7ce142175",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-14.js",
+    "sha256": "6177872f6e2c1da144ef59cda366ce01ee91e292cfdcef64e1fb3dc7ce142175",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-17.js",
+    "sha256": "902ba382b74664d07188e9aca95173c03e3f30968e228c63cf5739a1c3dc756f",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-17.js",
+    "sha256": "902ba382b74664d07188e9aca95173c03e3f30968e228c63cf5739a1c3dc756f",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-18.js",
+    "sha256": "5f195af0673dc11ec912a414508f103e7d54a54a1c7e8214130ab696309c6cb2",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-18.js",
+    "sha256": "5f195af0673dc11ec912a414508f103e7d54a54a1c7e8214130ab696309c6cb2",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-19.js",
+    "sha256": "b71b2c7f3da25e91c461a6213f43ff9871e6a939dc101474413903b97a187e62",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-19.js",
+    "sha256": "b71b2c7f3da25e91c461a6213f43ff9871e6a939dc101474413903b97a187e62",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-2.js",
+    "sha256": "45eae2ca584731b26e9af0b028f88f049be8b799231b108cda2254050f436ccb",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-2.js",
+    "sha256": "45eae2ca584731b26e9af0b028f88f049be8b799231b108cda2254050f436ccb",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-3.js",
+    "sha256": "e0ad1378101fe7aa6b9c6306de913e1ce499b97371b54248a640fcb530f045af",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-3.js",
+    "sha256": "e0ad1378101fe7aa6b9c6306de913e1ce499b97371b54248a640fcb530f045af",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-4.js",
+    "sha256": "97559a4329b5bc01b5ed705ea6522931554ce9951a463eb13ce3ddca247ef855",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-4.js",
+    "sha256": "97559a4329b5bc01b5ed705ea6522931554ce9951a463eb13ce3ddca247ef855",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-5.js",
+    "sha256": "b18d0d4410dfd171c28a2e73b55248d04c04fc11ad2f9474665101dc56efe057",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-5.js",
+    "sha256": "b18d0d4410dfd171c28a2e73b55248d04c04fc11ad2f9474665101dc56efe057",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-6.js",
+    "sha256": "6c76ff1ddfd66f597ad9e048f6119cdc85f977a38b08004ecfd5880514695066",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-6.js",
+    "sha256": "6c76ff1ddfd66f597ad9e048f6119cdc85f977a38b08004ecfd5880514695066",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-7.js",
+    "sha256": "c0b520c3718278b633b10278ca61bb494faf24135d578dc18796831757f90897",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-7.js",
+    "sha256": "c0b520c3718278b633b10278ca61bb494faf24135d578dc18796831757f90897",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-8.js",
+    "sha256": "875da8959fe492f288cd5d11729b5163e326628029b216f088f7027f5a09165e",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-8.js",
+    "sha256": "875da8959fe492f288cd5d11729b5163e326628029b216f088f7027f5a09165e",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-9.js",
+    "sha256": "718d574c7609d99d36fe025a83aa572fe821307f07835097baa0d9930c827340",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-2-9.js",
+    "sha256": "718d574c7609d99d36fe025a83aa572fe821307f07835097baa0d9930c827340",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-1.js",
+    "sha256": "adf048ddf053eb0ada25d4f7452583e6832ed5558368a1921da7e5f9ae413c2d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-1.js",
+    "sha256": "adf048ddf053eb0ada25d4f7452583e6832ed5558368a1921da7e5f9ae413c2d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-10.js",
+    "sha256": "a3d3a48b8ab769dc0ce306a792c0dd2da7b8c8c875d06204da07dfe9ee76872b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-10.js",
+    "sha256": "a3d3a48b8ab769dc0ce306a792c0dd2da7b8c8c875d06204da07dfe9ee76872b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-11.js",
+    "sha256": "992a7d2f6bb227747b8954b6045d9b514f2c454858b9df90d74aba86f9c8c89e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-11.js",
+    "sha256": "992a7d2f6bb227747b8954b6045d9b514f2c454858b9df90d74aba86f9c8c89e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-12.js",
+    "sha256": "d3c5cccea15a7e4045b15cdf491cb3b16b02231fab4dc928ce2eda076ee87c21",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-12.js",
+    "sha256": "d3c5cccea15a7e4045b15cdf491cb3b16b02231fab4dc928ce2eda076ee87c21",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-13.js",
+    "sha256": "c7527109addf1629ec56a5d3a43067362ce93aa9064bf1df7f4d80135a5f6f36",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-13.js",
+    "sha256": "c7527109addf1629ec56a5d3a43067362ce93aa9064bf1df7f4d80135a5f6f36",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-14.js",
+    "sha256": "5587834c1ee14d96e9557f4bdd7b6ecea93d698aa349e42b59937ce0523d3cbf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-14.js",
+    "sha256": "5587834c1ee14d96e9557f4bdd7b6ecea93d698aa349e42b59937ce0523d3cbf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-15.js",
+    "sha256": "58d31b1af114335ddfdb67dd48670586257f213b4e4cb5e8eb7dd60d8c43bd15",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-15.js",
+    "sha256": "58d31b1af114335ddfdb67dd48670586257f213b4e4cb5e8eb7dd60d8c43bd15",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-16.js",
+    "sha256": "7778c89191a9360cbae5a93b3dee1d81a78f0006eb6e521365da4b59b2a57247",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-16.js",
+    "sha256": "7778c89191a9360cbae5a93b3dee1d81a78f0006eb6e521365da4b59b2a57247",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-17.js",
+    "sha256": "10c9ab3814cb3269432af020320067cbfe7065f258989cb663065c0ac9d5348a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-17.js",
+    "sha256": "10c9ab3814cb3269432af020320067cbfe7065f258989cb663065c0ac9d5348a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-18.js",
+    "sha256": "9ccc2b031933718c6530fc8899b709ed6e7976bf21508d408833850d723529d2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-18.js",
+    "sha256": "9ccc2b031933718c6530fc8899b709ed6e7976bf21508d408833850d723529d2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-19.js",
+    "sha256": "509ce4455e3b9f67a6d0989cb87438a765adc00651cf7397772300c08fc11c12",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-19.js",
+    "sha256": "509ce4455e3b9f67a6d0989cb87438a765adc00651cf7397772300c08fc11c12",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-2.js",
+    "sha256": "52f854c2fc41defe65b6997d3e90ea75ca194e3b9d333bcfc70d92473930c1bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-2.js",
+    "sha256": "52f854c2fc41defe65b6997d3e90ea75ca194e3b9d333bcfc70d92473930c1bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-20.js",
+    "sha256": "361abd4ce23ec4861d4b14bbe0357ecf58885740b12718dfc079002f190e02b8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-20.js",
+    "sha256": "361abd4ce23ec4861d4b14bbe0357ecf58885740b12718dfc079002f190e02b8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-21.js",
+    "sha256": "fa89ec6b6ebc9e77bf981069d1cd23f0604ced3928f7f2e0c039ff49ea7a6c20",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-21.js",
+    "sha256": "fa89ec6b6ebc9e77bf981069d1cd23f0604ced3928f7f2e0c039ff49ea7a6c20",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-22.js",
+    "sha256": "19f745fb59f94d9e4d2fa3ec6590e493a71d4be2c14e7e674a6486284c0ef2ad",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-22.js",
+    "sha256": "19f745fb59f94d9e4d2fa3ec6590e493a71d4be2c14e7e674a6486284c0ef2ad",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-23.js",
+    "sha256": "ffacf156ce3c8a6f2090396b553f47ee63d61984e0a6078f7b6b93a2b8ff148f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-23.js",
+    "sha256": "ffacf156ce3c8a6f2090396b553f47ee63d61984e0a6078f7b6b93a2b8ff148f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-24.js",
+    "sha256": "83ded1256f364bcd09132fa5f60039ffb9574ef7c3ff4297cbc4d3557ce9bede",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-24.js",
+    "sha256": "83ded1256f364bcd09132fa5f60039ffb9574ef7c3ff4297cbc4d3557ce9bede",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-25.js",
+    "sha256": "e9dcf9f2d2447e09485708c32e6f78fe33b2105089be82622fdf8fdcf0c3ccb3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-25.js",
+    "sha256": "e9dcf9f2d2447e09485708c32e6f78fe33b2105089be82622fdf8fdcf0c3ccb3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-28.js",
+    "sha256": "441bb784fbcf59e2fd6f0967cbda726f15b05afbec4bd6bc76ab565f50ef3944",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-28.js",
+    "sha256": "441bb784fbcf59e2fd6f0967cbda726f15b05afbec4bd6bc76ab565f50ef3944",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-29.js",
+    "sha256": "166726393a8ac0e28d1098d9061a58be36d64507783e2c55b0b709007ef80370",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-29.js",
+    "sha256": "166726393a8ac0e28d1098d9061a58be36d64507783e2c55b0b709007ef80370",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-3.js",
+    "sha256": "b324b87d552d94de74e9ea3288888dbfb460e43534af6bc374a7a29b9cc6085a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-3.js",
+    "sha256": "b324b87d552d94de74e9ea3288888dbfb460e43534af6bc374a7a29b9cc6085a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-4.js",
+    "sha256": "892185ef009437b05ec0b330b52ac5642b7753d928e52ce15361cdf6cdef4153",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-4.js",
+    "sha256": "892185ef009437b05ec0b330b52ac5642b7753d928e52ce15361cdf6cdef4153",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-5.js",
+    "sha256": "ee14d29e356b76428c18a866f6b9bb83ac339e4cd58c9e2aea651009c641ca7a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-5.js",
+    "sha256": "ee14d29e356b76428c18a866f6b9bb83ac339e4cd58c9e2aea651009c641ca7a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-6.js",
+    "sha256": "2518285684454104af3f6f8be7354fc77f746e246f057a272cd00d4e9e178e64",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-6.js",
+    "sha256": "2518285684454104af3f6f8be7354fc77f746e246f057a272cd00d4e9e178e64",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-7.js",
+    "sha256": "40244f2d39b95d226a422448a77142b7d8068969347b6e7b268f64808e171a20",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-7.js",
+    "sha256": "40244f2d39b95d226a422448a77142b7d8068969347b6e7b268f64808e171a20",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-8.js",
+    "sha256": "a14a71fa86f7838d1c814e1140381d085a4b4f82ad58a0f8021869419b44b499",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-8.js",
+    "sha256": "a14a71fa86f7838d1c814e1140381d085a4b4f82ad58a0f8021869419b44b499",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-9.js",
+    "sha256": "6afc5d4e4aa2af808587408fd7d55ab7dcac9188c23357e47e770039806a7528",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-3-9.js",
+    "sha256": "6afc5d4e4aa2af808587408fd7d55ab7dcac9188c23357e47e770039806a7528",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-1.js",
+    "sha256": "70b2ac35ddf5e9d19bf9674b61ee72ba09cf38bee6e0ecc0ce199fd446105ecb",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-1.js",
+    "sha256": "70b2ac35ddf5e9d19bf9674b61ee72ba09cf38bee6e0ecc0ce199fd446105ecb",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-10.js",
+    "sha256": "67d69cedec1a1588c5e3f42de78dea8de58833ba753141d2b8a5aef56fbfa43b",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-10.js",
+    "sha256": "67d69cedec1a1588c5e3f42de78dea8de58833ba753141d2b8a5aef56fbfa43b",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-11.js",
+    "sha256": "ef2618c27a643484c3633ffeb5dcb8a9699598fc9f197b92eac6266bab3a5e79",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-11.js",
+    "sha256": "ef2618c27a643484c3633ffeb5dcb8a9699598fc9f197b92eac6266bab3a5e79",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-12.js",
+    "sha256": "7e5360201eb4a6b289bf7911b437259c22ea005a8a33a541999a0b5dcf971746",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-12.js",
+    "sha256": "7e5360201eb4a6b289bf7911b437259c22ea005a8a33a541999a0b5dcf971746",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-15.js",
+    "sha256": "4ab29a9ea4d7acfe45961bbdf53c9e8bb0c245e1c25689218fe797f1ec8f5d7d",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-15.js",
+    "sha256": "4ab29a9ea4d7acfe45961bbdf53c9e8bb0c245e1c25689218fe797f1ec8f5d7d",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-2.js",
+    "sha256": "f471270f3f010e73ed51f8d0d5f251dfa5aba47b7e9d242452b870d0c2bbdf0b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-2.js",
+    "sha256": "f471270f3f010e73ed51f8d0d5f251dfa5aba47b7e9d242452b870d0c2bbdf0b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-3.js",
+    "sha256": "ef4b02a720c3d657604c825df1cac438464112f93500a7a28644eb0c440dbee3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-3.js",
+    "sha256": "ef4b02a720c3d657604c825df1cac438464112f93500a7a28644eb0c440dbee3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-4.js",
+    "sha256": "c500a1dee905b92330c46167ea4fcd5bfcdf315f2bcba76036f0be5c7259d194",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-4.js",
+    "sha256": "c500a1dee905b92330c46167ea4fcd5bfcdf315f2bcba76036f0be5c7259d194",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-5.js",
+    "sha256": "af33ba5be96ea88acabe0b6984a4ed70c831be12606c8c0fe9fc221c7a69b74e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-5.js",
+    "sha256": "af33ba5be96ea88acabe0b6984a4ed70c831be12606c8c0fe9fc221c7a69b74e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-6.js",
+    "sha256": "b96fc75325a78fcb9e7cdfb569969f9d14af1a53d538d465514ba1bf40c97cf3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-6.js",
+    "sha256": "b96fc75325a78fcb9e7cdfb569969f9d14af1a53d538d465514ba1bf40c97cf3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-7.js",
+    "sha256": "ce82bcb8f439e26f60a8ba513683589222ef5b153272f6254894ce38973fc779",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-7.js",
+    "sha256": "ce82bcb8f439e26f60a8ba513683589222ef5b153272f6254894ce38973fc779",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-8.js",
+    "sha256": "b3c11f5193051dc9e7d34d6082fcb48f13cefcb9b98beda0b3108be6b9471bdb",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-8.js",
+    "sha256": "b3c11f5193051dc9e7d34d6082fcb48f13cefcb9b98beda0b3108be6b9471bdb",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-9.js",
+    "sha256": "69e3e76e8fa8fbd5668e7e6ab12e9adc4d389c9f81b8c44df8912dff796e3d2f",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-4-9.js",
+    "sha256": "69e3e76e8fa8fbd5668e7e6ab12e9adc4d389c9f81b8c44df8912dff796e3d2f",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-1-s.js",
+    "sha256": "aaeabe453a66764dd8189795ef60d0424529212b10f8faf1bc7a14684f981cf8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-1.js",
+    "sha256": "af02b9b1d1bbe3b51b340d8d725de275c6e8aefe30844e860cc3057b8990d48c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-10.js",
+    "sha256": "61cd7b78b1660639876502e5a827b273250ad96e861bd3062b0d8d431c4b25a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-10.js",
+    "sha256": "61cd7b78b1660639876502e5a827b273250ad96e861bd3062b0d8d431c4b25a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-11.js",
+    "sha256": "4f1e92d8e582ec3dbfdaa859f007a7d0e86dead109dabb5524dc24005750fbe9",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-11.js",
+    "sha256": "4f1e92d8e582ec3dbfdaa859f007a7d0e86dead109dabb5524dc24005750fbe9",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-12.js",
+    "sha256": "d205c786d755942e22f08dc49d1ae930306c317ef50b239138c54be6234fa491",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-12.js",
+    "sha256": "d205c786d755942e22f08dc49d1ae930306c317ef50b239138c54be6234fa491",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-13.js",
+    "sha256": "cc071194be71bd08103b4217d67fcf0ffe1b955cfac46d383c36743093f45b2b",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-13.js",
+    "sha256": "cc071194be71bd08103b4217d67fcf0ffe1b955cfac46d383c36743093f45b2b",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-14.js",
+    "sha256": "bbf5dc5e1057504e3d41a56387c47101a35b1598b6d002af8555130cb7262631",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-14.js",
+    "sha256": "bbf5dc5e1057504e3d41a56387c47101a35b1598b6d002af8555130cb7262631",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-15.js",
+    "sha256": "fe9b8a2ec68695ed960d762a5ef63c26abe54224b0a7bb2f878eae156eefef6b",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-15.js",
+    "sha256": "fe9b8a2ec68695ed960d762a5ef63c26abe54224b0a7bb2f878eae156eefef6b",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-16.js",
+    "sha256": "7b521c9abd4faf27908ac40943ec4f8b9c69f7e61ebb7f226055a2114e281b50",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-16.js",
+    "sha256": "7b521c9abd4faf27908ac40943ec4f8b9c69f7e61ebb7f226055a2114e281b50",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-17.js",
+    "sha256": "31d34c4bed7a21eb5085e5b4f3e23468c4c7cfa81e5bef5ddffb898ac3d7f461",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-17.js",
+    "sha256": "31d34c4bed7a21eb5085e5b4f3e23468c4c7cfa81e5bef5ddffb898ac3d7f461",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-18.js",
+    "sha256": "e5fa674236a12f49747d8ed4a6d59315527e5b0d84e139e688a98dbd1f3fbf4b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-18.js",
+    "sha256": "e5fa674236a12f49747d8ed4a6d59315527e5b0d84e139e688a98dbd1f3fbf4b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-19.js",
+    "sha256": "8068afcdd64787d6ff2d81e3bd4951b147dcb713ee6e333bbdbeb82366ae8b13",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-19.js",
+    "sha256": "8068afcdd64787d6ff2d81e3bd4951b147dcb713ee6e333bbdbeb82366ae8b13",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-2.js",
+    "sha256": "8fe19afe0b7668df87fb3ed04d9ed534392321dd9e9119d0c8b651c89a908d70",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-2.js",
+    "sha256": "8fe19afe0b7668df87fb3ed04d9ed534392321dd9e9119d0c8b651c89a908d70",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-21.js",
+    "sha256": "c721908a3bfe34198cf2772626f3eff0c301c56b061136fb8964b4260a9a2bb6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-21.js",
+    "sha256": "c721908a3bfe34198cf2772626f3eff0c301c56b061136fb8964b4260a9a2bb6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-22.js",
+    "sha256": "9087c4d42cd2656303fd4108d6e52da2010f29db09b9ac2878cc91c9e16727fa",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'valueOf': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-22.js",
+    "sha256": "9087c4d42cd2656303fd4108d6e52da2010f29db09b9ac2878cc91c9e16727fa",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-23.js",
+    "sha256": "01db3e084991d0ff00e60890ee8036669788871c6dd051fa77c85cb2d7896d46",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'valueOf': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-23.js",
+    "sha256": "01db3e084991d0ff00e60890ee8036669788871c6dd051fa77c85cb2d7896d46",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-24.js",
+    "sha256": "6b3995c03b858fc4a41a2355efb1bba09093202d6b7123a0f62f769c825fc5fa",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-24.js",
+    "sha256": "6b3995c03b858fc4a41a2355efb1bba09093202d6b7123a0f62f769c825fc5fa",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-25.js",
+    "sha256": "58ef049afc5029ba0d1f146f280d9d7dec9a7ce32ab378cf40915ff35ed63de7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-3.js",
+    "sha256": "456e8318dad60ff9d7d7ffbb7b0ad48d27dc520e438c3c822ad43b5e85f76cf9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-3.js",
+    "sha256": "456e8318dad60ff9d7d7ffbb7b0ad48d27dc520e438c3c822ad43b5e85f76cf9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-4.js",
+    "sha256": "f35b6fdc2eb6d8babb44e95eb5c46d6c866df19f1ae6df13bc7f613a8d14c0ce",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-4.js",
+    "sha256": "f35b6fdc2eb6d8babb44e95eb5c46d6c866df19f1ae6df13bc7f613a8d14c0ce",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-5.js",
+    "sha256": "6701cc32ed9cdbbd08d62f85a3cb4784d75594d6f59fc1e447e6e16b164e7a1b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-5.js",
+    "sha256": "6701cc32ed9cdbbd08d62f85a3cb4784d75594d6f59fc1e447e6e16b164e7a1b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-6.js",
+    "sha256": "f381aad2088ea89758d5e91f519bc2584e56043fa242e8a79d32157c1ea8fb2f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-6.js",
+    "sha256": "f381aad2088ea89758d5e91f519bc2584e56043fa242e8a79d32157c1ea8fb2f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-7.js",
+    "sha256": "39ecece2c7aa9e7338dc715b688cbcbee9a8b1332a25c31e89de850d79139bcd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-7.js",
+    "sha256": "39ecece2c7aa9e7338dc715b688cbcbee9a8b1332a25c31e89de850d79139bcd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-9.js",
+    "sha256": "e0edfcdd667fe6d8c9e5f54cd24bf679567edb991eba22a6f193d930a45f4970",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-5-9.js",
+    "sha256": "e0edfcdd667fe6d8c9e5f54cd24bf679567edb991eba22a6f193d930a45f4970",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-1.js",
+    "sha256": "5b75ecd5e8bd0dd0517bcc3080e93b85604758cfd1d74dd189a7ce2e1e69f0f8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-1.js",
+    "sha256": "5b75ecd5e8bd0dd0517bcc3080e93b85604758cfd1d74dd189a7ce2e1e69f0f8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-2.js",
+    "sha256": "6e8dd040d623820c73ce58cae450595437794f571c29710776f024514f9db27b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-2.js",
+    "sha256": "6e8dd040d623820c73ce58cae450595437794f571c29710776f024514f9db27b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-3.js",
+    "sha256": "1386afcd9141b264725aa865fe6620401b7831164471a8961b95bf1c6f4985c3",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-3.js",
+    "sha256": "1386afcd9141b264725aa865fe6620401b7831164471a8961b95bf1c6f4985c3",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-4.js",
+    "sha256": "eef159da3e5a22d950ad1749eba72382d010334b6e967edda1daf824865d274f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-4.js",
+    "sha256": "eef159da3e5a22d950ad1749eba72382d010334b6e967edda1daf824865d274f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-5.js",
+    "sha256": "f3cd124db1f58561ad420a58b5b8217a7f309a95a1c0db68741adaec72444c21",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-5.js",
+    "sha256": "f3cd124db1f58561ad420a58b5b8217a7f309a95a1c0db68741adaec72444c21",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-6.js",
+    "sha256": "4d58515467378b006ed3364d180cba74dbe718747f1c63cff4a36df0be68e3a7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-6.js",
+    "sha256": "4d58515467378b006ed3364d180cba74dbe718747f1c63cff4a36df0be68e3a7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-8.js",
+    "sha256": "bbe69f36fcd0cf74a13350705747167aa3ae5c196dcd2216820cf598acd6e0a5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-8.js",
+    "sha256": "bbe69f36fcd0cf74a13350705747167aa3ae5c196dcd2216820cf598acd6e0a5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-9.js",
+    "sha256": "728f2c9d3fda9a389c16a9598db315072599e7182a5fbf82708c5586c858c552",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-9.js",
+    "sha256": "728f2c9d3fda9a389c16a9598db315072599e7182a5fbf82708c5586c858c552",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-1.js",
+    "sha256": "4a547083fae9a557e5c89190e601f750d2011a166622536e4cc496f55a4ddf0e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-1.js",
+    "sha256": "4a547083fae9a557e5c89190e601f750d2011a166622536e4cc496f55a4ddf0e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-10.js",
+    "sha256": "5e3c3f9c7a7b9c03e9c2295318b812d8ecae1f8d190091712fc22e37931ed597",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-10.js",
+    "sha256": "5e3c3f9c7a7b9c03e9c2295318b812d8ecae1f8d190091712fc22e37931ed597",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-11.js",
+    "sha256": "b01076aa2777681f5d93f77420a63c86af42c20634c7ec1fab3c811f32de2dc4",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-11.js",
+    "sha256": "b01076aa2777681f5d93f77420a63c86af42c20634c7ec1fab3c811f32de2dc4",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-12.js",
+    "sha256": "2bebdb6d48ce08d164c8d5a9e38ebc9ef2b60bce25a2edcbff7989f8563bef83",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-12.js",
+    "sha256": "2bebdb6d48ce08d164c8d5a9e38ebc9ef2b60bce25a2edcbff7989f8563bef83",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-13.js",
+    "sha256": "5a641898294fb78f837ed7904cb8a6570720b365c6a30e07ab900a1be3dbf066",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-13.js",
+    "sha256": "5a641898294fb78f837ed7904cb8a6570720b365c6a30e07ab900a1be3dbf066",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-14.js",
+    "sha256": "d9ff10377345319b73297ce97f83efc74d64f1d4c09c1ee7e264910bf3853cb0",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-14.js",
+    "sha256": "d9ff10377345319b73297ce97f83efc74d64f1d4c09c1ee7e264910bf3853cb0",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-15.js",
+    "sha256": "ab910a092a549e272a0de190622bf2f4cc5bcaa0517c2224ad1c81fd4e06a0a0",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-15.js",
+    "sha256": "ab910a092a549e272a0de190622bf2f4cc5bcaa0517c2224ad1c81fd4e06a0a0",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-16.js",
+    "sha256": "5f9527504d88bf93359ef11d5bbde4b2be7a99fe8a3472ff6121c46c695e4cc3",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-2.js",
+    "sha256": "7713aa9f9b23630e3f35ab6cedaf560441563bd5b7d1f20f16ff57ca94f56528",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-2.js",
+    "sha256": "7713aa9f9b23630e3f35ab6cedaf560441563bd5b7d1f20f16ff57ca94f56528",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-3.js",
+    "sha256": "6294479fb817cfdbf81d35e00716e03162a67781fa53646f2ed1f3746f9dbca7",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-3.js",
+    "sha256": "6294479fb817cfdbf81d35e00716e03162a67781fa53646f2ed1f3746f9dbca7",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-4.js",
+    "sha256": "d9611726fa076dad25f130a2e8bed16be3957f75112914d8e0a7e1fe5a43f151",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-4.js",
+    "sha256": "d9611726fa076dad25f130a2e8bed16be3957f75112914d8e0a7e1fe5a43f151",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-5.js",
+    "sha256": "652e6c627b22cf16c86e6c73711cdf4ca63438529ffa69343a8db54886d84be4",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-5.js",
+    "sha256": "652e6c627b22cf16c86e6c73711cdf4ca63438529ffa69343a8db54886d84be4",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-6.js",
+    "sha256": "6ef84aabec0ae8cbb877869445e0c4dd8f26863ba402fe4ce8136ba13a442580",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-6.js",
+    "sha256": "6ef84aabec0ae8cbb877869445e0c4dd8f26863ba402fe4ce8136ba13a442580",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-7.js",
+    "sha256": "4c69151ea6875f1bfa851d0e5505d38c61d19b1ab27ce148d5ec1cb458db7d72",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-7.js",
+    "sha256": "4c69151ea6875f1bfa851d0e5505d38c61d19b1ab27ce148d5ec1cb458db7d72",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-8.js",
+    "sha256": "c4dbb8c142053c490c5cde92b984d7d4ff68d8243fc12d72aaf453ff9221ec8a",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-8.js",
+    "sha256": "c4dbb8c142053c490c5cde92b984d7d4ff68d8243fc12d72aaf453ff9221ec8a",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-9.js",
+    "sha256": "a83c8e02de2ae89017277e059d5c94ae0cb610dfdcc3150485bb75e9bb3871a6",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-b-9.js",
+    "sha256": "a83c8e02de2ae89017277e059d5c94ae0cb610dfdcc3150485bb75e9bb3871a6",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-1.js",
+    "sha256": "a75449fd84443029563d2c56139a1906a80191acfae1316276a1335592cf776e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-1.js",
+    "sha256": "a75449fd84443029563d2c56139a1906a80191acfae1316276a1335592cf776e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-10.js",
+    "sha256": "05f47eb1d299836bcf1076440a72814b40709e62b854a3991784637983359195",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-10.js",
+    "sha256": "05f47eb1d299836bcf1076440a72814b40709e62b854a3991784637983359195",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-11.js",
+    "sha256": "131fb7f9536b645caf9e8bd5986348926f81fcbe4dee9b7c21c8b67db56b7076",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-11.js",
+    "sha256": "131fb7f9536b645caf9e8bd5986348926f81fcbe4dee9b7c21c8b67db56b7076",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-12.js",
+    "sha256": "e9f0eb6952ac5c8867e078471385ea1e3ab21640d831b22c17b29f21b6490352",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-12.js",
+    "sha256": "e9f0eb6952ac5c8867e078471385ea1e3ab21640d831b22c17b29f21b6490352",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-13.js",
+    "sha256": "0d31369c3f354374594bf0837580635f8818610d1b3805b28784c792c36ad071",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-13.js",
+    "sha256": "0d31369c3f354374594bf0837580635f8818610d1b3805b28784c792c36ad071",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-14.js",
+    "sha256": "adefcd63fab9c27c1123e16a9ff2f0f8ff995f79d6b9992ce0ede85a9af6d8d2",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-14.js",
+    "sha256": "adefcd63fab9c27c1123e16a9ff2f0f8ff995f79d6b9992ce0ede85a9af6d8d2",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-15.js",
+    "sha256": "90e304b19ed381894cf769f795bda21f60fdcd50ed6f414da1ba160fa3d1dfdd",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-15.js",
+    "sha256": "90e304b19ed381894cf769f795bda21f60fdcd50ed6f414da1ba160fa3d1dfdd",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-16.js",
+    "sha256": "dc93bf149396c21b9ad0fe95ca3bc9730fc02dfe9110ec12737cc7b180eca4b3",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-16.js",
+    "sha256": "dc93bf149396c21b9ad0fe95ca3bc9730fc02dfe9110ec12737cc7b180eca4b3",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-17.js",
+    "sha256": "aa9330180a4fa7f8b77cf96a751cc48390efd2ea9476127a5839cb5606b88c5c",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-17.js",
+    "sha256": "aa9330180a4fa7f8b77cf96a751cc48390efd2ea9476127a5839cb5606b88c5c",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-18.js",
+    "sha256": "e046eca9ae211c3a8559457a7ee3373d66334730f440b688aeae5b517c299eca",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-18.js",
+    "sha256": "e046eca9ae211c3a8559457a7ee3373d66334730f440b688aeae5b517c299eca",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-19.js",
+    "sha256": "49e3c69bdf6f11f5932a39b21842a795bd63391fa47991eef1fd1d1d1aef08b3",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-19.js",
+    "sha256": "49e3c69bdf6f11f5932a39b21842a795bd63391fa47991eef1fd1d1d1aef08b3",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-2.js",
+    "sha256": "7d37cc5236bcdf06fb9c235b73eb588bf56f8fe57402514928e2c09953ec40b2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-2.js",
+    "sha256": "7d37cc5236bcdf06fb9c235b73eb588bf56f8fe57402514928e2c09953ec40b2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-20.js",
+    "sha256": "371b69bdb0a17e155fc8635588febe9b2ec48ecbd4de7a536d58d780f011cf64",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-20.js",
+    "sha256": "371b69bdb0a17e155fc8635588febe9b2ec48ecbd4de7a536d58d780f011cf64",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-21.js",
+    "sha256": "84061dc1df00196011e7e5ac6a29973ebbd707c46f9f7e9cc52f15c9ed2444a5",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-21.js",
+    "sha256": "84061dc1df00196011e7e5ac6a29973ebbd707c46f9f7e9cc52f15c9ed2444a5",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-22.js",
+    "sha256": "99ac8908cff6401539b188a9a5e5ba415037190bbb70b774759694b1ca191590",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-22.js",
+    "sha256": "99ac8908cff6401539b188a9a5e5ba415037190bbb70b774759694b1ca191590",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-25.js",
+    "sha256": "7015db21cea1e7883478261a1ba8f3f03cc56d81d2d446e21bcb8b054df5ef2c",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-25.js",
+    "sha256": "7015db21cea1e7883478261a1ba8f3f03cc56d81d2d446e21bcb8b054df5ef2c",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-26.js",
+    "sha256": "01a61244adff5e2b5dda50a1609740478ee1167fcc4e485171eef1fb1138ebdb",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-26.js",
+    "sha256": "01a61244adff5e2b5dda50a1609740478ee1167fcc4e485171eef1fb1138ebdb",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-27.js",
+    "sha256": "b157d69451ea37cbb565ba1213205f8ea9e92922c183937879b658d8eaae01f5",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-27.js",
+    "sha256": "b157d69451ea37cbb565ba1213205f8ea9e92922c183937879b658d8eaae01f5",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-28.js",
+    "sha256": "5d8ba57e373983ab6ddec921f1257c3a9dbceda087de7589709f78e04bc2b0ed",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-28.js",
+    "sha256": "5d8ba57e373983ab6ddec921f1257c3a9dbceda087de7589709f78e04bc2b0ed",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-29.js",
+    "sha256": "c8c3e58d115a00286a79bea33a1d544b168de646e25d46f60758538a23a968a1",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-29.js",
+    "sha256": "c8c3e58d115a00286a79bea33a1d544b168de646e25d46f60758538a23a968a1",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-3.js",
+    "sha256": "78ea6c177866038d1f697e8509e8655a66772b3101cce8fd1a02776a5a2c73f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-3.js",
+    "sha256": "78ea6c177866038d1f697e8509e8655a66772b3101cce8fd1a02776a5a2c73f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-30.js",
+    "sha256": "d0274ce8f57c667dc1c4dbbaafd926c346ac54369afbbadf123b5ca14a90cbf4",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-30.js",
+    "sha256": "d0274ce8f57c667dc1c4dbbaafd926c346ac54369afbbadf123b5ca14a90cbf4",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-31.js",
+    "sha256": "99196d632c55460d5be47b50a2a86a2883ab7078e5fb15e7dac11ca36e1d3491",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-31.js",
+    "sha256": "99196d632c55460d5be47b50a2a86a2883ab7078e5fb15e7dac11ca36e1d3491",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-4.js",
+    "sha256": "943ae940ab2d9010733961987f231e28d13c0d5901ce1afeebdea67bfc2af0c1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-4.js",
+    "sha256": "943ae940ab2d9010733961987f231e28d13c0d5901ce1afeebdea67bfc2af0c1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-5.js",
+    "sha256": "f02be5a3a3547d8206d6f5a197bb7fa188ce31084807372eadcbf8cda1e959b5",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-5.js",
+    "sha256": "f02be5a3a3547d8206d6f5a197bb7fa188ce31084807372eadcbf8cda1e959b5",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-6.js",
+    "sha256": "bcd085b81b12348224e69646429a3b96050b5e94f55469c141897a93405bd3b0",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-6.js",
+    "sha256": "bcd085b81b12348224e69646429a3b96050b5e94f55469c141897a93405bd3b0",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-7.js",
+    "sha256": "209f125cb101a4643f5effff2f89bee96ecdcb5985166c24e5a64e61a67c0806",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-7.js",
+    "sha256": "209f125cb101a4643f5effff2f89bee96ecdcb5985166c24e5a64e61a67c0806",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-8.js",
+    "sha256": "7e68cd5d5fbf2cface6dabb45a6016eb487718356ed1a113d831340cf84d8f0b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-8.js",
+    "sha256": "7e68cd5d5fbf2cface6dabb45a6016eb487718356ed1a113d831340cf84d8f0b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-9.js",
+    "sha256": "255b614061270fe9d986fd575d2fe815b7e2f8c5abe311dad2b5f6f813de7a8a",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-i-9.js",
+    "sha256": "255b614061270fe9d986fd575d2fe815b7e2f8c5abe311dad2b5f6f813de7a8a",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-1.js",
+    "sha256": "79e4f347b5996c78b49301fd8afe5eef7d265acb833d80902be71c9b5a4a92c3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-1.js",
+    "sha256": "79e4f347b5996c78b49301fd8afe5eef7d265acb833d80902be71c9b5a4a92c3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-10.js",
+    "sha256": "e17fa2e996094dbe60e52bd9045af7cdcaf1a2fdef5a9cdc85abb9bf0efb2a1c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-10.js",
+    "sha256": "e17fa2e996094dbe60e52bd9045af7cdcaf1a2fdef5a9cdc85abb9bf0efb2a1c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-11.js",
+    "sha256": "124b04f006077ef4795aef0c2f979f8c525a52cd781846b7dc765866004e1fb6",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-11.js",
+    "sha256": "124b04f006077ef4795aef0c2f979f8c525a52cd781846b7dc765866004e1fb6",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-12.js",
+    "sha256": "fdcdc4215b22a0d913d63ef4cf93fa947e23eee70b37676768dbf7412a4685d1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-12.js",
+    "sha256": "fdcdc4215b22a0d913d63ef4cf93fa947e23eee70b37676768dbf7412a4685d1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-13.js",
+    "sha256": "6090bfb2b7ac78ec22586a9124167697d395e42b2f5b3e4d803cf33b0152148d",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-13.js",
+    "sha256": "6090bfb2b7ac78ec22586a9124167697d395e42b2f5b3e4d803cf33b0152148d",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-16.js",
+    "sha256": "5b7f976c5e7d68729a3a7fed5d33559ab2e6e631eb483808f28bdae6ffedf51c",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'valueOf': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-16.js",
+    "sha256": "5b7f976c5e7d68729a3a7fed5d33559ab2e6e631eb483808f28bdae6ffedf51c",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-17.js",
+    "sha256": "9bb374232d4ff4e172bd1cdecc8fdd4e20ffb3ab1aee3a5e92f84336c2bd3cae",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'valueOf': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-17.js",
+    "sha256": "9bb374232d4ff4e172bd1cdecc8fdd4e20ffb3ab1aee3a5e92f84336c2bd3cae",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-18.js",
+    "sha256": "9aaf7385ebe35c4ac81ffc51cadf1166c55bb54b09eebf0ac3e35cf1007bfd6b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-18.js",
+    "sha256": "9aaf7385ebe35c4ac81ffc51cadf1166c55bb54b09eebf0ac3e35cf1007bfd6b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-19.js",
+    "sha256": "11ee5ae234a3c68bad2db74213acf6534862d38b94bba431f648b0929e98f318",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-19.js",
+    "sha256": "11ee5ae234a3c68bad2db74213acf6534862d38b94bba431f648b0929e98f318",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-2.js",
+    "sha256": "5dbf2f42ba1d3e41fdcad7f7b3a0357dea7e56454ed79e1af30986b4a43bcfd8",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-2.js",
+    "sha256": "5dbf2f42ba1d3e41fdcad7f7b3a0357dea7e56454ed79e1af30986b4a43bcfd8",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-20.js",
+    "sha256": "4dfa464f398aca0c1192243f858438069ceaeabf250b80d55c41517152dd77fd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-20.js",
+    "sha256": "4dfa464f398aca0c1192243f858438069ceaeabf250b80d55c41517152dd77fd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-21.js",
+    "sha256": "3dbf10dd911356e1e8a088d51b7c58c66d974302ac21e3360775e2accb2f9ef5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-21.js",
+    "sha256": "3dbf10dd911356e1e8a088d51b7c58c66d974302ac21e3360775e2accb2f9ef5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-22.js",
+    "sha256": "6a45fd2e585f87b08f224628995a7b8204b21fd15e1da4fe00876ba4e23bbde4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-22.js",
+    "sha256": "6a45fd2e585f87b08f224628995a7b8204b21fd15e1da4fe00876ba4e23bbde4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-23.js",
+    "sha256": "d09c51188ee72cf4f5fdf340f3e508a7d1ff8b77af792ad363aab8a95ca1ecb7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-23.js",
+    "sha256": "d09c51188ee72cf4f5fdf340f3e508a7d1ff8b77af792ad363aab8a95ca1ecb7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-3.js",
+    "sha256": "349ca59baddb11b9ea23bba260ace4fd642edc7b314df92722753a24c1635ab1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-3.js",
+    "sha256": "349ca59baddb11b9ea23bba260ace4fd642edc7b314df92722753a24c1635ab1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-4.js",
+    "sha256": "1dd7d3d34636577ebcc20b6429028f3abb339f6c5a405496b6c94b5de2e4e82e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-4.js",
+    "sha256": "1dd7d3d34636577ebcc20b6429028f3abb339f6c5a405496b6c94b5de2e4e82e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-5.js",
+    "sha256": "dc76d47db08a3b89d6817ad8ddb039df042aebdb1c3e7fbdd58a482e02c19a05",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-5.js",
+    "sha256": "dc76d47db08a3b89d6817ad8ddb039df042aebdb1c3e7fbdd58a482e02c19a05",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-6.js",
+    "sha256": "6e56fef3b51d7afb6a7ed614c3e41b519280ceeb62ad9dfe4d0610337b4264c3",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-6.js",
+    "sha256": "6e56fef3b51d7afb6a7ed614c3e41b519280ceeb62ad9dfe4d0610337b4264c3",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-7.js",
+    "sha256": "d6be2311cd48dca756ef86ecdb360e60c4ab8a9ab155294298440378881fe365",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-7.js",
+    "sha256": "d6be2311cd48dca756ef86ecdb360e60c4ab8a9ab155294298440378881fe365",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-8.js",
+    "sha256": "b27839efd20e58519361176f73c8336f664a2abccab727b36f9a9573663d1be2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-8.js",
+    "sha256": "b27839efd20e58519361176f73c8336f664a2abccab727b36f9a9573663d1be2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-9.js",
+    "sha256": "ea6efa796a456c8ffad1ace5d22620d920bba94a3f303ee6795fe6fc3a5c6e93",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-ii-9.js",
+    "sha256": "ea6efa796a456c8ffad1ace5d22620d920bba94a3f303ee6795fe6fc3a5c6e93",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-1.js",
+    "sha256": "9082e96c8404a6f888998f334a128486a259742591c67904a932d3adbabd0d33",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-1.js",
+    "sha256": "9082e96c8404a6f888998f334a128486a259742591c67904a932d3adbabd0d33",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-10.js",
+    "sha256": "4d5a01f1c35fff3fc4ac34650664309ed4b35c9e07e20573002bd1144cba18db",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-10.js",
+    "sha256": "4d5a01f1c35fff3fc4ac34650664309ed4b35c9e07e20573002bd1144cba18db",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-11.js",
+    "sha256": "9c7f441db63cdf8231805f530cd0f86b1372cf51d3c80cfd6758fc2e360f1dcd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-11.js",
+    "sha256": "9c7f441db63cdf8231805f530cd0f86b1372cf51d3c80cfd6758fc2e360f1dcd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-12.js",
+    "sha256": "dc4deaf642c40236b620f983323512abdff649d82ed8d395f022ae5c46deb81a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-12.js",
+    "sha256": "dc4deaf642c40236b620f983323512abdff649d82ed8d395f022ae5c46deb81a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-13.js",
+    "sha256": "95471873fd2f1df44cebef198bff8f31b1a82df20debe215f64db3b99296e46a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-13.js",
+    "sha256": "95471873fd2f1df44cebef198bff8f31b1a82df20debe215f64db3b99296e46a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-14.js",
+    "sha256": "14f655c6385c2ed32dcc3c8841c9895063c44e7b94c41f75e0cfece1ba54a053",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-14.js",
+    "sha256": "14f655c6385c2ed32dcc3c8841c9895063c44e7b94c41f75e0cfece1ba54a053",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-15.js",
+    "sha256": "6a9a30b4d3df9b6a7fbd5295e60fc2335ef5c53427a24307e999de16e71d5f22",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-15.js",
+    "sha256": "6a9a30b4d3df9b6a7fbd5295e60fc2335ef5c53427a24307e999de16e71d5f22",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-16.js",
+    "sha256": "24f8ed26f80e081acd5d533498d881258cb7c6b869d813fa3842a105864d0618",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-16.js",
+    "sha256": "24f8ed26f80e081acd5d533498d881258cb7c6b869d813fa3842a105864d0618",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-17.js",
+    "sha256": "dc6925b6ee8fdd86098c8b8cae7ece174367d9eee2c2c24a2666ed051b4c5bca",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-17.js",
+    "sha256": "dc6925b6ee8fdd86098c8b8cae7ece174367d9eee2c2c24a2666ed051b4c5bca",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-18.js",
+    "sha256": "6424c87bf994421dd825024c17112fdb648d167106494ac003e317c013b8d595",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-18.js",
+    "sha256": "6424c87bf994421dd825024c17112fdb648d167106494ac003e317c013b8d595",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-19.js",
+    "sha256": "d9b0da76dbbc98bd224edc1bfc738eb133e0e765ed551cdc97d2dc23a72a0a05",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-19.js",
+    "sha256": "d9b0da76dbbc98bd224edc1bfc738eb133e0e765ed551cdc97d2dc23a72a0a05",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-2.js",
+    "sha256": "00f013cbe712a4247ad2d84d7c6783d45ba1c9ea9f90aac48361e1f9664399fe",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-2.js",
+    "sha256": "00f013cbe712a4247ad2d84d7c6783d45ba1c9ea9f90aac48361e1f9664399fe",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-20.js",
+    "sha256": "b82a18c8b9a2fa5d9d6d796f25ed8f237f241b8f4def8a773fba14afebc7f269",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-20.js",
+    "sha256": "b82a18c8b9a2fa5d9d6d796f25ed8f237f241b8f4def8a773fba14afebc7f269",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-21.js",
+    "sha256": "9587415b9e51e4e051ae51eedce39ee4c3f6c25b1d773eaa1821c55fb77f00da",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-21.js",
+    "sha256": "9587415b9e51e4e051ae51eedce39ee4c3f6c25b1d773eaa1821c55fb77f00da",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-22.js",
+    "sha256": "4f8700c9bbf3ce2b32cac4cd851c831900703ddd0d33e90a1740c4306c7d1279",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-22.js",
+    "sha256": "4f8700c9bbf3ce2b32cac4cd851c831900703ddd0d33e90a1740c4306c7d1279",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-23.js",
+    "sha256": "9bc682302deb1ce2f563033b2c1d1382c8c2aac3c1bc4c0b9b094bf4c998fade",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-23.js",
+    "sha256": "9bc682302deb1ce2f563033b2c1d1382c8c2aac3c1bc4c0b9b094bf4c998fade",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-24.js",
+    "sha256": "074d2c917e2dc063cb6479f31ef547f69899fd683f186d160ff70cddd77cd863",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-24.js",
+    "sha256": "074d2c917e2dc063cb6479f31ef547f69899fd683f186d160ff70cddd77cd863",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-25.js",
+    "sha256": "c452fedd7be1dd8848403c7cbc12ccb06195587515fc5da6b64aed0449979779",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-25.js",
+    "sha256": "c452fedd7be1dd8848403c7cbc12ccb06195587515fc5da6b64aed0449979779",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-26.js",
+    "sha256": "93307d15883fae8ebce2ad5e6c39ba3964646a92e0d6e35ad1d4740c47b6f8a1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-26.js",
+    "sha256": "93307d15883fae8ebce2ad5e6c39ba3964646a92e0d6e35ad1d4740c47b6f8a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-28.js",
+    "sha256": "c758263eb6ed1d49fa61ccbb017cb9cc85e825ee04b771fdcff348da810e9b9f",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-28.js",
+    "sha256": "c758263eb6ed1d49fa61ccbb017cb9cc85e825ee04b771fdcff348da810e9b9f",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-29.js",
+    "sha256": "5ac727b2717fa9298886dd7fcd3ba022c5f6ae3db0e1c222f1e3450fdef5b9b7",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-29.js",
+    "sha256": "5ac727b2717fa9298886dd7fcd3ba022c5f6ae3db0e1c222f1e3450fdef5b9b7",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-3.js",
+    "sha256": "f19fe55c33895a52363d56e2445adeca9367d8866b8b3f6ad5e5a840dbe51650",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-3.js",
+    "sha256": "f19fe55c33895a52363d56e2445adeca9367d8866b8b3f6ad5e5a840dbe51650",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-4.js",
+    "sha256": "cde827dcdd21707d9d5b47c93def948ce8b88951fbcf5219855b757331cc3222",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-4.js",
+    "sha256": "cde827dcdd21707d9d5b47c93def948ce8b88951fbcf5219855b757331cc3222",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-5.js",
+    "sha256": "d91d26e21d72e69b4deeb26e85b9242337c639834278709238dba2e479bd2ad8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-5.js",
+    "sha256": "d91d26e21d72e69b4deeb26e85b9242337c639834278709238dba2e479bd2ad8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-6.js",
+    "sha256": "34e6207b060a624324958d2b36a9390a938fb49d4373ba239074c14556122d56",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-6.js",
+    "sha256": "34e6207b060a624324958d2b36a9390a938fb49d4373ba239074c14556122d56",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-7.js",
+    "sha256": "c0a2b7f6b44ef17b94892ec41540b4f41822b685c39da06b59191e03f5647752",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-7.js",
+    "sha256": "c0a2b7f6b44ef17b94892ec41540b4f41822b685c39da06b59191e03f5647752",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-8.js",
+    "sha256": "bb4ea73a508df3de06f0e190168d02db79227978246d4d771492b05ad6d2c078",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-8.js",
+    "sha256": "bb4ea73a508df3de06f0e190168d02db79227978246d4d771492b05ad6d2c078",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-9.js",
+    "sha256": "a168fe404782677c68ff83da258fc8fdc7ea566f28de1e4dc79694366e1a1b7a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-7-c-iii-9.js",
+    "sha256": "a168fe404782677c68ff83da258fc8fdc7ea566f28de1e4dc79694366e1a1b7a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-1.js",
+    "sha256": "db047674f699b947bfe718248b56f45bd5edb3a3a8391c12981a8fb5273a250e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-1.js",
+    "sha256": "db047674f699b947bfe718248b56f45bd5edb3a3a8391c12981a8fb5273a250e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-10.js",
+    "sha256": "8c3c3444431758961e7a061ae10702e557495c861da911635c0b859573fcd386",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-10.js",
+    "sha256": "8c3c3444431758961e7a061ae10702e557495c861da911635c0b859573fcd386",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-11.js",
+    "sha256": "9ca1aa831b6b56c6f188bce68553edc564602e0973a695050346bc75dfc438e5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-11.js",
+    "sha256": "9ca1aa831b6b56c6f188bce68553edc564602e0973a695050346bc75dfc438e5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-12.js",
+    "sha256": "a21a988f5103b685bfc9f3bb394d597e1a2211f4727c216528036b2ba4109e69",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-12.js",
+    "sha256": "a21a988f5103b685bfc9f3bb394d597e1a2211f4727c216528036b2ba4109e69",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-13.js",
+    "sha256": "14f8fd600617cbd7b368cef34a780e4637b978b9d6c9ab818474e2bea61f8cab",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-13.js",
+    "sha256": "14f8fd600617cbd7b368cef34a780e4637b978b9d6c9ab818474e2bea61f8cab",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-2.js",
+    "sha256": "2cbf572da1fe68854ad99c620e98eafd242c66b3916438c337256018c68bf8e4",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-2.js",
+    "sha256": "2cbf572da1fe68854ad99c620e98eafd242c66b3916438c337256018c68bf8e4",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-3.js",
+    "sha256": "a01b95e0f74c5c012dc2b491616f870f962700b1d794e3d0d004ebc550bb5098",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-3.js",
+    "sha256": "a01b95e0f74c5c012dc2b491616f870f962700b1d794e3d0d004ebc550bb5098",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-4.js",
+    "sha256": "b281d5057c29f5ccba359bfc7bb7507ce521b4db9fb000eac3278966bf818d17",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-4.js",
+    "sha256": "b281d5057c29f5ccba359bfc7bb7507ce521b4db9fb000eac3278966bf818d17",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-5.js",
+    "sha256": "38d876ec96acb09b598a970193ce777c92afc600d3097b6e32ffc0056a0618d3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-5.js",
+    "sha256": "38d876ec96acb09b598a970193ce777c92afc600d3097b6e32ffc0056a0618d3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-6.js",
+    "sha256": "83384d386a136ed61db44f19a4f3ef2b745a7d9c612742665e85fd33297291dd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-6.js",
+    "sha256": "83384d386a136ed61db44f19a4f3ef2b745a7d9c612742665e85fd33297291dd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-7.js",
+    "sha256": "81ad4501e3f5cd77e70414964b819d03c12cadffda4d0319b7497a0063706bf7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-7.js",
+    "sha256": "81ad4501e3f5cd77e70414964b819d03c12cadffda4d0319b7497a0063706bf7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-8.js",
+    "sha256": "ddc4e46f069bb718b0b537f67572980685edea2eff0fe1b0c1047301658dcd1f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/15.4.4.17-8-8.js",
+    "sha256": "ddc4e46f069bb718b0b537f67572980685edea2eff0fe1b0c1047301658dcd1f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/length.js",
+    "sha256": "5145046701fa1a3700136b3622dbd285dbf8851435269504a1b231f03c731bd3",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/name.js",
+    "sha256": "b89a15c2eb218ec7865c5724dd6a9e30e38dbb0654dd2a577682aa069143ae4e",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/some/prop-desc.js",
+    "sha256": "cd0f82202d9dedf304ed4466fcd88cfd284ae65db5ad44a56ad524a1c3bf1d95",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

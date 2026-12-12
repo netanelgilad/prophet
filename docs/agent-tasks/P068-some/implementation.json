@@ -1,0 +1,119 @@
+{
+  "root": "/Users/netanelgilad/.codex/worktrees/p068-some/prophet",
+  "head": "670905212b6aca4ab82c78ad87c700fb99397b94",
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "nodeVersion": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "owner": "Codex p068_some",
+  "files": {
+    "src/array/indexOf.ts": "91831ab3c640d4bd5e3deeae6227b40c86bdd67a3614c088d8e405e47a162eea",
+    "src/array/prototype.ts": "d2cc426acdc22d7d32ced52e484ce6df65db5fc88b7492311ed37666be22b9cc",
+    "src/array/search.ts": "de14d2b75af78cdedbd39f7f532c0932fc9bd810f267b6ddf1910884da3c3d1e",
+    "src/array/some.ts": "c540075d1864b6cff07e4c80bfffa9af62d119aec88f6b1b99af85ee16903d90",
+    "test/array-some.spec.ts": "4336469e9e0a94709505c01f0dd5f0db1d7a12293ee5af980e648fac80a788ff",
+    "test/test262.spec.ts": "9506e4b7da93dcaea46de957e1b0ea872849e8b749afd929ec1c929946150d36"
+  },
+  "ecma": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.some",
+  "survey": {
+    "test262Commit": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "rawBytesVerified": true,
+    "records": 419,
+    "files": 213,
+    "activated": 98,
+    "variants": 193,
+    "remaining": 115,
+    "beforePassed": 0,
+    "redSha256": "c5cf1218a79cf7bf6a02bd6d8498d1005f47d3ffd4b82083c182689b57ca80d7",
+    "greenSha256": "199c51d6fe07a28ad0bccb9157e4424a0dd0407d341b6b46e0f0680f03216493",
+    "procedure": "Temporary Jest survey in test/array-some-survey.spec.ts ran loadTest262, variantsFor and runTest262Variant on every .js file of built-ins/Array/prototype/some. File hashes cover raw bytes. Metadata failures count once. Survey removed after activating whole passing files."
+  },
+  "limits": [
+    "4096 visited positions shared by branches of a call, 16 unresolved continuations on a path, 128 objects per index lookup. Callback cost and total path growth are separate.",
+    "No primitive receiver boxing, open length, exotic coercion, custom @@toPrimitive, exotic indexed hooks, unmodeled prototypes, segmented or symbolic element layouts, cyclic chains or unclassified callback/results.",
+    "Remaining upstream cases include unsupported arguments, wrappers, metadata harness, property definitions and delete. No stable gap closure."
+  ],
+  "native": "Seven concrete controls compare with pinned Node. Local controls cover branches, effects, guest errors, uncertainty, incomplete hosts and budget stops.",
+  "workflow": "PATH prepends pinned Node bin, PROPHET_NODE_BINARY set. Shared worktree also contains root platform controls. Initial typecheck failed in temporary survey only (TS1208). Temporary file made a module, then removed before final typecheck.",
+  "commands": [
+    {
+      "phase": "red",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts test/array-some-survey.spec.ts",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p068/some-red.log",
+      "sha256": "4a2552ed494917ec4d7583c46cdf007e0f24ab1e66e4bd344dd0b9a660fb2db5",
+      "summary": [
+        "Test Suites: 1 failed, 1 passed, 2 total",
+        "Tests:       11 failed, 1 passed, 12 total",
+        "Time:        1.131s"
+      ]
+    },
+    {
+      "phase": "first",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts test/array-some-survey.spec.ts test/array-indexof.spec.ts",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p068/some-first.log",
+      "sha256": "a067c7229694c2095c6bd5c17df5e082b9d7f0320de7ca3f599f8d1436c3d445",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       28 passed, 28 total",
+        "Time:        2.611s"
+      ]
+    },
+    {
+      "phase": "types",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p068/some-types.log",
+      "sha256": "831e87844d75c991858fccc11a39afbd8ae744e159c6c6ac0be677ce7d7361de",
+      "summary": [
+        "test/array-some-survey.spec.ts(1,1): error TS1208: All files must be modules when the '--isolatedModules' flag is provided."
+      ]
+    },
+    {
+      "phase": "more",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts",
+      "exitCode": 1,
+      "log": "/tmp/prophet-p068/some-more.log",
+      "sha256": "0ede3a458842bd77305943df40f50b5c4508e85e6524fb644d50ea2076c61d1f",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       2 failed, 14 passed, 16 total",
+        "Time:        0.716s, estimated 1s"
+      ]
+    },
+    {
+      "phase": "extended",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts test/array-some-survey.spec.ts test/array-indexof.spec.ts",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p068/some-extended.log",
+      "sha256": "e64659d1a21c9f70ee3d37f3f29feefba4a58893455e995e8bf3da2c3d091b1a",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       33 passed, 33 total",
+        "Time:        2.358s, estimated 3s"
+      ]
+    },
+    {
+      "phase": "types-final",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p068/some-types-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "phase": "target",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts test/array-indexof.spec.ts test/array-foreach.spec.ts test/array-map.spec.ts test/in-operator.spec.ts test/array-push.spec.ts test/math-extrema.spec.ts test/test262.spec.ts test/cli-environment.spec.ts",
+      "exitCode": 0,
+      "log": "/tmp/prophet-p068/some-target.log",
+      "sha256": "1dfd66a9a8473cad7fb101bddca514fc97b486f40a1e2a9185657f6cd4c2713b",
+      "summary": [
+        "Test Suites: 9 passed, 9 total",
+        "Tests:       46 skipped, 1902 passed, 1948 total",
+        "Time:        33.926s"
+      ]
+    }
+  ]
+}

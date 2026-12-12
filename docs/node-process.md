@@ -135,3 +135,10 @@ the native control. Remaining upstream candidates at 955266bfdd854cd280dffd47548
 include test/parallel/test-stdout-stderr-reading.js (socket reads),
 test-stdout-stderr-write.js (writes) and test-os.js (OS APIs including tmpdir).
 The opaque os export supplies identity only. These cases remain inactive.
+
+### Declared platform
+
+Optional `process.platform` accepts `"linux"` or `"darwin"` and is visible
+through the global and imported process object. Omission leaves it unknown.
+Changing this string does not emulate the target kernel or filesystem.
+Writes stop. See [CI markers](supports-color-target.md#ci-markers).

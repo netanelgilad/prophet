@@ -935,3 +935,9 @@ branch. Follow with numeric overrides and broader terminal facts.
 [Numeric override](supports-color-target.md#numeric-override) joins two
 levels in one graph. The shared numeric model also proves conditional
 extrema bounds when values exclude NaN.
+
+### P068 CI markers
+
+[Conditional reads](supports-color-target.md#ci-markers) exercise shared
+some and explicit platform. Follow the same question into the JSON-driven
+rules in is-ci and ci-info.

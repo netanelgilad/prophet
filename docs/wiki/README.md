@@ -11,6 +11,8 @@ not add fields to Prophet's runtime output.
 
 - [Numeric extrema and NaN](extrema.md)
 
+- [Short-circuit callback searches](array-predicates.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

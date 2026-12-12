@@ -1,0 +1,103 @@
+{
+  "base": "c7d61734ca5be40dc17ecbae10ebd457a219b48b",
+  "verified": "670905212b6aca4ab82c78ad87c700fb99397b94",
+  "before": {
+    "src/array/indexOf.ts": "91831ab3c640d4bd5e3deeae6227b40c86bdd67a3614c088d8e405e47a162eea",
+    "src/array/prototype.ts": "d2cc426acdc22d7d32ced52e484ce6df65db5fc88b7492311ed37666be22b9cc",
+    "src/array/search.ts": "de14d2b75af78cdedbd39f7f532c0932fc9bd810f267b6ddf1910884da3c3d1e",
+    "src/array/some.ts": "c540075d1864b6cff07e4c80bfffa9af62d119aec88f6b1b99af85ee16903d90",
+    "src/cli/environment.ts": "13d5b3b1eb381fbcb056003eef035e294cfc64f21c5dd244c1bc31432bdc7fda",
+    "src/cli/runtime.ts": "7bf47a33f190e52306faef57caa3202c528703b4da09d72cfd560378400a4c07",
+    "src/node/process.ts": "5e6a2f0bbaf06eeee3115e5370fb4f80f0568d43c854d3de4ad44fd6f235cc29",
+    "test/array-some.spec.ts": "4336469e9e0a94709505c01f0dd5f0db1d7a12293ee5af980e648fac80a788ff",
+    "test/cli-environment.spec.ts": "20408bc58f5ccc384510104c06941892878cae7cb328f95f42d14712d3b778f9",
+    "test/test262.spec.ts": "9506e4b7da93dcaea46de957e1b0ea872849e8b749afd929ec1c929946150d36"
+  },
+  "after": {
+    "src/array/indexOf.ts": "91831ab3c640d4bd5e3deeae6227b40c86bdd67a3614c088d8e405e47a162eea",
+    "src/array/prototype.ts": "d2cc426acdc22d7d32ced52e484ce6df65db5fc88b7492311ed37666be22b9cc",
+    "src/array/search.ts": "de14d2b75af78cdedbd39f7f532c0932fc9bd810f267b6ddf1910884da3c3d1e",
+    "src/array/some.ts": "c540075d1864b6cff07e4c80bfffa9af62d119aec88f6b1b99af85ee16903d90",
+    "src/cli/environment.ts": "13d5b3b1eb381fbcb056003eef035e294cfc64f21c5dd244c1bc31432bdc7fda",
+    "src/cli/runtime.ts": "7bf47a33f190e52306faef57caa3202c528703b4da09d72cfd560378400a4c07",
+    "src/node/process.ts": "5e6a2f0bbaf06eeee3115e5370fb4f80f0568d43c854d3de4ad44fd6f235cc29",
+    "test/array-some.spec.ts": "4336469e9e0a94709505c01f0dd5f0db1d7a12293ee5af980e648fac80a788ff",
+    "test/cli-environment.spec.ts": "20408bc58f5ccc384510104c06941892878cae7cb328f95f42d14712d3b778f9",
+    "test/test262.spec.ts": "9506e4b7da93dcaea46de957e1b0ea872849e8b749afd929ec1c929946150d36"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nativeCheck": {
+    "argv": [
+      "node",
+      "-p",
+      "JSON.stringify({platform: process.platform, property:Object.getOwnPropertyDescriptor(process,\"platform\"),identity:process===require(\"node:process\")})"
+    ],
+    "result": {
+      "platform": "darwin",
+      "property": {
+        "value": "darwin",
+        "writable": false,
+        "enumerable": true,
+        "configurable": true
+      },
+      "identity": true
+    }
+  },
+  "archives": {
+    "test262": {
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+      "files": 213,
+      "variants": 419,
+      "active": 98,
+      "activeVariants": 193
+    },
+    "supports-color": {
+      "sha512": "74358f9535c83ee113fbaac354b11e808060f6e7d8722082ee43af3578469134e89d00026dce2a6b93ce4e5b89d0e9a10f638b2b9f64c7838c2fb2883a47b3d5",
+      "archive": ".yarn/cache/supports-color-npm-6.1.0-7d19cd7f55-74358f9535.zip",
+      "index.js": "f728f91c13cacdfc5f9dcca947984cdb737a18a038669bafe0ddf9d841350500",
+      "package.json": "0347323c61e34da5ef2463801bf4963b2f6939018154b3068ce0bb684bcb5e70"
+    },
+    "has-flag": {
+      "sha512": "4a15638b454bf086c8148979aae044dd6e39d63904cd452d970374fa6a87623423da485dfb814e7be882e05c096a7ccf1ebd48e7e7501d0208d8384ff4dea73b",
+      "archive": ".yarn/cache/has-flag-npm-3.0.0-16ac11fe05-4a15638b45.zip",
+      "index.js": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+      "package.json": "5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984"
+    }
+  },
+  "archiveCheck": "Compare Yarn archive SHA512 to yarn.lock, byte compare installed source and manifests to ZIPs, compare survey SHA256 to raw upstream files and activated paths to files without variant errors.",
+  "commands": [
+    {
+      "command": "git diff --check c7d6173",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-some.spec.ts test/array-indexof*.spec.ts test/array-map*.spec.ts test/array-foreach.spec.ts test/cli-environment*.spec.ts test/in-operator*.spec.ts test/node-process*.spec.ts test/test262.spec.ts",
+      "exitCode": 0,
+      "logSha256": "9ed617544b2d2752525aa454e2e3f33063ed1d1cbeba7dd3cddf85a887184167"
+    }
+  ],
+  "summary": [
+    "Test Suites: 17 passed, 17 total",
+    "Tests:       46 skipped, 1950 passed, 1996 total",
+    "Snapshots:   0 total",
+    "Time:        38.279s"
+  ],
+  "findings": [
+    "No blocking issue found for the declared scope.",
+    "Saved lengths and current indexed reads preserve callback mutations. The scanner uses presence before reading, includes inherited values, splits unresolved returns and preserves visited effects on stops. Callback errors and thisArg use shared invocation. Strict search retains its own equality and fromIndex logic.",
+    "The CLI allows explicit linux and darwin only. Platform omission remains unresolved. A present empty CIRCLECI value short circuits the remaining marker loop, symbolic CI_NAME gives both native answers after all markers fail, and an undeclared CIRCLECI stops only the enabled branch."
+  ],
+  "limitations": [
+    "No general primitive boxing, exotic accessors or open length. Search budget spans paths with 4096 visited positions, 16 unresolved continuations per path and 128 prototype objects.",
+    "Only Darwin native process metadata directly observed here. No claims for Windows, shell discovery, writable platform, or untested vendors.",
+    "115 excluded Test262 files remain outside the passing some selection."
+  ]
+}

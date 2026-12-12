@@ -438,3 +438,10 @@ Optional `process.stdout` and `process.stderr` each accept only `"pipe"`.
 They establish separate object identities and absent isTTY. Omission leaves
 the stream unspecified. See [a complete declaration](supports-color-target.md).
 No stream writes or terminal queries are executed.
+
+### Declared platform
+
+Optional `process.platform` accepts `"linux"` or `"darwin"` and is visible
+through the global and imported process object. Omission leaves it unknown.
+Changing this string does not emulate the target kernel or filesystem.
+Writes stop. See [CI markers](supports-color-target.md#ci-markers).

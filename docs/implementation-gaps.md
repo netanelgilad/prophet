@@ -2655,3 +2655,18 @@ zero sign. No general range or symbolic parseInt theorem follows.
 TEST-001/002 retain six propertyHelper.js exclusions in the [survey](agent-tasks/P067-extrema/candidates.json).
 All 46 [historical skips](agent-tasks/P067-extrema/test262-inventory.json)
 are unchanged. No gap closes.
+
+## P068 reconciliation — array predicates and platform
+
+ARRAY-001/LANG-009/SYM-004 retain 4,096 shared position visits, 16 unresolved
+continuations and 128 prototype levels for some and indexOf. Open lengths,
+primitive boxing for callback receivers, exotic lookups and unsupported
+conversions can stop. PROCESS-001/REPORT-001 limit platform to explicit
+linux or darwin with no kernel inference. Property writes, descriptors,
+other platforms and operating system APIs remain open. Native comparison
+used Darwin. Node's test/parallel/test-os.js remains an
+upstream candidate for the related os.platform API.
+
+TEST-001/004 retain 115 excluded some files in the [survey](agent-tasks/P068-some/candidates.json)
+and all 46 [historical skips](agent-tasks/P068-some/test262-inventory.json).
+No stable gap closes.

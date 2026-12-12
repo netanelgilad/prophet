@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P068 short-circuit CI markers
+
+[Task](P068-some/task.md), [review](P068-some/review.md) and
+[validation](P068-some/evidence.json). Root and Codex p068_some integrated
+declared platform and search. Codex p068_review verified both.
+
 ## P067 numeric extrema
 
 [Task](P067-extrema/task.md), [review](P067-extrema/review.md) and
@@ -13,6 +19,8 @@ p067_extrema implemented shared numeric behavior, and Codex p067_review
 independently verified the frozen changes.
 
 ## P066 conditional property presence
+
+[Published at e89dcf5](P066-property-presence/publication.json).
 
 [Task](P066-property-presence/task.md), [review](P066-property-presence/review.md)
 and [validation](P066-property-presence/evidence.json). Codex p066_in implemented

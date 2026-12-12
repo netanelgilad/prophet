@@ -47,3 +47,12 @@ Boolean, both streams report level 3 for "42" and level 2 for "2". Native
 Node checks both projections. Before projection neither tested level is
 certain. This exercises the package's parseInt and Math.min call. The two
 strings do not establish general symbolic parsing.
+
+## CI markers
+
+Declare a POSIX platform, both pipes, TERM=xterm, CI=true and FORCE_COLOR=3.
+An absent TRAVIS and present empty CIRCLECI yield level 1 without reading
+APPVEYOR, GITLAB_CI or CI_NAME. When all four markers are explicitly absent,
+CI_NAME selected between codeship and other yields 1 or 3. Node checks both
+projections. A separate run leaves CIRCLECI undeclared. Only the enabled
+branch stops there. FORCE_COLOR=false still completes.
