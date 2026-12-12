@@ -457,3 +457,8 @@ See [declared reads](node-process.md#declared-processenv-reads) for the
 `process.env.get` and `process.env.has` operations. These record key names
 and returned values in the graph. Use synthetic values. Graphs can grow
 quickly because operation snapshots retain their heap histories.
+
+For [debug](debug-target.md), ordinary Node launches assume no own
+process.type. Inherited lookup remains possible. The CLI provides opaque
+tty and util module identities. Importing one establishes no terminal
+capability or formatting behavior.

@@ -2745,3 +2745,15 @@ The CLI supplies it. The two releases and six projections cover specific
 pipes, arguments and variable declarations. TEST-001 retains the
 [complete skip inventory](agent-tasks/P073-presence/test262-inventory.json).
 No additional language or Node upstream case is claimed. No gap closes.
+
+## P074 reconciliation — filter and debug
+
+ARRAY-001/LANG-009/SYM-004 retain primitive boxing, custom species,
+unknown length, unclassified callback and indexed lookup limits.
+Filter shares the 4,096 position budget across paths and bounds
+unresolved nesting at 16 and prototype traversal at 128. TEST-001/004
+retain 133 unselected [filter cases](agent-tasks/P074-filter/candidates.json)
+and [46 historical skips](agent-tasks/P074-filter/test262-inventory.json).
+HOST-002/PROCESS-001/REPORT-001 retain opaque tty and util members,
+plain launch assumptions, process.type write limits, incomplete environment
+enumeration and all logging delivery gaps. No stable gap closes.

@@ -11,3 +11,9 @@ negative answer. Likewise a declared pipe excludes isTTY, while additional
 stream properties remain open. Keep native controls on captured pipes.
 See [review](../agent-tasks/P066-property-presence/review.md) for a case
 where an inaccurate function model made a correct lookup return the wrong answer.
+
+[debug](../debug-target.md) illustrates why knowing one name is absent
+does not authorize enumeration. The package scans for option names
+before using DEBUG. A partial environment must leave that scan unfinished.
+For filter, preserve the initial length but check presence at each visit.
+A skipped index contributes no element to the compacted result.

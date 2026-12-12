@@ -972,3 +972,9 @@ with conditional absence in the same declared input tree.
 A [pinned package update](supports-color-target.md#release-comparison)
 changes the read set and observable levels on a shared declaration.
 Next examine environment enumeration in debug.
+
+### P074 nested import
+
+[debug and ms](debug-target.md) exercise package-local resolution and
+a conditional import. Keep environment enumeration separate from a
+single known variable read. Validate complete inputs against Node next.

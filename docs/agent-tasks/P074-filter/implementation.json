@@ -1,0 +1,116 @@
+{
+  "author": "Codex p074_filter",
+  "base": "00d08c8373aa3df066c2ea5db52ab37ae7143e88",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p074-filter/prophet",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "PATH": "prepend /tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin"
+  },
+  "filesSHA256": {
+    "src/array/filter.ts": "d44f22f87c01c4f6a8de4a3dd00c0d9496fd988d3e8a6ee586067cfc0889236d",
+    "src/array/map.ts": "eb81b3be334b0544bfa3a4c5642dcc48e293ee79fc6196d00bfda6fe440d16e7",
+    "src/array/prototype.ts": "ba7f46be8168569c77837bc1b4f15c932f2ccb1631d5ae1ca04577b90781728b",
+    "src/array/search.ts": "f06c71b2edca361c7951bb09bfb9c8d8043b97d661fc641c6585eef5e63e6538",
+    "test/array-filter.spec.ts": "26b812a6e3548b6f042a05042aa73546f08db74ca19a6d6c550be8977b92f835",
+    "test/array-foreach.spec.ts": "d96cb2d030d17bca475fc170cb6d2ff8b5ca8fa17fce85af6c749f14f856f0f3",
+    "test/array-map.spec.ts": "80e5f8503486c45bef1e81248e79b94510a09ed3a41b3b5bd9d2e7102ac1068d",
+    "test/array-map-review.spec.ts": "a6bd448b9e2cfd3f82b64fca5f2e9d60be1086e99b945e0b822d0d72be0a13c9",
+    "test/array-push.spec.ts": "b200fa3fd6c43043742ff2f59b400e3f21f774edad40783a47cf3c0bca9963ae",
+    "test/array-concat.spec.ts": "a338ac3c9e9729cd56ba3291f071cfe2649aa71ad1739fd60cba82f8326c8b8e",
+    "test/in-operator.spec.ts": "12c15df48fb1c23a15f8cff2843e1d17080c0e7edf974ca99d20e8bd5d554c5a",
+    "test/test262.spec.ts": "2f5e603796e236b110cf7b48ff22da9378477e280187971ea8a3515bd8b42ec5"
+  },
+  "commands": {
+    "red": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-filter.spec.ts test/array-filter-survey.spec.ts",
+      "exit": 1,
+      "sha256": "8206d7238a9aad7a23cbbd0abe91b0d35e0891d52436757f0e1d341ad443a89d",
+      "summary": [
+        "Test Suites: 1 failed, 1 passed, 2 total",
+        "Tests:       11 failed, 3 passed, 14 total"
+      ]
+    },
+    "first": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-filter.spec.ts test/array-filter-survey.spec.ts",
+      "exit": 0,
+      "sha256": "25196b0cb4be8761dbab0c50bb915050e2b383889f34e59aa6b78b42ef22ebd8",
+      "summary": [
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       14 passed, 14 total"
+      ]
+    },
+    "types": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "target": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-filter.spec.ts test/array-foreach.spec.ts test/array-map.spec.ts test/array-map-review.spec.ts test/array-concat.spec.ts test/array-push.spec.ts test/array-some.spec.ts test/array-every.spec.ts test/array-indexof.spec.ts test/in-operator.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "sha256": "3b0e63bbdd046ebd775342740e17957bd79b907de1233de07768b4c407a7cc0f",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       46 skipped, 2807 passed, 2853 total"
+      ]
+    },
+    "types2": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "target2": {
+      "cmd": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-filter.spec.ts test/array-foreach.spec.ts test/array-map.spec.ts test/array-map-review.spec.ts test/array-concat.spec.ts test/array-push.spec.ts test/array-some.spec.ts test/array-every.spec.ts test/array-indexof.spec.ts test/in-operator.spec.ts test/test262.spec.ts test/debug-import.spec.ts",
+      "exit": 0,
+      "sha256": "721d75fd5088defaba8bfc63eb5d2385d0f0219770e4bd0916269085afc33f3d",
+      "summary": [
+        "Test Suites: 12 passed, 12 total",
+        "Tests:       46 skipped, 2810 passed, 2856 total"
+      ]
+    }
+  },
+  "gitDiffCheck": "clean",
+  "cases": {
+    "red-candidates.json": {
+      "sha256": "b39ee5e7cafcb6a1a8b8013a52478861bc2b1422e3220ff39d994943a32219d5",
+      "files": 234,
+      "variants": 460,
+      "passedFiles": 0,
+      "passedVariantsInWholeFiles": 0,
+      "passedVariants": 0,
+      "deferredFiles": 234
+    },
+    "candidates.json": {
+      "sha256": "8e57b341fe0bc33779dfcd913e4dfed2d2f35ed487064b326afde43df3dcba41",
+      "files": 234,
+      "variants": 460,
+      "passedFiles": 101,
+      "passedVariantsInWholeFiles": 199,
+      "passedVariants": 199,
+      "deferredFiles": 133
+    }
+  },
+  "archive": {
+    "locked": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": 234,
+    "activated": 101,
+    "variants": 199
+  },
+  "temporarySurvey": {
+    "restore": "cp /tmp/prophet-p074/survey.txt test/array-filter-survey.spec.ts",
+    "sha256": "a5d1e9307f54fd32ee4cf3dbeacc9463b265da734570a4364c391240d2874cdc",
+    "note": "red pre-implementation survey preserved as red-candidates.json. first post-implementation survey writes candidates.json. Activated every fully passing file. No added skips."
+  },
+  "gaps": [
+    "custom or unresolved constructor/species incl conditional presence conservatively stops",
+    "primitive boxing, exotic/indexed hooks, opaque property or prototype state, segmented arrays and unresolved lengths or coercion",
+    "unclassified callback or result",
+    "4096 positions shared across paths, 16 unresolved continuations per path, shared indexed prototype depth limit 128",
+    "remaining upstream failures listed per file/variant in candidates.json"
+  ],
+  "scope": "Array.filter and array regressions. Root owns separate package probe, documentation, audit, integration and full gates."
+}
