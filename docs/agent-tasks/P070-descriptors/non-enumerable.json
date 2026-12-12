@@ -1,0 +1,716 @@
+[
+  {
+    "file": "language/expressions/array/spread-obj-skip-non-enumerable.js",
+    "sha256": "26ec80cc4a6faf02d9bb425fb431540afbb90a72dd277b294a38bab5d67fa674",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Value is not callable",
+      "strict Error: Value is not callable"
+    ]
+  },
+  {
+    "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "ae50c38c2180bcca5c0c5f2baf5cfc71852cad6f5375cacaea60597ffa7ffd71",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/arrow-function/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "17611185ab7656a18858ab19249a8beb2b1d18e4cf5f042022b4f1e55812b5d3",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/assignment/dstr/obj-rest-skip-non-enumerable.js",
+    "sha256": "05afbe0191427bc90c343144b84308bfaff42d211f76d8d67c96b87418870055",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/async-generator/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "76f901a908189061f797c03f8698e39d9e7fb3cd813629f6fe74a9ee7b6b117c",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-generator/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-generator/dstr/named-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "0ffd7b7c21c15710c3c3eec18f5ebaae7d9ae87c7bdb74003d2b05df54397d22",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-generator/dstr/named-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-generator/dstr/named-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "8dafe6d136d4bbfb9f92bf2b39e6925a9f4a9270fe080705907da6d97119bf9a",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-generator/dstr/named-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-generator/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "94c338f692eb62229887f67f8ac154c987b809c825dd2550f13022dadd7bec94",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-generator/dstr/obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-skip-non-enumerable.js",
+    "sha256": "875f68cf610fdd26a1e1af9ef3c1eee04bcfbb7d4a72d6e698b768c837703f53",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/class/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "36425c75831cbafdcd75a10a5676738c62d8add81f30fda30b883074660d382c",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "810995850a9291d7d81fd0c1966c3e88f8ececf5405b925f93f76a71af423fdd",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "0c33041a1030c03ea7b76e1b2bb991fd2fea745b7958608408feb0c141c882f4",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "40726704b0a7f960375176fbe0f9697f0f98da97d761b0e8a42e514e6d7ff7de",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "8fee9dc1555dd16324bcae28be2f5ea95111b766820beb4c57679514c36b76dd",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "ece0e40308ad98935e6a4236bfa2ba47012cac643767e03d252d3722d68513cf",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "0b347da9cf0ed8674c13736a198f0dd6d518f63b5fd5c871c4ccf85de8723a53",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/async-private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "f31d24b38be99c20bfc6631b27530782b5ad344f07986cd82aff08e472339f28",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/class/dstr/async-private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "2b96c17a6b49810d319da6f5d075ed8a3b7eb3bd021feef7649025d18b698207",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "6b3daff47de9ad60bc656dae3dce594df7fe545b95c5963fc51e533d8b020c3f",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "5148cc81bd819761b7d74cebce3af37f3ee18bd85da287c5290e46c2b5728b2d",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "1356fe21dc064662cb556cadafbf29c60651d2fb9bfc12b1586a3a037dab938b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "c1849ed73d4bf82df0d54bd644ce55be66010c681e5825247a93d6d72e4c0356",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "7185f0c6e33c98d0d4c16cec3db140f08c664231940207fb590d1e6dc8a3776f",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "fcf85bb781b37987151d9e8a6045ff31088be9caeb1f5e92499e5e320d75962b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "431ff370c40f5dbdfe2623b280999a30e2ebd419009d59db2e36c0c35fbd16ae",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "63d6d813ae701956d6e8fab749df3e0787b68ad61a1ccda3498f462d338399e5",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "f681d34e64b7c9c7d533aacc09d8ca13ac5aeee200f6d3f250653dedfa626bed",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "47cf54c8068f06608731a5a9b72d9b4129275052841b13f0bc774c7f6cd42d8f",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "ce298eac42b9d84a57118297666fc4afa47c05d1b2e7c522e1fe987a67aa3319",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "8dddad12d31d8451e2573d3cb94d6987e55ccdca29c92bab8bdf0293ebfe3af8",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "f4cda84136e83616b80c928ba3f410c4d5d30ed2d98395257cbb7e772e359e79",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "db801025ec0920d96c89be1c6641d52aeecf0b93fff1ae70a10c329abc68687a",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/class/dstr/private-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "38d19284c1e3a532c1e911ea79e04fdbf9bcd5b4b2cb35f64ecdb0e25a2a731e",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/function/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "cf153be5bd360af79d4002cd39ed71a6fdd0038c87a340ede9c32081020c129f",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/function/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "e5204ba212e13748d1892df664543bcfee08e764bf9afac32b39a8bbc0ab6a42",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/generators/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "043c6f35d0ca85e724303398308c23cd3dba223ff12fe073a652a9924104519b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/generators/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "ca5c9e66b42500290439103096549a4a0c95ca51394e81928e3806d67594dc7b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/new/spread-obj-skip-non-enumerable.js",
+    "sha256": "3c02e1dbc5aa26c74ef64f466692793790d0228863999e7807cb69106b2d64e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "12efe02f7c143333facddd3448d036ad691b0467cc30e0978f654dfc4a0f4d47",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "28957e485b41001d662a9e17a14afddf4beeaaa772c21d16ed12f5a594b951da",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/object/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "c0ad63fbb48b59e9ecec58ee3fae328412bdc931a3ec4238e4fb3d629f079c9a",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "a21cd9ace605d54f261ab897855bd4f50588f6b5900d389a2a92e028236983f7",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "afafcbff834e0f940c6917da939bed1d69f9a1f715fc445ec1712e17e8dffdbd",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/object/dstr/meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "ee32689bf79748de4d87ed57e391a962dd6c04a45bd41dfc2b5d91c94cb81b7b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/super/call-spread-obj-skip-non-enumerable.js",
+    "sha256": "7129628b56e89d16a72dfc08226c4eb9a98ca57b5c1c67d90b778be5aefb6c58",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/statements/async-generator/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "05abd1ffedede83df3ecf723f5278b895155db1b806af00404ed7d8d92242b3d",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/async-generator/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/async-generator/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "7e7cc5cd12aa08633b2cd7e9356d6a67cc596d5343e620214725a38140122701",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/async-generator/dstr/obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "e23dc761238bfa34b147ee5da8af22acef41455625bbdb19a2a4e4091332d22b",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "6e4971abe352f8f2507cf96baeda6ebe5f6c7ae954e166d79e700d8389179239",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "f4c32d829f3c518516e204e988ae57b433b4ce12c52ecd7370fd5c158f5ec444",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "56e9a7a10d7c8023bf44f5d0d692ab05e580073a7f218ad0e1166936fb3bce32",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "84b37ac07370f8e48caf9a750b0082466cf7e55c1d768114a31f95b59c86ae6e",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "85336496203d73e51d451d485d2f72d9cb5082276baa2f3a536e73b24c49c06e",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "a22325c6353b46fcd5e0af74344301c6e737fe82bd4297fc003d35dbeb8731b5",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/async-private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "2d84d99744a9b78026461c15041565795e27ea6c95ceb4222d69465ceff6e632",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/class/dstr/async-private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "78f8f5966f32f5f55be312fadd3d15fc9015e26db0d31ce44cb8afdb41b80879",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "a4699ae6b111bad7c51eda22e44f069dd901dd73be575d136017081462d079ce",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "d75c69b6c390851e717c7a5c026e801603226a2eecec6b930184059779d4aaf4",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "aaa0a8522f76867f8febba5293d7f85f1ea53d15ddd34c27512264f892414441",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "71644f12edb1d7c0074815370591406459c13c8c88860b6de3edfd99d920b0dd",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "9886a48a2e582874e3fedbfe69e50138cd2659f0a0cdaec6b300499d5beba789",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "7d07c5d8b0d392c06735ca6ed77249d343bffd539373d55baf2aac57580cf173",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "b15a7d4def8ddd93a2b3aa66cdccecfe7d3084297439492606f2d68bd45b4ceb",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-gen-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "e9a9e3f28a165661a3423c02d5f69820cbf8cd0f4a758a56a54b64e05d2ba8d4",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-gen-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "967bfc9104a0d59311b6d1ff21a74bd13d52bc0402b0d67ef57f9d0a305e61e2",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-gen-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "a2a1a9246772e7626b6af84c38c1f0300fc7764a72e5a5cb53c3a24de85738f9",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-gen-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "897103829eccf2884b6f446808865fe917c1aadd1529012c91cb685b4490b5b7",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-meth-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "c2b10dcd955efde4f9d4a12097c5154de097d9a4a159e85e2c0322fdfa763aa8",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-meth-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "4b446db66f543ce71a58ddd5d23774d64dbacc4e67235a8ea029368b6db6c7a2",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-meth-static-dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "365e4d05aa332894250ef01a0cb8c60fb86835bb03589768294a5b35e3adc2f7",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/class/dstr/private-meth-static-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "55d25fed8e5166d4c542dfce29af687a96b62cc3ecfc8fff46c30ffd4879cef8",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/const/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "881036aaf44d60c58db052bc673274aaad974553940f02580b2b5b22486d74d4",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-decl-dstr-obj-rest-skip-non-enumerable.js",
+    "sha256": "9a11407f929e06caae02225510070dcd2bb6ac4bfc37c30ae84e109626e781a5",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-decl-dstr-obj-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-const-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "3efde9439623780d10b329abcb49f331f924d3430376b260d47284daea9c13ae",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-const-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-const-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "8dd891ae32eb1ee765b967ddbc36b1b13886ae4a7ddcad6e393d952ab5eb5417",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-const-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-let-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "58442010b9ca2a43c88505f31c6ab08c92304ec97cc95dcde49b4fdb125d54cc",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-let-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-let-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "3992e52446d26c384739be1b1f8b469d6df97f4739a87e4fd87db48adb07e49d",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-let-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-var-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "1ef73ee68cb78d2c8c02fe2daff6da2143dab8f9bd3235e6b215b6c1f8189f2e",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-var-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-func-dstr-var-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "339c004aa1a35387eb28f33a484b25f6bb2d317d769c42584faee96856167aa7",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-func-dstr-var-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-decl-dstr-obj-rest-skip-non-enumerable.js",
+    "sha256": "7df264eb9826bfb776e3bca4f9453fb661be969ca1c1ff24bb499dcdbf3b3d8a",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-decl-dstr-obj-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-const-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "3ca1cfa69c388630ea809390aaed631ebed2d7c17c849c90eb3b9a551d57869f",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-const-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-const-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "6162b7110c07f570ef22b7ff1c2e6d9e469e5047f6eef300dee53146fc880d3d",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-const-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-let-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "fe7a7dbb9e96f8fbb39e51548f299df48187fe5e73a41e1b3150b49da67afadc",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-let-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-let-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "fd1f9abfba15257ed0e52c8874d0df1a35ebda0461ae2bcdd97b8023a55d108d",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-let-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-var-async-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "a9f3be6ad9b8c0dc310b556454b11740782e35fd68067c1808ee261bf5529b4f",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-var-async-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-await-of/async-gen-dstr-var-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "2037038b740628697f6b50f4069558b0eb9a55c6fcb38123bb98316e8b54928b",
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/statements/for-await-of/async-gen-dstr-var-obj-ptrn-rest-skip-non-enumerable.js)"
+    ]
+  },
+  {
+    "file": "language/statements/for-of/dstr/const-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "50823d616792781621f607b5e0d9d1d6c97bbd0345094e6c27886af7abc3b956",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for-of/dstr/let-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "3bd6fc33ba931b39301dde0f8aa10d07e3fdda412906de888e958bce5c3dbcda",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for-of/dstr/obj-rest-skip-non-enumerable.js",
+    "sha256": "2436d4745653eba0e38cf6994f4c67b49e67461ef06f123dd6f14bbef345e19b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for-of/dstr/var-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "3c8813940a2c5fd97a329b7aeb1c8a9b05b3a76fa250ffcfc56bd8aff0bede93",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for/dstr/const-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "dc81e282859af56b6f586d6e91b56673b24c965c302ed00f276dd90391576d7c",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for/dstr/let-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "b67b2a5854c227ad7723df409492ff52e5757f75516a7a0810c82600f44247db",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/for/dstr/var-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "8f7dff87569fc769ad756920931a1f74f3504ff875cebcb907ae4c4aa4bf9ef4",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/function/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "60c8d042c9ab0f417ec562df3d9cf164b923235573472723d1268e4de2d62226",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/function/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "17acfa4aead5e6431fd65c4e0279a5345ae6ba3e57ebe71ed5ed8f6be175cb51",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/generators/dstr/dflt-obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "f68d3aa77c98281b5f00db9cbd32cee0be2840e76fcc362906d2576cd0840180",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/generators/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "63180680beb60a7ba026e3d1b924954578c5bd075212b1f705847bbc5a9d0a2b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/let/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "56b86218a49a3545b60d16db831b845d672e1203af8ee5d593088fee4404386b",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/try/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "2133865dc3819265fe5a05a8ca7650f45d874b4c5964cee52db1d826ac011d48",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/statements/variable/dstr/obj-ptrn-rest-skip-non-enumerable.js",
+    "sha256": "fdb4123e6f655cc1181c34269a98fbd5cd9b1d68f0cadd69250b51bc708ea7f4",
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  }
+]

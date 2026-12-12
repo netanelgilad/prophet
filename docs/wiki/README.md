@@ -13,6 +13,8 @@ not add fields to Prophet's runtime output.
 
 - [Short-circuit callback searches](array-predicates.md)
 
+- [Data descriptors and enumeration](data-descriptors.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

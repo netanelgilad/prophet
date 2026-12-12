@@ -1,0 +1,126 @@
+{
+  "base": "6d3fc0f4e66e30d3044f46a68f9916b492b65487",
+  "verified": "53119a10919c3013a852eb1176dd8f33fa5e245d",
+  "reviewer": "Codex p070_review",
+  "node": "v24.21.0",
+  "binary": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "before": {
+    "src/ASTResolvers.ts": "fc68615e7782c39893d4d138a33040c8b1895956ef83b2e589e4353bc782d123",
+    "src/Object/ObjectConstructor.ts": "dc4f8f271594abeae6a15f82101cc5f5ed900d65f776538ae1c93e4f92f4ce79",
+    "src/Object/defineProperty.ts": "22726846dc5e4ee68ccbc823a46d3a54ab4941258be0d642ec766672060391c7",
+    "src/Object/enumeration.ts": "595c0c7b2b5bb0af472ae5c131186bb65c86d5b148e96c3ea354dca0ed4f40ec",
+    "src/Object/prototype.ts": "4ddcc9ca0709ef963a42a0e12c0d691b1afce628eae094cea38ba3ac2b8bb3cc",
+    "src/execution-context/Heap.ts": "5a0865bc48ef3c3c9b9be070d840e13aae396c6016c80180b63de913a66c5232",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/loops/for-in.ts": "950bb9750dbd22217be68fc744815e37902bce64c3793581939e7c23ebf06038",
+    "src/node/net.ts": "5e2cea76c50a234f36d0e0f4c871d33839fbda93a9c806100ddcd37aee9adb66",
+    "src/operators/hasProperty.ts": "6e448358fdd35bbebf7187ff4713f7d774315b0cbbd9b2823649ee15cfff5a7e",
+    "test/ci-info.spec.ts": "b295a829ef5567dc83afcbc52075fd3e525157eac6201bd9f9a4a4c413a9126c",
+    "test/define-property.spec.ts": "2ddbc93af5ea92f9a5f4772e5aefb5867fde9a256e8d584d9046ae65abfabb25",
+    "test/in-operator.spec.ts": "d5e4def9f6d903a5ab1cc8c3680bf1d053568db0a3fb8d533dd8caed4ab53d55",
+    "test/node-net-completion.spec.ts": "03f749d9d8f8ffc4a5b699ba429a5551d912457ecf57b2039a0be461df58c75e",
+    "test/node-net.spec.ts": "69eb30e2db85e3281281942759565693f82d51737fe677c1a124ee5f59fa323b",
+    "test/test262.spec.ts": "af44072d4748770b9914983833f19b7bf7d4cbda6c92ad34a3edbc40fd64ea44"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "fc68615e7782c39893d4d138a33040c8b1895956ef83b2e589e4353bc782d123",
+    "src/Object/ObjectConstructor.ts": "dc4f8f271594abeae6a15f82101cc5f5ed900d65f776538ae1c93e4f92f4ce79",
+    "src/Object/defineProperty.ts": "22726846dc5e4ee68ccbc823a46d3a54ab4941258be0d642ec766672060391c7",
+    "src/Object/enumeration.ts": "595c0c7b2b5bb0af472ae5c131186bb65c86d5b148e96c3ea354dca0ed4f40ec",
+    "src/Object/prototype.ts": "4ddcc9ca0709ef963a42a0e12c0d691b1afce628eae094cea38ba3ac2b8bb3cc",
+    "src/execution-context/Heap.ts": "5a0865bc48ef3c3c9b9be070d840e13aae396c6016c80180b63de913a66c5232",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/loops/for-in.ts": "950bb9750dbd22217be68fc744815e37902bce64c3793581939e7c23ebf06038",
+    "src/node/net.ts": "5e2cea76c50a234f36d0e0f4c871d33839fbda93a9c806100ddcd37aee9adb66",
+    "src/operators/hasProperty.ts": "6e448358fdd35bbebf7187ff4713f7d774315b0cbbd9b2823649ee15cfff5a7e",
+    "test/ci-info.spec.ts": "b295a829ef5567dc83afcbc52075fd3e525157eac6201bd9f9a4a4c413a9126c",
+    "test/define-property.spec.ts": "2ddbc93af5ea92f9a5f4772e5aefb5867fde9a256e8d584d9046ae65abfabb25",
+    "test/in-operator.spec.ts": "d5e4def9f6d903a5ab1cc8c3680bf1d053568db0a3fb8d533dd8caed4ab53d55",
+    "test/node-net-completion.spec.ts": "03f749d9d8f8ffc4a5b699ba429a5551d912457ecf57b2039a0be461df58c75e",
+    "test/node-net.spec.ts": "69eb30e2db85e3281281942759565693f82d51737fe677c1a124ee5f59fa323b",
+    "test/test262.spec.ts": "af44072d4748770b9914983833f19b7bf7d4cbda6c92ad34a3edbc40fd64ea44"
+  },
+  "archives": {
+    "test262": {
+      "path": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "rawFilesCompared": 1118,
+      "newFiles": 124,
+      "newVariants": 248,
+      "totalActive": 1081
+    },
+    "packages": {
+      ".yarn/cache/is-ci-npm-2.0.0-8662a0f445-77b8690575.zip": {
+        "sha512": "77b869057510f3efa439bbb36e9be429d53b3f51abd4776eeea79ab3b221337fe1753d1e50058a9e2c650d38246108beffb15ccfd443929d77748d8c0cc90144",
+        "files": {
+          "index.js": "e1bf087a1d609af29278aa41f50093967bfd311163558d9c096743df50508e42",
+          "package.json": "79335a989058a0e2061a792f816eb3b6f77bdb3c75e704ef0d31d2f885cb7b9a"
+        }
+      },
+      ".yarn/cache/ci-info-npm-2.0.0-78012236a1-3b374666a8.zip": {
+        "sha512": "3b374666a85ea3ca43fa49aa3a048d21c9b475c96eb13c133505d2324e7ae5efd6a454f41efe46a152269e9b6a00c9edbe63ec7fa1921957165aae16625acd67",
+        "files": {
+          "index.js": "cba465042558c6b144cc4b3c2f9c6466933f6b8f8ad7ecd25ecfc50ae85e2bcf",
+          "package.json": "82e9dfa8d4a1864b0adee0e55d189e18c2165b09cedf3d5de6a7dc0b70b55368",
+          "vendors.json": "4fe4d20c7baad870e5e6dff8b4d36c64fcb84e5b10e3109b4561b42bbc9f71c7"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "worktree": "integrated",
+      "log": "/tmp/prophet-p070/final-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "summary": []
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/ci-info.spec.ts test/for-in.spec.ts test/node-net-completion.spec.ts test/node-net.spec.ts test/in-operator.spec.ts test/object-bindings.spec.ts test/test262.spec.ts test/array-every.spec.ts test/array-some.spec.ts test/array-indexof.spec.ts test/cli-environment.spec.ts",
+      "worktree": "integrated",
+      "log": "/tmp/prophet-p070/final-test.log",
+      "sha256": "799eda3cdf8e06cb78110e33da18a288fdf4d6f72b5feb985bda4e1fd513168c",
+      "exitCode": 0,
+      "summary": [
+        "Test Suites: 12 passed, 12 total",
+        "Tests:       46 skipped, 2325 passed, 2371 total",
+        "Time:        34.599s, estimated 48s"
+      ]
+    },
+    {
+      "command": "git diff --check 6d3fc0f 53119a1",
+      "worktree": "integrated",
+      "log": "/tmp/prophet-p070/final-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "summary": []
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p070-reviewed.spec.ts",
+      "worktree": "isolated",
+      "log": "/tmp/prophet-p070/final-extra.log",
+      "sha256": "7fc1408556ce2044efbca8cd1ad032f43531f3f18d5ce925d79c33f3cbd06984",
+      "exitCode": 0,
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       12 passed, 12 total",
+        "Time:        0.837s, estimated 1s"
+      ]
+    }
+  ],
+  "findings": [],
+  "resolved": [
+    "Unclassified descriptor flags now stop in their own branch before later reads. Valid data values bypass flag conversion."
+  ],
+  "priorReview": "review-89bd474.json",
+  "priorReviewSha256": "47f81fef345e173c83595570956135b288f8e6d8b1f5cf10336956e4f757045c",
+  "probeSha256": "25ae8acaad415f600eaf157bc047d3216a74c1610a8ae9e2935a5b57302562d9",
+  "controls": [
+    "Native and VM comparisons of both branches for prototype spellings, inherited writability, spread, for-in, conditional descriptor fields, dynamic property names and constructor collisions.",
+    "Verified test262 archive SHA512 in yarn.lock, all 1,118 raw files, activation of exactly 124 whole passing files and absence of removals.",
+    "Verified both npm SHA512 lock hashes and all loaded sources, manifests and JSON bytes.",
+    "Net option/completion records with custom descriptors stop. Visibility snapshots retain hidden own shadows. Descriptor writes on existing or exotic targets remain unsupported.",
+    "Reran failing writable input, all three conditional flags with later get metadata, and unclassified value data. All 12 fresh isolated tests passed."
+  ]
+}

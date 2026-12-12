@@ -1,0 +1,27 @@
+{
+  "test262": {
+    "path": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "rawFilesCompared": 1118,
+    "newFiles": 124,
+    "newVariants": 248,
+    "totalActive": 1081
+  },
+  "packages": {
+    ".yarn/cache/is-ci-npm-2.0.0-8662a0f445-77b8690575.zip": {
+      "sha512": "77b869057510f3efa439bbb36e9be429d53b3f51abd4776eeea79ab3b221337fe1753d1e50058a9e2c650d38246108beffb15ccfd443929d77748d8c0cc90144",
+      "files": {
+        "index.js": "e1bf087a1d609af29278aa41f50093967bfd311163558d9c096743df50508e42",
+        "package.json": "79335a989058a0e2061a792f816eb3b6f77bdb3c75e704ef0d31d2f885cb7b9a"
+      }
+    },
+    ".yarn/cache/ci-info-npm-2.0.0-78012236a1-3b374666a8.zip": {
+      "sha512": "3b374666a85ea3ca43fa49aa3a048d21c9b475c96eb13c133505d2324e7ae5efd6a454f41efe46a152269e9b6a00c9edbe63ec7fa1921957165aae16625acd67",
+      "files": {
+        "index.js": "cba465042558c6b144cc4b3c2f9c6466933f6b8f8ad7ecd25ecfc50ae85e2bcf",
+        "package.json": "82e9dfa8d4a1864b0adee0e55d189e18c2165b09cedf3d5de6a7dc0b70b55368",
+        "vendors.json": "4fe4d20c7baad870e5e6dff8b4d36c64fcb84e5b10e3109b4561b42bbc9f71c7"
+      }
+    }
+  }
+}

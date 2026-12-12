@@ -5,13 +5,23 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P070 data descriptors and nested CI reads
+
+[Task](P070-descriptors/task.md), [review](P070-descriptors/review.md) and
+[validation](P070-descriptors/evidence.json). Codex p070_descriptors and
+root implemented the changes. Codex p070_review checked the corrections.
+
 ## P069 predicate search and array identity
+
+[Published at 360b85e](P069-every/publication.json).
 
 [Task](P069-every/task.md), [review](P069-every/review.md) and
 [validation](P069-every/evidence.json). Codex p069_every and root
 implemented the operations. Codex p069_review verified the complete tree.
 
 ## P068 short-circuit CI markers
+
+[Published at b80cd83](P068-some/publication.json).
 
 [Task](P068-some/task.md), [review](P068-some/review.md) and
 [validation](P068-some/evidence.json). Root and Codex p068_some integrated

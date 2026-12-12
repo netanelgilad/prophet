@@ -1,11 +1,11 @@
-# Next work after P069
+# Next work after P070
 
 ## Current checkpoint
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
-skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. Continue
-the is-ci and ci-info import through hidden export descriptors and switch.
+skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. [Generic CI detection](ci-info-target.md) now completes through hidden
+exports. Continue through switch and the vendor-specific pull request rules.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.

@@ -947,3 +947,9 @@ rules in is-ci and ci-info.
 [Universal predicates](wiki/array-predicates.md#universal-predicates)
 support array-valued vendor rules. Next validate the full import, the
 hidden list and the conditional output of a caller under pinned Node.
+
+### P070 ordinary data attributes
+
+The [CI fallback](ci-info-target.md) now distinguishes conditional output
+through two unchanged modules. Next follow the vendor-specific switch
+and trace conditional effects through an additional dependency.

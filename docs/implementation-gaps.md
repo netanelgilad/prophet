@@ -2686,3 +2686,22 @@ and [brand](agent-tasks/P069-every/is-array-candidates.json) surveys.
 The [inventory](agent-tasks/P069-every/test262-inventory.json) preserves
 all 46 historical skips. Transport changes retain the full normalization
 case and process timeout. No stable gap closes.
+
+## P070 reconciliation — ordinary data descriptors
+
+OBJ-001/002/003, LANG-009 and SYM-004 retain accessor descriptors, existing
+own-key redefinition, open keys, custom conversion, exotic targets and array
+length. Explicit ordinary data overrides persist in heap entries. Enumeration
+admits 128 unresolved visibility checks. Assignment checks 128 prototype
+objects. At the limit, any override for the same name in the heap can cause
+a conservative stop even if unrelated. Hidden shadows and conditional
+visibility are tested. Full mutation during enumeration remains open.
+Closed net options and completion objects with overrides can stop. Direct
+heap writes require known writable attributes. No general descriptor
+inspection, deletion or configurable redefinition support follows.
+
+TEST-001/004 retain the [defineProperty survey](agent-tasks/P070-descriptors/candidates.json),
+[spread and rest exclusions](agent-tasks/P070-descriptors/non-enumerable.json)
+and [46 historical skips](agent-tasks/P070-descriptors/test262-inventory.json).
+PROCESS-001 and REPORT-001 retain declared inputs, partial host semantics and
+console delivery assumptions. No stable gap closes.

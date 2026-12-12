@@ -1,0 +1,152 @@
+{
+  "base": "670905212b6aca4ab82c78ad87c700fb99397b94",
+  "frozen": "14cf58166675605fc06ed542095263e94a868d51",
+  "rootReplay": "ca38c68dba7f645051b41d22cabee21dffb07779",
+  "rootReplayFiles": {
+    "src/ASTResolvers.ts": "fc68615e7782c39893d4d138a33040c8b1895956ef83b2e589e4353bc782d123",
+    "src/Object/ObjectConstructor.ts": "dc4f8f271594abeae6a15f82101cc5f5ed900d65f776538ae1c93e4f92f4ce79",
+    "src/Object/defineProperty.ts": "dcac4ee4546ab1b2beb67a43d71e3b0c36e692d11fd9457953b4c0af57a3182e",
+    "src/Object/enumeration.ts": "595c0c7b2b5bb0af472ae5c131186bb65c86d5b148e96c3ea354dca0ed4f40ec",
+    "src/Object/prototype.ts": "4ddcc9ca0709ef963a42a0e12c0d691b1afce628eae094cea38ba3ac2b8bb3cc",
+    "src/execution-context/Heap.ts": "5a0865bc48ef3c3c9b9be070d840e13aae396c6016c80180b63de913a66c5232",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/loops/for-in.ts": "950bb9750dbd22217be68fc744815e37902bce64c3793581939e7c23ebf06038",
+    "src/node/net.ts": "5e2cea76c50a234f36d0e0f4c871d33839fbda93a9c806100ddcd37aee9adb66",
+    "src/operators/hasProperty.ts": "6e448358fdd35bbebf7187ff4713f7d774315b0cbbd9b2823649ee15cfff5a7e",
+    "test/define-property.spec.ts": "fbda8c1f5f0d2953f57a44b0296722af43c4dbea69f9092fd52acc1e0b7cb540",
+    "test/in-operator.spec.ts": "d5e4def9f6d903a5ab1cc8c3680bf1d053568db0a3fb8d533dd8caed4ab53d55",
+    "test/node-net-completion.spec.ts": "03f749d9d8f8ffc4a5b699ba429a5551d912457ecf57b2039a0be461df58c75e",
+    "test/node-net.spec.ts": "69eb30e2db85e3281281942759565693f82d51737fe677c1a124ee5f59fa323b",
+    "test/test262.spec.ts": "af44072d4748770b9914983833f19b7bf7d4cbda6c92ad34a3edbc40fd64ea44"
+  },
+  "source": "Codex p070_descriptors",
+  "files": {
+    "src/ASTResolvers.ts": "fc68615e7782c39893d4d138a33040c8b1895956ef83b2e589e4353bc782d123",
+    "src/Object/ObjectConstructor.ts": "dc4f8f271594abeae6a15f82101cc5f5ed900d65f776538ae1c93e4f92f4ce79",
+    "src/Object/defineProperty.ts": "dcac4ee4546ab1b2beb67a43d71e3b0c36e692d11fd9457953b4c0af57a3182e",
+    "src/Object/enumeration.ts": "595c0c7b2b5bb0af472ae5c131186bb65c86d5b148e96c3ea354dca0ed4f40ec",
+    "src/Object/prototype.ts": "4ddcc9ca0709ef963a42a0e12c0d691b1afce628eae094cea38ba3ac2b8bb3cc",
+    "src/execution-context/Heap.ts": "5a0865bc48ef3c3c9b9be070d840e13aae396c6016c80180b63de913a66c5232",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/loops/for-in.ts": "950bb9750dbd22217be68fc744815e37902bce64c3793581939e7c23ebf06038",
+    "src/node/net.ts": "5e2cea76c50a234f36d0e0f4c871d33839fbda93a9c806100ddcd37aee9adb66",
+    "src/operators/hasProperty.ts": "6e448358fdd35bbebf7187ff4713f7d774315b0cbbd9b2823649ee15cfff5a7e",
+    "test/define-property.spec.ts": "fbda8c1f5f0d2953f57a44b0296722af43c4dbea69f9092fd52acc1e0b7cb540",
+    "test/in-operator.spec.ts": "d5e4def9f6d903a5ab1cc8c3680bf1d053568db0a3fb8d533dd8caed4ab53d55",
+    "test/node-net-completion.spec.ts": "03f749d9d8f8ffc4a5b699ba429a5551d912457ecf57b2039a0be461df58c75e",
+    "test/node-net.spec.ts": "69eb30e2db85e3281281942759565693f82d51737fe677c1a124ee5f59fa323b",
+    "test/test262.spec.ts": "a4dfb4c4af1ea72ba98aea2c5050f98f309d18096329c93b1e06c7fccc792fe6"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "env": "Pinned binary on PATH and PROPHET_NODE_BINARY",
+  "test262": {
+    "path": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "files": 1118,
+    "red-candidates": {
+      "sha256": "3af0b612828f69a96bec1b8921e3b75a08b7bd506f72e50de6682a5d6291bf1b",
+      "completeFiles": 1,
+      "passingVariantsFromCompleteFiles": 2
+    },
+    "candidates": {
+      "sha256": "ac77107a96861cbdc3b13aa46b59bd7d3740a009100aece68afde2c25244ee0b",
+      "completeFiles": 124,
+      "passingVariantsFromCompleteFiles": 248
+    },
+    "commit": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "protocol": "All direct .js children of built-ins/Object/defineProperty, sorted. Compare all 1118 raw files with locked archive. Temporary test/define-property-survey.spec.ts used loadTest262, variantsFor, runTest262Variant from the existing runner. All fully passing files activated. The variants field is empty where runner metadata was rejected. No fixture or harness edits.",
+    "surveySha256": "473a4d9d6a9cca6ad12cebf800d12eb8c092fde409f2c88ea0763be3ee27ed11"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/define-property-survey.spec.ts",
+      "exitCode": 1,
+      "sha256": "1fac5b69012aca2c13d17cc49f3b74ae0728726904b37c7412fed39296902c2d",
+      "results": [
+        "Test Suites: 1 failed, 1 passed, 2 total",
+        "Tests:       11 failed, 1 passed, 12 total",
+        "Time:        4.492s"
+      ]
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/define-property-survey.spec.ts test/in-operator.spec.ts",
+      "exitCode": 0,
+      "sha256": "7ce794634693b038bf5febed1cd00c196c2a5bc2dc801150d460b23c2af44c8f",
+      "results": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       28 passed, 28 total",
+        "Time:        2.792s, estimated 5s"
+      ]
+    },
+    "firstTypes": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 1,
+      "sha256": "9d599d468c098a5c421662ff87281abb3259c896f191b10b0af8d65e7f775b34",
+      "results": []
+    },
+    "forInRed": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/node-net.spec.ts test/node-net-completion.spec.ts",
+      "exitCode": 1,
+      "sha256": "4c727bbb82fd2da5ff10ffb9db8d086cd26c958aadebb5bd4e2e72d321ed72cf",
+      "results": [
+        "Test Suites: 2 failed, 1 passed, 3 total",
+        "Tests:       2 failed, 46 passed, 48 total",
+        "Time:        0.897s, estimated 1s"
+      ]
+    },
+    "second": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/define-property-survey.spec.ts test/node-net.spec.ts test/node-net-completion.spec.ts test/for-in.spec.ts",
+      "exitCode": 0,
+      "sha256": "e26f9cf7f7bbb70650ab2f23a8464870610845c51659d5e4d13ee5bc4811cd13",
+      "results": [
+        "Test Suites: 5 passed, 5 total",
+        "Tests:       65 passed, 65 total",
+        "Time:        2.498s, estimated 3s"
+      ]
+    },
+    "mutationRed": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts",
+      "exitCode": 1,
+      "sha256": "11d5c4bfb5b330ee35e5cc14aba8e1c8e830c2fa5cef93e03876edc3153354a0",
+      "results": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 12 passed, 13 total",
+        "Time:        0.61s, estimated 1s"
+      ]
+    },
+    "third": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/define-property-survey.spec.ts test/for-in.spec.ts",
+      "exitCode": 0,
+      "sha256": "eef64b67225ff8dcf21cf641f239357716e1105048cf888c76cdc9205eb3f70a",
+      "results": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       30 passed, 30 total",
+        "Time:        2.749s, estimated 3s"
+      ]
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/define-property.spec.ts test/in-operator.spec.ts test/for-in.spec.ts test/object-bindings.spec.ts test/node-net.spec.ts test/node-net-completion.spec.ts test/node-http-headers.spec.ts test/test262.spec.ts",
+      "exitCode": 0,
+      "sha256": "ba2db14aa4c8071f04c83556dbf5b6d7b1ad282a12b9d3f1a9efe4748bf7226c",
+      "results": [
+        "Test Suites: 8 passed, 8 total",
+        "Tests:       46 skipped, 2058 passed, 2104 total",
+        "Time:        9.358s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    }
+  },
+  "note": "All local runs on 6709052 plus owned changes frozen by root at 14cf581. Root replay over P069 changed only test/test262.spec.ts among the 15 files. Initial typecheck found Map(undefined) narrowing and a scope assertion type. Second red exposed symbolic visibility treated as false and a malformed test fixture quoting typo, both corrected. Third red reproduced the native snapshot requirement when new hidden data shadows a previously selected inherited key. All three corrections retained. Pinned native parity controls use in-process fixtures via child Node. No network I/O.",
+  "limits": [
+    "Fresh ordinary data properties only. Existing names, arrays, accessors, exotic and opaque targets, unclassified keys and unsupported hooks retain boundaries. No claim about accessor-related TypeError ordering outside that subset. No general reflection, configurable redefinition, freeze/seal or delete support.",
+    "Sparse path-selected attributes persist in immutable heap entries. Assignment follows explicit prototype links up to 128 holders. Guards for direct writes and removal. Own visibility checks allow 128 unresolved forks per enumeration invocation. Existing for-in and prototype budgets apply.",
+    "Transport uses ordinary VM map entries. Closed net options and completion models conservatively reject explicit descriptor maps. HTTP and spread use enumerable keys. Host-level filesystem directory maps and internal HTTP storage remain owned by their models."
+  ]
+}
