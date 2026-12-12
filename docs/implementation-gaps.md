@@ -2889,3 +2889,14 @@ route selection. HTTP-001 retains full framework dispatch and request
 handling. The constructor reaches capture-based parameter replacement.
 TEST-001/004 retain unselected [survey cases](agent-tasks/P086-express-layer/candidates.json)
 and [all 46 historical skips](agent-tasks/P086-express-layer/test262-inventory.json). No stable gap closes.
+
+## P087 reconciliation — ordered capture groups
+
+REGEXP-001/STRING-003/SYM-004 retain named groups, backreferences,
+lookaround, Unicode flags, non-ASCII case folding and custom protocols.
+Ordered matching admits 32 groups, 262,144 register slots and 65,536
+captured UTF-16 units across start positions. Split caps output at
+16,384 elements. Earlier parsing, input, continuation and work caps
+still apply. Replacement callbacks and public exec remain separate.
+TEST-001/004 retain unselected [survey cases](agent-tasks/P087-captures/candidates.json)
+and [all 46 historical skips](agent-tasks/P087-captures/test262-inventory.json). No stable gap closes.

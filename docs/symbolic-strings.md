@@ -375,3 +375,12 @@ complete Test262 files add14 variants; [six residual files](agent-tasks/P055-uni
 retain symbol, array conversion and runner-include gaps. Cached Unicode sirv now
 completes the original scenario and a decomposed-name control; existing successful
 stream and declared filesystem assumptions remain visible in its target docs.
+
+## Ordered separators
+
+The [split cases](../test/string-split.spec.ts) now use ordered matching
+for supported regular expression separators, including numbered groups.
+Unmatched groups insert undefined, matched empty groups insert the empty
+string, and the limit can stop between groups. The original lastIndex is
+untouched. See [limits](agent-tasks/P087-captures/implementation.json).
+Earlier split deferrals describe historical checkpoints.

@@ -561,3 +561,5 @@ across 139 new variants. The [review](../../docs/agent-tasks/P085-hash/review.md
 records nine variants that differ from pinned Node.
 
 [P086 survey](../../docs/agent-tasks/P086-express-layer/candidates.json) — 18 new files and 36 variants. 106 files stay inactive, including three historical own-name expectations that differ from pinned Node.
+
+[P087 survey](../../docs/agent-tasks/P087-captures/candidates.json) — Nine complete files were already active. The other 141 remain incomplete.

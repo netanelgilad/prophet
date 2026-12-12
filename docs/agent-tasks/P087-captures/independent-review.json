@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "05c1395765c7044506c7cabc63d57d8520c07c51",
+  "verified": "c253dac9fcc32bd95c8029c8d26b3766a6bbc316",
+  "head": "c253dac9fcc32bd95c8029c8d26b3766a6bbc316",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p087-captures/prophet",
+  "before": {
+    "src/regexp/matcher.ts": "811c0c78a57dfce0caaed12e24f789fc635532af1faa4129ecd34a9b194a6870",
+    "src/string/split.ts": "be41c7f6fcd8b7b48ece626b8ef472ea8a4edd2553dd3c0ed5b28454a6d678f7",
+    "test/string-split.spec.ts": "c9711eadff975d74f184ea0d6845df8ee0bcfc13f0a06af8a5aec089622105b5"
+  },
+  "after": {
+    "src/regexp/matcher.ts": "811c0c78a57dfce0caaed12e24f789fc635532af1faa4129ecd34a9b194a6870",
+    "src/string/split.ts": "be41c7f6fcd8b7b48ece626b8ef472ea8a4edd2553dd3c0ed5b28454a6d678f7",
+    "test/string-split.spec.ts": "c9711eadff975d74f184ea0d6845df8ee0bcfc13f0a06af8a5aec089622105b5"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "count": 150
+    }
+  },
+  "commands": [
+    "git diff --name-only 05c1395 c253dac |xargs shasum -a 256 >$T/review-before",
+    "git diff --check 05c1395 c253dac",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p087-review-survey.spec.ts test/string-split.spec.ts test/string-replace.spec.ts test/regexp-*.spec.ts test/debug-import.spec.ts test/test262.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p087-review-extra.spec.ts",
+    "git diff --name-only 05c1395 c253dac |xargs shasum -a 256 >$T/review-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p087/review-after": "59fd80893123a5f100c06cae4dcb5f1293dbe141eacfb17c9d85534b5086c0c0",
+    "/tmp/prophet-p087/review-before": "59fd80893123a5f100c06cae4dcb5f1293dbe141eacfb17c9d85534b5086c0c0",
+    "/tmp/prophet-p087/review-candidates.json": "4195b31d4c5d1dfc400a521f711ef8b460193dc349b45c5ca681fa06d25f198b",
+    "/tmp/prophet-p087/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p087/review-extra.log": "c1e8a27bc514aa9a76c093277dd3c8e6ab8693a95b75d1fbd5e0483d25d188d3",
+    "/tmp/prophet-p087/review-extra.txt": "6e8be034ed9418a21d0e797557431e2d400758596de75e6e183a57cd7b1abe62",
+    "/tmp/prophet-p087/review-report.py": "9d89a58671007d23b2a0a4d2272c779827554ed4e80b587e12275f46e27a69c0",
+    "/tmp/prophet-p087/review-survey.txt": "b782cd84f22c4dd77424fea1fef128e81dbc8d8aaeffd2bbc4d656f7f7d049d1",
+    "/tmp/prophet-p087/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p087/review-target.log": "42d4cfc2104ea27c3bb13a46b95eb66512838897c211f8f3586d31d659852ec8",
+    "/tmp/prophet-p087/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p087/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporarySpecs": "Untracked test/p087-review-{survey,extra}.spec.ts retained as review-{survey,extra}.txt. Reused candidate enumeration with independent output. Extra probes authored independently.",
+  "results": "Typecheck and git diff --check passed. 3719 tests passed with 46 existing skips across 11 suites, plus 3 independent controls. Both split directories comprise 150 complete files, 295 records byte-identical to both prior survey outputs. Matched installed bytes and recorded SHA256 to locked archive. Nine complete files already active (18 variants). No new complete files.",
+  "probes": [
+    "51072 sticky endpoints and exact capture values compared against native Node 24.21.0, including overlapping nullable alternatives, nested captures, repeated capture clearing, anchors, ASCII ignore case, greedy/lazy priorities",
+    "728 full VM splits with surrogates, unmatched captures present as undefined, limits before and during group insertion",
+    "32 groups accepted, 33 rejected. Cumulative register cap reached at 249th repeated 32-group match. 65536 units accepted then additional capture exhausted. Output 16384 accepted and 16385 stopped. Ambiguous repetition stops under work cap. Capture-free consumer still rejects groups."
+  ],
+  "review": "No blockers. All three before and after hashes match c253dac and the frozen manifest. Opening-order slots and immutable register snapshots preserve sibling alternatives. Repeat attempts clear their own capture interval without erasing the last successful iteration when an optional attempt fails. Sticky splits handle zero-width advances, present undefined captures and truncation in order.",
+  "limitations": [
+    "141 surveyed files inactive. Captures in replacement, named groups, backreferences, lookaround, Unicode modes, public Symbol protocols and non-ASCII ignoreCase remain out of scope. Resource boundaries can stop otherwise valid input.",
+    "Differential tests cover finite controlled inputs only."
+  ]
+}

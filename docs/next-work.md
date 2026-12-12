@@ -1,8 +1,8 @@
-# Next work after P086
+# Next work after P087
 
 ## Current checkpoint
 
-The Express Layer import and direct request helper pass. Continue through capture-based parameter replacement in the constructor.
+Ordered split captures pass. Carry their spans through replacement callbacks in the Express path compiler.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

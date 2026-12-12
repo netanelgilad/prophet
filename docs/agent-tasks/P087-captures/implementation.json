@@ -1,0 +1,97 @@
+{
+  "task": "P087 sticky ordered capture groups and RegExp split",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p087-captures/prophet",
+  "base": "a08e3a9296f9d908c7c5f1af9ba804cca1f48e1b",
+  "worker": "Codex p075_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/regexp/matcher.ts": "811c0c78a57dfce0caaed12e24f789fc635532af1faa4129ecd34a9b194a6870",
+    "src/string/split.ts": "be41c7f6fcd8b7b48ece626b8ef472ea8a4edd2553dd3c0ed5b28454a6d678f7",
+    "test/string-split.spec.ts": "c9711eadff975d74f184ea0d6845df8ee0bcfc13f0a06af8a5aec089622105b5"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "2eb102d4ef5af7072d1810a5052af41905ead8012144884605f2ffaa8a50b4ad",
+      "log": "/tmp/prophet-p087/red.log"
+    },
+    "edges-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts",
+      "exit": 1,
+      "logSHA256": "d8643a2cbdf1d0801938b27f29bc604846dfed37a248237e8a3b65e002342fe6",
+      "log": "/tmp/prophet-p087/edges-red.log"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "7807af879f8f9881239a4a3247e2dc6ca4fdc4ef939e9de8119153ef8710b00d",
+      "log": "/tmp/prophet-p087/first.log"
+    },
+    "first-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p087/first-types.log"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "e0a86aae652f2979fff75440faf1202607b433ef2812ada8dc803f739c3da649",
+      "log": "/tmp/prophet-p087/extra.log"
+    },
+    "final-local": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "26c6c4df75d2df14ccdc4c7486bb1408464392b2e4a45fed7d9f3e290f185600",
+      "log": "/tmp/prophet-p087/final-local.log"
+    },
+    "check-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p087/check-types.log"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts test/string-replace.spec.ts test/regexp-test.spec.ts test/regexp-ignorecase.spec.ts test/regexp-literals.spec.ts test/regexp-constructor.spec.ts test/regexp-syntax.spec.ts test/p007-independent-review.spec.ts test/integration-independent-review.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "7ae5252a064a5bc64fe9db3f24ecc881a8d1bb2d454402cb8d3946b77c5e0a56",
+      "log": "/tmp/prophet-p087/target.log"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "SHA512 matched yarn.lock. SHA256 matched raw archive and installed source for all 107 built-ins/String/prototype/split files and 43 built-ins/RegExp/prototype/Symbol.split files. All 9 complete passing files already active. Detached survey reproduced 295 records byte-for-byte.",
+    "surveySHA256": "9200868548c0b2aadc3b786f8c36d4bdfca41d1e201dc0a8a984ede1d4e35077",
+    "red": {
+      "files": 150,
+      "variants": 295,
+      "passingFiles": 9,
+      "passingVariants": 18,
+      "completeVariants": 18,
+      "sha256": "4195b31d4c5d1dfc400a521f711ef8b460193dc349b45c5ca681fa06d25f198b"
+    },
+    "final": {
+      "files": 150,
+      "variants": 295,
+      "passingFiles": 9,
+      "passingVariants": 18,
+      "completeVariants": 18,
+      "sha256": "4195b31d4c5d1dfc400a521f711ef8b460193dc349b45c5ca681fa06d25f198b"
+    }
+  },
+  "summary": "10 initial integration failures plus 2 direct and budget failures. 38 local checks passed including 9 new split comparisons and a 14-pattern closed-fixture matrix across 8 strings with 387 sticky offsets compared and one non-ASCII ignoreCase rejection. 11 focused suites 46 skipped, 3630 passed, 3676 total, including temporary survey. Typecheck and git diff --check passed. Root handles full suite.",
+  "scope": "Order-preserving sticky capture snapshots, reset by quantified atom, with UTF-16 span materialization and explicit undefined slots. Captures emitted by split subject to per-entry limit. Existing Boolean matching ignores capture metadata. Existing orderedMatcher still rejects captures for consumers of end offsets alone.",
+  "guards": [
+    "32 capture groups per pattern. 262144 copied or materialized register slots and 65536 captured UTF-16 units per matcher, shared across starting positions. RegExp split cap 16384 entries.",
+    "Existing source 512, input 4096, nesting 32, numeric repetition 128, work 200000, pending continuations 8192. Named groups, lookarounds, backreferences and ignoreCase on non-ASCII inputs remain unsupported.",
+    "No exposure of public RegExp execution methods, arbitrary protocols, Unicode matching or capture replacement. Split flags restricted to giy. No newly active complete Test262 files."
+  ],
+  "notes": "Initial 33-group constructor probe stopped earlier at existing 32 raw opening marker check. Direct matcher case now exercises the distinct capture cap. The native matrix reached the existing non-ASCII ignoreCase boundary and now asserts that explicit stop. check-types and target ran in detached a08e3a9 plus three frozen files checked before and after. No commit by worker."
+}

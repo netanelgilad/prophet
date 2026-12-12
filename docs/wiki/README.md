@@ -102,3 +102,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [First-match reasoning](first-match.md) covers conditional holes, captured length and the executable argument.
 
 - [P086 Express handler names and dispatch](../agent-tasks/P086-express-layer/task.md) — Infer names when creating functions. Reusing a function through an alias must preserve the original name.
+
+- [P087 ordered capture groups](../agent-tasks/P087-captures/task.md) — Reset captures in a repeated atom before a new attempt. Retain the prior successful snapshot for backtracking.
