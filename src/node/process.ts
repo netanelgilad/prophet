@@ -3,12 +3,11 @@ import { createHostFunction, observeHostProperties } from "../effects";
 import { getProperties, Heap, removeProperty, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
 import { ESBoolean } from "../boolean/ESBoolean";
-import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESString, TESString } from "../string/String";
 import { toString, withValue } from "../conversion/toString";
 import { bindNormal } from "../evaluate";
 import { evaluateBranches } from "../execution-context/branches";
-import { ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESNumber, TESBoolean, isESString, isESBoolean, isESNumber, isESNull, isUndefined } from "../types";
 import { createWarningModel } from "./warnings";
 

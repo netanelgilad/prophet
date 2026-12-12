@@ -76,10 +76,8 @@ for (const expression of [
 });
 
 test("complete environment does not grant arbitrary descriptors",()=>{
-  for(const source of [
-    'Object.defineProperty(process.env,"NEW",{value:1})']) {
-    expect(run(source,{envComplete:true,env:{EXISTING:"old"}}).status).toBe("analysis-stop");
-  }
+  const source='Object.defineProperty(process.env,"NEW",{value:1})';
+  expect(run(source,{envComplete:true,env:{EXISTING:"old"}}).status).toBe("analysis-stop");
 });
 
 test("enumeration supports the full entry limit and leaves excessive branching unfinished",()=>{
@@ -155,7 +153,7 @@ test("conditional deletion changes aliases and key order only on the selected pa
 });
 
 test("unsupported environment deletion retains the attempt without inventing a return",()=>{
-  for (const [key,complete] of [["TARGET",false],["A=B",true],["A\0B",true]]) {
+  for (const [key,complete] of [["TARGET",false],["A=B",true],["TZ",true],["A\0B",true]]) {
     const result=run("module.exports=delete process.env["+JSON.stringify(key)+"];",{envComplete:complete,env:{}});
     expect(result.status).toBe("analysis-stop");
     const events=effectPaths(result.current.value.effects)[0].events;
@@ -218,4 +216,16 @@ test("unsupported writes preserve attempts without assuming success",()=>{
     expect(effectPaths(result.current.value.effects)[0].events.map(e=>[e.kind,e.call.operation]))
       .toEqual([["call","process.env.set"]]);
   }
+});
+
+test("the tracked key budget permits replacement and reports exhaustion before growth",()=>{
+  const env:Record<string,string>={};
+  for(let i=0;i<256;i++) env["K"+i]="old";
+  const result=run('process.env.K1="new";process.env.EXTRA="z";',{envComplete:true,env});
+  expect(result.diagnostic).toMatch(/256 tracked/);
+  const events=effectPaths(result.current.value.effects)[0].events;
+  expect(events.map(e=>e.kind)).toEqual(["call","return","call"]);
+  const state=events[2].heap!.get(events[2].call.target)!.properties;
+  expect(state.K1).toMatchObject({value:"new"});
+  expect(state).not.toHaveProperty("EXTRA");
 });

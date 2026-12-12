@@ -7,6 +7,7 @@ import { tmpdir } from "os";
 import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { TESBoolean } from "../src/types";
 import { resolveBoolean } from "../src/symbolic";
 
 let directory: string;
@@ -137,4 +138,38 @@ test("unchanged debug checks a namespace after import and keeps the CommonJS cac
   expect(result.completion).toMatchObject({value:true});
   const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
   expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get","process.env.get","process.env.delete"]);
+});
+
+test("debug persists a declared namespace through its process alias",()=>{
+  installDebug();
+  const source='module.exports = typeof require("debug");';
+  expect(native(source,{DEBUG:"app"})).toBe("function");
+  const result=analyze(source,{envComplete:true,env:{DEBUG:"app"},stdout:"pipe",stderr:"pipe"});
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:"function"});
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get","process.env.get","process.env.set"]);
+  expect(calls[3].call.args).toMatchObject([{value:"DEBUG"},{value:"app"}]);
+});
+
+test("the same debug import conditionally enables a namespace and changes its host operation",()=>{
+  installDebug();
+  const source='const log=require("debug");module.exports=log.enabled("app");';
+  expect(native(source,{})).toBe(false);
+  expect(native(source,{DEBUG:"app"})).toBe(true);
+  const result=analyze(source,{envComplete:true,stdout:"pipe",stderr:"pipe",
+    env:{DEBUG:{select:{condition:{symbolic:"boolean"},then:"app",else:null}}}});
+  expect(result.diagnostic).toBeUndefined();
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  const choices=paths.map(path=>{
+    const calls=path.events.filter(e=>e.kind==="call");
+    expect(calls.map(e=>e.call.operation).slice(0,3)).toEqual(["process.env.keys","process.env.get","process.env.get"]);
+    expect(calls).toHaveLength(4);
+    expect(calls[3].call.args[0]).toMatchObject({value:"DEBUG"});
+    const enabled=resolveBoolean(result.completion as TESBoolean,path.knowledge);
+    expect(path.events[1]).toMatchObject({kind:"return",value:{value:enabled?[{value:"DEBUG"}]:[]}});
+    return [calls[3].call.operation,enabled];
+  });
+  expect(choices).toEqual(expect.arrayContaining([["process.env.set",true],["process.env.delete",false]]));
 });
