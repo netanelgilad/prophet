@@ -198,3 +198,71 @@ test("direct eval can establish undefined on a zero-trip path and an empty body"
   expect(done).toBe(Undefined);
   expect(after.value.scope.proof).toMatchObject({value:true});
 });
+
+for (const statement of [
+  "if(true) while(i++<1){42;}",
+  "{while(i++<1){42;}}",
+  "try{while(i++<1){42;}}finally{}",
+  "try{throw 0;}catch(e){while(i++<1){42;}}",
+  "while(i++<1){42;}{}",
+  "while(i++<1){42;}{{;var x;}}",
+  "for(let j=0;j<1;j++){while(i++<1){42;}}",
+  "for(const k in {x:0}){while(i++<1){42;}break;}"
+]) test("eval requires the loop completion through "+statement, () => {
+  const source='let i=0; const answer=eval("'+statement+'");const proof=answer===42 && i===2;';
+  native(source);
+  const [done,after]=run(source);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(after.value.scope.i).toMatchObject({value:2});
+});
+
+test("eval discards overwritten loop results, keeps trailing effects and ignores normal finally values", () => {
+  const source=`
+    let i=0;
+    const a=eval("{while(i++<1){42;}7;{var effect=++i;}}");
+    const b=eval("try{8;}finally{while(i++<4){42;}}");
+    const c=eval("if(false) while(i++<9){42;} else 9;");
+    const d=eval("while(i++<6){42;}undefined;{}");
+    const proof=a===7 && effect===3 && b===8 && c===9 && d===undefined && i===7;
+  `;
+  native(source);
+  const [done,after]=run(source);
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("only the selected eval branch needs a loop result", () => {
+  const source='let i=0;const answer=eval("if(flag){while(i++<1){42;}}else{7;}");';
+  const flag=ESBoolean();
+  const paths=leaves(run(source,{flag}));
+  expect(paths).toHaveLength(2);
+  for(const [done,after] of paths){
+    const stopped=resolveBoolean(flag,after.value.knowledge);
+    expect(stopped).toBeDefined();
+    if(stopped) expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    else {
+      expect(done).toBe(Undefined);
+      expect(after.value.scope.answer).toMatchObject({value:7});
+    }
+    expect(after.value.scope.i).toMatchObject({value:stopped?2:0});
+  }
+});
+
+test("an if with a direct bare break replaces the prior loop value with undefined", () => {
+  const source=`
+    let i=0;
+    const a=eval("while(true){42;if(i++===2)break;}");
+    const b=eval("for(const k in {x:0}){42;if(false){}else break;}");
+    const proof=a===undefined && b===undefined && i===3;
+  `;
+  native(source);
+  const [done,after]=run(source);
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("a break carrying a block's prior expression cannot establish undefined", () => {
+  const source='const answer=eval("while(true){if(true){42;break;}}"); const proof=answer===42;';
+  native(source);
+  expect(run(source)[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});

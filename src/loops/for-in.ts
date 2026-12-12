@@ -1,3 +1,4 @@
+import { loopCompletion } from "./completion";
 import { ESTree } from "cherow";
 import { evaluate, mapCompletions, bindNormal } from "../evaluate";
 import { mergeBranchResults, BranchResult, evaluateBranches } from "../execution-context/branches";
@@ -128,7 +129,7 @@ function withChainKeys(head: Any, context: TExecutionContext,
   return walk(head, [], [], context);
 }
 
-export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExecutionContext): BranchResult {
+export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExecutionContext, captureValue = false): BranchResult {
   const outer = context.value.environment;
   const savedLoopBudget = context.value.loopBudget;
   let sharedSteps = 0;
@@ -178,6 +179,11 @@ export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExe
       (object, name, afterReference) => assignMember(object, name, ESString(key), afterReference));
   };
 
+  const finish = (current: TExecutionContext, broke = false): Frontier => ({
+    kind: "done", result: loopCompletion(ast.body, setEnvironment(current, outer),
+      captureValue, maximumForInIterations, "For-in loop", broke)
+  });
+
   const isDoneValue = (value: Any): boolean =>
     isExecutionBoundary(value) || isThrownValue(value) || isReturnValue(value) ||
     isBreakValue(value) || isContinueValue(value);
@@ -191,7 +197,7 @@ export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExe
     }
     if (leaf.phase === "body") {
       if (isBreakValue(value)) {
-        return { kind: "done", result: tuple(Undefined, setEnvironment(evaluated[1], outer)) };
+        return finish(evaluated[1], true);
       }
       // Continue advances straight to the next key; only return, throw and
       // stops finish the loop from the body.
@@ -221,7 +227,7 @@ export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExe
   const nextKey = (leaf: Extract<Frontier, { kind: "active" }>): Frontier => {
     const seek = (index: number, current: TExecutionContext): Frontier => {
       if (index >= leaf.keys.length) {
-        return { kind: "done", result: tuple(Undefined, setEnvironment(current, outer)) };
+        return finish(current);
       }
       const key = leaf.keys[index];
       let presence: BranchResult;

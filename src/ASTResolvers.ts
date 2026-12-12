@@ -444,9 +444,9 @@ export const ProgramResolver: ASTResolver<ESTree.Program> = (ast, context) => {
   });
 };
 
-export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, context) => {
+export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, context, captureValue) => {
   const local = instantiateDeclarations(ast.body, enterEnvironment(context, "block"), false);
-  return mapCompletions(evaluateStatements(ast.body, local), (value, after) =>
+  return mapCompletions(evaluateStatements(ast.body, local, captureValue), (value, after) =>
     tuple(value, setEnvironment(after, context.value.environment)));
 };
 
@@ -696,8 +696,9 @@ export const ArrowFunctionExpressionResolver: ASTResolver<ESTree.ArrowFunctionEx
   return tuple(createFunction(statements, ast.params, context, { ...ast, arrow: true }), context);
 };
 
-export const ExpressionStatementResolver: ASTResolver<ESTree.ExpressionStatement> = (ast, context) =>
-  bindNormal(evaluate(ast.expression, context), (_value, after) => tuple(Undefined, after));
+export const ExpressionStatementResolver: ASTResolver<ESTree.ExpressionStatement> = (ast, context, captureValue) =>
+  captureValue ? evaluate(ast.expression, context) :
+    bindNormal(evaluate(ast.expression, context), (_value, after) => tuple(Undefined, after));
 
 // The comma operator evaluates every operand left to right, discards each
 // value except the last, and completes with the last operand's value.
@@ -747,11 +748,11 @@ export const FunctionDeclarationResolver: ASTResolver<ESTree.FunctionDeclaration
   // Function declarations were initialized when their scope was entered.
   tuple(Undefined, context);
 
-export const IfStatementResolver: ASTResolver<ESTree.IfStatement> = (ast, context) =>
+export const IfStatementResolver: ASTResolver<ESTree.IfStatement> = (ast, context, captureValue) =>
   bindNormal(evaluate(ast.test, context), (test, afterTest) =>
     evaluateBranches(coerceToBoolean(test, afterTest.value.knowledge), afterTest,
-      branch => evaluate(ast.consequent, branch),
-      branch => ast.alternate ? evaluate(ast.alternate, branch) : tuple(Undefined, branch)));
+      branch => evaluate(ast.consequent, branch, captureValue),
+      branch => ast.alternate ? evaluate(ast.alternate, branch, captureValue) : tuple(Undefined, branch)));
 
 export const EmptyStatementResolver: ASTResolver<ESTree.EmptyStatement> = (_ast, context) => tuple(Undefined, context);
 
@@ -765,14 +766,14 @@ export const LogicalExpressionResolver: ASTResolver<ESTree.LogicalExpression> = 
   return resolver!(ast.left, ast.right, context);
 };
 
-export const TryStatementResolver: ASTResolver<ESTree.TryStatement> = (ast, context) => {
-  const handled = mapCompletions(evaluate(ast.block, context), (value, afterTry) => {
+export const TryStatementResolver: ASTResolver<ESTree.TryStatement> = (ast, context, captureValue) => {
+  const handled = mapCompletions(evaluate(ast.block, context, captureValue), (value, afterTry) => {
     if (!isThrownValue(value) || !ast.handler) return tuple(value, afterTry);
     const handler = ast.handler;
     assert(!handler.param || handler.param.type === "Identifier", "Destructured catch bindings are not yet supported");
     let local = enterEnvironment(afterTry, "block");
     if (handler.param) local = declareBinding(local, identifierName(handler.param), "catch", true, value.value);
-    return mapCompletions(evaluate(handler.body, local), (caught, afterCatch) =>
+    return mapCompletions(evaluate(handler.body, local, captureValue), (caught, afterCatch) =>
       tuple(caught, setEnvironment(afterCatch, afterTry.value.environment)));
   });
   if (!ast.finalizer) return handled;
@@ -805,14 +806,14 @@ export const ContinueStatementResolver: ASTResolver<ESTree.ContinueStatement> = 
   return tuple(ContinueValue(), context);
 };
 
-export const ForStatementResolver: ASTResolver<ESTree.ForStatement> = (ast, context) =>
-  evaluateTestLoop(ast, context);
+export const ForStatementResolver: ASTResolver<ESTree.ForStatement> = (ast, context, captureValue) =>
+  evaluateTestLoop(ast, context, captureValue);
 
 export const WhileStatementResolver: ASTResolver<ESTree.WhileStatement> = (ast, context, captureValue) =>
   evaluateTestLoop(ast, context, captureValue);
 
-export const ForInStatementResolver: ASTResolver<ESTree.ForInStatement> = (ast, context) =>
-  evaluateForInStatement(ast, context);
+export const ForInStatementResolver: ASTResolver<ESTree.ForInStatement> = (ast, context, captureValue) =>
+  evaluateForInStatement(ast, context, captureValue);
 
 export const UpdateExpressionResolver: ASTResolver<ESTree.UpdateExpression> = (ast, context) => {
   if (ast.argument.type !== "Identifier") return unimplemented();

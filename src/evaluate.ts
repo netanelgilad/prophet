@@ -131,24 +131,36 @@ export function evaluateThrowableIterator<
   return currentEvaluationResult.value;
 }
 
+// A normally completed block of declarations and empty statements has no
+// value. An explicit undefined expression, if, try or loop does have one.
+// Preserve the last non-empty completion for eval but run all trailing effects.
+function emptyCompletion(statement: ESTree.Statement): boolean {
+  if (statement.type === "BlockStatement") return statement.body.every(emptyCompletion);
+  return ["EmptyStatement", "VariableDeclaration", "FunctionDeclaration",
+    "ClassDeclaration", "DebuggerStatement"].includes(statement.type);
+}
+
 export function evaluateStatements(
-  statements: ESTree.Statement[], context: TExecutionContext
+  statements: ESTree.Statement[], context: TExecutionContext, captureValue = false
 ): BranchResult {
-  const resume = (result: BranchResult, next: number): BranchResult => {
+  let capture = captureValue ? statements.length - 1 : -1;
+  while (capture >= 0 && emptyCompletion(statements[capture])) capture--;
+  const resume = (result: BranchResult, next: number, prior: Any): BranchResult => {
     const value = result[0];
     if (isForkedCompletion(value)) {
       return mergeBranchResults(value.condition, value.base,
-        resume(value.consequent, next), resume(value.alternate, next));
+        resume(value.consequent, next, prior), resume(value.alternate, next, prior));
     }
     if (isExecutionBoundary(value)) {
       return retainPendingStatements(result, statements.slice(next), context.value.sourceFile);
     }
     if (isReturnValue(value) || isThrownValue(value) ||
         isBreakValue(value) || isContinueValue(value)) return result;
-    if (next === statements.length) return [Undefined, result[1]];
-    return resume(evaluate(statements[next], result[1]), next + 1);
+    const retained = next - 1 === capture ? value : prior;
+    if (next === statements.length) return [retained, result[1]];
+    return resume(evaluate(statements[next], result[1], next === capture), next + 1, retained);
   };
-  return resume([Undefined, context], 0);
+  return resume([Undefined, context], 0, Undefined);
 }
 
 export function mapCompletions(

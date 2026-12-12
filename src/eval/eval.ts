@@ -1,10 +1,9 @@
-import { retainPendingStatements } from "../execution-context/Completion";
 import { ESFunction } from "../Function/Function";
 import {
   TExecutionContext, Environment, ExecutionContext, enterEnvironment, setEnvironment
 } from "../execution-context/ExecutionContext";
 import { Any, Undefined, isESString } from "../types";
-import { bindNormal, evaluate, mapCompletions } from "../evaluate";
+import { evaluateStatements, mapCompletions } from "../evaluate";
 import { parseECMACompliant } from "../parseECMACompliant";
 import { instantiateDeclarations, hasUseStrict, variableNames } from "../Function/instantiate";
 import { bindingError } from "../execution-context/bindings";
@@ -63,21 +62,7 @@ export function evaluateEval(args: Any[], caller: TExecutionContext, direct: boo
     }
   }
   local = instantiateDeclarations(statements, local, true, variableEnvironment);
-  // Empty completions preserve the preceding value, including an explicit
-  // undefined. Still run each trailing initializer for its effects or throw.
-  // General compound completion values (e.g. a final if) remain a gap.
-  let capture = statements.length - 1;
-  while (capture >= 0 && ["EmptyStatement", "VariableDeclaration", "FunctionDeclaration",
-    "ClassDeclaration", "DebuggerStatement"].includes(statements[capture].type)) capture--;
-  const resume = (index: number, context: TExecutionContext, prior: Any = Undefined): BranchResult => {
-    if (index === statements.length) return [prior, context];
-    const statement = statements[index];
-    const node = index === capture && statement.type === "ExpressionStatement" ? statement.expression : statement;
-    const result = retainPendingStatements(evaluate(node, context, index === capture),
-      statements.slice(index + 1), context.value.sourceFile);
-    return bindNormal(result, (value, after) => resume(index + 1, after, index === capture ? value : prior));
-  };
-  return mapCompletions(resume(0, local), (value, after) => [value, ExecutionContext({
+  return mapCompletions(evaluateStatements(statements, local, true), (value, after) => [value, ExecutionContext({
     ...setEnvironment(after, caller.value.environment).value,
     strict: caller.value.strict, thisValue: caller.value.thisValue,
     sourceFile: caller.value.sourceFile

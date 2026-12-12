@@ -1,3 +1,4 @@
+import { loopCompletion } from "./completion";
 import { ESTree } from "cherow";
 import { evaluate, mapCompletions, bindNormal } from "../evaluate";
 import { mergeBranchResults, assumeInContext, BranchResult } from "../execution-context/branches";
@@ -151,20 +152,10 @@ export function evaluateTestLoop(ast: ESTree.ForStatement | ESTree.WhileStatemen
     return readAll(0, [], current);
   };
 
-  // The shared statement driver discards normal statement values. When eval
-  // needs a while result, only zero trips or a provably empty body establish
-  // undefined. Retain reached effects before stopping on a missing value.
-  const finish = (current: TExecutionContext): Frontier => {
-    const exited = setEnvironment(current, outer);
-    if (captureValue && current.value.loopBudget && current.value.loopBudget.remaining < maximumLoopIterations &&
-        ast.body.type !== "EmptyStatement" && ast.body.type !== "BreakStatement" &&
-        !(ast.body.type === "BlockStatement" && ast.body.body.length === 0)) {
-      return { kind: "done", result: [{ type: "ExecutionBoundary", kind: "unsupported",
-        message: loopName + " completion value in eval is not yet supported",
-        frames: [], pendingStatements: [] }, exited] };
-    }
-    return { kind: "done", result: tuple(Undefined, exited) };
-  };
+  const finish = (current: TExecutionContext, broke = false): Frontier => ({
+    kind: "done", result: loopCompletion(ast.body, setEnvironment(current, outer),
+      captureValue, maximumLoopIterations, loopName, broke)
+  });
 
   // Branch a single test value, deferring the merge like statement sequences
   // do: each side keeps its enriched path knowledge while it runs, and the
@@ -221,7 +212,7 @@ export function evaluateTestLoop(ast: ESTree.ForStatement | ESTree.WhileStatemen
       return branchTest(value, evaluated[1]);
     }
     if (phase === "body") {
-      if (isBreakValue(value)) return finish(evaluated[1]);
+      if (isBreakValue(value)) return finish(evaluated[1], true);
       if (isContinueValue(value)) return { kind: "active", phase: afterBody, context: evaluated[1] };
     }
     if (isDoneValue(value)) return { kind: "done", result: evaluated };
@@ -278,7 +269,7 @@ export function evaluateTestLoop(ast: ESTree.ForStatement | ESTree.WhileStatemen
     sharedSteps++;
     if (frontier.kind === "done") return [frontier, false];
     if (frontier.kind === "active") {
-      if (forLoop && frontier.phase === "test" &&
+      if (!captureValue && forLoop && frontier.phase === "test" &&
           frontier.context.value.loopBudget &&
           frontier.context.value.loopBudget.remaining === maximumLoopIterations) {
         const summarized = trySummarizeUnknownLengthLoop(forLoop, frontier.context,
