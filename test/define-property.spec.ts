@@ -214,3 +214,22 @@ for (const field of ["enumerable","configurable","writable"]) {
     expect(done.alternate[0]).toBe(Undefined);
   });
 }
+
+test("deep assignment skips irrelevant attributes but never bypasses a possible read-only ancestor", () => {
+  const ancestor = ESObject();
+  let input = ancestor;
+  for (let i=0;i<140;i++) {
+    const child = ESObject();
+    child.prototype = input;
+    input = child;
+  }
+  const [done,after] = run(`
+    Object.defineProperty(ancestor,"locked",{value:1});
+    input.free = 2;
+    const seen = input.free;
+    input.locked = 3;
+  `,{input,ancestor});
+  expect(after.value.scope.seen).toMatchObject({value:2});
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(getProperties(input,after)).not.toHaveProperty("locked");
+});

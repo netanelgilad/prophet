@@ -122,7 +122,18 @@ export function withDataWrite(
   write: (branch: TExecutionContext) => BranchResult
 ): BranchResult {
   const visit = (holder: WithProperties, current: TExecutionContext, depth: number): BranchResult => {
-    if (depth >= 128) throw new ExecutionBudgetError("Assignment descriptor lookup exceeds 128 objects");
+    if (depth >= 128) {
+      // Only heap overrides can restrict an ordinary assignment. At the
+      // traversal limit, prove global absence for this exact key before
+      // falling back to the ordinary write, even for cyclic embedding data.
+      const heap = current.value.heap;
+      if (heap) for (const entry of heap.values()) {
+        if (entry.attributes && entry.attributes.has(name)) {
+          throw new ExecutionBudgetError("Assignment descriptor lookup exceeds 128 objects");
+        }
+      }
+      return write(current);
+    }
     const attributes = dataAttributes(holder, current);
     const descriptor = attributes && attributes.get(name);
     const prototype = holder.prototype;
