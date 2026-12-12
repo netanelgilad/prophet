@@ -78,6 +78,16 @@ for (const [name, source] of [
     }
     let n=call(1);try{call(3);}catch(e){n+=e;}
     const proof=n===5 && trace==="s";`],
+  ["eval keeps values across empty and declaration tails but executes their initializers", `
+    let trace = "";
+    function fail(){trace+="f";throw 4;}
+    let caught = false;
+    try { eval("switch(1){case 1: 6;break;} var bad = fail();"); } catch (e) { caught = e===4; }
+    const proof = caught && eval("switch(1){case 1: 7;break;};")===7 &&
+      eval("switch(1){case 1: 8;break;} var t;")===8 &&
+      eval("switch(1){case 1: 9;break;} let y = (trace+='y'); function z(){}")===9 &&
+      eval("switch(1){case 1: 10;break;} undefined; var u;")===undefined &&
+      eval("11; var a; ;")===11 && trace==="fy";`],
   ["direct eval preserves case expression values across empty statements and break", `
     const proof=eval("1;switch(2){case 2: 3; default: var a; break;}")===3 &&
       eval("4;switch(0){case 1:7;}")===undefined &&
@@ -179,4 +189,16 @@ test("concrete selectors iterate, unresolved selector depth has a typed boundary
   while(isForkedCompletion(result)) { depth++; result=result.alternate[0]; }
   expect(depth).toBe(64);
   expect(result).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+});
+
+test("eval retains a branch-dependent switch value through a declaration", () => {
+  const [done,ctx]=run(`
+    let n = 0;
+    const result=eval("switch(flag){case true:1;break;default:2;} var t=(n+=1);");
+    const proof=n===1 && (flag ? result===1 : result===2);
+    const uncertain=result===1;
+  `,{flag:ESBoolean()});
+  expect(done).toBe(Undefined);
+  expect(ctx.value.scope.proof).toMatchObject({value:true});
+  expect(ctx.value.scope.uncertain).toMatchObject({value:undefined});
 });
