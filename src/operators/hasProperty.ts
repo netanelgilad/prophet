@@ -22,25 +22,25 @@ function primitive(value: Any) {
   return isESBoolean(value) || isESNull(value) || isESNumber(value) || isESString(value) || isUndefined(value);
 }
 
-function stringKey(value: Any, context: TExecutionContext): BranchResult {
-  if (!primitive(value)) throw new UnsupportedAnalysisError("Unsupported in operator property key kind");
+function stringKey(value: Any, context: TExecutionContext, operation: string): BranchResult {
+  if (!primitive(value)) throw new UnsupportedAnalysisError("Unsupported " + operation + " property key kind");
   return toString(value, context);
 }
 
 // ToPropertyKey uses the string hint. Retain ordinary conversion effects and
 // guest throws, but do not assume an unknown symbol protocol to be absent.
-function propertyKey(value: Any, context: TExecutionContext): BranchResult {
+export function propertyKey(value: Any, context: TExecutionContext, operation = "in operator"): BranchResult {
   return withValue(value, context, (key, branch) => {
-    if (primitive(key)) return stringKey(key, branch);
+    if (primitive(key)) return stringKey(key, branch, operation);
     if ((key as {type:string}).type !== "object" || (key as {stringData?:boolean}).stringData) {
-      throw new UnsupportedAnalysisError("Exotic in operator key conversion is not yet supported");
+      throw new UnsupportedAnalysisError("Exotic " + operation + " key conversion is not yet supported");
     }
     return bindNormal(readSymbolProtocol(key, toPrimitiveSymbol, branch, "Property key"), (hook, after) =>
       withValue(hook, after, (method, ready) => {
         if (!isESNull(method) && !isUndefined(method)) {
           throw new UnsupportedAnalysisError("Custom Symbol.toPrimitive property key conversion is not yet supported");
         }
-        return ordinaryStringHint(key, ready, stringKey, 0, (target, name, current) =>
+        return ordinaryStringHint(key, ready, (v, c) => stringKey(v, c, operation), 0, (target, name, current) =>
           readMember(target, name, current, { operation: "Property key conversion" }));
       }));
   });

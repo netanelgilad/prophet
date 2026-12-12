@@ -96,6 +96,7 @@ test.each([-1,65536,1.5,NaN,Infinity,-Infinity])("invalid numeric port %s throws
 });
 
 test.each([
+  "Object.defineProperty({host:'127.0.0.1'}, 'port', {value:80})",
   "{host:'fixture.invalid',port:80}", "{host:'',port:-1}", "{host:'127.0.0.1',port:'80'}",
   "{host:'127.0.0.1',port:80,timeout:1}", "{port:80}", "{host:'127.0.0.1'}"
 ])("unsupported options remain analysis boundaries: %s", options => {

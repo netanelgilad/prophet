@@ -5,7 +5,7 @@ import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, 
 import { ESString, TESString } from "../string/String";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
-import { ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
+import { dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
 import { createError } from "../error/Error";
 import { tuple } from "@deaven/tuple";
 import { getFunctionPrototype } from "../Function/prototype";
@@ -112,6 +112,28 @@ export function withInternalPrototype(
       return next(prototype, after);
     });
   });
+}
+
+// An inherited read-only data property prevents creation on the receiver.
+// Overrides exist only on ordinary objects, never on the intrinsic default
+// Object.prototype, so an implicit prototype need not be traversed.
+export function withDataWrite(
+  receiver: WithProperties, name: string, assigned: Any, context: TExecutionContext,
+  write: (branch: TExecutionContext) => BranchResult
+): BranchResult {
+  const visit = (holder: WithProperties, current: TExecutionContext, depth: number): BranchResult => {
+    if (depth >= 128) throw new ExecutionBudgetError("Assignment descriptor lookup exceeds 128 objects");
+    const attributes = dataAttributes(holder, current);
+    const descriptor = attributes && attributes.get(name);
+    const prototype = holder.prototype;
+    if (!descriptor && (!prototype || isESNull(prototype))) return write(current);
+    return evaluateBranches(ownPropertyPresence(holder, name, current), current,
+      own => !descriptor ? write(own) : evaluateBranches(descriptor.writable, own, write,
+        denied => denied.value.strict ? [ThrownValue(createError("TypeError", ESString())), denied] : [assigned, denied]),
+      absent => !prototype ? write(absent) : withValue(prototype, absent, (next, after) =>
+        isESNull(next) ? write(after) : visit(next as WithProperties, after, depth + 1)));
+  };
+  return visit(receiver, context, 0);
 }
 
 // The legacy __proto__ setter is inherited. Treating an assignment as ordinary

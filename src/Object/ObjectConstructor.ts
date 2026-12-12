@@ -1,3 +1,5 @@
+import { defineProperty } from "./defineProperty";
+import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull } from "../types";
 import { tuple } from "@deaven/tuple";
@@ -46,4 +48,15 @@ Object.assign(objectKeys, {
   unmodeledPropertyReads: ["caller", "arguments"],
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
-Object.assign(ObjectConstructor.properties, { keys: objectKeys });
+const objectDefineProperty = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return defineProperty(args, context);
+}));
+Object.assign(objectDefineProperty.properties, { name: ESString("defineProperty"), length: ESNumber(3) });
+Object.assign(objectDefineProperty, {
+  unknownProperties: "Object.defineProperty metadata",
+  modeledInheritedProperties: ["call", "constructor", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.defineProperty descriptors",
+  unmodeledPropertyReads: ["caller", "arguments"],
+  unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
+});
+Object.assign(ObjectConstructor.properties, { keys: objectKeys, defineProperty: objectDefineProperty });

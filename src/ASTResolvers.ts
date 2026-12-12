@@ -42,7 +42,7 @@ import { evalFn, evaluateEval } from "./eval/eval";
 import { evaluateForStatement } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
-import { prototypeOf, withoutPrototypeSetter } from "./Object/prototype";
+import { prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
 import { copyDataProperties } from "./Object/enumeration";
 import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
@@ -495,9 +495,11 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     } else elements[Number(name)] = assigned;
     return tuple(assigned, writeArrayElements(array, elements, context));
   }
-  if (name === "__proto__") return withoutPrototypeSetter(object, context,
-    after => tuple(assigned, writeProperty(unsafeCast<WithProperties>(object), name, assigned, after)));
-  return tuple(assigned, writeProperty(unsafeCast<WithProperties>(object), name, assigned, context));
+  const receiver = unsafeCast<WithProperties>(object);
+  const write = (after: TExecutionContext): BranchResult =>
+    tuple(assigned, writeProperty(receiver, name, assigned, after));
+  return withDataWrite(receiver, name, assigned, context, branch =>
+    name === "__proto__" ? withoutPrototypeSetter(object, branch, write) : write(branch));
 }
 
 function assertModeledProperty(object: Any, name: string, properties: { [name: string]: Any }, operation?: string): void {

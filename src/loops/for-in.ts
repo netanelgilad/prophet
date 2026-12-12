@@ -35,7 +35,7 @@ import { tuple } from "@deaven/tuple";
 // its prototype chain, own keys before inherited, first occurrence winning
 // (shadowed inherited keys are skipped), integer indices before insertion
 // order inside each holder (the PropertyKeys model already orders so). Only
-// the complete enumerable-data own-property domain enumerates; unmodeled
+// the complete ordinary data own-property domain enumerates; unmodeled
 // descriptors or unknown keys stop as typed boundaries, never empty sets.
 // The VM's Object.prototype contributes no enumerable keys natively, so the
 // walk ends at it; objects with no internal link end the chain too.
@@ -100,9 +100,12 @@ function presenceInChain(head: Any, key: string, context: TExecutionContext): Br
 // occurrence winning. The continuation receives the deduplicated key list.
 function withChainKeys(head: Any, context: TExecutionContext,
   continuation: (keys: ReadonlyArray<string>, context: TExecutionContext) => BranchResult): BranchResult {
-  const walk = (current: Any, seen: ReadonlyArray<string>, walkContext: TExecutionContext, depth = 0): BranchResult => {
+  // Hidden own properties shadow inherited names. A hidden property created
+  // by the body does not retroactively remove a key from this snapshot.
+  const walk = (current: Any, seen: ReadonlyArray<string>, visible: ReadonlyArray<string>,
+    walkContext: TExecutionContext, depth = 0): BranchResult => {
     if (depth > 64) throw new ExecutionBudgetError("For-in prototype depth exceeds 64");
-    if (isUndefined(current) || isESNull(current)) return continuation(seen, walkContext);
+    if (isUndefined(current) || isESNull(current)) return continuation(visible, walkContext);
     if (isESString(current) && typeof current.value === "string" && current.value.length > 1024) throw new ExecutionBudgetError("For-in string snapshot exceeds 1024 entries");
     if ([getObjectPrototype(), getStringPrototype(), sloppyBoxPrototypes.number, sloppyBoxPrototypes.boolean].includes(current as any)) {
       const intrinsic = current as WithProperties;
@@ -110,18 +113,19 @@ function withChainKeys(head: Any, context: TExecutionContext,
         if (keys.length > 1024 + Object.keys(intrinsic.properties).length) throw new ExecutionBudgetError("For-in intrinsic key snapshot exceeds 1024 added entries");
         const added = keys.filter(key => !Object.prototype.hasOwnProperty.call(intrinsic.properties, key));
         if (seen.length + added.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
-        return walk(prototypeOf(intrinsic), seen.concat(added.filter(key => !seen.includes(key))), after, depth + 1);
+        const fresh = added.filter(key => !seen.includes(key));
+        return walk(prototypeOf(intrinsic), seen.concat(fresh), visible.concat(fresh), after, depth + 1);
       });
     }
-    return withEnumerableOwnProperties(current, walkContext, (_object, keys, after) => {
-      if (seen.length + keys.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
-      const merged = seen.concat(keys.filter(key => !seen.includes(key)));
+    return withEnumerableOwnProperties(current, walkContext, (_object, keys, after, all) => {
+      if (seen.length + all.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
+      const merged = visible.concat(keys.filter(key => !seen.includes(key)));
       const prototype = enumerationPrototype(current);
       if (prototype === undefined || isESNull(prototype)) return continuation(merged, after);
-      return walk(prototype, merged, after, depth + 1);
+      return walk(prototype, seen.concat(all.filter(key => !seen.includes(key))), merged, after, depth + 1);
     });
   };
-  return walk(head, [], context);
+  return walk(head, [], [], context);
 }
 
 export function evaluateForInStatement(ast: ESTree.ForInStatement, context: TExecutionContext): BranchResult {

@@ -4,11 +4,21 @@ import { SymbolicArrayShape, symbolicOwnIndexPresence } from "../array/symbolic"
 import { TArray } from "../array/Array";
 import { ExecutionContext, TExecutionContext } from "./ExecutionContext";
 import assert from "assert";
+import { resolveBoolean } from "../symbolic";
 import { PropertyKeys, appendPropertyKey, isArrayIndex } from "./PropertyKeys";
 import { markUnsupportedBoundaryObject, unsupportedPropertyError, UnsupportedAnalysisError } from "./analysis-failure";
 export { isArrayIndex } from "./PropertyKeys";
 
+// Only explicitly defined ordinary data properties need an override.
+// Assignment-created properties have all three attributes set to true.
+export type DataAttributes = {
+  writable: TESBoolean;
+  enumerable: TESBoolean;
+  configurable: TESBoolean;
+};
+
 export type HeapEntry = {
+  attributes?: ReadonlyMap<string, DataAttributes>;
   properties: { [name: string]: Any };
   // A property created on only one path is not an own undefined property on
   // the other path: lookup must still reach its prototype there.
@@ -58,6 +68,11 @@ export function ownPropertyPresence(value: WithProperties, name: string, context
   const entry = context.value.heap && context.value.heap.get(value);
   if (entry && entry.presence && Object.prototype.hasOwnProperty.call(entry.presence, name)) return entry.presence[name];
   return ESBoolean(Object.prototype.hasOwnProperty.call(getProperties(value, context), name));
+}
+
+export function dataAttributes(value: WithProperties, context: TExecutionContext) {
+  const entry = context.value.heap && context.value.heap.get(value);
+  return entry && entry.attributes;
 }
 
 export function getPropertyKeys(value: WithProperties, context: TExecutionContext): PropertyKeys {
@@ -110,6 +125,10 @@ export function removeProperty(
 ): TExecutionContext {
   const properties = getProperties(value, context);
   const prior = context.value.heap && context.value.heap.get(value);
+  const attributes = prior && prior.attributes;
+  if (attributes && attributes.has(name)) {
+    throw new UnsupportedAnalysisError("Removing defined data properties is not yet supported");
+  }
   const nextProperties = { ...properties };
   delete nextProperties[name];
   const nextPresence: { [name: string]: TESBoolean } = { ...(prior && prior.presence) };
@@ -121,6 +140,7 @@ export function removeProperty(
     return { kind: "keys", keys: order.keys.filter(key => key !== name) };
   };
   return writeEntry(value, {
+    ...attributes && { attributes },
     properties: nextProperties,
     presence: nextPresence,
     keyOrder: filterOrder(getPropertyKeys(value, context)),
@@ -139,7 +159,13 @@ export function writeProperty(
   const properties = getProperties(value, context);
   assert(properties, "Cannot assign a property of null or undefined");
   const prior = context.value.heap && context.value.heap.get(value);
+  const attributes = prior && prior.attributes;
+  const descriptor = attributes && attributes.get(name);
+  if (descriptor && resolveBoolean(descriptor.writable, context.value.knowledge) !== true) {
+    throw new UnsupportedAnalysisError("Direct write requires a writable data property");
+  }
   return writeEntry(value, {
+    ...attributes && { attributes },
     properties: { ...properties, [name]: assigned },
     presence: { ...(prior && prior.presence), [name]: ESBoolean(true) },
     keyOrder: appendPropertyKey(getPropertyKeys(value, context), name),
@@ -147,6 +173,18 @@ export function writeProperty(
       ? getArrayElements(value as WithProperties & TArray<any>, context)
       : undefined
   }, context);
+}
+
+// The caller has proved own absence. Keep the immutable key order and value
+// update from ordinary storage, then attach the new attributes in this heap.
+export function defineDataProperty(
+  value: WithProperties, name: string, assigned: Any, descriptor: DataAttributes, context: TExecutionContext
+): TExecutionContext {
+  const after = writeProperty(value, name, assigned, context);
+  const entry = after.value.heap!.get(value)!;
+  const attributes = new Map<string, DataAttributes>(entry.attributes || []);
+  attributes.set(name, descriptor);
+  return writeEntry(value, { ...entry, attributes }, after);
 }
 
 // This operation is for complete ordinary array storage whose layout became

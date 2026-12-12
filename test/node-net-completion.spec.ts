@@ -128,3 +128,14 @@ test('completion records with hidden extra fields are rejected without reading g
   const {queue,externalEvents,initial}=setup((_call,context)=>[value,context]);const started=evaluateCode(connect,initial);const ready=queue.drain(normal(started),100);normal(ready);
   expect(()=>externalEvents.explore(ready[1],1)).toThrow(/completion.*Boolean/i);expect(reads).toBe(0);
 });
+
+test("completion records with VM-defined hidden fields are outside the closed enumerable model", () => {
+  const {queue,externalEvents,initial}=setup((_call,context)=>[context.value.scope.fields,context]);
+  const started=evaluateCode(`
+    const fields={success:true,readable:true};
+    Object.defineProperty(fields,"writable",{value:true});
+    ${connect}`,initial);
+  const ready=queue.drain(normal(started),100);
+  normal(ready);
+  expect(()=>externalEvents.explore(ready[1],1)).toThrow(/completion.*Boolean/i);
+});

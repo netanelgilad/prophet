@@ -12,7 +12,7 @@ import { bindNormal, mapCompletions } from "../evaluate";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { captureExecutionBoundary, withAnalysisFailureContext, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
-import { getProperties, getPropertyKeys, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
+import { dataAttributes, getProperties, getPropertyKeys, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { JobQueue } from "../jobs";
 import { ExternalEvents } from "../external-events";
 import { strictEquality } from "../symbolic";
@@ -132,7 +132,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
   const completionError = (): never => { throw new Error("Net completion model must return a closed Boolean record {success, readable, writable}"); };
   const completion = operation("net.socket.completion", (call, context) =>
     mapCompletions(completionModel(call, context), (result, after) => withValue(result, after, (record, branch) => {
-      if (!isESObject(record) || record.ownPropertyModel !== "enumerable-data" || record.unknownProperties ||
+      if (!isESObject(record) || dataAttributes(record, branch) || record.ownPropertyModel !== "enumerable-data" || record.unknownProperties ||
           record.unmodeledOwnPropertyInspection || record.unmodeledPrototype || record.propertyAccess || record.wellKnownSymbols ||
           (record.unmodeledPropertyReads && record.unmodeledPropertyReads.length) || Object.getOwnPropertySymbols(record.properties).length) return completionError();
       const prototype = prototypeOf(record);
@@ -460,7 +460,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
       }));
     }));
   const admitOptions = (value: Any, callback: Any, branch: TExecutionContext): BranchResult => {
-    if (!isESObject(value) || value.ownPropertyModel !== "enumerable-data" || value.unknownProperties ||
+    if (!isESObject(value) || dataAttributes(value, branch) || value.ownPropertyModel !== "enumerable-data" || value.unknownProperties ||
         value.unmodeledOwnPropertyInspection || value.unmodeledPrototype || value.propertyAccess ||
         (value.unmodeledPropertyReads && value.unmodeledPropertyReads.length) || value.wellKnownSymbols ||
         Object.getOwnPropertySymbols(value.properties).length) return unsupported("options require closed enumerable data properties");

@@ -5,7 +5,7 @@ import { getSymbolicArrayShape, mergeSymbolicArrayStores, SymbolicArrayStoreJoin
 import { TArray } from "../array/Array";
 import { assume, resolveBoolean, selectValue } from "../symbolic";
 import { Binding, ExecutionContext, TExecutionContext } from "./ExecutionContext";
-import { getArrayElements, getProperties, getPropertyKeys, ownPropertyPresence, HeapEntry } from "./Heap";
+import { getArrayElements, getProperties, getPropertyKeys, ownPropertyPresence, HeapEntry, dataAttributes, DataAttributes } from "./Heap";
 import { mergePropertyKeys } from "./PropertyKeys";
 import { captureExecutionBoundary } from "./analysis-failure";
 import { hasExecutionBoundary, isForkedCompletion } from "./Completion";
@@ -72,6 +72,24 @@ export function mergeContexts(
         ownPropertyPresence(object, name, alternate)) as TESBoolean;
     });
     entry.presence = presence;
+    const yesAttributes = dataAttributes(object, consequent);
+    const noAttributes = dataAttributes(object, alternate);
+    if (yesAttributes || noAttributes) {
+      const attributes = new Map<string, DataAttributes>();
+      const ordinary = ESBoolean(true);
+      Object.keys(entry.properties).forEach(name => {
+        const yes = yesAttributes && yesAttributes.get(name);
+        const no = noAttributes && noAttributes.get(name);
+        if (!yes && !no) return;
+        // On an absent branch the first ordinary assignment creates a fully
+        // writable, enumerable, configurable property.
+        const bit = (field: keyof DataAttributes) =>
+          select(yes ? yes[field] : ordinary, no ? no[field] : ordinary) as TESBoolean;
+        attributes.set(name, { writable: bit("writable"), enumerable: bit("enumerable"),
+          configurable: bit("configurable") });
+      });
+      entry.attributes = attributes;
+    }
     entry.keyOrder = mergePropertyKeys(condition, getPropertyKeys(object, consequent), getPropertyKeys(object, alternate));
     if (isArray(value)) {
       const leftShape = getSymbolicArrayShape(value, consequent);
