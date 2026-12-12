@@ -29,11 +29,64 @@ export function parseECMACompliant(code: string): ESTree.Program {
     }
     throw error;
   }
+  if (code.includes("in")) restoreInPrecedence(program);
   restoreBigIntStaticKeyMetadata(program, code);
   sanitizeRegExpLiterals(program);
   correctStringLiteralValues(program);
   validateFunctionDeclarations(program);
   return program;
+}
+
+// Cherow 1.5.4 ends a pending binary parse at the token "in", even where
+// the enclosing expression allows it. For example it parses a === b in c as
+// (a === b) in c. Repair only admitted relational-or-weaker expression chains
+// containing the operator. For-in headers and NoIn grammar remain the parser's
+// responsibility. Its ranges exclude enclosing parentheses on the child but
+// include them on the parent, so a grouped subexpression stays one operand.
+const inPrecedence: Record<string, number> = {
+  "||": 1, "&&": 2, "|": 3, "^": 4, "&": 5,
+  "==": 6, "!=": 6, "===": 6, "!==": 6,
+  "<": 7, ">": 7, "<=": 7, ">=": 7, "instanceof": 7, "in": 7
+};
+function restoreInPrecedence(node: any): any {
+  if (!node || typeof node !== "object") return node;
+  const binary = (n: any) => (n.type === "BinaryExpression" || n.type === "LogicalExpression") &&
+    Object.prototype.hasOwnProperty.call(inPrecedence, n.operator);
+  if (!binary(node)) {
+    for (const key of Object.keys(node)) {
+      if (key === "loc") continue;
+      const child = node[key];
+      if (child && typeof child === "object") node[key] = restoreInPrecedence(child);
+    }
+    return node;
+  }
+
+  const operators: any[] = [], operands: any[] = [];
+  const flatten = (expression: any): void => {
+    const { left, right } = expression;
+    if (binary(left) && left.start === expression.start) flatten(left);
+    else operands.push(expression.left = restoreInPrecedence(left));
+    operators.push(expression);
+    if (binary(right) && right.end === expression.end) flatten(right);
+    else operands.push(expression.right = restoreInPrecedence(right));
+  };
+  flatten(node);
+  if (!operators.some(op => op.operator === "in" && binary(op.left) &&
+      op.left.start === op.start && inPrecedence[op.left.operator] < inPrecedence.in)) return node;
+
+  const pending: any[] = [], values = [operands[0]];
+  const reduce = () => {
+    const operator = pending.pop(), right = values.pop(), left = values.pop();
+    values.push({ ...operator, left, right, start: left.start, end: right.end,
+      loc: { start: left.loc.start, end: right.loc.end } });
+  };
+  operators.forEach((operator, index) => {
+    while (pending.length && inPrecedence[pending[pending.length - 1].operator] >= inPrecedence[operator.operator]) reduce();
+    pending.push(operator);
+    values.push(operands[index + 1]);
+  });
+  while (pending.length) reduce();
+  return { ...values[0], start: node.start, end: node.end, loc: node.loc };
 }
 
 // Cherow uses host RegExp compilation for grammar validation and returns null

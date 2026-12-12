@@ -11,7 +11,7 @@ import { BranchResult } from "../src/execution-context/branches";
 import { getProperties } from "../src/execution-context/Heap";
 import { ESString } from "../src/string/String";
 import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
-import { isESString, isThrownValue, TESBoolean, WithProperties } from "../src/types";
+import { ESNumber, isESString, isThrownValue, TESBoolean, WithProperties } from "../src/types";
 
 let directory: string;
 beforeEach(() => { directory = mkdtempSync(join(tmpdir(), "prophet-environment-scenarios-")); });
@@ -465,3 +465,118 @@ test("CLI preserves the symlink spelling in argv while executing the resolved so
     .map(e=>(e.call.args[0] as {value:string}).value);
   expect(values).toEqual([link,...args]);
 },40000);
+
+function setupSupportsColor() {
+  assertPinnedNode();
+  const binary = process.env.PROPHET_NODE_BINARY || process.execPath;
+  const script = join(directory,"colors.cjs");
+  const files: Record<string,string> = {
+    "supports-color/index.js":"f728f91c13cacdfc5f9dcca947984cdb737a18a038669bafe0ddf9d841350500",
+    "supports-color/package.json":"0347323c61e34da5ef2463801bf4963b2f6939018154b3068ce0bb684bcb5e70",
+    "has-flag/index.js":"dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+    "has-flag/package.json":"5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984"
+  };
+  for (const name of ["supports-color","has-flag"]) {
+    copySync(resolve("node_modules",name),join(directory,"node_modules",name));
+  }
+  for (const file of Object.keys(files)) {
+    expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(files[file]);
+  }
+  writeFileSync(script,`
+    const color = require("supports-color");
+    module.exports = {
+      stdout: color.stdout ? color.stdout.level : 0,
+      stderr: color.stderr ? color.stderr.level : 0,
+      identity: require("os") === require("node:os") &&
+        process.stdout === require("process").stdout && process.stdout !== process.stderr
+    };
+  `);
+  writeFileSync(join(directory,"native.cjs"),"process.stdout.write(JSON.stringify(require('./colors.cjs')));");
+  function native(args:string[],env:Record<string,string>) {
+    const child = spawnSync(binary,["--no-global-search-paths","native.cjs",...args],
+      {cwd:directory,encoding:"utf8",timeout:10000,env});
+    expect(child.status).toBe(0);
+    return JSON.parse(child.stdout);
+  }
+  return {binary,script,native};
+}
+
+test("unchanged supports-color gives FORCE_COLOR precedence over launch flags for both output streams", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const args = ["--color=256"];
+  const {roots} = cli(script,{version:1,values:{on:{symbolic:"boolean"}},process:{
+    execPath:binary,stdout:"pipe",stderr:"pipe",env:{FORCE_COLOR:{
+      select:{condition:{ref:"on"},then:"true",else:"false"}}}
+  }},0,args);
+  const flag = roots.initial.value.global.hostSlots["node.environment"].values.get("on");
+  const answer = getProperties(roots.completion,roots.current);
+  expect(answer.identity).toMatchObject({value:true});
+  for (const enabled of [true,false]) {
+    const result = native(args,{FORCE_COLOR:String(enabled)});
+    expect(result).toEqual({stdout:enabled?2:0,stderr:enabled?2:0,identity:true});
+    for (const name of ["stdout","stderr"]) {
+      const matched = strictEquality(answer[name],ESNumber(result[name]),assume([],flag,enabled));
+      expect(resolveBoolean(matched,assume([],flag,enabled))).toBe(true);
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(0),[]),[])).toBeUndefined();
+    }
+  }
+},40000);
+
+test("absent FORCE_COLOR and a flag behind the terminator use the pipe fallback", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const args = ["--","--color=256"];
+  const {roots} = cli(script,{version:1,process:{execPath:binary,
+    stdout:"pipe",stderr:"pipe",env:{FORCE_COLOR:null}}},0,args);
+  expect(native(args,{})).toEqual({stdout:0,stderr:0,identity:true});
+  const answer = getProperties(roots.completion,roots.current);
+  expect(answer.stdout).toMatchObject({value:0});
+  expect(answer.stderr).toMatchObject({value:0});
+  expect(answer.identity).toMatchObject({value:true});
+},40000);
+
+test("pipe metadata and os identity do not grant unknown stream or system behavior", () => {
+  const environment = {version:1,process:{stdout:"pipe",stderr:"pipe"}};
+  assertPinnedNode();
+  const check = `process.stdout.isTTY === undefined && process.stderr.isTTY === undefined &&
+    !("isTTY" in process.stdout) && !("isTTY" in process.stderr) && process.stdout !== process.stderr &&
+    require("os") === require("node:os") && typeof require("os") === "object"`;
+  const native = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,[
+    "--no-global-search-paths","-e","process.stdout.write(JSON.stringify(" + check + "));"
+  ],{encoding:"utf8",timeout:10000,env:{}});
+  expect(native.status).toBe(0);
+  expect(native.stdout).toBe("true");
+  expect(run("module.exports = " + check + ";",environment,0).completion).toMatchObject({value:true});
+  for (const operation of ["require('os').release()", "process.stdout.write('x')", "process.stdout.isTTY = true",
+    "process.stderr = {}", "process.stderr.fd", "Object.keys(process.stdout)"]) {
+    expect(run(operation,environment,0).status).toBe("analysis-stop");
+  }
+  expect(run("process.stdout;",{version:1},0).status).toBe("analysis-stop");
+  for (const stdout of ["tty",true,null,{}]) {
+    expect(()=>run("",{version:1,process:{stdout}},0)).toThrow(/Environment input/);
+  }
+});
+
+test("supports-color keeps an undeclared environment lookup unfinished beside a skipped import", () => {
+  const { binary } = setupSupportsColor();
+  const result = run(`
+    let status = "skipped";
+    if (process.env.ENABLED === "yes") {
+      console.log("loading");
+      status = typeof require("supports-color");
+    }
+    module.exports = status;
+  `,{version:1,values:{enabled:{symbolic:"boolean"}},process:{execPath:binary, stdout:"pipe",stderr:"pipe",
+    env:{ENABLED:{select:{condition:{ref:"enabled"},then:"yes",else:"no"}}}}},0);
+  const flag = (result.initial.value.global.hostSlots!["node.environment"] as any).values.get("enabled");
+  const branches = outcomes(result);
+  expect(branches).toHaveLength(2);
+  expect(branches.map(([,ctx])=>resolveBoolean(flag,ctx.value.knowledge)).sort()).toEqual([false,true]);
+  for (const [done,ctx] of branches) {
+    if (resolveBoolean(flag,ctx.value.knowledge)) {
+      expect(isExecutionBoundary(done) && done.message).toMatch(/FORCE_COLOR/);
+      const paths = effectPaths(ctx.value.effects,ctx.value.knowledge);
+      expect(paths).toHaveLength(1);
+      expect(paths[0].events.filter(e=>e.kind==="call").map(e=>e.call.operation)).toEqual(["console.log","console.stdout.write"]);
+    } else expect(done).toMatchObject({value:"skipped"});
+  }
+});

@@ -13,6 +13,30 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P066 whole concise method cases.
+  "language/expressions/object/method-definition/name-invoke-ctor.js",
+  "language/expressions/object/method-definition/name-invoke-fn-no-strict.js",
+  "language/expressions/object/method-definition/name-invoke-fn-strict.js",
+  "language/expressions/object/method-definition/name-param-id-yield.js",
+  "language/expressions/object/method-definition/name-param-init-yield.js",
+  "language/expressions/object/method-definition/name-param-redecl.js",
+  "language/expressions/object/method-definition/name-params.js",
+  "language/expressions/object/method-definition/name-prop-name-eval-error.js",
+  "language/expressions/object/method-definition/name-prop-name-yield-id.js",
+  "language/expressions/object/method-definition/name-prototype-prop.js",
+  "language/expressions/object/method-definition/name-super-call-body.js",
+  "language/expressions/object/method-definition/name-super-call-param.js",
+  // P066 whole relational in and inherited presence cases.
+  "language/expressions/in/S11.8.7_A2.1_T2.js",
+  "language/expressions/in/S11.8.7_A2.1_T3.js",
+  "language/expressions/in/S11.8.7_A2.4_T2.js",
+  "language/expressions/in/S11.8.7_A2.4_T3.js",
+  "language/expressions/in/S11.8.7_A3.js",
+  "language/expressions/in/S11.8.7_A4.js",
+  "language/expressions/in/S8.12.6_A1.js",
+  "language/expressions/in/S8.12.6_A2_T1.js",
+  "language/expressions/in/S8.12.6_A2_T2.js",
+  "language/expressions/in/S8.12.6_A3.js",
   // P065: complete Array.prototype.indexOf cases.
   "built-ins/Array/prototype/indexOf/15.4.4.14-1-1.js",
   "built-ins/Array/prototype/indexOf/15.4.4.14-1-14.js",

@@ -42,6 +42,7 @@ export type Environment = {
   state: EnvironmentState;
   filesystem: { descriptorAvailable?: TESBoolean; emptyPathBeforeOpenDescriptorCheck?: TESBoolean };
   execPath?: string;
+  pipes?: ReadonlyArray<"stdout" | "stderr">;
   processEnv?: ReadonlyMap<string, TESString | null>;
   requestInput?: () => IncomingRequestInput;
 };
@@ -313,10 +314,16 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   // an omitted name carries no information about the target environment.
   let envExpressions: Map<string, Expr | null> | undefined;
   let execPath: string | undefined;
+  const pipes: Array<"stdout" | "stderr"> = [];
   if (root.process !== undefined) {
     if (!isRecord(root.process) || !ownKeys(root.process).length ||
-        ownKeys(root.process).some(key => key !== "env" && key !== "execPath")) {
-      fail("process requires env or execPath");
+        ownKeys(root.process).some(key => !["env", "execPath", "stdout", "stderr"].includes(key))) {
+      fail("process requires env, execPath or a standard output declaration");
+    }
+    for (const stream of ["stdout", "stderr"] as Array<"stdout" | "stderr">) {
+      if (root.process[stream] === undefined) continue;
+      if (root.process[stream] !== "pipe") fail("process." + stream + " requires pipe");
+      pipes.push(stream);
     }
     const path = root.process.execPath;
     if (path !== undefined) {
@@ -563,6 +570,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   });
 
   const result: Environment = { state, filesystem, requestInput };
+  if (pipes.length) result.pipes = pipes;
   if (execPath !== undefined) result.execPath = execPath;
   if (!envExpressions) return result;
   const processEnv = new Map<string, TESString | null>();

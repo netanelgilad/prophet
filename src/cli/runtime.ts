@@ -83,6 +83,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   }
   const processModel = createProcessModel({
     cwd: cwdValue.value, warnings, env: environment && environment.processEnv,
+    pipes: environment && environment.pipes,
     launch: { entryPath, args: input.args, execPath: environment && environment.execPath }
   });
   const path = createPosixPathModel({ process: processModel.process });
@@ -122,6 +123,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       // Public Node models share identities and one persistent job queue.
       // Filesystem facts are acquired separately from program source.
       https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
+      os: createOpaqueBuiltinModule("os"),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,
       querystring: createOpaqueBuiltinModule("querystring")
     } });

@@ -10,6 +10,7 @@ import { createWarningModel } from "./warnings";
 export type ProcessModelOptions = {
   cwd: string;
   launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
+  pipes?: ReadonlyArray<"stdout" | "stderr">;
   env?: ReadonlyMap<string, TESString | null>;
   warnings?: ReturnType<typeof createWarningModel>;
 };
@@ -50,6 +51,18 @@ export function createProcessModel(options: ProcessModelOptions) {
     const executable = ESString(execPath);
     const argv = ESArray<TESString>([executable, ESString(entryPath), ...args.map(arg => ESString(arg))]);
     Object.assign(process.properties, { execPath: executable, argv });
+  }
+  // A declared Node pipe has no isTTY flag. Its identity can be shared
+  // without inferring arbitrary stream methods, descriptors or writes.
+  for (const name of options.pipes || []) {
+    const stream = markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
+      unknownProperties: "Node process." + name + " pipe",
+      modeledInheritedProperties: ["isTTY"],
+      unmodeledPropertyWrites: ["isTTY"],
+      unmodeledOwnPropertyInspection: "Standard stream descriptors"
+    }));
+    Object.assign(process.properties, { [name]: stream });
+    process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat(name);
   }
   if (options.env !== undefined) {
     const properties: Record<string, TESString> = Object.create(null);

@@ -15,7 +15,7 @@ import {
   TExecutionContext, setCurrentThisValue, enterEnvironment, setEnvironment,
   declareBinding, ExecutionContext
 } from "./execution-context/ExecutionContext";
-import { createFunction } from "./Function/Function";
+import { createFunction, withoutConstruct } from "./Function/Function";
 import { unsafeCast } from "@deaven/unsafe-cast.macro";
 import { ESObject } from "./Object";
 import { createNewObjectFromConstructor } from "./Function/construct";
@@ -516,6 +516,14 @@ export const ReturnStatementResolver: ASTResolver<ESTree.ReturnStatement> = (ast
 export const ThisExpressionResolver: ASTResolver<ESTree.ThisExpression> = (_ast, context) =>
   tuple(context.value.thisValue, context);
 
+function evaluatePropertyValue(property: ESTree.Property, context: TExecutionContext): BranchResult {
+  const result = evaluate(property.value!, context);
+  if (!property.method) return result;
+  // Concise methods have normal dynamic receivers but no [[Construct]].
+  // The expression produces a fresh function on each object evaluation.
+  return bindNormal(result, (method, after) => tuple(withoutConstruct(method as WithProperties), after));
+}
+
 export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (ast, context) => {
   const target = ESObject();
   const build = (index: number, current: TExecutionContext): BranchResult => {
@@ -534,7 +542,7 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
         const key = evaluate(entry.key, after);
         if (needsContinuation(key[0])) return bindNormal(key, (value, afterKey) => {
           const selectedName = propertyName(value);
-          return bindNormal(evaluate(entry.value!, afterKey), (item, afterValue) =>
+          return bindNormal(evaluatePropertyValue(entry, afterKey), (item, afterValue) =>
             build(next, writeProperty(target, selectedName, item, afterValue)));
         });
         name = propertyName(key[0]);
@@ -542,7 +550,7 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
       } else name = staticPropertyName(entry.key, after);
       assert(entry.computed || entry.method || entry.shorthand || name !== "__proto__",
         "Object literal prototype setters are not yet supported");
-      const value = evaluate(entry.value!, after);
+      const value = evaluatePropertyValue(entry, after);
       if (needsContinuation(value[0])) return bindNormal(value, (item, afterValue) =>
         build(next, writeProperty(target, name, item, afterValue)));
       after = writeProperty(target, name, value[0], value[1]);

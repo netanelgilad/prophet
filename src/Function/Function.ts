@@ -31,8 +31,13 @@ export function ESFunction(implementation: FunctionImplementation) {
 }
 
 export function ESBuiltinFunction(implementation: FunctionImplementation) {
-  const result = ESFunction(implementation);
-  delete (result.properties as WithProperties["properties"]).prototype;
+  return withoutConstruct(ESFunction(implementation));
+}
+
+// Apply only during creation, before the new function can escape. A later
+// assignment to its ordinary "prototype" key never adds [[Construct]].
+export function withoutConstruct<T extends WithProperties>(result: T) {
+  delete result.properties.prototype;
   return Object.assign(result, { nonConstructible: true });
 }
 
@@ -133,12 +138,7 @@ export function createFunction(
     unmodeledPropertyReads: ["name", "caller", "arguments"],
     unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
   });
-  if (kind.arrow) {
-    // Arrows have neither [[Construct]] nor an own prototype. Their lexical
-    // receiver is independent of calls through .call or a property reference.
-    delete (result.properties as WithProperties["properties"]).prototype;
-    Object.assign(result, { nonConstructible: true });
-  }
+  if (kind.arrow) withoutConstruct(result);
   registerDefinition(result, { statements, params, environment });
   return result;
 }

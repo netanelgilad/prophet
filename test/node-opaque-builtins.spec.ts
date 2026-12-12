@@ -1,6 +1,5 @@
 import { join } from "path";
 import { createCommonJSLoader, createConsoleModel, isExecutionBoundary, nodeInitialExecutionContext } from "../src";
-import { analysisFailureContext } from "../src/execution-context/analysis-failure";
 import { ExecutionContext } from "../src/execution-context/ExecutionContext";
 import { ESObject } from "../src/Object";
 import { hasProperty } from "../src/Object/prototype";
@@ -39,7 +38,7 @@ for (const [name, member] of modules) {
       expect(value).toMatchObject({ type: "boolean", value: true });
       expect(context.value.effects).toBeUndefined();
       // Shared presence reasoning must not treat the empty model table as an
-      // absent API, even while the guest `in` operator remains unsupported.
+      // absent API, whether queried internally or through guest `in`.
       expect(() => hasProperty(api, member, context)).toThrow("Unmodeled host property presence");
     });
   });
@@ -48,7 +47,7 @@ for (const [name, member] of modules) {
     ["read", `api.${member}`, /Unmodeled host property/],
     ["call", `api.${member}()`, /Unmodeled host property/],
     ["write", `api.${member} = operand()`, /Unmodeled host property/],
-    ["presence operator", `"${member}" in api`, /Binary operator resolver for in hasn't been implemented/],
+    ["presence operator", `"${member}" in api`, /Unmodeled host property presence/],
     ["own inspection", `Object.prototype.hasOwnProperty.call(api, "${member}")`, /Unmodeled host own-property inspection/],
     ["enumeration", "({ ...api })", /Own property enumeration is not yet supported/],
     ["coercion", "String(api)", /Unmodeled host/],
@@ -69,24 +68,13 @@ for (const [name, member] of modules) {
         catch (error) { console.log("caught"); }
         console.log("after");
       ` }, { builtins: { [name]: createOpaqueBuiltinModule(name) } });
-      if (label !== "presence operator") {
-        const [boundary, checkpoint] = loader.load(filename, initial);
-        expect(isExecutionBoundary(boundary)).toBe(true);
-        expect(isExecutionBoundary(boundary) && boundary.message).toMatch(expected);
-        expect(consoleModel.inspectOutput(checkpoint)[0].chunks.map(chunk => chunk.value)).toEqual(
-          label === "write" ? ["before\n", "operand\n"] : ["before\n"]);
-        return;
-      }
-      let failure: Error | undefined;
-      try { loader.load(filename, initial); }
-      catch (error) { failure = error; }
-      expect(failure).toBeInstanceOf(Error);
-      expect(failure!.message).toMatch(expected);
-      const checkpoint = analysisFailureContext(failure);
-      expect(checkpoint).toBeDefined();
-      const paths = consoleModel.inspectOutput(checkpoint!);
+      const [boundary, checkpoint] = loader.load(filename, initial);
+      expect(isExecutionBoundary(boundary)).toBe(true);
+      expect(isExecutionBoundary(boundary) && boundary.message).toMatch(expected);
+      const paths = consoleModel.inspectOutput(checkpoint);
       expect(paths).toHaveLength(1);
-      expect(paths[0].chunks.map(chunk => chunk.value)).toEqual(["before\n"]);
+      expect(paths[0].chunks.map(chunk => chunk.value)).toEqual(
+        label === "write" ? ["before\n", "operand\n"] : ["before\n"]);
     });
   }
 }

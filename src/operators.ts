@@ -17,6 +17,7 @@ import { bitwiseNot } from "./number/bitwise-not";
 import { instanceOf } from "./Function/instanceof";
 import { UnsupportedAnalysisError } from "./execution-context/analysis-failure";
 import { isObjectValue, withValue } from "./conversion/toString";
+import { inOperator } from "./operators/hasProperty";
 import { addValues } from "./operators/addition";
 
 export type BinaryOperatorResolver = (
@@ -242,7 +243,7 @@ function compareAbstract(operator: BinaryOperatorResolver) {
 // Keep these continuations out of the pure symbolic arithmetic lifting above.
 export const EffectfulBinaryOperatorResolvers = new Map<string,
   (left: Any, right: Any, context: TExecutionContext) => BranchResult>([
-  ["instanceof", instanceOf], ["+", addValues],
+  ["instanceof", instanceOf], ["in", inOperator], ["+", addValues],
   ["==", compareAbstract(equal)], ["!=", compareAbstract(notEqual)]
 ]);
 

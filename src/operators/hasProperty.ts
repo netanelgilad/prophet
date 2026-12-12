@@ -1,0 +1,110 @@
+import { readMember } from "../ASTResolvers";
+import { ArrayValue } from "../array/Array";
+import { hasDefaultArrayPrototypeIndexedLookup } from "../array/prototype";
+import { ESBoolean } from "../boolean/ESBoolean";
+import { isObjectValue, ordinaryStringHint, toString, withValue } from "../conversion/toString";
+import { createError } from "../error/Error";
+import { bindNormal } from "../evaluate";
+import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { BranchResult, evaluateBranches } from "../execution-context/branches";
+import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { assertModeledOwnAbsence, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
+import { functionDefinition } from "../Function/definition";
+import { getFunctionPrototype } from "../Function/prototype";
+import { getObjectPrototype, prototypeOf } from "../Object/prototype";
+import { readSymbolProtocol } from "../Object/symbol-protocol";
+import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
+import { ESString } from "../string/String";
+import { Any, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
+  ThrownValue, WithProperties } from "../types";
+
+function primitive(value: Any) {
+  return isESBoolean(value) || isESNull(value) || isESNumber(value) || isESString(value) || isUndefined(value);
+}
+
+function stringKey(value: Any, context: TExecutionContext): BranchResult {
+  if (!primitive(value)) throw new UnsupportedAnalysisError("Unsupported in operator property key kind");
+  return toString(value, context);
+}
+
+// ToPropertyKey uses the string hint. Retain ordinary conversion effects and
+// guest throws, but do not assume an unknown symbol protocol to be absent.
+function propertyKey(value: Any, context: TExecutionContext): BranchResult {
+  return withValue(value, context, (key, branch) => {
+    if (primitive(key)) return stringKey(key, branch);
+    if ((key as {type:string}).type !== "object" || (key as {stringData?:boolean}).stringData) {
+      throw new UnsupportedAnalysisError("Exotic in operator key conversion is not yet supported");
+    }
+    return bindNormal(readSymbolProtocol(key, toPrimitiveSymbol, branch, "Property key"), (hook, after) =>
+      withValue(hook, after, (method, ready) => {
+        if (!isESNull(method) && !isUndefined(method)) {
+          throw new UnsupportedAnalysisError("Custom Symbol.toPrimitive property key conversion is not yet supported");
+        }
+        return ordinaryStringHint(key, ready, stringKey, 0, (target, name, current) =>
+          readMember(target, name, current, { operation: "Property key conversion" }));
+      }));
+  });
+}
+
+// Legacy prototypes omit some standard members. Their absence from a VM
+// property table cannot prove absence from the JavaScript prototype.
+const deferredObjectNames = ["isPrototypeOf", "propertyIsEnumerable", "toLocaleString",
+  "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"];
+const deferredFunctionNames = ["name", "length", "arguments", "caller", "apply"];
+
+// Unlike the pure internal presence helper, this operation preserves a
+// classified stop beside normal siblings. Never perform Get on the receiver.
+function presence(value: Any, name: string, context: TExecutionContext, seen: Any[] = []): BranchResult {
+  return withValue(value, context, (receiver, branch) => {
+    if (isESNull(receiver)) return [ESBoolean(false), branch];
+    if (seen.length >= 128) throw new ExecutionBudgetError("in lookup exceeds 128 prototype objects");
+    if (!isObjectValue(receiver) || seen.includes(receiver)) {
+      throw new UnsupportedAnalysisError("Invalid or cyclic prototype in property presence lookup");
+    }
+    const model = receiver as WithProperties;
+    if (!model.properties || (model.propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(receiver)) ||
+        (model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name))) {
+      throw new UnsupportedAnalysisError("Unmodeled property presence for '" + name + "'");
+    }
+    if (isArray(receiver) && isArrayIndex(name)) {
+      const shape = (receiver as ArrayValue).shape;
+      if (!shape || (shape.kind !== "elements" && shape.kind !== "symbolic")) {
+        throw new UnsupportedAnalysisError("Unmodeled indexed property presence");
+      }
+    }
+    return evaluateBranches(ownPropertyPresence(model, name, branch), branch,
+      present => [ESBoolean(true), present],
+      absent => {
+        assertModeledOwnAbsence(model, name);
+        const inherited = model.modeledInheritedProperties && model.modeledInheritedProperties.includes(name);
+        if (model.unknownProperties && !inherited) {
+          throw new UnsupportedAnalysisError("Unmodeled host property presence '" + name + "': " + model.unknownProperties);
+        }
+        if (model.unmodeledPrototype || (isArray(receiver) && !model.modeledPrototype)) {
+          throw new UnsupportedAnalysisError("Unmodeled prototype in property presence lookup");
+        }
+        if ((receiver === getObjectPrototype() && deferredObjectNames.includes(name)) ||
+            (receiver === getFunctionPrototype() && deferredFunctionNames.includes(name)) ||
+            ((receiver as {type:string}).type === "function" && receiver !== getFunctionPrototype() &&
+              !functionDefinition(receiver) && !inherited)) {
+          throw new UnsupportedAnalysisError("Unmodeled intrinsic property presence '" + name + "'");
+        }
+        return presence(prototypeOf(receiver), name, absent, seen.concat([receiver]));
+      });
+  });
+}
+
+// ECMA-262 relational operators, "in": check the RHS before coercing the key.
+export function inOperator(left: Any, right: Any, context: TExecutionContext): BranchResult {
+  return withValue(right, context, (target, branch) => {
+    if (primitive(target)) return [ThrownValue(createError("TypeError", ESString())), branch];
+    if (!isObjectValue(target)) throw new UnsupportedAnalysisError("Unclassified right operand of in");
+    return bindNormal(propertyKey(left, branch), (key, after) =>
+      withValue(key, after, (name, ready) => {
+        if (!isESString(name) || typeof name.value !== "string") {
+          throw new UnsupportedAnalysisError("Open symbolic property keys for in are not yet supported");
+        }
+        return presence(target, name.value, ready);
+      }));
+  });
+}
