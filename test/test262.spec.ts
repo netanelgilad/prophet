@@ -13,6 +13,8 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  "language/expressions/call/spread-obj-skip-non-enumerable.js",
+  "language/expressions/new/spread-obj-skip-non-enumerable.js",
   // P069 complete Array.isArray cases.
   "built-ins/Array/isArray/15.4.3.2-0-1.js",
   "built-ins/Array/isArray/15.4.3.2-0-2.js",

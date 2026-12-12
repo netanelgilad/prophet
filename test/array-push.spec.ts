@@ -206,7 +206,9 @@ test.each(['built-ins/Array/prototype/push/S15.4.4.7_A1_T1.js',
 // legacy diagnostic stops; they cannot install an unmodeled non-writable length.
 test('remaining descriptor and enumeration APIs stop explicitly', () => {
   expect(() => run('Object.keys([])')).toThrow('Own property enumeration is not yet supported');
-  expect(() => run('Object.defineProperty([], "length", { writable: false })')).toThrow('Value is not callable');
+  const [boundary] = run('Object.defineProperty([], "length", { writable: false })');
+  expect(boundary).toMatchObject({type:"ExecutionBoundary", kind:"unsupported",
+    message:expect.stringContaining("ordinary data target")});
 });
 
 test('maximum array length permits a no-op and explicitly stops overflowing writes', () => {
