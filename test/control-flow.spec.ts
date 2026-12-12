@@ -1,7 +1,10 @@
 import { evaluateCode, nodeInitialExecutionContext } from "../src";
 
+import { Undefined } from "../src/types";
+
 function scope(source: string) {
-  const [, context] = evaluateCode(source, nodeInitialExecutionContext);
+  const [completion, context] = evaluateCode(source, nodeInitialExecutionContext);
+  expect(completion === Undefined).toBe(true);
   expect(context.value.uncaught).toBeUndefined();
   return context.value.scope;
 }
@@ -95,12 +98,16 @@ test("symbolic catch and finally preserve correlation and restore catch bindings
 
 test("unsupported effects fail explicitly instead of producing a false proof", () => {
   const cases: Array<[string, RegExp]> = [
-    ['var n = 0; var o = { toString: function() { n = 1; return "x"; } }; var s = "" + o;', /object-to-primitive/],
     ["var x = 1; x.a = 2;", /primitive values/],
-    ["var x = 1; x += 2;", /Compound assignment/],
+    ["var x = 1; x -= 2;", /Compound assignment/],
     ["do {} while (false);", /Do-while/]
   ];
   for (const [source, error] of cases) {
     expect(() => evaluateCode(source, nodeInitialExecutionContext)).toThrow(error);
   }
+});
+
+test("addition and += preserve the previously rejected programs", () => {
+  expect(scope('var n = 0; var o = { toString: function() { n = 1; return "x"; } }; var s = "" + o;')).toMatchObject({ n: { value: 1 }, s: { value: "x" } });
+  expect(scope("var x = 1; x += 2;")).toMatchObject({ x: { value: 3 } });
 });

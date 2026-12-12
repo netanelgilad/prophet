@@ -37,14 +37,15 @@ export function toNumber(value: Any, context: TExecutionContext): BranchResult {
 // unsupported primitive kinds through ToNumber's legacy finish.
 export function ordinaryNumberHint(
   object: Any, context: TExecutionContext,
-  finish: (primitive: Any, context: TExecutionContext) => BranchResult, index = 0
+  finish: (primitive: Any, context: TExecutionContext) => BranchResult, index = 0,
+  readMethod: (object: Any, name: string, context: TExecutionContext) => BranchResult = readMember
 ): BranchResult {
   if (index === 2) return [ThrownValue(createError("TypeError", ESString("Cannot convert object to primitive value"))), context];
-  return bindNormal(readMember(object, ["valueOf", "toString"][index], context), (method, afterRead) =>
+  return bindNormal(readMethod(object, ["valueOf", "toString"][index], context), (method, afterRead) =>
     withValue(method, afterRead, (callee, branch) => {
-      if (!(callee as { function?: object }).function) return ordinaryNumberHint(object, branch, finish, index + 1);
+      if (!(callee as { function?: object }).function) return ordinaryNumberHint(object, branch, finish, index + 1, readMethod);
       return bindNormal(invoke(callee, [], branch, object), (result, afterCall) =>
         withValue(result, afterCall, (primitive, after) => isObjectValue(primitive)
-          ? ordinaryNumberHint(object, after, finish, index + 1) : finish(primitive, after)));
+          ? ordinaryNumberHint(object, after, finish, index + 1, readMethod) : finish(primitive, after)));
     }));
 }

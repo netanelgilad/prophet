@@ -13,6 +13,22 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P059: complete addition and compound-addition semantics.
+  "language/expressions/addition/S11.6.1_A2.2_T1.js",
+  "language/expressions/addition/S11.6.1_A2.4_T3.js",
+  "language/expressions/addition/S11.6.1_A2.4_T4.js",
+  "language/expressions/compound-assignment/11.13.2-19-s.js",
+  "language/expressions/compound-assignment/11.13.2-4-s.js",
+  "language/expressions/compound-assignment/S11.13.2_A2.1_T1.4.js",
+  "language/expressions/compound-assignment/S11.13.2_A2.1_T2.4.js",
+  "language/expressions/compound-assignment/S11.13.2_A2.1_T3.4.js",
+  "language/expressions/compound-assignment/S11.13.2_A3.1_T4.js",
+  "language/expressions/compound-assignment/S11.13.2_A3.2_T4.js",
+  "language/expressions/compound-assignment/S11.13.2_A6.4_T1.js",
+  "language/expressions/compound-assignment/add-arguments-strict.js",
+  "language/expressions/compound-assignment/add-eval-strict.js",
+  "language/expressions/compound-assignment/add-whitespace.js",
+
   // P058: complete RegExp construction and literal prototype cases.
   "built-ins/RegExp/15.10.4.1-2.js",
   "built-ins/RegExp/15.10.4.1-3.js",

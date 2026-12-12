@@ -15,6 +15,7 @@ import { ArithmeticOperator, arithmeticNumber, negateNumber } from "./symbolic/a
 import { concatenateStrings } from "./string/concat";
 import { bitwiseNot } from "./number/bitwise-not";
 import { instanceOf } from "./Function/instanceof";
+import { addValues } from "./operators/addition";
 
 export type BinaryOperatorResolver = (
   left: Any, right: Any, context?: TExecutionContext
@@ -222,7 +223,7 @@ export const BinaryOperatorResolvers = new Map<string, BinaryOperatorResolver>([
 // Keep these continuations out of the pure symbolic arithmetic lifting above.
 export const EffectfulBinaryOperatorResolvers = new Map<string,
   (left: Any, right: Any, context: TExecutionContext) => BranchResult>([
-  ["instanceof", instanceOf]
+  ["instanceof", instanceOf], ["+", addValues]
 ]);
 
 export const LogicalOperatorResolvers = new Map<string, LogicalOperatorResolver>([

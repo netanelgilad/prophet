@@ -48,6 +48,8 @@ import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
 import { staticPropertyName } from "./Object/static-key";
 import { createRegExpLiteral } from "./regexp/RegExp";
+import { addValues } from "./operators/addition";
+import { createError } from "./error/Error";
 
 export type ASTResolver<TAST extends ESTree.Node> = (
   ast: TAST, context: TExecutionContext
@@ -205,11 +207,24 @@ function readSymbolicMember(object: Any, index: TESNumber,
   return tuple(readSymbolicIndex(object, index, context)!, context);
 }
 
-export function readMember(object: Any, name: string, context: TExecutionContext): BranchResult {
+export type ClassifiedMemberLookup = { operation: string; seen?: ReadonlyArray<Any> };
+
+// Opt-in actual-lookup guards for protocols that must retain stopped siblings.
+// Existing callers keep their established property and prototype admission.
+export function readMember(object: Any, name: string, context: TExecutionContext,
+  lookup?: ClassifiedMemberLookup): BranchResult {
   const choice = choiceOf(object);
   if (choice) return evaluateBranches(choice.condition, context,
-    branch => readMember(choice.consequent, name, branch),
-    branch => readMember(choice.alternate, name, branch));
+    branch => readMember(choice.consequent, name, branch, lookup),
+    branch => readMember(choice.alternate, name, branch, lookup));
+  if (lookup) {
+    const seen = lookup.seen || [];
+    if (seen.length >= 256) throw new ExecutionBudgetError(lookup.operation + " lookup exceeds 256 prototype objects");
+    if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic " + lookup.operation + " lookup is not yet supported");
+    if (!["object", "array", "function"].includes((object as {type:string}).type)) {
+      throw new UnsupportedAnalysisError(lookup.operation + " lookup has an invalid prototype model");
+    }
+  }
   if (context.value.validateRead) context.value.validateRead(object, name, context);
   if (isArrayIndex(name) && getSymbolicArrayShape(object, context)) {
     assertSymbolicIndexedLookup(object, name, context);
@@ -218,15 +233,17 @@ export function readMember(object: Any, name: string, context: TExecutionContext
     }
   }
   const properties = getProperties(unsafeCast<WithProperties>(object), context);
+  if (lookup && !properties) throw new UnsupportedAnalysisError(lookup.operation + " lookup has unmodeled own properties");
   assert(properties, "Cannot read a property of null or undefined");
   if ((object as WithProperties).unmodeledPropertyReads &&
       (object as WithProperties).unmodeledPropertyReads!.includes(name)) {
+    if (lookup) throw new UnsupportedAnalysisError(lookup.operation + ` has an unmodeled property read '${name}'`);
     throw unsupportedPropertyError(object, `Unmodeled property read '${name}'`);
   }
   const access = (object as WithProperties).propertyAccess;
   const exotic = access && access.read(name, context);
   if (exotic) return exotic;
-  assertModeledProperty(object, name, properties);
+  if (!lookup) assertModeledProperty(object, name, properties);
   return evaluateBranches(ownPropertyPresence(object as WithProperties, name, context), context, branch => {
     const property = properties[name];
     // Legacy native methods use their method object as a stable identity.
@@ -234,6 +251,9 @@ export function readMember(object: Any, name: string, context: TExecutionContext
       type: "function", id: property, properties: {}, function: property
     }, branch) : tuple(property, branch);
   }, branch => {
+    // A joined property table can hold a value that is absent on this path.
+    // Only follow the prototype when this branch establishes own absence.
+    if (lookup) assertModeledProperty(object, name, {}, lookup.operation);
     assertModeledOwnAbsence(object as WithProperties, name);
     // A merged ordinary array retains exact per-key presence even when its
     // branches have different lengths/holes and no shared elements vector.
@@ -242,13 +262,23 @@ export function readMember(object: Any, name: string, context: TExecutionContext
         getArrayElements(object as TArray<any>, branch) === undefined &&
         (object as TArray<any>).shape.kind !== "elements" &&
         !getSymbolicArrayShape(object, branch)) {
+      if (lookup) throw new UnsupportedAnalysisError(lookup.operation + " indexed reads require modeled positions");
       throw new Error("Indexed reads require known element positions or a symbolic dense array");
     }
     if (isArray(object) && name === "toString") {
+      if (lookup) throw new UnsupportedAnalysisError(lookup.operation + " default array string conversion is not yet supported");
       throw new Error("Default array string conversion is not yet supported");
     }
+    if (lookup) {
+      const model = object as WithProperties;
+      if (model.unmodeledPrototype || model.unknownProperties && !model.modeledPrototype ||
+          isArray(object) && !model.modeledPrototype) {
+        throw new UnsupportedAnalysisError(lookup.operation + " lookup has an unmodeled prototype");
+      }
+    }
     const prototype = prototypeOf(object);
-    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch);
+    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch,
+      lookup && { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) });
   });
 }
 
@@ -374,6 +404,30 @@ export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, 
 };
 
 export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpression> = (ast, context) => {
+  if (ast.operator === "+=") {
+    const addAndWrite = (old: Any, afterRead: TExecutionContext,
+      write: (value: Any, after: TExecutionContext) => BranchResult): BranchResult =>
+      bindNormal(evaluate(ast.right, afterRead), (right, afterRight) =>
+        bindNormal(addValues(old, right, afterRight), (sum, afterSum) =>
+          bindNormal(write(sum, afterSum), (_written, afterWrite) => tuple(sum, afterWrite))));
+    if (ast.left.type === "MemberExpression") {
+      return withMemberReference(ast.left, context, (object, name, afterReference) =>
+        withValue(object, afterReference, (receiver, branch) => {
+          if (isUndefined(receiver) || isESNull(receiver)) {
+            return tuple(ThrownValue(createError("TypeError", ESString())), branch);
+          }
+          return bindNormal(readMember(receiver, name, branch, { operation: "Addition assignment" }), (old, afterRead) =>
+            addAndWrite(old, afterRead, (sum, after) => assignMember(receiver, name, sum, after)));
+        }), (object, index, afterReference) => withValue(object, afterReference, (receiver, branch) =>
+          bindNormal(readSymbolicMember(receiver, index, branch), (old, afterRead) =>
+            addAndWrite(old, afterRead, (sum, after) => assignSymbolicMember(receiver, index, sum, after)))));
+    }
+    assert(ast.left.type === "Identifier", "Destructured assignment is not yet supported");
+    const name = (ast.left as ESTree.Identifier).name;
+    const reference = bindingReference(context, name);
+    return bindNormal(readBinding(context, name), (old, afterRead) =>
+      addAndWrite(old, afterRead, (sum, after) => assignBinding(after, name, sum, reference)));
+  }
   assert(ast.operator === "=", "Compound assignment is not yet supported");
   if (ast.left.type === "MemberExpression") {
     return withMemberReference(ast.left, context, (object, name, afterReference) =>
@@ -444,10 +498,11 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   return tuple(assigned, writeProperty(unsafeCast<WithProperties>(object), name, assigned, context));
 }
 
-function assertModeledProperty(object: Any, name: string, properties: { [name: string]: Any }): void {
+function assertModeledProperty(object: Any, name: string, properties: { [name: string]: Any }, operation?: string): void {
   const reason = (object as WithProperties).unknownProperties;
   const inherited = (object as WithProperties).modeledInheritedProperties || [];
   if (reason && !inherited.includes(name) && !Object.prototype.hasOwnProperty.call(properties, name)) {
+    if (operation) throw new UnsupportedAnalysisError(operation + ` has an unmodeled host property '${name}': ${reason}`);
     throw unsupportedPropertyError(object, `Unmodeled host property '${name}': ${reason}`);
   }
 }
