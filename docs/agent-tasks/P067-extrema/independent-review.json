@@ -1,0 +1,63 @@
+{
+  "base": "303a7b67436005c0bd78274896ce1c0cbe74a08f",
+  "before": {
+    "src/array/indexOf.ts": "56dee6db5f00575a0f1d8cbda019bbb8887e53fa89513e9c7a19434e10c9e7b7",
+    "src/conversion/classifiedNumber.ts": "178db0a034a0c6e54df8875106b9c82cbaf066a6abce8df8f4681a625796ab90",
+    "src/math/Math.ts": "efc1a844fb08b093e046dae54d8cd8f03c519b152ba3c315db1dd4de59586b6e",
+    "src/math/extrema.ts": "298cb3f616468bc73e510a48df8f8334d149831db3876e405099ea48be7ea8db",
+    "test/cli-environment.spec.ts": "a06e594a6d037468f4493763856231c0598cbd37209c30543b1aa98dcc26223c",
+    "test/math-extrema.spec.ts": "a65244b7ad07518ef34740a7d26eeba1fea6af5cc6a775cb33f43bb276bb11ae",
+    "test/test262.spec.ts": "295a94119cbf7bc5135b194a90677855148325e22ae5687560949a3a0963ded4"
+  },
+  "after": {
+    "src/array/indexOf.ts": "56dee6db5f00575a0f1d8cbda019bbb8887e53fa89513e9c7a19434e10c9e7b7",
+    "src/conversion/classifiedNumber.ts": "178db0a034a0c6e54df8875106b9c82cbaf066a6abce8df8f4681a625796ab90",
+    "src/math/Math.ts": "efc1a844fb08b093e046dae54d8cd8f03c519b152ba3c315db1dd4de59586b6e",
+    "src/math/extrema.ts": "298cb3f616468bc73e510a48df8f8334d149831db3876e405099ea48be7ea8db",
+    "test/cli-environment.spec.ts": "a06e594a6d037468f4493763856231c0598cbd37209c30543b1aa98dcc26223c",
+    "test/math-extrema.spec.ts": "a65244b7ad07518ef34740a7d26eeba1fea6af5cc6a775cb33f43bb276bb11ae",
+    "test/test262.spec.ts": "295a94119cbf7bc5135b194a90677855148325e22ae5687560949a3a0963ded4"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "version": "v24.21.0",
+  "commands": [
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/{array-indexof-review,array-indexof,cli-math,loop-min,math-extrema,math-floor,math-round-review,math-round,min,cli-environment,test262}.spec.ts",
+      "exit": 0,
+      "sha256": "2ee97362889a831d69a5d694edb01127361d1e2f67ef60a6abb0e123520b91be",
+      "summary": [
+        "PASS test/loop-min.spec.ts (19.566s)",
+        "PASS test/min.spec.ts (8.076s)",
+        "PASS test/test262.spec.ts (8.819s)",
+        "PASS test/math-round.spec.ts",
+        "PASS test/cli-environment.spec.ts (24.835s)",
+        "PASS test/math-round-review.spec.ts",
+        "PASS test/cli-math.spec.ts",
+        "PASS test/array-indexof.spec.ts",
+        "PASS test/math-floor.spec.ts",
+        "PASS test/math-extrema.spec.ts",
+        "PASS test/array-indexof-review.spec.ts",
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       46 skipped, 1671 passed, 1717 total",
+        "Time:        72.298s"
+      ]
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check 303a7b6",
+      "exit": 0
+    }
+  ],
+  "review": [
+    "Independent Codex review. No blocker found in the seven frozen files.",
+    "All 16 complete Math/min and Math/max files match installed sources and locked Test262 ZIP byte for byte and match raw candidate SHA256. Ten passing files activated, twenty variants. Six metadata cases remain blocked by propertyHelper.js.",
+    "Checked left-to-right ToNumber, abrupt completions, late mutation after NaN or absorbing infinity, strict comparisons for winner identity to avoid conflating zero signs, and order or finite knowledge conditional on non-NaN evidence. Open NaN and ties conservatively retain uncertainty. Branch accounting limits symbolic pair expansion to 128, not arbitrary conversion costs.",
+    "Compared extracted Array.indexOf conversion to base and checked unchanged classification and boundary labels. Exotic conversions and custom primitive hooks remain explicit stops.",
+    "Focused tests include pinned native Node comparisons, unchanged supports-color with --no-color TERM=dumb FORCE_COLOR 42 or 2, both pipes and both predicates. These are selected inputs only."
+  ]
+}

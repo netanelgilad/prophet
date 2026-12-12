@@ -1,0 +1,71 @@
+{
+  "root": "/Users/netanelgilad/.codex/worktrees/p067-extrema/prophet",
+  "head": "303a7b67436005c0bd78274896ce1c0cbe74a08f",
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "nodeVersion": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "env": "export PROPHET_NODE_BINARY=/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node; export PATH=$(dirname \"$PROPHET_NODE_BINARY\"):$PATH",
+  "files": {
+    "src/array/indexOf.ts": "56dee6db5f00575a0f1d8cbda019bbb8887e53fa89513e9c7a19434e10c9e7b7",
+    "src/conversion/classifiedNumber.ts": "178db0a034a0c6e54df8875106b9c82cbaf066a6abce8df8f4681a625796ab90",
+    "src/math/Math.ts": "efc1a844fb08b093e046dae54d8cd8f03c519b152ba3c315db1dd4de59586b6e",
+    "src/math/extrema.ts": "298cb3f616468bc73e510a48df8f8334d149831db3876e405099ea48be7ea8db",
+    "test/math-extrema.spec.ts": "a65244b7ad07518ef34740a7d26eeba1fea6af5cc6a775cb33f43bb276bb11ae",
+    "test/test262.spec.ts": "295a94119cbf7bc5135b194a90677855148325e22ae5687560949a3a0963ded4"
+  },
+  "results": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-extrema.spec.ts",
+      "log": "/tmp/prophet-p067/red.log",
+      "sha256": "ca465281af96b2b9f2b78ac2cc57ca4647b5cf8e44f42a8c864dfd0156899339",
+      "exit": 1,
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       14 failed, 1 passed, 15 total"
+      ]
+    },
+    "red2": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-extrema.spec.ts",
+      "log": "/tmp/prophet-p067/red2.log",
+      "sha256": "7fca225baa9f7097f05aec5accbc4a4a5fb62e83ef4678f9b886f998a91e58a6",
+      "exit": 1,
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       2 failed, 16 passed, 18 total"
+      ]
+    },
+    "green3": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-extrema.spec.ts",
+      "log": "/tmp/prophet-p067/green3.log",
+      "sha256": "8eb36aa5e3cf6ce87a8428623ae44dff4c578e8798355c221973e8c58e945b33",
+      "exit": 0,
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       18 passed, 18 total"
+      ]
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-extrema.spec.ts test/math-round.spec.ts test/math-round-review.spec.ts test/math-floor.spec.ts test/array-indexof.spec.ts test/array-indexof-review.spec.ts test/min.spec.ts test/loop-min.spec.ts test/cli-math.spec.ts test/test262.spec.ts",
+      "log": "/tmp/prophet-p067/target.log",
+      "sha256": "b0ceb7e485b1a826463c1c0a6147bfc40425397dbd2f8d04cff76deec4f67530",
+      "exit": 0,
+      "summary": [
+        "Test Suites: 10 passed, 10 total",
+        "Tests:       46 skipped, 1647 passed, 1693 total"
+      ]
+    },
+    "typecheck": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "log": "/tmp/prophet-p067/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "summary": []
+    }
+  },
+  "evidence": {
+    "red-candidates.json": "c2590724e4b8764fbfe1ad45a02a6f2d177686cdbb4f717a7f01622d3b2363d1",
+    "candidates.json": "67758c3f854d7cde54aab859ac747032c78dddbb0c34e7fbebc54b86cdc54101",
+    "survey-spec.ts.txt": "3c2f58f819880c3f8791934565176275aea900e54f679032d54a2172f2b2f1fc"
+  },
+  "notes": "red before source implementation on ad494d0 (14 local tests failed + temporary survey pass recording 20 failing variants and 6 unsupported metadata). red2 on 303a7b6 before infinity and budget controls. green3 temporary candidate survey on 303a7b6, source archived in survey-spec.ts.txt. target and typecheck on 303a7b6 with final tests and active Test262 manifest replacing temporary survey."
+}

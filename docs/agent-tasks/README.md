@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P067 numeric extrema
+
+[Task](P067-extrema/task.md), [review](P067-extrema/review.md) and
+[validation](P067-extrema/evidence.json). Root tested the package, Codex
+p067_extrema implemented shared numeric behavior, and Codex p067_review
+independently verified the frozen changes.
+
 ## P066 conditional property presence
 
 [Task](P066-property-presence/task.md), [review](P066-property-presence/review.md)
@@ -13,6 +20,8 @@ property presence. Root added pipes, OS identity, package controls and the
 method correction found by Codex p066_review. Evidence retained here.
 
 ## P065 launch arguments and first matches
+
+[Published at ad494d0](P065-array-indexof/publication.json).
 
 [Task](P065-array-indexof/task.md) and [review](P065-array-indexof/review.md).
 Root and Codex p065_indexof implemented CLI launch state and array search.

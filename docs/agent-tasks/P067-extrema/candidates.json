@@ -1,0 +1,158 @@
+[
+  {
+    "file": "built-ins/Math/min/15.8.2.12-1.js",
+    "sha256": "47c6193d5b448660999aae941f808afa48214dcb8dc280cb59ec51db0b768165",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/15.8.2.12-1.js",
+    "sha256": "47c6193d5b448660999aae941f808afa48214dcb8dc280cb59ec51db0b768165",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A1.js",
+    "sha256": "3c39459837033b31367b3a96434f3b3ef70c252ad4b4f93c26cf4258dc148495",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A1.js",
+    "sha256": "3c39459837033b31367b3a96434f3b3ef70c252ad4b4f93c26cf4258dc148495",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A2.js",
+    "sha256": "2417a599759865a20a0a653a6fbc94fc7deed38bbd5e19ce1616dd87dda51603",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A2.js",
+    "sha256": "2417a599759865a20a0a653a6fbc94fc7deed38bbd5e19ce1616dd87dda51603",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A4.js",
+    "sha256": "c3fac266ee95e8af157f20dd525e6f153551181d4ba8153ea9c1e126c4d6fb71",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/S15.8.2.12_A4.js",
+    "sha256": "c3fac266ee95e8af157f20dd525e6f153551181d4ba8153ea9c1e126c4d6fb71",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/length.js",
+    "sha256": "6b0b2d8eb627d5a9d66bb11ad3b6c1a683e8cc813974ff653682857f5efb378c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/min/name.js",
+    "sha256": "eaee725cb0f0b55ed627523afb89f5c94860420783cbb10e3c4a89f50d79cd54",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/min/prop-desc.js",
+    "sha256": "32ef0ea606b85b7ddceb714fdb6e8fc3b4706854fa6e57e1d2691323e5dca1d9",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/min/zeros.js",
+    "sha256": "526f3843b92b9049b0b4041a5dfddff5d2a1296876d1d2de99e3b1510cc1b5d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/min/zeros.js",
+    "sha256": "526f3843b92b9049b0b4041a5dfddff5d2a1296876d1d2de99e3b1510cc1b5d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/15.8.2.11-1.js",
+    "sha256": "ff3a468c54a4fe7d2b35e8878b956c2c7c662e57e2bd91e70f8ccc97a795cacb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/15.8.2.11-1.js",
+    "sha256": "ff3a468c54a4fe7d2b35e8878b956c2c7c662e57e2bd91e70f8ccc97a795cacb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A1.js",
+    "sha256": "29566af14e3079c6633415bcf435fff613f3a040c944a156929a8766bf30901f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A1.js",
+    "sha256": "29566af14e3079c6633415bcf435fff613f3a040c944a156929a8766bf30901f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A2.js",
+    "sha256": "1a0c09bcdf80bf3e616455c11acbee34a0622cbe9a71a4ff6a6c9639c07127c3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A2.js",
+    "sha256": "1a0c09bcdf80bf3e616455c11acbee34a0622cbe9a71a4ff6a6c9639c07127c3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A4.js",
+    "sha256": "98f270adcf08a30541fe3f0ebd0335a01e1d28f1e8ba2d319fbf53fe3617c580",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/S15.8.2.11_A4.js",
+    "sha256": "98f270adcf08a30541fe3f0ebd0335a01e1d28f1e8ba2d319fbf53fe3617c580",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/length.js",
+    "sha256": "7857fc5505d93b714230ca990df43d90391b02fc71ef5e8dcca095d22f5e1ba0",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/max/name.js",
+    "sha256": "01375636e1dcb182d4c69917f75e01fe9c156a7698bb450577c2c8f9a3ea1aff",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/max/prop-desc.js",
+    "sha256": "3ca54b28292ea0dcadb0fd3d5971f8975b6c6e27b9750eb7f27e367edb4ffd9b",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Math/max/zeros.js",
+    "sha256": "08cc922c336d8949096bb6e1671db101c7033e74094e75ee3cfeca89c439b39a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Math/max/zeros.js",
+    "sha256": "08cc922c336d8949096bb6e1671db101c7033e74094e75ee3cfeca89c439b39a",
+    "variant": "strict",
+    "error": ""
+  }
+]

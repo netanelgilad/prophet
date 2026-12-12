@@ -929,3 +929,9 @@ stream identity and flag precedence. Keep undeclared host facts visible.
 [Unchanged supports-color](supports-color-target.md) initializes both stream
 levels from the same symbolic override. An undeclared key stops the importing
 branch. Follow with numeric overrides and broader terminal facts.
+
+### P067 numeric extrema
+
+[Numeric override](supports-color-target.md#numeric-override) joins two
+levels in one graph. The shared numeric model also proves conditional
+extrema bounds when values exclude NaN.

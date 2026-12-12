@@ -1,0 +1,116 @@
+{
+  "implementation": "c7d61734ca5be40dc17ecbae10ebd457a219b48b",
+  "base": "e89dcf5ebe9b38c213e71f4137ede389cba01797",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/array/indexOf.ts": "56dee6db5f00575a0f1d8cbda019bbb8887e53fa89513e9c7a19434e10c9e7b7",
+    "src/conversion/classifiedNumber.ts": "178db0a034a0c6e54df8875106b9c82cbaf066a6abce8df8f4681a625796ab90",
+    "src/math/Math.ts": "efc1a844fb08b093e046dae54d8cd8f03c519b152ba3c315db1dd4de59586b6e",
+    "src/math/extrema.ts": "298cb3f616468bc73e510a48df8f8334d149831db3876e405099ea48be7ea8db",
+    "test/cli-environment.spec.ts": "a06e594a6d037468f4493763856231c0598cbd37209c30543b1aa98dcc26223c",
+    "test/math-extrema.spec.ts": "a65244b7ad07518ef34740a7d26eeba1fea6af5cc6a775cb33f43bb276bb11ae",
+    "test/test262.spec.ts": "295a94119cbf7bc5135b194a90677855148325e22ae5687560949a3a0963ded4"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "exitCode": 129,
+      "passedBeforeInterruption": 140
+    },
+    {
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "outcome": "Failed at pinned native normalization call (ETIMEDOUT)"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 997,
+      "sha256": "64d0acf642ef0aa6f34d992a13b9439d72ae4a86ba14ec84d6a43a54c99a7b96",
+      "log": "/tmp/prophet-p067/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "3e0f2bbafa20586ba6829d58e54f39ee749ffbc9b418e709c07a23673a51d24b",
+      "log": "/tmp/prophet-p067/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "a097bb3cc50a4c8fb49c977a7972b1b102445218030818343312e72e4d8ceeb8",
+      "log": "/tmp/prophet-p067/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 3631,
+      "sha256": "84d5974fc44c4f2c787e46b544769b466380a02858202ba479f3b25927492a91",
+      "log": "/tmp/prophet-p067/audit-boundaries.log"
+    }
+  ],
+  "integration": "Validate together with P068 and P069 after repair of Unicode oracle transport. This intermediate revision is not separately published."
+}

@@ -2641,3 +2641,17 @@ PROCESS-001/HOST-002/REPORT-001 retain [pipe assumptions](node-process.md#declar
 opaque os APIs, terminal detection and write outcomes. TEST-001/004 retain
 [all historical skips](agent-tasks/P066-property-presence/test262-inventory.json)
 and the remaining candidate failures. No gap closes.
+
+## P067 reconciliation — numeric extrema
+
+LIB-001/002, LANG-006 and SYM-001 retain unclassified numeric conversions,
+custom primitive hooks, exotic objects, method descriptors and unsupported
+metadata access or mutation. Array.indexOf shares the classified converter.
+Math.min and Math.max cap expanded symbolic pairs at 128 per call. Concrete
+reductions are uncharged. The bound does not cover arbitrary conversion
+effects. Possible NaN precludes order facts. Tied operands can differ in
+zero sign. No general range or symbolic parseInt theorem follows.
+
+TEST-001/002 retain six propertyHelper.js exclusions in the [survey](agent-tasks/P067-extrema/candidates.json).
+All 46 [historical skips](agent-tasks/P067-extrema/test262-inventory.json)
+are unchanged. No gap closes.

@@ -9,6 +9,8 @@ not add fields to Prophet's runtime output.
 
 - [Presence, absence and incomplete hosts](presence.md)
 
+- [Numeric extrema and NaN](extrema.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

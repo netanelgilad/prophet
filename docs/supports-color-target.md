@@ -36,6 +36,14 @@ answer is uncertain and that each projection agrees with native Node. The
 entry maps disabled support to zero. The native controls run with captured
 streams. The VM has no OS inspection, stream write, process spawning or
 terminal detection fallback. Declared pipe identities and isTTY absence
-do not establish successful writes. Unknown OS APIs stop. Numeric overrides,
+do not establish successful writes. Unknown OS APIs stop. Other numeric inputs,
 platform detection, terminal capability databases and broader inputs are
 separate targets.
+
+## Numeric override
+
+With --no-color, TERM set to dumb and FORCE_COLOR selected by a symbolic
+Boolean, both streams report level 3 for "42" and level 2 for "2". Native
+Node checks both projections. Before projection neither tested level is
+certain. This exercises the package's parseInt and Math.min call. The two
+strings do not establish general symbolic parsing.
