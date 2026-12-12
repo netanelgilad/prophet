@@ -12,14 +12,17 @@ import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ExecutionBudgetError, UnsupportedAnalysisError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
 import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
-import { readMember } from "../ASTResolvers";
-import { matches, orderedMatcher } from "../regexp/matcher";
+import { invoke, readMember } from "../ASTResolvers";
+import { matches, orderedCaptureMatcher } from "../regexp/matcher";
 
 
-// GetSubstitution for a capture-free search value: without capture groups, $n and
+// GetSubstitution for string searches and numbered captures. Without groups, $n and
 // $<name> are literal text; $$ escapes a dollar, $& is the matched string,
 // $` the preceding text and $' the following text.
-function substituteStringPattern(replacement: string, text: string, position: number, matched: string): string {
+type Captures = ReadonlyArray<string | undefined>;
+type Span = [number, number, Captures];
+
+function substituteStringPattern(replacement: string, text: string, position: number, matched: string, captures: Captures = []): string {
   let result = "";
   const append = (piece: string) => {
     if (result.length + piece.length > 65536) throw new ExecutionBudgetError("String.replace result exceeds 65536 UTF-16 units");
@@ -33,6 +36,19 @@ function substituteStringPattern(replacement: string, text: string, position: nu
     if (next === "&") { append(matched); index++; continue; }
     if (next === "\u0060") { append(text.slice(0, position)); index++; continue; }
     if (next === "'") { append(text.slice(position + matched.length)); index++; continue; }
+    // GetSubstitution prefers a valid pair of digits and falls back
+    // to a single group. $0 alone is literal, while $01 may select 1.
+    if (next >= "0" && next <= "9") {
+      const extra = replacement[index + 2];
+      const pair = extra >= "0" && extra <= "9" ? Number(next + extra) : 0;
+      const usePair = pair > 0 && pair <= captures.length;
+      const group = usePair ? pair : Number(next);
+      if (group > 0 && group <= captures.length) {
+        append(captures[group - 1] || "");
+        index += usePair ? 2 : 1;
+        continue;
+      }
+    }
     append(char);
   }
   return result;
@@ -72,7 +88,7 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
             // Bounded string slice: a concrete string search value replaces the
             // first literal occurrence, with the bounded GetSubstitution forms
             // ($$, $&, $`, $'); $n/$< stay literal without capture groups.
-            // Literal search excludes function replacements and non-string conversions.
+            // Literal searches accept a string or a callback with no capture arguments.
             if (isESString(search) && typeof search.value === "string") {
               const searchString = search.value;
               if (text.length > 65536 || searchString.length > 65536) throw new ExecutionBudgetError("String.replace operand exceeds 65536 UTF-16 units");
@@ -86,7 +102,8 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
                   return [ESString(text.slice(0, position) + substitution + text.slice(position + searchString.length)), afterReplacement];
                 }
                 if (replacement && (replacement as { type?: string }).type === "function") {
-                  throw new UnsupportedAnalysisError("String.replace function replacements are not yet supported");
+                  const start = text.indexOf(searchString);
+                  return runReplacer(replacement, text, start < 0 ? [] : [[start, start + searchString.length, []]], afterReplacement);
                 }
                 throw new UnsupportedAnalysisError("String.replace non-string replacement values are not yet supported");
               });
@@ -116,7 +133,7 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
 // Get flags and exec only after replacement conversion. The intrinsic layout
 // is the proof that neither read invokes guest code during the match loop.
 function replaceRegExp(search: TESRegExp, text: string, replacement: Any, context: TExecutionContext): BranchResult {
-  function finish(converted: Any | undefined, current: TExecutionContext): BranchResult {
+  function finish(converted: Any | undefined, current: TExecutionContext, callback?: Any): BranchResult {
     const prototype = search.prototype as WithProperties;
     if (!hasIntrinsicRegExpPrototype(search) || search.propertyAccess || prototype.propertyAccess ||
         search.unmodeledPropertyReads || prototype.unmodeledPropertyReads || search.unmodeledPrototype ||
@@ -140,13 +157,14 @@ function replaceRegExp(search: TESRegExp, text: string, replacement: Any, contex
           // Preserve the existing no-match proof even for capturing groups.
           // Only the ordered matcher can supply observable match boundaries.
           if (!matches(source, text, ignoreCase)) return [ESString(text), afterIndex];
-          const match = orderedMatcher(source, text, ignoreCase);
-          const spans: [number, number][] = [];
+          const match = orderedCaptureMatcher(source, text, ignoreCase);
+          const spans: Span[] = [];
           let state = afterIndex;
           for (let position = 0; position <= text.length;) {
-            const end = withAnalysisFailureContext(state, () => match(position));
-            if (end === undefined) { position++; continue; }
-            spans.push([position, end]);
+            const found = withAnalysisFailureContext(state, () => match(position));
+            if (found === undefined) { position++; continue; }
+            const { end, captures } = found;
+            spans.push([position, end, captures]);
             if (!global) break;
             // AdvanceStringIndex moves one UTF-16 unit after an empty match.
             position = end === position ? end + 1 : end;
@@ -156,8 +174,8 @@ function replaceRegExp(search: TESRegExp, text: string, replacement: Any, contex
           // or callbacks run. Non-global, non-sticky exec never writes it.
           if (global) state = writeProperty(search, "lastIndex", ESNumber(0), state);
           return withAnalysisFailureContext(state, () => {
-            if (!converted) throw new UnsupportedAnalysisError("String.replace matched functions are not yet supported");
-            if (!isESString(converted) || typeof converted.value !== "string") {
+            if (callback) return runReplacer(callback, text, spans, state);
+            if (!converted || !isESString(converted) || typeof converted.value !== "string") {
               throw new UnsupportedAnalysisError("String.replace open replacement text is not yet supported");
             }
             return [ESString(substituteMatches(converted.value, text, spans)), state] as BranchResult;
@@ -166,35 +184,69 @@ function replaceRegExp(search: TESRegExp, text: string, replacement: Any, contex
       }));
   }
   return withValue(replacement, context, (value, branch) => {
-    if ((value as {function?: unknown}).function) return finish(undefined, branch);
-    const convert = (primitive: Any, ready: TExecutionContext) => {
-      if (!["undefined", "null", "number", "boolean", "string"].includes((primitive as {type:string}).type)) {
-        throw new UnsupportedAnalysisError("String.replace unclassified replacement primitive");
-      }
-      return bindNormal(toString(primitive, ready), (string, after) => withValue(string, after, finish));
-    };
-    if (!isObjectValue(value)) return convert(value, branch);
-    if ((value as {type:string}).type !== "object" || (value as {stringData?:boolean}).stringData) {
-      throw new UnsupportedAnalysisError("String.replace exotic replacement conversion is not yet supported");
-    }
-    return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, "String.replace"), (hook, after) =>
-      withValue(hook, after, (resolved, final) => {
-        if (!isUndefined(resolved) && !isESNull(resolved)) {
-          throw new UnsupportedAnalysisError("String.replace custom replacement conversion is not yet supported");
-        }
-        return ordinaryStringHint(value, final, convert, 0, (object, key, current) =>
-          readMember(object, key, current, { operation: "String.replace" }));
-      }));
+    if ((value as {function?: unknown}).function) return finish(undefined, branch, value);
+    return replacementText(value, branch, finish);
   });
 }
 
-function substituteMatches(replacement: string, text: string, spans: [number, number][]) {
+function replacementText(value: Any, branch: TExecutionContext,
+  finish: (text: Any, after: TExecutionContext) => BranchResult): BranchResult {
+  const convert = (primitive: Any, ready: TExecutionContext) => {
+    if (!["undefined", "null", "number", "boolean", "string"].includes((primitive as {type:string}).type)) {
+      throw new UnsupportedAnalysisError("String.replace unclassified replacement primitive");
+    }
+    return bindNormal(toString(primitive, ready), (string, after) => withValue(string, after, finish));
+  };
+  if (!isObjectValue(value)) return convert(value, branch);
+  if ((value as {type:string}).type !== "object" || (value as {stringData?:boolean}).stringData) {
+    throw new UnsupportedAnalysisError("String.replace exotic replacement conversion is not yet supported");
+  }
+  return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, "String.replace"), (hook, after) =>
+    withValue(hook, after, (resolved, final) => {
+      if (!isUndefined(resolved) && !isESNull(resolved)) {
+        throw new UnsupportedAnalysisError("String.replace custom replacement conversion is not yet supported");
+      }
+      return ordinaryStringHint(value, final, convert, 0, (object, key, current) =>
+        readMember(object, key, current, { operation: "String.replace" }));
+    }));
+}
+
+// RegExp matching completes before the first call. The resulting list
+// is fixed even when guest code mutates lastIndex or throws.
+function runReplacer(callback: Any, text: string, spans: Span[], context: TExecutionContext): BranchResult {
+  const original = ESString(text);
+  let remaining = 128;
+  function step(i: number, offset: number, prefix: string, current: TExecutionContext): BranchResult {
+    if (i === spans.length) {
+      if (prefix.length + text.length - offset > 65536) throw new ExecutionBudgetError("String.replace output budget");
+      return [ESString(prefix + text.slice(offset)), current];
+    }
+    if (i >= 64 || --remaining < 0) throw new ExecutionBudgetError("String.replace callback budget");
+    const [start, end, captures] = spans[i];
+    const args: Any[] = [ESString(text.slice(start, end))];
+    for (const group of captures) args.push(group === undefined ? Undefined : ESString(group));
+    args.push(ESNumber(start), original);
+    return bindNormal(invoke(callback, args, current, Undefined), (result, after) =>
+      withValue(result, after, (selected, branch) => replacementText(selected, branch, (piece, ready) => {
+        if (!isESString(piece) || typeof piece.value !== "string") {
+          throw new UnsupportedAnalysisError("String.replace open callback result");
+        }
+        if (prefix.length + start - offset + piece.value.length > 65536) {
+          throw new ExecutionBudgetError("String.replace output budget");
+        }
+        return step(i + 1, end, prefix + text.slice(offset, start) + piece.value, ready);
+      })));
+  }
+  return step(0, 0, "", context);
+}
+
+function substituteMatches(replacement: string, text: string, spans: Span[]) {
   if (replacement.length > 65536) throw new ExecutionBudgetError("String.replace replacement exceeds 65536 UTF-16 units");
   // Output size alone does not bound work: $& may expand to an empty string.
   if (spans.length * replacement.length > 200000) throw new ExecutionBudgetError("String.replace exceeded substitution scan budget");
   let result = "", previous = 0;
-  for (const [start, end] of spans) {
-    const piece = substituteStringPattern(replacement, text, start, text.slice(start, end));
+  for (const [start, end, captures] of spans) {
+    const piece = substituteStringPattern(replacement, text, start, text.slice(start, end), captures);
     if (result.length + start - previous + piece.length > 65536) {
       throw new ExecutionBudgetError("String.replace result exceeds 65536 UTF-16 units");
     }

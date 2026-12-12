@@ -124,6 +124,11 @@ const activeCorpus = [
   "annexB/built-ins/String/prototype/substr/start-negative.js",
   "annexB/built-ins/String/prototype/substr/surrogate-pairs.js",
   // P082 complete String.prototype.replace cases.
+  "built-ins/String/prototype/replace/15.5.4.11-1.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A12.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+  "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
   "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
   "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
   "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",

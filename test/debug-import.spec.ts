@@ -464,7 +464,7 @@ test("the imported Layer request helper forwards only the thrown branch to next"
   }
 });
 
-test("the original Layer constructor reaches capture-based parameter compilation",()=>{
+test("the original Layer constructor reaches the loop after parameter replacement",()=>{
   installExpressLayer();
   const source=`
     const Layer=require("express/lib/router/layer");
@@ -474,6 +474,19 @@ test("the original Layer constructor reaches capture-based parameter compilation
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/capturing groups/);
+  expect(result.diagnostic).toMatch(/WhileStatement/);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+test("debug reaches uppercase conversion of underscored options with its actual replacement callback",()=>{
+  installDebug();
+  const source=`
+    const debug=require("debug");
+    module.exports=debug.inspectOpts.showHidden===true && debug.inspectOpts.colors===false;
+  `;
+  const env={DEBUG_SHOW_HIDDEN:"enabled",DEBUG_COLORS:"no"};
+  expect(native(source,env)).toBe(true);
+  const result=analyze(source,{envComplete:true,env,stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toMatch(/toUpperCase/);
   expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });

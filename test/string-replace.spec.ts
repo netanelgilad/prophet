@@ -134,10 +134,9 @@ describe("string search values", () => {
     compare(String.raw`"aXbXc".replace("Xb", "[$\u0060|$&|$']")`);
   });
 
-  test("function replacements remain an explicit gap", () => {
-    const { value } = run(String.raw`"abc".replace("b", function () { return "x"; });`);
-    expect(value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
-      message: "String.replace function replacements are not yet supported" });
+  test("literal replacement callbacks receive the full input and use the result verbatim",()=>{
+    compare('"abc".replace("b",function(m,i,s){"use strict";return (this===undefined)+m+i+s+"$&";})');
+    compare('"abc".replace("x",function(){throw "unreached";})');
   });
 
   test("non-string replacement values remain an explicit gap", () => {
@@ -184,24 +183,22 @@ describe("ordered RegExp replacement", () => {
     expect(context.value.scope.uncertain).toMatchObject({value:undefined});
   });
 
-  test("matched callbacks remain stopped while non-matching siblings complete", () => {
-    const {value}=run(`
+  test("a selected match invokes the callback only on its own path",()=>{
+    const {value,context}=run(`
       const r=/a/g;r.lastIndex=2;let called=false;
       const answer=(flag?"a":"b").replace(r,()=>{called=true;return "x";});
+      const proof=flag ? called && answer==="x" : !called && answer==="b";
     `,{flag:ESBoolean()});
-    if (!isForkedCompletion(value)) throw Error("missing fork");
-    expect(value.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
-    expect(value.alternate[1].value.scope.answer).toMatchObject({value:"b"});
-    for(const [,context] of [value.consequent,value.alternate]){
-      expect(context.value.scope.called).toMatchObject({value:false});
-      expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
-    }
+    expect(value).toBe(Undefined);
+    expect(context.value.scope.proof).toMatchObject({value:true});
+    expect(context.value.scope.called).toMatchObject({value:undefined});
+    expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
   });
 
-  test("open replacement text, custom layout and capture results stay explicit", () => {
+  test("open replacement text, custom layout and lookaround stay explicit", () => {
     const custom=createRegExpLiteral("a","g");
     custom.properties.flags=ESString("y");
-    for(const code of ['"a".replace(/(a)/,"$1");','"a".replace(/a/,open);',
+    for(const code of ['"a".replace(/a/,open);',
       '"a".replace(custom,"b");','"a".replace(/(?=a)/,"b");','"é".replace(/a/i,"b");']){
       expect(run(code,{custom,open:ESString()}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
     }
@@ -250,4 +247,54 @@ test("wildcard substitutions produce a pattern usable by the VM", () => {
   expect(value).toBe(Undefined);
   expect(context.value.scope.proof).toMatchObject({value:true});
   expect(context.value.scope.matched).toMatchObject({value:undefined});
+});
+
+describe("regexp captures and callbacks",()=>{
+  for(const expression of [
+    '"aba".replace(/(a)|(b)/g,"<$1:$2:$3:$01:$12:$0:$00:$$>")',
+    '"ab".replace(/(a)(b)/,"$2-$1-$02-$20-$10-$99")',
+    '"abc".replace(/(x)?(a)/g,function(m,x,a,i,s){return x+":"+a+":"+i+":"+s;})',
+    '"ab".replace(/()/g,(_,empty,i)=>i)',
+    '"ab".replace(/(.)/g,function(_,v){return {toString(){return v+v;}};})',
+    '(()=>{const r=/./g; r.lastIndex=3; let s=""; const out="ab".replace(r,(m,i)=>{s+=r.lastIndex;r.lastIndex=7;return i;});return s+"|"+out+"|"+r.lastIndex;})()',
+    '(()=>{let trace="";try{"abc".replace(/./g,(m,i)=>{trace+=i;if(i===1)throw "stop";return m;});}catch(e){trace+=e;}return trace;})()',
+    '(()=>{let s="";return "aa".replace(/a/g,()=>({toString(){s+="x";return s;}}));})()'
+  ]) test(expression,()=>compare(expression));
+
+  test("a symbolic callback result changes the text and preserves shared state",()=>{
+    const {value,context}=run(`
+      let visits=0;
+      const result="aa".replace(/(a)/g,(m,c,i)=>{visits++;return flag?c:i;});
+      const proof=visits===2 && (flag?result==="aa":result==="01");
+      const unknown=result==="aa";
+    `,{flag:ESBoolean()});
+    expect(value).toBe(Undefined);
+    expect(context.value.scope.proof).toMatchObject({value:true});
+    expect(context.value.scope.unknown).toMatchObject({value:undefined});
+  });
+});
+
+test("exhausting callback visits keeps earlier calls and the global reset",()=>{
+  const {value,context}=run('const r=/a/g;let visits=0;text.replace(r,()=>{visits++;return "";});',
+    {text:ESString("a".repeat(65))});
+  expect(value).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(context.value.scope.visits).toMatchObject({value:64});
+  expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
+});
+
+test("callback side effects precede unresolved replacement conversion",()=>{
+  const {value,context}=run('let visited=0;"abc".replace(/./g,()=>{visited++;return open;});',{open:ESString()});
+  expect(value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(context.value.scope.visited).toMatchObject({value:1});
+});
+
+test("a throwing callback preserves a successful sibling and does not visit later matches",()=>{
+  const {value,context}=run(`
+    let visited=0,caught=false,answer="";
+    try { answer="abc".replace(/./g,m=>{visited++;if(flag && m==="b")throw "stop";return m;}); }
+    catch(e){caught=e==="stop";}
+    const proof=flag ? visited===2 && caught && answer==="" : visited===3 && !caught && answer==="abc";
+  `,{flag:ESBoolean()});
+  expect(value).toBe(Undefined);
+  expect(context.value.scope.proof).toMatchObject({value:true});
 });
