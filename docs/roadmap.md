@@ -978,3 +978,9 @@ Next examine environment enumeration in debug.
 [debug and ms](debug-target.md) exercise package-local resolution and
 a conditional import. Keep environment enumeration separate from a
 single known variable read. Validate complete inputs against Node next.
+
+### P075 reduction
+
+[Finite reduction](../test/array-reduce.spec.ts) supplies the next
+operation in debug option handling. Exercise it through the package
+once the launch can specify a complete environment.

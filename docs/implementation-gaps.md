@@ -2757,3 +2757,13 @@ and [46 historical skips](agent-tasks/P074-filter/test262-inventory.json).
 HOST-002/PROCESS-001/REPORT-001 retain opaque tty and util members,
 plain launch assumptions, process.type write limits, incomplete environment
 enumeration and all logging delivery gaps. No stable gap closes.
+
+## P075 reconciliation — reduce
+
+ARRAY-001/LANG-009/SYM-004 retain unresolved lengths and indexed
+lookup, primitive boxing, exotic strings and unclassified callbacks.
+Shared traversal is limited to 4,096 positions, 16 nested unresolved
+positions and 128 prototype objects. TEST-001/004 retain 169
+unselected [reduce files](agent-tasks/P075-reduce/candidates.json)
+and [46 historical skips](agent-tasks/P075-reduce/test262-inventory.json).
+The native listen oracle discrepancy remains unexplained. No gap closes.

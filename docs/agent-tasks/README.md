@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P075 reduction
+
+[Task](P075-reduce/task.md), [review](P075-reduce/review.md) and
+[validation](P075-reduce/evidence.json). Codex p075_reduce implemented
+the operation. Root merged it and Codex p075_review verified the result.
+
 ## P074 filter and debug
 
 [Task](P074-filter/task.md), [review](P074-filter/review.md) and
@@ -12,6 +18,8 @@ has run. Review depth changes require a recorded decision, not a growing test co
 implemented the change. Codex p074_review independently verified it.
 
 ## P073 conditional presence and two releases
+
+[Published at 54d8db5](P073-presence/publication.json).
 
 [Task](P073-presence/task.md), [review](P073-presence/review.md) and
 [validation](P073-presence/evidence.json). Codex p073_presence and root

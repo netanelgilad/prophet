@@ -1,0 +1,3014 @@
+[
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-1.js",
+    "sha256": "60f24b6af7d71f655e76fc896a454e27c72399aea8c337b50b6df6e517e4a503",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-1.js",
+    "sha256": "60f24b6af7d71f655e76fc896a454e27c72399aea8c337b50b6df6e517e4a503",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-10.js",
+    "sha256": "786518ee12f5b4d0dc3694417ba71727ac39dc523f28504d608642d996a3300a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-10.js",
+    "sha256": "786518ee12f5b4d0dc3694417ba71727ac39dc523f28504d608642d996a3300a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-11.js",
+    "sha256": "8959a139cd66c853ae15048d90456b92594579b9e6bbbca33d61b3b4fcb184c0",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-11.js",
+    "sha256": "8959a139cd66c853ae15048d90456b92594579b9e6bbbca33d61b3b4fcb184c0",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-12.js",
+    "sha256": "4781d36f16f7410eee890287107cda85a5028e1c3c1735686a8703dda05d754e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-12.js",
+    "sha256": "4781d36f16f7410eee890287107cda85a5028e1c3c1735686a8703dda05d754e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-13.js",
+    "sha256": "7327e0f1d527f46297cd156cb711fd58156d7a29a79eecf6f4edca7d468b5057",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-13.js",
+    "sha256": "7327e0f1d527f46297cd156cb711fd58156d7a29a79eecf6f4edca7d468b5057",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-14.js",
+    "sha256": "b67a7c5c8e7c082e9cdddc09ac1eff753007d8c5939461ad2ef2f59b0c003a36",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-14.js",
+    "sha256": "b67a7c5c8e7c082e9cdddc09ac1eff753007d8c5939461ad2ef2f59b0c003a36",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-15.js",
+    "sha256": "b8019a743e0be9754c8358f559ff6694a3dea4d06d1f2309198f9bf160c65f6a",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-15.js",
+    "sha256": "b8019a743e0be9754c8358f559ff6694a3dea4d06d1f2309198f9bf160c65f6a",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-2.js",
+    "sha256": "86549868bafd1766538005903c365bc2453981e293e4115fdb9c2f3014150dbc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-2.js",
+    "sha256": "86549868bafd1766538005903c365bc2453981e293e4115fdb9c2f3014150dbc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-3.js",
+    "sha256": "cb5b303895a1de83d31227a76f2c32426a2386dcdc5c21c6244e8ff6ba770f84",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property '0': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-3.js",
+    "sha256": "cb5b303895a1de83d31227a76f2c32426a2386dcdc5c21c6244e8ff6ba770f84",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property '0': Boolean prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-4.js",
+    "sha256": "10d9b30081f626d275e96e1c0e3df9a2f27a9aa9473361156071cf06761a4258",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-4.js",
+    "sha256": "10d9b30081f626d275e96e1c0e3df9a2f27a9aa9473361156071cf06761a4258",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-5.js",
+    "sha256": "c9cd43de4ed22226a76bc414e661ea9c9c5f5da7402ad999e72686fd08fd2a01",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property '0': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-5.js",
+    "sha256": "c9cd43de4ed22226a76bc414e661ea9c9c5f5da7402ad999e72686fd08fd2a01",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property '0': Number prototype API"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-6.js",
+    "sha256": "5338b2a6e03d837d073f8a61284e970ef47d34a3086a333ccd85790c0f512143",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-6.js",
+    "sha256": "5338b2a6e03d837d073f8a61284e970ef47d34a3086a333ccd85790c0f512143",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-7.js",
+    "sha256": "4609b47346d7729ed6829e927ea3e93baa87248a59eaba154614fee50acf0ad7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-7.js",
+    "sha256": "4609b47346d7729ed6829e927ea3e93baa87248a59eaba154614fee50acf0ad7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-8.js",
+    "sha256": "0e17cc55d556cc100fd7929a7d7cc3636471689a46e30a17c65e738b554e1260",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-8.js",
+    "sha256": "0e17cc55d556cc100fd7929a7d7cc3636471689a46e30a17c65e738b554e1260",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-9.js",
+    "sha256": "296b3d355581c946ada1719c4ca97d8e223d82343033eb9ec1d12bdf8aeca082",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-1-9.js",
+    "sha256": "296b3d355581c946ada1719c4ca97d8e223d82343033eb9ec1d12bdf8aeca082",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-1.js",
+    "sha256": "22add3c6a0cad91cd0caeb970bd254917da6c2aff9aedaac9d7a1fbeaba656df",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-1.js",
+    "sha256": "22add3c6a0cad91cd0caeb970bd254917da6c2aff9aedaac9d7a1fbeaba656df",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-2.js",
+    "sha256": "fc71a898a7768ad78872351408551f753c165722dd151a12be8458aa09d05e8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-2.js",
+    "sha256": "fc71a898a7768ad78872351408551f753c165722dd151a12be8458aa09d05e8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-3.js",
+    "sha256": "55e5e858f304e1b0c41d083a4fb62dfd03a2f6433508e9c460f6a0e1cc09adf1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-3.js",
+    "sha256": "55e5e858f304e1b0c41d083a4fb62dfd03a2f6433508e9c460f6a0e1cc09adf1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-4.js",
+    "sha256": "4181eef2f7bd906b64365d25a112f29bde0b7660e75858eac3c209ed861627f8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-4.js",
+    "sha256": "4181eef2f7bd906b64365d25a112f29bde0b7660e75858eac3c209ed861627f8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-5.js",
+    "sha256": "3611d6ace3b5d08e7da8593325d84f8dcbca9ed8c605d1ef83a4eea8e2433752",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-5.js",
+    "sha256": "3611d6ace3b5d08e7da8593325d84f8dcbca9ed8c605d1ef83a4eea8e2433752",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-6.js",
+    "sha256": "b0a3e862bc0e5befcf4bc0b14440f95118e534e68d69b98ec499fa2adbf78d53",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-6.js",
+    "sha256": "b0a3e862bc0e5befcf4bc0b14440f95118e534e68d69b98ec499fa2adbf78d53",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-7.js",
+    "sha256": "102779e0dfd67951e928f9ea338be9f5fc022ab48319a3f6841f372050cb894b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-7.js",
+    "sha256": "102779e0dfd67951e928f9ea338be9f5fc022ab48319a3f6841f372050cb894b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-8.js",
+    "sha256": "c129e9ed7a0d9dd7c175a8b9d4ed166b3030c0ba33adae3d4523f9f8fe65a373",
+    "variant": "sloppy",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-10-8.js",
+    "sha256": "c129e9ed7a0d9dd7c175a8b9d4ed166b3030c0ba33adae3d4523f9f8fe65a373",
+    "variant": "strict",
+    "error": "Error: Computed property access requires a concrete number or string"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-1.js",
+    "sha256": "95454c879c8b50b75c1bbec112695a72337e50a8971cdc42d02d6ccd2d4c1cb5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-1.js",
+    "sha256": "95454c879c8b50b75c1bbec112695a72337e50a8971cdc42d02d6ccd2d4c1cb5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-10.js",
+    "sha256": "ae2ba28d3d4516fc3e260ecd29916957152af943dc8b696f222e6305ed7a1eaf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-10.js",
+    "sha256": "ae2ba28d3d4516fc3e260ecd29916957152af943dc8b696f222e6305ed7a1eaf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-11.js",
+    "sha256": "159b4275eb0a96bc0c4d3cca0d22097fa3f6735c0d961db766cdf46646ba01ea",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-11.js",
+    "sha256": "159b4275eb0a96bc0c4d3cca0d22097fa3f6735c0d961db766cdf46646ba01ea",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-12.js",
+    "sha256": "6a6b762939ccff2792876c055ba98f9aeb5d468f5eb034ef691fae533657c03c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-12.js",
+    "sha256": "6a6b762939ccff2792876c055ba98f9aeb5d468f5eb034ef691fae533657c03c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-13.js",
+    "sha256": "0847c107f3816c2808e19ab999c3b5576454526a41dcff993754adc24907d649",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-13.js",
+    "sha256": "0847c107f3816c2808e19ab999c3b5576454526a41dcff993754adc24907d649",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-14.js",
+    "sha256": "37f166d69969c79e0b771b9666b0d2ef07dcfd1e7daf93e25dbeba73daedda44",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-14.js",
+    "sha256": "37f166d69969c79e0b771b9666b0d2ef07dcfd1e7daf93e25dbeba73daedda44",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-17.js",
+    "sha256": "b162e29346c3543c455e89aad8636c5e8ef4a3b346fa3b8f0bf896d109d32bf0",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-17.js",
+    "sha256": "b162e29346c3543c455e89aad8636c5e8ef4a3b346fa3b8f0bf896d109d32bf0",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-18.js",
+    "sha256": "896a19745a66db2a70588c9ca50fa18a6741ab8ea0e73a139a890e377d85d934",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-18.js",
+    "sha256": "896a19745a66db2a70588c9ca50fa18a6741ab8ea0e73a139a890e377d85d934",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-19.js",
+    "sha256": "4f54a2cbad56f2ce375c625e567a1c3006c9a157f6e7750bdeb7471f0d393dce",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-19.js",
+    "sha256": "4f54a2cbad56f2ce375c625e567a1c3006c9a157f6e7750bdeb7471f0d393dce",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-2.js",
+    "sha256": "e5679c494666ee59e64a1cb99bbf3ae8c6ca53355a9f5cdfe0278852c0ded834",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-2.js",
+    "sha256": "e5679c494666ee59e64a1cb99bbf3ae8c6ca53355a9f5cdfe0278852c0ded834",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-3.js",
+    "sha256": "df49af26f512591532353d874019425b797c61e8c116244933aca8e047311d7e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-3.js",
+    "sha256": "df49af26f512591532353d874019425b797c61e8c116244933aca8e047311d7e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-4.js",
+    "sha256": "b98d611886fd7c16800450d1f8602bbb2c810f9cacd8a97e70cce5f5e0e5aaea",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-4.js",
+    "sha256": "b98d611886fd7c16800450d1f8602bbb2c810f9cacd8a97e70cce5f5e0e5aaea",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-5.js",
+    "sha256": "b0231c1eea7283bc420b7c7416beffbe4427b641ee564d2754d43fba380f8f33",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-5.js",
+    "sha256": "b0231c1eea7283bc420b7c7416beffbe4427b641ee564d2754d43fba380f8f33",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-6.js",
+    "sha256": "bc586f4801bda50155ce0ff27f938789e9f89e3f413cb74b1cc52c66593ab111",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-6.js",
+    "sha256": "bc586f4801bda50155ce0ff27f938789e9f89e3f413cb74b1cc52c66593ab111",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-7.js",
+    "sha256": "0e9c895fe05c96339caeadb917b581a9ecac3f2f8251c48ba4d203da91c6590f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-7.js",
+    "sha256": "0e9c895fe05c96339caeadb917b581a9ecac3f2f8251c48ba4d203da91c6590f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-8.js",
+    "sha256": "2474c7218a62a78ddb690445a78ba40af853cfce319c4f863c13f7e7107c40c5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-8.js",
+    "sha256": "2474c7218a62a78ddb690445a78ba40af853cfce319c4f863c13f7e7107c40c5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-9.js",
+    "sha256": "67922b0c3d0e800ff8de251ffed8a2cee3b6024d5588486f9623f99023ab0755",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-2-9.js",
+    "sha256": "67922b0c3d0e800ff8de251ffed8a2cee3b6024d5588486f9623f99023ab0755",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-1.js",
+    "sha256": "dc28948e09e2e4f0a8beed07e1c78ee90c43f340344be8cc5ddf60ebde028e3f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-1.js",
+    "sha256": "dc28948e09e2e4f0a8beed07e1c78ee90c43f340344be8cc5ddf60ebde028e3f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-10.js",
+    "sha256": "13c5e8d0c69f000181daf764fef04e175334d6d6a3eda50a7da07702a503bc9b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-10.js",
+    "sha256": "13c5e8d0c69f000181daf764fef04e175334d6d6a3eda50a7da07702a503bc9b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-11.js",
+    "sha256": "15fd4b604411e9b139206038812538b21568f35cb5419f232bb1a22fc54a459d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-11.js",
+    "sha256": "15fd4b604411e9b139206038812538b21568f35cb5419f232bb1a22fc54a459d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-12.js",
+    "sha256": "5c29dad1c9b27e9348d0548f51e4bd56ca531665c7c494c9af88c286f66c9296",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-12.js",
+    "sha256": "5c29dad1c9b27e9348d0548f51e4bd56ca531665c7c494c9af88c286f66c9296",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-13.js",
+    "sha256": "f9d0a5bb04a5f3c857964eb3eee99dfd825ec8ce575eb16f6b61af8b7710a5ea",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-13.js",
+    "sha256": "f9d0a5bb04a5f3c857964eb3eee99dfd825ec8ce575eb16f6b61af8b7710a5ea",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-14.js",
+    "sha256": "050b0cb1b3c864cf4a8a504854519358311bed28e0247498f222a9bfc4ec6751",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-14.js",
+    "sha256": "050b0cb1b3c864cf4a8a504854519358311bed28e0247498f222a9bfc4ec6751",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-15.js",
+    "sha256": "9eebeacfa6d9370c297ecb5c9224019689f56ad15fdb6aa0713bf25953070d01",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-15.js",
+    "sha256": "9eebeacfa6d9370c297ecb5c9224019689f56ad15fdb6aa0713bf25953070d01",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-16.js",
+    "sha256": "04f19ed8a2b209436f6b3c48ee8a2a3299fce91fd4cb354c827771806fe1d8e4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-16.js",
+    "sha256": "04f19ed8a2b209436f6b3c48ee8a2a3299fce91fd4cb354c827771806fe1d8e4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-17.js",
+    "sha256": "ade21546b3bf726746c4c6a647062d22557cb4d6beb58bf374731ea1a42e767e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-17.js",
+    "sha256": "ade21546b3bf726746c4c6a647062d22557cb4d6beb58bf374731ea1a42e767e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-18.js",
+    "sha256": "36d1e4a6e2237921c9ee9d3014688b13ec2ab2c09dcc9e70806159f0490d07c2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-18.js",
+    "sha256": "36d1e4a6e2237921c9ee9d3014688b13ec2ab2c09dcc9e70806159f0490d07c2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-19.js",
+    "sha256": "1d90f1ed819a9451252a12ec20f885dae4730e8093f31637631d15d10915e026",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-19.js",
+    "sha256": "1d90f1ed819a9451252a12ec20f885dae4730e8093f31637631d15d10915e026",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-2.js",
+    "sha256": "a9aaac328c9d2128b583b7e58b1359ae49ed33cd34157526d39d5c2351e3a5e8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-2.js",
+    "sha256": "a9aaac328c9d2128b583b7e58b1359ae49ed33cd34157526d39d5c2351e3a5e8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-20.js",
+    "sha256": "9a2fbc87b0f1f22e6411b081d61d5ddf967f9697323a4ba79e1a1055a9457a2f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-20.js",
+    "sha256": "9a2fbc87b0f1f22e6411b081d61d5ddf967f9697323a4ba79e1a1055a9457a2f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-21.js",
+    "sha256": "af3b7cfcf649f8c40b175c4b3503441b7eaabd61ff862114a48416d5351152c4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-21.js",
+    "sha256": "af3b7cfcf649f8c40b175c4b3503441b7eaabd61ff862114a48416d5351152c4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-22.js",
+    "sha256": "56291f25ef909d7866af93bbf80e90c450dcaeaf4d4c07a9aa423f7ccc11cc3a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-22.js",
+    "sha256": "56291f25ef909d7866af93bbf80e90c450dcaeaf4d4c07a9aa423f7ccc11cc3a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-23.js",
+    "sha256": "1460f67a896de9b05ea66c3a65e14ba592c8779845c74a59540fc0e36d99aa2e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-23.js",
+    "sha256": "1460f67a896de9b05ea66c3a65e14ba592c8779845c74a59540fc0e36d99aa2e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-24.js",
+    "sha256": "cf569292f9ec0f00851667f6a8eb91edd9aa80e39e8edc4374dd6cbc63f11a5e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-24.js",
+    "sha256": "cf569292f9ec0f00851667f6a8eb91edd9aa80e39e8edc4374dd6cbc63f11a5e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-25.js",
+    "sha256": "a969cf7273326895a8297dfb47bb3a64c701b6c0bcbb5781bedd467c752298e1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-25.js",
+    "sha256": "a969cf7273326895a8297dfb47bb3a64c701b6c0bcbb5781bedd467c752298e1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-3.js",
+    "sha256": "71e8edea3c32f83b0d92e4ed3d637f3365cd1b8c1afd5dca01e28d13be92b440",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-3.js",
+    "sha256": "71e8edea3c32f83b0d92e4ed3d637f3365cd1b8c1afd5dca01e28d13be92b440",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-4.js",
+    "sha256": "b5c450d072d8a39639c4662aefa677ed6a4553023b84d2807310ac45c4138d23",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-4.js",
+    "sha256": "b5c450d072d8a39639c4662aefa677ed6a4553023b84d2807310ac45c4138d23",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-5.js",
+    "sha256": "7aafa6aee8262f5c4045691cb173536a107bcc9922da57dcf5e13873b6e5ebc9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-5.js",
+    "sha256": "7aafa6aee8262f5c4045691cb173536a107bcc9922da57dcf5e13873b6e5ebc9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-6.js",
+    "sha256": "8ad4a2d05ae7f22d3bad26f1563663d645cb8744b1a91feb5ef96f405b852ab8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-6.js",
+    "sha256": "8ad4a2d05ae7f22d3bad26f1563663d645cb8744b1a91feb5ef96f405b852ab8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-7.js",
+    "sha256": "7a4f2c14e8a230c10de08194b9a1264d92c20d9764ee161bb5bb37911def5381",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-7.js",
+    "sha256": "7a4f2c14e8a230c10de08194b9a1264d92c20d9764ee161bb5bb37911def5381",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-9.js",
+    "sha256": "0ba5fbade49cafe467b285ce420fc378066ea359c640e44d55132478af8e6c5f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-3-9.js",
+    "sha256": "0ba5fbade49cafe467b285ce420fc378066ea359c640e44d55132478af8e6c5f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-1.js",
+    "sha256": "c735be7a2be6046f0afe102039661e881cd58cd670b7d910b6353297be0650b0",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-1.js",
+    "sha256": "c735be7a2be6046f0afe102039661e881cd58cd670b7d910b6353297be0650b0",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-10.js",
+    "sha256": "7a00cd1e7c0a9480db31f4d2be68b4acdfc04b3894c3b314eea23719c1fa92ba",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-10.js",
+    "sha256": "7a00cd1e7c0a9480db31f4d2be68b4acdfc04b3894c3b314eea23719c1fa92ba",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-11.js",
+    "sha256": "bec567b54b6df37586aeb38d5834cd2cf10bee1023ef390927287fa9cbc42ccf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-11.js",
+    "sha256": "bec567b54b6df37586aeb38d5834cd2cf10bee1023ef390927287fa9cbc42ccf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-12.js",
+    "sha256": "8937b724455936c6a28c44f61aba5f72133fac24253c7de59c2231570f67bcbf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-12.js",
+    "sha256": "8937b724455936c6a28c44f61aba5f72133fac24253c7de59c2231570f67bcbf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-15.js",
+    "sha256": "bbee1efa38c040c1034c3f3d90e6e40f2493b2f4fcfb8b42eb31fbadc20dfac6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-15.js",
+    "sha256": "bbee1efa38c040c1034c3f3d90e6e40f2493b2f4fcfb8b42eb31fbadc20dfac6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-2.js",
+    "sha256": "aadec2b187dae67d158a9ff40d8f17d8ae704b091e026485dd20dc6e9bda45e5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-2.js",
+    "sha256": "aadec2b187dae67d158a9ff40d8f17d8ae704b091e026485dd20dc6e9bda45e5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-3.js",
+    "sha256": "52074e68e6099924ef6f7377de6d359e99b9e81a7d59d0f8bd94bccdaf8ed235",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-3.js",
+    "sha256": "52074e68e6099924ef6f7377de6d359e99b9e81a7d59d0f8bd94bccdaf8ed235",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-4.js",
+    "sha256": "ac2eb1c4661cbc6e7854e7a8bef9360ba52a4c70d727122b730b77a0f36fa87c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-4.js",
+    "sha256": "ac2eb1c4661cbc6e7854e7a8bef9360ba52a4c70d727122b730b77a0f36fa87c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-5.js",
+    "sha256": "f32a30f15dfb15638c6e72f81aa8cfe6be57f4b3794a1cd2590d84f0dc73e007",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-5.js",
+    "sha256": "f32a30f15dfb15638c6e72f81aa8cfe6be57f4b3794a1cd2590d84f0dc73e007",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-6.js",
+    "sha256": "96c0e5761536f834398a0be414a33d1095f74d722abe28c17aee87691ff2f404",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-6.js",
+    "sha256": "96c0e5761536f834398a0be414a33d1095f74d722abe28c17aee87691ff2f404",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-7.js",
+    "sha256": "be7a2ce9c54ebc22adceff1b1ee9741f3695b2245521de3fe775b7cc59428825",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-7.js",
+    "sha256": "be7a2ce9c54ebc22adceff1b1ee9741f3695b2245521de3fe775b7cc59428825",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-8.js",
+    "sha256": "b08b057cc257a3c5f20f69d11756b42281350a39e2ead6fe60a6b4d11a0329b0",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-8.js",
+    "sha256": "b08b057cc257a3c5f20f69d11756b42281350a39e2ead6fe60a6b4d11a0329b0",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-9.js",
+    "sha256": "a9a23fed4d36b8e03efad87fb555c3cced97fd061dee7d7e503929b05d73de19",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-4-9.js",
+    "sha256": "a9a23fed4d36b8e03efad87fb555c3cced97fd061dee7d7e503929b05d73de19",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-1.js",
+    "sha256": "351c6c456a78777f1c2da8a631a5c4010a67bfc906c22b5c16dceacec6a0e1a1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-1.js",
+    "sha256": "351c6c456a78777f1c2da8a631a5c4010a67bfc906c22b5c16dceacec6a0e1a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-10.js",
+    "sha256": "05c86ac08919537e8c92a5cf3f0c747084484f6f8ccfb8e40a8e916d24110a6a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-10.js",
+    "sha256": "05c86ac08919537e8c92a5cf3f0c747084484f6f8ccfb8e40a8e916d24110a6a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-11.js",
+    "sha256": "90e2a1b8e529cc9e5640f9f7e9d5501f5a562ea02076555b60e0b07d1a970782",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-11.js",
+    "sha256": "90e2a1b8e529cc9e5640f9f7e9d5501f5a562ea02076555b60e0b07d1a970782",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-12.js",
+    "sha256": "5ea15dc928ce8885a8870cd26abb80e94c7c7f0094f956b0c5524c27f106f292",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-12.js",
+    "sha256": "5ea15dc928ce8885a8870cd26abb80e94c7c7f0094f956b0c5524c27f106f292",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-13.js",
+    "sha256": "aed8a70a6415b1a252a8e51413234ed58a6d356b4ccb2479e5f64ee66a170ab5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-13.js",
+    "sha256": "aed8a70a6415b1a252a8e51413234ed58a6d356b4ccb2479e5f64ee66a170ab5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-2.js",
+    "sha256": "49fc8e333256c2454c2e53f72505c602d87d26a5ce348be294bf0c4729229cc7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-2.js",
+    "sha256": "49fc8e333256c2454c2e53f72505c602d87d26a5ce348be294bf0c4729229cc7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-3.js",
+    "sha256": "fbd4594efd6f9bd0585e5b562969997d6dc9619f4b43621c2ed31a62bb4b9cd6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-3.js",
+    "sha256": "fbd4594efd6f9bd0585e5b562969997d6dc9619f4b43621c2ed31a62bb4b9cd6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-4.js",
+    "sha256": "85206b38df7e9bc936c82132065c740fee4c2cb519d9b9f1bfc3766209fa4489",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-4.js",
+    "sha256": "85206b38df7e9bc936c82132065c740fee4c2cb519d9b9f1bfc3766209fa4489",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-5.js",
+    "sha256": "9699bd2a2e5bcdcc729a435c70a63c06490f9a6b3f320c509fc61eadcf6f0489",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-5.js",
+    "sha256": "9699bd2a2e5bcdcc729a435c70a63c06490f9a6b3f320c509fc61eadcf6f0489",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-6.js",
+    "sha256": "f04a4444c8a27f6db7c0d3d2a8b6cbe9ab9faaaf756292cd4df6a23c9715e27f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-6.js",
+    "sha256": "f04a4444c8a27f6db7c0d3d2a8b6cbe9ab9faaaf756292cd4df6a23c9715e27f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-7.js",
+    "sha256": "fc8d9a7685543f2c5e8f452da8b7f2d935129561555fe028748409f66f925eae",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-7.js",
+    "sha256": "fc8d9a7685543f2c5e8f452da8b7f2d935129561555fe028748409f66f925eae",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-8.js",
+    "sha256": "89b5d8a6b03bf6498132c361ec963f90e948c5a184e7a5876b7973db811cf286",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-8.js",
+    "sha256": "89b5d8a6b03bf6498132c361ec963f90e948c5a184e7a5876b7973db811cf286",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-9.js",
+    "sha256": "2006abc22fa62a8ca3091204475ac11809a7e7434d69a0d32e5464a5a0f644f4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-5-9.js",
+    "sha256": "2006abc22fa62a8ca3091204475ac11809a7e7434d69a0d32e5464a5a0f644f4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-1.js",
+    "sha256": "c18bf54d3dc7847192d3c930775b7cda53427c8a6bd67156718825d5359ec73e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-1.js",
+    "sha256": "c18bf54d3dc7847192d3c930775b7cda53427c8a6bd67156718825d5359ec73e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-10.js",
+    "sha256": "07d05923f75c702c377ecef2469502b05a9ca3bc226794779ba28415c9ef08b2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-10.js",
+    "sha256": "07d05923f75c702c377ecef2469502b05a9ca3bc226794779ba28415c9ef08b2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-11.js",
+    "sha256": "0fc280748fa5c75cfd2bb44b34c63c439f8c3bee3b74e21deed773d197093968",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-11.js",
+    "sha256": "0fc280748fa5c75cfd2bb44b34c63c439f8c3bee3b74e21deed773d197093968",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-2.js",
+    "sha256": "5ace030b884952a20c575b3bf9eb48c517d5c8ab3e2f1003392d495d7ab73a1a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-2.js",
+    "sha256": "5ace030b884952a20c575b3bf9eb48c517d5c8ab3e2f1003392d495d7ab73a1a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-3.js",
+    "sha256": "d71561c31a6f10862ed3aa11b0bfa76b3197d861afafa7d8d7c02716be6e9e8c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-3.js",
+    "sha256": "d71561c31a6f10862ed3aa11b0bfa76b3197d861afafa7d8d7c02716be6e9e8c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-4.js",
+    "sha256": "e59a9d34e0fad58c4eb02f9002ae2d2c8ce722591aea5acfa8bdf373bb487666",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-4.js",
+    "sha256": "e59a9d34e0fad58c4eb02f9002ae2d2c8ce722591aea5acfa8bdf373bb487666",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-5.js",
+    "sha256": "7f3aa929e943c2466c90c7fe0f8f3fef9ce9db1753ba2698fb1328d54cee8077",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-5.js",
+    "sha256": "7f3aa929e943c2466c90c7fe0f8f3fef9ce9db1753ba2698fb1328d54cee8077",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-6.js",
+    "sha256": "4321cc203d0b9042782f67050f889db43c5525741fa4f493dd45697409deed20",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-6.js",
+    "sha256": "4321cc203d0b9042782f67050f889db43c5525741fa4f493dd45697409deed20",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-7.js",
+    "sha256": "f28e2cd453138b1a0b64dc6c9daa9f9d2fc27bb3505f4bfd4d55953ec4c82ff2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-7.js",
+    "sha256": "f28e2cd453138b1a0b64dc6c9daa9f9d2fc27bb3505f4bfd4d55953ec4c82ff2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-8.js",
+    "sha256": "19379cf56af6b03cc5528d9a31f00d2ca53480e6f92aa7f3488608729845b860",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-8.js",
+    "sha256": "19379cf56af6b03cc5528d9a31f00d2ca53480e6f92aa7f3488608729845b860",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-9.js",
+    "sha256": "4aaebfc7684a48debc17cdcb63833db5f869f3cd6c1435cea451865749f22a09",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-7-9.js",
+    "sha256": "4aaebfc7684a48debc17cdcb63833db5f869f3cd6c1435cea451865749f22a09",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-1.js",
+    "sha256": "325c3b15da5adb9f9ff36b9a020d4064257b258d5ce5dd966352d968c186a1e5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-1.js",
+    "sha256": "325c3b15da5adb9f9ff36b9a020d4064257b258d5ce5dd966352d968c186a1e5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-2.js",
+    "sha256": "3a4f66d1bc7d1cbd2ddfb0414d7e6649ca808a5901b5ac7392c9a17ce7151448",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-2.js",
+    "sha256": "3a4f66d1bc7d1cbd2ddfb0414d7e6649ca808a5901b5ac7392c9a17ce7151448",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-3.js",
+    "sha256": "2860c513e5f2e708759abd1dc6372c86a2e26b9fe1876e35b52f9044c4dceee8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-3.js",
+    "sha256": "2860c513e5f2e708759abd1dc6372c86a2e26b9fe1876e35b52f9044c4dceee8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-ii-1.js",
+    "sha256": "1ea1ee70192aeb1fcf7e0af52143c7a0883fcd4807ef6894213abc0e264d9ed1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-ii-1.js",
+    "sha256": "1ea1ee70192aeb1fcf7e0af52143c7a0883fcd4807ef6894213abc0e264d9ed1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-ii-2.js",
+    "sha256": "5a9627c17b7d08deea02cfb70f0bc5b1570897b93a2050ab3ccb94ac2577e787",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-ii-2.js",
+    "sha256": "5a9627c17b7d08deea02cfb70f0bc5b1570897b93a2050ab3ccb94ac2577e787",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-1.js",
+    "sha256": "709114ffff45ffa37a41d3d1f3ff3addfb7b6a66175c1f018a89f70a0166886a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-1.js",
+    "sha256": "709114ffff45ffa37a41d3d1f3ff3addfb7b6a66175c1f018a89f70a0166886a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-10.js",
+    "sha256": "551d9e90bb77c271419abc8159bfdbae620008d43cf58067cc7aa09d10ecd397",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-10.js",
+    "sha256": "551d9e90bb77c271419abc8159bfdbae620008d43cf58067cc7aa09d10ecd397",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-11.js",
+    "sha256": "3c10b09200db523cb6bf1185e864d6e4f827e4ea6eb685f984b64e048c9be16d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-11.js",
+    "sha256": "3c10b09200db523cb6bf1185e864d6e4f827e4ea6eb685f984b64e048c9be16d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-12.js",
+    "sha256": "4c85cf36078ac48cb66a1a7d51a3fd9e640b54ff9a79e3ce480dc34a5e6a383c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-12.js",
+    "sha256": "4c85cf36078ac48cb66a1a7d51a3fd9e640b54ff9a79e3ce480dc34a5e6a383c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-13.js",
+    "sha256": "95b77ffdd1cadd2cdd1c0b0358be9ea58f41cd7fab487d43c8e25252e32a7f91",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-13.js",
+    "sha256": "95b77ffdd1cadd2cdd1c0b0358be9ea58f41cd7fab487d43c8e25252e32a7f91",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-14.js",
+    "sha256": "e8a80779ff09df94cc5f3b6a9dfc16edc378b464ef76b1b7ad7db1f4a115bd3b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-14.js",
+    "sha256": "e8a80779ff09df94cc5f3b6a9dfc16edc378b464ef76b1b7ad7db1f4a115bd3b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-15.js",
+    "sha256": "90f880bde629af40f11c6f95dd1f1a565c7a423e74f63b2ecd22b80f42d665db",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-15.js",
+    "sha256": "90f880bde629af40f11c6f95dd1f1a565c7a423e74f63b2ecd22b80f42d665db",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-16.js",
+    "sha256": "bd5b694338ae085805ebbf23357277b90905e9fb19e3a995806800aec715a8d6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-16.js",
+    "sha256": "bd5b694338ae085805ebbf23357277b90905e9fb19e3a995806800aec715a8d6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-17.js",
+    "sha256": "b98995d13ddb43b30ddc6a1cfad0057a139af7101c53f8d04b472cacf1bd9a73",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-17.js",
+    "sha256": "b98995d13ddb43b30ddc6a1cfad0057a139af7101c53f8d04b472cacf1bd9a73",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-18.js",
+    "sha256": "fb832ad0ee899e1a5c38dec85fd8ac92475c0a5e5dd6f35d2811f9d314165ce1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-18.js",
+    "sha256": "fb832ad0ee899e1a5c38dec85fd8ac92475c0a5e5dd6f35d2811f9d314165ce1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-19.js",
+    "sha256": "ef4d32a0a8a29a331bae1d844e9f20d0a9966fae2abf09a442571873181ea1be",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-19.js",
+    "sha256": "ef4d32a0a8a29a331bae1d844e9f20d0a9966fae2abf09a442571873181ea1be",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-2.js",
+    "sha256": "86b3df3122fa5067ddf9ac62645bd2bfd1a3ee6ba833a5c2b05fefed2df37c8e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-2.js",
+    "sha256": "86b3df3122fa5067ddf9ac62645bd2bfd1a3ee6ba833a5c2b05fefed2df37c8e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-20.js",
+    "sha256": "fea0fb1f2b4a8ca62a1c1dcd320c17700545cc924719c8b38c51b5c8c17d2487",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-20.js",
+    "sha256": "fea0fb1f2b4a8ca62a1c1dcd320c17700545cc924719c8b38c51b5c8c17d2487",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-21.js",
+    "sha256": "13caae856fe5998f69e25f46edb555ce47269659f9165534089fca85294e599d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-21.js",
+    "sha256": "13caae856fe5998f69e25f46edb555ce47269659f9165534089fca85294e599d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-22.js",
+    "sha256": "b948eeb8323311b36ced689a2e0f7abaab675493abd5ee2b3786164f6395e443",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-22.js",
+    "sha256": "b948eeb8323311b36ced689a2e0f7abaab675493abd5ee2b3786164f6395e443",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-25.js",
+    "sha256": "9ad3e92c614e9f66eeb0ce1a1602f8f52c030babd7f51355210b9e6d7b221424",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-25.js",
+    "sha256": "9ad3e92c614e9f66eeb0ce1a1602f8f52c030babd7f51355210b9e6d7b221424",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-26.js",
+    "sha256": "f8d0ed8ca9e6fad9c4f5f586f62bf3f28773b401865d14ca6d1ca4c4ecf8b9c6",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-26.js",
+    "sha256": "f8d0ed8ca9e6fad9c4f5f586f62bf3f28773b401865d14ca6d1ca4c4ecf8b9c6",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-27.js",
+    "sha256": "12a9d81aceabb98809b6c250d7b023dabb465607a111ba5211cf0d6721c67aad",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-27.js",
+    "sha256": "12a9d81aceabb98809b6c250d7b023dabb465607a111ba5211cf0d6721c67aad",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-28.js",
+    "sha256": "68b8f784130a483c75bc476db4a067582160bba0ac9a71b0cd5ea1d3e884b7f9",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-28.js",
+    "sha256": "68b8f784130a483c75bc476db4a067582160bba0ac9a71b0cd5ea1d3e884b7f9",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-29.js",
+    "sha256": "a378de23cc96d24b62c5df5c459c422782c4d0c2a90537fce5a11d45a2ceac1d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-29.js",
+    "sha256": "a378de23cc96d24b62c5df5c459c422782c4d0c2a90537fce5a11d45a2ceac1d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-3.js",
+    "sha256": "36610d412ed671b4e220d942e3de481b64181f02b680679d8fad5e3bef20903d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-3.js",
+    "sha256": "36610d412ed671b4e220d942e3de481b64181f02b680679d8fad5e3bef20903d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-30.js",
+    "sha256": "a5ecfa4a769b64b1d78caf0f3ad28f5d3fc33e942fb9d19b92c2a295ae391c11",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-30.js",
+    "sha256": "a5ecfa4a769b64b1d78caf0f3ad28f5d3fc33e942fb9d19b92c2a295ae391c11",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-31.js",
+    "sha256": "55119d5f49496ee0b5e42eef9e78bb56cc5e32060b7b14f34d5ab4ada7e8c330",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-31.js",
+    "sha256": "55119d5f49496ee0b5e42eef9e78bb56cc5e32060b7b14f34d5ab4ada7e8c330",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-32.js",
+    "sha256": "040c59d4c8ab1f7190941767c3875f554059b97bbc46c0663ccc992d4d417c99",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-32.js",
+    "sha256": "040c59d4c8ab1f7190941767c3875f554059b97bbc46c0663ccc992d4d417c99",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-33.js",
+    "sha256": "f12fd86027ad5766582cde4f9410c690234343ed79ec5c5e0004dd890a095f9c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-33.js",
+    "sha256": "f12fd86027ad5766582cde4f9410c690234343ed79ec5c5e0004dd890a095f9c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-4.js",
+    "sha256": "3d09ec422b966bd8b2c6ec5c0eba1aace0a9ad07af1fb6c6ddf674c5071cea1e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-4.js",
+    "sha256": "3d09ec422b966bd8b2c6ec5c0eba1aace0a9ad07af1fb6c6ddf674c5071cea1e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-5.js",
+    "sha256": "6aa9c6d3ed983a27d369b501a2b2125f3893e5d9ab018df7c7e2301686ad1992",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-5.js",
+    "sha256": "6aa9c6d3ed983a27d369b501a2b2125f3893e5d9ab018df7c7e2301686ad1992",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-6.js",
+    "sha256": "806d59f99f515361765e49e57088584e9c26c233b0ec728fc25d64093cd6fc1d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-6.js",
+    "sha256": "806d59f99f515361765e49e57088584e9c26c233b0ec728fc25d64093cd6fc1d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-7.js",
+    "sha256": "b3778060766003ff46f8edc8d29b182d4e3b6cb1e3b67e6fe30df424a487dfff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-7.js",
+    "sha256": "b3778060766003ff46f8edc8d29b182d4e3b6cb1e3b67e6fe30df424a487dfff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-8.js",
+    "sha256": "afc6a8b7d70c0563f0a0707bfb3e0e0be53d93e9a99e09ae6769e942498403fb",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-8.js",
+    "sha256": "afc6a8b7d70c0563f0a0707bfb3e0e0be53d93e9a99e09ae6769e942498403fb",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-9.js",
+    "sha256": "8ddd3d6f9576f8ea1ba66017d2ba6bf442b2bd2da5f91497f88d66d3357056b3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-b-iii-1-9.js",
+    "sha256": "8ddd3d6f9576f8ea1ba66017d2ba6bf442b2bd2da5f91497f88d66d3357056b3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-1.js",
+    "sha256": "44f28ec613f19977b82bbd3d3721f5cb06cebff9135dd2d4d39390a3a41e6df7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-1.js",
+    "sha256": "44f28ec613f19977b82bbd3d3721f5cb06cebff9135dd2d4d39390a3a41e6df7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-2.js",
+    "sha256": "a3aa5050205e8e0b983041f449ce5e2cecf5e8969163fe539ad4fba97bed9343",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-2.js",
+    "sha256": "a3aa5050205e8e0b983041f449ce5e2cecf5e8969163fe539ad4fba97bed9343",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-3.js",
+    "sha256": "7dbc2e6a49ce6cb2eccf9318cf1840534d995b04d146938033df7e74511fa4e6",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-3.js",
+    "sha256": "7dbc2e6a49ce6cb2eccf9318cf1840534d995b04d146938033df7e74511fa4e6",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-4.js",
+    "sha256": "6de32e41088bcdfb57510945ab707f1539a9051c7f898736959b5c794f05dcb2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-4.js",
+    "sha256": "6de32e41088bcdfb57510945ab707f1539a9051c7f898736959b5c794f05dcb2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-5.js",
+    "sha256": "988e792ce98dc0a9c5c420e14d9d3093b7fcba537641b90962014b23e6bde1bd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-5.js",
+    "sha256": "988e792ce98dc0a9c5c420e14d9d3093b7fcba537641b90962014b23e6bde1bd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-6.js",
+    "sha256": "22667742919b395729511f5b59085cbffe793d1d12ff99d9cfd1be740f144f5a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-6.js",
+    "sha256": "22667742919b395729511f5b59085cbffe793d1d12ff99d9cfd1be740f144f5a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-7.js",
+    "sha256": "440d6873762ad98bca57ffc8b88bce1fd00fd41e9837edc77e346d81352faf06",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-7.js",
+    "sha256": "440d6873762ad98bca57ffc8b88bce1fd00fd41e9837edc77e346d81352faf06",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-8.js",
+    "sha256": "c18cdbfa257ec7e5a5ff4c1957e5a07e383d498b3135fe7c5658febc97762611",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-8-c-8.js",
+    "sha256": "c18cdbfa257ec7e5a5ff4c1957e5a07e383d498b3135fe7c5658febc97762611",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-1.js",
+    "sha256": "bbf2b3121dac1093d7b1eddc0aef8dc269c209a5889cd53050612705cd53e5b8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-1.js",
+    "sha256": "bbf2b3121dac1093d7b1eddc0aef8dc269c209a5889cd53050612705cd53e5b8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-10.js",
+    "sha256": "eec38b3ce9c3e918d988fee319ecabe324320348685560e123cd5c491f16111e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-10.js",
+    "sha256": "eec38b3ce9c3e918d988fee319ecabe324320348685560e123cd5c491f16111e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-2.js",
+    "sha256": "4dfc9f83b4419ae6077405f821fc29b61151fbddedc2c16aa37c4d0638856bd9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-2.js",
+    "sha256": "4dfc9f83b4419ae6077405f821fc29b61151fbddedc2c16aa37c4d0638856bd9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-3.js",
+    "sha256": "d3dfb0716675bafce09f02eecf3f5e8df8039d9f10b2756d3cba8fd8c1aa5351",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-3.js",
+    "sha256": "d3dfb0716675bafce09f02eecf3f5e8df8039d9f10b2756d3cba8fd8c1aa5351",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-4.js",
+    "sha256": "6d96dae3ddd59e0fe93f2aa1f9511296975e30977549caf9a5acdf0cde7248b5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-4.js",
+    "sha256": "6d96dae3ddd59e0fe93f2aa1f9511296975e30977549caf9a5acdf0cde7248b5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-5.js",
+    "sha256": "a699d0cd0893acf1015d49305b9ed29c28e0a6351763423776f708bbb02890b2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-5.js",
+    "sha256": "a699d0cd0893acf1015d49305b9ed29c28e0a6351763423776f708bbb02890b2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-6.js",
+    "sha256": "38721be003db269457d80a335cc58ffc0a6d89665d921b5274db33ac82c2c444",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-6.js",
+    "sha256": "38721be003db269457d80a335cc58ffc0a6d89665d921b5274db33ac82c2c444",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-7.js",
+    "sha256": "b90e757b5f095e4bc0c3eb4308b7a957e90d76d4833da2732394bb10905cc8b5",
+    "variant": "sloppy",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-7.js",
+    "sha256": "b90e757b5f095e4bc0c3eb4308b7a957e90d76d4833da2732394bb10905cc8b5",
+    "variant": "strict",
+    "error": "Error: Unary operator resolver for delete hasn't been implemented yet"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-8.js",
+    "sha256": "08f0d693ee49a87111d36c1be7a6bdc7c87675ebf346b4520b490c6fdd067d4c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-8.js",
+    "sha256": "08f0d693ee49a87111d36c1be7a6bdc7c87675ebf346b4520b490c6fdd067d4c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-9.js",
+    "sha256": "677e229c4c1fd17b1f5d94fdfa5c8a5b131f2a1683e28aa744ae20598aea433f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-9.js",
+    "sha256": "677e229c4c1fd17b1f5d94fdfa5c8a5b131f2a1683e28aa744ae20598aea433f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-1.js",
+    "sha256": "6479d7b018640c22625857339ec465a9277b8bc6951188ec172233c1ef398278",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-1.js",
+    "sha256": "6479d7b018640c22625857339ec465a9277b8bc6951188ec172233c1ef398278",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-10.js",
+    "sha256": "9bfdd4944f3eabcf979233c402b1936cdeaba84c8e2e86217d64378150ce90d3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-10.js",
+    "sha256": "9bfdd4944f3eabcf979233c402b1936cdeaba84c8e2e86217d64378150ce90d3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-11.js",
+    "sha256": "3fdd91d78c8e63293c381e670daa2ec58c9a117222c531b7c219154a751b5cdd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-11.js",
+    "sha256": "3fdd91d78c8e63293c381e670daa2ec58c9a117222c531b7c219154a751b5cdd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-12.js",
+    "sha256": "c9f7a879f944e4051d82d524837843bd23c32e909ba2cd364b4659067b2a16df",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-12.js",
+    "sha256": "c9f7a879f944e4051d82d524837843bd23c32e909ba2cd364b4659067b2a16df",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-13.js",
+    "sha256": "0655bcf3f8c1c9effae306bdf4e45eeb5a152eaa0d2e15c175526c630063c445",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-13.js",
+    "sha256": "0655bcf3f8c1c9effae306bdf4e45eeb5a152eaa0d2e15c175526c630063c445",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-14.js",
+    "sha256": "3951dd0d1570e15488bc0339a5ed689975201d2ad809d252a4c780eb9230f865",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-14.js",
+    "sha256": "3951dd0d1570e15488bc0339a5ed689975201d2ad809d252a4c780eb9230f865",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-15.js",
+    "sha256": "48247150ab38b2aedb8cbb39961f408df126f799dd5275d5f13af35527168175",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-15.js",
+    "sha256": "48247150ab38b2aedb8cbb39961f408df126f799dd5275d5f13af35527168175",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-16.js",
+    "sha256": "7a9b562c9a8f4ea5550e32feab5b384c91b8475de90a38b9eefb67a34cf818a3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-17.js",
+    "sha256": "ebb1e5fa0db84c9aed0f7402c9b0ada0aaf74599e10e869c547cb3312a72815f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-17.js",
+    "sha256": "ebb1e5fa0db84c9aed0f7402c9b0ada0aaf74599e10e869c547cb3312a72815f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-18.js",
+    "sha256": "33a58c8434d525420e29d7919b53f8b774fc4096c6d2348612591b53e5362b56",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-18.js",
+    "sha256": "33a58c8434d525420e29d7919b53f8b774fc4096c6d2348612591b53e5362b56",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-19.js",
+    "sha256": "62594b81bcc30420fe51c38c6a4e51eead9162f399ed850517e2b7a63381fcd7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-19.js",
+    "sha256": "62594b81bcc30420fe51c38c6a4e51eead9162f399ed850517e2b7a63381fcd7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-2.js",
+    "sha256": "fe80fd4f42e9cf043013c0567d8280b897b138c44e080fbcfe10649c9cc3b99e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-2.js",
+    "sha256": "fe80fd4f42e9cf043013c0567d8280b897b138c44e080fbcfe10649c9cc3b99e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-20.js",
+    "sha256": "08a2c8da83fbfbf9916578fb42a8e8ef8d21eb48c5ddcd298eb39e3eabc85f69",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-20.js",
+    "sha256": "08a2c8da83fbfbf9916578fb42a8e8ef8d21eb48c5ddcd298eb39e3eabc85f69",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-21.js",
+    "sha256": "89a9151b7e6005b01ad3ff7af111e9250586bc890ff3be2a5ec64b15a2f23e6c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-21.js",
+    "sha256": "89a9151b7e6005b01ad3ff7af111e9250586bc890ff3be2a5ec64b15a2f23e6c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-22.js",
+    "sha256": "42fce4f937a17a7c3bd915e917c58afa18cca41c9a76c62adee056a87d51ca76",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-22.js",
+    "sha256": "42fce4f937a17a7c3bd915e917c58afa18cca41c9a76c62adee056a87d51ca76",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-23.js",
+    "sha256": "17af0b8fa2f5be94206adbe24b21dff35aec8d00611420d0ef151a1493313aac",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-23.js",
+    "sha256": "17af0b8fa2f5be94206adbe24b21dff35aec8d00611420d0ef151a1493313aac",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-24.js",
+    "sha256": "fe18f972adc7fd7599513fd19d22814c852431299c9fef7bd67f6f765103f763",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-24.js",
+    "sha256": "fe18f972adc7fd7599513fd19d22814c852431299c9fef7bd67f6f765103f763",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-25.js",
+    "sha256": "2791e032202aae0442e290f44c02fb547db2990cb4cff15624ed6f3435c1444c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-25.js",
+    "sha256": "2791e032202aae0442e290f44c02fb547db2990cb4cff15624ed6f3435c1444c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-26.js",
+    "sha256": "95834eb00ff137cbdb89d78c3e45646556cdba1a24dbd89490ebbcd550789523",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-26.js",
+    "sha256": "95834eb00ff137cbdb89d78c3e45646556cdba1a24dbd89490ebbcd550789523",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-27.js",
+    "sha256": "73f8aea3550e3daf90815588386b077a3f30f48abcb54cec8384cb3a283a71bf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-27.js",
+    "sha256": "73f8aea3550e3daf90815588386b077a3f30f48abcb54cec8384cb3a283a71bf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-28.js",
+    "sha256": "384f83c45d618665cfb04a51ac9f9597eaf2ba389ad57e2d4a7cab0415d3a591",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-28.js",
+    "sha256": "384f83c45d618665cfb04a51ac9f9597eaf2ba389ad57e2d4a7cab0415d3a591",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-29.js",
+    "sha256": "747428c47931e8520976e04a9078f48031dceb09dc2114368345e36226a2853a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-3.js",
+    "sha256": "198517030e4b7e86488d7d67e0d1a8d9d10f14c00916de645ecd30dc48b70535",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-3.js",
+    "sha256": "198517030e4b7e86488d7d67e0d1a8d9d10f14c00916de645ecd30dc48b70535",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-4.js",
+    "sha256": "83a667903eb527f383798b15f31a37d7b5ce7dde3c2ec2d2e5e036f1bb92ef02",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-4.js",
+    "sha256": "83a667903eb527f383798b15f31a37d7b5ce7dde3c2ec2d2e5e036f1bb92ef02",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-5.js",
+    "sha256": "2b6a6d0b73f6cc0c1c06516b0d4d67bbd5a91177591179f3a62de6e432ae0e90",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-5.js",
+    "sha256": "2b6a6d0b73f6cc0c1c06516b0d4d67bbd5a91177591179f3a62de6e432ae0e90",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-6.js",
+    "sha256": "8997bc5c9b042c4e08e28b3f661ca7da1b7955ce3d94f44e3b23bd9c550922d9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-6.js",
+    "sha256": "8997bc5c9b042c4e08e28b3f661ca7da1b7955ce3d94f44e3b23bd9c550922d9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-7.js",
+    "sha256": "e30ea80aa4eb41eda7f8019c5d5c99ec4883d062826d78d8561a6f55d422b997",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-7.js",
+    "sha256": "e30ea80aa4eb41eda7f8019c5d5c99ec4883d062826d78d8561a6f55d422b997",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-8.js",
+    "sha256": "8482f21255150a3b8a0162f469139bc224dcd68ce9826542e0dadc11f49b2161",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-8.js",
+    "sha256": "8482f21255150a3b8a0162f469139bc224dcd68ce9826542e0dadc11f49b2161",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-9.js",
+    "sha256": "ae237bb2ce6d2c4697975f033ff25943b28ccd6661119b20db421bb9f39c2d08",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-b-9.js",
+    "sha256": "ae237bb2ce6d2c4697975f033ff25943b28ccd6661119b20db421bb9f39c2d08",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-1.js",
+    "sha256": "fdcf9f7b699a9dac22814b4ab7004630b1a130dcabe06b737353be0339e8e8d8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-1.js",
+    "sha256": "fdcf9f7b699a9dac22814b4ab7004630b1a130dcabe06b737353be0339e8e8d8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-1.js",
+    "sha256": "45d3faba3284fb45b4a950a2f48a26e62563a7d4998c67d16a2a2a23d41be5aa",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-1.js",
+    "sha256": "45d3faba3284fb45b4a950a2f48a26e62563a7d4998c67d16a2a2a23d41be5aa",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-10.js",
+    "sha256": "989b640e04a352ea8f04e05ab2d0236aa534e739fd482f4056d07e3be53803b9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-10.js",
+    "sha256": "989b640e04a352ea8f04e05ab2d0236aa534e739fd482f4056d07e3be53803b9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-11.js",
+    "sha256": "e965f547bf85868c0eae4a95b940cbad18ac6a439870b09b55987d43288588ee",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-11.js",
+    "sha256": "e965f547bf85868c0eae4a95b940cbad18ac6a439870b09b55987d43288588ee",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-12.js",
+    "sha256": "c274f2918a3c964cbc105679a3f20aba9f5da53046755e62a3a0ad5bd3be424b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-12.js",
+    "sha256": "c274f2918a3c964cbc105679a3f20aba9f5da53046755e62a3a0ad5bd3be424b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-13.js",
+    "sha256": "c59dbc44152c336b0d210b53daa7a69c8599654390702f1f7150fba989ada3c7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-13.js",
+    "sha256": "c59dbc44152c336b0d210b53daa7a69c8599654390702f1f7150fba989ada3c7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-14.js",
+    "sha256": "7f54a5994becc1c709bd929c0d05257f817402c45a663d0b33259ab0a9d72d7e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-14.js",
+    "sha256": "7f54a5994becc1c709bd929c0d05257f817402c45a663d0b33259ab0a9d72d7e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-15.js",
+    "sha256": "89871006520f36c733756110ad96eefff3eddaa31bc921eb2a25fcb4c4bd9539",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-15.js",
+    "sha256": "89871006520f36c733756110ad96eefff3eddaa31bc921eb2a25fcb4c4bd9539",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-16.js",
+    "sha256": "de05167656283c13df3d69214c7cf0454c0c25345aa9062533c44e4948f1c1b1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-16.js",
+    "sha256": "de05167656283c13df3d69214c7cf0454c0c25345aa9062533c44e4948f1c1b1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-17.js",
+    "sha256": "a6c807deaa4eabed2cf6b9b89f7716d9a1e41d62daa3c43953d2e334c85d4449",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-17.js",
+    "sha256": "a6c807deaa4eabed2cf6b9b89f7716d9a1e41d62daa3c43953d2e334c85d4449",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-18.js",
+    "sha256": "ad8938f6367bad47daacf6db5ff970e44195acd34de0d4550a283ad3400af303",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-18.js",
+    "sha256": "ad8938f6367bad47daacf6db5ff970e44195acd34de0d4550a283ad3400af303",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-19.js",
+    "sha256": "5bb84f0e69c7339ab4f7afd202203e9838caefd5a19df627f265f57e9e67b609",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-19.js",
+    "sha256": "5bb84f0e69c7339ab4f7afd202203e9838caefd5a19df627f265f57e9e67b609",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-2.js",
+    "sha256": "af2e3eff1ff198690e474d0e75cda3e89bc18d210a0329b0163e3e92bbcd7e6d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-2.js",
+    "sha256": "af2e3eff1ff198690e474d0e75cda3e89bc18d210a0329b0163e3e92bbcd7e6d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-20.js",
+    "sha256": "807548b3633f12761febb1729ead1a5d5bea8a0cfdb7c13254d52bdb11173f13",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-20.js",
+    "sha256": "807548b3633f12761febb1729ead1a5d5bea8a0cfdb7c13254d52bdb11173f13",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-21.js",
+    "sha256": "4ba740137a972862d81f41382bba1a0d4f8b65060caac34bdb64eb882f4be6f5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-21.js",
+    "sha256": "4ba740137a972862d81f41382bba1a0d4f8b65060caac34bdb64eb882f4be6f5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-22.js",
+    "sha256": "20226a6679968dd9449dedd9f64c7abc2570af5acde37544bbec3f0dc97717e5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-22.js",
+    "sha256": "20226a6679968dd9449dedd9f64c7abc2570af5acde37544bbec3f0dc97717e5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-25.js",
+    "sha256": "3e2fb6f9f57500badd83ebb54ba8c157a1c54db1d1114f8d6e99415973570018",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-25.js",
+    "sha256": "3e2fb6f9f57500badd83ebb54ba8c157a1c54db1d1114f8d6e99415973570018",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-26.js",
+    "sha256": "ed7794f7ec45347785b42e634ae0fc4986b2bd478d845053b8590afbe7b09652",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-26.js",
+    "sha256": "ed7794f7ec45347785b42e634ae0fc4986b2bd478d845053b8590afbe7b09652",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-27.js",
+    "sha256": "91c32ee51a21ca8c219ae4a464d386b06c87985867afb0c73b6590b4d34a061e",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-27.js",
+    "sha256": "91c32ee51a21ca8c219ae4a464d386b06c87985867afb0c73b6590b4d34a061e",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-28.js",
+    "sha256": "a56a0d987ea514a58ae1e453ac964e675cad9424dfc671b81c15bae722c21480",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-28.js",
+    "sha256": "a56a0d987ea514a58ae1e453ac964e675cad9424dfc671b81c15bae722c21480",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-29.js",
+    "sha256": "c325a7d74e7d9f332c9d639a867d8e9e0ec6f63b596485a6c06aa3aca0282ce7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-29.js",
+    "sha256": "c325a7d74e7d9f332c9d639a867d8e9e0ec6f63b596485a6c06aa3aca0282ce7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-3.js",
+    "sha256": "64b8d14773b50ef0de8d127e06cb3699e51010c352ee6d3692b5d880a1075a8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-3.js",
+    "sha256": "64b8d14773b50ef0de8d127e06cb3699e51010c352ee6d3692b5d880a1075a8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-30.js",
+    "sha256": "40c72dfa374776ac609319df9658ec9140707344062272b2a0d8dd5a1acbe90e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-30.js",
+    "sha256": "40c72dfa374776ac609319df9658ec9140707344062272b2a0d8dd5a1acbe90e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-31.js",
+    "sha256": "a6ddaa217dbcfa4ec0bbd9f513bc881470a61a26536a640853ddf78a491ad80f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-31.js",
+    "sha256": "a6ddaa217dbcfa4ec0bbd9f513bc881470a61a26536a640853ddf78a491ad80f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-32.js",
+    "sha256": "f9c6ac6fa45b8ba964f62ace061a14211956bccbcb2754a9b643a895e47b5bd6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-32.js",
+    "sha256": "f9c6ac6fa45b8ba964f62ace061a14211956bccbcb2754a9b643a895e47b5bd6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-33.js",
+    "sha256": "2b43f4868ed36fe98ea178acb941a320efda1f0f9bf4260a4f1788a710e5335b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-33.js",
+    "sha256": "2b43f4868ed36fe98ea178acb941a320efda1f0f9bf4260a4f1788a710e5335b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-4.js",
+    "sha256": "bcd936c643eeae039d6e9c2072f5876bf2c67eaa760b8c0d164d4461bfd8a7b1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-4.js",
+    "sha256": "bcd936c643eeae039d6e9c2072f5876bf2c67eaa760b8c0d164d4461bfd8a7b1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-5.js",
+    "sha256": "0200d7fa03ef91283e823282a8ed019398c948c133e5fd4303bc9b07b75c590b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-5.js",
+    "sha256": "0200d7fa03ef91283e823282a8ed019398c948c133e5fd4303bc9b07b75c590b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-6.js",
+    "sha256": "9a3da9d0d49179766bb3466140805436718e9c29f9e1e0bbdb6c1bebd4cb4e61",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-6.js",
+    "sha256": "9a3da9d0d49179766bb3466140805436718e9c29f9e1e0bbdb6c1bebd4cb4e61",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-7.js",
+    "sha256": "f423953f9b420b354410c58d1c4c233d150f256f2cf45b3a72f201d3125b8c8f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-7.js",
+    "sha256": "f423953f9b420b354410c58d1c4c233d150f256f2cf45b3a72f201d3125b8c8f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-8.js",
+    "sha256": "6580d534d4a5adb944be774337a4984bdeb1d9b789743e3d02921797fea3788c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-8.js",
+    "sha256": "6580d534d4a5adb944be774337a4984bdeb1d9b789743e3d02921797fea3788c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-9.js",
+    "sha256": "1aceedb7cc87f7ba660ecd239f970c4c6bac54c0e03ee62c9f9ba1b53bb9d369",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-i-9.js",
+    "sha256": "1aceedb7cc87f7ba660ecd239f970c4c6bac54c0e03ee62c9f9ba1b53bb9d369",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-1.js",
+    "sha256": "2f53f9326f4fef74089bbdf9b8e64ed9d616223fb4296b193ad5bcede084ce21",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-1.js",
+    "sha256": "2f53f9326f4fef74089bbdf9b8e64ed9d616223fb4296b193ad5bcede084ce21",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-10.js",
+    "sha256": "734d236470311b6057b38612b3f13de27dc9bd5fa24fee959683e8b372b97f6a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-10.js",
+    "sha256": "734d236470311b6057b38612b3f13de27dc9bd5fa24fee959683e8b372b97f6a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-11.js",
+    "sha256": "f79e06a192d60c54a9a31acf2323734e353b2e96f92a7b28ae731e0705c28c5d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-11.js",
+    "sha256": "f79e06a192d60c54a9a31acf2323734e353b2e96f92a7b28ae731e0705c28c5d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-12.js",
+    "sha256": "00904c4e79c803d047dd54b2b7508a44663ea4f5887d0551a035c5547c476481",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-12.js",
+    "sha256": "00904c4e79c803d047dd54b2b7508a44663ea4f5887d0551a035c5547c476481",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-13.js",
+    "sha256": "acf9cc5427bc4996b70c5555defdfb1afa889ff585ac487cd61ff49606bee0d0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-13.js",
+    "sha256": "acf9cc5427bc4996b70c5555defdfb1afa889ff585ac487cd61ff49606bee0d0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-14.js",
+    "sha256": "46c60a5d925666f41c3206134db306bc6cc19457eef6217cc17aad6bd9fddc4c",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-14.js",
+    "sha256": "46c60a5d925666f41c3206134db306bc6cc19457eef6217cc17aad6bd9fddc4c",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-16.js",
+    "sha256": "560401e3266a27585dd1a77068fd013e5c8f88bca278b479ec60fe3ace9e368e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-16.js",
+    "sha256": "560401e3266a27585dd1a77068fd013e5c8f88bca278b479ec60fe3ace9e368e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-17.js",
+    "sha256": "9089c4b2f4610934a634a9895684daeb33adc7ff3a68e7d5d1bafd9a992dff0b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-17.js",
+    "sha256": "9089c4b2f4610934a634a9895684daeb33adc7ff3a68e7d5d1bafd9a992dff0b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-18.js",
+    "sha256": "fff46b85b73a057ffc691dceb7a536c5fa9a33f46eaba38f33a0ba69b1edb89f",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-18.js",
+    "sha256": "fff46b85b73a057ffc691dceb7a536c5fa9a33f46eaba38f33a0ba69b1edb89f",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-19.js",
+    "sha256": "d0a63d98b444cf0e196b06f29737f6925ed7c93f91fd29510ed2726faeef8fd8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-19.js",
+    "sha256": "d0a63d98b444cf0e196b06f29737f6925ed7c93f91fd29510ed2726faeef8fd8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-2.js",
+    "sha256": "6b48556c64f7024005782d90edc8049f0f487d1f3e38ff403c2a3ab65868abe5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-2.js",
+    "sha256": "6b48556c64f7024005782d90edc8049f0f487d1f3e38ff403c2a3ab65868abe5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-20.js",
+    "sha256": "f29f2d3cd869414b20af1eedb2605b0d0b2ccb54dd8c1a68269a488971ac556c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-20.js",
+    "sha256": "f29f2d3cd869414b20af1eedb2605b0d0b2ccb54dd8c1a68269a488971ac556c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-21.js",
+    "sha256": "db5c710c0749e6f496931d451973f81604cc633af6afe9893370e3d79e7d87d9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-21.js",
+    "sha256": "db5c710c0749e6f496931d451973f81604cc633af6afe9893370e3d79e7d87d9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-22.js",
+    "sha256": "88ae16ab1159be67f32cacff437404166608e7daa282c94c6cb7f34fdea38e1d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-22.js",
+    "sha256": "88ae16ab1159be67f32cacff437404166608e7daa282c94c6cb7f34fdea38e1d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-23.js",
+    "sha256": "9ff0a9bdd6a685d3a534eb12314226dc155f1064d0c38d3cc215d528e7bd573f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-23.js",
+    "sha256": "9ff0a9bdd6a685d3a534eb12314226dc155f1064d0c38d3cc215d528e7bd573f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-24.js",
+    "sha256": "aa241c6df3bb83e0544a05cf767a57fe0d100278b8130a40cdfe256a1d22768d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-24.js",
+    "sha256": "aa241c6df3bb83e0544a05cf767a57fe0d100278b8130a40cdfe256a1d22768d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-25.js",
+    "sha256": "f8f06fe32feb978ba61ef6aa408af1b687cc796eb449f1d1d69754f7965d992f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-25.js",
+    "sha256": "f8f06fe32feb978ba61ef6aa408af1b687cc796eb449f1d1d69754f7965d992f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-26.js",
+    "sha256": "f7d8ca030b3a48ef1245f8d5c1b9d2fb690422b5afcef9d22176ad81a7ec2cfe",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-26.js",
+    "sha256": "f7d8ca030b3a48ef1245f8d5c1b9d2fb690422b5afcef9d22176ad81a7ec2cfe",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-27.js",
+    "sha256": "4208a5eb4a610a3780d1a82c7a55a1f1e5e0124cdcedd4b80bbdb4f82085002d",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-27.js",
+    "sha256": "4208a5eb4a610a3780d1a82c7a55a1f1e5e0124cdcedd4b80bbdb4f82085002d",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-28.js",
+    "sha256": "326dd045b85800da2a523c90d9e2952b089db545ccfd23d8a9b3effab24de8a1",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-28.js",
+    "sha256": "326dd045b85800da2a523c90d9e2952b089db545ccfd23d8a9b3effab24de8a1",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-29.js",
+    "sha256": "42c0c927dbf36aaecce976e24de2edea55e72131dae002a54e4bda33c739b540",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-29.js",
+    "sha256": "42c0c927dbf36aaecce976e24de2edea55e72131dae002a54e4bda33c739b540",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-3.js",
+    "sha256": "a7ff44b464522abfc71b5cbf9eaa05a59deb42ea0f790ef5b8791a88cff1bca5",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-3.js",
+    "sha256": "a7ff44b464522abfc71b5cbf9eaa05a59deb42ea0f790ef5b8791a88cff1bca5",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-30.js",
+    "sha256": "e2dc3340e8b14ce5be9cadadcb45718a51be6200d9306efa531ff4b49c6be8a2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-30.js",
+    "sha256": "e2dc3340e8b14ce5be9cadadcb45718a51be6200d9306efa531ff4b49c6be8a2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-31.js",
+    "sha256": "4a047cbd3d1583a499ea0f966691ea9cf5e921d2eebeffe402978fb2e6176d88",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-31.js",
+    "sha256": "4a047cbd3d1583a499ea0f966691ea9cf5e921d2eebeffe402978fb2e6176d88",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-32.js",
+    "sha256": "0640e2866cbca3bd891353c1d544b662624909b2905e84717a4ceda1cf39bd97",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-32.js",
+    "sha256": "0640e2866cbca3bd891353c1d544b662624909b2905e84717a4ceda1cf39bd97",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-33.js",
+    "sha256": "fb2f94b1dc2fee74806dc46b14ce2740358df697e2b585748d8eb311de9c04a3",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-33.js",
+    "sha256": "fb2f94b1dc2fee74806dc46b14ce2740358df697e2b585748d8eb311de9c04a3",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-34.js",
+    "sha256": "203c5adaba5d9e6bea4c891874478f7a4b595e014f3ac0f877c99a06f71feee4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-34.js",
+    "sha256": "203c5adaba5d9e6bea4c891874478f7a4b595e014f3ac0f877c99a06f71feee4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-35.js",
+    "sha256": "f757d61eae8a4b645e67d4f1415b15a83e7e78bc49edd654091037e8db59e613",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-35.js",
+    "sha256": "f757d61eae8a4b645e67d4f1415b15a83e7e78bc49edd654091037e8db59e613",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-37.js",
+    "sha256": "cefee016e99aa4341d4b4916418b9cea88e8432446894e0354823abad8f5865f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-37.js",
+    "sha256": "cefee016e99aa4341d4b4916418b9cea88e8432446894e0354823abad8f5865f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-4-s.js",
+    "sha256": "53dcdf9e2550a2a5d3bf44a7702bbd45510cf506758e51e5f66baaf69b64dc78",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-4.js",
+    "sha256": "d013bcc66e89beb4fc178ffb971e3f2909c083a2a2bca1418baf6e89620bc02a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-4.js",
+    "sha256": "d013bcc66e89beb4fc178ffb971e3f2909c083a2a2bca1418baf6e89620bc02a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-5.js",
+    "sha256": "971e3b4849e69e00a91280b71706fe632f4c36d445707d0d305c7f0398fcea8e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-5.js",
+    "sha256": "971e3b4849e69e00a91280b71706fe632f4c36d445707d0d305c7f0398fcea8e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-7.js",
+    "sha256": "9919ea2e29a345d528b6fbadca11992b593c55dd4a7696eb90ae00e4245fd917",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-7.js",
+    "sha256": "9919ea2e29a345d528b6fbadca11992b593c55dd4a7696eb90ae00e4245fd917",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-8.js",
+    "sha256": "6ab2b5fffde8a70c937f2bf034cff7921b2a9a4b1556789b5542d4693148824c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-8.js",
+    "sha256": "6ab2b5fffde8a70c937f2bf034cff7921b2a9a4b1556789b5542d4693148824c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-9.js",
+    "sha256": "42880ab006ad64afa8219756c9069a7b0ec6d48311af058b714e12cb8fd255e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-9.js",
+    "sha256": "42880ab006ad64afa8219756c9069a7b0ec6d48311af058b714e12cb8fd255e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/length.js",
+    "sha256": "e6bf475da6b55818d3baf0b9b54cbcb020de3e4f70043e4dd53401623a659351",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/name.js",
+    "sha256": "2111e675be5afdd05a1b060cb9eb424e3646708bae0398c14b2ba31bb2302e3b",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/reduce/prop-desc.js",
+    "sha256": "6bb3f9c36f9f735f4e3355570ad20b8652acd20f8ae1da4e75e472499518b046",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

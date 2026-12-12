@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex p075_review",
+  "base": "434a88461bf4a3765e35519090292730ceeaeb17",
+  "verified": "5d818bf3a644ea283cc2da2e50ba171f0f9d0980",
+  "head": "5d818bf3a644ea283cc2da2e50ba171f0f9d0980",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p075-reduce/prophet",
+  "before": {
+    "src/array/prototype.ts": "4773867ce3890dbec3aa64c55245ee149c032dcda39a3ba5c234c4ea1ebf58f0",
+    "src/array/reduce.ts": "734b99cba8e6ad242b321a3d5f2dc603d91ebd2899aa782825d843fa2e6ef5e7",
+    "src/array/search.ts": "4795a10a4a2a2f9fcd77fced923f46fe278a56d96bee7e015ec1d8d833f928a0",
+    "test/array-reduce.spec.ts": "7386b4011ba1cbc7cc606908a091676bb49cbfc91b55f801292065ec51a4ad18",
+    "test/test262.spec.ts": "14927716161f9fdb366b96484722aafa79f03295b0ba8c01a4ef10fafa46ef3a"
+  },
+  "after": {
+    "src/array/prototype.ts": "4773867ce3890dbec3aa64c55245ee149c032dcda39a3ba5c234c4ea1ebf58f0",
+    "src/array/reduce.ts": "734b99cba8e6ad242b321a3d5f2dc603d91ebd2899aa782825d843fa2e6ef5e7",
+    "src/array/search.ts": "4795a10a4a2a2f9fcd77fced923f46fe278a56d96bee7e015ec1d8d833f928a0",
+    "test/array-reduce.spec.ts": "7386b4011ba1cbc7cc606908a091676bb49cbfc91b55f801292065ec51a4ad18",
+    "test/test262.spec.ts": "14927716161f9fdb366b96484722aafa79f03295b0ba8c01a4ef10fafa46ef3a"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check 434a884 5d818bf",
+    "git diff --name-only 434a884 | xargs shasum -a 256 | tee /tmp/prophet-p075/review-before",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck > /tmp/prophet-p075/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-reduce.spec.ts test/array-filter.spec.ts test/array-map.spec.ts test/array-foreach.spec.ts test/array-some.spec.ts test/array-every.spec.ts test/array-indexof.spec.ts test/in-operator.spec.ts test/debug-import.spec.ts test/test262.spec.ts > /tmp/prophet-p075/review-suite.log 2>&1",
+    "python3 /tmp/prophet-p075/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts >/tmp/prophet-p075/review-extra.log 2>&1 (detached disposable 5d818bf, copy retained at /tmp/prophet-p075/review.spec.ts)",
+    "git diff --name-only 434a884 5d818bf | xargs shasum -a 256 > /tmp/prophet-p075/review-after",
+    "cmp /tmp/prophet-p075/review-before /tmp/prophet-p075/review-after"
+  ],
+  "results": "Typecheck and 10 suites passed with 2876 passed, 46 skipped. All 6 independent symbolic probes matched both pinned Node inputs. Additional branch budget control passed. All 254 installed reduce sources matched locked archive by SHA512 for archive and SHA256 for files. Activation set matched survey with 85 files and 169 variants.",
+  "probes": [
+    "Conditional callback arithmetic",
+    "Conditional length truncation",
+    "Conditional prototype write during callback",
+    "Conditional receiver identity and seed",
+    "Conditional accumulator alias mutation",
+    "Conditional non-callable error",
+    "Shared budget across conditional length branches"
+  ],
+  "review": "No blocker identified. Checked omission vs undefined, callbacks returning false, conditional holes, saved length, fresh inherited reads, explicit stops, forked prefix effects, unknown results, budget and registration. P074 filter entry and cases preserved. Evidence captures merged files after integration onto P074.",
+  "limitations": [
+    "Focused suite only. Did not independently rerun inactive variants.",
+    "Primitive boxing, unclassified callback, unknown length and unresolved indexed lookup retain boundaries. Bounded to 4096 positions, 16 nested unresolved positions and 128 prototype objects."
+  ]
+}

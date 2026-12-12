@@ -1,0 +1,79 @@
+{
+  "task": "P075 Array.prototype.reduce",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p075-reduce/prophet",
+  "base": "00d08c8373aa3df066c2ea5db52ab37ae7143e88",
+  "worker": "Codex p075_reduce",
+  "dependencies": "P074 IndexedVisitor and atIndex export included, plus reduce method union",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/array/prototype.ts": "c6dd832ab86fca891978627752a0222b7c629c716244719ca9a7db3075d37dcc",
+    "src/array/reduce.ts": "734b99cba8e6ad242b321a3d5f2dc603d91ebd2899aa782825d843fa2e6ef5e7",
+    "src/array/search.ts": "4795a10a4a2a2f9fcd77fced923f46fe278a56d96bee7e015ec1d8d833f928a0",
+    "test/array-reduce.spec.ts": "7386b4011ba1cbc7cc606908a091676bb49cbfc91b55f801292065ec51a4ad18",
+    "test/test262.spec.ts": "5cd04161b69675061fa7d38d9b75da9d8bed4809a2c9ba72886d047d672226ff"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-reduce.spec.ts test/array-reduce-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "99942356efe798340309b8ab0eb4ed3f87e31dee71d6e0a99488bbe5cc4f1163"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-reduce.spec.ts test/array-reduce-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "4e31544a632d60ef9df063e4a2404946e7087fcd8354b053651871773f069b4d"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-reduce.spec.ts ",
+      "exit": 0,
+      "logSHA256": "d4867ecc072678ca445acc916752991f668e651de3b93de08cf904c11106eba2"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-reduce.spec.ts test/test262.spec.ts test/array-indexof.spec.ts test/array-every.spec.ts test/array-some.spec.ts test/array-map.spec.ts test/array-foreach.spec.ts",
+      "exit": 0,
+      "logSHA256": "be2ea004fb0d12af2316dd6e929e7977399b0ee5e44a504978d27dbc54c6aed5"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "Archive SHA512 matched yarn.lock and raw candidate SHA256 matched all archive files. All variants passing required per file.",
+    "surveySHA256": "333c8dd02cf29d32a945d934e723e086a4e2cd49e8d773040fd9c612686db635",
+    "red": {
+      "files": 254,
+      "variants": 502,
+      "passingFiles": 0,
+      "passingVariants": 0,
+      "activatedVariants": 0,
+      "sha256": "9f93130b3e9ac07d7a53d77783baaa89fa31088aea5030dc61dd3fc241fd1ae8"
+    },
+    "final": {
+      "files": 254,
+      "variants": 502,
+      "passingFiles": 85,
+      "passingVariants": 169,
+      "activatedVariants": 169,
+      "sha256": "c31ac4f1502b683637541117c2089387073ed358e2b80319d775497340921e1d"
+    }
+  },
+  "summary": "Before implementation 13 failures out of 14 local specs. All 17 final local specs passing with 8 native Node comparisons. 7 suites 2644 passed, 46 existing skips. git diff --check passed. Full suite delegated to root.",
+  "guards": [
+    "primitive boxing or exotic receiver (including stringData)",
+    "unclassified callback",
+    "shared length conversion and open length boundary",
+    "shared atIndex unresolved / unmodeled own and prototype presence, invalid or cyclic lookup, prototype depth 128",
+    "4096 cumulative visited positions and 16 nested unresolved positions",
+    "guest TypeError with generic empty message for invalid callback, nullish receiver, empty unseeded reduction"
+  ],
+  "scope": "Ordinary modeled data and finite indexed layouts. No new host model, no package-specific behavior."
+}

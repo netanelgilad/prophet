@@ -17,3 +17,8 @@ does not authorize enumeration. The package scans for option names
 before using DEBUG. A partial environment must leave that scan unfinished.
 For filter, preserve the initial length but check presence at each visit.
 A skipped index contributes no element to the compacted result.
+
+In [reduce](../../src/array/reduce.ts), no initial accumulator differs
+from a guest undefined seed. Holes do not seed the reduction. A present
+callback result of false still replaces the accumulator. Keep these
+states separate even when a conditional write changes a future index.
