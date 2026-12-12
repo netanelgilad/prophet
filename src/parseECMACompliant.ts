@@ -30,7 +30,7 @@ export function parseECMACompliant(code: string): ESTree.Program {
     throw error;
   }
   if (code.includes("in")) restoreInPrecedence(program);
-  restoreBigIntStaticKeyMetadata(program, code);
+  restoreNumericLiterals(program, code);
   sanitizeRegExpLiterals(program);
   correctStringLiteralValues(program);
   validateDeclarations(program, false);
@@ -270,13 +270,37 @@ function collectBoundNames(pattern: any, names: { add(name: string): void }): vo
   }
 }
 
+// Cherow accumulates the digits of some integers in binary64, rounding
+// repeatedly, and can read a legacy octal as decimal before punctuation.
+// Convert the original Number token once. Number(string) handles decimals
+// and explicit bases, but not separators or Annex B implicit octal.
+function numericLiteralValue(raw: string): number {
+  if (raw.includes("_")) {
+    // Cherow admits misplaced decimal separators. Stripping these blindly
+    // would turn invalid source into a valid token, including after a zero.
+    if (/^0[0-9]*_|(?:^|[^0-9])_|_(?:$|[^0-9])/.test(raw)) {
+      throw new SyntaxError("Invalid numeric separator");
+    }
+    raw = raw.replace(/_/g, "");
+  }
+  if (/^0[0-7]+$/.test(raw)) return Number("0o" + raw.slice(1));
+  if (/^0[0-7]+[.eE]/.test(raw)) throw new SyntaxError("Invalid legacy octal literal");
+  const value = Number(raw);
+  if (Number.isNaN(value)) throw new SyntaxError("Invalid numeric literal");
+  return value;
+}
+
 // Cherow drops BigInt metadata on noncomputed Property keys and gives their
 // Identifier a rounded Number name. Restore only admission metadata from the
 // original token endpoint, never that rounded value. This does not reject syntax:
 // an uncalled function still has no reached key evaluation. Parser offsets are
 // transient; retain the prior AST shape apart from the missing bigint marker.
-function restoreBigIntStaticKeyMetadata(node: any, source: string): void {
+function restoreNumericLiterals(node: any, source: string): void {
   if (!node || typeof node !== "object") return;
+  if (node.type === "Literal" && typeof node.value === "number" &&
+      typeof node.raw === "string" && !Object.prototype.hasOwnProperty.call(node, "bigint")) {
+    node.value = numericLiteralValue(node.raw);
+  }
   if (node.type === "Property" && !node.computed && node.key &&
       node.key.type === "Identifier" && typeof node.key.name === "number") {
     const end = node.key.end;
@@ -289,7 +313,7 @@ function restoreBigIntStaticKeyMetadata(node: any, source: string): void {
   Object.keys(node).forEach(key => {
     if (key === "loc") return;
     const child = node[key];
-    if (Array.isArray(child)) child.forEach(item => restoreBigIntStaticKeyMetadata(item, source));
-    else restoreBigIntStaticKeyMetadata(child, source);
+    if (Array.isArray(child)) child.forEach(item => restoreNumericLiterals(item, source));
+    else restoreNumericLiterals(child, source);
   });
 }
