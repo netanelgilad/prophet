@@ -19,6 +19,7 @@ type AtomSet = { parts: SetPart[]; invert: boolean };
 type Node = { kind: "set"; set: AtomSet } | { kind: "start" | "end" } |
   { kind: "sequence" | "alternative"; children: Node[] } |
   { kind: "capture"; child: Node; slot: number } |
+  { kind: "negativeLookahead"; child: Node } |
   { kind: "repeat"; child: Node; min: number; max: number; lazy: boolean; firstSlot: number; pastSlot: number };
 const singleton = (code: number): SetPart => ({ ranges: [[code, code]], invert: false });
 const digit = (c: string) => c >= "0" && c <= "9";
@@ -29,7 +30,7 @@ class Parser {
   private index = 0;
   captureCount = 0;
   constructor(private source: string, private ignoreCase: boolean,
-    private boundary = regexpBoundary, private exhausted = budget, private captures: "ignore" | "reject" | "record" = "ignore") {}
+    private boundary = regexpBoundary, private exhausted = budget, private mode: "boolean" | "length" | "captures" = "boolean") {}
   private character(code: number): SetPart {
     if (this.ignoreCase && code > 127) return this.boundary("ignoreCase non-ASCII pattern characters");
     return singleton(code);
@@ -86,16 +87,21 @@ class Parser {
     const c = this.source[this.index++];
     if (c === "(") {
       let slot: number | undefined;
+      let negative = false;
       if (this.peek() === "?") {
         this.index++;
-        if (this.source[this.index++] !== ":") return this.boundary("lookaround or named groups");
-      } else if (this.captures === "reject") return this.boundary("capturing groups");
-      else if (this.captures === "record") {
+        const marker = this.source[this.index++];
+        // Only the ordered matcher can discard assertion-local alternatives.
+        if (marker === "!" && this.mode !== "boolean") negative = true;
+        else if (marker !== ":") return this.boundary("lookaround or named groups");
+      } else if (this.mode === "length") return this.boundary("capturing groups");
+      else if (this.mode === "captures") {
         if (this.captureCount >= 32) return this.exhausted("capture count");
         slot = this.captureCount++; // Number by opening parenthesis, before nested groups.
       }
       const child = this.disjunction(depth + 1);
       if (this.source[this.index++] !== ")") return this.boundary("group syntax");
+      if (negative) return { kind: "negativeLookahead", child };
       return slot === undefined ? child : { kind: "capture", child, slot };
     }
     if (c === "^") return { kind: "start" };
@@ -246,7 +252,7 @@ export function matches(source: string, input: string, ignoreCase = false): bool
 
 // Consumers of match lengths alone must still reject observable captures.
 export function orderedMatcher(source: string, input: string, ignoreCase = false) {
-  const match = ordered(source, input, ignoreCase, "reject");
+  const match = ordered(source, input, ignoreCase, "length");
   return (start: number) => {
     const result = match(start);
     return result && result.end;
@@ -258,13 +264,13 @@ export type CaptureMatch = { end: number; captures: (string | undefined)[] };
 // Sticky UTF-16 offsets, captures in opening-parenthesis order. The full
 // match is input.slice(start, end), separate from the numbered captures.
 export function orderedCaptureMatcher(source: string, input: string, ignoreCase = false) {
-  return ordered(source, input, ignoreCase, "record");
+  return ordered(source, input, ignoreCase, "captures");
 }
 
 // A LIFO worklist implements ordered backtracking. Every transition, including
 // returning from a group or a repeat, goes through the worklist. Only the
 // parser and character tests are shared with the Boolean NFA.
-function ordered(source: string, input: string, ignoreCase: boolean, mode: "reject" | "record") {
+function ordered(source: string, input: string, ignoreCase: boolean, mode: "length" | "captures") {
   function boundary(detail: string): never {
     throw new UnsupportedAnalysisError("Ordered RegExp matching does not yet support " + detail);
   }
@@ -311,6 +317,13 @@ function ordered(source: string, input: string, ignoreCase: boolean, mode: "reje
         if (index === node.children.length) push(() => next(position, values));
         else push(() => visit(node.children[index], position, values, (end, updated) =>
           visit(node, end, updated, next, index + 1)));
+      } else if (node.kind === "negativeLookahead") {
+        // Resume with the original position and registers only after every
+        // child path fails. A single match cancels that continuation and all
+        // pending child paths, leaving outer alternatives intact.
+        const outer = stack.length;
+        push(() => next(position, values));
+        push(() => visit(node.child, position, values, () => { stack.length = outer; }));
       } else if (node.kind === "capture") {
         push(() => visit(node.child, position, values, (end, updated) => {
           const saved = copy(updated);

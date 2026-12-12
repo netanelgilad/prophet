@@ -55,6 +55,10 @@ const activeCorpus = [
   "built-ins/String/prototype/toUpperCase/special_casing.js",
   "built-ins/String/prototype/toUpperCase/supplementary_plane.js",
   "built-ins/String/prototype/toUpperCase/this-value-not-obj-coercible.js",
+  // P092 Unicode-mode rejection of quantified assertions.
+  "built-ins/RegExp/unicode_restricted_quantifiable_assertion.js",
+  "language/literals/regexp/u-invalid-optional-negative-lookahead.js",
+  "language/literals/regexp/u-invalid-range-negative-lookahead.js",
   // P085 bitwise OR, left shift and captured compound assignments.
   "language/expressions/bitwise-not/S9.5_A2.2_T2.js",
   "language/expressions/bitwise-or/S11.10.3_A1.js",
