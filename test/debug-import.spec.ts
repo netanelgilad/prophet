@@ -478,7 +478,7 @@ test("the original Layer constructor reaches regex execution after parameter rep
   expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
-test("debug reaches uppercase conversion of underscored options with its actual replacement callback",()=>{
+test("debug converts underscored options with its actual replacement callback",()=>{
   installDebug();
   const source=`
     const debug=require("debug");
@@ -487,6 +487,23 @@ test("debug reaches uppercase conversion of underscored options with its actual 
   const env={DEBUG_SHOW_HIDDEN:"enabled",DEBUG_COLORS:"no"};
   expect(native(source,env)).toBe(true);
   const result=analyze(source,{envComplete:true,env,stdout:"pipe",stderr:"pipe"});
-  expect(result.diagnostic).toMatch(/toUpperCase/);
-  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("the same underscored option can enable or disable inspect output settings",()=>{
+  installDebug();
+  const source='module.exports=require("debug").inspectOpts.showHidden;';
+  const result=analyze(source,{envComplete:true,env:{
+    DEBUG_SHOW_HIDDEN:{select:{condition:{ref:"show"},then:"enabled",else:"off"}}
+  },stdout:"pipe",stderr:"pipe"},{show:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("show");
+  const output=result.completion as TESBoolean;
+  expect(resolveBoolean(output,[])).toBeUndefined();
+  for(const show of [false,true]) {
+    const expected=native(source,{DEBUG_SHOW_HIDDEN:show?"enabled":"off"});
+    expect(expected).toBe(show);
+    expect(resolveBoolean(output,assume([],flag,show))).toBe(show);
+  }
 });
