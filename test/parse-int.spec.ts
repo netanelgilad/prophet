@@ -1,7 +1,11 @@
 import { execFileSync } from "child_process";
 import { evaluateCode, nodeInitialExecutionContext, hasExecutionBoundary, isForkedCompletion, isThrownValue } from "../src";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
-import { Any } from "../src/types";
+import { ESBoolean } from "../src/boolean/ESBoolean";
+import { ESObject } from "../src/Object";
+import { toPrimitiveSymbol } from "../src/Object/wellKnownSymbols";
+import { ESString } from "../src/string/String";
+import { Any, ESNumber } from "../src/types";
 import { assertPinnedNode } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
@@ -73,15 +77,96 @@ describe("parseInt", () => {
     compare(`const proof = parseInt.length === 2 && parseInt.name === "parseInt";`);
   });
 
-  test("non-string inputs remain an explicit gap", () => {
-    const [completion] = run('parseInt(42);');
-    expect(completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
-      message: "parseInt non-string inputs are not yet supported" });
+  test("converts missing and primitive inputs before collecting digits", () => {
+    compare(`const a=parseInt(), b=parseInt(undefined,10), c=parseInt(null), d=parseInt(true);
+      const proof=a!==a && b!==b && c!==c && d!==d && parseInt(-42.7)===-42 &&
+        parseInt(1e21)===1 && parseInt(undefined,36)===86464843759093 &&
+        parseInt(true,36)===1389110 && parseInt(null,36)===1112745;`);
   });
 
-  test("non-number radices remain an explicit gap", () => {
-    const [completion] = run('parseInt("10", "10");');
-    expect(completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
-      message: "parseInt non-number radices are not yet supported" });
+  test("applies ToInt32 to primitive radices including numeric strings", () => {
+    compare(`const a=parseInt("10",true);
+      const proof=a!==a && parseInt(10," 2.9 ")===2 && parseInt("0x10",false)===16 &&
+        parseInt("10","4294967299")===3 && parseInt("10",null)===10 &&
+        parseInt("0xF","not a number")===15 && parseInt("12","0x10")===18;`);
+  });
+
+  test("observes string hint then number hint, each with fallback and receiver", () => {
+    compare(`let order="";
+      const radix={valueOf(){order+="v";return this;},toString(){order+="t";return this.base;}};
+      const text={toString(){order+="s";return this;},valueOf(){order+="n";radix.base="16";return "1b";}};
+      const proof=parseInt(text,radix)===27 && order==="snvt";`);
+  });
+
+  test("a throwing conversion suppresses later work and preserves prior changes", () => {
+    compare(`let order="";
+      const input={toString(){order+="s";throw "X";}};
+      const radix={valueOf(){order+="v";throw "Y";}};
+      try{parseInt(input,radix);}catch(e){order+=e;}
+      try{parseInt({toString(){order+="a";return "bad";}},radix);}catch(e){order+=e;}
+      const broken={toString(){return this;},valueOf(){return this;}};
+      try{parseInt(broken,radix);}catch(e){if(e instanceof TypeError)order+="T";}
+      try{parseInt(1,broken);}catch(e){if(e instanceof TypeError)order+="T";}
+      const proof=order==="sXavYTT";`);
+  });
+
+  test("symbolic text and radix stay correlated through conversion", () => {
+    const result=scope(`let trace="";
+      const value=parseInt({toString(){trace+="s";return flag?10:"11";}},
+        {valueOf(){trace+="v";return flag?"2":3;}});
+      const proof=trace==="sv" && (flag?value===2:value===4);
+      const uncertain=value===2;`,{flag:ESBoolean()});
+    expect(result.proof).toMatchObject({value:true});
+    expect(result.uncertain).toMatchObject({value:undefined});
+  });
+
+  test("a conditional throw skips radix only on that path", () => {
+    const result=scope(`let trace="",value=0;
+      try{value=parseInt({toString(){trace+="s";if(flag)throw "x";return "10";}},
+        {valueOf(){trace+="v";return 2;}});}catch(e){trace+=e;}
+      const proof=flag?trace==="sx"&&value===0:trace==="sv"&&value===2;`,{flag:ESBoolean()});
+    expect(result.proof).toMatchObject({value:true});
+  });
+
+  test("an open digit sequence keeps a completing sibling and prior radix effects", () => {
+    const [done]=run(`let trace="";
+      const value=parseInt(flag?open:"11",{valueOf(){trace+="v";return 2;}});`,
+      {flag:ESBoolean(),open:ESString()});
+    if(!isForkedCompletion(done))throw Error("missing fork");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(done.consequent[1].value.scope.trace).toMatchObject({value:"v"});
+    expect(done.alternate[1].value.scope.value).toMatchObject({value:3});
+  });
+
+  test("open radix, exotic objects and unclassified protocols remain explicit", () => {
+    const hook=Object.assign(ESObject(),{wellKnownSymbols:new Map([[toPrimitiveSymbol,ESNumber(1)]])});
+    for(const item of [hook,ESNumber(),ESString(),{type:"unclassified"}]){
+      for(const source of ['parseInt(item);','parseInt("10",item);']){
+        expect(run(source,{item})[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+      }
+    }
+  });
+
+  test("the digit budget applies after both conversions", () => {
+    const [done,after]=run(`let order="";
+      parseInt({toString(){order+="s";return text;}},{valueOf(){order+="v";return 2;}});`,
+      {text:ESString("1".repeat(65537))});
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+    expect(after.value.scope.order).toMatchObject({value:"sv"});
+  });
+
+  test("symbolic booleans split through both primitive conversions", () => {
+    const result=scope(`const text=parseInt(flag,36), radix=parseInt("10",flag);
+      const proof=flag?text===1389110&&radix!==radix:text===25689038&&radix===10;
+      const uncertain=radix===10;`,{flag:ESBoolean()});
+    expect(result.proof).toMatchObject({value:true});
+    expect(result.uncertain).toMatchObject({value:undefined});
+  });
+
+  test("an open text still evaluates and propagates a throwing radix", () => {
+    const result=scope(`let trace="";
+      try{parseInt(open,{valueOf(){trace+="v";throw "x";}});}catch(e){trace+=e;}
+      const proof=trace==="vx";`,{open:ESString()});
+    expect(result.proof).toMatchObject({value:true});
   });
 });
