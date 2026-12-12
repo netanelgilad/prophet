@@ -1013,3 +1013,9 @@ choice unresolved when adjacent representable values differ.
 
 With DEBUG absent, [debug and ms](debug-target.md) now finish import.
 Compare an enabled namespace under the same process model next.
+
+### P081 symbolic namespace choice
+
+[debug](debug-target.md#a-namespace-choice) now exposes activation and the
+corresponding environment transition in one run. Next validate inclusion
+and exclusion expressions with the same setup.

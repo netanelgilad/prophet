@@ -23,3 +23,11 @@ reference does not fetch the target value a second time.
 The partial control remains unfinished at enumeration. Exercise the
 filter and reduce callbacks on real option names, including disabled
 logging. Keep an incomplete-input control beside each successful import.
+
+## A namespace choice
+
+When DEBUG selects the string app or absence, one run produces two
+histories. Both enumerate names and read DEBUG_FD then DEBUG. The first
+assigns app and enabled("app") returns true. The other deletes DEBUG
+and returns false. Each projection agrees with Node. This tests the
+exported predicate. It establishes no logging or stream delivery.

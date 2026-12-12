@@ -1,0 +1,55 @@
+{
+  "reviewer": "Codex p074_review",
+  "base": "29fd63646aa6835d66a516d7306ab7df840b395d",
+  "verified": "f71d4be5fce631a2f48c455a1077c8c031ef23ba",
+  "head": "f71d4be5fce631a2f48c455a1077c8c031ef23ba",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p081-env-write/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "0cbf9dcaf9ce7d81a4c18881262fcef367d37b5d9ec245220e8537070f2bf6ab",
+    "src/Object/enumeration.ts": "a98323d7ec62f48defc02ee18af1c3220e72e38c020d8c905bdb5f652a9ec49e",
+    "src/effects/index.ts": "1b71be4a43993815dd9fdedd88b19e03188bf0989fb47664e8e5cef85e4d97e9",
+    "src/node/process.ts": "ae136aee9aaaf3ed2f27d676a66f5359b4fea9f304410bb97329f4f6e4b9e27f",
+    "src/types.ts": "8f1bed477c141c7de42577deed323087291cf25cf8ebb3303d816d88a3cb4a94",
+    "test/cli-env-keys.spec.ts": "ffa2711968d20dfc2edd39cd2e96605934d26d46915d20382256f7dd678ccdb9",
+    "test/debug-import.spec.ts": "7d071046fc636af70a397d922672fd2124e0ffc659d930ece7ff5086084a647e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "0cbf9dcaf9ce7d81a4c18881262fcef367d37b5d9ec245220e8537070f2bf6ab",
+    "src/Object/enumeration.ts": "a98323d7ec62f48defc02ee18af1c3220e72e38c020d8c905bdb5f652a9ec49e",
+    "src/effects/index.ts": "1b71be4a43993815dd9fdedd88b19e03188bf0989fb47664e8e5cef85e4d97e9",
+    "src/node/process.ts": "ae136aee9aaaf3ed2f27d676a66f5359b4fea9f304410bb97329f4f6e4b9e27f",
+    "src/types.ts": "8f1bed477c141c7de42577deed323087291cf25cf8ebb3303d816d88a3cb4a94",
+    "test/cli-env-keys.spec.ts": "ffa2711968d20dfc2edd39cd2e96605934d26d46915d20382256f7dd678ccdb9",
+    "test/debug-import.spec.ts": "7d071046fc636af70a397d922672fd2124e0ffc659d930ece7ff5086084a647e"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check 29fd636 f71d4be",
+    "git diff --name-only 29fd636 f71d4be | xargs shasum -a 256",
+    "git diff a8705ba f71d4be",
+    "git diff af28d79 a8705ba | git patch-id --stable",
+    "git diff 29fd636 f71d4be | git patch-id --stable",
+    "python3 $T/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/rebase-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/cli-env-keys.spec.ts test/node-process-environment.spec.ts test/cli-graph.spec.ts test/host-effects.spec.ts test/delete.spec.ts >$T/rebase-suite.log 2>&1",
+    "(cd $T/rebase-wt && node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts >$T/rebase-probes.log 2>&1)"
+  ],
+  "results": "Typecheck passed. Test Suites: 6 passed, 6 total Tests:       70 passed, 70 total All 18 independent controls passed on detached f71d4be. Locked SHA512 and installed SHA256 verified for 17 debug files and 4 nested ms files.",
+  "probes": [
+    "Conditional mixed primitive write, compound write and computed key",
+    "Aliased env or ordinary object",
+    "Delete/reinsert and conditional insertion order",
+    "Negative zero, NaN and Infinity",
+    "Initial heap retained and distinct current graph root",
+    "Partial existing and new key, unpaired surrogate, unknown string, TZ, constructor and arbitrary object stop",
+    "Real debug app and other namespace checks in enabled and disabled native/VM runs",
+    "Mixed object and string setter keeps unfinished attempt beside sibling success"
+  ],
+  "review": "Rebase retains patch ID 778c53a96c6c4b888909122b1d8ce9e5ba9cefb8. Sole change from previous head aligns native cache test TERM=dumb with VM declaration. No blocker found. The VM stores converted text, returns the original RHS, and retains prior snapshots and distinct key order under conditional deletion and addition. Initial probe expected separate paths even for merged traces. Revised controls constrain both original Boolean choices separately to verify the symbolic result. Native Node v24.21.0 matched.",
+  "limitations": [
+    "Focused only. No claims about all Node writes, warning flags, resource failures or other platforms.",
+    "Assumes successful POSIX store, complete environment and admitted concrete text. 256 tracked key limit. No real host write during exploration.",
+    "Debug import and enabled checks only. No logging output claim."
+  ]
+}

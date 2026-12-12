@@ -37,3 +37,9 @@ When an ordinary configurable own property is removed, drop its
 attributes and key position on that branch. Subsequent lookup can reveal
 an inherited property. Creation after removal appends a new string key.
 A nonconfigurable own property instead returns false or throws in strict code.
+
+A conditional variable can have a placeholder in the declaration order
+on its absent arm. Before setting an absent variable, drop that placeholder
+so insertion appends the new name. Compare both orders with [Node](../../test/cli-env-keys.spec.ts).
+Assignment of undefined creates the string "undefined". Deletion removes
+the name.

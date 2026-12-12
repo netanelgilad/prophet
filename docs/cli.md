@@ -473,3 +473,8 @@ capability or formatting behavior.
 In a complete POSIX environment, deleting a supported variable produces
 a `process.env.delete` attempt and a modeled return of true. An absent
 variable also returns true. No OS variable is changed.
+
+A supported assignment to a complete environment records `process.env.set`
+with the key and original value. The returned value is the assignment
+result. Later reads see the converted string. See [process state](node-process.md)
+for restrictions. Simulated assignments do not change the launching process.

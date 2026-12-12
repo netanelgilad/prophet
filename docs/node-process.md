@@ -106,8 +106,14 @@ Deletion through an alias uses process.env.delete with one key argument.
 The POSIX model assumes successful removal for supported variable names
 in a complete environment. Removing a missing variable returns true.
 The return heap reflects removal. The attempt heap retains the old value.
-Partial or unsupported keys stop after the attempt. Assignment and
-replacement still stop the affected path. The current slice does not
+Assignment records process.env.set with the variable name and original
+right-hand side. The operation returns that value and stores the converted
+string in the persistent heap. Supported primitives are strings, numbers,
+Booleans, null and undefined with concrete POSIX text after conversion.
+A selected absent entry gets a fresh position when set. Replacing a present
+entry keeps its position. Growth beyond 256 tracked names stops. Partial
+inputs, unsupported keys, TZ, objects, open text and invalid POSIX values
+stop after the attempt. Replacing process.env remains unsupported. The current slice does not
 model operating-system mutation, startup interpretation of environment
 flags, Windows key folding, or OS updates. Reads use the ordinary property model.
 The host records `process.env.get` for concrete member reads and
@@ -124,7 +130,7 @@ cover absent and empty values, isolation, correlated names and partial outcomes.
 Complete upstream candidates still need additional support.
 
 - [test-process-env.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env.js) exercises process spawning, mutation and own-key behavior.
-- [test-process-env-delete.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env-delete.js) exercises assignment, conversion of undefined and deletion.
+- [test-process-env-delete.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env-delete.js) exercises assignment, conversion of undefined and deletion. Local projections cover these operations. The full upstream harness remains inactive.
 - [test-process-env-sideeffects.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-env-sideeffects.js) requires the inspector and initial mutation.
 
 None of these complete Node tests is counted as passing. Test262 does not cover

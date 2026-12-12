@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P081 process environment writes
+
+[Task](P081-env-write/task.md), [review](P081-env-write/review.md) and
+[validation](P081-env-write/evidence.json). Root implemented the model
+and Codex p074_review independently checked it.
+
 ## P080 ordered regexp split
 
 [Task](P080-regexp-split/task.md), [review](P080-regexp-split/review.md)

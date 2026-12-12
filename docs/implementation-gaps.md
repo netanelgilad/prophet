@@ -2825,3 +2825,13 @@ operations retain 65,536 unit guards. TEST-001/004 retain 98 unselected
 [files](agent-tasks/P080-regexp-split/candidates.json) and
 [46 historical skips](agent-tasks/P080-regexp-split/test262-inventory.json).
 The disabled namespace proof covers specific launches. No gap closes.
+
+## P081 reconciliation — simulated environment assignment
+
+PROCESS-001/HOST-002/REPORT-001 retain partial declarations, unsupported
+names, TZ side effects, object conversion, open or invalid POSIX text,
+whole-object replacement and OS-level behavior. The model assumes a
+successful update for admitted assignments with at most 256 tracked
+names. No OS environment changes occur. TEST-001 retains the [historical
+inventory](agent-tasks/P081-env-write/test262-inventory.json) and
+[Node candidates](node-process.md#declared-processenv-reads). No gap closes.
