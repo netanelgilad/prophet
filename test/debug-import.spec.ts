@@ -131,7 +131,7 @@ test("unchanged debug checks a namespace after import and keeps the CommonJS cac
     module.exports=log===require("debug") && !log.enabled("example") &&
       log.names.length===0 && log.skips.length===0;
   `;
-  expect(native(source)).toBe(true);
+  expect(native(source,{TERM:"dumb"})).toBe(true);
   const result=analyze(source,{envComplete:true,env:{TERM:"dumb"},stdout:"pipe",stderr:"pipe"});
   expect(result.diagnostic).toBeUndefined();
   expect(result.completion).toMatchObject({value:true});
