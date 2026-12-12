@@ -941,3 +941,9 @@ extrema bounds when values exclude NaN.
 [Conditional reads](supports-color-target.md#ci-markers) exercise shared
 some and explicit platform. Follow the same question into the JSON-driven
 rules in is-ci and ci-info.
+
+### P069 vendor-list operations
+
+[Universal predicates](wiki/array-predicates.md#universal-predicates)
+support array-valued vendor rules. Next validate the full import, the
+hidden list and the conditional output of a caller under pinned Node.

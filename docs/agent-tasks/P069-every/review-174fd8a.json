@@ -1,0 +1,78 @@
+{
+  "base": "670905212b6aca4ab82c78ad87c700fb99397b94",
+  "verified": "174fd8a7976d4379cbcf440a64e2630ede95914a",
+  "reviewer": "Codex p069_review",
+  "before": {
+    "src/array/predicate.ts": "3e5c1f5f115c457b53f1e6ce112b16822d0dd79e3e8bfec910afa1a9d975742e",
+    "src/array/prototype.ts": "799fb5c7ce991c67072c338fa64c89f1bd1c6022e2dd7871f27f94a2c8cc392d",
+    "src/array/search.ts": "3d0cd8cd271531ed6dbc6e35a8c5ff9257e1ce985affedf0ceb8809264b7463d",
+    "test/array-every.spec.ts": "505cff885804cd825cc3664c17b449fdb456c9e1622ec34f495a4dca1d6d8c9c",
+    "test/array-is-array.spec.ts": "3aeadbb4fad96801cd43540e362d929d558128063afec312655d4bd23e2b1560",
+    "test/test262.spec.ts": "1b6c6d6a4d7f3a6587a0166d8121f56016c43f6d8d075af46a6522724826b8c0",
+    "test/unicode-normalization-review.spec.ts": "af4efe808e47eec20aa05a98ffd0c51ead04af6fe353e35976da1b0f3b3d7fb1"
+  },
+  "after": {
+    "src/array/predicate.ts": "3e5c1f5f115c457b53f1e6ce112b16822d0dd79e3e8bfec910afa1a9d975742e",
+    "src/array/prototype.ts": "799fb5c7ce991c67072c338fa64c89f1bd1c6022e2dd7871f27f94a2c8cc392d",
+    "src/array/search.ts": "3d0cd8cd271531ed6dbc6e35a8c5ff9257e1ce985affedf0ceb8809264b7463d",
+    "test/array-every.spec.ts": "505cff885804cd825cc3664c17b449fdb456c9e1622ec34f495a4dca1d6d8c9c",
+    "test/array-is-array.spec.ts": "3aeadbb4fad96801cd43540e362d929d558128063afec312655d4bd23e2b1560",
+    "test/test262.spec.ts": "1b6c6d6a4d7f3a6587a0166d8121f56016c43f6d8d075af46a6522724826b8c0",
+    "test/unicode-normalization-review.spec.ts": "af4efe808e47eec20aa05a98ffd0c51ead04af6fe353e35976da1b0f3b3d7fb1"
+  },
+  "renamed": "src/array/some.ts -> src/array/predicate.ts",
+  "runtime": "v24.21.0",
+  "binary": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "diffCheck": "clean",
+  "archive": {
+    "archive": "test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "prototype/every": {
+      "totalFiles": 212,
+      "testedVariants": 418,
+      "activeFiles": 98,
+      "activeVariants": 194
+    },
+    "isArray": {
+      "totalFiles": 28,
+      "testedVariants": 54,
+      "activeFiles": 17,
+      "activeVariants": 34
+    }
+  },
+  "unicode": {
+    "version": "v24.21.0",
+    "icu": "78.3",
+    "inputLength": 65536,
+    "outputLength": 65536,
+    "inputHashUTF16LE": "c85cdb53b00064a1d858a25ab1ebc049a465411ea5a0d948e55a90885c761bb0",
+    "outputHashUTF16LE": "4ed2d36be9beb5c02959c73a8269ccefb4f22e1af39aecf2644fd27746243ed1",
+    "encodedInBytes": 48,
+    "encodedOutBytes": 48
+  },
+  "commands": [
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/array-every.spec.ts test/array-is-array.spec.ts test/array-some.spec.ts test/array-indexof.spec.ts test/array-indexof-review.spec.ts test/array-map.spec.ts test/unicode-normalization-review.spec.ts test/test262.spec.ts test/cli-environment.spec.ts",
+      "exitCode": 0,
+      "logSha256": "e27a42d55f2387b3b9d07013596fa9a82791c6d7e0efa1cf8e7179904ef2d1a4",
+      "summary": [
+        "Test Suites: 9 passed, 9 total",
+        "Tests:       46 skipped, 2043 passed, 2089 total",
+        "Time:        43.737s"
+      ]
+    }
+  ],
+  "verdict": "Passed. No blockers found.",
+  "notes": [
+    "Reviewed all seven changed files. Every stops only on a falsy callback result, skips absent indices, retains callback ordering, generic ToLength and effectful validation, and shares search budgets with some. IndexOf behavior remains independent. Array.isArray follows conditional identities and uses internal array tags without conversion.",
+    "The exact new child snippet on pinned Node produced a lossless expansion matching direct NFD and explicit U+0327 then U+0300 then U+0315 runs after a single a. Input also matched the original full-size order.",
+    "Pinned ZIP SHA512 matched yarn.lock. All raw installed files in both directories match archive bytes and survey hashes. The sets of all-variant passing files and activated whole files coincide.",
+    "Residual limits include unsupported proxies, unclassified values, primitive boxing, open lengths, incomplete prototypes and indexed exotic objects. Visits are bounded at 4096 positions with 128-object traversal and 16 unresolved continuations. Unactivated candidates are outside the conformance claim."
+  ]
+}

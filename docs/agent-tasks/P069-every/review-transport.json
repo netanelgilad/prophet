@@ -1,0 +1,10 @@
+{
+  "version": "v24.21.0",
+  "icu": "78.3",
+  "inputLength": 65536,
+  "outputLength": 65536,
+  "inputHashUTF16LE": "c85cdb53b00064a1d858a25ab1ebc049a465411ea5a0d948e55a90885c761bb0",
+  "outputHashUTF16LE": "4ed2d36be9beb5c02959c73a8269ccefb4f22e1af39aecf2644fd27746243ed1",
+  "encodedInBytes": 48,
+  "encodedOutBytes": 48
+}

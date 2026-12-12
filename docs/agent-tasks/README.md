@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P069 predicate search and array identity
+
+[Task](P069-every/task.md), [review](P069-every/review.md) and
+[validation](P069-every/evidence.json). Codex p069_every and root
+implemented the operations. Codex p069_review verified the complete tree.
+
 ## P068 short-circuit CI markers
 
 [Task](P068-some/task.md), [review](P068-some/review.md) and

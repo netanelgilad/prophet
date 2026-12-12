@@ -2670,3 +2670,19 @@ upstream candidate for the related os.platform API.
 TEST-001/004 retain 115 excluded some files in the [survey](agent-tasks/P068-some/candidates.json)
 and all 46 [historical skips](agent-tasks/P068-some/test262-inventory.json).
 No stable gap closes.
+
+## P069 reconciliation — every and array identity
+
+ARRAY-001/LANG-009/SYM-004 retain the some limits for every, including
+unsupported primitive receiver boxing, unknown lengths, shared 4,096
+visits, 16 unresolved continuations and 128 prototype objects. Unclassified
+callbacks, callback results and brand operands can stop. Array.isArray
+does not establish Proxy or revoked Proxy semantics. Array constructor
+static writes and descriptors remain guarded. LANG-001 retains member
+update expressions such as this.count++ observed during callback tests.
+
+TEST-001/004 retain exclusions from the [every](agent-tasks/P069-every/candidates.json)
+and [brand](agent-tasks/P069-every/is-array-candidates.json) surveys.
+The [inventory](agent-tasks/P069-every/test262-inventory.json) preserves
+all 46 historical skips. Transport changes retain the full normalization
+case and process timeout. No stable gap closes.

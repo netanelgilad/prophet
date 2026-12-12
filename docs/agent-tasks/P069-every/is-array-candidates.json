@@ -1,0 +1,326 @@
+[
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-1.js",
+    "sha256": "bb352ea76d1745dbb65e82dff251a188f77b8a28f7de144ca6ee5ef00460e66f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-1.js",
+    "sha256": "bb352ea76d1745dbb65e82dff251a188f77b8a28f7de144ca6ee5ef00460e66f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-2.js",
+    "sha256": "67c417ad094e8bfe170c1192c487620bcc94bf9ad6e1a12e59f2a59fe45a269e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-2.js",
+    "sha256": "67c417ad094e8bfe170c1192c487620bcc94bf9ad6e1a12e59f2a59fe45a269e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-3.js",
+    "sha256": "adad324a04c3232cb1badbf683529b16aec3d974306068d1f73f448dbc375078",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-3.js",
+    "sha256": "adad324a04c3232cb1badbf683529b16aec3d974306068d1f73f448dbc375078",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-4.js",
+    "sha256": "53d0e83bb90ef4bc8addca51337dff824fc1cff1f4e720fd0500f633b9e5715e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-4.js",
+    "sha256": "53d0e83bb90ef4bc8addca51337dff824fc1cff1f4e720fd0500f633b9e5715e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-5.js",
+    "sha256": "05af54a929a75a0bf61d4bd356a0ca2bdd81e311e4c76f0a4b7fd44059830627",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-5.js",
+    "sha256": "05af54a929a75a0bf61d4bd356a0ca2bdd81e311e4c76f0a4b7fd44059830627",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-6.js",
+    "sha256": "52289dd5326053983ab72cfcf0833db1dc6067d2182eb1739ca3a360502c1b87",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-6.js",
+    "sha256": "52289dd5326053983ab72cfcf0833db1dc6067d2182eb1739ca3a360502c1b87",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-7.js",
+    "sha256": "633b9a1b0542ea8bc92eb2ceb7e6ba84dade9106ae669273f9df89ca42b080d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-0-7.js",
+    "sha256": "633b9a1b0542ea8bc92eb2ceb7e6ba84dade9106ae669273f9df89ca42b080d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-1.js",
+    "sha256": "dbd58335640a12153ab8085be9db236fea7b4e40cd15cc7dc12e7d9d8d404bd3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-1.js",
+    "sha256": "dbd58335640a12153ab8085be9db236fea7b4e40cd15cc7dc12e7d9d8d404bd3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-10.js",
+    "sha256": "17a7ef4c06ec92f8b377f19858e25efd97c5e3356ac42c486371a8dd660ebe59",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-10.js",
+    "sha256": "17a7ef4c06ec92f8b377f19858e25efd97c5e3356ac42c486371a8dd660ebe59",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-11.js",
+    "sha256": "412d34444c200d4963ad0606fbb48cbbbcef108c8cf425a9a9da92fdd61ff7c5",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-11.js",
+    "sha256": "412d34444c200d4963ad0606fbb48cbbbcef108c8cf425a9a9da92fdd61ff7c5",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-12.js",
+    "sha256": "e19929d03c2c0d09c7c8cb38c39eb0dafa73dd7e46679d11680086355c6c8057",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-12.js",
+    "sha256": "e19929d03c2c0d09c7c8cb38c39eb0dafa73dd7e46679d11680086355c6c8057",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-13.js",
+    "sha256": "fe85832b27f8f9ff61d883f360fb71120d7dad13b078bbf1ee345d9fd4281a46",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-13.js",
+    "sha256": "fe85832b27f8f9ff61d883f360fb71120d7dad13b078bbf1ee345d9fd4281a46",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-15.js",
+    "sha256": "a6f04eb7021731ea3dccb372adf7ac43fd981cdecf31f0db2f317b3d94545fbe",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-15.js",
+    "sha256": "a6f04eb7021731ea3dccb372adf7ac43fd981cdecf31f0db2f317b3d94545fbe",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-2.js",
+    "sha256": "0687ec4d69c115c3c520e33d473ea7c85d5eb3099c7b5c59ba4dadda3cc78c14",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-2.js",
+    "sha256": "0687ec4d69c115c3c520e33d473ea7c85d5eb3099c7b5c59ba4dadda3cc78c14",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-3.js",
+    "sha256": "e44647ae684397f5e4c19bde64331f59464dfa051c69861a30f7d90f77e044a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-3.js",
+    "sha256": "e44647ae684397f5e4c19bde64331f59464dfa051c69861a30f7d90f77e044a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-4.js",
+    "sha256": "76e40c67db92a2787f042eb1db7278b0c96384264ec8ace1b350d597cd0f5b31",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-4.js",
+    "sha256": "76e40c67db92a2787f042eb1db7278b0c96384264ec8ace1b350d597cd0f5b31",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-5.js",
+    "sha256": "6cdbbbfe6beb021cf5183d085f5acff9404435d82199ba4d8572cb1da8e0ed54",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-5.js",
+    "sha256": "6cdbbbfe6beb021cf5183d085f5acff9404435d82199ba4d8572cb1da8e0ed54",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-6.js",
+    "sha256": "e3d764664fc2723bbd22d662a4b1634f4774b68d26d38f926ab7222bba8c75ad",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-6.js",
+    "sha256": "e3d764664fc2723bbd22d662a4b1634f4774b68d26d38f926ab7222bba8c75ad",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-7.js",
+    "sha256": "d86e2694df264efd9884f928b964ae336901c33116f410543711ed4e9931f08d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-7.js",
+    "sha256": "d86e2694df264efd9884f928b964ae336901c33116f410543711ed4e9931f08d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-8.js",
+    "sha256": "5067d8a3ba2cdcfce93ec8b7bb1053863ce7518f714071a63ea3c2971ebcf17d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-8.js",
+    "sha256": "5067d8a3ba2cdcfce93ec8b7bb1053863ce7518f714071a63ea3c2971ebcf17d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-9.js",
+    "sha256": "054758a2ea6fcc29e306c98393b0f6d56c8b05c28c30c05611b7e0e1c05e49c2",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-1-9.js",
+    "sha256": "054758a2ea6fcc29e306c98393b0f6d56c8b05c28c30c05611b7e0e1c05e49c2",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-1.js",
+    "sha256": "ba152936485cb798fe48d5809c6fdab92c0f010be2a78d341cd151ebd82fb755",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-1.js",
+    "sha256": "ba152936485cb798fe48d5809c6fdab92c0f010be2a78d341cd151ebd82fb755",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-2.js",
+    "sha256": "20f0ba2125d027ef45e5385eaa7edc3313e47765c240817f85ea23c1c2320e51",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-2.js",
+    "sha256": "20f0ba2125d027ef45e5385eaa7edc3313e47765c240817f85ea23c1c2320e51",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-3.js",
+    "sha256": "9b1f38b9655bf84cde100a7ba2e5647b24998f03c526004d64494249577b898e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/15.4.3.2-2-3.js",
+    "sha256": "9b1f38b9655bf84cde100a7ba2e5647b24998f03c526004d64494249577b898e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/isArray/descriptor.js",
+    "sha256": "cb501cfb9de957d250aa2d99299168533336d4187d93d54676c0bf03e1426235",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/isArray/name.js",
+    "sha256": "c79dffd8af278928d01d2651386006a941c9b3f1bae4e9058ba102838727e521",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/isArray/proxy-revoked.js",
+    "sha256": "6135abe71840e1a9266e7f4c04c86e085444654bf0efea0077c70eed93d37d7d",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/proxy-revoked.js",
+    "sha256": "6135abe71840e1a9266e7f4c04c86e085444654bf0efea0077c70eed93d37d7d",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/proxy.js",
+    "sha256": "40c3e1e4f114c773ae19e8c51db2145c380a8970aa99d4811822ec507f269dba",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/isArray/proxy.js",
+    "sha256": "40c3e1e4f114c773ae19e8c51db2145c380a8970aa99d4811822ec507f269dba",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  }
+]
