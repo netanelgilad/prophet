@@ -106,3 +106,16 @@ test("a conditional debug import retains the skipped path beside the enumeration
     else expect(done).toMatchObject({value:false});
   }
 });
+
+test("a complete empty environment lets debug filter and reduce its options",()=>{
+  installDebug();
+  const source='module.exports = typeof require("debug");';
+  expect(native(source)).toBe("function");
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toMatch(/parseInt non-string/);
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get"]);
+  expect(calls[1].call.args[0]).toMatchObject({value:"DEBUG_FD"});
+  for (const event of calls) expect(event.call.origin.sourceFile).toBe(join(directory,"node_modules/debug/src/node.js"));
+});

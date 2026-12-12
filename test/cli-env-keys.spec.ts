@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "fs";
 import { removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join } from "path";
-import { effectPaths } from "../src";
+import { effectPaths, isForkedCompletion } from "../src";
 import { runFile } from "../src/cli/runtime";
 import { getArrayElements } from "../src/execution-context/Heap";
 import { ArrayValue } from "../src/array/Array";
@@ -79,4 +79,22 @@ test("complete environment knowledge does not grant mutation",()=>{
     'Object.defineProperty(process.env,"NEW",{value:1})']) {
     expect(run(source,{envComplete:true,env:{EXISTING:"old"}}).status).toBe("analysis-stop");
   }
+});
+
+test("enumeration supports the full entry limit and leaves excessive branching unfinished",()=>{
+  const env:Record<string,unknown>={};
+  for(let i=0;i<256;i++) env["K"+i]="";
+  const source="module.exports=Object.keys(process.env).length;";
+  expect(run(source,{env,envComplete:true}).completion).toMatchObject({value:256});
+  expect(()=>run(source,{env:{...env,EXTRA:""},envComplete:true})).toThrow(/too many process.env/);
+  const conditional:Record<string,unknown>={};
+  for(let i=0;i<8;i++) conditional["V"+i]={select:{condition:{symbolic:"boolean"},then:"yes",else:null}};
+  const result=run(source,{env:conditional,envComplete:true});
+  expect(result.diagnostic).toMatch(/conditional key budget/);
+  if(!result.completion || !isForkedCompletion(result.completion)) throw Error("expected mixed outcomes");
+  const [[,finished],[,unfinished]]= [result.completion.consequent,result.completion.alternate];
+  const completePaths=effectPaths(finished.value.effects,finished.value.knowledge);
+  expect(completePaths.length).toBeGreaterThan(0);
+  expect(completePaths.every(path=>path.events.length===2)).toBe(true);
+  expect(effectPaths(unfinished.value.effects,unfinished.value.knowledge)[0].events.map(e=>e.kind)).toEqual(["call"]);
 });

@@ -95,7 +95,9 @@ export function createProcessModel(options: ProcessModelOptions) {
         properties[key] = value.text;
       } else properties[key] = value;
     }
-    const env = options.envComplete ? ESObject(properties, "readonly-host-data") :
+    const env = options.envComplete ? Object.assign(ESObject(properties, "readonly-host-data"), {
+      unmodeledOwnPropertyInspection: "process.env descriptors"
+    }) :
       Object.assign(ESObject(properties, "unmodeled"), {
       unknownProperties: "Undeclared process.env variable",
       modeledInheritedProperties: absent,
