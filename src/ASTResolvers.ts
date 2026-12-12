@@ -19,6 +19,7 @@ import {
   declareBinding, ExecutionContext
 } from "./execution-context/ExecutionContext";
 import { createFunction, withoutConstruct } from "./Function/Function";
+import { anonymousDefinition, evaluateNamed } from "./Function/name";
 import { unsafeCast } from "@deaven/unsafe-cast.macro";
 import { ESObject } from "./Object";
 import { createNewObjectFromConstructor } from "./Function/construct";
@@ -498,7 +499,15 @@ export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpressi
   assert(ast.left.type === "Identifier", "Destructured assignment is not yet supported");
   const name = (ast.left as ESTree.Identifier).name;
   const reference = bindingReference(context, name);
-  return bindNormal(evaluate(ast.right, context), (value, after) => assignBinding(after, name, value, reference));
+  // A parenthesized left side is not an IdentifierRef for name inference.
+  // Cherow removes parentheses but locates them on the assignment itself.
+  const start = ast.loc && ast.loc.start, left = ast.left.loc && ast.left.loc.start;
+  if (anonymousDefinition(ast.right) && (!start || !left)) {
+    throw new UnsupportedAnalysisError("Function name inference needs assignment source locations");
+  }
+  const result = start && left && start.line === left.line && start.column === left.column
+    ? evaluateNamed(ast.right, name, context) : evaluate(ast.right, context);
+  return bindNormal(result, (value, after) => assignBinding(after, name, value, reference));
 };
 
 function assignSymbolicMember(object: Any, index: TESNumber, assigned: Any,
@@ -579,8 +588,18 @@ export const ReturnStatementResolver: ASTResolver<ESTree.ReturnStatement> = (ast
 export const ThisExpressionResolver: ASTResolver<ESTree.ThisExpression> = (_ast, context) =>
   tuple(context.value.thisValue, context);
 
-function evaluatePropertyValue(property: ESTree.Property, context: TExecutionContext): BranchResult {
-  const result = evaluate(property.value!, context);
+// The same selected key supplies the property and an anonymous function's
+// name. Never stringify an unresolved key or reevaluate its expression.
+function objectLiteralKey(value: Any, context: TExecutionContext): string {
+  return withAnalysisFailureContext(context, () => {
+    if (isESString(value) && typeof value.value === "string") return value.value;
+    if (isESNumber(value) && typeof value.value === "number") return String(value.value);
+    throw new UnsupportedAnalysisError("Computed object keys require a concrete string or number");
+  });
+}
+
+function evaluatePropertyValue(property: ESTree.Property, name: string, context: TExecutionContext): BranchResult {
+  const result = evaluateNamed(property.value!, name, context);
   if (!property.method) return result;
   // Concise methods have normal dynamic receivers but no [[Construct]].
   // The expression produces a fresh function on each object evaluation.
@@ -603,17 +622,23 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
       let name: string;
       if (entry.computed) {
         const key = evaluate(entry.key, after);
-        if (needsContinuation(key[0])) return bindNormal(key, (value, afterKey) => {
-          const selectedName = propertyName(value);
-          return bindNormal(evaluatePropertyValue(entry, afterKey), (item, afterValue) =>
-            build(next, writeProperty(target, selectedName, item, afterValue)));
-        });
-        name = propertyName(key[0]);
+        if (needsContinuation(key[0]) || choiceOf(key[0])) {
+          const written = bindNormal(key, (value, afterKey) =>
+            withMemberChoices(value, afterKey, (selected, branch) => {
+              const selectedName = objectLiteralKey(selected, branch);
+              return bindNormal(evaluatePropertyValue(entry, selectedName, branch), (item, afterValue) =>
+                tuple(Undefined, writeProperty(target, selectedName, item, afterValue)));
+            }));
+          if (needsContinuation(written[0])) return bindNormal(written, (_value, ready) => build(next, ready));
+          after = written[1];
+          continue;
+        }
+        name = objectLiteralKey(key[0], key[1]);
         after = key[1];
       } else name = staticPropertyName(entry.key, after);
       assert(entry.computed || entry.method || entry.shorthand || name !== "__proto__",
         "Object literal prototype setters are not yet supported");
-      const value = evaluatePropertyValue(entry, after);
+      const value = evaluatePropertyValue(entry, name, after);
       if (needsContinuation(value[0])) return bindNormal(value, (item, afterValue) =>
         build(next, writeProperty(target, name, item, afterValue)));
       after = writeProperty(target, name, value[0], value[1]);
@@ -702,7 +727,7 @@ export const VariableDeclarationResolver: ASTResolver<ESTree.VariableDeclaration
         continue;
       }
       const reference = bindingReference(after, name);
-      const result = evaluate(declaration.init, after);
+      const result = evaluateNamed(declaration.init, name, after);
       const next = position + 1;
       if (needsContinuation(result[0])) return bindNormal(result, (value, nextContext) => ast.kind === "var"
         ? bindNormal(assignBinding(nextContext, name, value, reference), (_assigned, afterAssignment) => declare(next, afterAssignment))

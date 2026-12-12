@@ -3,7 +3,8 @@ import { Any, Undefined, isUndefined } from "../types";
 import { TExecutionContext, declareBinding, enterEnvironment, putBinding } from "../execution-context/ExecutionContext";
 import { initializeBinding } from "../execution-context/bindings";
 import { BranchResult } from "../execution-context/branches";
-import { bindNormal, evaluate } from "../evaluate";
+import { bindNormal } from "../evaluate";
+import { evaluateNamed } from "./name";
 import { withValue } from "../conversion/toString";
 import { boundNames } from "./binding-patterns";
 import { identifierName, instantiateDeclarations, variableNames } from "./instantiate";
@@ -42,7 +43,7 @@ export function initializeParameters(
       // Split the original value choices so effects retain their input guards,
       // without requiring reverse inference from a derived undefined test.
       ? withValue(supplied, current, (value, branch) => isUndefined(value)
-        ? evaluate(parameter.right, branch) : [value, branch])
+        ? evaluateNamed(parameter.right, names[index], branch) : [value, branch])
       : [supplied, current];
     return bindNormal(result, (value, after) => {
       const name = names[index];

@@ -19,6 +19,7 @@ import { isObjectValue } from "../conversion/toString";
 import { choiceOf } from "../symbolic";
 import { UnsupportedAnalysisError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
 import { boxSloppyReceiver } from "./boxing";
+import { ESString } from "../string/String";
 
 export function ESFunction(implementation: FunctionImplementation) {
   const result = {
@@ -74,12 +75,12 @@ export const FunctionConstructor = ESFunction(function*(
   // caller/eval stack for location-sensitive host APIs is a separate boundary.
   const creationContext = ExecutionContext({ ...execContext.value, environment: global,
     strict: false, sourceFile: undefined });
-  return tuple(createFunction(definition.body.body, definition.params, creationContext), execContext);
+  return tuple(createFunction(definition.body.body, definition.params, creationContext, definition), execContext);
 });
 
 export function createFunction(
   statements: ESTree.Statement[], params: Array<ESTree.Pattern>, creationContext: TExecutionContext,
-  kind: { async?: boolean; generator?: boolean; arrow?: boolean } = {}
+  kind: { async?: boolean; generator?: boolean; arrow?: boolean; type?: string; id?: ESTree.Identifier | null } = {}
 ) {
   // These kinds change invocation even when their bodies contain no await or
   // yield. Until modeled, never silently create an ordinary synchronous call.
@@ -134,8 +135,13 @@ export function createFunction(
   const firstOptional = params.findIndex(parameter =>
     parameter.type === "AssignmentPattern" || parameter.type === "RestElement");
   Object.assign(result.properties, { length: ESNumber(firstOptional < 0 ? params.length : firstOptional) });
+  // Source functions have an own name, including the empty string. Internal
+  // wrappers created without syntax do not establish this metadata.
+  const fromSource = kind.type === "FunctionDeclaration" || kind.type === "FunctionExpression" ||
+    kind.type === "ArrowFunctionExpression";
+  if (fromSource) Object.assign(result.properties, { name: ESString(kind.id ? kind.id.name : "") });
   Object.assign(result, {
-    unmodeledPropertyReads: ["name", "caller", "arguments"],
+    unmodeledPropertyReads: fromSource ? ["caller", "arguments"] : ["name", "caller", "arguments"],
     unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
   });
   if (kind.arrow) withoutConstruct(result);

@@ -140,9 +140,11 @@ test('repeated binding keys perform fresh shared reads in source order', () => {
 });
 
 test.each(['function() {}', '() => 1', 'function named() {}'])(
-  'function-name inference/metadata remains guarded for default %s', expression => {
-    expect(() => evaluateCode(`const { alias: value = ${expression} } = {}; value.name;`, nodeInitialExecutionContext))
-      .toThrow(/name/);
+  'binding defaults infer the target name unless explicitly named: %s', expression => {
+    const [done, after] = evaluateCode(`const { alias: value = ${expression} } = {}; const result=value.name;`,
+      nodeInitialExecutionContext);
+    expect(done).toBe(Undefined);
+    expect(after.value.scope.result).toMatchObject({ value: expression === 'function named() {}' ? 'named' : 'value' });
   }
 );
 

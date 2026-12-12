@@ -20,7 +20,7 @@ test("ordinary function length writes remain unsupported until descriptors are m
     .toThrow(/Unmodeled host property write/);
 });
 
-test("anonymous default function names remain an explicit inference gap", () => {
-  expect(() => evaluateCode("function f(a = function() {}) { return a.name; } f();", nodeInitialExecutionContext))
-    .toThrow(/Unmodeled property read/);
+test("anonymous default functions take the parameter name when evaluated", () => {
+  const { loaded } = compareModule('function f(a = function() {}) { return a.name; } module.exports = f() === "a";');
+  expect(loaded).toMatchObject({ value: true });
 });

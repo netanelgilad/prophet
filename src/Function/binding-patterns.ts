@@ -5,6 +5,7 @@ import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-con
 import { createError } from "../error/Error";
 import { ESString } from "../string/String";
 import { bindNormal, evaluate } from "../evaluate";
+import { evaluateNamed } from "./name";
 import { staticPropertyName } from "../Object/static-key";
 import { propertyName, readMember } from "../ASTResolvers";
 import { getObjectPrototype, prototypeOf } from "../Object/prototype";
@@ -56,7 +57,8 @@ export function initializeBindingPattern(pattern: ESTree.Pattern, value: Any,
     const resolved = reference || (kind === "var" && target.type === "Identifier"
       ? bindingReference(context, target.name) : undefined);
     return withValue(value, context, (selected, branch) => bindNormal(
-      isUndefined(selected) ? evaluate(pattern.right, branch) : [selected, branch],
+      !isUndefined(selected) ? [selected, branch] : target.type === "Identifier"
+        ? evaluateNamed(pattern.right, target.name, branch) : evaluate(pattern.right, branch),
       (supplied, after) => initializeBindingPattern(target, supplied, kind, after, resolved)));
   }
   if (pattern.type === "ArrayPattern") {

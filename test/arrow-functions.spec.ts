@@ -193,8 +193,12 @@ for (const [parameters, expected] of [
   });
 }
 
-for (const name of ["name", "caller", "arguments"]) {
-  test(`arrow ${name} reads stay explicit gaps until name inference or restricted accessors are modeled`, () => {
+test("arrows inherit the binding name at creation", () => {
+  compare('const callback = () => 7; const result = callback.name === "callback";');
+});
+
+for (const name of ["caller", "arguments"]) {
+  test(`arrow ${name} reads remain unsupported restricted accessors`, () => {
     expect(() => evaluateCode(`const callback = () => 7; callback.${name};`, nodeInitialExecutionContext))
       .toThrow(/Unmodeled property read/);
   });

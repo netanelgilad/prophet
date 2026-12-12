@@ -463,3 +463,17 @@ test("the imported Layer request helper forwards only the thrown branch to next"
     expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
   }
 });
+
+test("the original Layer constructor reaches capture-based parameter compilation",()=>{
+  installExpressLayer();
+  const source=`
+    const Layer=require("express/lib/router/layer");
+    const layer=new Layer("/items/:id",{},function handler(req,res,next){});
+    module.exports=layer.match("/items/42") && layer.params.id==="42";
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toMatch(/capturing groups/);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});

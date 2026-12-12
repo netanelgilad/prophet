@@ -53,12 +53,11 @@ test("a non-callable bind receiver is a guest TypeError, matching native", () =>
   expect(result.context.value.scope.answer).toMatchObject({ value: "TypeError" });
 });
 
-test("bound construction and name reads stop as typed boundaries", () => {
+test("bound construction remains unsupported while the name uses the target name", () => {
   const constructed = run('function f() {} new (f.bind(null))()');
   expect(constructed.value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
     message: "Bound function construction is not yet supported" });
-  const named = run('function viaCache() {} viaCache.bind(null).name');
-  expect(named.value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  compare('function viaCache() {}', 'viaCache.bind(null).name');
 });
 
 test("a symbolic callable receiver binds on both branches and preserves correlations", () => {
