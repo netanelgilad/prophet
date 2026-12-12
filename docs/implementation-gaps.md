@@ -2734,3 +2734,14 @@ The [review](agent-tasks/P072-observations/independent-review.json) observed
 256-read loop. Heap snapshots can dominate graph size. TEST-001 retains
 [all historical skips](agent-tasks/P072-observations/test262-inventory.json).
 No new Node API or language conformance claim. No gap closes.
+
+## P073 reconciliation — conditional POSIX variables
+
+PROCESS-001/REPORT-001 retain the partial environment, named-expression
+limits, open string overapproximation, enumeration and mutation gaps.
+Only environment value arms can select absence. Named definitions and
+conditions still reject null. Embeddings must install the initial heap.
+The CLI supplies it. The two releases and six projections cover specific
+pipes, arguments and variable declarations. TEST-001 retains the
+[complete skip inventory](agent-tasks/P073-presence/test262-inventory.json).
+No additional language or Node upstream case is claimed. No gap closes.

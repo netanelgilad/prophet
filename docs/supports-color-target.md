@@ -56,3 +56,23 @@ APPVEYOR, GITLAB_CI or CI_NAME. When all four markers are explicitly absent,
 CI_NAME selected between codeship and other yields 1 or 3. Node checks both
 projections. A separate run leaves CIRCLECI undeclared. Only the enabled
 branch stops there. FORCE_COLOR=false still completes.
+
+## Release comparison
+
+[The same caller](../test/cli-environment.spec.ts) loads published 5.5.0
+and 6.1.0 separately with has-flag 3.0.0. All installed files match the
+[locked archives](agent-tasks/P073-presence/packages.json). Declare pipes,
+the native POSIX platform, no flags, FORCE_COLOR=2, TERM=dumb, TRAVIS="",
+COLORTERM=truecolor and TEAMCITY_VERSION absent. A shared Boolean selects
+CI between the empty string and absence.
+
+| Release | CI | Operations after FORCE_COLOR for each stream | Level |
+| --- | --- | --- | --- |
+| 5.5.0 | Present | Test CI and TRAVIS presence | 1 |
+| 5.5.0 | Absent | Test CI and TEAMCITY_VERSION presence, read COLORTERM | 3 |
+| 6.1.0 | Either | Read TERM | 2 |
+
+Thus a TERM read becomes reachable on this input domain in the newer
+release. CI presence is irrelevant to the new result. Change TERM to xterm
+in 6.1.0 and the presence-dependent outcome returns. Pinned Node agrees
+with all six projections. No claim about access outside these paths follows.

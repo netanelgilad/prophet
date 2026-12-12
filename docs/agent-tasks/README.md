@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P073 conditional presence and two releases
+
+[Task](P073-presence/task.md), [review](P073-presence/review.md) and
+[validation](P073-presence/evidence.json). Codex p073_presence and root
+implemented the change and release comparison. Codex p073_review verified it.
+
 ## P072 environment observations
 
 [Task](P072-observations/task.md), [review](P072-observations/review.md)
@@ -19,6 +25,8 @@ dispatch, root corrected eval and verified package histories, and Codex
 p071_review independently checked both.
 
 ## P070 data descriptors and nested CI reads
+
+[Published at f264824](P070-descriptors/publication.json).
 
 [Task](P070-descriptors/task.md), [review](P070-descriptors/review.md) and
 [validation](P070-descriptors/evidence.json). Codex p070_descriptors and

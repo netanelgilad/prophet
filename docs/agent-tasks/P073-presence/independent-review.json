@@ -1,0 +1,161 @@
+{
+  "base": "7cf73290878cf44c857c2eb8d6bce8681a4acf0b",
+  "verified": "00d08c8373aa3df066c2ea5db52ab37ae7143e88",
+  "reviewer": "Codex p073_review",
+  "node": "v24.21.0",
+  "binary": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "before": {
+    "src/cli/environment.ts": "ff77c81fc08801c298721b64875f2f6a6208a3f457a49aa5ad008cd066580172",
+    "src/cli/runtime.ts": "008046cf3434d4a9b3651eeeea2c1e4e63bc10a97671414e4aab0177e18525f4",
+    "src/node/process.ts": "c83d5ba530e05c5e0428aad75b8476446321df8cf8750066d53ad153b2651798",
+    "test/cli-environment.spec.ts": "aa38a8e2117b897710d1944028486e81142f813691268bfd65563cc738f0f637",
+    "test/cli-process-env-review.spec.ts": "c40f5a110b0c1ba06f27e00fd5615f3f01a02d11ee055206419d8c9b9e3ee2bb"
+  },
+  "after": {
+    "src/cli/environment.ts": "ff77c81fc08801c298721b64875f2f6a6208a3f457a49aa5ad008cd066580172",
+    "src/cli/runtime.ts": "008046cf3434d4a9b3651eeeea2c1e4e63bc10a97671414e4aab0177e18525f4",
+    "src/node/process.ts": "c83d5ba530e05c5e0428aad75b8476446321df8cf8750066d53ad153b2651798",
+    "test/cli-environment.spec.ts": "aa38a8e2117b897710d1944028486e81142f813691268bfd65563cc738f0f637",
+    "test/cli-process-env-review.spec.ts": "c40f5a110b0c1ba06f27e00fd5615f3f01a02d11ee055206419d8c9b9e3ee2bb"
+  },
+  "commands": [
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-environment.spec.ts test/cli-process-env-review.spec.ts test/cli-environment-parser-review.spec.ts test/ci-info.spec.ts test/host-effects.spec.ts test/cli-node-environment.spec.ts test/node-process-environment.spec.ts test/in-operator.spec.ts test/cli-environment-arguments.spec.ts >$T/review-target.log 2>&1",
+    "git diff --check 7cf7329 00d08c8 >$T/review-diff.log",
+    "cd $T/review-wt && node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p073-review.spec.ts",
+    "python3 $T/review-archives.py"
+  ],
+  "results": [
+    "typecheck passed",
+    "9 focused suites, 113 passed",
+    "diff check passed",
+    "6 extra probes, 32 independent Node projections. Four nested condition orders, repeated guards, alias, destructuring, joined writes, effect order, invalid input and preserved unfinished sibling.",
+    "Pinned archive files and 6 native projected environment traces matched. The extra Node probes used a Proxy on the isolated process environment to observe selected get and has keys."
+  ],
+  "archiveReview": {
+    "archives": {
+      ".yarn/cache/supports-color-npm-5.5.0-183ac537bc-95f6f4ba5a.zip": {
+        "sha512": "95f6f4ba5afdf92f495b5a912d4abee8dcba766ae719b975c56c084f5004845f6f5a5f7769f52d53f40e21952a6d87411bafe34af4a01e65f9926002e38e1dac",
+        "count": 5
+      },
+      ".yarn/cache/supports-color-npm-6.1.0-7d19cd7f55-74358f9535.zip": {
+        "sha512": "74358f9535c83ee113fbaac354b11e808060f6e7d8722082ee43af3578469134e89d00026dce2a6b93ce4e5b89d0e9a10f638b2b9f64c7838c2fb2883a47b3d5",
+        "count": 5
+      },
+      ".yarn/cache/has-flag-npm-3.0.0-16ac11fe05-4a15638b45.zip": {
+        "sha512": "4a15638b454bf086c8148979aae044dd6e39d63904cd452d970374fa6a87623423da485dfb814e7be882e05c096a7ccf1ebd48e7e7501d0208d8384ff4dea73b",
+        "count": 4
+      }
+    },
+    "native": [
+      {
+        "version": "5.5.0",
+        "ci": true,
+        "term": "dumb",
+        "log": [
+          "has:CI",
+          "has:TRAVIS",
+          "has:CI",
+          "has:TRAVIS"
+        ],
+        "levels": [
+          1,
+          1
+        ]
+      },
+      {
+        "version": "5.5.0",
+        "ci": false,
+        "term": "dumb",
+        "log": [
+          "has:CI",
+          "has:TEAMCITY_VERSION",
+          "get:COLORTERM",
+          "has:CI",
+          "has:TEAMCITY_VERSION",
+          "get:COLORTERM"
+        ],
+        "levels": [
+          3,
+          3
+        ]
+      },
+      {
+        "version": "6.1.0",
+        "ci": true,
+        "term": "dumb",
+        "log": [
+          "get:TERM",
+          "get:TERM"
+        ],
+        "levels": [
+          2,
+          2
+        ]
+      },
+      {
+        "version": "6.1.0",
+        "ci": false,
+        "term": "dumb",
+        "log": [
+          "get:TERM",
+          "get:TERM"
+        ],
+        "levels": [
+          2,
+          2
+        ]
+      },
+      {
+        "version": "6.1.0",
+        "ci": true,
+        "term": "xterm",
+        "log": [
+          "get:TERM",
+          "has:CI",
+          "has:TRAVIS",
+          "get:TERM",
+          "has:CI",
+          "has:TRAVIS"
+        ],
+        "levels": [
+          1,
+          1
+        ]
+      },
+      {
+        "version": "6.1.0",
+        "ci": false,
+        "term": "xterm",
+        "log": [
+          "get:TERM",
+          "has:CI",
+          "has:TEAMCITY_VERSION",
+          "get:COLORTERM",
+          "get:TERM",
+          "has:CI",
+          "has:TEAMCITY_VERSION",
+          "get:COLORTERM"
+        ],
+        "levels": [
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "logSHA256": {
+    "review-target.log": "ef065583fe7153c7479ed78fc4b67385b16adcf95a9edd910c9e15f8f1fe6c45",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-probes.log": "50dda7e6c07e83e901134f8ecd05219f9bc33095533973808b5fd5dbe8d08525",
+    "review-wt/test/p073-review.spec.ts": "08853874e0baf0a4b77ce37d8a255669babb96879c9680a9894fd66b35f5af12",
+    "review-archives.py": "3bded78980af6ee432b563e91ab6efbc90c73a453b99cbd47b530d212422864d"
+  },
+  "limitations": [
+    "Internal embedders using conditional entries must pass the initial heap. The CLI does so.",
+    "Only the declared environment keys, supported operations and selected invocation conditions are covered. Own descriptors and enumeration, writes, mutations and Windows key semantics remain unmodeled.",
+    "The supports-color comparison uses pinned sources with explicit POSIX environment inputs and pipe output. No claims for unknown endpoints or unrelated package versions."
+  ],
+  "verdict": "pass"
+}

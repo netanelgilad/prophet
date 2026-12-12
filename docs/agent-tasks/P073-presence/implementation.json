@@ -1,0 +1,77 @@
+{
+  "owner": "Codex p073_presence",
+  "root": "/Users/netanelgilad/.codex/worktrees/p073-presence/prophet",
+  "base": "7cf73290878cf44c857c2eb8d6bce8681a4acf0b",
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "nodeVersion": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "environment": "Pinned node bin on PATH; PROPHET_NODE_BINARY set to the same node",
+  "files": {
+    "src/cli/environment.ts": "ff77c81fc08801c298721b64875f2f6a6208a3f457a49aa5ad008cd066580172",
+    "src/cli/runtime.ts": "008046cf3434d4a9b3651eeeea2c1e4e63bc10a97671414e4aab0177e18525f4",
+    "src/node/process.ts": "c83d5ba530e05c5e0428aad75b8476446321df8cf8750066d53ad153b2651798",
+    "test/cli-process-env-review.spec.ts": "c40f5a110b0c1ba06f27e00fd5615f3f01a02d11ee055206419d8c9b9e3ee2bb"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-process-env-review.spec.ts",
+      "exitCode": 1,
+      "sha256": "2a65cd8c290ea7b37a9c112ec1627a997b8142af85df0640101437b8d302372e",
+      "results": [
+        "FAIL test/cli-process-env-review.spec.ts",
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       4 failed, 10 passed, 14 total",
+        "Time:        0.647s"
+      ]
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-process-env-review.spec.ts",
+      "exitCode": 0,
+      "sha256": "20d41b83cf7b427a50544766b9cea944ed7df483130fcfe6a373575ec9d862d3",
+      "results": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       14 passed, 14 total",
+        "Time:        0.617s, estimated 1s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 1,
+      "sha256": "c9bc6f55614535503f10834689f5d17d93821a80ef77538dd93d85b405a03da5",
+      "results": []
+    },
+    "repeat": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-process-env-review.spec.ts",
+      "exitCode": 0,
+      "sha256": "c18ddf68894bdedfdf05021ff3e066bce728c7dee5d8bc5169f42520a04a3a9b",
+      "results": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       15 passed, 15 total",
+        "Time:        0.56s, estimated 1s"
+      ]
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-process-env-review.spec.ts test/cli-environment.spec.ts test/cli-environment-parser-review.spec.ts test/cli-environment-validation.spec.ts test/cli-environment-semantic-review.spec.ts test/node-process-environment.spec.ts test/host-effects.spec.ts",
+      "exitCode": 0,
+      "sha256": "cece330224aa38313d29cc35708cc2b22bf73cfe831fee26ebefe25903a4b978",
+      "results": [
+        "Test Suites: 7 passed, 7 total",
+        "Tests:       128 passed, 128 total",
+        "Time:        25.772s"
+      ]
+    },
+    "types2": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    }
+  },
+  "notes": [
+    "The red run used four new controls. The first run passed those. The repeat run adds a fifth control for inconsistent guard arms. The final target uses simpler one-sided guard construction.",
+    "Initial typecheck failed only on root-owned cli-environment.spec.ts line 771 (possibly segmented string key). Root corrected this in the target tree. Root owns that path and the supports-color native CLI experiment.",
+    "The process.env projection spec compares both guard branches against Node 24.21.0 with explicit environments and checks the modeled initial and joined heap presence as well as the operation sequence.",
+    "Conditional presence is limited to process.env value select arms. Additional null leaves consume existing expression budgets and are excluded from general conditions and definitions. Top-level explicit absence and undeclared names retain prior behavior.",
+    "Direct embedders supplying conditional entries must include the returned initialHeap in their initial context. The CLI does this automatically. Host writes, enumeration, dynamic open keys and OS changes remain unsupported. No language semantics or Test262 changes."
+  ]
+}

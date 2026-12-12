@@ -966,3 +966,9 @@ visible. Next attribute environment accesses to their actual source.
 The [update graph](transitive-update.md#environment-origins) preserves the
 distinct locations of configuration reads and network activity. Continue
 with conditional absence in the same declared input tree.
+
+### P073 conditional absence and real release comparison
+
+A [pinned package update](supports-color-target.md#release-comparison)
+changes the read set and observable levels on a shared declaration.
+Next examine environment enumeration in debug.

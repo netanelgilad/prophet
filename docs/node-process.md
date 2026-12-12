@@ -75,8 +75,10 @@ this does not implement those APIs or broaden the declared environment.
 
 The optional version 1 CLI section `process` accepts `env` and `execPath`, individually or together. Supply up to 256 case-sensitive POSIX names using the named value
 grammar, also excluding names on Object.prototype. Each entry accepts a string
-expression or literal JSON null for a known absent key. Null is only allowed
-as an entire entry. All syntactic and expanded expression limits apply.
+expression or literal JSON null for a known absent key. Null also works as a nested select arm in an environment entry.
+Conditions and named definitions still require ordinary typed expressions.
+Internal embeddings using conditional entries must seed the execution
+context with the process model's initialHeap. The CLI does this automatically. All syntactic and expanded expression limits apply.
 String literals reached through references and both alternatives must round
 trip through UTF-8 and contain no NUL. An open string overapproximates POSIX
 text and can include impossible values. The internal embedding API trusts its

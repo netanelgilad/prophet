@@ -200,6 +200,11 @@ For example, this environment lets a dependency inspect two modes in one run.
 }
 ```
 
+An environment value such as
+`{"select":{"condition":{"ref":"release"},"then":"","else":null}}`
+makes the key present with an empty string on the release path and absent
+on the other path. Nested selections can also use null in value arms.
+
 Here `DEBUG` reads as undefined and `PREFIX` as the empty string. A read of
 `process.env.PATH` stops that path because the declaration says nothing about
 it. The analyzer never copies its shell variables into the model. Values are
