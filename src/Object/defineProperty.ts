@@ -45,7 +45,16 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
       evaluateBranches(coerceToBoolean(exists, after.value.knowledge), after, present => {
         if (key === "get" || key === "set") return unsupported("accessor descriptors");
         return bindNormal(readMember(source, key, present, {operation:"Object.defineProperty"}),
-          (value, next) => collect(index + 1, values.concat(value), next));
+          (value, next) => {
+            if (key === "value") return collect(index + 1, values.concat(value), next);
+            // ToBoolean belongs to this field's read. Do not inspect later
+            // descriptor fields on a branch whose conversion cannot complete.
+            return withValue(value, next, (item, branch) => {
+              if (!isPrimitive(item) && !isObjectValue(item)) return unsupported("unclassified " + key);
+              const flag = coerceToBoolean(item, branch.value.knowledge);
+              return collect(index + 1, values.concat(flag), branch);
+            });
+          });
       }, absent => collect(index + 1, values.concat(Undefined), absent)));
   };
   return collect(0, [], context);

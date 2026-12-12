@@ -198,3 +198,19 @@ test("an assignment can create a writable enumerable property on the absent bran
   expect(done).toBe(Undefined);
   expect(after.value.scope.proof).toMatchObject({value:true});
 });
+
+for (const field of ["enumerable","configurable","writable"]) {
+  test("an unclassified " + field + " stops only its branch before later descriptor checks", () => {
+    const [direct] = run(`Object.defineProperty({},"x",{${field}:other});`,{other:{type:"unclassified"}});
+    expect(direct).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    const [done] = run(`
+      const target = {};
+      if (flag) Object.defineProperty(target,"x",{${field}:other,get:undefined});
+      else Object.defineProperty(target,"x",{value:1});
+    `, {flag:ESBoolean(),other:{type:"unclassified"}});
+    if (!isForkedCompletion(done)) throw Error("Expected a stopped branch beside normal completion");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+      message:expect.stringContaining(field)});
+    expect(done.alternate[0]).toBe(Undefined);
+  });
+}
