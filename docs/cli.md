@@ -67,7 +67,7 @@ and path/posix identities and reads the current cwd method when needed. The
 [legacy URL model](node-url.md) uses this same process warning environment;
 warnings schedule presentation through the same next-tick FIFO as HTTP startup.
 Their persistent states remain linked through host slots. This does not supply
-process.argv, ambient process variables, chdir, full URL parsing, warning configuration or
+ambient process variables, chdir, full URL parsing, warning configuration or
 complete host metadata. These reached gaps remain explicit.
 
 The [net model](node-net.md) retains pending IPv4 connection startup, deferred
@@ -82,7 +82,12 @@ submission is distinct from completion; waiting does not establish either outcom
 
 HTTPS and querystring retain opaque object exports: imports and aliases work,
 but reached APIs, inspection or coercion stop. Other builtins stop on import.
-Launch arguments remain internal provenance rather than a modeled argv.
+The CLI builds a mutable process.argv from the executable, the absolute
+entry spelling and all arguments after the script. The first entry shares
+the initial process.execPath value. It is an open string by default. Supply
+`{"version":1,"process":{"execPath":"/opt/node/bin/node"}}` to fix that value
+without looking up or starting that binary. The executable and env sections
+can coexist. See [launch state](node-process.md#script-launch-state).
 Unknown global names and missing Math members stop conservatively. Wider partial
 intrinsics still have the limitations in the implementation backlog.
 The opaque import checks establish known exports under the pinned default

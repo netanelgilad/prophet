@@ -1,0 +1,11 @@
+{
+  "archive": ".yarn/cache/has-flag-npm-3.0.0-16ac11fe05-4a15638b45.zip",
+  "checksum": "4a15638b454bf086c8148979aae044dd6e39d63904cd452d970374fa6a87623423da485dfb814e7be882e05c096a7ccf1ebd48e7e7501d0208d8384ff4dea73b",
+  "files": {
+    "node_modules/has-flag/package.json": "5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984",
+    "node_modules/has-flag/index.js": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+    "node_modules/has-flag/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+    "node_modules/has-flag/readme.md": "9855507d638613cbb56c6e43b5aa3c8c18e0263be9a08c1c0cacfc002ab7fc25"
+  },
+  "verifiedAgainst": "yarn.lock and installed tree (all files)"
+}

@@ -87,3 +87,4 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Declared process variables](declared-process-env.md) covers partial inputs, names, aliases and uncertainty.
 - [Imported, called and submitted](transitive-submission.md) distinguishes source presence, invocation and transport attempts.
 - [Following a queued effect](scheduling-origins.md) distinguishes delivery, enqueue origins and serialization order.
+- [First-match reasoning](first-match.md) covers conditional holes, captured length and the executable argument.

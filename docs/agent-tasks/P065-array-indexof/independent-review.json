@@ -1,0 +1,162 @@
+{
+  "reviewer": "Codex p065_review",
+  "started": "2026-12-12T19:44:58.554587+02:00",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p065-indexof/prophet",
+  "baseline": "9fdc6803d9bf20856a56479efafd3298dfe55dcd",
+  "head": "9fdc6803d9bf20856a56479efafd3298dfe55dcd",
+  "before": {
+    "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+    "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+    "src/cli/environment.ts": "dc3bd567da148650b2a1cb79d2b7b2157289dc59499c31e6ba3caf50a7356f3c",
+    "src/cli/runtime.ts": "00ccc79a34d87a358480e67d27141fef498d3e9692c169c36110a134a773db15",
+    "src/node/process.ts": "4f97c9292ae07c23e1597bcb65179b72b62ab18b24093b9e051a58332c771d53",
+    "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+    "test/array-indexof-review.spec.ts": "d7792fbd44670f9488f159775bb76f5e47d20cc2b42e9a7bc98548a8b4721bae",
+    "test/cli-environment.spec.ts": "aefd6c3493e9d03cf042d999fd9314ff4d4cabbd544fef57b913243e5e2b7847",
+    "test/test262.spec.ts": "798490f4432c0484ba57e19c54b56d33e8947cdbae9b7911fd6252062d29407d"
+  },
+  "node": "v24.21.0",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "PATH_prepend": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin",
+  "node_sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "runs": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "9fdc680",
+        "--",
+        "src/array/indexOf.ts",
+        "src/array/prototype.ts",
+        "src/cli/environment.ts",
+        "src/cli/runtime.ts",
+        "src/node/process.ts",
+        "test/array-indexof.spec.ts",
+        "test/array-indexof-review.spec.ts",
+        "test/cli-environment.spec.ts",
+        "test/test262.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p065/review-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "hashes_match": true
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p065/review-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "hashes_match": true
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "--runTestsByPath",
+        "test/addition-assignment-review.spec.ts",
+        "test/addition-assignment.spec.ts",
+        "test/array-binding-pattern.spec.ts",
+        "test/array-concat.spec.ts",
+        "test/array-foreach.spec.ts",
+        "test/array-indexof-review.spec.ts",
+        "test/array-indexof.spec.ts",
+        "test/array-map-review.spec.ts",
+        "test/array-map.spec.ts",
+        "test/array-push.spec.ts",
+        "test/array-unshift-review.spec.ts",
+        "test/array-unshift.spec.ts",
+        "test/arrays.spec.ts",
+        "test/cli-arguments.spec.ts",
+        "test/cli-environment-arguments.spec.ts",
+        "test/cli-environment-parser-review.spec.ts",
+        "test/cli-environment-review.spec.ts",
+        "test/cli-environment-semantic-review.spec.ts",
+        "test/cli-environment-validation.spec.ts",
+        "test/cli-environment.spec.ts",
+        "test/cli-graph.spec.ts",
+        "test/cli-node-environment.spec.ts",
+        "test/cli-process-env-review.spec.ts",
+        "test/cli-program-integration.spec.ts",
+        "test/cli-program-review.spec.ts",
+        "test/cli-program.spec.ts",
+        "test/cli-runtime.spec.ts",
+        "test/control-flow.spec.ts",
+        "test/joined-array-writes-review.spec.ts",
+        "test/joined-array-writes.spec.ts",
+        "test/node-process-environment.spec.ts",
+        "test/node-process-path-integration.spec.ts",
+        "test/regexp-constructor-review.spec.ts",
+        "test/regexp-constructor.spec.ts",
+        "test/symbolic-array-index.spec.ts",
+        "test/symbolic-array-stores-review.spec.ts",
+        "test/symbolic-array-stores.spec.ts",
+        "test/symbolic-arrays.spec.ts",
+        "test/test262.spec.ts"
+      ],
+      "exit": 0,
+      "log": "/tmp/prophet-p065/review-focused.log",
+      "sha256": "895528fddde7c17a8bbdbfb7c4926dedd8222c5c8fa8e2a6513afb6a77334fe7",
+      "summary": [
+        "Test Suites: 39 passed, 39 total",
+        "Tests:       46 skipped, 2298 passed, 2344 total",
+        "Time:        66.083s"
+      ],
+      "hashes_match": true
+    }
+  ],
+  "corpus": {
+    "candidateFileCount": 193,
+    "completeGreenFiles": 101,
+    "archiveHashesMatch": true,
+    "activeVariants": 202
+  },
+  "finished": "2026-12-12T19:46:08.048643+02:00",
+  "after": {
+    "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+    "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+    "src/cli/environment.ts": "dc3bd567da148650b2a1cb79d2b7b2157289dc59499c31e6ba3caf50a7356f3c",
+    "src/cli/runtime.ts": "00ccc79a34d87a358480e67d27141fef498d3e9692c169c36110a134a773db15",
+    "src/node/process.ts": "4f97c9292ae07c23e1597bcb65179b72b62ab18b24093b9e051a58332c771d53",
+    "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+    "test/array-indexof-review.spec.ts": "d7792fbd44670f9488f159775bb76f5e47d20cc2b42e9a7bc98548a8b4721bae",
+    "test/cli-environment.spec.ts": "aefd6c3493e9d03cf042d999fd9314ff4d4cabbd544fef57b913243e5e2b7847",
+    "test/test262.spec.ts": "798490f4432c0484ba57e19c54b56d33e8947cdbae9b7911fd6252062d29407d"
+  },
+  "headAfter": "7350f8b19cc11cd54ec8d160514e96dc1f34c69e",
+  "unchanged": true,
+  "reviewedParent": "112fa7fd15541c6ffe268d70401b7a1860f8c7e2",
+  "baseNote": "9fdc680 to 112fa7f fast-forward during checks changed only test/p011-correction-review.spec.ts, outside the focused files. All reviewed files retained exact bytes. The 7350f8b commit during the focused run included only the nine frozen files. Verified the bytes from that commit.",
+  "package": {
+    "archive": ".yarn/cache/has-flag-npm-3.0.0-16ac11fe05-4a15638b45.zip",
+    "checksum": "4a15638b454bf086c8148979aae044dd6e39d63904cd452d970374fa6a87623423da485dfb814e7be882e05c096a7ccf1ebd48e7e7501d0208d8384ff4dea73b",
+    "files": {
+      "node_modules/has-flag/package.json": "5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984",
+      "node_modules/has-flag/index.js": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+      "node_modules/has-flag/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "node_modules/has-flag/readme.md": "9855507d638613cbb56c6e43b5aa3c8c18e0263be9a08c1c0cacfc002ab7fc25"
+    },
+    "verifiedAgainst": "yarn.lock and installed tree (all files)"
+  },
+  "attribution": "Independent reviewer authored test/array-indexof-review.spec.ts. No production edits.",
+  "result": "39 focused suites, 2,298 tests passed, 46 historical skips. Typecheck and diff check passed. No unresolved review findings.",
+  "review": [
+    "Reviewed argument evaluation before length, length capture before fromIndex effects, inherited data after numeric conversion, partial prototype lookup after conditional own absence, and retained prior effects. The additional controls also verify the exact 128 object traversal budget and the NaN case where two occurrences of the same open number can only first match at zero or miss.",
+    "Whole Test262 candidate bytes matched local pinned files and every completely passing candidate in the indexOf survey was activated. Independently compared all installed has-flag package files against the zip with its lockfile checksum.",
+    "Verified original launch argv and process alias, same identity for argv[0] and execPath at startup, listener-free flag query with symbolic mode, native concrete outcomes, symlink spelling, argument forwarding, and unknown executable spelling. Command-line arguments stay separate from analyzer flags."
+  ],
+  "limits": [
+    "Length and starting positions require concrete numbers after branch selection. Arbitrary exotic conversion, unknown shapes, indexed accessors and incomplete inherited reads remain outside the admitted domain. The position visit budget is shared by a search invocation and the additional 16 unresolved comparisons bound conditional paths.",
+    "The open default executable overapproximates POSIX text. A full launch path declaration avoids false uncertainty when searching process.argv. The embedding layer supplies trusted values and the CLI alone validates its bounded input schema.",
+    "The tested dependency is one unchanged four-file package. These checks do not establish general npm package compatibility."
+  ],
+  "verifiedCommit": "7350f8b19cc11cd54ec8d160514e96dc1f34c69e"
+}

@@ -1,0 +1,198 @@
+{
+  "author": "Codex p065_indexof",
+  "base": "9fdc6803d9bf20856a56479efafd3298dfe55dcd",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "pathPrepend": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin",
+  "commandTimeoutSeconds": 180,
+  "final": {
+    "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+    "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+    "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+    "test/test262.spec.ts": "798490f4432c0484ba57e19c54b56d33e8947cdbae9b7911fd6252062d29407d"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-indexof.spec.ts"
+      ],
+      "seconds": 1.446748971939087,
+      "sha256": "0f6dd4339e5a9c0025086945030ba09321f2aad43c4988f98240a2398e1df06b",
+      "exit": 1,
+      "files": {
+        "src/array/prototype.ts": "35106687f4734cefd02e42d7e87c753585b7f397e535f221cc74962d495373e2",
+        "test/array-indexof.spec.ts": "157e1a2800c8bd24601fe4826c4eedac7eb4982da79f9d1ddc3d9f18f012b814",
+        "test/test262.spec.ts": "ceac2e41d53fb2dd2dcf040b321b211d4a42077c90e40a36c2e35b7521b28aeb"
+      },
+      "log": "/tmp/prophet-p065/array-red.log",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       12 failed, 12 total",
+        "Time:        0.811s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-indexof.spec.ts"
+      ],
+      "seconds": 1.8858439922332764,
+      "sha256": "b6ca96e108c61bbeeecf3db885919986f888a0a0da1cc670184057635951c5d7",
+      "exit": 1,
+      "files": {
+        "src/array/indexOf.ts": "81737706dda74fb04c1559bd1ddbc96414e2a152f06a734b76a9d8820bd543d9",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "157e1a2800c8bd24601fe4826c4eedac7eb4982da79f9d1ddc3d9f18f012b814",
+        "test/test262.spec.ts": "ceac2e41d53fb2dd2dcf040b321b211d4a42077c90e40a36c2e35b7521b28aeb"
+      },
+      "log": "/tmp/prophet-p065/array-first.log",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 11 passed, 12 total",
+        "Time:        1.005s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "seconds": 2.5808990001678467,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "files": {
+        "src/array/indexOf.ts": "81737706dda74fb04c1559bd1ddbc96414e2a152f06a734b76a9d8820bd543d9",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "157e1a2800c8bd24601fe4826c4eedac7eb4982da79f9d1ddc3d9f18f012b814",
+        "test/test262.spec.ts": "ceac2e41d53fb2dd2dcf040b321b211d4a42077c90e40a36c2e35b7521b28aeb"
+      },
+      "log": "/tmp/prophet-p065/array-types.log",
+      "summary": []
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-indexof.spec.ts"
+      ],
+      "seconds": 2.601876974105835,
+      "sha256": "44b0e79ecdf05c48d77568d856b52ddca9effe75ff79927efaff111cc1f09bf8",
+      "exit": 0,
+      "files": {
+        "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "d8101b3ee1dedf8f27e79647b34d61a1412a28c27b8893477b00810c21891881",
+        "test/test262.spec.ts": "ceac2e41d53fb2dd2dcf040b321b211d4a42077c90e40a36c2e35b7521b28aeb"
+      },
+      "log": "/tmp/prophet-p065/array-survey.log",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       13 passed, 13 total",
+        "Time:        1.903s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-indexof.spec.ts"
+      ],
+      "seconds": 3.3164069652557373,
+      "sha256": "883689225e04c27979168191cc7ebf88875d4eb00bfb5081e79254fdf8175abc",
+      "exit": 0,
+      "files": {
+        "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+        "test/test262.spec.ts": "ceac2e41d53fb2dd2dcf040b321b211d4a42077c90e40a36c2e35b7521b28aeb"
+      },
+      "log": "/tmp/prophet-p065/array-extended.log",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       16 passed, 16 total",
+        "Time:        2.598s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-indexof.spec.ts",
+        "test/test262.spec.ts",
+        "test/array-map.spec.ts",
+        "test/array-foreach.spec.ts",
+        "test/array-unshift.spec.ts",
+        "test/array-concat.spec.ts",
+        "test/array-map-review.spec.ts",
+        "test/array-push.spec.ts",
+        "test/symbolic-array-stores.spec.ts",
+        "test/array-inherited-elements.spec.ts"
+      ],
+      "seconds": 16.963674783706665,
+      "sha256": "d93069e9225fd502a2991acbd5ccbcec216ef9a45c6fd69a5380af32708fb186",
+      "exit": 0,
+      "files": {
+        "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+        "test/test262.spec.ts": "798490f4432c0484ba57e19c54b56d33e8947cdbae9b7911fd6252062d29407d"
+      },
+      "log": "/tmp/prophet-p065/array-affected.log",
+      "summary": [
+        "Test Suites: 9 passed, 9 total",
+        "Tests:       46 skipped, 1673 passed, 1719 total",
+        "Time:        16.021s"
+      ]
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "seconds": 4.650428056716919,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "files": {
+        "src/array/indexOf.ts": "4eb442411b1bab1b2298e6210b24efeae69d10f57d76d94814fd66ceecc747b2",
+        "src/array/prototype.ts": "7809508b47500cac8a8b27ec340616ce36f3648ac79f2fabd8452411e8a4475c",
+        "test/array-indexof.spec.ts": "dc6de51c17c64052fc5716f0785bbe787013c9098f067b5bb45cb453dc541a02",
+        "test/test262.spec.ts": "798490f4432c0484ba57e19c54b56d33e8947cdbae9b7911fd6252062d29407d"
+      },
+      "log": "/tmp/prophet-p065/array-types2.log",
+      "summary": []
+    }
+  ],
+  "survey": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "files": 193,
+    "counts": {
+      "sloppy": 189,
+      "strict": 188,
+      "metadata": 4
+    },
+    "activeFiles": 101,
+    "activeVariants": 202,
+    "surveySha256": "ac5a0cf5cd399dc7bf1add1ba572857b3bc5cb3fcec98a760c71b5d71d5eb5b8"
+  },
+  "notes": [
+    "Primary six pinned Node comparisons executed before the VM in the 12-case red run. Scope initially checked known own layout; a joined sparse case exposed a lost presence guard. Replaced element-vector requirement with finite element-shape admission, using current per-key presence.",
+    "Survey used a temporary test in test/array-indexof.spec.ts to run unmodified direct directory files through the repository Test262 runner. Removed after capture. All fully passing files are active.",
+    "Final primary has 16 tests. Nine actual suites selected by the affected run. The extra array-inherited-elements path in its pattern has no file. Independent review and root integration cover other suites.",
+    "4096 positions charged across one call, 16 unresolved comparison continuations on a path, 128 prototype objects on each index lookup, 256 shared classified method/symbol limits. These bounds do not bound all choice lifting or all execution work.",
+    "Primary operation supports finite arrays, data object array-likes, concrete primitive strings. Unknown positions, exotic conversions and accessors, segmented arrays, unsupported receivers and non-ordinary host models can stop. Partial/object unknown reads are never guessed."
+  ]
+}

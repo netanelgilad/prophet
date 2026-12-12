@@ -522,3 +522,10 @@ P060 activates S11.9.1_A6.1 and S11.9.1_A6.2_T1 under equals and their S11.9.2
 counterparts under does-not-equals. Both A6.2_T2 files still reach the missing
 Number.NaN property in strict and sloppy mode. [Inventory](../../docs/agent-tasks/P060-symbolic-routes/test262-inventory.json)
 covers 611 files, 1,209 variants and the unchanged 46 historical skips.
+
+P065 adds 101 whole Array.prototype.indexOf cases and 202 variants. The
+[complete survey](../../docs/agent-tasks/P065-array-indexof/array-candidates.json)
+lists all 193 files, 377 variant executions and four metadata exclusions. The
+active selection now includes 712 files and 1,411 variants. The 46 historical
+skips are unchanged. Remaining failures include missing descriptor helpers,
+arguments objects, wrappers, delete and unfinished coercions.

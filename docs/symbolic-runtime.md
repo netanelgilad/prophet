@@ -98,7 +98,7 @@ host slot, including unused values and a horizon-zero template. Without an
 environment file, that slot is absent. Its state schema and capture limits are
 [documented with the CLI](cli.md#declaring-a-starting-environment).
 
-[Declared process variables](node-process.md#declared-processenv-reads) are part of the initial global process object. Full process snapshots, argv/cwd overrides, arbitrary filesystem trees and heap
+[Declared process variables](node-process.md#declared-processenv-reads) are part of the initial global process object. [CLI launch arguments](node-process.md#script-launch-state) supply argv without a separate override. Full process snapshots and cwd overrides, arbitrary filesystem trees and heap
 snapshots remain future authoring work; there is no JavaScript/shell builder.
 Any future builder must prepare initial state without becoming an implicit
 native-execution fallback for the target. Explicit authoring does not supply

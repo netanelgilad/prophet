@@ -42,7 +42,8 @@ Composition happens once, before interpreted execution. Reconfiguring an already
 composed warning process rejects instead of mutating earlier declared process
 state. This assembly API must not retrofit a process into previously executed
 snapshots. The default process exposes modeled cwd and warning members. Without an explicit declaration, env is unavailable.
-Arguments, execPath, chdir, signals, exit/lifecycle behavior and the rest of Node's
+In embeddings without launch state, argv and execPath are unavailable.
+Chdir, signals, exit/lifecycle behavior and the rest of Node's
 process/EventEmitter API are neither invented nor read from the host.
 
 [Process specs](../test/node-process-environment.spec.ts) compare metadata,
@@ -72,8 +73,7 @@ this does not implement those APIs or broaden the declared environment.
 
 ## Declared process.env reads
 
-The optional version 1 CLI section `process` accepts exactly one member,
-`env`. Supply up to 256 case-sensitive POSIX names using the named value
+The optional version 1 CLI section `process` accepts `env` and `execPath`, individually or together. Supply up to 256 case-sensitive POSIX names using the named value
 grammar, also excluding names on Object.prototype. Each entry accepts a string
 expression or literal JSON null for a known absent key. Null is only allowed
 as an entire entry. All syntactic and expanded expression limits apply.
@@ -102,3 +102,28 @@ Complete upstream candidates still need additional support.
 
 None of these complete Node tests is counted as passing. Test262 does not cover
 this host API.
+
+## Script launch state
+
+A CLI script receives the same process through the global and both process
+module spellings. Its initial argv is a mutable ordinary array. Index zero
+shares the initial execPath. Index one is the resolved absolute launch name
+before symlink dereference. Module source capture still uses the real path.
+Following entries are verbatim target arguments, including empty strings
+and tokens resembling Prophet options. Earlier snapshots stay unchanged
+when the interpreted program writes the array.
+
+The optional process.execPath declaration is a concrete absolute UTF-8 POSIX
+file path without NUL, empty, dot or parent components. It shares the literal
+input byte budget. Its spelling is a declaration with no existence or
+permission guarantee. An omitted executable is an open symbolic string,
+including possible non-path values. See [the real flag example](array-indexof.md).
+The embedding API trusts launch options. The CLI does not add execArgv,
+argv0, native flag handling, Windows behavior, spawning or entry preloads.
+
+Pinned Node script comparisons cover launch spelling, argv aliases and
+unchanged package behavior. The following complete tests remain outside scope.
+
+- [test-process-argv-0.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-argv-0.js) uses child streams and an exit handler.
+- [test-process-exec-argv.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-exec-argv.js) exercises subprocess and worker execution flags.
+- [test-preload-print-process-argv.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-preload-print-process-argv.js) creates a preload file and spawns a child.

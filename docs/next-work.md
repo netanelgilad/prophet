@@ -1,4 +1,4 @@
-# Next work after P064
+# Next work after P065
 
 ## Current checkpoint
 
@@ -81,9 +81,11 @@ P060 preserves both [sirv responses and open input paths](sirv-target.md#p060-on
 P061 supplies [partial environment reads](node-process.md#declared-processenv-reads)
 through the CLI. P062 connects a symbolic flag to the [nested helper](node-notifier-target.md#p062-conditional-transitive-submission).
 P063 and P064 add [queue origins](interpreted-activations.md#fifo-scheduling-origins)
-and iterative graph export. Next use real has-flag with process.argv and shared
-Array.indexOf, preserving unknown search outcomes. External event registration
-and open URL search remain future work.
+and iterative graph export. P065 supplies [launch arguments and first-match search](array-indexof.md).
+Next run unchanged supports-color and has-flag as a pair. Test presence of
+declared process variables and forced color against parsed arguments while
+preserving unresolved host choices. External event registration and open URL
+search remain future work.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.
 The independent reasoning track remains symbolic sequence length changes and

@@ -916,3 +916,10 @@ from the current dynamic caller. Require graph export to survive long chains.
 traced to their scheduling activations. Long histories survive graph export.
 Next run unchanged has-flag through the CLI to evaluate launch arguments,
 symbolic queries and first-match ordering around the option terminator.
+
+### P065 command-line argument search
+
+[Unchanged has-flag](array-indexof.md) now distinguishes symbolic queries
+before and after an option terminator. Next compose that dependency with
+supports-color 6.1.0 to test actual environment key presence, standard
+stream identity and flag precedence. Keep undeclared host facts visible.
