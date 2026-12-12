@@ -114,8 +114,9 @@ test("a complete empty environment lets debug filter and reduce its options",()=
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/parseInt non-string/);
-  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get"]);
+  expect(result.diagnostic).toMatch(/delete/);
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get","process.env.get"]);
   expect(calls[1].call.args[0]).toMatchObject({value:"DEBUG_FD"});
+  expect(calls[2].call.args[0]).toMatchObject({value:"DEBUG"});
   for (const event of calls) expect(event.call.origin.sourceFile).toBe(join(directory,"node_modules/debug/src/node.js"));
 });

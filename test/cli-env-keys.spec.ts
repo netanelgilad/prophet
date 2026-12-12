@@ -110,3 +110,13 @@ test("complete keys do not imply the ordinary Object constructor",()=>{
   expect(result.diagnostic).toMatch(/constructor/);
   expect(effectPaths(result.current.value.effects)[0].events.map(e=>e.kind)).toEqual(["call"]);
 });
+
+test("delete evaluates the reference key without fetching the target value",()=>{
+  const result=run("module.exports=delete process.env[process.env.KEY];",
+    {envComplete:true,env:{KEY:"TARGET",TARGET:"old"}});
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toMatch(/delete/);
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(event=>event.kind==="call");
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.get"]);
+  expect(calls[0].call.args[0]).toMatchObject({value:"KEY"});
+});

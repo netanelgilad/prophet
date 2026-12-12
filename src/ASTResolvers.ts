@@ -747,6 +747,14 @@ export const UpdateExpressionResolver: ASTResolver<ESTree.UpdateExpression> = (a
 };
 
 export const UnaryExpressionResolver: ASTResolver<ESTree.UnaryExpression> = (ast, context) => {
+  // Delete evaluates a reference, never GetValue on the target. Preserve
+  // effects of evaluating its base and key up to the mutation boundary.
+  if (ast.operator === "delete" && ast.argument.type === "MemberExpression") {
+    return withMemberReference(ast.argument, context, (_object, _key, after) =>
+      withAnalysisFailureContext(after, () => {
+        throw new UnsupportedAnalysisError("Member delete is not yet modeled");
+      }));
+  }
   if (ast.operator === "typeof" && ast.argument.type === "Identifier") {
     return evaluateBranches(hasBinding(context, ast.argument.name), context,
       branch => bindNormal(evaluate(ast.argument, branch), (argument, after) =>
