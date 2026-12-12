@@ -601,3 +601,69 @@ test("supports-color caps a numeric environment override and ignores a disabling
     }
   }
 },40000);
+
+test("declared process platform follows the target and stays unknown when omitted", () => {
+  for (const platform of ["linux","darwin"]) {
+    const env = {version:1,process:{platform}};
+    expect(run("module.exports = require('node:process').platform === process.platform && process.platform;",env,0)
+      .completion).toMatchObject({value:platform});
+    expect(run("process.platform = 'other';",env,0).status).toBe("analysis-stop");
+  }
+  expect(run("process.platform;",{version:1},0).status).toBe("analysis-stop");
+  for (const platform of ["win32","unknown",null,1,{}]) {
+    expect(()=>run("",{version:1,process:{platform}},0)).toThrow(/Environment input/);
+  }
+});
+
+test("supports-color stops at the first CI marker and ignores later undeclared names", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const env = {FORCE_COLOR:"3",TERM:"xterm",CI:"true",CIRCLECI:""};
+  const {roots} = cli(script,{version:1,process:{
+    platform:process.platform,execPath:binary,stdout:"pipe",stderr:"pipe",env:{...env,TRAVIS:null}
+  }},0,[]);
+  const answer = getProperties(roots.completion,roots.current);
+  expect(native([],env)).toEqual({stdout:1,stderr:1,identity:true});
+  expect(answer.stdout).toMatchObject({value:1});
+  expect(answer.stderr).toMatchObject({value:1});
+},40000);
+
+test("supports-color consults symbolic CI_NAME only after exhausting the marker list", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const env = {FORCE_COLOR:"3",TERM:"xterm",CI:"true"};
+  const {roots} = cli(script,{version:1,values:{known:{symbolic:"boolean"}},process:{
+    platform:process.platform,execPath:binary,stdout:"pipe",stderr:"pipe",
+    env:{...env,TRAVIS:null,CIRCLECI:null,APPVEYOR:null,GITLAB_CI:null,
+      CI_NAME:{select:{condition:{ref:"known"},then:"codeship",else:"other"}}}
+  }},0,[]);
+  const known = roots.initial.value.global.hostSlots["node.environment"].values.get("known");
+  const answer = getProperties(roots.completion,roots.current);
+  for (const chosen of [true,false]) {
+    const level = chosen ? 1 : 3;
+    expect(native([],{...env,CI_NAME:chosen?"codeship":"other"}))
+      .toEqual({stdout:level,stderr:level,identity:true});
+    const facts = assume([],known,chosen);
+    for (const name of ["stdout","stderr"]) {
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),facts),facts)).toBe(true);
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),[]),[])).toBeUndefined();
+    }
+  }
+},40000);
+
+test("supports-color leaves a reached undeclared CI marker unresolved beside a disabled branch", () => {
+  const {binary} = setupSupportsColor();
+  const result = run('module.exports = require("supports-color").stdout;',{
+    version:1,values:{on:{symbolic:"boolean"}},process:{
+      platform:"linux",execPath:binary,stdout:"pipe",stderr:"pipe",
+      env:{TERM:"xterm",CI:"true",TRAVIS:null,
+        FORCE_COLOR:{select:{condition:{ref:"on"},then:"3",else:"false"}}}
+    }
+  },0);
+  const on = (result.initial.value.global.hostSlots!["node.environment"] as any).values.get("on");
+  const branches = outcomes(result);
+  expect(branches.map(([,ctx])=>resolveBoolean(on,ctx.value.knowledge)).sort()).toEqual([false,true]);
+  for (const [done,ctx] of branches) {
+    if (resolveBoolean(on,ctx.value.knowledge)) {
+      expect(isExecutionBoundary(done) && done.message).toMatch(/CIRCLECI/);
+    } else expect(done).toMatchObject({value:false});
+  }
+});

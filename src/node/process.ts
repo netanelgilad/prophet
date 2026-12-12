@@ -10,6 +10,7 @@ import { createWarningModel } from "./warnings";
 export type ProcessModelOptions = {
   cwd: string;
   launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
+  platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
   env?: ReadonlyMap<string, TESString | null>;
   warnings?: ReturnType<typeof createWarningModel>;
@@ -44,6 +45,10 @@ export function createProcessModel(options: ProcessModelOptions) {
     unmodeledPropertyWrites: ["name", "length", "prototype", "caller", "arguments"]
   });
   Object.assign(method.properties, { name: ESString("wrappedCwd"), length: ESNumber(0) });
+  if (options.platform !== undefined) {
+    Object.assign(process.properties, { platform: ESString(options.platform) });
+    process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("platform");
+  }
   if (options.launch) {
     // Node resolves argv[1] against cwd without dereferencing the entry
     // symlink. The target executable is independent of the analyzer binary.

@@ -42,6 +42,7 @@ export type Environment = {
   state: EnvironmentState;
   filesystem: { descriptorAvailable?: TESBoolean; emptyPathBeforeOpenDescriptorCheck?: TESBoolean };
   execPath?: string;
+  platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
   processEnv?: ReadonlyMap<string, TESString | null>;
   requestInput?: () => IncomingRequestInput;
@@ -313,17 +314,24 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   // A partial set of declared POSIX reads. Null declares absence, whereas
   // an omitted name carries no information about the target environment.
   let envExpressions: Map<string, Expr | null> | undefined;
+  let platform: Environment["platform"];
   let execPath: string | undefined;
   const pipes: Array<"stdout" | "stderr"> = [];
   if (root.process !== undefined) {
     if (!isRecord(root.process) || !ownKeys(root.process).length ||
-        ownKeys(root.process).some(key => !["env", "execPath", "stdout", "stderr"].includes(key))) {
-      fail("process requires env, execPath or a standard output declaration");
+        ownKeys(root.process).some(key => !["env", "platform", "execPath", "stdout", "stderr"].includes(key))) {
+      fail("process requires env, platform, execPath or a standard output declaration");
     }
     for (const stream of ["stdout", "stderr"] as Array<"stdout" | "stderr">) {
       if (root.process[stream] === undefined) continue;
       if (root.process[stream] !== "pipe") fail("process." + stream + " requires pipe");
       pipes.push(stream);
+    }
+    if (root.process.platform !== undefined) {
+      if (root.process.platform !== "linux" && root.process.platform !== "darwin") {
+        fail("process.platform requires linux or darwin");
+      }
+      platform = root.process.platform;
     }
     const path = root.process.execPath;
     if (path !== undefined) {
@@ -571,6 +579,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
 
   const result: Environment = { state, filesystem, requestInput };
   if (pipes.length) result.pipes = pipes;
+  if (platform !== undefined) result.platform = platform;
   if (execPath !== undefined) result.execPath = execPath;
   if (!envExpressions) return result;
   const processEnv = new Map<string, TESString | null>();

@@ -9,6 +9,7 @@ import { push } from './push';
 import { unshift } from './unshift';
 import { concat } from './concat';
 import { forEach } from './forEach';
+import { some } from './some';
 import { indexOf } from './indexOf';
 import { map } from './map';
 import { reverse } from './reverse';
@@ -50,7 +51,7 @@ export function arrayBoundary(detail: string): never {
 const deferred = ['at', 'copyWithin', 'entries', 'every', 'fill', 'filter',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduce', 'reduceRight',
-  'shift', 'some', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
+  'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
   'toSpliced', 'toString', 'values', 'with', '__proto__'];
 
 function method(name: string, length: number, implementation: Parameters<typeof ESBuiltinFunction>[0]) {
@@ -89,6 +90,7 @@ export function getArrayPrototype(): ArrayValue {
     }),
     concat: method('concat', 1, function*(self, args, context) { return concat(self, args, context); }),
     forEach: method('forEach', 1, function*(self, args, context) { return forEach(self, args, context); }),
+    some: method('some', 1, function*(self, args, context) { return some(self, args, context); }),
     indexOf: method('indexOf', 1, function*(self, args, context) { return indexOf(self, args, context); }),
     map: method('map', 1, function*(self, args, context) { return map(self, args, context); })
   });
