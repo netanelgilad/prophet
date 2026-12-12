@@ -211,7 +211,7 @@ test.each([
   'Array(1)', 'new Array(1, 2)', 'Array.prototype.concat.call({ length: 0 }, 1)',
   'Array.prototype.concat.call("text", 1)', 'Array.prototype.concat.call(Array.prototype, 1)',
   'Array.prototype.concat = function() {}', 'Array.prototype[0] = 1', 'Array.prototype.length = 1',
-  'Array.prototype.every', '[].filter', 'Array.from'
+  '[].filter', 'Array.from'
 ])('remaining constructor, receiver, prototype and descriptor boundary: %s', source => {
   const result = run(source);
   expect(isExecutionBoundary(result[0])).toBe(true);
@@ -394,4 +394,11 @@ test.each(['built-ins/Array/prototype/concat/S15.4.4.4_A1_T3.js',
         'vm.runInContext(' + JSON.stringify(directive + file.contents) + ', context); process.stdout.write("passed");'],
       { encoding: 'utf8', timeout: 10000, env: { ...process.env, NODE_OPTIONS: '', NODE_PATH: '' } })).toBe('passed');
   }
+});
+
+test('concat results inherit Array.prototype.every and stop on a counterexample', () => {
+  compare(`const a = [1,,3].concat([4]);
+    let visits = 0;
+    const all = a.every(x => { visits += 1; return x < 3; });
+    const proof = a.every === Array.prototype.every && !all && visits === 2;`);
 });

@@ -166,7 +166,7 @@ test.each([
   'Array(1)', 'new Array(1, 2)', 'Array.prototype.push.call({ length: 0 }, 1)',
   'Array.prototype.push.call("text", 1)', 'Array.prototype.push(1)',
   'Array.prototype.push = function() {}', 'Array.prototype[0] = 1', 'Array.prototype.length = 1',
-  'Array.prototype.reverse.call(Array.prototype)', 'Array.prototype.every', '[].filter', 'Array.from'
+  'Array.prototype.reverse.call(Array.prototype)', '[].filter', 'Array.from'
 ])('remaining constructor, receiver, prototype and descriptor boundary: %s', source => {
   const result = run(source);
   expect(isExecutionBoundary(result[0])).toBe(true);
@@ -241,4 +241,11 @@ test.each([
   const result = run('Array.prototype.push.call(array, 2);', { array });
   expect(isExecutionBoundary(result[0])).toBe(true);
   expect(getArrayElements(array, result[1])).toHaveLength(1);
+});
+
+test('push results inherit Array.prototype.every and stop on a counterexample', () => {
+  compare(`const a = [1]; a.push(3, 4);
+    let visits = 0;
+    const all = a.every(x => { visits += 1; return x < 3; });
+    const proof = a.every === Array.prototype.every && !all && visits === 2;`);
 });
