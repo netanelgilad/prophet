@@ -1,0 +1,104 @@
+{
+  "task": "P080 String.split with ordered RegExp matching",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p080-regexp-split/prophet",
+  "base": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "worker": "Codex p075_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/regexp/matcher.ts": "322138efc360341c49626629b764e3f8e6ded1d8aa13961f202a182d1b4681a4",
+    "src/string/split.ts": "a4cd8e09fac9b1da4624b5757db6e6667332590d4849074d9adc3fa2851a3888",
+    "test/string-split.spec.ts": "2adadc59c53100ed3e12eee5ca1be0916e962a22bb0444c59ff167e48ef2e18f",
+    "test/test262.spec.ts": "ebb4ad699c6a54198334fb0a979e8bf3637ad75253f0a119a2872ad062d2c34d"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "c1a196af89b728607afb86cbf343107317dd8f8938d842b8efbdec1b351e9f78",
+      "log": "/tmp/prophet-p080/red.log"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "e85a57fbca43c7b58b42cb2a58cb13db0fb3d65b3b458d6dbd2b25f403ef7187",
+      "log": "/tmp/prophet-p080/first.log"
+    },
+    "first-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 1,
+      "logSHA256": "0560b70e06e89371cade8ee4d5c2c04b96ad63edaaa384db8cf6dc87fd0f8de5",
+      "log": "/tmp/prophet-p080/first-types.log"
+    },
+    "primitive-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts",
+      "exit": 1,
+      "logSHA256": "fe863e14881599d513b9f3a751158cd0854cb7511390f74cb18a664b98fa8086",
+      "log": "/tmp/prophet-p080/primitive-red.log"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/string-split-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "30e7e3d2137cc0c2c6cb42f14b8bbc04d0312c726d687aa700ddbdb576a0ea3b",
+      "log": "/tmp/prophet-p080/extra.log"
+    },
+    "edges": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts",
+      "exit": 0,
+      "logSHA256": "1251fb1ce3cf9404d4dd223e9cca0042030da1700fb00a50ff210d65902db567",
+      "log": "/tmp/prophet-p080/edges.log"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/regexp-test.spec.ts test/regexp-ignorecase.spec.ts test/regexp-literals.spec.ts test/regexp-constructor.spec.ts test/regexp-syntax.spec.ts test/p007-independent-review.spec.ts test/integration-independent-review.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "9101425c94fab158d707d7ad59a1f764569dc1febe57ef89296aee403558ef4a",
+      "log": "/tmp/prophet-p080/target.log"
+    },
+    "check-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p080/check-types.log"
+    },
+    "check-target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-split.spec.ts test/regexp-test.spec.ts test/regexp-ignorecase.spec.ts test/regexp-literals.spec.ts test/regexp-constructor.spec.ts test/regexp-syntax.spec.ts test/p007-independent-review.spec.ts test/integration-independent-review.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "2c17be77b8812cbd516eac0c013ebc92822c4d546863a227ffe486f73790c56d",
+      "log": "/tmp/prophet-p080/check-target.log"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "SHA512 matched yarn.lock. SHA256 matched raw archive and installed source for all 107 files. 7 newly active files and 14 variants above 2 earlier active files.",
+    "surveySHA256": "f30fcf3b903d7bcc4f1b78d7760e865c54141b1c9e3eb5c4cfbac765b4f589f0",
+    "red": {
+      "files": 107,
+      "variants": 212,
+      "passingFiles": 5,
+      "passingVariants": 10,
+      "completeVariants": 10,
+      "sha256": "cac8609df575b65bd37fc56d5a9be341f74144d81b182be78f5a81b245b3c66e"
+    },
+    "final": {
+      "files": 107,
+      "variants": 212,
+      "passingFiles": 9,
+      "passingVariants": 18,
+      "completeVariants": 18,
+      "sha256": "8d84100c1a0f90346bf77974bd58d1c6f86a86e2086bdd810a6de8f560d79137"
+    }
+  },
+  "summary": "12 initial failures, all 24 final local checks passing including 16 Node comparisons. 9 focused suites 46 skipped, 3097 passed, 3143 total. Typecheck and git diff --check passed. Root handles full suite.",
+  "scope": "Primitive string receivers, primitive separators and limits, intrinsic capture-free RegExp split with ordered sticky matching and finite choices. Legacy segmented strings limited to direct character splitting.",
+  "guards": [
+    "Regex source 512 UTF-16 units, input 4096, depth 32, numeric repetition 128, work 200000 across starts, 8192 pending continuations",
+    "Only giy flags with i limited to ASCII. Unsupported syntax, captures, custom RegExp layout, symbol slots, open strings and limits and object coercion stop.",
+    "65536 units on concrete strings and string limits. Legacy segmented splitting bounded to 65536 combined segments and known code units."
+  ],
+  "notes": "First implementation returned the comparison scope to Jest. Corrected test callback and constructor typing, and restored import order after encountering a preexisting cycle. Primitive separator test was red before adding conversion. Root rebase during target precluded treating it as final evidence. check-types and check-target reran on a detached copy of frozen 637dffb7a029c4ce8359f1275eb28f810bad9820 with identical hashes checked before and after. Root owns rebase onto later source and debug import tests."
+}

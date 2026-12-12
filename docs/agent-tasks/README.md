@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P080 ordered regexp split
+
+[Task](P080-regexp-split/task.md), [review](P080-regexp-split/review.md)
+and [validation](P080-regexp-split/evidence.json). Codex p075_review
+implemented the matcher and split. Root verified the package behavior.
+Codex p075_reduce independently reviewed both.
+
 ## P079 numeric literals
 
 [Task](P079-numeric-literals/task.md), [review](P079-numeric-literals/review.md)
@@ -20,11 +27,15 @@ implemented the operation. Codex p074_filter independently verified it.
 
 ## P077 parseInt coercions
 
+[Published at 826ac05](P077-parse-int/publication.json).
+
 [Task](P077-parse-int/task.md), [review](P077-parse-int/review.md) and
 [validation](P077-parse-int/evidence.json). Codex p075_reduce and root
 implemented the change and p075_review independently verified it.
 
 ## P076 complete process environment
+
+[Published at bcd61dd](P076-env-keys/publication.json).
 
 [Task](P076-env-keys/task.md), [review](P076-env-keys/review.md) and
 [validation](P076-env-keys/evidence.json). Root implemented and corrected

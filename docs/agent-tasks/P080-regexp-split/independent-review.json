@@ -1,0 +1,92 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "07ef3909e5ef7f99b6c512039501209862d625b4",
+  "verified": "29fd63646aa6835d66a516d7306ab7df840b395d",
+  "head": "29fd63646aa6835d66a516d7306ab7df840b395d",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p080-regexp-split/prophet",
+  "before": {
+    "src/regexp/matcher.ts": "322138efc360341c49626629b764e3f8e6ded1d8aa13961f202a182d1b4681a4",
+    "src/string/split.ts": "a4cd8e09fac9b1da4624b5757db6e6667332590d4849074d9adc3fa2851a3888",
+    "test/debug-import.spec.ts": "58ef307c1f0ee68b4dc8eb4e92743cc7bbcc1585ccd59a10cd58e0709a1eba11",
+    "test/string-split.spec.ts": "2adadc59c53100ed3e12eee5ca1be0916e962a22bb0444c59ff167e48ef2e18f",
+    "test/test262.spec.ts": "ab67d615bb326e55221cb133c5896f877718a17e7b3c000ec6d763c161ea20a0"
+  },
+  "after": {
+    "src/regexp/matcher.ts": "322138efc360341c49626629b764e3f8e6ded1d8aa13961f202a182d1b4681a4",
+    "src/string/split.ts": "a4cd8e09fac9b1da4624b5757db6e6667332590d4849074d9adc3fa2851a3888",
+    "test/debug-import.spec.ts": "58ef307c1f0ee68b4dc8eb4e92743cc7bbcc1585ccd59a10cd58e0709a1eba11",
+    "test/string-split.spec.ts": "2adadc59c53100ed3e12eee5ca1be0916e962a22bb0444c59ff167e48ef2e18f",
+    "test/test262.spec.ts": "ab67d615bb326e55221cb133c5896f877718a17e7b3c000ec6d763c161ea20a0"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "count": 107,
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4"
+    }
+  },
+  "commands": [
+    "git diff --name-only 07ef390 af28d79 |xargs shasum -a 256 >$T/review-before",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p080-review-survey.spec.ts test/string-split.spec.ts test/debug-import.spec.ts test/test262.spec.ts test/regexp-*.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p080-review-extra.spec.ts",
+    "python3 /tmp/prophet-p080/review-archives.py",
+    "git diff --check 07ef390 af28d79",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p080-review-debug.spec.ts",
+    "git diff --name-only 07ef390 af28d79 |xargs shasum -a 256 >$T/review-after",
+    "git diff af28d79 29fd636",
+    "git diff --name-only 07ef390 29fd636|xargs shasum -a 256 >$T/review-final-before",
+    "git diff --check 07ef390 29fd636",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/string-split.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "git diff --name-only 07ef390 29fd636|xargs shasum -a 256 >$T/review-final-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p080/review-after": "03ac8691e319e148ab4565251b298627df03f5884ba504c5a10a95622d176b99",
+    "/tmp/prophet-p080/review-archives.json": "29e1be011db613f0d92788838e722887a6d171ff291c95510da07aea9bcf6a8a",
+    "/tmp/prophet-p080/review-archives.py": "30b9b861eab15f45c6543e86b3c6077e9c697a0bbeb580df9f48081b82ce6e15",
+    "/tmp/prophet-p080/review-before": "03ac8691e319e148ab4565251b298627df03f5884ba504c5a10a95622d176b99",
+    "/tmp/prophet-p080/review-candidates.json": "8d84100c1a0f90346bf77974bd58d1c6f86a86e2086bdd810a6de8f560d79137",
+    "/tmp/prophet-p080/review-debug.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-debug.log": "ce4f7ebaeaa8762c453c4322dd0e10bb2356d683d866ea5efc2ae434f465bbec",
+    "/tmp/prophet-p080/review-debug.txt": "58ef307c1f0ee68b4dc8eb4e92743cc7bbcc1585ccd59a10cd58e0709a1eba11",
+    "/tmp/prophet-p080/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-extra.log": "d47221f8edb99cadbe6384ae5b9a3d6689faffcfd57e90c5fd6ac27fed493707",
+    "/tmp/prophet-p080/review-extra.txt": "cd99cc0c21cff7ee6ac8b2d1a9e614761fe6b8ada7068513aa147b490f1f5070",
+    "/tmp/prophet-p080/review-final-after": "74f019f026606e0f5c16d352ca5e29e503e8fd94d1f253655b1f533bdb7cf23d",
+    "/tmp/prophet-p080/review-final-before": "74f019f026606e0f5c16d352ca5e29e503e8fd94d1f253655b1f533bdb7cf23d",
+    "/tmp/prophet-p080/review-final-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p080/review-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-final.log": "04d52c822cfff7ce39ca708abcccec2da36b887d91f048cf83094b069ab93a64",
+    "/tmp/prophet-p080/review-report.py": "dfcf7c05ef8d89484daf55bfc531ee09ec790844cc578088bcd42502aafe7d06",
+    "/tmp/prophet-p080/review-survey.txt": "55784013e9ea159d953eeb06f50783cfa60c8df64338b23e97d299951cad11e7",
+    "/tmp/prophet-p080/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-target.log": "1eaebcaa89d11b85e27e4e7d7216d71944d3432f4967bb5e9e229f1b913e22d7",
+    "/tmp/prophet-p080/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p080/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporarySpecs": "Untracked test/p080-review-{extra,survey,debug}.spec.ts retained as review-{extra,survey,debug}.txt. Survey reran original enumeration. Independent differential and limits checks authored for review. Debug reran with identical TERM in native comparison.",
+  "results": "At af28d79 typecheck and git diff --check passed. 10 suites with 3414 passed and 46 existing skips. 3 extra controls and 5 aligned-environment debug checks passed. Locked archives matched yarn.lock SHA512 and installed bytes of all 107 split, 17 debug and 4 nested ms files. Reproduced 212 survey rows byte for byte, all 9 passing files (18 variants) activated, of which 7 files (14 variants) new. Final 29fd636 only aligned the cache test environment, identical to the independently run debug spec. Final typecheck, diff check and 29 split and debug tests passed.",
+  "probes": [
+    "47424 sticky RegExp exec endpoints against pinned Node 24.21.0 across nullable alternatives, repeat priorities and bounds, ASCII case folding and anchors at every position",
+    "385 complete VM splits against Node including empty, overlapping, surrogate, anchor and uint32 limit behavior",
+    "Source, depth and input edges, zero-width nested repetition budget, pending continuations and cumulative multi-start work",
+    "Unchanged debug cache test with TERM=dumb supplied to both runtimes"
+  ],
+  "review": "No blockers found. Reviewed all five changed files. Ordered LIFO search preserves alternatives, greediness and zero-width progress under shared work accounting. Intrinsic capture-free split uses private sticky matching and ignores caller lastIndex. Unchanged debug imports complete on tested complete empty or TERM=dumb environments with pipes. All five final before/after hashes match 29fd636.",
+  "limitations": [
+    "Focused tests, 98 split files still inactive. Captures, unsupported flags, custom protocols, object coercions, open values and matching outside declared limits remain unsupported or bounded.",
+    "Partial environment enumeration still stops. No arbitrary namespace or application behavior claim."
+  ]
+}

@@ -51,3 +51,11 @@ Jest's default discovery also treats a production file named `test.ts` as a test
 suite. Name intrinsic implementation modules by role (`intrinsic.ts` here);
 focused spec runs alone do not catch that discovery failure. The full suite
 exposed it before handoff, despite all behavioral tests passing.
+
+## Ordered endpoints
+
+Boolean existence alone cannot locate split points. The [ordered matcher](../../src/regexp/matcher.ts)
+uses explicit priority and a shared work budget across sticky probes.
+Split advances past empty matches according to UTF-16 rules, preserves the
+caller regexp's lastIndex and stops when the intrinsic layout is uncertain.
+The unchanged [debug import](../debug-target.md) exercises this path.

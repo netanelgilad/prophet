@@ -1,4 +1,4 @@
-# Next work after P079
+# Next work after P080
 
 ## Current checkpoint
 
@@ -7,7 +7,7 @@ environment presence and launch flags. Numeric overrides also pass for two decla
 skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. [Generic CI detection](ci-info-target.md) now completes through hidden
 exports. The [transitive update](transitive-update.md) now connects vendor detection to a
 conditional network attempt. Environment observations now preserve source identity. The [release comparison](supports-color-target.md#release-comparison) now
-exercises conditional absence. [debug and ms](debug-target.md) reach environment enumeration. Filter and reduce are available. A complete empty environment reaches regexp splitting after deleting DEBUG. Large numeric literals now round correctly in the selected cases. Next support ordered split.
+exercises conditional absence. [debug and ms](debug-target.md) reach environment enumeration. Filter and reduce are available. An empty environment completes debug import. Model assignments to enable namespaces next.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.

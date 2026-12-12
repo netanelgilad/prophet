@@ -1008,3 +1008,8 @@ order when adding assignments. Validate both against isolated Node launches.
 The global parseInt comparison from P077 now agrees with pinned Node.
 [Numeric controls](../test/numeric-literals.spec.ts) keep a symbolic
 choice unresolved when adjacent representable values differ.
+
+### P080 unchanged debug import
+
+With DEBUG absent, [debug and ms](debug-target.md) now finish import.
+Compare an enabled namespace under the same process model next.
