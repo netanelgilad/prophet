@@ -9,7 +9,7 @@ import { runFile } from "../src/cli/runtime";
 import { BranchResult } from "../src/execution-context/branches";
 import { getProperties } from "../src/execution-context/Heap";
 import { ESString } from "../src/string/String";
-import { resolveBoolean, strictEquality } from "../src/symbolic";
+import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
 import { isESString, isThrownValue, TESBoolean, WithProperties } from "../src/types";
 
 let directory: string;
@@ -316,4 +316,56 @@ test("unknown request strings retain reached unsupported siblings alongside comp
   expect(all.filter(([value]) => !isExecutionBoundary(value)).some(([, context]) =>
     effectPaths(context.value.effects, context.value.knowledge).some(path =>
       path.events.filter(event => event.kind === "call" && event.call.operation === "http.response.end").length === 2))).toBe(true);
+});
+
+test("declared process.env selects the unchanged tiny-invariant message under one shared flag", () => {
+  const script = join(directory, "entry.cjs");
+  copySync(resolve(__dirname, "fixtures/tiny-invariant-1.3.3/package"), join(directory, "node_modules/tiny-invariant"));
+  writeFileSync(script, `
+    const invariant = require("tiny-invariant");
+    let lazy = false, message = "";
+    try { invariant(false, function() { lazy = true; return "detail"; }); }
+    catch (e) { message = e.message; }
+    module.exports = { lazy, message, same: process.env === require("process").env };
+  `);
+  const { roots } = cli(script, { version: 1, values: {
+    production: { symbolic: "boolean" },
+    mode: { select: { condition: { ref: "production" }, then: "production", else: "development" } }
+  }, process: { env: { NODE_ENV: { ref: "mode" } } } }, 0);
+  const global = roots.initial.value.global;
+  const values = global.hostSlots["node.environment"].values;
+  expect(global.properties.process.properties.env.properties.NODE_ENV).toBe(values.get("mode"));
+  const result = getProperties(roots.completion, roots.current);
+  expect(result.same).toMatchObject({value:true});
+  expect(result.lazy).toMatchObject({value:undefined});
+  for (const production of [true, false]) {
+    const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+      ["--no-global-search-paths", "-e", "process.stdout.write(JSON.stringify(require('./entry.cjs')))"],
+      { cwd: directory, encoding: "utf8", timeout: 10000, env: { NODE_ENV: production ? "production" : "development" } });
+    expect(child.status).toBe(0);
+    const native = JSON.parse(child.stdout);
+    expect(native).toEqual({lazy:!production, message: production ? "Invariant failed" : "Invariant failed: detail", same:true});
+    const knowledge = assume([], values.get("production"), production);
+    expect(resolveBoolean(result.lazy as TESBoolean, knowledge)).toBe(native.lazy);
+    expect(resolveBoolean(strictEquality(result.message, ESString(native.message), knowledge), knowledge)).toBe(true);
+  }
+}, 40000);
+
+test("only declared process environment reads are known, including explicit absence", () => {
+  const environment = { version: 1, process: { env: { ABSENT: null, EMPTY: "", MODE: "live" } } };
+  expect(run("module.exports = process.env.ABSENT === undefined && process.env.EMPTY === '';", environment, 0).completion)
+    .toMatchObject({value:true});
+  for (const statement of ["process.env.PATH", "process.env.MODE = 'other'", "process.env.NEW = 1",
+    "process.env = {}", "Object.keys(process.env)"]) {
+    expect(run(statement + ";", environment, 0).status).toBe("analysis-stop");
+  }
+});
+
+test("declared process env rejects unsupported names, nonstrings and invalid POSIX strings even via refs", () => {
+  for (const env of [{ "A=B": "x" }, { toString: null }, { NAME: false }, { NAME: "a\0b" },
+    { NAME: {ref:"invalid"} }, { NAME: "\ud800" }, [], null,
+    Array.from({length:257}).reduce<Record<string,null>>((obj,_,i)=>({...obj, ["K"+i]:null}),{})]) {
+    expect(() => run("", {version:1, values:{invalid:"\0"},process:{env}}, 0)).toThrow(/Environment input/);
+  }
+  expect(() => run("", {version:1,process:{env:{},argv:[]}}, 0)).toThrow(/Environment input/);
 });

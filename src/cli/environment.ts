@@ -41,6 +41,7 @@ export type EnvironmentState = {
 export type Environment = {
   state: EnvironmentState;
   filesystem: { descriptorAvailable?: TESBoolean; emptyPathBeforeOpenDescriptorCheck?: TESBoolean };
+  processEnv?: ReadonlyMap<string, TESString | null>;
   requestInput?: () => IncomingRequestInput;
 };
 
@@ -291,7 +292,7 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   if (root.version !== 1) fail("unsupported version");
   const topKeys = ownKeys(root);
   for (const key of topKeys) {
-    if (["version", "values", "filesystem", "http"].indexOf(key) === -1) fail(`unknown top-level key ${key}`);
+    if (["version", "values", "filesystem", "http", "process"].indexOf(key) === -1) fail(`unknown top-level key ${key}`);
   }
 
   // Collect and validate all named definitions first so forward refs resolve.
@@ -304,6 +305,22 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     for (const name of keys) {
       if (!validName(name)) fail(`invalid value name ${JSON.stringify(name)}`);
       names.set(name, parseExpr(valuesSection[name], `values.${name}`));
+    }
+  }
+
+  // A partial set of declared POSIX reads. Null declares absence, whereas
+  // an omitted name carries no information about the target environment.
+  let envExpressions: Map<string, Expr | null> | undefined;
+  if (root.process !== undefined) {
+    if (!isRecord(root.process) || ownKeys(root.process).length !== 1 || !isRecord(root.process.env)) {
+      fail("process requires only an env object");
+    }
+    const env = root.process.env;
+    if (ownKeys(env).length > MAX_NAMED) fail("too many process.env entries");
+    envExpressions = new Map();
+    for (const key of ownKeys(env)) {
+      if (!validName(key) || key in Object.prototype) fail("invalid process.env name");
+      envExpressions.set(key, env[key] === null ? null : parseExpr(env[key], "process.env." + key));
     }
   }
 
@@ -368,6 +385,9 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   // size and expanded weight/depth before constructing any VM value.
   const roots: Array<{ label: string; expr: Expr; expected?: ValueKind }> = [];
   for (const name of names.keys()) roots.push({ label: `values.${name}`, expr: names.get(name)! });
+  if (envExpressions) for (const [key, expr] of envExpressions) {
+    if (expr !== null) roots.push({ label: "process.env." + key, expr, expected: "string" });
+  }
   if (descriptorAvailable !== undefined) roots.push({ label: "filesystem.descriptorAvailable", expr: descriptorAvailable, expected: "boolean" });
   if (emptyPathBeforeOpenDescriptorCheck !== undefined) roots.push({ label: "filesystem.emptyPathBeforeOpenDescriptorCheck", expr: emptyPathBeforeOpenDescriptorCheck, expected: "boolean" });
   if (requestTemplate !== undefined) {
@@ -441,6 +461,21 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
   if (totalWork > MAX_TOTAL_WORK) fail("expanded work too large");
   if (methodUrlWork > MAX_METHOD_URL_WORK) fail("request method/url work too large");
 
+  // Walk only after the cycle and expansion checks. Even literals in
+  // unselected alternatives and named references must be valid POSIX text.
+  const validateEnvText = (expr: Expr): void => {
+    if (expr.kind === "ref") return validateEnvText(names.get(expr.name)!);
+    if (expr.kind === "select") {
+      validateEnvText(expr.then);
+      validateEnvText(expr.else);
+    }
+    if (expr.kind === "literal" && typeof expr.value === "string" &&
+        (expr.value.includes("\0") || Buffer.from(expr.value).toString() !== expr.value)) {
+      fail("process.env strings require valid UTF-8 without NUL");
+    }
+  };
+  if (envExpressions) for (const expr of envExpressions.values()) if (expr) validateEnvText(expr);
+
   // Materialize. Named values are built once and shared; refs alias them.
   const compiled = new Map<string, Any>();
   const compileDefinition = (name: string): Any => {
@@ -512,5 +547,8 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     provenance: Object.freeze({ path: resolved, version: 1, sha256 })
   });
 
-  return { state, filesystem, requestInput };
+  if (!envExpressions) return { state, filesystem, requestInput };
+  const processEnv = new Map<string, TESString | null>();
+  for (const [name, expr] of envExpressions) processEnv.set(name, expr === null ? null : compileExpr(expr) as TESString);
+  return { state, filesystem, requestInput, processEnv };
 }

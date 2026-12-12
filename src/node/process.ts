@@ -1,12 +1,14 @@
 import { createHostFunction } from "../effects";
 import { getProperties } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
-import { ESString } from "../string/String";
+import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
+import { ESString, TESString } from "../string/String";
 import { ESNumber } from "../types";
 import { createWarningModel } from "./warnings";
 
 export type ProcessModelOptions = {
   cwd: string;
+  env?: ReadonlyMap<string, TESString | null>;
   warnings?: ReturnType<typeof createWarningModel>;
 };
 
@@ -39,6 +41,25 @@ export function createProcessModel(options: ProcessModelOptions) {
     unmodeledPropertyWrites: ["name", "length", "prototype", "caller", "arguments"]
   });
   Object.assign(method.properties, { name: ESString("wrappedCwd"), length: ESNumber(0) });
+  if (options.env !== undefined) {
+    const properties: Record<string, TESString> = Object.create(null);
+    const absent: string[] = [];
+    const names: string[] = [];
+    for (const [key, value] of options.env) {
+      names.push(key);
+      if (value === null) absent.push(key);
+      else properties[key] = value;
+    }
+    const env = Object.assign(ESObject(properties, "unmodeled"), {
+      unknownProperties: "Undeclared process.env variable",
+      modeledInheritedProperties: absent,
+      unmodeledOwnPropertyInspection: "Partial process.env descriptors",
+      unmodeledPropertyWrites: names
+    });
+    markUnsupportedBoundaryObject(env);
+    Object.assign(process.properties, { env });
+    process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("env");
+  }
   Object.assign(process.properties, { cwd: method });
   process.hostSlots = Object.freeze({ ...previousSlots, "node.process.environment": state });
   return { process, state, warnings };

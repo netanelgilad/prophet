@@ -80,7 +80,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   if (!isESString(cwdValue) || typeof cwdValue.value !== "string") {
     throw new Error("Automatic filesystem acquisition did not capture a concrete cwd");
   }
-  const processModel = createProcessModel({ cwd: cwdValue.value, warnings });
+  const processModel = createProcessModel({ cwd: cwdValue.value, warnings, env: environment && environment.processEnv });
   const path = createPosixPathModel({ process: processModel.process });
   const url = createLegacyURLModel(warnings);
   markUnsupportedBoundaryObject(filesystem.module);
