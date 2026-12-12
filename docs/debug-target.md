@@ -40,3 +40,29 @@ The single shared effect history carries a conditional assignment argument.
 The result is unresolved before assuming the original input flag and
 becomes the expected Boolean under either assumption. The [spec](../test/debug-import.spec.ts)
 also checks an included namespace and an unrelated namespace against Node.
+
+## Two releases
+
+[The comparison](../test/debug-import.spec.ts) uses unchanged debug 2.3.3
+with ms 0.7.2 and debug 2.6.9 with ms 2.0.0. The former pair comes from
+the installed socket.io dependency tree. Each isolated fixture places
+the corresponding ms inside debug. [Archive evidence](agent-tasks/P083-debug-releases/packages.json)
+covers all 38 files. These are two installed resolutions. The dependency
+versions differ along with the direct package.
+
+A shared caller imports debug and asks whether app is enabled. A complete
+environment contains OTHER with value unused. DEBUG selects app or absence.
+Both outputs match pinned Node in both projections.
+
+| Operation during import | 2.3.3 | 2.6.9 |
+| --- | --- | --- |
+| Enumerate own environment names | No | Yes, including OTHER |
+| Read DEBUG_FD and DEBUG | Yes | Yes |
+| Read the value of OTHER | No | No |
+| Assign DEBUG when present, delete when absent | Yes | Yes |
+
+The additional key scan originates in debug/src/node.js. The native
+oracle observes JavaScript proxy traps attributed to the corresponding
+file, ignoring unrelated runtime operations. The result distinguishes
+observing a name from reading its value. It makes no claim about other
+launches, lifecycle scripts, emitted logs or intent.

@@ -478,3 +478,8 @@ A supported assignment to a complete environment records `process.env.set`
 with the key and original value. The returned value is the assignment
 result. Later reads see the converted string. See [process state](node-process.md)
 for restrictions. Simulated assignments do not change the launching process.
+
+The CLI exposes the identity, name and arity of util.inspect for feature
+detection by [older debug releases](debug-target.md#two-releases). A real
+formatting call records an attempted operation and stops. No formatter
+runs in the host.

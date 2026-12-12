@@ -19,3 +19,8 @@ Boolean says whether the string exists on this path. Reading the table
 alone can incorrectly conclude that an absent variable exists. Inspect
 the [two releases](../supports-color-target.md#release-comparison) for a
 case where an empty but present variable changes which operations run.
+
+[Two debug releases](../debug-target.md#two-releases) demonstrate an
+identical Boolean result with different observations. Check the call
+origin and the returned key list. A keys operation alone supplies no
+evidence that the values associated with those names were read.

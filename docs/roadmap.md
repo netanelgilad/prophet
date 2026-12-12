@@ -1025,3 +1025,9 @@ and exclusion expressions with the same setup.
 [Namespace matching](debug-target.md#excluding-a-namespace) distinguishes
 the effect argument from the sequence of operations. Compare real package
 releases under the same declared namespace alternatives.
+
+### P083 two real resolutions
+
+The [debug comparison](debug-target.md#two-releases) now distinguishes
+added enumeration despite an unchanged exported result. Follow its factory
+through pipe detection and namespace hashing before importing consumers.

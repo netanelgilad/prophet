@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P083 debug release comparison
+
+[Task](P083-debug-releases/task.md), [review](P083-debug-releases/review.md)
+and [validation](P083-debug-releases/evidence.json). Root implemented the
+comparison. Codex p075_reduce independently verified it.
+
 ## P082 wildcard exclusions
 
 [Task](P082-replace/task.md), [review](P082-replace/review.md) and
@@ -25,6 +31,8 @@ implemented the matcher and split. Root verified the package behavior.
 Codex p075_reduce independently reviewed both.
 
 ## P079 numeric literals
+
+[Published at 93d24da](P079-numeric-literals/publication.json).
 
 [Task](P079-numeric-literals/task.md), [review](P079-numeric-literals/review.md)
 and [validation](P079-numeric-literals/evidence.json). Codex p074_review

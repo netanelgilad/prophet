@@ -1,0 +1,10 @@
+{
+  "published": "93d24da777529477e205fa9cc0735c28a2ee7a86",
+  "source": "231b517ebdbff922c2b1b3dbeac8ac1a29f7306c",
+  "ci": 49013935721,
+  "ciConclusion": "success",
+  "remoteReadback": "93d24da777529477e205fa9cc0735c28a2ee7a86",
+  "branch": "master",
+  "integration": "Authorized direct fast-forward after matching test and type-check. GitHub reported the pull request bypass. No protection changes or force.",
+  "preservedOwnerFiles": 19
+}

@@ -2849,3 +2849,13 @@ TEST-001/004 retain unselected cases in the [replacement](agent-tasks/P082-repla
 [index](agent-tasks/P082-replace/index/evidence.json) surveys. The index
 search is heuristic. [All 46 historical skips](agent-tasks/P082-replace/test262-inventory.json)
 remain. No stable gap closes.
+
+## P083 reconciliation — two debug releases
+
+HOST-002/PROCESS-001/REPORT-001 retain util.inspect calls, construction,
+descriptors, formatting options and arbitrary properties. Only identity,
+name and length support the older feature test. Native attribution covers
+the selected module's JavaScript proxy traps in isolated launches.
+Complete Node util inspection tests need formatting and harness support.
+TEST-001 retains [all historical skips](agent-tasks/P083-debug-releases/test262-inventory.json).
+SECURITY-001/002 retain lifecycle, arbitrary dependency and policy gaps.

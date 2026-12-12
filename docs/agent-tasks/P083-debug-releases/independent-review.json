@@ -1,0 +1,188 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "58b4dc0561eefaf6df7d4233eae75efe1cccb5cd",
+  "verified": "c8a01db36d1dd21b24d653f1df004491a2e1fd49",
+  "head": "c8a01db36d1dd21b24d653f1df004491a2e1fd49",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p083-debug-releases/prophet",
+  "before": {
+    "src/cli/runtime.ts": "0afbc75eb8b5dfedb42223d46412169cb5af43e227aa4ccc752574747a7baa68",
+    "src/node/util.ts": "19f6cc7e492d8ca45081d63328171323f631fa73d2ea0b4b15eaed7ca34f0c5d",
+    "test/debug-import.spec.ts": "a52e35321462e5d698f03daa6690b85523b92e5c09fd0cf6aa6828e2fed82468"
+  },
+  "after": {
+    "src/cli/runtime.ts": "0afbc75eb8b5dfedb42223d46412169cb5af43e227aa4ccc752574747a7baa68",
+    "src/node/util.ts": "19f6cc7e492d8ca45081d63328171323f631fa73d2ea0b4b15eaed7ca34f0c5d",
+    "test/debug-import.spec.ts": "a52e35321462e5d698f03daa6690b85523b92e5c09fd0cf6aa6828e2fed82468"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/debug-npm-2.3.3-bfc84f6b33-68290c94f3.zip": {
+      "count": 13,
+      "sha512": "68290c94f334ed2442f755b2f3591bbcc6f4009abb77085e0c59113a662d22c7ed34b61acb09dc88e42d286505c6a1b1e14868198168ae24caace4a7aa0c7831",
+      "installed": "node_modules/socket.io/node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-0.7.2-9e78adb0ad-de888ec3c9.zip": {
+      "count": 4,
+      "sha512": "de888ec3c9821b53b94ff2f3ccb24a8de6f3d74755a61205e7852ad6fc0bf0bc88609f1d53cbe70a174d2e8a155b1fe31aab468e37c1a48f8791803d4d6b643d",
+      "installed": "node_modules/socket.io/node_modules/ms"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "installed": "node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "installed": "node_modules/debug/node_modules/ms"
+    }
+  },
+  "packagesSHA256": "eb69b8cd0758831b406bc199689007527d2679a6dc2ffba9cc2e88cbc0f4772b",
+  "commands": [
+    "git diff --name-only 58b4dc0 c8a01db |xargs shasum -a 256 >$T/review-before",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/node-opaque-builtins.spec.ts test/opaque-host-functions.spec.ts test/cli-env-keys.spec.ts test/cli-process-env-review.spec.ts test/node-process-environment.spec.ts test/host-effects.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "python3 /tmp/prophet-p083/review-archives.py",
+    "git diff --check 58b4dc0 c8a01db",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p083-review.spec.ts",
+    "git diff --name-only 58b4dc0 c8a01db |xargs shasum -a 256 >$T/review-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p083/review-after": "557e943133604600f4eb55862df0763287b5cb2da0feeec0b423cfa7d772780e",
+    "/tmp/prophet-p083/review-archives.json": "22db387918ddeec44762313588605074d34ce9416a0a21645b118be3f2a24eb3",
+    "/tmp/prophet-p083/review-archives.py": "4771cb470731db28ff7ea133a9dfd1cee2f4a4f77ba20724d23a96d5a75808f4",
+    "/tmp/prophet-p083/review-before": "557e943133604600f4eb55862df0763287b5cb2da0feeec0b423cfa7d772780e",
+    "/tmp/prophet-p083/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p083/review-extra.log": "5e173b08daaab5d008adc6fe1456054ab03eff491d203b271dbdf7ff58656017",
+    "/tmp/prophet-p083/review-extra.txt": "3dab02a59c7d959adcb89f9343b2d9f0cd73f724d61454c01610241e365b20ef",
+    "/tmp/prophet-p083/review-report.py": "59b424e013efcde100d1f977a35b74946b19c94e4e8ef14fe0f4ea599d9fa961",
+    "/tmp/prophet-p083/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p083/review-target.log": "83818922d71f22984882565ddbb624e78a85405350d4d0572924991813857c73",
+    "/tmp/prophet-p083/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p083/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporarySpecs": "Untracked test/p083-review.spec.ts retained as review-extra.txt. Reused debug fixture installation and run helpers. Independent probes compare explicit input projections with native and proxy-observed calls. Initial optional chaining in temporary probe replaced for legacy Babel parser.",
+  "results": "Typecheck and git diff --check passed. 141 tests in 7 focused suites and 3 independent controls passed. All 4 archives matched yarn.lock SHA512. All 38 archive files match packages.json and installed SHA256. No extra package files outside nested dependencies.",
+  "probes": [
+    {
+      "version": "2.3.3",
+      "present": true,
+      "nativeTrace": {
+        "value": true,
+        "operations": [
+          [
+            "get",
+            "DEBUG_FD",
+            null
+          ],
+          [
+            "get",
+            "DEBUG",
+            "app"
+          ],
+          [
+            "set",
+            "DEBUG",
+            "app"
+          ]
+        ],
+        "after": "app"
+      }
+    },
+    {
+      "version": "2.3.3",
+      "present": false,
+      "nativeTrace": {
+        "value": false,
+        "operations": [
+          [
+            "get",
+            "DEBUG_FD",
+            null
+          ],
+          [
+            "get",
+            "DEBUG",
+            null
+          ],
+          [
+            "delete",
+            "DEBUG",
+            true
+          ]
+        ],
+        "after": null
+      }
+    },
+    {
+      "version": "2.6.9",
+      "present": true,
+      "nativeTrace": {
+        "value": true,
+        "operations": [
+          [
+            "keys",
+            [
+              "DEBUG",
+              "OTHER"
+            ]
+          ],
+          [
+            "get",
+            "DEBUG_FD",
+            null
+          ],
+          [
+            "get",
+            "DEBUG",
+            "app"
+          ],
+          [
+            "set",
+            "DEBUG",
+            "app"
+          ]
+        ],
+        "after": "app"
+      }
+    },
+    {
+      "version": "2.6.9",
+      "present": false,
+      "nativeTrace": {
+        "value": false,
+        "operations": [
+          [
+            "keys",
+            [
+              "OTHER"
+            ]
+          ],
+          [
+            "get",
+            "DEBUG_FD",
+            null
+          ],
+          [
+            "get",
+            "DEBUG",
+            null
+          ],
+          [
+            "delete",
+            "DEBUG",
+            true
+          ]
+        ],
+        "after": null
+      }
+    }
+  ],
+  "review": "No blockers. All three before/after hashes match c8a01db. With a named symbolic condition, each enabled or absent DEBUG projection yields exactly one VM path. Both debug releases preserve cache identity, return the correct enabled flag, read DEBUG_FD then DEBUG, set the declared namespace or delete the absent variable, and preserve OTHER. Only 2.6.9 first enumerates keys. Verified ordered call/return pairs and values, origins, set argument and final heap against uninstrumented Node results and independently observed traces. util.inspect identity, name and arity match Node. Indirect .call retains an attempted effect without completion. Unsupported inspection and mutation remain explicit.",
+  "limitations": [
+    "Focused tests only. util.inspect implementation, construction, descriptors and metadata beyond name/arity remain outside scope.",
+    "Controlled imports and namespace checks with complete synthetic process environments, no arbitrary dependency execution claims. Native proxy filters reads to DEBUG and DEBUG_FD in the independent probe. Original tests verify package callsites."
+  ]
+}
