@@ -186,6 +186,17 @@ const activeCorpus = [
   "built-ins/RegExp/duplicate-flags.js",
   "built-ins/RegExp/valid-flags-y.js",
   "language/literals/regexp/S7.8.5_A4.1.js",
+  // P067: complete Math.min and Math.max algorithm cases.
+  "built-ins/Math/min/15.8.2.12-1.js",
+  "built-ins/Math/min/S15.8.2.12_A1.js",
+  "built-ins/Math/min/S15.8.2.12_A2.js",
+  "built-ins/Math/min/S15.8.2.12_A4.js",
+  "built-ins/Math/min/zeros.js",
+  "built-ins/Math/max/15.8.2.11-1.js",
+  "built-ins/Math/max/S15.8.2.11_A1.js",
+  "built-ins/Math/max/S15.8.2.11_A2.js",
+  "built-ins/Math/max/S15.8.2.11_A4.js",
+  "built-ins/Math/max/zeros.js",
   // P057: complete concrete Math.round behavior, including signed zero.
   "built-ins/Math/round/S15.8.2.15_A1.js",
   "built-ins/Math/round/S15.8.2.15_A2.js",

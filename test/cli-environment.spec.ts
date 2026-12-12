@@ -580,3 +580,24 @@ test("supports-color keeps an undeclared environment lookup unfinished beside a 
     } else expect(done).toMatchObject({value:"skipped"});
   }
 });
+
+test("supports-color caps a numeric environment override and ignores a disabling launch flag", () => {
+  const {binary,script,native} = setupSupportsColor();
+  const args = ["--no-color"];
+  const {roots} = cli(script,{version:1,values:{high:{symbolic:"boolean"}},process:{
+    execPath:binary,stdout:"pipe",stderr:"pipe",env:{TERM:"dumb",FORCE_COLOR:{
+      select:{condition:{ref:"high"},then:"42",else:"2"}}}
+  }},0,args);
+  const high = roots.initial.value.global.hostSlots["node.environment"].values.get("high");
+  const answer = getProperties(roots.completion,roots.current);
+  for (const chosen of [true,false]) {
+    const reference = native(args,{TERM:"dumb",FORCE_COLOR:chosen?"42":"2"});
+    const level = chosen ? 3 : 2;
+    expect(reference).toEqual({stdout:level,stderr:level,identity:true});
+    const facts = assume([],high,chosen);
+    for (const name of ["stdout","stderr"]) {
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),facts),facts)).toBe(true);
+      expect(resolveBoolean(strictEquality(answer[name],ESNumber(level),[]),[])).toBeUndefined();
+    }
+  }
+},40000);

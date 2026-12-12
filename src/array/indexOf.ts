@@ -1,6 +1,6 @@
 import { readMember } from "../ASTResolvers";
 import { ESBoolean } from "../boolean/ESBoolean";
-import { ordinaryNumberHint, toNumber } from "../conversion/toNumber";
+import { classifiedNumber } from "../conversion/classifiedNumber";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
@@ -9,8 +9,6 @@ import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ownPropertyPresence } from "../execution-context/Heap";
 import { prototypeOf } from "../Object/prototype";
-import { readSymbolProtocol } from "../Object/symbol-protocol";
-import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
 import { resolveBoolean, strictEquality } from "../symbolic";
 import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
@@ -23,26 +21,9 @@ const primitive = (v: Any) => isESNumber(v) || isESString(v) || isUndefined(v) |
 
 // Both LengthOfArrayLike and fromIndex use the number hint. Coercion can
 // change the receiver, so capture the length before converting fromIndex.
-function numeric(value: Any, context: TExecutionContext): BranchResult {
-  return withValue(value, context, (v, branch) => {
-    if (primitive(v)) return toNumber(v, branch);
-    if ((v as {type:string}).type !== "object" || (v as {stringData?: boolean}).stringData) {
-      return arrayBoundary("indexOf exotic numeric conversion");
-    }
-    return bindNormal(readSymbolProtocol(v, toPrimitiveSymbol, branch, operation), (method, next) =>
-      withValue(method, next, (hook, ready) => {
-        if (!isUndefined(hook) && !isESNull(hook)) return arrayBoundary("indexOf custom primitive conversion");
-        return ordinaryNumberHint(v, ready, (result, after) => {
-          if (!primitive(result)) return arrayBoundary("indexOf unclassified numeric primitive");
-          return toNumber(result, after);
-        }, 0, (object, key, current) => readMember(object, key, current, { operation }));
-      }));
-  });
-}
-
 function integer(value: Any, context: TExecutionContext,
   next: (number: number, after: TExecutionContext) => BranchResult): BranchResult {
-  return bindNormal(numeric(value, context), (number, after) =>
+  return bindNormal(classifiedNumber(value, context, operation, detail => arrayBoundary("indexOf " + detail)), (number, after) =>
     withValue(number, after, (n, ready) => {
       if (!isESNumber(n) || typeof n.value !== "number") return arrayBoundary("indexOf open length or position");
       return next(Math.trunc(n.value) || 0, ready);

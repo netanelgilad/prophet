@@ -1,3 +1,4 @@
+import { extremaMethod } from "./extrema";
 import { floor } from "./floor";
 import { ESBuiltinFunction } from "../Function/Function";
 import { round } from "./round";
@@ -14,6 +15,8 @@ const random: FunctionImplementation = function*(_self, _args, execContext) {
 
 export const Math = markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
   properties: {
+    min: extremaMethod("min"),
+    max: extremaMethod("max"),
     floor: Object.assign(ESBuiltinFunction(floor), { unknownProperties: "Math.floor function API", modeledInheritedProperties: ["call"] }),
     random: Object.assign(ESBuiltinFunction(random), { unknownProperties: "Math.random function API", modeledInheritedProperties: ["call"] }),
     round: Object.assign(ESBuiltinFunction(round), { unknownProperties: "Math.round function API", modeledInheritedProperties: ["call"] })
