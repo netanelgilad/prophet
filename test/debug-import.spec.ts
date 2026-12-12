@@ -464,7 +464,7 @@ test("the imported Layer request helper forwards only the thrown branch to next"
   }
 });
 
-test("the original Layer constructor reaches the negative lookahead in the path compiler",()=>{
+test("the original Layer constructor reaches metadata assignment after path compilation",()=>{
   installExpressLayer();
   const source=`
     const Layer=require("express/lib/router/layer");
@@ -474,7 +474,7 @@ test("the original Layer constructor reaches the negative lookahead in the path 
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/lookaround or named groups/);
+  expect(result.diagnostic).toMatch(/Unmodeled host property .fast_star./);
   expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
@@ -505,5 +505,28 @@ test("the same underscored option can enable or disable inspect output settings"
     const expected=native(source,{DEBUG_SHOW_HIDDEN:show?"enabled":"off"});
     expect(expected).toBe(show);
     expect(resolveBoolean(output,assume([],flag,show))).toBe(show);
+  }
+});
+
+test("the unchanged path compiler distinguishes a captured route and an unrelated path",()=>{
+  installExpressLayer();
+  const source=`
+    const compile=require("path-to-regexp");
+    const keys=[];
+    const pattern=compile("/items/:id",keys,{});
+    const match=pattern.exec(process.env.REQUEST_PATH);
+    module.exports=keys.length===1 && keys[0].name==="id" &&
+      (match===null?"miss":match[1]);
+  `;
+  const result=analyze(source,{envComplete:true,env:{
+    REQUEST_PATH:{select:{condition:{ref:"item"},then:"/ITEMS/42",else:"/elsewhere"}}
+  }},{item:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("item");
+  for(const item of [false,true]) {
+    const observed=native(source,{REQUEST_PATH:item?"/ITEMS/42":"/elsewhere"});
+    expect(observed).toBe(item?"42":"miss");
+    const facts=assume([],flag,item);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
   }
 });
