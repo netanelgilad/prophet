@@ -39,7 +39,7 @@ function withOwnDataKeys(source: Any, context: TExecutionContext,
       return continuation(boxed, Object.keys(properties), branch);
     }
     const object = value as WithProperties;
-    if (object.ownPropertyModel === "readonly-host-data") {
+    if (object.ownPropertyModel === "host-data") {
       return withKeyObservation(object, branch, (started, finish) => {
         let splits = 128;
         return withKeyOrder(getPropertyKeys(object, started), started, (keys, initial) => {

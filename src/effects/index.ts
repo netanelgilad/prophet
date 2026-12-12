@@ -32,19 +32,27 @@ export function createHostFunction(operation: string, model?: HostModel) {
 // or changing the receiver's ordinary lookup and presence rules.
 const observed = new WeakMap<object, string>();
 type HostDelete = (key: string, context: TExecutionContext) => BranchResult;
-const deletions = new WeakMap<object, HostDelete>();
-export function observeHostProperties(target: Any, namespace: string, remove?: HostDelete) {
-  if (remove) deletions.set(target, remove);
+type HostWrite = (key: string, value: Any, context: TExecutionContext) => BranchResult;
+const mutations = new WeakMap<object, { remove: HostDelete; write: HostWrite }>();
+export function observeHostProperties(target: Any, namespace: string, handlers?: { remove: HostDelete; write: HostWrite }) {
+  if (handlers) mutations.set(target, handlers);
   observed.set(target, namespace);
 }
 
 // Dispatch by live host identity, including aliases. An unsupported removal
 // retains its attempt without a fabricated Boolean result.
 export function deleteHostProperty(target: Any, key: string, context: TExecutionContext): BranchResult | undefined {
-  const remove = deletions.get(target);
-  if (!remove) return undefined;
+  const handlers = mutations.get(target);
+  if (!handlers) return undefined;
   return traceOperation(observed.get(target) + ".delete", target, target, [ESString(key)], context,
-    (_call, started) => remove(key, started));
+    (_call, started) => handlers.remove(key, started));
+}
+
+export function writeHostProperty(target: Any, key: string, value: Any, context: TExecutionContext): BranchResult | undefined {
+  const handlers = mutations.get(target);
+  if (!handlers) return undefined;
+  return traceOperation(observed.get(target) + ".set", target, target, [ESString(key), value], context,
+    (_call, started) => handlers.write(key, value, started));
 }
 
 export function withPropertyObservation(target: Any, kind: "get" | "has", key: string,

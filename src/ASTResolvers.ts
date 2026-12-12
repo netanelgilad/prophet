@@ -11,7 +11,7 @@ import {
 } from "./types";
 import { propertyKey } from "./operators/hasProperty";
 import { deleteMember } from "./operators/delete";
-import { deleteHostProperty, withPropertyObservation } from "./effects";
+import { deleteHostProperty, writeHostProperty, withPropertyObservation } from "./effects";
 import { evaluate, evaluateThrowableIterator, evaluateStatements, mapCompletions, bindNormal } from "./evaluate";
 import { BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers, UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus } from "./operators";
 import {
@@ -481,8 +481,10 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
       (name === "length" || isArrayIndex(name)) && getArrayElements(object as ArrayValue, context) === undefined) {
     return assignJoinedArray(object as ArrayValue, name, assigned, context);
   }
+  const hostWrite = writeHostProperty(object, name, assigned, context);
+  if (hostWrite) return hostWrite;
   const unmodeledWrites = (object as WithProperties).unmodeledPropertyWrites;
-  if ((object as WithProperties).ownPropertyModel === "readonly-host-data" ||
+  if ((object as WithProperties).ownPropertyModel === "host-data" ||
       (unmodeledWrites && unmodeledWrites.includes(name))) {
     throw unsupportedPropertyError(object, `Unmodeled host property write '${name}'`);
   }

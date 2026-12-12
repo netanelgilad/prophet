@@ -1,11 +1,15 @@
 import { Array as ESArray } from "../array/Array";
 import { createHostFunction, observeHostProperties } from "../effects";
-import { getProperties, Heap, removeProperty } from "../execution-context/Heap";
+import { getProperties, Heap, removeProperty, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { ESObject, TESObject } from "../Object";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESString, TESString } from "../string/String";
-import { ESNumber, TESBoolean } from "../types";
+import { toString, withValue } from "../conversion/toString";
+import { bindNormal } from "../evaluate";
+import { evaluateBranches } from "../execution-context/branches";
+import { ExecutionBudgetError } from "../execution-context/analysis-failure";
+import { ESNumber, TESBoolean, isESString, isESBoolean, isESNumber, isESNull, isUndefined } from "../types";
 import { createWarningModel } from "./warnings";
 
 export type ProcessVariable = TESString | null | { present: TESBoolean; text: TESString };
@@ -96,7 +100,7 @@ export function createProcessModel(options: ProcessModelOptions) {
         properties[key] = value.text;
       } else properties[key] = value;
     }
-    const env = options.envComplete ? Object.assign(ESObject(properties, "readonly-host-data"), {
+    const env = options.envComplete ? Object.assign(ESObject(properties, "host-data"), {
       // Node inserts a distinct prototype with a non-enumerable constructor.
       // Preserve its identity and stop before falling through to Object.
       prototype: ESObject({}),
@@ -112,13 +116,44 @@ export function createProcessModel(options: ProcessModelOptions) {
     if (Object.keys(presence).length) initialHeap = new Map([[env, { properties, presence }]]);
     markUnsupportedBoundaryObject(env);
     const complete = options.envComplete;
-    observeHostProperties(env, "process.env", (key, context) => {
-      if (!complete || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || key in Object.prototype) {
-        throw new UnsupportedAnalysisError("process.env delete requires a complete environment and a supported variable name");
+    function checkMutation(key: string) {
+      if (!complete || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || key in Object.prototype || key === "TZ") {
+        throw new UnsupportedAnalysisError("process.env mutation requires a complete environment and a supported variable name");
       }
-      // Node's POSIX environment deleter also succeeds for a missing variable.
-      // Only the VM heap changes. Never forward the operation to this process.
-      return [ESBoolean(true), removeProperty(env, key, context)];
+    }
+    observeHostProperties(env, "process.env", {
+      remove(key, context) {
+        checkMutation(key);
+        // The POSIX deleter succeeds even for a missing variable.
+        return [ESBoolean(true), removeProperty(env, key, context)];
+      },
+      write(key, assigned, context) {
+        checkMutation(key);
+        return withValue(assigned, context, (value, branch) => {
+          if (!isESString(value) && !isESBoolean(value) && !isESNumber(value) && !isESNull(value) && !isUndefined(value)) {
+            throw new UnsupportedAnalysisError("process.env assignment needs a modeled primitive");
+          }
+          return bindNormal(toString(value, branch), (text, after) =>
+            withValue(text, after, (stored, ready) => {
+              if (!isESString(stored) || typeof stored.value !== "string" || stored.value.includes("\0") ||
+                  Buffer.from(stored.value, "utf8").toString("utf8") !== stored.value) {
+                throw new UnsupportedAnalysisError("process.env assignment needs concrete POSIX text");
+              }
+              // Set returns the RHS. Reads see the converted string. An
+              // absent arm of the initial heap has a placeholder position
+              // which must be discarded before inserting the new name.
+              return evaluateBranches(ownPropertyPresence(env, key, ready), ready,
+                present => [value, writeProperty(env, key, stored, present)],
+                absent => {
+                  const removed = removeProperty(env, key, absent);
+                  if (Object.keys(getProperties(env, removed)).length >= 256) {
+                    throw new ExecutionBudgetError("process.env assignment exceeds 256 tracked variables");
+                  }
+                  return [value, writeProperty(env, key, stored, removed)];
+                });
+            }));
+        });
+      }
     });
     Object.assign(process.properties, { env });
     process.unmodeledPropertyWrites = (process.unmodeledPropertyWrites || []).concat("env");

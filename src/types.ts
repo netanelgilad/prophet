@@ -115,7 +115,7 @@ export type WithProperties<
   properties: { [name: string]: Any } & KnownProperties;
   // Explicit representation contract, not a guess from the property names.
   // Legacy intrinsics also store non-enumerable/inherited fields in properties.
-  ownPropertyModel?: "enumerable-data" | "readonly-host-data" | "unmodeled";
+  ownPropertyModel?: "enumerable-data" | "host-data" | "unmodeled";
   // Internal prototype link; distinct from an ordinary property named prototype.
   prototype?: Any;
   // A partial host value must explicitly promise its internal prototype link

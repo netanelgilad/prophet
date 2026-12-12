@@ -75,8 +75,8 @@ for (const expression of [
   }
 });
 
-test("complete environment knowledge does not grant mutation",()=>{
-  for(const source of ['process.env.EXISTING="n"','process.env.NEW="n"',
+test("complete environment does not grant arbitrary descriptors",()=>{
+  for(const source of [
     'Object.defineProperty(process.env,"NEW",{value:1})']) {
     expect(run(source,{envComplete:true,env:{EXISTING:"old"}}).status).toBe("analysis-stop");
   }
@@ -160,5 +160,62 @@ test("unsupported environment deletion retains the attempt without inventing a r
     expect(result.status).toBe("analysis-stop");
     const events=effectPaths(result.current.value.effects)[0].events;
     expect(events.map(e=>[e.kind,e.call.operation])).toEqual([["call","process.env.delete"]]);
+  }
+});
+
+test("environment writes retain assignment values and update only the simulated heap",()=>{
+  const source=`
+    const e=require('process').env;
+    const result=e.NEW=42;
+    const nil=e.EMPTY=null;
+    const none=e.GONE=undefined;
+    e.SWITCH=true;
+    delete e.NEW;
+    e.NEW="α=2";
+    module.exports=result===42 && nil===null && none===undefined &&
+      process.env.EMPTY==="null" && e.GONE==="undefined" &&
+      e.SWITCH==="true" && e.NEW==="α=2" && Object.keys(e).join(",")==="EMPTY,GONE,SWITCH,NEW";
+  `;
+  const result=run(source,{envComplete:true,env:{}});
+  const native=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+    ["--no-global-search-paths","-e","delete process.env.__CF_USER_TEXT_ENCODING;process.stdout.write(String(require('./entry.cjs')))"],
+    {cwd:directory,env:{},encoding:"utf8",timeout:10000});
+  expect(native).toBe("true");
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+  const events=effectPaths(result.current.value.effects)[0].events;
+  const writes=events.filter(e=>e.kind==="call" && e.call.operation==="process.env.set");
+  expect(writes).toHaveLength(5);
+  expect(writes[0].call.args).toMatchObject([{value:"NEW"},{value:42}]);
+  expect(events[1]).toMatchObject({kind:"return",value:{value:42}});
+  expect(events[1].heap!.get(writes[0].call.target)!.properties.NEW).toMatchObject({value:"42"});
+});
+
+test("updating a conditionally absent variable preserves branch-specific insertion order",()=>{
+  const source='const e=process.env;e.MIDDLE="new";module.exports=Object.keys(e).join(",")+"|"+e.MIDDLE;';
+  const result=run(source,{envComplete:true,env:{FIRST:"",MIDDLE:{select:{
+    condition:{ref:"on"},then:"old",else:null}},LAST:""}});
+  expect(result.diagnostic).toBeUndefined();
+  const on=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("on");
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  for(const path of paths) {
+    const exists=resolveBoolean(on,path.knowledge);
+    expect(exists).toBeDefined();
+    const native=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+      ["--no-global-search-paths","-e","delete process.env.__CF_USER_TEXT_ENCODING;process.stdout.write(require('./entry.cjs'))"],
+      {cwd:directory,env:exists?{FIRST:"",MIDDLE:"old",LAST:""}:{FIRST:"",LAST:""},encoding:"utf8",timeout:10000});
+    expect(native).toBe(exists?"FIRST,MIDDLE,LAST|new":"FIRST,LAST,MIDDLE|new");
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(native),path.knowledge),path.knowledge)).toBe(true);
+  }
+});
+
+test("unsupported writes preserve attempts without assuming success",()=>{
+  for(const source of ['process.env.BAD="a\\0b"','process.env["A=B"]="x"',
+    'process.env.BAD={}', 'process.env.TZ="UTC"']) {
+    const result=run(source,{envComplete:true,env:{}});
+    expect(result.status).toBe("analysis-stop");
+    expect(effectPaths(result.current.value.effects)[0].events.map(e=>[e.kind,e.call.operation]))
+      .toEqual([["call","process.env.set"]]);
   }
 });
