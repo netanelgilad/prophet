@@ -1,0 +1,110 @@
+{
+  "implementation": "231b517ebdbff922c2b1b3dbeac8ac1a29f7306c",
+  "base": "aa10c10a39a8589cccae9d541e9c6ba006704cbf",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/parseECMACompliant.ts": "c7c7f4e5c7bc639d9ff01529af70fb7e868a527a33107049ada210bd30aecbff",
+    "test/numeric-literals.spec.ts": "3cd238e8ca0eaf397a13e92866c45673e36b1dd6011bb8ab337837ef79c21dda",
+    "test/test262.spec.ts": "59333a9ecc0ae3fd2d46bdd34bba99c4fcbf27e6e4e46dbebe4c16a922085905"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p079/root-full.log",
+      "sha256": "e89b813ef6f2fd5d7ba06bf62937c0d3d4e856e513cfac7848b697adfe1eca69"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p079/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1048,
+      "sha256": "5745e8bd6d254c703bfccbad1ec455ebae205dfde653715c0df0f19d279bf979",
+      "log": "/tmp/prophet-p079/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "e94f2c98b6776d9f2daabe80c8fde200fa12f33dd9fec86e840f374db2cd3fe8",
+      "log": "/tmp/prophet-p079/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "ea8802c57e6763e1401d02fff0a449be4462e2e95f7d7a104f990578b20eb9e1",
+      "log": "/tmp/prophet-p079/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 4427,
+      "sha256": "0ea4b75ca278e725b66fdf20df5d0f6b4f4a79874dc067b740fbc74f491c316f",
+      "log": "/tmp/prophet-p079/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 271 passed, 271 total",
+    "Tests:       46 skipped, 9311 passed, 9357 total",
+    "Time:        397.129s"
+  ]
+}

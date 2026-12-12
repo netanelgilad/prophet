@@ -1002,3 +1002,9 @@ presence and the exact effect prefix when modeling removal.
 The [debug import](debug-target.md) now reaches regexp splitting with
 the preceding removal visible. Preserve conditional names and insertion
 order when adding assignments. Validate both against isolated Node launches.
+
+### P079 literal fidelity
+
+The global parseInt comparison from P077 now agrees with pinned Node.
+[Numeric controls](../test/numeric-literals.spec.ts) keep a symbolic
+choice unresolved when adjacent representable values differ.

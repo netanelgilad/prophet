@@ -9,3 +9,9 @@ Evaluate all argument expressions before converting arguments in order.
 Later conversion may still throw or mutate the heap after the mathematical
 answer is already fixed. See [the checks](../../test/math-extrema.spec.ts)
 and [the package path](../supports-color-target.md#numeric-override).
+
+[Numeric token controls](../../test/numeric-literals.spec.ts) compare
+runtime conversions to original literal spellings. Rounding individual
+digits repeatedly can change a comparison before the VM runs. Restore
+admitted tokens once, keeping legacy octal separate. Some octal member
+expressions are swallowed by Cherow as a single token and must stop.

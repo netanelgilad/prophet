@@ -1,0 +1,72 @@
+{
+  "task": "P079 numeric literals",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p079-numeric-literals/prophet",
+  "base": "fcc7447df8aa9002f1eddc56b87e230987309a8d",
+  "worker": "Codex p074_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/parseECMACompliant.ts": "f999cf6303a67f7c7a68d4aa17ba8b4255f14bcea2e0c8ae766e1648059bc12c",
+    "test/numeric-literals.spec.ts": "ba3c5086bcf21f73013d17e99db10f07f20158116602dfa7276d7d27bfd27e14",
+    "test/test262.spec.ts": "1e9a1d7f0f7cc8b5f8cd7644f39b9fe22b4fd3c76a6fcf26903892839a4b25d2"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/numeric-literals.spec.ts test/test262.spec.ts",
+      "exit": 1,
+      "logSHA256": "66308e0f71d503bd84cfa9204043b02a9763e7c52cd13f214700788cbbe95344"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/numeric-literals.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "5171797a1e7d68b77ce5c1df6e1070dfa547180cb3249b4bf551994cb6497d36"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/numeric-literals.spec.ts test/parse-int.spec.ts test/p011-correction-review.spec.ts test/p011-independent-review.spec.ts test/bitwise-not.spec.ts test/string-literals.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "cd67a9acc1c708c73d233337b4e225780eecb5d7986fc78e23e094a2098a72f0"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "Raw archive SHA512 matched yarn.lock. Both surveys checked against installed and locked bytes and complete inventories. Only whole files passing every variant activated.",
+    "surveySHA256": "11e66aafc65013c34eb8d25059f094f5baa25aa3a1503fe4fe4c7e68fb3546b7",
+    "red": {
+      "files": 204,
+      "variants": 393,
+      "passingFiles": 162,
+      "passingVariants": 312,
+      "completeVariants": 312,
+      "sha256": "264452aa5c903b64193d892683c20e16e7ae8ada5e47477ff1c637bb4e446c67"
+    },
+    "final": {
+      "files": 204,
+      "variants": 393,
+      "passingFiles": 176,
+      "passingVariants": 340,
+      "completeVariants": 340,
+      "sha256": "188b9a7fa510c5b82a1dea0768015d4e5ddd8b14b8c6a4d4faf3f12c86ca2bc8"
+    },
+    "newFiles": 132,
+    "newVariants": 252,
+    "newlyPassingFiles": 14
+  },
+  "summary": "All 9 initial local cases failed before the change. All 10 final cases pass. Test Suites: 7 passed, 7 total Tests:       46 skipped, 3325 passed, 3371 total Typecheck and git diff --check passed. Full suite left to root.",
+  "guards": [
+    "Misplaced decimal separators",
+    "Fractional/exponent suffixes on a legacy octal",
+    "Malformed Number conversion",
+    "BigInt metadata retains existing boundary"
+  ],
+  "scope": "Reconvert admitted Number tokens including static and computed keys. Numeric separators in explicit binary/octal/hex forms remain rejected by Cherow before AST. BigInt execution unchanged. Test262 survey temporarily substituted survey.txt at test/test262.spec.ts for red and first runs and restored original before activation. No Test262 files modified."
+}

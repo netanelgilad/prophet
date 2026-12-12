@@ -1,0 +1,65 @@
+{
+  "reviewer": "Codex p074_filter",
+  "base": "5cff1fbdd3aa661457462a85a44b4f4733aa4e24",
+  "verified": "07ef3909e5ef7f99b6c512039501209862d625b4",
+  "head": "07ef3909e5ef7f99b6c512039501209862d625b4",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p079-numeric-literals/prophet",
+  "before": {
+    "src/parseECMACompliant.ts": "c7c7f4e5c7bc639d9ff01529af70fb7e868a527a33107049ada210bd30aecbff",
+    "test/numeric-literals.spec.ts": "3cd238e8ca0eaf397a13e92866c45673e36b1dd6011bb8ab337837ef79c21dda",
+    "test/test262.spec.ts": "59333a9ecc0ae3fd2d46bdd34bba99c4fcbf27e6e4e46dbebe4c16a922085905"
+  },
+  "after": {
+    "src/parseECMACompliant.ts": "c7c7f4e5c7bc639d9ff01529af70fb7e868a527a33107049ada210bd30aecbff",
+    "test/numeric-literals.spec.ts": "3cd238e8ca0eaf397a13e92866c45673e36b1dd6011bb8ab337837ef79c21dda",
+    "test/test262.spec.ts": "59333a9ecc0ae3fd2d46bdd34bba99c4fcbf27e6e4e46dbebe4c16a922085905"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "count": 204,
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+    }
+  },
+  "commands": [
+    "git diff --name-only 5cff1fb 07ef390 |xargs shasum -a 256 >/tmp/prophet-p079/rev-before",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-num-survey.spec.ts test/numeric-literals.spec.ts test/parse-int.spec.ts test/p011-correction-review.spec.ts test/p011-independent-review.spec.ts test/bitwise-not.spec.ts test/string-literals.spec.ts test/test262.spec.ts >/tmp/prophet-p079/review-target.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >/tmp/prophet-p079/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-num-extra.spec.ts >/tmp/prophet-p079/review-extra.log 2>&1",
+    "python3 /tmp/prophet-p079/review-archives.py 07ef390 .",
+    "git diff --check 5cff1fb 07ef390",
+    "git diff --name-only 5cff1fb 07ef390 |xargs shasum -a 256 >/tmp/prophet-p079/rev-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p079/review-archives.py": "ed1904ca8055c64884b1f68320c5fbd4e58050fed9a51f5592f9cf8ff53cba4d",
+    "/tmp/prophet-p079/review-candidates.json": "188b9a7fa510c5b82a1dea0768015d4e5ddd8b14b8c6a4d4faf3f12c86ca2bc8",
+    "/tmp/prophet-p079/differential.json": "4bfe89c353ce55a45ec91b7da638f9a94730aded994e0dd88b910610276f7c1e",
+    "/tmp/prophet-p079/rev-before": "d63704a30d60853d4d32011f03afa52e4242de03a0ce707f99e560b0d9fba5fe",
+    "/tmp/prophet-p079/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p079/rev-after": "d63704a30d60853d4d32011f03afa52e4242de03a0ce707f99e560b0d9fba5fe",
+    "/tmp/prophet-p079/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p079/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p079/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p079/review-survey.txt": "aeea735b11cd2053480257563d9bf074b36a225062b8bd7dcd5f43819dd748f5",
+    "/tmp/prophet-p079/review-extra.txt": "d8e9316d1f4fcbfa8c3eb2bf5969e0c56a4b232e266ccf3bc1fa71e7c6eaefc0",
+    "/tmp/prophet-p079/review-report.py": "77f731e47b5e96022a1d27d52776501ac0c326bd24c4b637e2f78a988abedcca",
+    "/tmp/prophet-p079/review-target.log": "1d344b7d98aaa89f6badc3be97bd589d6aa90c8c01c8a1c85e2851aaff815c5d",
+    "/tmp/prophet-p079/legacy-green.log": "caef8793baa325b1edd6c92cb01596d0eafa225a49c0f3856d3fe8d289fedaf8",
+    "/tmp/prophet-p079/legacy-red.log": "8bec831490d51b9b694b6db6a5f0d76a6e882e770751e75e512ee99907603a96",
+    "/tmp/prophet-p079/review-extra.log": "dbcc32f381dd933e3c13ec5aa2c3713b18b240b9b69adc7b43184317cdf33718"
+  },
+  "temporarySpecs": "Untracked test/review-num-{survey,extra}.spec.ts retained at /tmp/prophet-p079/review-{survey,extra}.txt. Reran worker survey independently. Generated additional reviewer probes. Original after hashes from immutable git blobs since worker started correction after probes. Final after from clean worktree.",
+  "results": "Typecheck and 8 suites including survey passed. Tests:       46 skipped, 3354 passed, 3400 total. Locked Test262 archive SHA512 and installed file SHA256 checks match 204 files and all 393 survey rows reproduced byte for byte. 176 fully passing files and 340 variants active, 132 files and 252 variants newly activated. All three additional differential tests passed. 18 former errors now classify as unsupported.",
+  "probes": [
+    "3392 generated numeric spelling/strictness pairs: 549 valid values matched native, 2804 syntax negatives matched, 21 valid pre-AST rejections retained, 18 legacy member cases examined separately.",
+    "66 object method, static and binding key controls.",
+    "45 legacy octal property forms with _, e, E, signed expressions and trailing calls checked against pinned Node admission and evaluateCommonJS typed stop."
+  ],
+  "review": "Accepted after correction. Reviewed all lines and matched exact corpus. Worker added disclosed examples as regressions. Original blocker now stops as UnsupportedAnalysisError rather than guest syntax failure. Confirmed legacy-red.log and legacy-green.log. All three before and after hashes match reviewed commit.",
+  "limitations": [
+    "Preexisting Cherow rejection of separators in explicit base literals and some valid legacy property spellings such as 077.toString() before AST.",
+    "Ambiguous combined literal/member tokens require future parser support. BigInt execution remains outside scope. 28 surveyed files inactive."
+  ]
+}

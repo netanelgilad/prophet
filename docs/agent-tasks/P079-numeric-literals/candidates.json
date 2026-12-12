@@ -1,0 +1,2360 @@
+[
+  {
+    "file": "built-ins/parseInt/15.1.2.2-2-1.js",
+    "sha256": "9bbfe0299f0fb161c48ce4e3b0ab443a9d88e1bc83e7ae02934339c905ce04a1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/15.1.2.2-2-1.js",
+    "sha256": "9bbfe0299f0fb161c48ce4e3b0ab443a9d88e1bc83e7ae02934339c905ce04a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T1.js",
+    "sha256": "f856e52eae75874bc978ae9f656dcdbd83c74fa5ae43d8858ccbaa2aad05db57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T1.js",
+    "sha256": "f856e52eae75874bc978ae9f656dcdbd83c74fa5ae43d8858ccbaa2aad05db57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T2.js",
+    "sha256": "7a9c67176a7cc41c8ddc0baef47ed38e3b426fa051859603ffca9c3e1dd10c55",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T2.js",
+    "sha256": "7a9c67176a7cc41c8ddc0baef47ed38e3b426fa051859603ffca9c3e1dd10c55",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T3.js",
+    "sha256": "9b283112ed9c7dd230c2a3e4a7efd90f482f42c4f1d6390fe69cec5260b7dc6e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T3.js",
+    "sha256": "9b283112ed9c7dd230c2a3e4a7efd90f482f42c4f1d6390fe69cec5260b7dc6e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T4.js",
+    "sha256": "155cfa4c1d12d9a4a68c4d19c9d3827a1bd378c3bf0d85ac48ab88405f643e20",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T4.js",
+    "sha256": "155cfa4c1d12d9a4a68c4d19c9d3827a1bd378c3bf0d85ac48ab88405f643e20",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T5.js",
+    "sha256": "2af22ed684794821fd46cca7baf45c0e05a384868be87070f07fe49ead1f3993",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T5.js",
+    "sha256": "2af22ed684794821fd46cca7baf45c0e05a384868be87070f07fe49ead1f3993",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T6.js",
+    "sha256": "871c21fd71735290a12347d4fca0715a4fa801dedf019832f79fd5c003f44199",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T6.js",
+    "sha256": "871c21fd71735290a12347d4fca0715a4fa801dedf019832f79fd5c003f44199",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T7.js",
+    "sha256": "e3bed9d32086f7ba3382b679e8b80ea685de3ac3e145f230782b5a3c838ef935",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A1_T7.js",
+    "sha256": "e3bed9d32086f7ba3382b679e8b80ea685de3ac3e145f230782b5a3c838ef935",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T1.js",
+    "sha256": "63d50723cb62b24ad175fc033c227a48874df87fcdad53c0a82c6d8229a03bbb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T1.js",
+    "sha256": "63d50723cb62b24ad175fc033c227a48874df87fcdad53c0a82c6d8229a03bbb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10.js",
+    "sha256": "73913c660a5cfea4065c5d953cddb445c8d55a836e517a6be0848a463bf04e33",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10.js",
+    "sha256": "73913c660a5cfea4065c5d953cddb445c8d55a836e517a6be0848a463bf04e33",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10_U180E.js",
+    "sha256": "fb0569d49cdeac28184f48dcb264c2dbfcb3b23efbea341facfa8bfccc64ed12",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T10_U180E.js",
+    "sha256": "fb0569d49cdeac28184f48dcb264c2dbfcb3b23efbea341facfa8bfccc64ed12",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T2.js",
+    "sha256": "6957cc0e4d6ebbc783f5a181ae9e1909de9b39e4a01abc723e3d97141f5f6c8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T2.js",
+    "sha256": "6957cc0e4d6ebbc783f5a181ae9e1909de9b39e4a01abc723e3d97141f5f6c8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T3.js",
+    "sha256": "e03acd178d83cb7ebaeb9a71072e5c2b53438e069a04ed903e9e48e218897e5b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T3.js",
+    "sha256": "e03acd178d83cb7ebaeb9a71072e5c2b53438e069a04ed903e9e48e218897e5b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T4.js",
+    "sha256": "46e6093b4e24e1aa0f451376a28db8ba744aca6011ea9be97c7de2508faab1b6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T4.js",
+    "sha256": "46e6093b4e24e1aa0f451376a28db8ba744aca6011ea9be97c7de2508faab1b6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T5.js",
+    "sha256": "98b45855ffaeac9a9327c13632c4e3454a8eccb8b755c154873ff17af1beff54",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T5.js",
+    "sha256": "98b45855ffaeac9a9327c13632c4e3454a8eccb8b755c154873ff17af1beff54",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T6.js",
+    "sha256": "af614702030aeff85f070c988365a48b963cd9d72576aa5ac60208ccb618dc90",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T6.js",
+    "sha256": "af614702030aeff85f070c988365a48b963cd9d72576aa5ac60208ccb618dc90",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T7.js",
+    "sha256": "8ac40f972ca39b27c08a8ce119c9fc767dfdcea7f3c72a7799fa0ab4567fc702",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T7.js",
+    "sha256": "8ac40f972ca39b27c08a8ce119c9fc767dfdcea7f3c72a7799fa0ab4567fc702",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T8.js",
+    "sha256": "4b0fc1ab3be7bb47bf1dd71a88eb0750e9a328e10fbdbfeb193d17126eb1d641",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T8.js",
+    "sha256": "4b0fc1ab3be7bb47bf1dd71a88eb0750e9a328e10fbdbfeb193d17126eb1d641",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T9.js",
+    "sha256": "755aea31cfaa38ae555c12522480c76b0c1b4ef8a0cd3346b35cebdd9aecfa4c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A2_T9.js",
+    "sha256": "755aea31cfaa38ae555c12522480c76b0c1b4ef8a0cd3346b35cebdd9aecfa4c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T1.js",
+    "sha256": "27d6d3355ef93bada00c3819ee8d66a523ae5815572a25ee23be6de7e96f9eb8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T1.js",
+    "sha256": "27d6d3355ef93bada00c3819ee8d66a523ae5815572a25ee23be6de7e96f9eb8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T2.js",
+    "sha256": "1466f7b70b275f55b8225666a2f0ce866f3ccda8c61a64048fa1377c836c481d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T2.js",
+    "sha256": "1466f7b70b275f55b8225666a2f0ce866f3ccda8c61a64048fa1377c836c481d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T3.js",
+    "sha256": "7479ba95f669c9e06f845081c1a75e56101660a7564f8ff15a7de721fd739e59",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T3.js",
+    "sha256": "7479ba95f669c9e06f845081c1a75e56101660a7564f8ff15a7de721fd739e59",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T4.js",
+    "sha256": "cc198bddeaead2b580ae05ad1427702751cbf38852b06d7681b39edd53fe83f5",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T4.js",
+    "sha256": "cc198bddeaead2b580ae05ad1427702751cbf38852b06d7681b39edd53fe83f5",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T5.js",
+    "sha256": "e02abcecb8df48cf4eade2d738f307a3aeb32ea254f65fa798cb28fdb9c01ecb",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T5.js",
+    "sha256": "e02abcecb8df48cf4eade2d738f307a3aeb32ea254f65fa798cb28fdb9c01ecb",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T6.js",
+    "sha256": "315a1ba579cf775998b0ae33bb64b40c278dc944171db1475f7530e0a1e3d8df",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T6.js",
+    "sha256": "315a1ba579cf775998b0ae33bb64b40c278dc944171db1475f7530e0a1e3d8df",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T7.js",
+    "sha256": "0168cabfc08bc1469ff78b1e406c96c871cb83793049a17c7bb1aa9a0f87135e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.1_T7.js",
+    "sha256": "0168cabfc08bc1469ff78b1e406c96c871cb83793049a17c7bb1aa9a0f87135e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+    "sha256": "0aef6f4172471ab8154406f09aa47552662920befaa6f0088c1859343756bf31",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+    "sha256": "0aef6f4172471ab8154406f09aa47552662920befaa6f0088c1859343756bf31",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T2.js",
+    "sha256": "7361c2d246e29ba54d6bc0ca09fadce23bbf77ddf254c5137a973d6a526f9531",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T2.js",
+    "sha256": "7361c2d246e29ba54d6bc0ca09fadce23bbf77ddf254c5137a973d6a526f9531",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+    "sha256": "0359e66395e1720d06c0d5a301a02e9171d68f2825a5525bd53801e397d0cd57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+    "sha256": "0359e66395e1720d06c0d5a301a02e9171d68f2825a5525bd53801e397d0cd57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+    "sha256": "5a20e0ae081584d31854c2dd811772228a097bc21e41f0bd99be6c8effae6091",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+    "sha256": "5a20e0ae081584d31854c2dd811772228a097bc21e41f0bd99be6c8effae6091",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+    "sha256": "62968e7be9c49d4da8cfd408f19eec4f32b42b1fe8e71ffb156530e408f2e222",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+    "sha256": "62968e7be9c49d4da8cfd408f19eec4f32b42b1fe8e71ffb156530e408f2e222",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+    "sha256": "a4c2a062e9dddb371d653127012df0ba1c0178509c13c2ff91578ee91af6f5ed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+    "sha256": "a4c2a062e9dddb371d653127012df0ba1c0178509c13c2ff91578ee91af6f5ed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+    "sha256": "db502a728eda1489016bdb4a32475511e0998628c5d9aed59b03313e1e4987c1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+    "sha256": "db502a728eda1489016bdb4a32475511e0998628c5d9aed59b03313e1e4987c1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.1_T1.js",
+    "sha256": "483ce0e7d3212f436d29fa7cdca1aae8e07d57814f7a04086e3e11a44342be8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.1_T1.js",
+    "sha256": "483ce0e7d3212f436d29fa7cdca1aae8e07d57814f7a04086e3e11a44342be8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+    "sha256": "da3c7973df95920dc54356e9ce61cee7abb9c73793a97f4f9eb772fb64e120a8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+    "sha256": "da3c7973df95920dc54356e9ce61cee7abb9c73793a97f4f9eb772fb64e120a8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+    "sha256": "ee36c97f8d0fe6af083e7cad093ff011dc8191675285c3ce3dc9de621a357ca7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+    "sha256": "ee36c97f8d0fe6af083e7cad093ff011dc8191675285c3ce3dc9de621a357ca7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T1.js",
+    "sha256": "4ce2192da950b6297f398cb670ded05b1689439476079129a84e0b5dacb44dda",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T1.js",
+    "sha256": "4ce2192da950b6297f398cb670ded05b1689439476079129a84e0b5dacb44dda",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T2.js",
+    "sha256": "1e16c9937dd56135ebcb7947f6e4ba67baca0d4ca0db4c568de4ce76633a5463",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T2.js",
+    "sha256": "1e16c9937dd56135ebcb7947f6e4ba67baca0d4ca0db4c568de4ce76633a5463",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T3.js",
+    "sha256": "f8b87060ef41cedd6c872c67e9872aa78bbd4c8314bd452b033decd70e1f5b12",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T3.js",
+    "sha256": "f8b87060ef41cedd6c872c67e9872aa78bbd4c8314bd452b033decd70e1f5b12",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T4.js",
+    "sha256": "d708e28ee77276d872913e4d4fc13aa33ac657895306380124023abad12345ca",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T4.js",
+    "sha256": "d708e28ee77276d872913e4d4fc13aa33ac657895306380124023abad12345ca",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T5.js",
+    "sha256": "5306ae22b8961bb12f89401649455c30bb830964d0ffd756aaa9be4b606e667a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T5.js",
+    "sha256": "5306ae22b8961bb12f89401649455c30bb830964d0ffd756aaa9be4b606e667a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+    "sha256": "974500232628be3670574a0646e65819c0caf373996995725aa615d389b6aa74",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+    "sha256": "974500232628be3670574a0646e65819c0caf373996995725aa615d389b6aa74",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T1.js",
+    "sha256": "25d8231f4bdb3c687a26fb72daa610d369ffeb850d3a8e00f0885985fb612675",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T1.js",
+    "sha256": "25d8231f4bdb3c687a26fb72daa610d369ffeb850d3a8e00f0885985fb612675",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+    "sha256": "13263de186cb6b8d3b93bdb6763137eb62b879e37842661b87ab1dae250c4366",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+    "sha256": "13263de186cb6b8d3b93bdb6763137eb62b879e37842661b87ab1dae250c4366",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T1.js",
+    "sha256": "d76899f63574eb9f9039bfaf6978bfdc20fa49bf82585fa7b119ccc6f61e373e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T1.js",
+    "sha256": "d76899f63574eb9f9039bfaf6978bfdc20fa49bf82585fa7b119ccc6f61e373e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+    "sha256": "7f95befec1e034e77e507e494af3f3ae5e6256310cd9cc18c1779162c397e8e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+    "sha256": "7f95befec1e034e77e507e494af3f3ae5e6256310cd9cc18c1779162c397e8e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+    "sha256": "08808ffd342cc072082be03c271b144e072e21319e74b6ea75389382d707ba24",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+    "sha256": "08808ffd342cc072082be03c271b144e072e21319e74b6ea75389382d707ba24",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T1.js",
+    "sha256": "4cf0a00e2dde84414bc2893946d29e3e036371ca9801c9add407a98690a2bee1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T1.js",
+    "sha256": "4cf0a00e2dde84414bc2893946d29e3e036371ca9801c9add407a98690a2bee1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+    "sha256": "c61ba71d7aa6fb2827d419334dd425b45b10e8fd34fd57a9f6f50765d122d632",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+    "sha256": "c61ba71d7aa6fb2827d419334dd425b45b10e8fd34fd57a9f6f50765d122d632",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+    "sha256": "da35e9c93d2ba46d21167aa88e0d198a9a90dd2125d160945d47b1496a5079bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+    "sha256": "da35e9c93d2ba46d21167aa88e0d198a9a90dd2125d160945d47b1496a5079bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A8.js",
+    "sha256": "ee62382a5ac4a219ad10ed97f7af6c388a48c0693ad865522233f00d981994db",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.1.js",
+    "sha256": "be706a46d78fafa3a422a25eb4ebc74c5fe091e97b27a0406d0a1819576b29f5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.1.js",
+    "sha256": "be706a46d78fafa3a422a25eb4ebc74c5fe091e97b27a0406d0a1819576b29f5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.2.js",
+    "sha256": "f8c2694f1acbf223c1cf54ae2bd1d5140b0bec100284cd91d9e378fb763bf36b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.2.js",
+    "sha256": "f8c2694f1acbf223c1cf54ae2bd1d5140b0bec100284cd91d9e378fb763bf36b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.3.js",
+    "sha256": "889b2f634a218e855a5a30fdeebf9ed4ccb2a7e5a6ae7dc688853419f1466169",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.4.js",
+    "sha256": "42f45f790ac829959588de123b2164256acac276ff006a049856e3e1d07d3885",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.4.js",
+    "sha256": "42f45f790ac829959588de123b2164256acac276ff006a049856e3e1d07d3885",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.5.js",
+    "sha256": "c12e896e5e4b178278451d97e6bf2a5167a16a1a1f6e26370161cef028eb1bb9",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.5.js",
+    "sha256": "c12e896e5e4b178278451d97e6bf2a5167a16a1a1f6e26370161cef028eb1bb9",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.6.js",
+    "sha256": "76607f11e42d8e2a764bcdeaf36261765e47217e8d15b608900473ccdb278bcb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.6.js",
+    "sha256": "76607f11e42d8e2a764bcdeaf36261765e47217e8d15b608900473ccdb278bcb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.7.js",
+    "sha256": "593c3dc6dee636003e477f399e1e606ef4a34f456aaa3364506f14d6eb264824",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/S15.1.2.2_A9.7.js",
+    "sha256": "593c3dc6dee636003e477f399e1e606ef4a34f456aaa3364506f14d6eb264824",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/parseInt/name.js",
+    "sha256": "be6d001d2b22dfbcbf52a4916ee8826bda7a83a8701d497e126c2fbd26cfbf5f",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-1-s.js",
+    "sha256": "687a5e4e913f27ab013ebb28fdbf4d4b8c25ec9a35d6a017d5cd25c56fcad475",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-1gs.js",
+    "sha256": "cb351f11debd62fa4b242b3afeb1b6c0034a1ed1a2a9b2d8b42eeb8e13d83d09",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-2-s.js",
+    "sha256": "00a6316e13ccf2e59a1792bac4611b866dce363c552c5c031c310e54f25b9afe",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-2gs.js",
+    "sha256": "f6e1149ca780973b76b69ed1d3ff80eef83883726d4cf95987edb3d188f43164",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-3-s.js",
+    "sha256": "e73ec1b88f22b955268760bc6c6b87a037bddeaf49cb3acfee4a13843d2fcf08",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-3gs.js",
+    "sha256": "228d3bb4d12ad6e0c00ebae60417f32c924e9cf94416f34e649e59ca4d963c50",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-4-s.js",
+    "sha256": "9380a2d5e3a8a9622ba564935d062eb335d5e88898e0bdabfbac0e9db1310361",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-5-s.js",
+    "sha256": "424016b7ec18b0c40b207b4300024e76854ce73109056074adea8159f8953cbc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-6-s.js",
+    "sha256": "bdcf017f54c87fe1c87c0a33cb6851e14253d5f7c18c99a118315e9a35e977d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/7.8.3-7-s.js",
+    "sha256": "be87b673c5eafb11bc8503c16dcf98536d057020c715329e92cd61e78721be11",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.1_T1.js",
+    "sha256": "9d599a291fb554a676fb4835991ac056809e353180b99b457b36116926898c07",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.1_T1.js",
+    "sha256": "9d599a291fb554a676fb4835991ac056809e353180b99b457b36116926898c07",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.1_T2.js",
+    "sha256": "bcb12c02bb355da85fa6337eb6a6bd396bb283a1682756c115bad41eba689e8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.1_T2.js",
+    "sha256": "bcb12c02bb355da85fa6337eb6a6bd396bb283a1682756c115bad41eba689e8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T1.js",
+    "sha256": "9a282e262631ecacf2336d5105fb384811bfea1bcc21f05b4f96601496663bc9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T1.js",
+    "sha256": "9a282e262631ecacf2336d5105fb384811bfea1bcc21f05b4f96601496663bc9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T2.js",
+    "sha256": "496cde84f566d275daa68cdc3632c6f27eb1c69fb02873553a869af1fab7d09e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T2.js",
+    "sha256": "496cde84f566d275daa68cdc3632c6f27eb1c69fb02873553a869af1fab7d09e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T3.js",
+    "sha256": "3549a7e87bf9c0619c986b0fd0609116c8983095ece35c957649425d1c9366cb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T3.js",
+    "sha256": "3549a7e87bf9c0619c986b0fd0609116c8983095ece35c957649425d1c9366cb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T4.js",
+    "sha256": "b347cc5d03731fb9130b39c015824591c897678ec9fa1bfbeefa46f38f9c10ac",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T4.js",
+    "sha256": "b347cc5d03731fb9130b39c015824591c897678ec9fa1bfbeefa46f38f9c10ac",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T5.js",
+    "sha256": "1402018c860492efabbd4a7d0bf9af51cd1666b80d6dbe90e63172642c3576b9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T5.js",
+    "sha256": "1402018c860492efabbd4a7d0bf9af51cd1666b80d6dbe90e63172642c3576b9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T6.js",
+    "sha256": "1db5f47d915f5ee2b4ac7513ba749917fbba9cdc3822aba8870bc73ee13fd5eb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T6.js",
+    "sha256": "1db5f47d915f5ee2b4ac7513ba749917fbba9cdc3822aba8870bc73ee13fd5eb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T7.js",
+    "sha256": "fb96354576edcc3279dc7f46e85d6bdf77a90acf084c407cc1b6b7db73bab577",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T7.js",
+    "sha256": "fb96354576edcc3279dc7f46e85d6bdf77a90acf084c407cc1b6b7db73bab577",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T8.js",
+    "sha256": "9976bc51dd7e808fa3553b126bf1bf89aa97d6de02724d30aed8cf9057b9f566",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A1.2_T8.js",
+    "sha256": "9976bc51dd7e808fa3553b126bf1bf89aa97d6de02724d30aed8cf9057b9f566",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T1.js",
+    "sha256": "4fa837c867ccdde1b5a4c9ef391568b53ecc0c506bac9822ef72b79696038ff8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T1.js",
+    "sha256": "4fa837c867ccdde1b5a4c9ef391568b53ecc0c506bac9822ef72b79696038ff8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T2.js",
+    "sha256": "1c6e1d59a1d625f49c20480d67df3f4ccbed082c35bac0a6fcde1a11e173148f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T2.js",
+    "sha256": "1c6e1d59a1d625f49c20480d67df3f4ccbed082c35bac0a6fcde1a11e173148f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T3.js",
+    "sha256": "5fa4fa384988d2d3f142ec2bb6c79918d04d941c6096709e86a8bed3bdbef790",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.1_T3.js",
+    "sha256": "5fa4fa384988d2d3f142ec2bb6c79918d04d941c6096709e86a8bed3bdbef790",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T1.js",
+    "sha256": "9a9bef265290060eb361e64c77304901aa05700a2f6c098f0bac6e71f8155829",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T1.js",
+    "sha256": "9a9bef265290060eb361e64c77304901aa05700a2f6c098f0bac6e71f8155829",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T2.js",
+    "sha256": "4911fba05ef3051951ce6abfa7cdb8fc296d5f98a59acb8e247d793b2c64d050",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T2.js",
+    "sha256": "4911fba05ef3051951ce6abfa7cdb8fc296d5f98a59acb8e247d793b2c64d050",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T3.js",
+    "sha256": "609c56f2a7df3e17c36c5d28a250bb400328a8fcbc678d99a05e41bb9e50dcd1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T3.js",
+    "sha256": "609c56f2a7df3e17c36c5d28a250bb400328a8fcbc678d99a05e41bb9e50dcd1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T4.js",
+    "sha256": "b53c4af4357b57124a35f97aa92a4529d40d37181d04eaa22c87d779f0a586d2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T4.js",
+    "sha256": "b53c4af4357b57124a35f97aa92a4529d40d37181d04eaa22c87d779f0a586d2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T5.js",
+    "sha256": "df2f8f3496bc4daa3416f65901e42b77cac9d996d651343c663e6791c5ff1200",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T5.js",
+    "sha256": "df2f8f3496bc4daa3416f65901e42b77cac9d996d651343c663e6791c5ff1200",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T6.js",
+    "sha256": "cf0a7ca9f4965eb3f0a6ec2b59fe980118e523527291b358bfe606cf065f2eb7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T6.js",
+    "sha256": "cf0a7ca9f4965eb3f0a6ec2b59fe980118e523527291b358bfe606cf065f2eb7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T7.js",
+    "sha256": "ce61bfcc4779112b73d546a2c7772551654f28db9989f0e7ee00e20b5f68af80",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T7.js",
+    "sha256": "ce61bfcc4779112b73d546a2c7772551654f28db9989f0e7ee00e20b5f68af80",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T8.js",
+    "sha256": "746f6c479cc697b739415ddfddfa391069a1c1779f17409ac00a731c493d8729",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A2.2_T8.js",
+    "sha256": "746f6c479cc697b739415ddfddfa391069a1c1779f17409ac00a731c493d8729",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.1_T1.js",
+    "sha256": "f1a7351648c66f4916d7391f7d7aa58f2dd72efa654b1e062cc66dcdf9a03c67",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.1_T1.js",
+    "sha256": "f1a7351648c66f4916d7391f7d7aa58f2dd72efa654b1e062cc66dcdf9a03c67",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.1_T2.js",
+    "sha256": "8e12a72c74e3a42f492a29de2b723a4de7514c26f43fd7081d8983336d39251d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.1_T2.js",
+    "sha256": "8e12a72c74e3a42f492a29de2b723a4de7514c26f43fd7081d8983336d39251d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T1.js",
+    "sha256": "d74dd6414c5fa19f8ee927a1a808b70ac6c1639449cfe99b06e2e0fd34d11d78",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T1.js",
+    "sha256": "d74dd6414c5fa19f8ee927a1a808b70ac6c1639449cfe99b06e2e0fd34d11d78",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T2.js",
+    "sha256": "088cec15e289c1710240596dfd6d65ef9065142f0fbcd3a28b381bf988bb4957",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T2.js",
+    "sha256": "088cec15e289c1710240596dfd6d65ef9065142f0fbcd3a28b381bf988bb4957",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T3.js",
+    "sha256": "b4c501ac2a77b49a01a1b941e062b125d4b5285d4e78ef4ca1833288d3bb39c9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.2_T3.js",
+    "sha256": "b4c501ac2a77b49a01a1b941e062b125d4b5285d4e78ef4ca1833288d3bb39c9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T1.js",
+    "sha256": "64ef8854938a39faa9cabc3aef2bcf6f4dc51c5407d3957c2f86bc9969ac3c4c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T1.js",
+    "sha256": "64ef8854938a39faa9cabc3aef2bcf6f4dc51c5407d3957c2f86bc9969ac3c4c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T2.js",
+    "sha256": "f8379aec78535de6aef72fe23bc318851d132da93276b4f678b4fd787941aa60",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T2.js",
+    "sha256": "f8379aec78535de6aef72fe23bc318851d132da93276b4f678b4fd787941aa60",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T3.js",
+    "sha256": "f531995432aa547c202c9e2dd3a8ede151087312c1a71f3f94f3943d1febeed9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T3.js",
+    "sha256": "f531995432aa547c202c9e2dd3a8ede151087312c1a71f3f94f3943d1febeed9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T4.js",
+    "sha256": "ba32a104d177634b5e545b02879007c8ccb07dce3842a79d0c1bf6ad9eca199a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T4.js",
+    "sha256": "ba32a104d177634b5e545b02879007c8ccb07dce3842a79d0c1bf6ad9eca199a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T5.js",
+    "sha256": "51122d0837492c99c59ce0f23428eb8e855b952c2032eca1bd5e7df6e2f5c2b9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T5.js",
+    "sha256": "51122d0837492c99c59ce0f23428eb8e855b952c2032eca1bd5e7df6e2f5c2b9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T6.js",
+    "sha256": "c3a3d57535815737529ddf68520bf3b683c1d5b56d33ba3a0c6583072839b5ee",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T6.js",
+    "sha256": "c3a3d57535815737529ddf68520bf3b683c1d5b56d33ba3a0c6583072839b5ee",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T7.js",
+    "sha256": "50c11d98af1047e2ce40e5f2a171aecd72b597ea9d8166149fc235cdc583a059",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T7.js",
+    "sha256": "50c11d98af1047e2ce40e5f2a171aecd72b597ea9d8166149fc235cdc583a059",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T8.js",
+    "sha256": "78d1fbdca8aab065c5e2bf9ae255534b4db32b5afb197a48954b37d715a6075a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.3_T8.js",
+    "sha256": "78d1fbdca8aab065c5e2bf9ae255534b4db32b5afb197a48954b37d715a6075a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T1.js",
+    "sha256": "aeee5de1feb7cba3f01c18c96aa2bc0700c454b3d19ae05f12383218fe08405b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T1.js",
+    "sha256": "aeee5de1feb7cba3f01c18c96aa2bc0700c454b3d19ae05f12383218fe08405b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T2.js",
+    "sha256": "a36ff5595bd372ad1fd3d6b9bd2ad5b86837116f2d1356d749181c7a562e1476",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T2.js",
+    "sha256": "a36ff5595bd372ad1fd3d6b9bd2ad5b86837116f2d1356d749181c7a562e1476",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T3.js",
+    "sha256": "71890c183136013a73afada5069fdf90b93b628ca94e9cc6a2fc08a91f019638",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T3.js",
+    "sha256": "71890c183136013a73afada5069fdf90b93b628ca94e9cc6a2fc08a91f019638",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T4.js",
+    "sha256": "da01c8a8dcb1584bc9b6b0fdb014aca43abee3c5ac4d355c2ef55814b2591424",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T4.js",
+    "sha256": "da01c8a8dcb1584bc9b6b0fdb014aca43abee3c5ac4d355c2ef55814b2591424",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T5.js",
+    "sha256": "13c75c80657a33abfa7f7641c67aa1928e7a32d88360fdff12c2269b3f16b8ca",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T5.js",
+    "sha256": "13c75c80657a33abfa7f7641c67aa1928e7a32d88360fdff12c2269b3f16b8ca",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T6.js",
+    "sha256": "9fdaa59864512c0c0566a7537b2ea059d526ee044e3a87d45a76d87cba5fa704",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T6.js",
+    "sha256": "9fdaa59864512c0c0566a7537b2ea059d526ee044e3a87d45a76d87cba5fa704",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T7.js",
+    "sha256": "8e2c30811a0c3a29464eb370ceaf8faaf8ba3e2eb1e49ecc77b36483921a0493",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T7.js",
+    "sha256": "8e2c30811a0c3a29464eb370ceaf8faaf8ba3e2eb1e49ecc77b36483921a0493",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T8.js",
+    "sha256": "1d1ba24ef143c8eb8675a1314d5522976a55cbf1c134da24ce4d6ac79be7c95b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A3.4_T8.js",
+    "sha256": "1d1ba24ef143c8eb8675a1314d5522976a55cbf1c134da24ce4d6ac79be7c95b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T1.js",
+    "sha256": "ec9cfe0a3fff9ffd4acca9c9691650acfb7dadb51ba08be32da39e9d15481f18",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T1.js",
+    "sha256": "ec9cfe0a3fff9ffd4acca9c9691650acfb7dadb51ba08be32da39e9d15481f18",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T2.js",
+    "sha256": "2336cb899c4aba570367aa51121bba934c73df7272173242ff467d5fd68082f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T2.js",
+    "sha256": "2336cb899c4aba570367aa51121bba934c73df7272173242ff467d5fd68082f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T3.js",
+    "sha256": "60cbe2885806672e6dcdb3774df0a720f2a8afaa38a835bc23e0307d203557fa",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T3.js",
+    "sha256": "60cbe2885806672e6dcdb3774df0a720f2a8afaa38a835bc23e0307d203557fa",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T4.js",
+    "sha256": "bd78764286ea1cedbf516ec644d713262894bc812d93ad81955683b436997ac1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T4.js",
+    "sha256": "bd78764286ea1cedbf516ec644d713262894bc812d93ad81955683b436997ac1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T5.js",
+    "sha256": "20a6b0da5f31c399c5bdc108065944b6a697f0b8fba1d0c502b5740ab47c0a6a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T5.js",
+    "sha256": "20a6b0da5f31c399c5bdc108065944b6a697f0b8fba1d0c502b5740ab47c0a6a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T6.js",
+    "sha256": "42220df707431d20831b8ae21589c403710ae706cf34ff21b5daf976b906a51a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T6.js",
+    "sha256": "42220df707431d20831b8ae21589c403710ae706cf34ff21b5daf976b906a51a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T7.js",
+    "sha256": "bd04646193255faf7b91a293c8a0450fb790f7af7b8d1987328a39131e74c9db",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T7.js",
+    "sha256": "bd04646193255faf7b91a293c8a0450fb790f7af7b8d1987328a39131e74c9db",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T8.js",
+    "sha256": "9cac544e33e3753117eb48088bfbb214899dfecb2cead83d57eeaf9ff34c3b61",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.1_T8.js",
+    "sha256": "9cac544e33e3753117eb48088bfbb214899dfecb2cead83d57eeaf9ff34c3b61",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T1.js",
+    "sha256": "9fbd62f71e2c18fee5ba316de88faba6f4fb737e18f548581a4aa2c9538c331c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T1.js",
+    "sha256": "9fbd62f71e2c18fee5ba316de88faba6f4fb737e18f548581a4aa2c9538c331c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T2.js",
+    "sha256": "92bf3d655d69b600216a50163770642d2fd17d4e75a8275853d59f7fbc6642e3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T2.js",
+    "sha256": "92bf3d655d69b600216a50163770642d2fd17d4e75a8275853d59f7fbc6642e3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T3.js",
+    "sha256": "0f2ce9cf02983cea10695e5ab63862d1de8551f13af7ee2632c73618b92d61a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T3.js",
+    "sha256": "0f2ce9cf02983cea10695e5ab63862d1de8551f13af7ee2632c73618b92d61a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T4.js",
+    "sha256": "4831a570ae3eabb365f556bbb2a3aa49f19d9bfbf6c49a33511fa5f5d54f8bed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T4.js",
+    "sha256": "4831a570ae3eabb365f556bbb2a3aa49f19d9bfbf6c49a33511fa5f5d54f8bed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T5.js",
+    "sha256": "496dd0e6669af1c03fa950ed11a120f8eaac0db5c8420b95804d8b63e555665b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T5.js",
+    "sha256": "496dd0e6669af1c03fa950ed11a120f8eaac0db5c8420b95804d8b63e555665b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T6.js",
+    "sha256": "dcdcf043c2917cfb5fc0af60e1fa7df7a39b502513db5b5d6036d8a7e4f90e74",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T6.js",
+    "sha256": "dcdcf043c2917cfb5fc0af60e1fa7df7a39b502513db5b5d6036d8a7e4f90e74",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T7.js",
+    "sha256": "0cf3faa23ee60a11fa41b947c44d4f4eabdda70710a1faa7a1fd103b945b23d7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T7.js",
+    "sha256": "0cf3faa23ee60a11fa41b947c44d4f4eabdda70710a1faa7a1fd103b945b23d7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T8.js",
+    "sha256": "ef39e35e73d9b1066050c83911a35f53b5f089f045a728b5ceed90c6e1ccab27",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A4.2_T8.js",
+    "sha256": "ef39e35e73d9b1066050c83911a35f53b5f089f045a728b5ceed90c6e1ccab27",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T1.js",
+    "sha256": "bbf8773dd1f6e78219ddf9074b5b38698886593aba7f1f0162801eb2bf42701a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T1.js",
+    "sha256": "bbf8773dd1f6e78219ddf9074b5b38698886593aba7f1f0162801eb2bf42701a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T2.js",
+    "sha256": "f532807465e7ee88c54d3164c44a31fa9429aef14b550ed22115a0378559fae4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T2.js",
+    "sha256": "f532807465e7ee88c54d3164c44a31fa9429aef14b550ed22115a0378559fae4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T3.js",
+    "sha256": "e7823f0a92f6cc68f76b36317aeb1925d446a42e41795e4b6d4f6c46c1169a9a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T3.js",
+    "sha256": "e7823f0a92f6cc68f76b36317aeb1925d446a42e41795e4b6d4f6c46c1169a9a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T4.js",
+    "sha256": "9cecec927b0d85511943739ef4a08f7f25df65a26426bc10c88610f5c6f917ec",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T4.js",
+    "sha256": "9cecec927b0d85511943739ef4a08f7f25df65a26426bc10c88610f5c6f917ec",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T5.js",
+    "sha256": "4632e88402898d2e62cfd76580ebf35f5025dd2d25e93e74caec46b0942486ea",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T5.js",
+    "sha256": "4632e88402898d2e62cfd76580ebf35f5025dd2d25e93e74caec46b0942486ea",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T6.js",
+    "sha256": "56c22887908f0319ea65ae6ea7695cdb45601833fc53dc7868e4325bd91e2ff0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T6.js",
+    "sha256": "56c22887908f0319ea65ae6ea7695cdb45601833fc53dc7868e4325bd91e2ff0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T7.js",
+    "sha256": "f9653b7c8bf0c202931b40a4ebdee3c9485f61c4151c9bacd5dac3769f90554e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T7.js",
+    "sha256": "f9653b7c8bf0c202931b40a4ebdee3c9485f61c4151c9bacd5dac3769f90554e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T8.js",
+    "sha256": "9aeea27eee051ab02058e12b0e6d8a7d42d6eec6ada334ebf5692e5b45c8adf7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A5.1_T8.js",
+    "sha256": "9aeea27eee051ab02058e12b0e6d8a7d42d6eec6ada334ebf5692e5b45c8adf7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.1_T1.js",
+    "sha256": "01d2089310638f3ca289b808ef5c6d1dc9f08c6b6bdc6e8bfbf5389d6f9aafc8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.1_T1.js",
+    "sha256": "01d2089310638f3ca289b808ef5c6d1dc9f08c6b6bdc6e8bfbf5389d6f9aafc8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.1_T2.js",
+    "sha256": "01f2d2e116ac0b6fd3bb4c5415ca130a0d1b58987f52ef99b667c9309b32df87",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.1_T2.js",
+    "sha256": "01f2d2e116ac0b6fd3bb4c5415ca130a0d1b58987f52ef99b667c9309b32df87",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.2_T1.js",
+    "sha256": "b86e909498e91bc5ff23fd6d7ba67500d0114f0f00781ebe9a9a4f1059ac8997",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.2_T1.js",
+    "sha256": "b86e909498e91bc5ff23fd6d7ba67500d0114f0f00781ebe9a9a4f1059ac8997",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.2_T2.js",
+    "sha256": "7546b6bce1526552b9b602ee8e81cbb73055c51a353598af2f2b05d67fb8b44e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/S7.8.3_A6.2_T2.js",
+    "sha256": "7546b6bce1526552b9b602ee8e81cbb73055c51a353598af2f2b05d67fb8b44e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-digit.js",
+    "sha256": "497cf540a29de8280c08931c0142b34aab8d5aae0f78108393e7c02fd9c2b943",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-digit.js",
+    "sha256": "497cf540a29de8280c08931c0142b34aab8d5aae0f78108393e7c02fd9c2b943",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-leading.js",
+    "sha256": "898907be70302f6f8932fa2339e67cb17e87479c5843a5ce1e05ceadb6c56e3a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-leading.js",
+    "sha256": "898907be70302f6f8932fa2339e67cb17e87479c5843a5ce1e05ceadb6c56e3a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-truncated.js",
+    "sha256": "831cd030540a182e06e59dac3e12f74d9b7dafbe3a2842de3af648f37b662a7e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-truncated.js",
+    "sha256": "831cd030540a182e06e59dac3e12f74d9b7dafbe3a2842de3af648f37b662a7e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-unicode.js",
+    "sha256": "ce8ce49b0444b04913d6cdfa308aa857bf9b4c68677539b9b3d009779522febe",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary-invalid-unicode.js",
+    "sha256": "ce8ce49b0444b04913d6cdfa308aa857bf9b4c68677539b9b3d009779522febe",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary.js",
+    "sha256": "330716bc29aa7838975fb751b407823cd10d15ecb81663ba1167c62d97388d57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/binary.js",
+    "sha256": "330716bc29aa7838975fb751b407823cd10d15ecb81663ba1167c62d97388d57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/legacy-octal-integer-strict.js",
+    "sha256": "0d28a5121c4fb9621119917910e8f60d19e21bd76700eaf391e352f3453c92cb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/non-octal-decimal-integer-strict.js",
+    "sha256": "427a9c7003867c73263f06f2288eaf0292ebdeffec3eac8265ef4892d973668a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-followed-by-ident.js",
+    "sha256": "9c15ea8dcad644ec09513a8b5217feecc4149ffb4861830458470bd2626b7dba",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-followed-by-ident.js",
+    "sha256": "9c15ea8dcad644ec09513a8b5217feecc4149ffb4861830458470bd2626b7dba",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bd-err.js",
+    "sha256": "d842bb25a84182f289f1e51532e84a81883246e4b740324feb4297a92fd6a694",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bd-err.js",
+    "sha256": "d842bb25a84182f289f1e51532e84a81883246e4b740324feb4297a92fd6a694",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bd.js",
+    "sha256": "780b444a19f6edb7a07db9c6887bf307fdf6c0ccbea55af012397afb920014d5",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bd.js",
+    "sha256": "780b444a19f6edb7a07db9c6887bf307fdf6c0ccbea55af012397afb920014d5",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bds.js",
+    "sha256": "b85b83976a28d3c37c20e6ff9f4b238640b67360aa56f69a1b8a13a8336e8c80",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bd-nsl-bds.js",
+    "sha256": "b85b83976a28d3c37c20e6ff9f4b238640b67360aa56f69a1b8a13a8336e8c80",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bds-nsl-bd.js",
+    "sha256": "09015c7de8b84c9471676a38df9d43b86e78b8e724e2051adfed05f0fbf6168a",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bds-nsl-bd.js",
+    "sha256": "09015c7de8b84c9471676a38df9d43b86e78b8e724e2051adfed05f0fbf6168a",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bds-nsl-bds.js",
+    "sha256": "3d11d202d39a8cda68630f156a99eecda268a3426caf7a522dce3921c3c3cc48",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-bds-nsl-bds.js",
+    "sha256": "3d11d202d39a8cda68630f156a99eecda268a3426caf7a522dce3921c3c3cc48",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-nsl-bd-dunder-err.js",
+    "sha256": "d673c44ffdad2e7f4a7fddaeb37124f45017982b172f81e707d1ab9b602e03a8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-nsl-bd-dunder-err.js",
+    "sha256": "d673c44ffdad2e7f4a7fddaeb37124f45017982b172f81e707d1ab9b602e03a8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-nsl-bd-err.js",
+    "sha256": "e42eb71b9643771a98dec11ada9347637469fad2210b5b0e8a535ec4b5b0618c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-bil-nsl-bd-err.js",
+    "sha256": "e42eb71b9643771a98dec11ada9347637469fad2210b5b0e8a535ec4b5b0618c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dd-nsl-dd.js",
+    "sha256": "ecc0927f9dce8346aee85a7e36421cac50e199accea134a4b3202f089115044d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dd-nsl-dd.js",
+    "sha256": "ecc0927f9dce8346aee85a7e36421cac50e199accea134a4b3202f089115044d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dds-nsl-dd.js",
+    "sha256": "4bd1a51e12d924636077deb9645ee7c056eb85513a1619bc549d1d89b427506f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dds-nsl-dd.js",
+    "sha256": "4bd1a51e12d924636077deb9645ee7c056eb85513a1619bc549d1d89b427506f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dd-nsl-dd.js",
+    "sha256": "70a51120df045261394315be00ef253d0478c04e63b624f107adff242c63b375",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dd-nsl-dd.js",
+    "sha256": "70a51120df045261394315be00ef253d0478c04e63b624f107adff242c63b375",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dds-nsl-dd.js",
+    "sha256": "f3001e4eb7ed130a7dc9bb7ab799585ce090c7778506105c6b78444f30928b6a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dds-nsl-dd.js",
+    "sha256": "f3001e4eb7ed130a7dc9bb7ab799585ce090c7778506105c6b78444f30928b6a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-dd-one-of.js",
+    "sha256": "d32e93c83b302877adbf7c4c0b461c568ec7df3e3bfaa64511f80324ed963461",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-dd-one-of.js",
+    "sha256": "d32e93c83b302877adbf7c4c0b461c568ec7df3e3bfaa64511f80324ed963461",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-dds-dunder-err.js",
+    "sha256": "c3b7f2063936658b7da260ccfecfe03d8fe8822fe5eebc8cb7cc283e4578b4a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-dds-dunder-err.js",
+    "sha256": "c3b7f2063936658b7da260ccfecfe03d8fe8822fe5eebc8cb7cc283e4578b4a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-err.js",
+    "sha256": "ac44c156ca98e65255ad5236f942c0513f6b150b0f47666fa1bf5842a0d99b6c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dd-nsl-err.js",
+    "sha256": "ac44c156ca98e65255ad5236f942c0513f6b150b0f47666fa1bf5842a0d99b6c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-dot-dd-nsl-dd-ep-dd.js",
+    "sha256": "a21be9ad29a8bf07960b74fb823585ecfa5ed5581ef2f626f328b97ca2624134",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-dot-dd-nsl-dd-ep-dd.js",
+    "sha256": "a21be9ad29a8bf07960b74fb823585ecfa5ed5581ef2f626f328b97ca2624134",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-dd.js",
+    "sha256": "13074493c57e251b91aef50361917a75b9c7dbd0721cc208246e6af52cb1d029",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-dd.js",
+    "sha256": "13074493c57e251b91aef50361917a75b9c7dbd0721cc208246e6af52cb1d029",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-dds-dunder-err.js",
+    "sha256": "e2c9a7e9cb7135bc644e24d0febfd4e21af53e43e68d421aa463b94b6383814e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-dds-dunder-err.js",
+    "sha256": "e2c9a7e9cb7135bc644e24d0febfd4e21af53e43e68d421aa463b94b6383814e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-err.js",
+    "sha256": "d2d82b0016a15548b9531f916afe17649070d2522067cfa5df003230e403208c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dds-nsl-err.js",
+    "sha256": "d2d82b0016a15548b9531f916afe17649070d2522067cfa5df003230e403208c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-dds-nsl-ep-dd-err.js",
+    "sha256": "fd6ee461a6d161abeb5a70e1251a6c9c358af3948f6816eb72b135179b6ab638",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-dds-nsl-ep-dd-err.js",
+    "sha256": "fd6ee461a6d161abeb5a70e1251a6c9c358af3948f6816eb72b135179b6ab638",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-nsl-ep-err.js",
+    "sha256": "b2375da8a86ec3c61259682a1dbc8b7be746533643db7b8373a8786066f527db",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-nsl-ep-err.js",
+    "sha256": "b2375da8a86ec3c61259682a1dbc8b7be746533643db7b8373a8786066f527db",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-nsl-err.js",
+    "sha256": "b3252cdff38b8b9828270397ed6fa85bc753a66846382a98e6f71b887f1d1caf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dil-dot-nsl-err.js",
+    "sha256": "b3252cdff38b8b9828270397ed6fa85bc753a66846382a98e6f71b887f1d1caf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dd-nsl-dd-ep.js",
+    "sha256": "3ebadfc1177ef20370dccff08d00c9aa398bed5acef852d311dd13748a32259b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dd-nsl-dd-ep.js",
+    "sha256": "3ebadfc1177ef20370dccff08d00c9aa398bed5acef852d311dd13748a32259b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dd-nsl-dds-ep.js",
+    "sha256": "3c9dfb25d58fb0de832e281a9842ba0d1d341e4203cf55a45199152595b9df57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dd-nsl-dds-ep.js",
+    "sha256": "3c9dfb25d58fb0de832e281a9842ba0d1d341e4203cf55a45199152595b9df57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-dd-ep.js",
+    "sha256": "e81ced6a08aba542eb1bf906188fa1597a5a8083428b12a0ec607d4b54788130",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-dd-ep.js",
+    "sha256": "e81ced6a08aba542eb1bf906188fa1597a5a8083428b12a0ec607d4b54788130",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-dds-ep.js",
+    "sha256": "98ece7fa43c610acccd8007a0c4421214f77e231da83da8e8dc1d331069365ff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-dds-ep.js",
+    "sha256": "98ece7fa43c610acccd8007a0c4421214f77e231da83da8e8dc1d331069365ff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-ep-err.js",
+    "sha256": "a3f1a47eda78a3d18986dfd0240f1fccae6ef27453d0d229521680d21e4c2fc6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-dds-nsl-ep-err.js",
+    "sha256": "a3f1a47eda78a3d18986dfd0240f1fccae6ef27453d0d229521680d21e4c2fc6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-nsl-ep-err.js",
+    "sha256": "643482c0ef77d3bfb2f140d91ee843dd53b6db31afc2133079f93c9c0e305713",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-nsl-ep-err.js",
+    "sha256": "643482c0ef77d3bfb2f140d91ee843dd53b6db31afc2133079f93c9c0e305713",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-nsl-err.js",
+    "sha256": "a625231f59376100eefbfb4d276db70b97784e0a12956ced340ade7063c7f65e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-dot-nsl-err.js",
+    "sha256": "a625231f59376100eefbfb4d276db70b97784e0a12956ced340ade7063c7f65e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hd-err.js",
+    "sha256": "a66d5aa38e64f07daf3179c0ccfc7dc7a280815b4d62c124e4370e29b9490ae0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hd-err.js",
+    "sha256": "a66d5aa38e64f07daf3179c0ccfc7dc7a280815b4d62c124e4370e29b9490ae0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hd.js",
+    "sha256": "59a10d295595a63449e800f680b97d52aa51f06719142057aa5a2fa87c8a2d0c",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hd.js",
+    "sha256": "59a10d295595a63449e800f680b97d52aa51f06719142057aa5a2fa87c8a2d0c",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hds.js",
+    "sha256": "5553ae667f67dabefd1003918849e41c97eac9627d02b1f1df8e849c05e75be0",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hd-nsl-hds.js",
+    "sha256": "5553ae667f67dabefd1003918849e41c97eac9627d02b1f1df8e849c05e75be0",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hds-nsl-hd.js",
+    "sha256": "4d6dbac866da9b1cf4d87919be60a6151fe14e27649889ca9e0f75cd67ddbc9b",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hds-nsl-hd.js",
+    "sha256": "4d6dbac866da9b1cf4d87919be60a6151fe14e27649889ca9e0f75cd67ddbc9b",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hds-nsl-hds.js",
+    "sha256": "dbbecda2e27dd4476670d6731990eef7d2d73e186b7c0614991889b472078342",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-hds-nsl-hds.js",
+    "sha256": "dbbecda2e27dd4476670d6731990eef7d2d73e186b7c0614991889b472078342",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-nsl-hd-dunder-err.js",
+    "sha256": "83a236224ac787c9a4cb22c17f64bbee86797a42443a7df1e59e44792575f207",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-nsl-hd-dunder-err.js",
+    "sha256": "83a236224ac787c9a4cb22c17f64bbee86797a42443a7df1e59e44792575f207",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-nsl-hd-err.js",
+    "sha256": "d9440ff67cf1e38444c203537d8fee58464aa785d00cfa368c74bcf11ff30311",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-nsl-hd-err.js",
+    "sha256": "d9440ff67cf1e38444c203537d8fee58464aa785d00cfa368c74bcf11ff30311",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+    "sha256": "d10b55f964ccb60d98d8e6c0385e7b9aabd15f1b7d71a012bc11a0e93600f06d",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+    "sha256": "d10b55f964ccb60d98d8e6c0385e7b9aabd15f1b7d71a012bc11a0e93600f06d",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+    "sha256": "6fb44d5a2669f73f2b03a37772f6fe20a395f9c231d12ef35bfb2b5fad6b5257",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+    "sha256": "6fb44d5a2669f73f2b03a37772f6fe20a395f9c231d12ef35bfb2b5fad6b5257",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dd.js",
+    "sha256": "93ddb63eaf162b5c6eef3fed0fedffb1dfd72fc11c5d2f0d4c68199548793368",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dd.js",
+    "sha256": "93ddb63eaf162b5c6eef3fed0fedffb1dfd72fc11c5d2f0d4c68199548793368",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds-dunder-err.js",
+    "sha256": "1bd0c493390e9454fe0eda10a216c97c665edecbb6e5678537d157f12c8b4faa",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds-dunder-err.js",
+    "sha256": "1bd0c493390e9454fe0eda10a216c97c665edecbb6e5678537d157f12c8b4faa",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds-leading-zero-err.js",
+    "sha256": "1821599f02170156f20c567a93e37d759c48e06d7eacf2bc877f108497183e0c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds-leading-zero-err.js",
+    "sha256": "1821599f02170156f20c567a93e37d759c48e06d7eacf2bc877f108497183e0c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds.js",
+    "sha256": "5df4981a4ccab9e7743cd4e6a20e7f8ebea04386d01fe6607de5f7c357fc7819",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-nzd-nsl-dds.js",
+    "sha256": "5df4981a4ccab9e7743cd4e6a20e7f8ebea04386d01fe6607de5f7c357fc7819",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-nsl-od-dunder-err.js",
+    "sha256": "36d7ebda11bb4dc084dbfab4dea4b0f1efce2aacded1b0ee771011867e79a050",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-nsl-od-dunder-err.js",
+    "sha256": "36d7ebda11bb4dc084dbfab4dea4b0f1efce2aacded1b0ee771011867e79a050",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-nsl-od-err.js",
+    "sha256": "8acac9bce2f68abba1d8a1dc22acc0eebd668512a5ccf94c390cd87c4b22c534",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-nsl-od-err.js",
+    "sha256": "8acac9bce2f68abba1d8a1dc22acc0eebd668512a5ccf94c390cd87c4b22c534",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od-err.js",
+    "sha256": "78d6c4b4d9b1b7dcc9bb8bb8f7bfa0b8d499ca58223d5eea9192157384b3f366",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od-err.js",
+    "sha256": "78d6c4b4d9b1b7dcc9bb8bb8f7bfa0b8d499ca58223d5eea9192157384b3f366",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+    "sha256": "009e001a52f2ee12f42c1bc9ec2ac62016827d9747a88413f885dfec6f1bd9fd",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+    "sha256": "009e001a52f2ee12f42c1bc9ec2ac62016827d9747a88413f885dfec6f1bd9fd",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od.js",
+    "sha256": "9ad815f6a8135df24a76e72c31a2773f5fad7dba5d6f41900d46617e367e43e4",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-od.js",
+    "sha256": "9ad815f6a8135df24a76e72c31a2773f5fad7dba5d6f41900d46617e367e43e4",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 22: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-ods.js",
+    "sha256": "a0b068eb7c691592cdcf4c265071c9c78cfa8d0f370904ea847fe698ef8e0de8",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-od-nsl-ods.js",
+    "sha256": "a0b068eb7c691592cdcf4c265071c9c78cfa8d0f370904ea847fe698ef8e0de8",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-ods-nsl-od.js",
+    "sha256": "e934e59c96b22154da7d2fcc0e4f43e9d6c847e3d7b1e285c6e20da2a613039a",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-ods-nsl-od.js",
+    "sha256": "e934e59c96b22154da7d2fcc0e4f43e9d6c847e3d7b1e285c6e20da2a613039a",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 23: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-ods-nsl-ods.js",
+    "sha256": "1e112c0c49437bad7399bd53e108bd8d96a4ef48ef30fccd4ffff983678b7f7e",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 6, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-oil-ods-nsl-ods.js",
+    "sha256": "1e112c0c49437bad7399bd53e108bd8d96a4ef48ef30fccd4ffff983678b7f7e",
+    "variant": "strict",
+    "error": "SyntaxError: Line 7, column 24: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+    "sha256": "6f7874e01568c31f3ab84d1801970a4ad184c928d71df643ff387e73eaee718e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+    "sha256": "6f7874e01568c31f3ab84d1801970a4ad184c928d71df643ff387e73eaee718e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+    "sha256": "6c527cd4e8d4f44069e1936680cd3d05e07636ef38db261f8e65e11883602f4a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+    "sha256": "6c527cd4e8d4f44069e1936680cd3d05e07636ef38db261f8e65e11883602f4a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-unicode-err.js",
+    "sha256": "f5cc76f030eb44ff726c1c429f0a51c9ea5994ef74c15dde1574a9ae5f153f92",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/numeric-separator-literal-unicode-err.js",
+    "sha256": "f5cc76f030eb44ff726c1c429f0a51c9ea5994ef74c15dde1574a9ae5f153f92",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-digit.js",
+    "sha256": "eabf1f14e9cb59d585e6c703993883f81fee710fd53702731af862dd974747be",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-digit.js",
+    "sha256": "eabf1f14e9cb59d585e6c703993883f81fee710fd53702731af862dd974747be",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-leading.js",
+    "sha256": "2ecf1046108ce69adb12c92a55f26610e4ff0853e3074c4dac10b521e9438c84",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-leading.js",
+    "sha256": "2ecf1046108ce69adb12c92a55f26610e4ff0853e3074c4dac10b521e9438c84",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-truncated.js",
+    "sha256": "a995268a8f2f49c1a137c2eb08b7d7c86716b7134113408c3898a28d4a7437cc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-truncated.js",
+    "sha256": "a995268a8f2f49c1a137c2eb08b7d7c86716b7134113408c3898a28d4a7437cc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-unicode.js",
+    "sha256": "76137599d95cbcb184f0aa57b52810a7871d1825f6545e338e7367abfde68f5c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal-invalid-unicode.js",
+    "sha256": "76137599d95cbcb184f0aa57b52810a7871d1825f6545e338e7367abfde68f5c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal.js",
+    "sha256": "e809c178578f37126c38aaaa64a44a7b58ea537521e757ec7fbe7749a1dba39c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/literals/numeric/octal.js",
+    "sha256": "e809c178578f37126c38aaaa64a44a7b58ea537521e757ec7fbe7749a1dba39c",
+    "variant": "strict",
+    "error": ""
+  }
+]

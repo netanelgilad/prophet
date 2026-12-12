@@ -2802,3 +2802,14 @@ TEST-001/004 retain 43 unselected [cases](agent-tasks/P078-delete/candidates.jso
 and [46 historical skips](agent-tasks/P078-delete/test262-inventory.json).
 Complete Node environment candidates still need process and conversion
 support. No stable gap closes.
+
+## P079 reconciliation — numeric token rounding
+
+LANG-001/002 retain valid spellings rejected by Cherow before an AST
+exists, including some explicit-base separators and legacy member access.
+An ambiguous dotted legacy token followed by underscore, e or E stops
+analysis. BigInt remains unsupported. The [survey](agent-tasks/P079-numeric-literals/candidates.json)
+covers 204 numeric and global parseInt files. Fourteen numeric files and
+fourteen parseInt files remain unselected. TEST-001/004 retain
+[46 historical skips](agent-tasks/P079-numeric-literals/test262-inventory.json).
+The active corpus includes 158 parse-negative files. No gap closes.
