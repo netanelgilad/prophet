@@ -18,7 +18,7 @@ type SetPart = { ranges: Range[]; invert: boolean };
 type AtomSet = { parts: SetPart[]; invert: boolean };
 type Node = { kind: "set"; set: AtomSet } | { kind: "start" | "end" } |
   { kind: "sequence" | "alternative"; children: Node[] } |
-  { kind: "repeat"; child: Node; min: number; max: number };
+  { kind: "repeat"; child: Node; min: number; max: number; lazy: boolean };
 const singleton = (code: number): SetPart => ({ ranges: [[code, code]], invert: false });
 const digit = (c: string) => c >= "0" && c <= "9";
 const whitespace: Range[] = [[9, 13], [32, 32], [160, 160], [5760, 5760],
@@ -26,18 +26,19 @@ const whitespace: Range[] = [[9, 13], [32, 32], [160, 160], [5760, 5760],
 
 class Parser {
   private index = 0;
-  constructor(private source: string, private ignoreCase: boolean) {}
+  constructor(private source: string, private ignoreCase: boolean,
+    private boundary = regexpBoundary, private exhausted = budget, private rejectCaptures = false) {}
   private character(code: number): SetPart {
-    if (this.ignoreCase && code > 127) return regexpBoundary("ignoreCase non-ASCII pattern characters");
+    if (this.ignoreCase && code > 127) return this.boundary("ignoreCase non-ASCII pattern characters");
     return singleton(code);
   }
   parse(): Node {
     const node = this.disjunction(0);
-    if (this.index !== this.source.length) return regexpBoundary("pattern syntax");
+    if (this.index !== this.source.length) return this.boundary("pattern syntax");
     return node;
   }
   private disjunction(depth: number): Node {
-    if (depth > limits.depth) return budget("nesting");
+    if (depth > limits.depth) return this.exhausted("nesting");
     const choices: Node[] = [];
     do {
       const children: Node[] = [];
@@ -45,7 +46,7 @@ class Parser {
         const atom = this.atom(depth);
         const c = this.peek();
         if (c === "*" || c === "+" || c === "?" || c === "{") {
-          if (atom.kind === "start" || atom.kind === "end") return regexpBoundary("quantified assertion");
+          if (atom.kind === "start" || atom.kind === "end") return this.boundary("quantified assertion");
           this.index++;
           let min = c === "+" ? 1 : 0, max = c === "?" ? 1 : Infinity;
           if (c === "{") {
@@ -54,11 +55,12 @@ class Parser {
               this.index++;
               max = this.peek() === "}" ? Infinity : this.integer();
             }
-            if (this.peek() !== "}" || max < min) return regexpBoundary("repetition syntax");
+            if (this.peek() !== "}" || max < min) return this.boundary("repetition syntax");
             this.index++;
           }
-          if (this.peek() === "?") this.index++; // priority is unobservable for Boolean existence
-          children.push({ kind: "repeat", child: atom, min, max });
+          const lazy = this.peek() === "?";
+          if (lazy) this.index++;
+          children.push({ kind: "repeat", child: atom, min, max, lazy });
         } else children.push(atom);
       }
       choices.push({ kind: "sequence", children });
@@ -69,11 +71,11 @@ class Parser {
   }
   private peek(): string { return this.source[this.index] || ""; }
   private integer(): number {
-    if (!digit(this.peek())) return regexpBoundary("repetition syntax");
+    if (!digit(this.peek())) return this.boundary("repetition syntax");
     let value = 0;
     while (digit(this.peek())) {
       value = value * 10 + Number(this.source[this.index++]);
-      if (value > limits.repeat) return budget("repetition");
+      if (value > limits.repeat) return this.exhausted("repetition");
     }
     return value;
   }
@@ -82,10 +84,10 @@ class Parser {
     if (c === "(") {
       if (this.peek() === "?") {
         this.index++;
-        if (this.source[this.index++] !== ":") return regexpBoundary("lookaround or named groups");
-      }
+        if (this.source[this.index++] !== ":") return this.boundary("lookaround or named groups");
+      } else if (this.rejectCaptures) return this.boundary("capturing groups");
       const child = this.disjunction(depth + 1);
-      if (this.source[this.index++] !== ")") return regexpBoundary("group syntax");
+      if (this.source[this.index++] !== ")") return this.boundary("group syntax");
       return child;
     }
     if (c === "^") return { kind: "start" };
@@ -102,24 +104,24 @@ class Parser {
           const last = this.classPart();
           if (first.invert || last.invert || first.ranges.length !== 1 || last.ranges.length !== 1 ||
               first.ranges[0][0] !== first.ranges[0][1] || last.ranges[0][0] !== last.ranges[0][1] ||
-              first.ranges[0][0] > last.ranges[0][0]) return regexpBoundary("legacy character-class ranges");
+              first.ranges[0][0] > last.ranges[0][0]) return this.boundary("legacy character-class ranges");
           parts.push({ ranges: [[first.ranges[0][0], last.ranges[0][0]]], invert: false });
         } else parts.push(first);
       }
-      if (this.source[this.index++] !== "]") return regexpBoundary("character-class syntax");
+      if (this.source[this.index++] !== "]") return this.boundary("character-class syntax");
       return { kind: "set", set: { parts, invert } };
     }
-    if ("*+?{}]".includes(c)) return regexpBoundary("legacy or unsupported pattern syntax");
+    if ("*+?{}]".includes(c)) return this.boundary("legacy or unsupported pattern syntax");
     return { kind: "set", set: { parts: [c === "\\" ? this.escape(false) : this.character(c.charCodeAt(0))], invert: false } };
   }
   private classPart(): SetPart {
     const c = this.source[this.index++];
-    if (c === undefined) return regexpBoundary("character-class syntax");
+    if (c === undefined) return this.boundary("character-class syntax");
     return c === "\\" ? this.escape(true) : this.character(c.charCodeAt(0));
   }
   private escape(inClass: boolean): SetPart {
     const c = this.source[this.index++];
-    if (!c) return regexpBoundary("escape syntax");
+    if (!c) return this.boundary("escape syntax");
     if ("dDwWsS".includes(c)) {
       const kind = c.toLowerCase();
       const ranges: Range[] = kind === "d" ? [[48, 57]] : kind === "w"
@@ -136,13 +138,29 @@ class Parser {
       for (let i = 0; i < (c === "x" ? 2 : 4); i++) {
         const h = this.source[this.index++];
         const digitValue = h ? "0123456789abcdef".indexOf(h.toLowerCase()) : -1;
-        if (digitValue < 0) return regexpBoundary("hex escape syntax");
+        if (digitValue < 0) return this.boundary("hex escape syntax");
         value = value * 16 + digitValue;
       }
       return this.character(value);
     }
-    return regexpBoundary("backreferences, assertions, control or identity escapes");
+    return this.boundary("backreferences, assertions, control or identity escapes");
   }
+}
+
+function accepts(set: AtomSet, code: number, ignoreCase: boolean, tick: () => void): boolean {
+  // For ASCII non-Unicode Canonicalize, a letter's equivalence class
+  // contains exactly its upper/lower forms. Test both against the ORIGINAL
+  // range before either part or whole-class complement. Folding endpoints
+  // would incorrectly erase punctuation from ranges such as [A-z].
+  const partner = !ignoreCase ? code : code >= 65 && code <= 90 ? code + 32 :
+    code >= 97 && code <= 122 ? code - 32 : code;
+  let included = false;
+  for (const part of set.parts) {
+    let within = false;
+    for (const range of part.ranges) { tick(); if ((code >= range[0] && code <= range[1]) || (partner >= range[0] && partner <= range[1])) { within = true; break; } }
+    if (within !== part.invert) { included = true; break; }
+  }
+  return included !== set.invert;
 }
 
 type State = { kind: "accept" } | { kind: "split"; next: number; other: number } |
@@ -210,22 +228,68 @@ export function matches(source: string, input: string, ignoreCase = false): bool
       else if (state.kind === "end") { if (position === input.length) enqueue(state.next); }
       else if (state.kind === "set" && position < input.length) {
         const code = input.charCodeAt(position);
-        // For ASCII non-Unicode Canonicalize, a letter's equivalence class
-        // contains exactly its upper/lower forms. Test both against the ORIGINAL
-        // range before either part or whole-class complement. Folding endpoints
-        // would incorrectly erase punctuation from ranges such as [A-z].
-        const partner = !ignoreCase ? code : code >= 65 && code <= 90 ? code + 32 :
-          code >= 97 && code <= 122 ? code - 32 : code;
-        let included = false;
-        for (const part of state.set.parts) {
-          let within = false;
-          for (const range of part.ranges) { tick(); if ((code >= range[0] && code <= range[1]) || (partner >= range[0] && partner <= range[1])) { within = true; break; } }
-          if (within !== part.invert) { included = true; break; }
-        }
-        if (included !== state.set.invert) next.add(state.next);
+        if (accepts(state.set, code, ignoreCase, tick)) next.add(state.next);
       }
     }
     pending = next;
   }
   return false;
+}
+
+// Ordered, capture-free, sticky matching for consumers that observe match
+// length. A LIFO worklist implements ordered backtracking. Every transition,
+// including returning from a group or a repeat, goes through the worklist.
+// Only the parser and character tests are shared with the Boolean NFA.
+export function orderedMatcher(source: string, input: string, ignoreCase = false) {
+  function boundary(detail: string): never {
+    throw new UnsupportedAnalysisError("Ordered RegExp matching does not yet support " + detail);
+  }
+  function exhausted(detail: string): never {
+    throw new ExecutionBudgetError("Ordered RegExp matching exceeded its " + detail + " budget");
+  }
+  if (source.length > limits.source) return exhausted("source length");
+  if (input.length > limits.input) return exhausted("input length");
+  if (ignoreCase) for (let i = 0; i < input.length; i++) {
+    if (input.charCodeAt(i) > 127) return boundary("ignoreCase non-ASCII input characters");
+  }
+  const tree = new Parser(source, ignoreCase, boundary, exhausted, true).parse();
+  // Charge the complete scan, including unsuccessful starts, to one budget.
+  let remaining = limits.work;
+  const tick = () => { if (--remaining < 0) exhausted("work"); };
+  type Continue = (position: number) => void;
+  return (start: number): number | undefined => {
+    const stack: (() => void)[] = [];
+    const push = (step: () => void) => {
+      tick();
+      if (stack.length >= 8192) exhausted("pending continuations");
+      stack.push(step);
+    };
+    function visit(node: Node, position: number, next: Continue, index = 0) {
+      if (node.kind === "set") {
+        if (position < input.length && accepts(node.set, input.charCodeAt(position), ignoreCase, tick)) {
+          push(() => next(position + 1));
+        }
+      } else if (node.kind === "start" || node.kind === "end") {
+        if (position === (node.kind === "start" ? 0 : input.length)) push(() => next(position));
+      } else if (node.kind === "alternative") {
+        for (let i = node.children.length - 1; i >= 0; i--) push(() => visit(node.children[i], position, next));
+      } else if (node.kind === "sequence") {
+        if (index === node.children.length) push(() => next(position));
+        else push(() => visit(node.children[index], position, end => visit(node, end, next, index + 1)));
+      } else if (node.kind === "repeat") {
+        // RepeatMatcher rejects a zero-width iteration once the minimum
+        // has been met. Other alternatives in the child can still succeed.
+        const mayStop = index >= node.min;
+        if (mayStop && !node.lazy) push(() => next(position));
+        if (index < node.max) push(() => visit(node.child, position, end => {
+          if (!mayStop || end !== position) visit(node, end, next, index + 1);
+        }));
+        if (mayStop && node.lazy) push(() => next(position));
+      }
+    }
+    let end: number | undefined;
+    push(() => visit(tree, start, position => { end = position; }));
+    while (stack.length && end === undefined) stack.pop()!();
+    return end;
+  };
 }

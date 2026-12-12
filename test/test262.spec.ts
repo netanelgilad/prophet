@@ -164,6 +164,14 @@ const activeCorpus = [
   "language/literals/numeric/octal-invalid-truncated.js",
   "language/literals/numeric/octal-invalid-unicode.js",
   "language/literals/numeric/octal.js",
+  // P080 complete primitive String.prototype.split cases.
+  "built-ins/String/prototype/split/S15.5.4.14_A1_T5.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A1_T7.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A1_T8.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A2_T10.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A2_T7.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A2_T8.js",
+  "built-ins/String/prototype/split/S15.5.4.14_A2_T9.js",
   // P077 complete global parseInt cases.
   "built-ins/parseInt/15.1.2.2-2-1.js",
   "built-ins/parseInt/S15.1.2.2_A1_T1.js",

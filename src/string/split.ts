@@ -1,53 +1,121 @@
-import { Any, FunctionImplementation, isUndefined } from "../types";
+import { Any, FunctionImplementation, isESBoolean, isESNull, isESNumber, isESString, isUndefined, Undefined, WithProperties } from "../types";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TESString, ESString } from "./String";
-import { Array } from "../array/Array";
+import { Array as ESArray } from "../array/Array";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { tuple } from "@deaven/tuple";
+import { BranchResult } from "../execution-context/branches";
+import { getProperties } from "../execution-context/Heap";
+import { toString, withValue } from "../conversion/toString";
+import { toNumber } from "../conversion/toNumber";
+import { bindNormal } from "../evaluate";
+import { orderedMatcher } from "../regexp/matcher";
+import { isRegExp, hasIntrinsicRegExpPrototype, TESRegExp } from "../regexp/RegExp";
+import { getRegExpConstructor } from "../regexp/constructor";
+import { matchSymbol } from "../Object/wellKnownSymbols";
 
-export const split: FunctionImplementation<
-  TESString,
-  [TESString, ...Array<Any>]
-> = function*(self, args, execContext: TExecutionContext) {
-  // Concrete receivers split through the pinned host's literal-separator
-  // semantics: omitted/undefined separators yield the whole string, empty
-  // separators split characters, and adjacent separators keep empty
-  // elements. RegExp separators and limit arguments remain gaps.
-  if (typeof self.value === "string") {
-    const supplied = args.length ? args[0] : undefined;
-    const separator = supplied && !isUndefined(supplied) ? supplied : undefined;
-    if (separator !== undefined && typeof (separator as TESString).value !== "string") {
-      throw new UnsupportedAnalysisError("String.split non-string separators are not yet supported");
-    }
-    if (args.length > 1 && !isUndefined(args[1])) {
-      throw new UnsupportedAnalysisError("String.split limit arguments are not yet supported");
-    }
-    // Spec 22.1.3.20: an absent (undefined) separator yields the whole
-    // string as the single element; the ES2015+ TS lib typings reject
-    // split(undefined), so the absent case is spelled out directly.
-    if (self.value.length > 65536 || (separator && ((separator as TESString).value as string).length > 65536)) throw new ExecutionBudgetError("String.split operand exceeds 65536 UTF-16 units");
-    const pieces = separator === undefined ? [self.value]
-      : self.value.split((separator as TESString).value as string);
-    return tuple(
-      Array(pieces.map((part: string) => ESString(part)), "elements"),
-      execContext
-    );
+function unsupported(detail: string): never {
+  throw new UnsupportedAnalysisError("String.split does not yet support " + detail);
+}
+
+// Trusted intrinsic @@split, flags, species and exec are private. Only admit
+// the original layout. Do not consult (or coerce) the caller's lastIndex.
+function checkSplitter(re: TESRegExp, context: TExecutionContext) {
+  const proto = re.prototype as WithProperties;
+  const ctor = getRegExpConstructor();
+  if (!hasIntrinsicRegExpPrototype(re) || re.propertyAccess || proto.propertyAccess || ctor.propertyAccess ||
+      re.unmodeledPrototype || re.unmodeledPropertyReads || proto.unmodeledPropertyReads || ctor.unmodeledPropertyReads ||
+      re.wellKnownSymbols || ctor.wellKnownSymbols || !proto.wellKnownSymbols ||
+      proto.wellKnownSymbols.size !== 1 || !proto.wellKnownSymbols.has(matchSymbol) ||
+      getProperties(ctor, context).prototype !== proto || getProperties(proto, context)["constructor"] !== ctor ||
+      Object.keys(getProperties(re, context)).some(key => key !== "lastIndex") ||
+      Object.keys(getProperties(proto, context)).some(key => key !== "constructor" && key !== "test")) {
+    return unsupported("custom RegExp dispatch or layout");
   }
-  return tuple(
-    Array(
-      (self.value as Array<TESString>).map(part => {
-        if (part.value) {
-          return Array(
-            (part.value as string)
-              .split(args[0].value as string)
-              .map(string => ESString(string)),
-            "elements"
-          );
+  for (const flag of re.regexpData.originalFlags) {
+    if (!"giy".includes(flag)) return unsupported("RegExp flags other than g, i and y");
+  }
+}
+
+// https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-regexp.prototype-@@split
+function regexpParts(input: string, re: TESRegExp, limit: number) {
+  const { originalSource, originalFlags } = re.regexpData;
+  const match = orderedMatcher(originalSource, input, originalFlags.includes("i"));
+  if (!input.length) return match(0) === undefined ? [""] : [];
+  const parts: string[] = [];
+  let previous = 0, position = 0;
+  while (position < input.length) {
+    const end = match(position);
+    // Empty matches at the previous cut cannot add a piece. Unicode mode
+    // is excluded, so AdvanceStringIndex always consumes one code unit.
+    if (end === undefined || end === previous) { position++; continue; }
+    parts.push(input.slice(previous, position));
+    if (parts.length === limit) return parts;
+    previous = position = end;
+  }
+  parts.push(input.slice(previous));
+  return parts;
+}
+
+function withLimit(value: Any, context: TExecutionContext,
+  next: (limit: number, context: TExecutionContext) => BranchResult): BranchResult {
+  return withValue(value, context, (input, branch) => {
+    if (isUndefined(input)) return next(0xffffffff, branch);
+    if (!isESNumber(input) && !isESBoolean(input) && !isESNull(input) && !isESString(input)) {
+      return unsupported("object or unclassified limits");
+    }
+    if (isESString(input) && typeof input.value === "string" && input.value.length > 65536) {
+      throw new ExecutionBudgetError("String.split limit exceeds 65536 UTF-16 units");
+    }
+    return bindNormal(toNumber(input, branch), (number, after) =>
+      withValue(number, after, (n, ready) => isESNumber(n) && typeof n.value === "number"
+        ? next(n.value >>> 0, ready) : unsupported("open limits")));
+  });
+}
+
+function withSeparator(value: Any, context: TExecutionContext,
+  next: (separator: TESRegExp | string | undefined, context: TExecutionContext) => BranchResult): BranchResult {
+  return withValue(value, context, (input, branch) => {
+    if (isUndefined(input)) return next(undefined, branch);
+    if (isRegExp(input)) {
+      checkSplitter(input, branch);
+      return next(input, branch);
+    }
+    if (!isESNumber(input) && !isESBoolean(input) && !isESNull(input) && !isESString(input)) {
+      return unsupported("unclassified separators");
+    }
+    return bindNormal(toString(input, branch), (string, after) =>
+      withValue(string, after, (s, ready) => isESString(s) && typeof s.value === "string"
+        ? next(s.value, ready) : unsupported("open separators")));
+  });
+}
+
+export const split: FunctionImplementation<TESString> = function*(self, args, context) {
+  return withValue(self, context, (receiver, branch) => {
+    if (!isESString(receiver)) return unsupported("non-string receivers");
+    const text = receiver.value;
+    return withSeparator(args[0] || Undefined, branch, (separator, after) =>
+      withLimit(args[1] || Undefined, after, (limit, ready) => {
+        if (typeof text !== "string") {
+          // Preserve legacy segmented character splitting only. A separator
+          // spanning segment boundaries cannot be processed independently.
+          if (text && separator === "" && limit === 0xffffffff) {
+            let remaining = 65536;
+            return [ESArray(text.map(part => {
+              if (--remaining < 0 || typeof part.value === "string" && (remaining -= part.value.length) < 0) {
+                throw new ExecutionBudgetError("String.split segmented operand exceeds 65536 units");
+              }
+              return typeof part.value === "string"
+                ? ESArray(part.value.split("").map(c => ESString(c)), "elements") : ESArray();
+            }), "segments"), ready];
+          }
+          return unsupported("open input strings");
         }
-        return Array();
-      }),
-      "segments"
-    ),
-    execContext
-  );
+        if (text.length > 65536 || typeof separator === "string" && separator.length > 65536) {
+          throw new ExecutionBudgetError("String.split operand exceeds 65536 UTF-16 units");
+        }
+        const pieces = !limit ? [] : separator === undefined ? [text] :
+          typeof separator === "string" ? text.split(separator, limit) : regexpParts(text, separator, limit);
+        return [ESArray(pieces.map(piece => ESString(piece)), "elements"), ready];
+      }));
+  });
 };
