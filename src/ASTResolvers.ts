@@ -52,7 +52,6 @@ import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
 import { staticPropertyName } from "./Object/static-key";
 import { createRegExpLiteral } from "./regexp/RegExp";
-import { addValues } from "./operators/addition";
 import { createError } from "./error/Error";
 
 export type ASTResolver<TAST extends ESTree.Node> = (
@@ -175,6 +174,17 @@ function withMemberChoices(value: Any, context: TExecutionContext,
   return visit(value, context);
 }
 
+// Preserve the evaluated base and raw key until the reference is consumed.
+// A nullish base must throw before the observable ToPropertyKey conversion.
+function withMemberOperands(ast: ESTree.MemberExpression, context: TExecutionContext,
+  next: (object: Any, key: Any, context: TExecutionContext) => BranchResult): BranchResult {
+  return bindNormal(evaluate(ast.object, context), (object, afterObject) =>
+    ast.computed
+      ? bindNormal(evaluate(ast.property, afterObject), (key, afterKey) =>
+        withMemberChoices(key, afterKey, (selected, branch) => next(object, selected, branch)))
+      : next(object, ESString(unsafeCast<ESTree.Identifier>(ast.property).name), afterObject));
+}
+
 // A reference is VM bookkeeping, not a JavaScript value. Consume it within
 // each normal continuation rather than joining references with selectValue.
 export function withMemberReference(
@@ -182,17 +192,13 @@ export function withMemberReference(
   continuation: (object: Any, name: string, context: TExecutionContext) => BranchResult,
   symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult
 ): BranchResult {
-  return bindNormal(evaluate(ast.object, context), (object, afterObject) =>
-    ast.computed
-      ? bindNormal(evaluate(ast.property, afterObject), (evaluatedKey, afterKey) =>
-        withMemberChoices(evaluatedKey, afterKey, (key, afterChoice) => {
-        if (symbolicRead && isESNumber(key) && key.value === undefined &&
-            (getSymbolicArrayShape(object, afterChoice) || choiceOf(object))) {
-          return symbolicRead(object, key, afterChoice);
-        }
-        return continuation(object, propertyName(key), afterChoice);
-      }))
-      : continuation(object, unsafeCast<ESTree.Identifier>(ast.property).name, afterObject));
+  return withMemberOperands(ast, context, (object, key, branch) => {
+    if (symbolicRead && isESNumber(key) && key.value === undefined &&
+        (getSymbolicArrayShape(object, branch) || choiceOf(object))) {
+      return symbolicRead(object, key, branch);
+    }
+    return continuation(object, propertyName(key), branch);
+  });
 }
 
 export const MemberExpressionResolver: ASTResolver<ESTree.MemberExpression> = (ast, context) =>
@@ -444,29 +450,43 @@ export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, 
 };
 
 export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpression> = (ast, context) => {
-  if (ast.operator === "+=") {
-    const addAndWrite = (old: Any, afterRead: TExecutionContext,
+  if (ast.operator === "+=" || ast.operator === "<<=" || ast.operator === "|=") {
+    const apply = EffectfulBinaryOperatorResolvers.get(ast.operator.slice(0, -1))!;
+    const operation = ast.operator === "+=" ? "Addition assignment" : ast.operator + " assignment";
+    const computeAndWrite = (old: Any, afterRead: TExecutionContext,
       write: (value: Any, after: TExecutionContext) => BranchResult): BranchResult =>
       bindNormal(evaluate(ast.right, afterRead), (right, afterRight) =>
-        bindNormal(addValues(old, right, afterRight), (sum, afterSum) =>
-          bindNormal(write(sum, afterSum), (_written, afterWrite) => tuple(sum, afterWrite))));
+        bindNormal(apply(old, right, afterRight), (result, afterOperation) =>
+          bindNormal(write(result, afterOperation), (_written, afterWrite) => tuple(result, afterWrite))));
     if (ast.left.type === "MemberExpression") {
-      return withMemberReference(ast.left, context, (object, name, afterReference) =>
+      return withMemberOperands(ast.left, context, (object, key, afterReference) =>
         withValue(object, afterReference, (receiver, branch) => {
           if (isUndefined(receiver) || isESNull(receiver)) {
             return tuple(ThrownValue(createError("TypeError", ESString())), branch);
           }
-          return bindNormal(readMember(receiver, name, branch, { operation: "Addition assignment" }), (old, afterRead) =>
-            addAndWrite(old, afterRead, (sum, after) => assignMember(receiver, name, sum, after)));
-        }), (object, index, afterReference) => withValue(object, afterReference, (receiver, branch) =>
-          bindNormal(readSymbolicMember(receiver, index, branch), (old, afterRead) =>
-            addAndWrite(old, afterRead, (sum, after) => assignSymbolicMember(receiver, index, sum, after)))));
+          if (isESNumber(key) && key.value === undefined && getSymbolicArrayShape(receiver, branch)) {
+            return bindNormal(readSymbolicMember(receiver, key, branch), (old, afterRead) =>
+              computeAndWrite(old, afterRead, (result, after) => assignSymbolicMember(receiver, key, result, after)));
+          }
+          // GetValue updates [[ReferencedName]]. PutValue reuses that key
+          // even if evaluating the right operand changed its source object.
+          // https://tc39.es/ecma262/2025/multipage/ecmascript-data-types-and-values.html#sec-getvalue
+          return bindNormal(propertyKey(key, branch, operation), (converted, current) =>
+            withValue(converted, current, (name, ready) => {
+              if (!isESString(name) || typeof name.value !== "string") {
+                throw new UnsupportedAnalysisError(operation + " requires a concrete property key");
+              }
+              const target = name.value;
+              return bindNormal(readMember(receiver, target, ready, { operation }), (old, afterRead) =>
+                computeAndWrite(old, afterRead, (result, after) => assignMember(receiver, target, result, after)));
+            }));
+        }));
     }
     assert(ast.left.type === "Identifier", "Destructured assignment is not yet supported");
     const name = (ast.left as ESTree.Identifier).name;
     const reference = bindingReference(context, name);
     return bindNormal(readBinding(context, name), (old, afterRead) =>
-      addAndWrite(old, afterRead, (sum, after) => assignBinding(after, name, sum, reference)));
+      computeAndWrite(old, afterRead, (result, after) => assignBinding(after, name, result, reference)));
   }
   assert(ast.operator === "=", "Compound assignment is not yet supported");
   if (ast.left.type === "MemberExpression") {

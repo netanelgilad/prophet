@@ -13,6 +13,7 @@ import { Knowledge, choiceOf, assume, selectValue, strictEquality, negate, resol
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { ArithmeticOperator, arithmeticNumber, negateNumber } from "./symbolic/arithmetic";
 import { concatenateStrings } from "./string/concat";
+import { bitwiseBinary } from "./number/bitwise-binary";
 import { bitwiseNot } from "./number/bitwise-not";
 import { instanceOf } from "./Function/instanceof";
 import { UnsupportedAnalysisError } from "./execution-context/analysis-failure";
@@ -243,6 +244,7 @@ function compareAbstract(operator: BinaryOperatorResolver) {
 // Keep these continuations out of the pure symbolic arithmetic lifting above.
 export const EffectfulBinaryOperatorResolvers = new Map<string,
   (left: Any, right: Any, context: TExecutionContext) => BranchResult>([
+  ["<<", bitwiseBinary("<<")], ["|", bitwiseBinary("|")],
   ["instanceof", instanceOf], ["in", inOperator], ["+", addValues],
   ["==", compareAbstract(equal)], ["!=", compareAbstract(notEqual)]
 ]);

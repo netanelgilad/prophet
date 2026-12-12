@@ -86,7 +86,7 @@ test("finite boolean conversion correlation",()=>{const [done,s]=run('const n=~a
 // Enumerate every whole candidate and preserve exact native and VM dispositions.
 test("whole upstream inventory native reference and inactive VM blockers",()=>{
  const prefix="language/expressions/bitwise-not/",dir=join(test262Root,"test",prefix);
- const active=["S11.4.8_A1.js","S11.4.8_A2.1_T1.js","S11.4.8_A2.1_T2.js","S11.4.8_A2.2_T1.js","S11.4.8_A3_T4.js","S9.5_A2.1_T2.js","S9.5_A2.3_T2.js","S9.5_A3.1_T4.js","S9.5_A3.2_T2.js"];
+ const active=["S11.4.8_A1.js","S11.4.8_A2.1_T1.js","S11.4.8_A2.1_T2.js","S11.4.8_A2.2_T1.js","S11.4.8_A3_T4.js","S9.5_A2.1_T2.js","S9.5_A2.2_T2.js","S9.5_A2.3_T2.js","S9.5_A3.1_T4.js","S9.5_A3.2_T2.js"];
  const rows:any[]=[];
  for(const name of readdirSync(dir).filter(n=>n.endsWith(".js")).sort()){
   const file=loadTest262(prefix+name),runs:any[]=[];
