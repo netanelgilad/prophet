@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P084 terminal observations
+
+[Task](P084-debug-factory/task.md), [review](P084-debug-factory/review.md)
+and [validation](P084-debug-factory/evidence.json). Root implemented
+the launch query. Codex p075_reduce independently verified it.
+
 ## P083 debug release comparison
 
 [Task](P083-debug-releases/task.md), [review](P083-debug-releases/review.md)
@@ -19,11 +25,15 @@ p074_filter contributed. Codex p074_review verified the combined change.
 
 ## P081 process environment writes
 
+[Published at c207706](P081-env-write/publication.json).
+
 [Task](P081-env-write/task.md), [review](P081-env-write/review.md) and
 [validation](P081-env-write/evidence.json). Root implemented the model
 and Codex p074_review independently checked it.
 
 ## P080 ordered regexp split
+
+[Published at 594ea2b](P080-regexp-split/publication.json).
 
 [Task](P080-regexp-split/task.md), [review](P080-regexp-split/review.md)
 and [validation](P080-regexp-split/evidence.json). Codex p075_review

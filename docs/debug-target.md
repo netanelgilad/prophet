@@ -66,3 +66,9 @@ oracle observes JavaScript proxy traps attributed to the corresponding
 file, ignoring unrelated runtime operations. The result distinguishes
 observing a name from reading its value. It makes no claim about other
 launches, lifecycle scripts, emitted logs or intent.
+
+## Color selection
+
+With an empty environment and both standard outputs declared as pipes,
+debug.useColors() queries descriptor 2 and returns false. Logger creation
+also needs a numeric hash of the namespace.

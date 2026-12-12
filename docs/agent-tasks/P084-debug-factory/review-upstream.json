@@ -1,0 +1,32 @@
+[
+  {
+    "path": "lib/tty.js",
+    "sha1": "309930f67c3531fb5d3918c36b0e2c508bf91371",
+    "sha256": "119d25f6e820b3a082a17fde3e242207604149614c6f421be8c83dfb0631b0d2"
+  },
+  {
+    "path": "test/parallel/test-tty-backwards-api.js",
+    "sha1": "16e71aab9e187c273ac28a309f48aecfa4ea42bc",
+    "sha256": "b4d9624bac6cbe0114c8d08b21262cab4453c7cac51643ac941d092100a32674"
+  },
+  {
+    "path": "test/parallel/test-tty-stdin-pipe.js",
+    "sha1": "f0bb614e7ae8442fc5fec8e73513b06362779490",
+    "sha256": "71668ef2ea41ec5fdf0c4b4ea3a3c55fe7dfa0d15a7bc01b781f420534f9b288"
+  },
+  {
+    "path": "test/parallel/test-ttywrap-invalid-fd.js",
+    "sha1": "ea2e0f276dbf9a79dfafb38a23026dcb127554ca",
+    "sha256": "174625226f4dca14090769a5777139041ddeb2846e872c206dca11186d630145"
+  },
+  {
+    "path": "test/pseudo-tty/test-tty-isatty.js",
+    "sha1": "3dfc442e76e981a7c9bbed2c105d5e809b186b08",
+    "sha256": "e5adc6ceb3db6b0e1ca7a5204d7b3268223e5e536f57ceaea1b308f8b196f1ad"
+  },
+  {
+    "path": "test/pseudo-tty/test-tty-stream-constructors.js",
+    "sha1": "27c33bad1868d649c8b1eb6cf6b31baa2050ac57",
+    "sha256": "3e2d2467262414287f47eb2b7736e84021d1ed4582d8a98c5ac6aa282b62a445"
+  }
+]

@@ -175,3 +175,16 @@ Optional `process.platform` accepts `"linux"` or `"darwin"` and is visible
 through the global and imported process object. Omission leaves it unknown.
 Changing this string does not emulate the target kernel or filesystem.
 Writes stop. See [CI markers](supports-color-target.md#ci-markers).
+
+## Pipe descriptor queries
+
+The CLI shares tty and node:tty. isatty records a query and returns false
+for 1 when stdout is a declared pipe and 2 when stderr is a declared pipe.
+Known non-numbers, fractional numbers, negative descriptors and numbers
+above 2147483647 return false without coercion, following the pinned
+[public implementation](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/lib/tty.js).
+Other valid descriptors remain unresolved. The model never queries the
+analyzer's terminal. The [upstream candidate](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/pseudo-tty/test-tty-isatty.js)
+requires a pseudo-terminal. Stream constructor and invalid-fd candidates
+in the [verified inventory](agent-tasks/P084-debug-factory/review-upstream.json)
+remain inactive.

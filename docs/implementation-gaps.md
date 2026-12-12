@@ -2859,3 +2859,11 @@ the selected module's JavaScript proxy traps in isolated launches.
 Complete Node util inspection tests need formatting and harness support.
 TEST-001 retains [all historical skips](agent-tasks/P083-debug-releases/test262-inventory.json).
 SECURITY-001/002 retain lifecycle, arbitrary dependency and policy gaps.
+
+## P084 reconciliation — terminal observations
+
+PROCESS-001/HOST-002 retain real terminals, stdin, arbitrary valid
+descriptors, open numeric inputs, construction and stream APIs.
+[Node candidates](node-process.md#pipe-descriptor-queries) remain inactive.
+TEST-001 retains [all historical skips](agent-tasks/P084-debug-factory/test262-inventory.json).
+No stable gap closes.

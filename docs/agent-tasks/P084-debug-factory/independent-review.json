@@ -1,0 +1,133 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "c8a01db36d1dd21b24d653f1df004491a2e1fd49",
+  "verified": "2610df252eec188c64b1b4896eb56e8cc0393d73",
+  "head": "2610df252eec188c64b1b4896eb56e8cc0393d73",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p084-debug-factory/prophet",
+  "before": {
+    "src/cli/runtime.ts": "9ea0416a4bc81429979d17d691b7e8622dfaaff76facdb60a040ca2da27200de",
+    "src/node/tty.ts": "adc5c8f1ddd424be8488fd11eba9286dc5542fcc73dc25976edc23154189a7cc",
+    "test/debug-import.spec.ts": "d4246b4cc26cbf670979305e03fe9fb62cc59a3ffa3cec2d10638389ef73a4c1"
+  },
+  "after": {
+    "src/cli/runtime.ts": "9ea0416a4bc81429979d17d691b7e8622dfaaff76facdb60a040ca2da27200de",
+    "src/node/tty.ts": "adc5c8f1ddd424be8488fd11eba9286dc5542fcc73dc25976edc23154189a7cc",
+    "test/debug-import.spec.ts": "d4246b4cc26cbf670979305e03fe9fb62cc59a3ffa3cec2d10638389ef73a4c1"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/debug-npm-2.3.3-bfc84f6b33-68290c94f3.zip": {
+      "count": 13,
+      "sha512": "68290c94f334ed2442f755b2f3591bbcc6f4009abb77085e0c59113a662d22c7ed34b61acb09dc88e42d286505c6a1b1e14868198168ae24caace4a7aa0c7831",
+      "installed": "node_modules/socket.io/node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-0.7.2-9e78adb0ad-de888ec3c9.zip": {
+      "count": 4,
+      "sha512": "de888ec3c9821b53b94ff2f3ccb24a8de6f3d74755a61205e7852ad6fc0bf0bc88609f1d53cbe70a174d2e8a155b1fe31aab468e37c1a48f8791803d4d6b643d",
+      "installed": "node_modules/socket.io/node_modules/ms"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "installed": "node_modules/debug"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "installed": "node_modules/debug/node_modules/ms"
+    }
+  },
+  "packagesSHA256": "eb69b8cd0758831b406bc199689007527d2679a6dc2ffba9cc2e88cbc0f4772b",
+  "upstreamRevision": "955266bfdd854cd280dffd47548673914484e4c0",
+  "upstreamVerified": [
+    {
+      "path": "lib/tty.js",
+      "sha1": "309930f67c3531fb5d3918c36b0e2c508bf91371",
+      "sha256": "119d25f6e820b3a082a17fde3e242207604149614c6f421be8c83dfb0631b0d2"
+    },
+    {
+      "path": "test/parallel/test-tty-backwards-api.js",
+      "sha1": "16e71aab9e187c273ac28a309f48aecfa4ea42bc",
+      "sha256": "b4d9624bac6cbe0114c8d08b21262cab4453c7cac51643ac941d092100a32674"
+    },
+    {
+      "path": "test/parallel/test-tty-stdin-pipe.js",
+      "sha1": "f0bb614e7ae8442fc5fec8e73513b06362779490",
+      "sha256": "71668ef2ea41ec5fdf0c4b4ea3a3c55fe7dfa0d15a7bc01b781f420534f9b288"
+    },
+    {
+      "path": "test/parallel/test-ttywrap-invalid-fd.js",
+      "sha1": "ea2e0f276dbf9a79dfafb38a23026dcb127554ca",
+      "sha256": "174625226f4dca14090769a5777139041ddeb2846e872c206dca11186d630145"
+    },
+    {
+      "path": "test/pseudo-tty/test-tty-isatty.js",
+      "sha1": "3dfc442e76e981a7c9bbed2c105d5e809b186b08",
+      "sha256": "e5adc6ceb3db6b0e1ca7a5204d7b3268223e5e536f57ceaea1b308f8b196f1ad"
+    },
+    {
+      "path": "test/pseudo-tty/test-tty-stream-constructors.js",
+      "sha1": "27c33bad1868d649c8b1eb6cf6b31baa2050ac57",
+      "sha256": "3e2d2467262414287f47eb2b7736e84021d1ed4582d8a98c5ac6aa282b62a445"
+    }
+  ],
+  "commands": [
+    "git diff --name-only c8a01db 2610df2 |xargs shasum -a 256 >$T/review-final-before",
+    "git diff --check c8a01db 2610df2",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p084-review.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/node-opaque-builtins.spec.ts test/opaque-host-functions.spec.ts test/cli-env-keys.spec.ts test/cli-process-env-review.spec.ts test/node-process-environment.spec.ts test/host-effects.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "python3 /tmp/prophet-p084/review-archives.py",
+    "python3 /tmp/prophet-p084/review-node.py",
+    "git diff --name-only c8a01db 2610df2 |xargs shasum -a 256 >$T/review-final-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p084/review-archives.json": "22db387918ddeec44762313588605074d34ce9416a0a21645b118be3f2a24eb3",
+    "/tmp/prophet-p084/review-archives.py": "25c104f6d0bf5f69ed8fb7c3d9501c45c0a4a81a58847fba1dec487aeffddd83",
+    "/tmp/prophet-p084/review-before": "1187925466d7042992df69c546bac09a9c807d37a9c92bb7d69c9ad76b2f4e06",
+    "/tmp/prophet-p084/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-extra.log": "4e1da40847212f4441276f2c7cd9c65c328aad3a379b03b3b441edc929393bf3",
+    "/tmp/prophet-p084/review-extra.txt": "057bbb78532bbd3f11dfeed70637e32ec8d47f40017c3c3a32e061bbe003c73c",
+    "/tmp/prophet-p084/review-final-after": "36031ca926770d760c4da8c3149d0192c7ae14c183d99a8b8cd41ae4db353f63",
+    "/tmp/prophet-p084/review-final-before": "36031ca926770d760c4da8c3149d0192c7ae14c183d99a8b8cd41ae4db353f63",
+    "/tmp/prophet-p084/review-final-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-final-target.log": "29f6ae0317c24c705337150a9d2c82fa11db4e79a38fe6effee0475d53d4e4f7",
+    "/tmp/prophet-p084/review-final-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p084/review-node-tree.json": "15d2ca39f1cc0b3270f3501e34f4fd913856ce24dffeddf765f8ea15ce444dbd",
+    "/tmp/prophet-p084/review-node.py": "75b0f74273ba7e0a8e6b0ca7174cbafeaf948698461af020c0c771752f037bdf",
+    "/tmp/prophet-p084/review-probe.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-probe.log": "de754883524e608ee4d5bf5bf143c0f2d0b6665af1c1581df7e15fd028c60229",
+    "/tmp/prophet-p084/review-probe.txt": "a274797c7018eac763ad14e84abadb719fa2645509188dee7e91f7032beee666",
+    "/tmp/prophet-p084/review-report.py": "dfd42b23c5f46ec903c7e06a9b72dc9803b1a125fbb9d2fbcc6a527e5fcce6fb",
+    "/tmp/prophet-p084/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-target.log": "7841e16feb17912f698ced8effa7da68dc4cddf8c3c6fa3195a85a822ff71980",
+    "/tmp/prophet-p084/review-test-tty-backwards-api.js": "b4d9624bac6cbe0114c8d08b21262cab4453c7cac51643ac941d092100a32674",
+    "/tmp/prophet-p084/review-test-tty-isatty.js": "e5adc6ceb3db6b0e1ca7a5204d7b3268223e5e536f57ceaea1b308f8b196f1ad",
+    "/tmp/prophet-p084/review-test-tty-stdin-pipe.js": "71668ef2ea41ec5fdf0c4b4ea3a3c55fe7dfa0d15a7bc01b781f420534f9b288",
+    "/tmp/prophet-p084/review-test-tty-stream-constructors.js": "3e2d2467262414287f47eb2b7736e84021d1ed4582d8a98c5ac6aa282b62a445",
+    "/tmp/prophet-p084/review-test-ttywrap-invalid-fd.js": "174625226f4dca14090769a5777139041ddeb2846e872c206dca11186d630145",
+    "/tmp/prophet-p084/review-tty.js": "119d25f6e820b3a082a17fde3e242207604149614c6f421be8c83dfb0631b0d2",
+    "/tmp/prophet-p084/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p084/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p084/review-upstream.json": "ff5e1405d4f92bf447cd6d3f8c82a95f8444e7a0e021e59c1cf3a61ab99075da",
+    "/tmp/prophet-p084/review-working-after": "049d9590550f0516f70d4a65fd79f60b3121a8b71a43d3fceb02ef37ba079606"
+  },
+  "temporarySpecs": "Untracked test/p084-review.spec.ts retained as review-probe.txt for final patch, review-extra.txt for baseline 8390e85. Reused debug fixture installation and run helpers. Extra probes authored independently. Earlier 8390e85 evidence retained in review-8390e85/original.json. Initial temporary probe used as const unsupported by legacy Babel, removed before runs.",
+  "results": "Final typecheck and git diff --check passed. 145 tests in 7 focused suites and 6 independent controls passed. All 4 archives matched yarn.lock SHA512. All 38 archive files match prior packages.json and installed SHA256. Verified full upstream files against git blob SHA1 at the pinned revision. These are inactive candidates, not run in Prophet.",
+  "probes": [
+    "Per-stream declaration and undeclared opposite identity, extra argument and indirect .call receiver compared to pinned native",
+    "Only attempted effects for undeclared valid -0, 0, 3, 55555 and 2147483647, even inside catch",
+    "No coercion on 14 invalid type and range controls including arrays, regexps and throwing conversion hooks",
+    "Project named symbolic choice to stdout and stderr with only stdout declared, only stderr declared, and both pipes",
+    "Real debug@2.6.9 useColors with stderr alone declared, call source, fd=2 and false return",
+    "Unknown VM number and unclassified input retain typed stop, symbolic string returns false"
+  ],
+  "review": "No blockers. All three before/after hashes match 2610df2. Invalid descriptors now return false per pinned lib/tty.js lines 53-55. Valid descriptors only resolve for pipe facts from parsed launch options, without probing the host terminal. A mixed choice preserves both completed and unsupported results with corresponding effects.",
+  "limitations": [
+    "Focused validation only. Full logger creation and output are separate from useColors.",
+    "Inactive test/pseudo-tty/test-tty-isatty.js needs a pseudo-terminal, fd 0,1,2 positive answers and undeclared fd 55555. Adjacent test/pseudo-tty/test-tty-stream-constructors.js and test/parallel/test-ttywrap-invalid-fd.js also need stream constructors and/or internal bindings."
+  ]
+}

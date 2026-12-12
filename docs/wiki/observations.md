@@ -24,3 +24,8 @@ case where an empty but present variable changes which operations run.
 identical Boolean result with different observations. Check the call
 origin and the returned key list. A keys operation alone supplies no
 evidence that the values associated with those names were read.
+
+An invalid descriptor and an unknown descriptor differ. Node rejects a
+non-integer before the OS query. For valid numbers use declared [pipe
+facts](../node-process.md#pipe-descriptor-queries) and preserve the
+attempt when the descriptor is otherwise unknown.

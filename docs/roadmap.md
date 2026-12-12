@@ -1031,3 +1031,8 @@ releases under the same declared namespace alternatives.
 The [debug comparison](debug-target.md#two-releases) now distinguishes
 added enumeration despite an unchanged exported result. Follow its factory
 through pipe detection and namespace hashing before importing consumers.
+
+### P084 terminal observations
+
+The [color predicate](debug-target.md#color-selection) queries descriptor
+2. Next reach the namespace calculation and verify creation against Node.

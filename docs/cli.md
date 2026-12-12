@@ -466,8 +466,7 @@ and returned values in the graph. Use synthetic values. Graphs can grow
 quickly because operation snapshots retain their heap histories.
 
 For [debug](debug-target.md), ordinary Node launches assume no own
-process.type. Inherited lookup remains possible. The CLI provides opaque
-tty and util module identities. Importing one establishes no terminal
+process.type. Inherited lookup remains possible. The CLI provides partial tty and util modules. Importing one establishes no terminal
 capability or formatting behavior.
 
 In a complete POSIX environment, deleting a supported variable produces
@@ -483,3 +482,7 @@ The CLI exposes the identity, name and arity of util.inspect for feature
 detection by [older debug releases](debug-target.md#two-releases). A real
 formatting call records an attempted operation and stops. No formatter
 runs in the host.
+
+[tty.isatty](node-process.md#pipe-descriptor-queries) observes explicitly
+declared stdout and stderr pipes. Other valid descriptors require
+additional launch state.
