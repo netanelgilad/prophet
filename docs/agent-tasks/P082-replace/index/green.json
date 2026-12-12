@@ -1,0 +1,218 @@
+[
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-6.js",
+    "sha256": "325218c79c75635188d0186b062059be17ee08ee36afb9853b0608ebf8d4211a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-6.js",
+    "sha256": "325218c79c75635188d0186b062059be17ee08ee36afb9853b0608ebf8d4211a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-7.js",
+    "sha256": "7c3693b5ae2bead3042cfbd70dccbea8c884db9914f3e853667ed2b92e0761f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-7.js",
+    "sha256": "7c3693b5ae2bead3042cfbd70dccbea8c884db9914f3e853667ed2b92e0761f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-8.js",
+    "sha256": "f14bd65979ea49734cec01e99df1e94ddc6c19850aebf1c75df8d4269b63a6a7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-3-8.js",
+    "sha256": "f14bd65979ea49734cec01e99df1e94ddc6c19850aebf1c75df8d4269b63a6a7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-7-2.js",
+    "sha256": "d757792cdfe6a624ac30ba883db6cb83d18ad50f20a13f71f774eb0d1cee614a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-7-2.js",
+    "sha256": "d757792cdfe6a624ac30ba883db6cb83d18ad50f20a13f71f774eb0d1cee614a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-7-4.js",
+    "sha256": "6f7a071e446d6dcec5a8c6d0140565a2406d84cd37a88e7cc50728ae1cada48c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/15.5.5.5.2-7-4.js",
+    "sha256": "6f7a071e446d6dcec5a8c6d0140565a2406d84cd37a88e7cc50728ae1cada48c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T4.js",
+    "sha256": "eb0b755ac7afb80af6a80901873138d9d0871e3d2f96c06225572abc6de9502d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T4.js",
+    "sha256": "eb0b755ac7afb80af6a80901873138d9d0871e3d2f96c06225572abc6de9502d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T9.js",
+    "sha256": "71f414d56f6eef3940c5555daec280421d7f2f04a7f9ccff3efe1bf25a9d7673",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T9.js",
+    "sha256": "71f414d56f6eef3940c5555daec280421d7f2f04a7f9ccff3efe1bf25a9d7673",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T4.js",
+    "sha256": "1f03c1fa109fb0a6680bf849a296fb65f4c330dd0e28ee09d8fba46d882416a8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T4.js",
+    "sha256": "1f03c1fa109fb0a6680bf849a296fb65f4c330dd0e28ee09d8fba46d882416a8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T9.js",
+    "sha256": "af5a6ebc8c98ff7a705995c314745a87b5bc36ec05185ba35aad52164c0c2246",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T9.js",
+    "sha256": "af5a6ebc8c98ff7a705995c314745a87b5bc36ec05185ba35aad52164c0c2246",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T4.js",
+    "sha256": "e36c40e8f81136509585b12b66e01e71fffcd8e3f8c451f08044f6835706fedf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T4.js",
+    "sha256": "e36c40e8f81136509585b12b66e01e71fffcd8e3f8c451f08044f6835706fedf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T9.js",
+    "sha256": "bcc00156a9af01a8d3b1c09273829188056d0ce09963ee7d6258faf11e73d989",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T9.js",
+    "sha256": "bcc00156a9af01a8d3b1c09273829188056d0ce09963ee7d6258faf11e73d989",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T4.js",
+    "sha256": "92ead7cff55c3c984af3a87845f8575b0a385823348ceace44239f7e1f90003d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T4.js",
+    "sha256": "92ead7cff55c3c984af3a87845f8575b0a385823348ceace44239f7e1f90003d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T9.js",
+    "sha256": "019617376f3a54b3ca36bfe1b2515ce9d7c4281d3e2b0d8e100d52ca9e709c01",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T9.js",
+    "sha256": "019617376f3a54b3ca36bfe1b2515ce9d7c4281d3e2b0d8e100d52ca9e709c01",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "language/expressions/class/elements/fields-asi-2.js",
+    "sha256": "91c0e5b8812f894575eb174ec4ed61c12b5584107da02ac63a3ecb44b474074e",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 7, column 5: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/expressions/class/elements/fields-asi-2.js",
+    "sha256": "91c0e5b8812f894575eb174ec4ed61c12b5584107da02ac63a3ecb44b474074e",
+    "variant": "strict",
+    "error": "SyntaxError: Line 8, column 5: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/line-terminators/7.3-15.js",
+    "sha256": "ae56e77f43b13a1285bb8c0829d3efcf00a17b8259276562d43d05bd76e84c17",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/line-terminators/7.3-15.js",
+    "sha256": "ae56e77f43b13a1285bb8c0829d3efcf00a17b8259276562d43d05bd76e84c17",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/line-terminators/7.3-5.js",
+    "sha256": "30204fd4aaf7b53e7f9664a7b96682633f29a6fc8228f84dd018374d349e5484",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/line-terminators/7.3-5.js",
+    "sha256": "30204fd4aaf7b53e7f9664a7b96682633f29a6fc8228f84dd018374d349e5484",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/line-terminators/7.3-6.js",
+    "sha256": "51773eef154ba229c821c1ed47cec77bce2269d1ea97cb3f248a4b428467bf0c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/line-terminators/7.3-6.js",
+    "sha256": "51773eef154ba229c821c1ed47cec77bce2269d1ea97cb3f248a4b428467bf0c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/statements/class/elements/fields-asi-2.js",
+    "sha256": "4a3a5990cd1b4e41f06d70c59e24ebd3bc4d12f41c48e8acd9a6bca949f78388",
+    "variant": "sloppy",
+    "error": "SyntaxError: Line 7, column 5: Unexpected token 'identifier'"
+  },
+  {
+    "file": "language/statements/class/elements/fields-asi-2.js",
+    "sha256": "4a3a5990cd1b4e41f06d70c59e24ebd3bc4d12f41c48e8acd9a6bca949f78388",
+    "variant": "strict",
+    "error": "SyntaxError: Line 8, column 5: Unexpected token 'identifier'"
+  }
+]

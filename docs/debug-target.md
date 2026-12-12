@@ -31,3 +31,12 @@ histories. Both enumerate names and read DEBUG_FD then DEBUG. The first
 assigns app and enabled("app") returns true. The other deletes DEBUG
 and returns false. Each projection agrees with Node. This tests the
 exported predicate. It establishes no logging or stream delivery.
+
+## Excluding a namespace
+
+With the same entry point, app:* enables app:private and
+app:*, -app:private excludes it. Both alternatives read and assign DEBUG.
+The single shared effect history carries a conditional assignment argument.
+The result is unresolved before assuming the original input flag and
+becomes the expected Boolean under either assumption. The [spec](../test/debug-import.spec.ts)
+also checks an included namespace and an unrelated namespace against Node.

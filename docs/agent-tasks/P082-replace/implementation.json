@@ -1,0 +1,97 @@
+{
+  "task": "P082 String.replace with ordered RegExp matches",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p082-replace/prophet",
+  "base": "a8705ba51ce00aeb74a9ffc28f9623f3975eec8d",
+  "worker": "Codex p075_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/string/replace.ts": "e49d93a9fc28a57f455c4c30b1e6cd7c65fe2835adb4a0ce4c6cd6985f858d97",
+    "test/string-replace.spec.ts": "53e86d7d342859ce77208edd1c0fff6ca58bce3df040452055afc37195269a65",
+    "test/test262.spec.ts": "b0427965c21a9678c75a300f1bdf27a5ea5c62e87e58b03872e6563795ad7b1d"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-replace.spec.ts test/string-replace-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "344f9d000d1f557b1daa92c070de0cabe3871dd7521d1d41c346fdf9b6016940",
+      "log": "/tmp/prophet-p082/red.log"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-replace.spec.ts test/string-replace-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "783fa7401af19300bac0f09047018f1eb07acb219cccaac5d9dfeff2c72eb7f4",
+      "log": "/tmp/prophet-p082/first.log"
+    },
+    "first-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 1,
+      "logSHA256": "3f97cd81adf3f250446e073008360051d4a335621f8d41a9f65acc4cf7243d5f",
+      "log": "/tmp/prophet-p082/first-types.log"
+    },
+    "edges-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-replace.spec.ts",
+      "exit": 1,
+      "logSHA256": "8eb48a561533f2c61983bf7d468b991c97bdeb835e68311423b1eaa98c925d04",
+      "log": "/tmp/prophet-p082/edges-red.log"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-replace.spec.ts test/string-replace-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "702f4892f512facb7b9d4d5955379de6e53a62d586bb7f8b7d454b73c1742278",
+      "log": "/tmp/prophet-p082/extra.log"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p082/types.log"
+    },
+    "check-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p082/check-types.log"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-replace.spec.ts test/string-split.spec.ts test/regexp-test.spec.ts test/regexp-ignorecase.spec.ts test/regexp-literals.spec.ts test/regexp-constructor.spec.ts test/integration-independent-review.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "158494cef1fdfec0a39c7113a046e37325a201e92534b05d0f59d5b33deeeb97",
+      "log": "/tmp/prophet-p082/target.log"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "SHA512 matched yarn.lock. SHA256 matched raw archive and installed source for all 46 files. 16 newly active files and 32 variants.",
+    "surveySHA256": "9518dc6d4889ec760897af017bee0727e252b9a6870bb08b6bb5fb64d23bfa6e",
+    "red": {
+      "files": 46,
+      "variants": 88,
+      "passingFiles": 3,
+      "passingVariants": 6,
+      "completeVariants": 6,
+      "sha256": "6d138516610dcde6de92865a85ccee6e36b4371f4de12b7e409845c8f4aa7262"
+    },
+    "final": {
+      "files": 46,
+      "variants": 88,
+      "passingFiles": 16,
+      "passingVariants": 32,
+      "completeVariants": 32,
+      "sha256": "4582e2fd30146e77e7810e8d828173523a50a4d80a8896f3f2fb4a63859cea58"
+    }
+  },
+  "summary": "22 initial failures. 42 final local checks passed including 21 additional native comparisons. 8 focused suites 46 skipped, 3363 passed, 3409 total. Typecheck and git diff --check passed. Root handles full suite.",
+  "scope": "Intrinsic RegExp replacement with no captures, g and ASCII i flags. Finite choices, corresponding lastIndex state, conversion order, empty matches and substitution strings. Global matching collects spans before substitution. Unchanged no-match proof retained even for captures.",
+  "guards": [
+    "Existing Boolean NFA for absence and ordered matcher for spans. Each has separate 200000 work budget, 512 source units, 4096 input units, 32 nesting, 128 numeric repetition. Boolean NFA has 1024 states. Ordered matcher has 8192 pending continuations.",
+    "Matched callbacks, captured matches, non-ASCII ignoreCase, custom protocols, object lastIndex conversion, unsupported replacement kinds, unknown text and open matched substitutions stop explicitly.",
+    "Replacement 65536 UTF-16 units per observed substitution input, aggregate substitution scan 200000, output 65536. Literal search behavior remains separate."
+  ],
+  "notes": "Fixed test scope types after first typecheck. Additional red test exposed an unclassified replacement conversion, now a typed stop. check-types and target ran in a detached copy of a8705ba plus the three frozen files before root integration. Original hashes checked before and after. No commit by worker."
+}

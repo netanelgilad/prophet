@@ -1,0 +1,52 @@
+{
+  "reviewer": "Codex p074_review",
+  "base": "f71d4be5fce631a2f48c455a1077c8c031ef23ba",
+  "verified": "58b4dc0561eefaf6df7d4233eae75efe1cccb5cd",
+  "head": "58b4dc0561eefaf6df7d4233eae75efe1cccb5cd",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p082-replace/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "739f978aaeff6f46fa8cab9ad4ddf609d1d0d3b55858fce1cc868f6edb09d91c",
+    "src/string/replace.ts": "e49d93a9fc28a57f455c4c30b1e6cd7c65fe2835adb4a0ce4c6cd6985f858d97",
+    "src/string/substr.ts": "c97544ec653e524cdd5346aa3e26092f46320c7d37fb3a1141731585d72d3a10",
+    "test/debug-import.spec.ts": "7f4e6b9ffee58a906a8f05342713a2392e18f09e628febcfa1b42930ddc4f51a",
+    "test/string-indexed-read.spec.ts": "1d980f5d991f38ba59ec1f2c8d38dd47de239da179314e24b6eec005f4eac1a9",
+    "test/string-replace.spec.ts": "53e86d7d342859ce77208edd1c0fff6ca58bce3df040452055afc37195269a65",
+    "test/string-substr.spec.ts": "5cc0a7c3bc341668bda5b9a518e3de2415bd562710239450f41ee7f21fa5b27c",
+    "test/test262.spec.ts": "7c731ff835801d331880de196d8e6279b9b163cf619418902d214b4a32ae4f3a"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "739f978aaeff6f46fa8cab9ad4ddf609d1d0d3b55858fce1cc868f6edb09d91c",
+    "src/string/replace.ts": "e49d93a9fc28a57f455c4c30b1e6cd7c65fe2835adb4a0ce4c6cd6985f858d97",
+    "src/string/substr.ts": "c97544ec653e524cdd5346aa3e26092f46320c7d37fb3a1141731585d72d3a10",
+    "test/debug-import.spec.ts": "7f4e6b9ffee58a906a8f05342713a2392e18f09e628febcfa1b42930ddc4f51a",
+    "test/string-indexed-read.spec.ts": "1d980f5d991f38ba59ec1f2c8d38dd47de239da179314e24b6eec005f4eac1a9",
+    "test/string-replace.spec.ts": "53e86d7d342859ce77208edd1c0fff6ca58bce3df040452055afc37195269a65",
+    "test/string-substr.spec.ts": "5cc0a7c3bc341668bda5b9a518e3de2415bd562710239450f41ee7f21fa5b27c",
+    "test/test262.spec.ts": "7c731ff835801d331880de196d8e6279b9b163cf619418902d214b4a32ae4f3a"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check f71d4be 58b4dc0",
+    "git diff --name-only f71d4be 58b4dc0 | xargs shasum -a 256",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/regexp-*.spec.ts test/string-*.spec.ts test/debug-import.spec.ts test/test262.spec.ts test/in-operator.spec.ts >$T/review-suite.log 2>&1",
+    "python3 $T/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts test/review-debug.spec.ts (detached disposable 58b4dc0, copies retained under $T)",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-{index,substr,replace}.spec.ts (same disposable worktree)"
+  ],
+  "results": "Typecheck passed. 24 suites, 4487 passed and 46 skipped. 19 additional tests passed including 8 repeated debug controls. Verified installed SHA256 and locked SHA512 for 17 debug, 4 nested ms, 2 harness and 77 Test262 files. Re-ran surveys on 58b4dc0, identical per-file variant hashes and errors for all 147 rows. Replace 16/46 complete, substr 6/13, indexed candidates 8/18. 29 new activations because one was already active.",
+  "probes": [
+    "336 replacement expressions compared with Node across priority, greedy and lazy repetitions, empty alternatives, zero-width matches, ASCII ignoreCase, prefix and suffix substitutions",
+    "Interruption after completed match retains lastIndex=2",
+    "Conversion mutates lastIndex before reset, throws before reset, falls back to valueOf, or installs custom exec and stops",
+    "substr fractional, negative infinity, null, lone surrogate, canonical and noncanonical index",
+    "Real debug symbolic srv:* versus srv:*, -srv:private:* retains distinct answers and unresolved unguarded value"
+  ],
+  "review": "No blocker found. Ordered spans and global index preservation agree with controls, including interruption. Real package matched both concrete alternatives on pinned Node. Survey activation exactly matches whole passing files.",
+  "limitations": [
+    "Focused suite only. No broad conformance claim. Indexed survey covers selected files.",
+    "Caps on input, work, matching and output. Matched captures, callbacks, custom dispatch and open text remain unsupported. Primitive string reads only. Legacy segmented substr stops on unresolved spans.",
+    "Namespace enablement only, no log emission claim."
+  ]
+}

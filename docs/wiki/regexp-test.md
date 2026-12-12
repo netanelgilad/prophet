@@ -59,3 +59,9 @@ uses explicit priority and a shared work budget across sticky probes.
 Split advances past empty matches according to UTF-16 rules, preserves the
 caller regexp's lastIndex and stops when the intrinsic layout is uncertain.
 The unchanged [debug import](../debug-target.md) exercises this path.
+
+For [wildcard exclusions](../debug-target.md#excluding-a-namespace), the
+replacement, first UTF-16 unit and the remainder of the string all matter.
+A correct regexp can still be put in the wrong list if an index read
+incorrectly proves absence. Equal operation names across choices can
+represent one history with conditional arguments.

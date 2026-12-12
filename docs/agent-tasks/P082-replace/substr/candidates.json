@@ -1,0 +1,140 @@
+[
+  {
+    "file": "annexB/built-ins/String/prototype/substr/B.2.3.js",
+    "sha256": "febe3d7d9ccdfbb5b1feaa6cad006443fc4aa74416544373dcabc34283270112",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-falsey.js",
+    "sha256": "616f50f4adee2e18c87ef02e2ed97773a7a1632b48db54b574f02d97e7ee3289",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-falsey.js",
+    "sha256": "616f50f4adee2e18c87ef02e2ed97773a7a1632b48db54b574f02d97e7ee3289",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-negative.js",
+    "sha256": "894ef2e7c0f67fd575a65007acc94d98aa973051cb74882c74703166189321e8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-negative.js",
+    "sha256": "894ef2e7c0f67fd575a65007acc94d98aa973051cb74882c74703166189321e8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-positive.js",
+    "sha256": "c0f684a6c3f90b218b59c862c5e931b9b05c58c93389d4709b05e9cad48f8ebb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-positive.js",
+    "sha256": "c0f684a6c3f90b218b59c862c5e931b9b05c58c93389d4709b05e9cad48f8ebb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-to-int-err.js",
+    "sha256": "64255d99d3f83ba5bd8f16e83814cd2d135d4d038181b1ee1a7bd3638363e9a7",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-to-int-err.js",
+    "sha256": "64255d99d3f83ba5bd8f16e83814cd2d135d4d038181b1ee1a7bd3638363e9a7",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-undef.js",
+    "sha256": "5152b4df880b110e7dd282448b9bdc5629059f87402c2cdb0336b1774574d2c6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length-undef.js",
+    "sha256": "5152b4df880b110e7dd282448b9bdc5629059f87402c2cdb0336b1774574d2c6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/length.js",
+    "sha256": "d6367a60c38b562b022a91028116ec63419b42959189f0595b892883815bbd1d",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/name.js",
+    "sha256": "ac9686ef9e52b945d7a8b0a09f1f2571ba168209bfc7d7de171efb3c882143a2",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/start-negative.js",
+    "sha256": "b06d781937c7868caa0679c49a34cd78e55f647d4e10bc9e25b3da4420bd8d7f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/start-negative.js",
+    "sha256": "b06d781937c7868caa0679c49a34cd78e55f647d4e10bc9e25b3da4420bd8d7f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/start-to-int-err.js",
+    "sha256": "8d35a3a4246e1381a18e207095a38b76a689facc3d0db3f05dbaae3744df8d1d",
+    "variant": "sloppy",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/start-to-int-err.js",
+    "sha256": "8d35a3a4246e1381a18e207095a38b76a689facc3d0db3f05dbaae3744df8d1d",
+    "variant": "strict",
+    "error": "Error: Symbol creation is not yet supported"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/surrogate-pairs.js",
+    "sha256": "5bc92ff027509c91a359f9d04fc51c6fd0d806c6feb7439e2c2e129f715a531c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/surrogate-pairs.js",
+    "sha256": "5bc92ff027509c91a359f9d04fc51c6fd0d806c6feb7439e2c2e129f715a531c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/this-non-obj-coerce.js",
+    "sha256": "794669965249164633f23ae635b79c5a218dbcac7831e1e349dfe1ef8bd16106",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/this-non-obj-coerce.js",
+    "sha256": "794669965249164633f23ae635b79c5a218dbcac7831e1e349dfe1ef8bd16106",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/this-to-str-err.js",
+    "sha256": "26118cdc9804cfc2d1c576ce200411c7eb8be174bb2b2279b46d0062916dab99",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "annexB/built-ins/String/prototype/substr/this-to-str-err.js",
+    "sha256": "26118cdc9804cfc2d1c576ce200411c7eb8be174bb2b2279b46d0062916dab99",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  }
+]

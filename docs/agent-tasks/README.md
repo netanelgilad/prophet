@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P082 wildcard exclusions
+
+[Task](P082-replace/task.md), [review](P082-replace/review.md) and
+[validation](P082-replace/evidence.json). Root, Codex p075_review and
+p074_filter contributed. Codex p074_review verified the combined change.
+
 ## P081 process environment writes
 
 [Task](P081-env-write/task.md), [review](P081-env-write/review.md) and
@@ -26,6 +32,8 @@ implemented the parser change. Codex p074_filter identified a lexer issue
 and verified the root correction.
 
 ## P078 member deletion
+
+[Published at aa10c10](P078-delete/publication.json).
 
 [Task](P078-delete/task.md), [review](P078-delete/review.md) and
 [validation](P078-delete/evidence.json). Codex p075_reduce and root

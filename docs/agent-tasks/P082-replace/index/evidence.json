@@ -1,0 +1,118 @@
+{
+  "reviewer": "Codex p074_filter",
+  "base": "6d038ed067160cbc2681265f05d930327b881d32",
+  "redASTResolvers": "0cbf9dcaf9ce7d81a4c18881262fcef367d37b5d9ec245220e8537070f2bf6ab",
+  "greenOverlays": {
+    "src/ASTResolvers.ts": "739f978aaeff6f46fa8cab9ad4ddf609d1d0d3b55858fce1cc868f6edb09d91c",
+    "test/string-indexed-read.spec.ts": "1d980f5d991f38ba59ec1f2c8d38dd47de239da179314e24b6eec005f4eac1a9"
+  },
+  "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "installedTestFiles": 36091,
+  "harness": {
+    "node_modules/test262/harness/sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5",
+    "node_modules/test262/harness/assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46"
+  },
+  "node": {
+    "node": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "candidateFiles": 18,
+  "candidateVariants": 36,
+  "results": {
+    "red": {
+      "files": 5,
+      "passingVariants": 10,
+      "passing": [
+        "built-ins/String/15.5.5.5.2-3-6.js",
+        "built-ins/String/15.5.5.5.2-3-7.js",
+        "built-ins/String/15.5.5.5.2-7-2.js",
+        "built-ins/String/15.5.5.5.2-7-4.js",
+        "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T4.js"
+      ]
+    },
+    "green": {
+      "files": 8,
+      "passingVariants": 16,
+      "passing": [
+        "built-ins/String/15.5.5.5.2-3-6.js",
+        "built-ins/String/15.5.5.5.2-3-7.js",
+        "built-ins/String/15.5.5.5.2-7-2.js",
+        "built-ins/String/15.5.5.5.2-7-4.js",
+        "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T4.js",
+        "language/line-terminators/7.3-15.js",
+        "language/line-terminators/7.3-5.js",
+        "language/line-terminators/7.3-6.js"
+      ]
+    },
+    "native": {
+      "files": 18,
+      "passingVariants": 36,
+      "passing": [
+        "built-ins/String/15.5.5.5.2-3-6.js",
+        "built-ins/String/15.5.5.5.2-3-7.js",
+        "built-ins/String/15.5.5.5.2-3-8.js",
+        "built-ins/String/15.5.5.5.2-7-2.js",
+        "built-ins/String/15.5.5.5.2-7-4.js",
+        "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T4.js",
+        "built-ins/String/prototype/toLocaleLowerCase/S15.5.4.17_A1_T9.js",
+        "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T4.js",
+        "built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T9.js",
+        "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T4.js",
+        "built-ins/String/prototype/toLowerCase/S15.5.4.16_A1_T9.js",
+        "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T4.js",
+        "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T9.js",
+        "language/expressions/class/elements/fields-asi-2.js",
+        "language/line-terminators/7.3-15.js",
+        "language/line-terminators/7.3-5.js",
+        "language/line-terminators/7.3-6.js",
+        "language/statements/class/elements/fields-asi-2.js"
+      ]
+    }
+  },
+  "newlyPassing": [
+    "language/line-terminators/7.3-15.js",
+    "language/line-terminators/7.3-5.js",
+    "language/line-terminators/7.3-6.js"
+  ],
+  "activation": [
+    "built-ins/String/15.5.5.5.2-3-6.js",
+    "built-ins/String/15.5.5.5.2-3-7.js",
+    "built-ins/String/15.5.5.5.2-7-2.js",
+    "built-ins/String/15.5.5.5.2-7-4.js",
+    "language/line-terminators/7.3-15.js",
+    "language/line-terminators/7.3-5.js",
+    "language/line-terminators/7.3-6.js"
+  ],
+  "commands": [
+    "node /tmp/prophet-p082/index/discover.js > /tmp/prophet-p082/index/discovery.json",
+    "node /tmp/prophet-p082/index/expanded.js > /tmp/prophet-p082/index/expanded.json",
+    "cd /tmp/prophet-p082/index/wt && REVIEW_STAGE=red node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/idx-discovery.spec.ts",
+    "cd /tmp/prophet-p082/index/green-wt && REVIEW_STAGE=green node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/idx-discovery.spec.ts test/string-indexed-read.spec.ts",
+    "node /tmp/prophet-p082/index/native.js > /tmp/prophet-p082/index/native.json",
+    "python3 /tmp/prophet-p082/index/verify.py"
+  ],
+  "scope": "Discovery heuristic only. Scanned all locked JS files, parsing those containing [ with Babel parser and matching direct literals/String() or simple prior binding. Expanded pass parsed 27071 and had 2006 parse failures. Four iterator-only files excluded. Does not claim all possible dynamic string indexes. Whole files unchanged, all candidate variants exercised under pinned Node vm.Script with fresh context, sta.js and assert.js. Red is archive of clean base with installed dependencies. Green overlays the two files listed on that clean archive.",
+  "artifacts": {
+    "red.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "discover.js": "d2a1473ec28a41c1f0ebcc03ebab81a9f13ad2cc1d6691cfd2c8fdc2365bfccb",
+    "red.json": "2192b6396f51a1be628625ff0fe9829c3cf43a04a6476e8eb186216ab47e0a5d",
+    "native.js": "052df829b42fabe6d2c1ece98451c00ef013b428ff4714a5aaf542fc284082fa",
+    "red.log": "59b455ad504f2d69350b0a5fe04eb107d3aa9c0ac30a7ee53776f88dcfed5e17",
+    "green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "expanded.json": "d74b3bb23fb83c1c65f0770d07b5ff60f4699684d23fb4272f98dbb6500f49c5",
+    "survey.txt": "8349ca859e6efbb46ecfdd094e0a802eca12a2781d3cd9942b964f335ee32324",
+    "native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "green.sha": "febaafc39720d9d75a2fcdd85105620190aed24edae480add0bbf39877708b65",
+    "source.tar": "c033f674a256d483cab719b46e36dd1f9ef402ea023a6312275e5710dc3406b9",
+    "green.log": "84ee683d544b513ae684d2a8175a12601a0a5e73ce924d2ed543bb806e52cef6",
+    "discovery.json": "1e9ce897fb4dd4bb99a1abcc635c06e34a2891c34182935be6a04f29ad3d84b2",
+    "green.json": "b012bf1624f6ddb9a9894b06125d03b7abce3f36212368ab53f2decb49cb9097",
+    "native.json": "216b4ce4a5d92c71be2bd4c003f079c8c96d7f766003af90d77abf498c0076c3",
+    "files.json": "f2f0f76f42de31f9024cdfbb5a7e1d6d75f7cb22ebd6084be788e4d774ae6eaf",
+    "expanded.js": "201838084fb058653e978baa744a33d38d89daeb25795fb21ae62188a9bfce78",
+    "verify.py": "a40f030ebbd6d83f8f46909a6e4b6950b3858b702ae2a742b796c924fb41673c",
+    "activate.txt": "a91c5e7b826ee6a3378a54c38bbd8943d749372f8fdc0d3e29d80d2be91c3376"
+  }
+}

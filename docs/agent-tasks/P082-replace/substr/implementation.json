@@ -1,0 +1,85 @@
+{
+  "task": "P082 Annex B substr on primitive receivers",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p082-replace/prophet",
+  "base": "6d038ed067160cbc2681265f05d930327b881d32",
+  "worker": "Codex p075_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/string/substr.ts": "c97544ec653e524cdd5346aa3e26092f46320c7d37fb3a1141731585d72d3a10",
+    "test/string-substr.spec.ts": "5cc0a7c3bc341668bda5b9a518e3de2415bd562710239450f41ee7f21fa5b27c",
+    "test/test262.spec.ts": "ead1a8de08d80dfcae7c39ccf235a712e227a7af7b0f5b3e832d8fc79e4066c3"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-substr.spec.ts test/string-substr-survey.spec.ts",
+      "exit": 1,
+      "logSHA256": "3c037bc65b852c3d15f1e252c82e64ae30c72fdb6b433625ac1d6427ca1943bc",
+      "log": "/tmp/prophet-p082/substr/red.log"
+    },
+    "first": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-substr.spec.ts test/string-substr-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "8fa55812cb210d5151226885b00ae71582481e1f3431ce40877d9cdaeb3d07e9",
+      "log": "/tmp/prophet-p082/substr/first.log"
+    },
+    "first-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p082/substr/first-types.log"
+    },
+    "extra": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-substr.spec.ts test/string-substr-survey.spec.ts",
+      "exit": 0,
+      "logSHA256": "dd3c246a0c9f4d927d86e53940c3a1703d025e1c1e65f83def4fc0b577503691",
+      "log": "/tmp/prophet-p082/substr/extra.log"
+    },
+    "check-types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/tmp/prophet-p082/substr/check-types.log"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/string-substr.spec.ts test/string-substring.spec.ts test/string-split.spec.ts test/string-replace.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "7786abe60d26c2b1739eb4c00aed853ac27df97397ada1aa5a2f3ba6bc1a06fc",
+      "log": "/tmp/prophet-p082/substr/target.log"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "SHA512 matched yarn.lock. SHA256 matched raw archive and installed source for all 13 files. 6 newly active files and 12 variants.",
+    "surveySHA256": "ec1baacff7b915b0656f0a56c65538735cddc371190c9b69b00c763043e32b84",
+    "red": {
+      "files": 13,
+      "variants": 23,
+      "passingFiles": 0,
+      "passingVariants": 0,
+      "completeVariants": 0,
+      "sha256": "2b01ca671a8d0f785a39bfa032c66910f35374405f5db2787606a1a14510f9c7"
+    },
+    "final": {
+      "files": 13,
+      "variants": 23,
+      "passingFiles": 6,
+      "passingVariants": 12,
+      "completeVariants": 12,
+      "sha256": "8d33595be90800e38f4523b10ac5d73b66b963ab1484054401afc8d19d2452fe"
+    }
+  },
+  "summary": "11 initial failures. 13 final local checks passed including 5 native program comparisons and 484 native endpoint comparisons. 5 focused suites 46 skipped, 3332 passed, 3378 total. Typecheck and git diff --check passed. Root handles full suite.",
+  "scope": "Annex B String.prototype.substr behavior on primitive strings at legacy receiver method entry. Start and length use shared classified numeric conversions, with omission distinguished before numeric conversion. Conditional choices, throws, unknown results, and legacy flat segmented inputs covered.",
+  "guards": [
+    "65536 known UTF-16 units aggregate and 4096 segments after numeric conversions. Limits do not bound interpreted conversions or Number parsing.",
+    "Known segments support exact offsets and known edge ranges. Open positions and overlapping open segments, nested chunks, unknown text, custom Symbol.toPrimitive and unclassified conversions stop explicitly.",
+    "String.prototype.substr borrowing and metadata remain deferred. Seven files inactive including propertyHelper metadata, Symbol creation and borrowed calls."
+  ],
+  "notes": "Initial development in shared worktree concurrent with root string index and debug changes. check-types and target ran in a detached copy of 6d038ed plus three assigned files, checked before and after. No commit by worker."
+}

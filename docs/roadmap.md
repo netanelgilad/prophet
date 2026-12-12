@@ -1019,3 +1019,9 @@ Compare an enabled namespace under the same process model next.
 [debug](debug-target.md#a-namespace-choice) now exposes activation and the
 corresponding environment transition in one run. Next validate inclusion
 and exclusion expressions with the same setup.
+
+### P082 wildcard exclusions
+
+[Namespace matching](debug-target.md#excluding-a-namespace) distinguishes
+the effect argument from the sequence of operations. Compare real package
+releases under the same declared namespace alternatives.
