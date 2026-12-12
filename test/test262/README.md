@@ -517,3 +517,8 @@ retains results for all 37 direct compound files containing += and six addition
 files. Two passing files were already active. The [manifest](../../docs/agent-tasks/P059-addition-assignment/test262-inventory.json)
 now covers 607 files and 1,201 variants, including 45 parse files with 87 variants.
 The eval shadowing exception to pinned Node parity is [documented](../../docs/wiki/addition-assignment.md).
+
+P060 activates S11.9.1_A6.1 and S11.9.1_A6.2_T1 under equals and their S11.9.2
+counterparts under does-not-equals. Both A6.2_T2 files still reach the missing
+Number.NaN property in strict and sloppy mode. [Inventory](../../docs/agent-tasks/P060-symbolic-routes/test262-inventory.json)
+covers 611 files, 1,209 variants and the unchanged 46 historical skips.

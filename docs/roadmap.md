@@ -886,3 +886,11 @@ the status, stream path, headers and body depend on the route. Also include
 an independent open-string mode and preserve any stopped paths and prior
 effects without inventing completed responses. Continue generic runtime work
 with policy and package approval deferred.
+
+### P060 URL alternatives and unfinished histories
+
+The [single GET](sirv-target.md#p060-one-symbolic-get) now preserves outcomes
+through both a normal join and a partial result. Open strings reach indexOf.
+Next extend the declared environment to partial process.env reads through the
+CLI and compare a real dependency under two modes sharing one flag. A variable
+omitted from the declaration must never acquire the analyst's machine value.

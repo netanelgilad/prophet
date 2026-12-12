@@ -1,4 +1,4 @@
-# Next work after P059
+# Next work after P060
 
 ## Current checkpoint
 
@@ -77,12 +77,12 @@ constructibility. The CLI now consumes the same partial Math model with independ
 heap isolation. Concrete rounding and finite choices work; open symbolic rounding
 remains a typed stop after effects. Number.EPSILON and broader metadata remain gaps.
 
-P058 and P059 complete both original HTML custom-ignore requests and conditional
-pattern setup. Next exercise a single symbolic GET on the same server. Compare
-the finite /PRIVATE and /public alternatives to pinned Node and repeat with an
-independent open input mode. Inspect per-path stream effects, response completion
-and unfinished alternatives. The open input may overlap either concrete URL.
-Keep the [addition boundaries](wiki/addition-assignment.md) visible.
+P060 preserves both [sirv responses and open input paths](sirv-target.md#p060-one-symbolic-get).
+Next make process.env reads available to real CLI programs from explicit
+environment declarations. Use unchanged tiny-invariant and one symbolic flag
+to check development and production behavior against pinned Node. Distinguish
+absence, undeclared values and empty strings. Keep arbitrary URL search and
+other unresolved paths visible.
 RegExp matching beyond existing flagless/ASCII-i Boolean behavior, grammar guard
 exclusions, source/flag getters and public metadata remain separate gaps.
 The independent reasoning track remains symbolic sequence length changes and

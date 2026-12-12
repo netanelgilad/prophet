@@ -2531,3 +2531,22 @@ transport failures remain open. No new host capabilities or scheduler defaults.
 The [inventory](agent-tasks/P059-addition-assignment/test262-inventory.json)
 preserves all 46 historical skips. Candidate failures, including metadata,
 are retained separately. No backlog ID closes.
+
+## P060 reconciliation — conditional URL delivery
+
+LANG-003/LANG-009 and SYM-001/SYM-004 retain unknown operand kinds and general
+mixed loose coercion. In c638860 both abstract equality operators isolate these
+typed stops after operand evaluation. Node has no browser HTMLDDA objects.
+Identity-preserving dispatch selects URL knowledge before calling listeners.
+This can increase work even for ignored inputs. No total branch bound follows.
+
+HTTP-004/HTTP-003/TARGET-002 retain a parsed event, successful listening,
+explicit read stream delivery and successful flush. The two normal routes
+and two unfinished paths are [documented](sirv-target.md#p060-one-symbolic-get).
+STRING-001 retains open indexOf, with distinct pre-cache and post-cache
+effects. General URL parsing, arbitrary path constraints and stream failure
+replay remain open. No scheduler horizon or public graph schema changed.
+
+TEST-001/TEST-004 retain the [46 historical files](agent-tasks/P060-symbolic-routes/test262-inventory.json).
+Four complete equality files are active. Two additional A6.2_T2 candidates
+stop on the Number.NaN property in both modes. No backlog ID closes.

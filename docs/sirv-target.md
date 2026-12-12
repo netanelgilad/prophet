@@ -203,3 +203,25 @@ with the HTML charset and content length. The test also inspects the cached file
 setup and malformed SyntaxError under their respective conditions. The two URL
 checks use separate deliveries with explicit successful I/O. Combining them
 and retaining an unfinished open URL branch is the next experiment.
+
+## P060 one symbolic GET
+
+The [single-delivery specs](../test/sirv-custom-ignore.spec.ts) use one server,
+one parsed GET, the same cached HTML fixture and pinned native controls. A
+finite URL choice joins normally. Projecting under the input flag recovers
+the two histories. Adding a separate open-string input mode produces these
+outcomes, including two unfinished leaves.
+
+| Input mode | Parsed URL cache | Response and file effects |
+| --- | --- | --- |
+| /PRIVATE | /PRIVATE | 404, no file stream |
+| /public | /public | 200, reads /app/site/index.html and sends the fallback body |
+| Open, length greater than one | Unset | Stops at the fragment search in @polka/url |
+| Open, length zero or one | Original pathname | Stops at the percent search in sirv |
+
+Open mode includes both known strings. Neither open path opens a stream or
+finishes a response. The supported paths compare status, body, content type,
+length and stream/write/end/finish ordering with a pinned Node Writable adapter.
+These checks assume a parsed event, successful listening, explicit stream
+delivery and successful flush. They do not establish arbitrary URL behavior
+or model native HTTP framing.

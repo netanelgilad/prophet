@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P060 symbolic URL dispatch
+
+[Task](P060-symbolic-routes/task.md) and [review](P060-symbolic-routes/review.md).
+Codex p060_routes and p060_review supplied seven reviewed files, frozen at
+c638860. One dispatch retains known and unfinished routes. Local gates are
+recorded in [evidence](P060-symbolic-routes/evidence.json).
+
 ## P059 addition and custom-ignore dispatch
 
 [Task](P059-addition-assignment/task.md) and [review](P059-addition-assignment/review.md).
