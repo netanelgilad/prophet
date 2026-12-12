@@ -88,3 +88,11 @@ test("admitted long tokens agree with Node across binary64 precision and range b
   expect(elements.map((node: any) => node.raw)).toEqual(tokens);
   expect(elements.map((node: any) => String(node.value))).toEqual(expected);
 });
+
+test("a legacy octal followed by member access cannot be consumed as one decimal literal",()=>{
+  for(const token of ["077._1","077.e1","077.e+1","077.E-1"]) {
+    const expected=token.includes("+") || token.includes("-") ? "NaN" : "undefined";
+    expect(native("process.stdout.write(String("+token+"));")).toBe(expected);
+    expect(()=>parseECMACompliant(token)).toThrow(/ambiguous legacy octal member/);
+  }
+});

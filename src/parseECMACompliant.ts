@@ -275,6 +275,12 @@ function collectBoundNames(pattern: any, names: { add(name: string): void }): vo
 // Convert the original Number token once. Number(string) handles decimals
 // and explicit bases, but not separators or Annex B implicit octal.
 function numericLiteralValue(raw: string): number {
+  // In sloppy code the dot after a legacy octal starts member access.
+  // Cherow can swallow the identifier and even a following +/- operand
+  // into this single token. Never report that loss as guest SyntaxError.
+  if (/^0[0-7]+\.[_eE]/.test(raw)) {
+    throw new UnsupportedAnalysisError("Parser analysis stopped at ambiguous legacy octal member access");
+  }
   if (raw.includes("_")) {
     // Cherow admits misplaced decimal separators. Stripping these blindly
     // would turn invalid source into a valid token, including after a zero.
