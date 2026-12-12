@@ -480,7 +480,8 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     return assignJoinedArray(object as ArrayValue, name, assigned, context);
   }
   const unmodeledWrites = (object as WithProperties).unmodeledPropertyWrites;
-  if (unmodeledWrites && unmodeledWrites.includes(name)) {
+  if ((object as WithProperties).ownPropertyModel === "readonly-host-data" ||
+      (unmodeledWrites && unmodeledWrites.includes(name))) {
     throw unsupportedPropertyError(object, `Unmodeled host property write '${name}'`);
   }
   const access = (object as WithProperties).propertyAccess;

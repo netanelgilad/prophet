@@ -14,6 +14,7 @@ export type ProcessModelOptions = {
   launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
   platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
+  envComplete?: boolean;
   env?: ReadonlyMap<string, ProcessVariable>;
   warnings?: ReturnType<typeof createWarningModel>;
 };
@@ -78,6 +79,7 @@ export function createProcessModel(options: ProcessModelOptions) {
   // Conditional bindings require this heap in the initial execution context.
   // Absent alternatives consult the normal prototype chain, like joined writes.
   let initialHeap: Heap | undefined;
+  if (options.envComplete && !options.env) throw new Error("Complete process environment needs explicit variables");
   if (options.env !== undefined) {
     const presence: Record<string, TESBoolean> = Object.create(null);
     const properties: Record<string, TESString> = Object.create(null);
@@ -93,7 +95,8 @@ export function createProcessModel(options: ProcessModelOptions) {
         properties[key] = value.text;
       } else properties[key] = value;
     }
-    const env = Object.assign(ESObject(properties, "unmodeled"), {
+    const env = options.envComplete ? ESObject(properties, "readonly-host-data") :
+      Object.assign(ESObject(properties, "unmodeled"), {
       unknownProperties: "Undeclared process.env variable",
       modeledInheritedProperties: absent,
       unmodeledOwnPropertyInspection: "Partial process.env descriptors",

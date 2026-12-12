@@ -45,6 +45,7 @@ export type Environment = {
   execPath?: string;
   platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
+  envComplete?: boolean;
   processEnv?: ReadonlyMap<string, ProcessVariable>;
   requestInput?: () => IncomingRequestInput;
 };
@@ -318,14 +319,21 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
 
   // A partial set of declared POSIX reads. Null declares absence, whereas
   // an omitted name carries no information about the target environment.
+  let envComplete = false;
   let envExpressions: Map<string, Expr | null> | undefined;
   let platform: Environment["platform"];
   let execPath: string | undefined;
   const pipes: Array<"stdout" | "stderr"> = [];
   if (root.process !== undefined) {
     if (!isRecord(root.process) || !ownKeys(root.process).length ||
-        ownKeys(root.process).some(key => !["env", "platform", "execPath", "stdout", "stderr"].includes(key))) {
+        ownKeys(root.process).some(key => !["env", "envComplete", "platform", "execPath", "stdout", "stderr"].includes(key))) {
       fail("process requires env, platform, execPath or a standard output declaration");
+    }
+    if (root.process.envComplete !== undefined) {
+      if (typeof root.process.envComplete !== "boolean" || root.process.env === undefined) {
+        fail("process.envComplete requires a Boolean and an explicit env declaration");
+      }
+      envComplete = root.process.envComplete;
     }
     for (const stream of ["stdout", "stderr"] as Array<"stdout" | "stderr">) {
       if (root.process[stream] === undefined) continue;
@@ -619,5 +627,5 @@ export function parseEnvironment(options: { path: string; cwd: string }): Enviro
     const item = expr && binding(expr);
     processEnv.set(name, item && item.present.value === true ? item.text : item);
   }
-  return { ...result, processEnv };
+  return { ...result, processEnv, envComplete };
 }

@@ -1,3 +1,5 @@
+import { Array as ESArray } from "../array/Array";
+import { withKeyObservation } from "../effects";
 import { resolveBoolean } from "../symbolic";
 import { ExecutionBudgetError, unsupportedPropertyError } from "../execution-context/analysis-failure";
 import { Any, WithProperties, Undefined, isUndefined, isESNull, isESNumber, isESBoolean, isESString } from "../types";
@@ -37,8 +39,33 @@ function withOwnDataKeys(source: Any, context: TExecutionContext,
       return continuation(boxed, Object.keys(properties), branch);
     }
     const object = value as WithProperties;
+    if (object.ownPropertyModel === "readonly-host-data") {
+      return withKeyObservation(object, branch, (started, finish) => {
+        let splits = 128;
+        return withKeyOrder(getPropertyKeys(object, started), started, (keys, initial) => {
+          const collect = (start: number, selected: string[], current: TExecutionContext, depth: number): BranchResult => {
+            for (let i = start; i < keys.length; i++) {
+              const key = keys[i], present = ownPropertyPresence(object, key, current);
+              const known = resolveBoolean(present, current.value.knowledge);
+              if (known) selected.push(key);
+              else if (known === undefined) {
+                if (depth >= 16 || --splits < 0) throw new ExecutionBudgetError("Host key enumeration exceeds conditional key budget");
+                return evaluateBranches(present, current,
+                  yes => collect(i + 1, selected.concat(key), yes, depth + 1),
+                  no => collect(i + 1, selected.slice(), no, depth + 1));
+              }
+            }
+            const snapshot = ESArray(selected.map(key => ESString(key)));
+            return continuation(object, selected, finish(snapshot, current));
+          };
+          return collect(0, [], initial, 0);
+        });
+      });
+    }
     if (object.unknownProperties || object.unmodeledOwnPropertyInspection || object.ownPropertyModel !== "enumerable-data") {
-      throw unsupportedPropertyError(object, "Own property enumeration is not yet supported for unmodeled descriptors or keys");
+      return withKeyObservation(object, branch, () => {
+        throw unsupportedPropertyError(object, "Own property enumeration is not yet supported for unmodeled descriptors or keys");
+      });
     }
     if (object.unmodeledPropertyReads && object.unmodeledPropertyReads.length) {
       throw unsupportedPropertyError(object, "Own property enumeration cannot assume unmodeled properties are absent");

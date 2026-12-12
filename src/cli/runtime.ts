@@ -83,6 +83,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   }
   const processModel = createProcessModel({
     cwd: cwdValue.value, warnings, env: environment && environment.processEnv,
+    envComplete: environment && environment.envComplete,
     platform: environment && environment.platform,
     pipes: environment && environment.pipes,
     launch: { entryPath, args: input.args, execPath: environment && environment.execPath }

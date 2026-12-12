@@ -43,8 +43,19 @@ export function withPropertyObservation(target: Any, kind: "get" | "has", key: s
     (_call, started) => lookup(started));
 }
 
-function traceOperation(operation: string, target: Any, receiver: Any, args: Any[],
-  context: TExecutionContext, model: HostModel): BranchResult {
+// Enumeration can branch before its consumers run. Record the actual
+// selected key list at each return, keeping a single shared attempt.
+export function withKeyObservation(target: Any, context: TExecutionContext,
+  enumerate: (started: TExecutionContext, finish: (keys: Any, after: TExecutionContext) => TExecutionContext) => BranchResult
+): BranchResult {
+  const namespace = observed.get(target);
+  if (namespace === undefined) return enumerate(context, (_keys, after) => after);
+  const { started, snapshot } = startOperation(namespace + ".keys", target, target, [], context);
+  return withAnalysisFailureContext(started, () => enumerate(started, (keys, after) =>
+    appendEffect({ ...snapshot(after), kind: "return", value: keys }, after)));
+}
+
+function startOperation(operation: string, target: Any, receiver: Any, args: Any[], context: TExecutionContext) {
   const call: HostCall = Object.freeze({ id: {}, operation, target, receiver,
     args: Object.freeze(args.slice()),
     origin: Object.freeze({ sourceFile: context.value.sourceFile, activation: context.value.activation,
@@ -52,6 +63,12 @@ function traceOperation(operation: string, target: Any, receiver: Any, args: Any
   const snapshot = (current: TExecutionContext) => ({ call,
     heap: current.value.heap, knowledge: current.value.knowledge || [] });
   const started = appendEffect({ ...snapshot(context), kind: "call" }, context);
+  return {call, snapshot, started};
+}
+
+function traceOperation(operation: string, target: Any, receiver: Any, args: Any[],
+  context: TExecutionContext, model: HostModel): BranchResult {
+  const {call, snapshot, started} = startOperation(operation, target, receiver, args, context);
   return withAnalysisFailureContext(started, () => mapCompletions(model(call, started), (completion, after) => {
     if (isReturnValue(completion)) throw new Error("Host models must return a value, not a ReturnValue completion");
     return [completion, appendEffect({ ...snapshot(after),
