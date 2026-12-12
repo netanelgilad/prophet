@@ -35,3 +35,10 @@ Node. This experiment models the network path only inside Prophet. It does
 not scan a lockfile, prove absence of other effects, run lifecycle scripts
 or classify an incident. The fixtures intentionally isolate one transitive
 change while keeping the real helper implementations unchanged.
+
+## Environment origins
+
+The environment trace identifies the TRAVIS read inside ci-info and the
+STATUS_HOST read in the updated adapter only on the enabled branch.
+The latter precedes the connection attempt. The trace retains the source
+of each operation even after a callback or importer returns.

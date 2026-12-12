@@ -1,4 +1,4 @@
-# Next work after P071
+# Next work after P072
 
 ## Current checkpoint
 
@@ -6,7 +6,8 @@
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
 skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. [Generic CI detection](ci-info-target.md) now completes through hidden
 exports. The [transitive update](transitive-update.md) now connects vendor detection to a
-conditional network attempt. Next retain host property observations with source identity.
+conditional network attempt. Environment observations now preserve source identity. Next model conditional
+absence and compare two actual releases on identical inputs.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.

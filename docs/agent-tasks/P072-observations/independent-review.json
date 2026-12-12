@@ -1,0 +1,83 @@
+{
+  "base": "9d809a3f09ee2ddca9fc3b104cdae897eaeb44e3",
+  "verified": "7cf73290878cf44c857c2eb8d6bce8681a4acf0b",
+  "reviewer": "Codex p072_review",
+  "binary": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "node": "v24.21.0",
+  "before": {
+    "src/ASTResolvers.ts": "2c9476306e758689114d8367f73fb9783c3ad5dc549708571f7f3571b3f9711d",
+    "src/effects/index.ts": "e2cfcf47d14170e2e218f745aaefe1ffd681945160a22a554644dd0205b48c70",
+    "src/node/process.ts": "2387ecd9c27bbdf23726e50df1c065c1f71c2ac6728d035f7afaede87b9988fd",
+    "src/operators/hasProperty.ts": "cb9d51bb6b016f7d0991c559e5733036a31bd3d54a8946c1717c86e6b8bd44ed",
+    "test/ci-info.spec.ts": "61da3e39dcbd62cb0d2ae950fafd550fe850eea43b383fbf9562b5174f559874",
+    "test/cli-environment.spec.ts": "390ea1dbd6ac4c6b7153841141f4aee68a53ec34208bc980a81b74d2f92ee060",
+    "test/node-notifier-startup.spec.ts": "04d07b979236a48bee3967f47672e770c9773b96dd6c11dc61b0b227772171ab"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "2c9476306e758689114d8367f73fb9783c3ad5dc549708571f7f3571b3f9711d",
+    "src/effects/index.ts": "e2cfcf47d14170e2e218f745aaefe1ffd681945160a22a554644dd0205b48c70",
+    "src/node/process.ts": "2387ecd9c27bbdf23726e50df1c065c1f71c2ac6728d035f7afaede87b9988fd",
+    "src/operators/hasProperty.ts": "cb9d51bb6b016f7d0991c559e5733036a31bd3d54a8946c1717c86e6b8bd44ed",
+    "test/ci-info.spec.ts": "61da3e39dcbd62cb0d2ae950fafd550fe850eea43b383fbf9562b5174f559874",
+    "test/cli-environment.spec.ts": "390ea1dbd6ac4c6b7153841141f4aee68a53ec34208bc980a81b74d2f92ee060",
+    "test/node-notifier-startup.spec.ts": "04d07b979236a48bee3967f47672e770c9773b96dd6c11dc61b0b227772171ab"
+  },
+  "archiveMatches": {
+    "node_modules/is-ci/index.js": "e1bf087a1d609af29278aa41f50093967bfd311163558d9c096743df50508e42",
+    "node_modules/is-ci/package.json": "79335a989058a0e2061a792f816eb3b6f77bdb3c75e704ef0d31d2f885cb7b9a",
+    "node_modules/ci-info/index.js": "cba465042558c6b144cc4b3c2f9c6466933f6b8f8ad7ecd25ecfc50ae85e2bcf",
+    "node_modules/ci-info/vendors.json": "4fe4d20c7baad870e5e6dff8b4d36c64fcb84e5b10e3109b4561b42bbc9f71c7",
+    "node_modules/ci-info/package.json": "82e9dfa8d4a1864b0adee0e55d189e18c2165b09cedf3d5de6a7dc0b70b55368",
+    "node_modules/node-notifier/lib/checkGrowl.js": "6d8fdba983f2589ac744b68437918c63e679a962c4e06007b4f81cb089fdb103",
+    "node_modules/node-notifier/package.json": "6e14169f6c3301bcb7746ed4816760dccbdf8362616f06b68c3e0f740dd9c5c9",
+    "node_modules/supports-color/index.js": "f728f91c13cacdfc5f9dcca947984cdb737a18a038669bafe0ddf9d841350500",
+    "node_modules/supports-color/package.json": "0347323c61e34da5ef2463801bf4963b2f6939018154b3068ce0bb684bcb5e70",
+    "node_modules/has-flag/index.js": "dc0f89bdb136779f9ec062e0a2963a3ec89f45731eec9e8028907ae9f9e9034d",
+    "node_modules/has-flag/package.json": "5f786f6d16a53e7171fda89adc83bbd9c07fc17fb9de7ea78431283972593984"
+  },
+  "runs": [
+    {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p072-observations/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/ci-info.spec.ts test/cli-environment.spec.ts test/cli-process-env-review.spec.ts test/host-effects.spec.ts test/in-operator.spec.ts test/in-operator-review.spec.ts test/node-notifier-startup.spec.ts test/node-process-environment.spec.ts test/array-some.spec.ts test/node-opaque-builtins.spec.ts",
+      "exitCode": 0,
+      "sha256": "4b294df77a7fa657cbdc5905b6badd09a485b0275aea1c15f9124bdd010d8b01",
+      "results": [
+        "Test Suites: 10 passed, 10 total",
+        "Tests:       168 passed, 168 total",
+        "Time:        60.127s"
+      ]
+    },
+    {
+      "cwd": "/Users/netanelgilad/.codex/worktrees/p072-observations/prophet",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exitCode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": []
+    },
+    {
+      "cwd": "/tmp/prophet-p072/review-wt",
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p072-review.spec.ts",
+      "exitCode": 0,
+      "sha256": "6d1241195a6649287882143f4aaa8a780df9ab1d9aa369a2c613356194fdab5b",
+      "results": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       11 passed, 11 total",
+        "Time:        4.198s"
+      ]
+    }
+  ],
+  "probeSha256": "f800894ff03d42fd9c067fb754e8fd263438bc6c00fb79267f1594ded76ac46a",
+  "diffCheck": "git diff --check 9d809a3 7cf7329 passed",
+  "findings": [
+    "No blocking findings for observed named get and in checks.",
+    "Seven independent pinned Node comparisons using a synthetic Proxy for read-order observation agree on destructuring, dynamic keys, conditional receivers, repeated reads, key conversion, inherited lookup and short circuiting.",
+    "Verified symbolic key shared prefix and order, module cache single observation, and retention of known read before an open key stop.",
+    "A 256-iteration read loop retained 512 events, with effects-only graph at 10157 nodes and 8772429 JSON characters. Retained heap snapshots can dominate graph size."
+  ],
+  "limitations": [
+    "Registration is VM object identity via WeakMap, not executable from inspection graph.",
+    "An opened computed key stops before concrete name dispatch, no fabricated attempt for that key.",
+    "Explicit observer covers member reads and in across ordinary VM access paths. No universal logging for reflection, writes, host internals or enumeration.",
+    "The native observation proxy measures synthetic data access, not ambient process.env."
+  ]
+}

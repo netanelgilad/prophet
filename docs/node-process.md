@@ -89,7 +89,13 @@ An empty env object allows access to its identity but supplies no names.
 Undeclared reads, enumeration, writes and replacement stop the affected path.
 The current slice does not model mutation, startup interpretation of environment
 flags, Windows key folding, or OS updates. Reads use the ordinary property model.
-They do not add a separate host event for every read.
+The host records `process.env.get` for concrete member reads and
+`process.env.has` for presence checks through `in`. The receiver and target
+are the environment object. The first argument is the key. A paired return
+carries the actual result including undefined or false for known absence.
+An undeclared lookup records its attempt before stopping. Aliases share the
+registration. An unresolved key can stop before dispatch. Registration is
+internal to live VM identities. Inspection of the graph cannot resume it.
 
 [CLI scenarios](../test/cli-environment.spec.ts) compare unchanged tiny-invariant
 with pinned Node. [Additional controls](../test/cli-process-env-review.spec.ts)

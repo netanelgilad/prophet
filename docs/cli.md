@@ -445,3 +445,10 @@ Optional `process.platform` accepts `"linux"` or `"darwin"` and is visible
 through the global and imported process object. Omission leaves it unknown.
 Changing this string does not emulate the target kernel or filesystem.
 Writes stop. See [CI markers](supports-color-target.md#ci-markers).
+
+### Environment access history
+
+See [declared reads](node-process.md#declared-processenv-reads) for the
+`process.env.get` and `process.env.has` operations. These record key names
+and returned values in the graph. Use synthetic values. Graphs can grow
+quickly because operation snapshots retain their heap histories.

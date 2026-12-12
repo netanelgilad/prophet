@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P072 environment observations
+
+[Task](P072-observations/task.md), [review](P072-observations/review.md)
+and [validation](P072-observations/evidence.json). Root implemented the
+trace and package checks. Codex p072_review independently verified them.
+
 ## P071 switch and conditional transitive effects
 
 [Task](P071-switch/task.md), [review](P071-switch/review.md) and

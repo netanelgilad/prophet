@@ -17,6 +17,8 @@ not add fields to Prophet's runtime output.
 
 - [Switch selection and conditional effects](switch.md)
 
+- [Attributing environment observations](observations.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

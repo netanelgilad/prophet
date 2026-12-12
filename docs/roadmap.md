@@ -960,3 +960,9 @@ and trace conditional effects through an additional dependency.
 change. Shared JavaScript and host behavior explain the conditions and
 origin of the new operation. Unknown DNS and immediate failure remain
 visible. Next attribute environment accesses to their actual source.
+
+### P072 observable environment access
+
+The [update graph](transitive-update.md#environment-origins) preserves the
+distinct locations of configuration reads and network activity. Continue
+with conditional absence in the same declared input tree.

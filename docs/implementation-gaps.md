@@ -2721,3 +2721,16 @@ SECURITY-001/002 and REPORT-001 remain open. The [synthetic adapter](transitive-
 runs one caller at zero external arrivals. It establishes neither package
 inventory nor lifecycle coverage. Existing DNS, TCP submission failure,
 pending completion and output delivery limitations remain.
+
+## P072 reconciliation — observable host property reads
+
+PROCESS-001/HOST-002/REPORT-001 cover member reads and presence on a
+registered live environment identity. Computed open names may stop before
+dispatch. Enumeration, own descriptor inspection, mutation, implicit host
+access and graph resumption remain outside this increment. The registered
+identity uses a private WeakMap. No generic security classification follows.
+The [review](agent-tasks/P072-observations/independent-review.json) observed
+512 events and 8,772,429 JSON characters for the effects alone on a
+256-read loop. Heap snapshots can dominate graph size. TEST-001 retains
+[all historical skips](agent-tasks/P072-observations/test262-inventory.json).
+No new Node API or language conformance claim. No gap closes.

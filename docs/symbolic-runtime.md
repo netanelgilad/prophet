@@ -356,3 +356,13 @@ heap, preserving holes, aliases, value identity and branch conditions. Unknown
 current layouts and unsupported descriptors/receivers stop explicitly; no
 unknown suffix is silently replaced. Array.prototype mutation remains guarded
 until host models also preserve observable intrinsic dependencies.
+
+### Observable host property operations
+
+The host trace can represent property operations on a registered object.
+For the current environment reads the target and receiver reference that
+object, and the single argument identifies the key. Operation names are
+host-defined. Calls, paired returns and unfinished attempts have the same
+ordering, snapshots and origins as other host operations. No guest callable
+is synthesized. Ordinary objects do not acquire observation behavior from
+the spelling of a key. See [the process model](node-process.md#declared-processenv-reads).
