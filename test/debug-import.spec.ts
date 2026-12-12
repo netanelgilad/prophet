@@ -113,8 +113,8 @@ test("a complete empty environment lets debug filter and reduce its options",()=
   expect(native(source)).toBe("function");
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/String.split non-string/);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:"function"});
   expect(calls[3].call.args[0]).toMatchObject({value:"DEBUG"});
   const last=effectPaths(result.current.value.effects)[0].events.slice(-1)[0];
   expect(last).toMatchObject({kind:"return",value:{value:true}});
@@ -122,4 +122,19 @@ test("a complete empty environment lets debug filter and reduce its options",()=
   expect(calls[1].call.args[0]).toMatchObject({value:"DEBUG_FD"});
   expect(calls[2].call.args[0]).toMatchObject({value:"DEBUG"});
   for (const event of calls) expect(event.call.origin.sourceFile).toBe(join(directory,"node_modules/debug/src/node.js"));
+});
+
+test("unchanged debug checks a namespace after import and keeps the CommonJS cache",()=>{
+  installDebug();
+  const source=`
+    const log=require("debug");
+    module.exports=log===require("debug") && !log.enabled("example") &&
+      log.names.length===0 && log.skips.length===0;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{TERM:"dumb"},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+  const calls=effectPaths(result.current.value.effects)[0].events.filter(e=>e.kind==="call");
+  expect(calls.map(e=>e.call.operation)).toEqual(["process.env.keys","process.env.get","process.env.get","process.env.delete"]);
 });
