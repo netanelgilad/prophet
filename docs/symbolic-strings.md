@@ -384,3 +384,11 @@ Unmatched groups insert undefined, matched empty groups insert the empty
 string, and the limit can stop between groups. The original lastIndex is
 untouched. See [limits](agent-tasks/P087-captures/implementation.json).
 Earlier split deferrals describe historical checkpoints.
+
+## Replacement order
+
+[Replacement controls](../test/string-replace.spec.ts) compare numbered
+substitutions, unmatched groups and callbacks. Matched spans are collected
+before invoking callbacks. Each returned value is converted before the
+next call. An abrupt result stops that branch. Empty global matches step
+one UTF-16 unit in the supported modes. See the [review](agent-tasks/P088-replacers/review.md).

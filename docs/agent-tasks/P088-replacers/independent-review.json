@@ -1,0 +1,135 @@
+{
+  "reviewer": "Codex p075_reduce",
+  "base": "c253dac9fcc32bd95c8029c8d26b3766a6bbc316",
+  "verified": "fe50c040efc99fab0784abc91704c97eb0742825",
+  "head": "fe50c040efc99fab0784abc91704c97eb0742825",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p088-replacers/prophet",
+  "before": {
+    "src/string/replace.ts": "88c0119998b427636a52d89efef6cc3575024c6c1ee3619265649d6eed4fc9e7",
+    "test/debug-import.spec.ts": "20f332e6da0dee81ba5caa8e2ab890ac3d8edb409b9f8940256aa95a20d5f983",
+    "test/string-replace.spec.ts": "758055b0dcc23fe0ee280b2af2f0a877ff46efba6f7de7399b92d0854dece291",
+    "test/test262.spec.ts": "c03c09212d3b40ae1d000e39483da269c3283df3511a3785cdd81598c3335795"
+  },
+  "after": {
+    "src/string/replace.ts": "88c0119998b427636a52d89efef6cc3575024c6c1ee3619265649d6eed4fc9e7",
+    "test/debug-import.spec.ts": "20f332e6da0dee81ba5caa8e2ab890ac3d8edb409b9f8940256aa95a20d5f983",
+    "test/string-replace.spec.ts": "758055b0dcc23fe0ee280b2af2f0a877ff46efba6f7de7399b92d0854dece291",
+    "test/test262.spec.ts": "c03c09212d3b40ae1d000e39483da269c3283df3511a3785cdd81598c3335795"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip": {
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "count": 16
+    },
+    ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip": {
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "count": 4
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "count": 17
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "count": 4
+    },
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "count": 99
+    }
+  },
+  "newActive": [
+    {
+      "file": "built-ins/String/prototype/replace/15.5.4.11-1.js",
+      "sha256": "fc835fc9ddbdd555204c1015eb5bd4c69f9b49447d7d670f049834b21b50fc02",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A12.js",
+      "sha256": "2cd742f234f0880ca803b07ac5c2fced160b1b7d8e49b97750ecf83d7373e336",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+      "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+      "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+      "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+      "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+      "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+      "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+      "variant": "strict",
+      "error": ""
+    }
+  ],
+  "commands": [
+    "git diff --name-only c253dac fe50c04 |xargs shasum -a 256 >$T/review-before",
+    "git diff --check c253dac fe50c04",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p088-review-survey.spec.ts test/string-split.spec.ts test/string-replace.spec.ts test/regexp-*.spec.ts test/debug-import.spec.ts test/test262.spec.ts test/integration-independent-review.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p088-review-extra.spec.ts",
+    "node $T/review-native.js >$T/review-native.json",
+    "git diff --name-only c253dac fe50c04 |xargs shasum -a 256 >$T/review-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p088/review-active.json": "84fdf7114fcb0514e0925d9473e05ad9b8f9788ea960e19093cc1d7fedbcf858",
+    "/tmp/prophet-p088/review-after": "d299effb6b715d010301904a13f597af2590d3611a7e96a76944f52aabc6becb",
+    "/tmp/prophet-p088/review-before": "d299effb6b715d010301904a13f597af2590d3611a7e96a76944f52aabc6becb",
+    "/tmp/prophet-p088/review-candidates.json": "3ae2bda21e2ceeb1d89a4006e00aafee053460315f7f887da16dd35490220b6b",
+    "/tmp/prophet-p088/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p088/review-extra.log": "ecda96f826c92e13eedaeecb44378486303eb34d58140b9164abf0df5345f53d",
+    "/tmp/prophet-p088/review-extra.txt": "edca3f6c60681dddf854fb41beecb1e7d72fbf474f76ecf2ba64d5007398747a",
+    "/tmp/prophet-p088/review-native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p088/review-native.js": "7b0723d1440920a54e7fc6d2bf19885d0ef093fe87d658b39158d904bdc3797e",
+    "/tmp/prophet-p088/review-native.json": "5c4e81f9ca101f69de541915076388efbc007b3501636107837bba62f6fd11e0",
+    "/tmp/prophet-p088/review-report.py": "205cf3c3f6490898657b17abdcbe6cd14ab34a34ef9ba72c7d86be54ebeed322",
+    "/tmp/prophet-p088/review-survey.txt": "f09e7fc4bac0f9bb3b3682ddc7053473eb6cd6466aff4b01476885832e046a4f",
+    "/tmp/prophet-p088/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p088/review-target.log": "47af621b839edcae5b531aa272394a70a94712b2351e84b003a7bb4c754d3da7",
+    "/tmp/prophet-p088/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p088/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "temporarySpecs": "Untracked test/p088-review-{survey,extra}.spec.ts retained as review-{survey,extra}.txt. Reused candidate enumeration with independent output and adapted P085 native harness for active cases. Additional probes authored independently.",
+  "results": "Typecheck and git diff --check passed. 3765 passed with 46 existing skips across 12 suites, plus 6 independent controls. Both replace directories comprise 99 complete files, 189 records byte-identical to original survey. Matched installed bytes and SHA256 to locked archives. All 21 complete passing files (40 variants) active and passed pinned Node, including five new files.",
+  "probes": [
+    "960 substitution comparisons with Node including leading zero, pair fallback, captures up to 32, literal tokens, UTF16, nested resets and global vs non-global variants",
+    "154 capture callback comparisons against pinned Node with unmatched and empty groups, explicit strict this and UTF16 offset checks",
+    "Five side effect and mutation comparisons, including lastIndex and result coercion order, literal search, conversion throw and no-match",
+    "Mixed unresolved conversion, guest throw and completed siblings with prior effects and lastIndex",
+    "64 callback and 65536-unit combined output permitted, next callback/unit stops with prior work retained. Eight independent booleans cross the shared 128-visit budget preserving completed siblings."
+  ],
+  "review": "No blockers. All four before and after hashes match fe50c04. Ordered captures and callback invocations use the shared VM and frozen match list. Numbered substitutions use the longest valid decimal capture with fallback, empty text for unmatched captures, and literal substitution syntax in callback results.",
+  "limitations": [
+    "78 surveyed files inactive. Custom protocols, backreferences, named groups, unsupported flags, open callback output, exotic return coercions and oversized workloads remain bounded or unsupported.",
+    "Unchanged Express Layer reaches WhileStatement and debug reaches toUpperCase, both explicit stops. Differential controls do not establish universal equivalence."
+  ]
+}

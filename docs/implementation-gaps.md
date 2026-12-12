@@ -2900,3 +2900,13 @@ captured UTF-16 units across start positions. Split caps output at
 still apply. Replacement callbacks and public exec remain separate.
 TEST-001/004 retain unselected [survey cases](agent-tasks/P087-captures/candidates.json)
 and [all 46 historical skips](agent-tasks/P087-captures/test262-inventory.json). No stable gap closes.
+
+## P088 reconciliation — capture substitutions and interpreted callbacks
+
+STRING-003/REGEXP-001/SYM-004 retain named references, custom protocols,
+open replacement results, object lastIndex coercion in replace and
+unsupported flags. Limit callback invocations to 64 per path and 128
+across alternatives per replacement traversal. Keep 65,536 UTF-16 units
+of output and 200,000 substitution scan units as explicit limits.
+TEST-001/004 retain unselected [survey cases](agent-tasks/P088-replacers/candidates.json)
+and [all 46 historical skips](agent-tasks/P088-replacers/test262-inventory.json). No stable gap closes.

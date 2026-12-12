@@ -1044,3 +1044,5 @@ compiler in Express, with unfinished paths beside successful calls.
 [P086](agent-tasks/P086-express-layer/task.md) The Express Layer import and direct request helper pass. Continue through capture-based parameter replacement in the constructor.
 
 [P087](agent-tasks/P087-captures/task.md) Ordered split captures pass. Carry their spans through replacement callbacks in the Express path compiler.
+
+[P088](agent-tasks/P088-replacers/task.md) Replacement callbacks reach the Express compiler loop and the debug uppercase operation. Follow those real package paths.

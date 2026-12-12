@@ -104,3 +104,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P086 Express handler names and dispatch](../agent-tasks/P086-express-layer/task.md) — Infer names when creating functions. Reusing a function through an alias must preserve the original name.
 
 - [P087 ordered capture groups](../agent-tasks/P087-captures/task.md) — Reset captures in a repeated atom before a new attempt. Retain the prior successful snapshot for backtracking.
+
+- [P088 capture substitutions and interpreted callbacks](../agent-tasks/P088-replacers/task.md) — Snapshot spans and reset global lastIndex before the first callback. Guest writes during callbacks must remain visible to later callbacks.

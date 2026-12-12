@@ -1,0 +1,247 @@
+{
+  "node": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "rows": [
+    {
+      "file": "built-ins/String/prototype/replace/15.5.4.11-1.js",
+      "sha256": "fc835fc9ddbdd555204c1015eb5bd4c69f9b49447d7d670f049834b21b50fc02",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A12.js",
+      "sha256": "2cd742f234f0880ca803b07ac5c2fced160b1b7d8e49b97750ecf83d7373e336",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
+      "sha256": "f5acaad81f1366ce8f9e2d5d8a34ae3bd65ee7b546203f3a321b8c49492bfc9e",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
+      "sha256": "f5acaad81f1366ce8f9e2d5d8a34ae3bd65ee7b546203f3a321b8c49492bfc9e",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
+      "sha256": "db11c27007307dc14d68d53515c71934918e5b55f5cfe8e08851cfcb57c64124",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
+      "sha256": "db11c27007307dc14d68d53515c71934918e5b55f5cfe8e08851cfcb57c64124",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",
+      "sha256": "cd069cd25cb063fa13c13ead45bcf81ef85bcd7f6ed34e87c2938ffd595423be",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",
+      "sha256": "cd069cd25cb063fa13c13ead45bcf81ef85bcd7f6ed34e87c2938ffd595423be",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T1.js",
+      "sha256": "0841691f5a114761f1afdc5228a80c6b726e2a3243f0f3c676d45dfcba16b840",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T1.js",
+      "sha256": "0841691f5a114761f1afdc5228a80c6b726e2a3243f0f3c676d45dfcba16b840",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T10.js",
+      "sha256": "a87619b1a372a52d9e708345b42a5073c643548e054957923d8d265e5b445b8b",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T10.js",
+      "sha256": "a87619b1a372a52d9e708345b42a5073c643548e054957923d8d265e5b445b8b",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T2.js",
+      "sha256": "dd5405004fd4cf254126b8bca18e82f422238d28a1af70565a8f720d5d517bc0",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T2.js",
+      "sha256": "dd5405004fd4cf254126b8bca18e82f422238d28a1af70565a8f720d5d517bc0",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T3.js",
+      "sha256": "ef7f37f8fbfcaa4484458159dc3a51eca85ffbb67f302abe78445eadd35e2681",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T3.js",
+      "sha256": "ef7f37f8fbfcaa4484458159dc3a51eca85ffbb67f302abe78445eadd35e2681",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T4.js",
+      "sha256": "bc40dfe36fdc33f466e0861c099af66ee53752bbc8ad000caf5a4bb24d97e954",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T4.js",
+      "sha256": "bc40dfe36fdc33f466e0861c099af66ee53752bbc8ad000caf5a4bb24d97e954",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T5.js",
+      "sha256": "ad75a335226aedc7fb36765f4398b250d04663dd8d385c9b0004fa45ace4a02d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T5.js",
+      "sha256": "ad75a335226aedc7fb36765f4398b250d04663dd8d385c9b0004fa45ace4a02d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T6.js",
+      "sha256": "fb0818d5eae7ca6e55e5cad2e99e6b1dfd98d5230de16a1dccf9827cd15fe985",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T6.js",
+      "sha256": "fb0818d5eae7ca6e55e5cad2e99e6b1dfd98d5230de16a1dccf9827cd15fe985",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T7.js",
+      "sha256": "a3f7e3b95a8931a9b807c8357cf6d0621caddb23d368fd7644a9a57f73f3979e",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T7.js",
+      "sha256": "a3f7e3b95a8931a9b807c8357cf6d0621caddb23d368fd7644a9a57f73f3979e",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T8.js",
+      "sha256": "6592c3178dac349c3e9a12f54407f651dd07d085382b2801b17a0046159c6e4b",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T8.js",
+      "sha256": "6592c3178dac349c3e9a12f54407f651dd07d085382b2801b17a0046159c6e4b",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T9.js",
+      "sha256": "893c0ee656e520bd7d1e6e63ebe844b3b215d0abd8560c722403d9f2fd84396e",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T9.js",
+      "sha256": "893c0ee656e520bd7d1e6e63ebe844b3b215d0abd8560c722403d9f2fd84396e",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+      "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+      "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+      "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+      "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+      "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+      "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A6.js",
+      "sha256": "28941c29089fd1287207182bfc7a8eca2a53c09d4afe8c193ec89b8ad4d63ff2",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A6.js",
+      "sha256": "28941c29089fd1287207182bfc7a8eca2a53c09d4afe8c193ec89b8ad4d63ff2",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A7.js",
+      "sha256": "228c2871daff457133610e57058d4713f80e04dbdc5a7cc14e52b72f3ad197f8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/S15.5.4.11_A7.js",
+      "sha256": "228c2871daff457133610e57058d4713f80e04dbdc5a7cc14e52b72f3ad197f8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/this-value-not-obj-coercible.js",
+      "sha256": "7e1a762401964eb719eb576927e217c521d6ac01bf5d1fe156f8ee2ccb9f5f09",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/String/prototype/replace/this-value-not-obj-coercible.js",
+      "sha256": "7e1a762401964eb719eb576927e217c521d6ac01bf5d1fe156f8ee2ccb9f5f09",
+      "variant": "strict",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,1136 @@
+[
+  {
+    "file": "built-ins/String/prototype/replace/15.5.4.11-1.js",
+    "sha256": "fc835fc9ddbdd555204c1015eb5bd4c69f9b49447d7d670f049834b21b50fc02",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A10.js",
+    "sha256": "364b064567e432c3872a9181bc650f3788bcbcad3622c58068797862c0bde85a",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A11.js",
+    "sha256": "56be7cab6a682274db0acc4fcd00113581071bdb840038850f69e6ab42923b93",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A11.js",
+    "sha256": "56be7cab6a682274db0acc4fcd00113581071bdb840038850f69e6ab42923b93",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A12.js",
+    "sha256": "2cd742f234f0880ca803b07ac5c2fced160b1b7d8e49b97750ecf83d7373e336",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T1.js",
+    "sha256": "ddd97f7c976cb51c4d16411cd11045e06a3045fd04ce457555bc76f13e3888da",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T1.js",
+    "sha256": "ddd97f7c976cb51c4d16411cd11045e06a3045fd04ce457555bc76f13e3888da",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T10.js",
+    "sha256": "bffdfa1b158607bed63eabe7d6d494a54550ad430c866c3d270a1ab2732eb7b7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T10.js",
+    "sha256": "bffdfa1b158607bed63eabe7d6d494a54550ad430c866c3d270a1ab2732eb7b7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T11.js",
+    "sha256": "4aee83a2fe6f191ee145ba776ed62ce5e3872c41f0835ab98ff7ece6c2a443b1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T11.js",
+    "sha256": "4aee83a2fe6f191ee145ba776ed62ce5e3872c41f0835ab98ff7ece6c2a443b1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T12.js",
+    "sha256": "4a269a231d72c2612e19b1210f1068e274c7bfda5c59080945adfabf7eeff2f3",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T12.js",
+    "sha256": "4a269a231d72c2612e19b1210f1068e274c7bfda5c59080945adfabf7eeff2f3",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T13.js",
+    "sha256": "03132aa01d6da590b7c6cad39842b335927a4397f5bbb96cfa7a0781d8454f6b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T13.js",
+    "sha256": "03132aa01d6da590b7c6cad39842b335927a4397f5bbb96cfa7a0781d8454f6b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
+    "sha256": "f5acaad81f1366ce8f9e2d5d8a34ae3bd65ee7b546203f3a321b8c49492bfc9e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T14.js",
+    "sha256": "f5acaad81f1366ce8f9e2d5d8a34ae3bd65ee7b546203f3a321b8c49492bfc9e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T15.js",
+    "sha256": "ee3c08ee4ba1697a56ae9982722dc1ad850c71372a59d9a408be35cad6c4ef7b",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T15.js",
+    "sha256": "ee3c08ee4ba1697a56ae9982722dc1ad850c71372a59d9a408be35cad6c4ef7b",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T16.js",
+    "sha256": "859e43da2dc1e45d3600c3ed08facd8ab2d5dfffd5ed2d6794a975258296569e",
+    "variant": "sloppy",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T16.js",
+    "sha256": "859e43da2dc1e45d3600c3ed08facd8ab2d5dfffd5ed2d6794a975258296569e",
+    "variant": "strict",
+    "error": "Error: Number wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
+    "sha256": "db11c27007307dc14d68d53515c71934918e5b55f5cfe8e08851cfcb57c64124",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T17.js",
+    "sha256": "db11c27007307dc14d68d53515c71934918e5b55f5cfe8e08851cfcb57c64124",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T2.js",
+    "sha256": "10ed7d3f20e77e08b9c970e35784c4e3f60d71ca9eb648cf133ba15b0d3cb430",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T2.js",
+    "sha256": "10ed7d3f20e77e08b9c970e35784c4e3f60d71ca9eb648cf133ba15b0d3cb430",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T4.js",
+    "sha256": "894bb84979a762b0cc8a37faf06d7427b1f21ae6e22a240b5d48b548ceda6325",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T4.js",
+    "sha256": "894bb84979a762b0cc8a37faf06d7427b1f21ae6e22a240b5d48b548ceda6325",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T5.js",
+    "sha256": "5c9cdc0adf3270ec651624346b52e5f0fdab486b4788941435fb97a12b561a9b",
+    "variant": "sloppy",
+    "error": "Error: Function constructor requires concrete string arguments and a body; other argument forms are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T5.js",
+    "sha256": "5c9cdc0adf3270ec651624346b52e5f0fdab486b4788941435fb97a12b561a9b",
+    "variant": "strict",
+    "error": "Error: Function constructor requires concrete string arguments and a body; other argument forms are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T6.js",
+    "sha256": "bcd5ffb4356e2b7436794fc5724f7b11f1b53bb9a133d2ec8589c318b60f22e0",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T6.js",
+    "sha256": "bcd5ffb4356e2b7436794fc5724f7b11f1b53bb9a133d2ec8589c318b60f22e0",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T7.js",
+    "sha256": "fdee23ad1980e9ea909d755dd0ca5e4e18a8a988eac21b6ecd3b4bb16d2413d7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T7.js",
+    "sha256": "fdee23ad1980e9ea909d755dd0ca5e4e18a8a988eac21b6ecd3b4bb16d2413d7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",
+    "sha256": "cd069cd25cb063fa13c13ead45bcf81ef85bcd7f6ed34e87c2938ffd595423be",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T8.js",
+    "sha256": "cd069cd25cb063fa13c13ead45bcf81ef85bcd7f6ed34e87c2938ffd595423be",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T9.js",
+    "sha256": "4f78b7adbcea8be5a2fa0b4c7684671779d77e67c045f15c11313e830ff94f02",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A1_T9.js",
+    "sha256": "4f78b7adbcea8be5a2fa0b4c7684671779d77e67c045f15c11313e830ff94f02",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T1.js",
+    "sha256": "0841691f5a114761f1afdc5228a80c6b726e2a3243f0f3c676d45dfcba16b840",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T1.js",
+    "sha256": "0841691f5a114761f1afdc5228a80c6b726e2a3243f0f3c676d45dfcba16b840",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T10.js",
+    "sha256": "a87619b1a372a52d9e708345b42a5073c643548e054957923d8d265e5b445b8b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T10.js",
+    "sha256": "a87619b1a372a52d9e708345b42a5073c643548e054957923d8d265e5b445b8b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T2.js",
+    "sha256": "dd5405004fd4cf254126b8bca18e82f422238d28a1af70565a8f720d5d517bc0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T2.js",
+    "sha256": "dd5405004fd4cf254126b8bca18e82f422238d28a1af70565a8f720d5d517bc0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T3.js",
+    "sha256": "ef7f37f8fbfcaa4484458159dc3a51eca85ffbb67f302abe78445eadd35e2681",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T3.js",
+    "sha256": "ef7f37f8fbfcaa4484458159dc3a51eca85ffbb67f302abe78445eadd35e2681",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T4.js",
+    "sha256": "bc40dfe36fdc33f466e0861c099af66ee53752bbc8ad000caf5a4bb24d97e954",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T4.js",
+    "sha256": "bc40dfe36fdc33f466e0861c099af66ee53752bbc8ad000caf5a4bb24d97e954",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T5.js",
+    "sha256": "ad75a335226aedc7fb36765f4398b250d04663dd8d385c9b0004fa45ace4a02d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T5.js",
+    "sha256": "ad75a335226aedc7fb36765f4398b250d04663dd8d385c9b0004fa45ace4a02d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T6.js",
+    "sha256": "fb0818d5eae7ca6e55e5cad2e99e6b1dfd98d5230de16a1dccf9827cd15fe985",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T6.js",
+    "sha256": "fb0818d5eae7ca6e55e5cad2e99e6b1dfd98d5230de16a1dccf9827cd15fe985",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T7.js",
+    "sha256": "a3f7e3b95a8931a9b807c8357cf6d0621caddb23d368fd7644a9a57f73f3979e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T7.js",
+    "sha256": "a3f7e3b95a8931a9b807c8357cf6d0621caddb23d368fd7644a9a57f73f3979e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T8.js",
+    "sha256": "6592c3178dac349c3e9a12f54407f651dd07d085382b2801b17a0046159c6e4b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T8.js",
+    "sha256": "6592c3178dac349c3e9a12f54407f651dd07d085382b2801b17a0046159c6e4b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T9.js",
+    "sha256": "893c0ee656e520bd7d1e6e63ebe844b3b215d0abd8560c722403d9f2fd84396e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A2_T9.js",
+    "sha256": "893c0ee656e520bd7d1e6e63ebe844b3b215d0abd8560c722403d9f2fd84396e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+    "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T1.js",
+    "sha256": "c2ab0be89b121d377810ec0673303ac06a923634f76549b33a22afe3a2bde23f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+    "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T2.js",
+    "sha256": "ee86eacbed82df593a5ff25c4bd819cbf253e32101b18e8972110112e050a9b8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+    "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A3_T3.js",
+    "sha256": "08451b6b4a1798f6be3642be7eb6cd50459ef425dc1da23dfef38d814ad3e99d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T1.js",
+    "sha256": "db278a7b2331be4bc40b256642c05711280b231ce83afb91c412d9f763987764",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T1.js",
+    "sha256": "db278a7b2331be4bc40b256642c05711280b231ce83afb91c412d9f763987764",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T2.js",
+    "sha256": "0ad9b9b2e9a80a599ba58fa6b949c15db14db7f3c3d4cc8b3c1e33992a23bb7e",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T2.js",
+    "sha256": "0ad9b9b2e9a80a599ba58fa6b949c15db14db7f3c3d4cc8b3c1e33992a23bb7e",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T3.js",
+    "sha256": "82b98dfbed752f40229d82b2d6c100189e1ce91d7f832c4a2848f61fc2b3389a",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T3.js",
+    "sha256": "82b98dfbed752f40229d82b2d6c100189e1ce91d7f832c4a2848f61fc2b3389a",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T4.js",
+    "sha256": "46469f55afd24723a1ad5a86c5e2ebbdb09b29b5da065fe8cf6fa18313a13841",
+    "variant": "sloppy",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A4_T4.js",
+    "sha256": "46469f55afd24723a1ad5a86c5e2ebbdb09b29b5da065fe8cf6fa18313a13841",
+    "variant": "strict",
+    "error": "Error: Implicit arguments objects are not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A5_T1.js",
+    "sha256": "f4c26b95b34e08b95f94aadaf912af6a07b9a0d060ce45f4a8bfa480d5104a25",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A5_T1.js",
+    "sha256": "f4c26b95b34e08b95f94aadaf912af6a07b9a0d060ce45f4a8bfa480d5104a25",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A6.js",
+    "sha256": "28941c29089fd1287207182bfc7a8eca2a53c09d4afe8c193ec89b8ad4d63ff2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A6.js",
+    "sha256": "28941c29089fd1287207182bfc7a8eca2a53c09d4afe8c193ec89b8ad4d63ff2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A7.js",
+    "sha256": "228c2871daff457133610e57058d4713f80e04dbdc5a7cc14e52b72f3ad197f8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A7.js",
+    "sha256": "228c2871daff457133610e57058d4713f80e04dbdc5a7cc14e52b72f3ad197f8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A8.js",
+    "sha256": "c83b689fff55fbff49d824c8b0efeda2d0d41884d3201c0687e18aec29bb5194",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A8.js",
+    "sha256": "c83b689fff55fbff49d824c8b0efeda2d0d41884d3201c0687e18aec29bb5194",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A9.js",
+    "sha256": "f99968eff4d5afa4df94c84c688a747c021431fd2dcf08339ab68f6b5ffa1b60",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/S15.5.4.11_A9.js",
+    "sha256": "f99968eff4d5afa4df94c84c688a747c021431fd2dcf08339ab68f6b5ffa1b60",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/cstm-replace-get-err.js",
+    "sha256": "a585a9ab095c37659bf29f5b2b45105b4d3acfe741c4c1f8c0973a9ff1468cdc",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/cstm-replace-get-err.js",
+    "sha256": "a585a9ab095c37659bf29f5b2b45105b4d3acfe741c4c1f8c0973a9ff1468cdc",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/cstm-replace-invocation.js",
+    "sha256": "518bcbafbfaf4e2d689e9d5d40ded691109462a62dcc8c351031800266ff447a",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/cstm-replace-invocation.js",
+    "sha256": "518bcbafbfaf4e2d689e9d5d40ded691109462a62dcc8c351031800266ff447a",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/name.js",
+    "sha256": "694d207516162cd44fa0e4f9346fd6b78f90cc45b491dad2d39d63c0c38f8896",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/String/prototype/replace/this-value-not-obj-coercible.js",
+    "sha256": "7e1a762401964eb719eb576927e217c521d6ac01bf5d1fe156f8ee2ccb9f5f09",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/replace/this-value-not-obj-coercible.js",
+    "sha256": "7e1a762401964eb719eb576927e217c521d6ac01bf5d1fe156f8ee2ccb9f5f09",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-1-coerce-err.js",
+    "sha256": "a12a648080f4ecb6279ac370735c44a17b8036cfe830e440bcb347a3a53419c2",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-1-coerce-err.js",
+    "sha256": "a12a648080f4ecb6279ac370735c44a17b8036cfe830e440bcb347a3a53419c2",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-1-coerce.js",
+    "sha256": "30dd66fa328aaa99de9cc949aad1b7034b23307acd4674c3a1813fb1a4948cbb",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-1-coerce.js",
+    "sha256": "30dd66fa328aaa99de9cc949aad1b7034b23307acd4674c3a1813fb1a4948cbb",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-2-coerce-err.js",
+    "sha256": "089cb427c04fad3757b5c61a6583285bd802414b08e0e22e7a99ad04e1611580",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-2-coerce-err.js",
+    "sha256": "089cb427c04fad3757b5c61a6583285bd802414b08e0e22e7a99ad04e1611580",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-2-coerce.js",
+    "sha256": "737a19e145d1c3ba1cbaa2486a9f84c1e1fd80629335f0d123b89df2d2e89eb4",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/arg-2-coerce.js",
+    "sha256": "737a19e145d1c3ba1cbaa2486a9f84c1e1fd80629335f0d123b89df2d2e89eb4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/coerce-global.js",
+    "sha256": "6a86894c0a3e7a8ac9ea101ac6c93a9e660674fdfbd7c7c0f924023d92d1f336",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/coerce-global.js",
+    "sha256": "6a86894c0a3e7a8ac9ea101ac6c93a9e660674fdfbd7c7c0f924023d92d1f336",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/coerce-unicode.js",
+    "sha256": "8471307fce7c743a3c3efa12737b828dc0d1b987873200578da5076582ea2c0b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/coerce-unicode.js",
+    "sha256": "8471307fce7c743a3c3efa12737b828dc0d1b987873200578da5076582ea2c0b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/exec-err.js",
+    "sha256": "c32f60c58726f0e549c2de583f794905f52dc378db7d73b72584d04d2d638127",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/exec-err.js",
+    "sha256": "c32f60c58726f0e549c2de583f794905f52dc378db7d73b72584d04d2d638127",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/exec-invocation.js",
+    "sha256": "4892f6bbb8210087e38eaed03ba486ff4346a9946cd51173ff9e1966738e84bf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/exec-invocation.js",
+    "sha256": "4892f6bbb8210087e38eaed03ba486ff4346a9946cd51173ff9e1966738e84bf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-coerce-replacement-err.js",
+    "sha256": "9d812b2324a3f283eee09a13c0f5213780ef08324e28331cd20a0020d6c9ba88",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-coerce-replacement-err.js",
+    "sha256": "9d812b2324a3f283eee09a13c0f5213780ef08324e28331cd20a0020d6c9ba88",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-coerce-replacement.js",
+    "sha256": "6ed7dc8dc619ba6ef6d94c5f5902252fab270e5577f42f8285c03f8257b022e4",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-coerce-replacement.js",
+    "sha256": "6ed7dc8dc619ba6ef6d94c5f5902252fab270e5577f42f8285c03f8257b022e4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-err.js",
+    "sha256": "4b1882199dd89058b9bfa64eb0c8074ff091c7fe1cf9819db1680338f1427028",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-err.js",
+    "sha256": "4b1882199dd89058b9bfa64eb0c8074ff091c7fe1cf9819db1680338f1427028",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-invoke-args.js",
+    "sha256": "56defa3d3d7f0ada83a0e3fe326447fc4eea2fc48df7f3d9ed7711ef016a581f",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-invoke-args.js",
+    "sha256": "56defa3d3d7f0ada83a0e3fe326447fc4eea2fc48df7f3d9ed7711ef016a581f",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-invoke-this-no-strict.js",
+    "sha256": "58f9b9af0099fa5942404fbaa63c57cb1ce2858734a765f5ef10ab673f1f605a",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/fn-invoke-this-strict.js",
+    "sha256": "f0451abadd8754f43beb61eaaa6d5e2e3aac7199ca219ab3538cf11df3d000b4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-init-lastindex-err.js",
+    "sha256": "a22a29470a6b8597276f589c4d0da586c4f6b86009abefea5e7239c49ae2a5a7",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-init-lastindex-err.js",
+    "sha256": "a22a29470a6b8597276f589c4d0da586c4f6b86009abefea5e7239c49ae2a5a7",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-init-lastindex.js",
+    "sha256": "983e583b8fc0549d4cf73a5b3dafd99e1e2a88ba75ab6e6834ca8a61e0298cf4",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-init-lastindex.js",
+    "sha256": "983e583b8fc0549d4cf73a5b3dafd99e1e2a88ba75ab6e6834ca8a61e0298cf4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-pos-decrement.js",
+    "sha256": "60c447230f26e7aa2143d711b42e3bdac54c4a711505e64ccbb1fddd5870197b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-pos-decrement.js",
+    "sha256": "60c447230f26e7aa2143d711b42e3bdac54c4a711505e64ccbb1fddd5870197b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-pos-increment.js",
+    "sha256": "5d667149db4a5009ba7a4ef7acdb9fe8ed8016653d3cde0dcb4d3364a977e3ce",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/g-pos-increment.js",
+    "sha256": "5d667149db4a5009ba7a4ef7acdb9fe8ed8016653d3cde0dcb4d3364a977e3ce",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-exec-err.js",
+    "sha256": "93749dd741cf8ca1fb1ed063f10e8df0ae137a1a4d305131787f54e4189045a0",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-exec-err.js",
+    "sha256": "93749dd741cf8ca1fb1ed063f10e8df0ae137a1a4d305131787f54e4189045a0",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-global-err.js",
+    "sha256": "accc953d328efd37b6f193d51d0117adfa4ac0b90d9e504bf3a2a153e7f9d71a",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-global-err.js",
+    "sha256": "accc953d328efd37b6f193d51d0117adfa4ac0b90d9e504bf3a2a153e7f9d71a",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-unicode-error.js",
+    "sha256": "7adcea24ec806c8bbeec22f1d6c965d8e40ded7022d85c42b22596a96ee8495d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/get-unicode-error.js",
+    "sha256": "7adcea24ec806c8bbeec22f1d6c965d8e40ded7022d85c42b22596a96ee8495d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/length.js",
+    "sha256": "2105ea96c9f1e37be9ab3a23ba6284da3bb83d626e1666455dc3818f5b108657",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/match-failure.js",
+    "sha256": "c2c7fb15927c7ecd3f2b49331519c209ab264831b7d6fdfea4972a3d59fdf5be",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/match-failure.js",
+    "sha256": "c2c7fb15927c7ecd3f2b49331519c209ab264831b7d6fdfea4972a3d59fdf5be",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/name.js",
+    "sha256": "def5c3075895175f1ef565b5a9215e033114d10c5158831e7eee302e6ee326a4",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/prop-desc.js",
+    "sha256": "7360d4b17082bf4d3ae8126434b6ce697bc5a704b5811bf9e63bb27cf1ee662b",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/replace-with-trailing.js",
+    "sha256": "191fa6be367a4cc21fa42515f258e24ecd929d8c71c3794e13c1f2e4eb5fb807",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/replace-with-trailing.js",
+    "sha256": "191fa6be367a4cc21fa42515f258e24ecd929d8c71c3794e13c1f2e4eb5fb807",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/replace-without-trailing.js",
+    "sha256": "37be5454dd776e00100c4df14e05e1d48ea790a7e8ab9975ea35f7793819c45b",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/replace-without-trailing.js",
+    "sha256": "37be5454dd776e00100c4df14e05e1d48ea790a7e8ab9975ea35f7793819c45b",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-capture-err.js",
+    "sha256": "6ac1c0a86f882bdbc94ced250ff37dcfdcbf84ae549f48656c1e09d7e887884c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-capture-err.js",
+    "sha256": "6ac1c0a86f882bdbc94ced250ff37dcfdcbf84ae549f48656c1e09d7e887884c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-capture.js",
+    "sha256": "3812da32f1d759e61df25a99733a99336628c33f910461baffd2a8c9c443b303",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-capture.js",
+    "sha256": "3812da32f1d759e61df25a99733a99336628c33f910461baffd2a8c9c443b303",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-index-err.js",
+    "sha256": "6fe2db7858c6c99f181140ec0895720e2758cd8be9da5a048470a63a83c04d74",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-index-err.js",
+    "sha256": "6fe2db7858c6c99f181140ec0895720e2758cd8be9da5a048470a63a83c04d74",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-index.js",
+    "sha256": "2e8d7daaaaffda2ace5f92fbae45b68be310b0f6f02aac2ca28d6572a84ef403",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-index.js",
+    "sha256": "2e8d7daaaaffda2ace5f92fbae45b68be310b0f6f02aac2ca28d6572a84ef403",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-length-err.js",
+    "sha256": "75d090fc57c4bfce7fd48cda51b074cf7aa75617c29acea991a9af9d55115eea",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-length-err.js",
+    "sha256": "75d090fc57c4bfce7fd48cda51b074cf7aa75617c29acea991a9af9d55115eea",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-length.js",
+    "sha256": "e434c7013fd0a0fe0cf1876083003afe112c685585f7ce1348ad9f5e6052c670",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-length.js",
+    "sha256": "e434c7013fd0a0fe0cf1876083003afe112c685585f7ce1348ad9f5e6052c670",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-matched-err.js",
+    "sha256": "242d29bd9001f4aa606c1d1f7dae43c3f8c54e9a218c857668fe88acabe540f6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-matched-err.js",
+    "sha256": "242d29bd9001f4aa606c1d1f7dae43c3f8c54e9a218c857668fe88acabe540f6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-matched.js",
+    "sha256": "bb735e80964c848f2c818057c0966f6403fdce557f266bb8858b84d1e7c9c85b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-coerce-matched.js",
+    "sha256": "bb735e80964c848f2c818057c0966f6403fdce557f266bb8858b84d1e7c9c85b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-capture-err.js",
+    "sha256": "6de9b6a195a4c088fa00e006845a6438432df2eb0e54abad171eec6a73d2d6ff",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-capture-err.js",
+    "sha256": "6de9b6a195a4c088fa00e006845a6438432df2eb0e54abad171eec6a73d2d6ff",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-index-err.js",
+    "sha256": "cd5f551c63600c59c0c74b64ddd57cc5060683d58358636cc5e3fc61d106de05",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-index-err.js",
+    "sha256": "cd5f551c63600c59c0c74b64ddd57cc5060683d58358636cc5e3fc61d106de05",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-length-err.js",
+    "sha256": "8c4f621e8a2d961f9387f7b9fca52d09ff8ffbe2b6aa34a9a1ae4d3480e9b934",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-length-err.js",
+    "sha256": "8c4f621e8a2d961f9387f7b9fca52d09ff8ffbe2b6aa34a9a1ae4d3480e9b934",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-matched-err.js",
+    "sha256": "02efa1b9949204a31323c60ea38e7c3109e2ae3c87aca6bff89a4631bb301abf",
+    "variant": "sloppy",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/result-get-matched-err.js",
+    "sha256": "02efa1b9949204a31323c60ea38e7c3109e2ae3c87aca6bff89a4631bb301abf",
+    "variant": "strict",
+    "error": "Error: Object literal accessors are not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-after.js",
+    "sha256": "e4b1ee62794744cc78a5abfd9bab2af0ae9a7d44316c127b29cd80ee1da258e5",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-after.js",
+    "sha256": "e4b1ee62794744cc78a5abfd9bab2af0ae9a7d44316c127b29cd80ee1da258e5",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-before.js",
+    "sha256": "4fea5b67437fd2b0763863c79f618fab7f2bdf4566888117ebad4d5a6df5ae68",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-before.js",
+    "sha256": "4fea5b67437fd2b0763863c79f618fab7f2bdf4566888117ebad4d5a6df5ae68",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-capture-idx-1.js",
+    "sha256": "b024fa2e44105c1c578606a7ca4f9896e9ebe143c7c9b9c11f0b47c0bad1878c",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-capture-idx-1.js",
+    "sha256": "b024fa2e44105c1c578606a7ca4f9896e9ebe143c7c9b9c11f0b47c0bad1878c",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-capture-idx-2.js",
+    "sha256": "e8fb6a832461ae2269e037d8d2713388f26b9958e921f90975932ab0abfdbc12",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-capture-idx-2.js",
+    "sha256": "e8fb6a832461ae2269e037d8d2713388f26b9958e921f90975932ab0abfdbc12",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-dollar.js",
+    "sha256": "10c049d644ca80833123a24a9d467a8d2b8572a673343fcc06e473b1139dc59b",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-dollar.js",
+    "sha256": "10c049d644ca80833123a24a9d467a8d2b8572a673343fcc06e473b1139dc59b",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-matched.js",
+    "sha256": "2f2c87d44ca3206bd29f023be6184c6607f38407e500c439e65c290f31ef407a",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/subst-matched.js",
+    "sha256": "2f2c87d44ca3206bd29f023be6184c6607f38407e500c439e65c290f31ef407a",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/this-val-non-obj.js",
+    "sha256": "5f7cdcb72d9f2890113418d5128f4dbecdf978a241ea0c8547889664ebd86ab7",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/this-val-non-obj.js",
+    "sha256": "5f7cdcb72d9f2890113418d5128f4dbecdf978a241ea0c8547889664ebd86ab7",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/u-advance-after-empty.js",
+    "sha256": "fd7caf7cf6136e2acd4d9f10bf9c032952d06897af0a8140aeeab4d2f8625aa1",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/u-advance-after-empty.js",
+    "sha256": "fd7caf7cf6136e2acd4d9f10bf9c032952d06897af0a8140aeeab4d2f8625aa1",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-global-return.js",
+    "sha256": "61ae340c0daae7b660223b6c0082b2100f5f386008913670aad659cb8b3d7e68",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-global-return.js",
+    "sha256": "61ae340c0daae7b660223b6c0082b2100f5f386008913670aad659cb8b3d7e68",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-lastindex-no-write.js",
+    "sha256": "9343dfce5dba201a30ac77e6c0c5180a0df4a5bb574b11bdfc13d0e8a537e401",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-lastindex-no-write.js",
+    "sha256": "9343dfce5dba201a30ac77e6c0c5180a0df4a5bb574b11bdfc13d0e8a537e401",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-lastindex.js",
+    "sha256": "af0e3d0d1e46bce292d6f7f47b4c4ad2187c401abaa0031494d3b359abf731c8",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-lastindex.js",
+    "sha256": "af0e3d0d1e46bce292d6f7f47b4c4ad2187c401abaa0031494d3b359abf731c8",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-return.js",
+    "sha256": "64e44119502c7053e0f1d603440e2863da529909c0f44b31267fc4f0b01f406d",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-fail-return.js",
+    "sha256": "64e44119502c7053e0f1d603440e2863da529909c0f44b31267fc4f0b01f406d",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-init-lastindex.js",
+    "sha256": "2ad46ecd96b9202ad7742ed1874e3a5987cee11f00ce21c0426e2b969b47e8cf",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-init-lastindex.js",
+    "sha256": "2ad46ecd96b9202ad7742ed1874e3a5987cee11f00ce21c0426e2b969b47e8cf",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-set-lastindex.js",
+    "sha256": "5f2534f21c31ef5f23d0def929d113d175720d28da746a4601b07d387263dea3",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/Symbol.replace/y-set-lastindex.js",
+    "sha256": "5f2534f21c31ef5f23d0def929d113d175720d28da746a4601b07d387263dea3",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'replace': Symbol API"
+  }
+]

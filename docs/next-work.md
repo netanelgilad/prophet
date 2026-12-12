@@ -1,8 +1,8 @@
-# Next work after P087
+# Next work after P088
 
 ## Current checkpoint
 
-Ordered split captures pass. Carry their spans through replacement callbacks in the Express path compiler.
+Replacement callbacks reach the Express compiler loop and the debug uppercase operation. Follow those real package paths.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -5,6 +5,11 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P088 capture substitutions and interpreted callbacks
+
+[Task](P088-replacers/task.md), [review](P088-replacers/review.md)
+and [validation](P088-replacers/evidence.json). Root implemented and integrated the change. Codex p075_reduce independently reviewed it.
+
 ## P087 ordered capture groups
 
 [Task](P087-captures/task.md), [review](P087-captures/review.md)
@@ -18,6 +23,8 @@ and [validation](P086-express-layer/evidence.json). Root added the package check
 Codex p074_filter independently verified the result.
 
 ## P085 signed hashing
+
+[Published at 7546d96](P085-hash/publication.json).
 
 [Task](P085-hash/task.md), [review](P085-hash/review.md)
 and [validation](P085-hash/evidence.json). Root integrated Codex
