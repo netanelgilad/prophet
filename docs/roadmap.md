@@ -923,3 +923,9 @@ symbolic queries and first-match ordering around the option terminator.
 before and after an option terminator. Next compose that dependency with
 supports-color 6.1.0 to test actual environment key presence, standard
 stream identity and flag precedence. Keep undeclared host facts visible.
+
+### P066 conditional imports and configuration
+
+[Unchanged supports-color](supports-color-target.md) initializes both stream
+levels from the same symbolic override. An undeclared key stops the importing
+branch. Follow with numeric overrides and broader terminal facts.

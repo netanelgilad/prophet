@@ -80,7 +80,7 @@ writable prefinish/queued finish; this does not assert syscall success. Timer
 expiration, data/EOF and close remain future behavior. An admitted pending
 submission is distinct from completion; waiting does not establish either outcome.
 
-HTTPS and querystring retain opaque object exports: imports and aliases work,
+OS, HTTPS and querystring retain opaque object exports: imports and aliases work,
 but reached APIs, inspection or coercion stop. Other builtins stop on import.
 The CLI builds a mutable process.argv from the executable, the absolute
 entry spelling and all arguments after the script. The first entry shares
@@ -431,3 +431,10 @@ check identities and conservative boundaries. Broader environment authoring, por
 round trips/resumption, broader callback domains and unbounded scheduling follow.
 Track residual scope under REPORT-001, CJS-001, HOST-002, CONSOLE-002,
 LANG/LIB/LEGACY and SECURITY-002 in the [backlog](implementation-gaps.md).
+
+### Output pipes
+
+Optional `process.stdout` and `process.stderr` each accept only `"pipe"`.
+They establish separate object identities and absent isTTY. Omission leaves
+the stream unspecified. See [a complete declaration](supports-color-target.md).
+No stream writes or terminal queries are executed.

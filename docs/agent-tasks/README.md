@@ -5,6 +5,13 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P066 conditional property presence
+
+[Task](P066-property-presence/task.md), [review](P066-property-presence/review.md)
+and [validation](P066-property-presence/evidence.json). Codex p066_in implemented
+property presence. Root added pipes, OS identity, package controls and the
+method correction found by Codex p066_review. Evidence retained here.
+
 ## P065 launch arguments and first matches
 
 [Task](P065-array-indexof/task.md) and [review](P065-array-indexof/review.md).
@@ -13,6 +20,8 @@ Codex p065_review checked the nine files, pinned archive and upstream corpus.
 See [validation](P065-array-indexof/evidence.json).
 
 ## P063 and P064 scheduling and graph export
+
+[Published at 2d92765](P064-graph/publication.json).
 
 [Job origin review](P063-jobs/review.md) and [graph review](P064-graph/review.md).
 Codex p063_jobs and root implemented the changes. Codex p063_review and

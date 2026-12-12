@@ -1,6 +1,10 @@
-# Next work after P065
+# Next work after P066
 
 ## Current checkpoint
+
+[Unchanged supports-color](supports-color-target.md) now branches on declared
+environment presence and launch flags. Next exercise numeric overrides,
+including a value above the cap, and preserve unknown numeric comparisons.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.

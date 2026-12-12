@@ -1,0 +1,188 @@
+[
+  {
+    "file": "language/expressions/object/method-definition/name-invoke-ctor.js",
+    "sha256": "7636ff46838ae6deceab677ccdf5e8c16150cb571fa4ae992c9a07fec8f80503",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-invoke-ctor.js",
+    "sha256": "7636ff46838ae6deceab677ccdf5e8c16150cb571fa4ae992c9a07fec8f80503",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-invoke-fn-no-strict.js",
+    "sha256": "f326a3d304679f14680268f5c1724ee380efc9bf741a1b5825c05af5af0e7c9a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-invoke-fn-strict.js",
+    "sha256": "5d7b3ff6dee94174aa972f53421cedf5b992820f490732baa5ab52d91e22097c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-length-dflt.js",
+    "sha256": "38642e3f12a197637d9fa6014f4edb81c6419b5e8650e6bd8cee7951ba587891",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-length.js",
+    "sha256": "f3274b3f5e3bf4316b8aca8e9d900ce8a62b4b087eb0a55ea3889c3b5f2951c0",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-name-prop-string.js",
+    "sha256": "31b157cef958ad9d1ff6e5fb120fad6f49c7dc11af63064e6c73216b1c945862",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-name-prop-symbol.js",
+    "sha256": "5d9bf567539c9f4af6734454a99eb9ba42772631996e364a8a6d5ac56771430c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-param-id-yield.js",
+    "sha256": "35874463f766f88229c23adfa285b65870254430f139ef67cc4422c9d5314671",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-param-init-yield.js",
+    "sha256": "c29b226801ea341c06fa528b9802b7be3c6c92a8c86efa6fca8899c8c46b829a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-param-redecl.js",
+    "sha256": "982d33c5e6753ca0a39bcfbd920d65dae9e3cf4d2183d28edf8f9cf4d04a1eb2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-param-redecl.js",
+    "sha256": "982d33c5e6753ca0a39bcfbd920d65dae9e3cf4d2183d28edf8f9cf4d04a1eb2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-params.js",
+    "sha256": "dee1b794140acf952e63666ea638de6e7d4ffe0e890b49c7804e0496686f60ad",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-params.js",
+    "sha256": "dee1b794140acf952e63666ea638de6e7d4ffe0e890b49c7804e0496686f60ad",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prop-name-eval-error.js",
+    "sha256": "34a36090008f2ca11df65673f3eb1da076b7ba6ac5158d0dd1b81264273e7369",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prop-name-eval-error.js",
+    "sha256": "34a36090008f2ca11df65673f3eb1da076b7ba6ac5158d0dd1b81264273e7369",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prop-name-yield-expr.js",
+    "sha256": "ce3a06899e5e9c1fd14248e7b101328eae7213d32e3b05e21e4037dcd834701b",
+    "variant": "sloppy",
+    "error": "Error: Generator functions are not yet supported"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prop-name-yield-id.js",
+    "sha256": "a717dd8440e5885f9ac9b116e9beadbd137de97818e67a9840e2f4583dac03db",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-property-desc.js",
+    "sha256": "900cd057b1c9d6b449d15344d50a3c58663a3eca9093d1045fa962aa695af14c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prototype-prop.js",
+    "sha256": "d7b1f83572921f5f6dbbe18bf47ed05c0af39facbb558dea54abe193e740de72",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prototype-prop.js",
+    "sha256": "d7b1f83572921f5f6dbbe18bf47ed05c0af39facbb558dea54abe193e740de72",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prototype.js",
+    "sha256": "580ecadc41fe7959b09694bcb5a257527d3ef7e026a5ebd921ad56b19e2fd2aa",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-prototype.js",
+    "sha256": "580ecadc41fe7959b09694bcb5a257527d3ef7e026a5ebd921ad56b19e2fd2aa",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-call-body.js",
+    "sha256": "1076cfb2f50ccde9117d50fcf4bd3fdab3486431eb7d5b3979aa0255fbb521f5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-call-body.js",
+    "sha256": "1076cfb2f50ccde9117d50fcf4bd3fdab3486431eb7d5b3979aa0255fbb521f5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-call-param.js",
+    "sha256": "a4934c9b023db5bd006f48541f8fecaada2de3e46339b16051d2b685fee5f4a1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-call-param.js",
+    "sha256": "a4934c9b023db5bd006f48541f8fecaada2de3e46339b16051d2b685fee5f4a1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-prop-body.js",
+    "sha256": "fc40269403def9ca9f0aaeaddb0bcba1cd9c55b073d09b54841b61394a446aac",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-prop-body.js",
+    "sha256": "fc40269403def9ca9f0aaeaddb0bcba1cd9c55b073d09b54841b61394a446aac",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-prop-param.js",
+    "sha256": "4da3f2c8414a42fa632d27a769ed17c967c5a713e756740c048d0aa40d3eaed2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "language/expressions/object/method-definition/name-super-prop-param.js",
+    "sha256": "4da3f2c8414a42fa632d27a769ed17c967c5a713e756740c048d0aa40d3eaed2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  }
+]

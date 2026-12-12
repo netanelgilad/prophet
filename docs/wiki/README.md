@@ -7,6 +7,8 @@ not add fields to Prophet's runtime output.
 
 - [Instinct integration review](../agent-tasks/integration-2026-10-21/review.md): cumulative review, independently reproduced failures, corrections and exact-source validation.
 
+- [Presence, absence and incomplete hosts](presence.md)
+
 ## Start here
 
 - [Agent workflow](../agent-workflow.md): roles, evidence, review, rate limits and archival.

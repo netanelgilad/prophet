@@ -7,8 +7,8 @@ files from the installed Test262 package. `yarn.lock` pins that package to commi
 `47bf9d1db9f6e7632120ac1b1946ad092e6c214e`. It is a small conformance baseline;
 the remaining historical selections are explicitly skipped.
 
-The active corpus contains **519 complete files / 1029 strictness variants**,
-including 43 parse-negative files / 85 variants. The 46 historical skipped files
+The active corpus contains **734 complete files / 1450 strictness variants**,
+including 48 parse-negative files / 93 variants. The 46 historical skipped files
 remain unchanged. The installed pinned `test/` tree contains 36,091 `.js` files,
 or **35,960 after excluding names ending `_FIXTURE.js`**: 19,328 under language,
 14,850 built-ins, 1,062 annexB, 640 intl402 and 80 harness tests. These are file
@@ -529,3 +529,8 @@ lists all 193 files, 377 variant executions and four metadata exclusions. The
 active selection now includes 712 files and 1,411 variants. The 46 historical
 skips are unchanged. Remaining failures include missing descriptor helpers,
 arguments objects, wrappers, delete and unfinished coercions.
+
+P066 activates ten [in cases](../../docs/agent-tasks/P066-property-presence/in-candidates.json)
+and twelve [method cases](../../docs/agent-tasks/P066-property-presence/review-method-candidates.json)
+across 39 variants. The surveys retain excluded cases. The 46 historical skips
+are unchanged.

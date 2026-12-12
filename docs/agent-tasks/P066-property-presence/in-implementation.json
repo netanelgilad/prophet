@@ -1,0 +1,104 @@
+{
+  "base": "7350f8b19cc11cd54ec8d160514e96dc1f34c69e",
+  "frozenSha256": {
+    "src/operators.ts": "10f53b8ab82a81afca673a5a0426ce1224b8590210f219727c555c2b3f89745f",
+    "src/operators/hasProperty.ts": "b45e86453164ec8b228f4af33e0a73bc6a3d6e4d17a85418179e3408ca96d9a9",
+    "src/conversion/toString.ts": "40ecef56819c72a920d09d4a1b9fbbfedf5b942320d486c989957d0aed4103bd",
+    "src/parseECMACompliant.ts": "c719ec106c12cdddab3d0c453dca0447951db1aec3f214d4d2fc4a05c7ee556b",
+    "test/in-operator.spec.ts": "a7844f6d6a02b3288e60495595bd680a48780f2e6a241d953da39aca3b25876a",
+    "test/node-opaque-builtins.spec.ts": "e771495e59eb4fbcf63b5549acbd7ac33fb55bf462d166e649f83e93e9ee5fe5",
+    "test/test262.spec.ts": "77d536d64ab5865c89b4dbfdf79aa2579cf42371c973b27c8534cce59b50cb43"
+  },
+  "note": "test/test262.spec.ts SHA before release to root for subsequent method additions. Focused green run on shared worktree with concurrent root edits. in-candidates.json hashes test262-parser contents, raw file hashes here.",
+  "wholeFilesSha256": {
+    "language/expressions/in/S11.8.7_A1.js": "eb6874ad99289dc15b1eb764d60ffc68cbdb144b3221c3f6229f20250ce3cdf9",
+    "language/expressions/in/S11.8.7_A2.1_T1.js": "56af360df7c7e7440dc148424475b1caa84fe960e30648251bcd8c1bbd4ed6f9",
+    "language/expressions/in/S11.8.7_A2.1_T2.js": "7c2ae6dc78ce5baaf6ddda25df8e902905978c27b9b88ec384509a1d8fe12025",
+    "language/expressions/in/S11.8.7_A2.1_T3.js": "3597e728bdaf71ae4c391de44ee52433c489fc027e365cbb5d8ad2919878741a",
+    "language/expressions/in/S11.8.7_A2.4_T1.js": "96a159b020a0fbcc31aff12d85777f7326a77f99835d4667955e460038205fd8",
+    "language/expressions/in/S11.8.7_A2.4_T2.js": "d20e4f762d2324376916fd08d713f29e4cf544ce67e164b923814ffe17aa3f8f",
+    "language/expressions/in/S11.8.7_A2.4_T3.js": "67a67f7e7a35e64be64e9f62d43cbfc4177dd9da6f5b19016339052446ec565e",
+    "language/expressions/in/S11.8.7_A2.4_T4.js": "9a3ef3af66393457509ddbf954f1344a774e1cd02dae615ca831277771c988e2",
+    "language/expressions/in/S11.8.7_A3.js": "2f513dd3e9715f970e187edd54c129097cb1914b8563e71b18252b2dedc9dc2e",
+    "language/expressions/in/S11.8.7_A4.js": "0bf6f9e8d14ee281ddcb9edf1251a3d82c1cc8d053fcc2e00cda9928b5f6572a",
+    "language/expressions/in/S8.12.6_A1.js": "da0899a6f26d8eed57685648db34525ad719b40cde085b833aa623cd0adb5768",
+    "language/expressions/in/S8.12.6_A2_T1.js": "01f877b743518207050a53ea4c4c477854390e68c760d42c263f9e8d7c683edb",
+    "language/expressions/in/S8.12.6_A2_T2.js": "f7ccff1e1bd46e7663e471a060a57325bb10fe0252098b16d5acfe8185092f19",
+    "language/expressions/in/S8.12.6_A3.js": "c80e81f16d264a7451d4f39c23902866169215da4c22e9c52f96a2021f2677a6"
+  },
+  "active": [
+    "language/expressions/in/S11.8.7_A2.1_T2.js",
+    "language/expressions/in/S11.8.7_A2.1_T3.js",
+    "language/expressions/in/S11.8.7_A2.4_T2.js",
+    "language/expressions/in/S11.8.7_A2.4_T3.js",
+    "language/expressions/in/S11.8.7_A3.js",
+    "language/expressions/in/S11.8.7_A4.js",
+    "language/expressions/in/S8.12.6_A1.js",
+    "language/expressions/in/S8.12.6_A2_T1.js",
+    "language/expressions/in/S8.12.6_A2_T2.js",
+    "language/expressions/in/S8.12.6_A3.js"
+  ],
+  "activeVariants": 20,
+  "deferred": [
+    "language/expressions/in/S11.8.7_A1.js",
+    "language/expressions/in/S11.8.7_A2.1_T1.js",
+    "language/expressions/in/S11.8.7_A2.4_T1.js",
+    "language/expressions/in/S11.8.7_A2.4_T4.js"
+  ],
+  "evidenceSha256": {
+    "in-precedence-red.log": "60fe2c071432d70a9d8c256c753c5a6a86e59c161d36bc5c1b73da4ea6b2adf0",
+    "in-candidates.json": "dce47bcb212f11209f5a6898ae12893336169b9257ef7328afc00b5411648d71",
+    "in-types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "in-density.log": "20ab45bf8502f23c392462c2e6d7ee1d4773ef9a271c5102a204f3a93381abb8",
+    "in-survey.txt": "7b440de8997e615ef89976d1fb5c632485e54d83efa9e47431759916a7a634d6",
+    "in-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "in-baseline-candidates.json": "0fb09d61f3b0c243427a2af81ac273a3dd049652dea9dc61383849d5169e04f3",
+    "in-precedence.log": "4dacd171813715bc68f1d5dd0b1eecaf518d86c995deb18bcca47db8634fe91c",
+    "in-green.log": "bac115270a4eea266965561f453814e61158d9c47070d3d1fc6fd3a2747a8671",
+    "in-baseline.log": "4a69fcfbdb55bea01dbd06200f31bb0fde47882afaa0d5552ea6fa40a24d1b98",
+    "in-first.log": "1181f4039e4b15a98cfa43f2dd454949dad335b663d6fbe0afb6edc121bbe377",
+    "in-red.log": "8afe110e7e6994ff983d749d65baef6289a2ed801bb42763fd5bf9b738a5499e",
+    "in-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "env": "PATH prefixed with pinned bin; PROPHET_NODE_BINARY set to pinned node",
+  "runner": "node .yarn/releases/yarn-3.1.1.cjs",
+  "runs": [
+    [
+      "red",
+      1,
+      "test --runInBand test/in-operator.spec.ts",
+      "13 failed"
+    ],
+    [
+      "baseline",
+      1,
+      "test --runInBand test/node-opaque-builtins.spec.ts test/in-operator.spec.ts",
+      "18 failed 46 passed including temporary survey"
+    ],
+    [
+      "precedence-red",
+      1,
+      "test --runInBand test/in-operator.spec.ts",
+      "2 failed including unsupported bitwise evaluation, moved bitwise check to parser shape"
+    ],
+    [
+      "density",
+      0,
+      "test --runInBand test/in-operator.spec.ts",
+      "16 passed"
+    ],
+    [
+      "green",
+      0,
+      "test --runInBand test/in-operator.spec.ts test/node-opaque-builtins.spec.ts test/test262.spec.ts test/for-in.spec.ts test/array-indexof.spec.ts test/p011-correction-review.spec.ts test/addition-assignment.spec.ts test/cli-process-env-review.spec.ts",
+      "1633 passed, 46 skipped"
+    ],
+    [
+      "typecheck",
+      0,
+      "typecheck",
+      "passed"
+    ]
+  ]
+}

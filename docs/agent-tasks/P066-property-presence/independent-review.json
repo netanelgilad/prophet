@@ -1,0 +1,180 @@
+{
+  "baseline": "7350f8b19cc11cd54ec8d160514e96dc1f34c69e",
+  "head": "7350f8b19cc11cd54ec8d160514e96dc1f34c69e",
+  "started": "2026-12-12T17:55:21.176693+00:00",
+  "cwd": "/Users/netanelgilad/.codex/worktrees/p066-in/prophet",
+  "reviewer": "p066_review",
+  "node": "v24.21.0",
+  "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "before": {
+    "src/ASTResolvers.ts": "9204ebf8ffda37eba2c18d1704c3badceea924ecc5aa359e56c0a37366c254af",
+    "src/Function/Function.ts": "4de33d96924e86dc3aef79defb87e35fb9de3b2eee6cd6479b6c98a0b77acf92",
+    "src/cli/environment.ts": "0d16c95fe7cb2d4e48548d07095095308fcff2b9643a2be1bfd79887f4d5b6f6",
+    "src/cli/runtime.ts": "5de732759af6826a66f39e4651f9a88cdc742a8e770cfea780539484abbcaae6",
+    "src/conversion/toString.ts": "40ecef56819c72a920d09d4a1b9fbbfedf5b942320d486c989957d0aed4103bd",
+    "src/node/process.ts": "c90978eb8156da9d07c133ff331fd2a4890a9996ac7be417ab3456c9f811643a",
+    "src/operators.ts": "10f53b8ab82a81afca673a5a0426ce1224b8590210f219727c555c2b3f89745f",
+    "src/operators/hasProperty.ts": "b45e86453164ec8b228f4af33e0a73bc6a3d6e4d17a85418179e3408ca96d9a9",
+    "src/parseECMACompliant.ts": "c719ec106c12cdddab3d0c453dca0447951db1aec3f214d4d2fc4a05c7ee556b",
+    "test/cli-environment.spec.ts": "13e8e67c51b1140a7f8fa534511ff1d32406ffe1c77287175066a7c013a41bd2",
+    "test/concise-method.spec.ts": "e5928a1a9062f4a795333dcedf42ff350296638c19eeb5f2551beb1e60efa853",
+    "test/in-operator-review.spec.ts": "38d95a504c91e13a9ffea7cf0c7c93ecea8dba2e1e536b2a721e16ec8876d582",
+    "test/in-operator.spec.ts": "a7844f6d6a02b3288e60495595bd680a48780f2e6a241d953da39aca3b25876a",
+    "test/node-opaque-builtins.spec.ts": "e771495e59eb4fbcf63b5549acbd7ac33fb55bf462d166e649f83e93e9ee5fe5",
+    "test/test262.spec.ts": "1b38f3826ec3f00e5a822d37796bc886a2527646938a5c09dd4e2ca5057425aa"
+  },
+  "runs": [
+    {
+      "command": "git diff --check 7350f8b -- src test",
+      "exit": 0,
+      "log": "/tmp/prophet-p066/review-final-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "command": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/tmp/prophet-p066/review-final-type.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    {
+      "command": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node .yarn/releases/yarn-3.1.1.cjs test --runInBand --runTestsByPath test/addition-assignment-review.spec.ts test/addition-assignment.spec.ts test/array-indexof-review.spec.ts test/array-indexof.spec.ts test/arrow-functions.spec.ts test/cli-environment-arguments.spec.ts test/cli-environment-parser-review.spec.ts test/cli-environment-review.spec.ts test/cli-environment-semantic-review.spec.ts test/cli-environment-validation.spec.ts test/cli-environment.spec.ts test/cli-process-env-review.spec.ts test/concise-method.spec.ts test/for-in.spec.ts test/function-bind.spec.ts test/function-early-errors.spec.ts test/function-kind-gaps.spec.ts test/function-parameters-metadata.spec.ts test/in-operator-review.spec.ts test/in-operator.spec.ts test/instanceof-internal.spec.ts test/instanceof.spec.ts test/intrinsic-construction-review.spec.ts test/intrinsic-construction.spec.ts test/node-opaque-builtins.spec.ts test/node-process-environment.spec.ts test/node-process-path-integration.spec.ts test/object-bindings.spec.ts test/object-spread.spec.ts test/opaque-host-functions.spec.ts test/p011-correction-review.spec.ts test/regexp-constructor-review.spec.ts test/regexp-constructor.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p066/review-final-test.log",
+      "sha256": "0fabadc9665a2572b170268ffecd38f235edcc1531cb186e8edd6c3f3577b9b9",
+      "summary": [
+        "Test Suites: 34 passed, 34 total",
+        "Tests:       46 skipped, 2291 passed, 2337 total",
+        "Time:        38.286s"
+      ]
+    }
+  ],
+  "evidence": {
+    "packages": {
+      "path": "/tmp/prophet-p066/packages.json",
+      "sha256": "ba5a99df85e3ab8c4f8d44e49aa94261da84885a117e3b6632e78d20b740a136"
+    },
+    "review-method-red": {
+      "path": "/tmp/prophet-p066/review-method-red.json",
+      "sha256": "03c3e7f49587744ae2db16104cc82ea239730f7e7a3064068ca11bcc04c715d1"
+    },
+    "review-method-candidates": {
+      "path": "/tmp/prophet-p066/review-method-candidates.json",
+      "sha256": "8475bb80eed6f3820d864e11af28631892680eac863d75e0ed5ff5befe7de703",
+      "whole": 21,
+      "variants": 31,
+      "passes": [
+        "language/expressions/object/method-definition/name-invoke-ctor.js",
+        "language/expressions/object/method-definition/name-invoke-fn-no-strict.js",
+        "language/expressions/object/method-definition/name-invoke-fn-strict.js",
+        "language/expressions/object/method-definition/name-param-id-yield.js",
+        "language/expressions/object/method-definition/name-param-init-yield.js",
+        "language/expressions/object/method-definition/name-param-redecl.js",
+        "language/expressions/object/method-definition/name-params.js",
+        "language/expressions/object/method-definition/name-prop-name-eval-error.js",
+        "language/expressions/object/method-definition/name-prop-name-yield-id.js",
+        "language/expressions/object/method-definition/name-prototype-prop.js",
+        "language/expressions/object/method-definition/name-super-call-body.js",
+        "language/expressions/object/method-definition/name-super-call-param.js"
+      ],
+      "active_matches_passing": true,
+      "matching_test262_parser_body_hashes": true,
+      "raw_files_match_locked_archive": true,
+      "raw_sha256": {
+        "language/expressions/object/method-definition/name-invoke-ctor.js": "368867612a27ccf6e58c9c378d8d1fa1fc66dd721442cbefeee19c1f3c4d406c",
+        "language/expressions/object/method-definition/name-invoke-fn-no-strict.js": "c553cfc1db967a9e3826548b739eaa7c5c591d8f3fe31b639a334e108c53fb49",
+        "language/expressions/object/method-definition/name-invoke-fn-strict.js": "434d602de86258e499dbb1736c70714143ac0a578d1ea502435c3c726194935c",
+        "language/expressions/object/method-definition/name-length-dflt.js": "dcea470c2330b8319658c07fdf22633ca46d9d7a166c159d14922b677147eca8",
+        "language/expressions/object/method-definition/name-length.js": "9ed260c6f8741d9b864609e4093128a6db80f75bc66ab18ddd3fb9d30929969b",
+        "language/expressions/object/method-definition/name-name-prop-string.js": "b5b4c8fbc17e4d640e10672cffe1edfecba6efcfe0b690f7751c03da47c8ea02",
+        "language/expressions/object/method-definition/name-name-prop-symbol.js": "b02f3373854a27cb7651186377ddea1b9d9a1c1dbdd24701bfcd793a1e4ad670",
+        "language/expressions/object/method-definition/name-param-id-yield.js": "4e4a4519a11f80c069c6cbd07bcd1df70d202670ed2cd50fadc3885dac1d512a",
+        "language/expressions/object/method-definition/name-param-init-yield.js": "bff62966bed5c0d54cd4a38f220a40c94eb652d2ebb85027bd6df22180cc9076",
+        "language/expressions/object/method-definition/name-param-redecl.js": "f74e8300ed8e08bb16a0561c7c6ff4fbc7d6aad9a38607bb1022c8f2e8ce1a66",
+        "language/expressions/object/method-definition/name-params.js": "384969b5895c1bd54cb1fcd45b9d64ea1664c2fb959bf50e2fddd504b2c92461",
+        "language/expressions/object/method-definition/name-prop-name-eval-error.js": "02998a67b0039fb020852d351a25deb732213f517208155428e355aad016af3e",
+        "language/expressions/object/method-definition/name-prop-name-yield-expr.js": "e6084dd7e14ea74816e4b1822ab6f76dc3e6f2a0879a99f26cac1e410ae68621",
+        "language/expressions/object/method-definition/name-prop-name-yield-id.js": "eb2104a7f9c550723c0896b3984abb4e377fcfd9e88ff0bcab8ff2a35bb14430",
+        "language/expressions/object/method-definition/name-property-desc.js": "ce728762660fb6082323e688c3365e37fa55a49a53c0c4347861cf1c5c6803a0",
+        "language/expressions/object/method-definition/name-prototype-prop.js": "f7806d992891fc63d7044db8dbb12ba3d11b48f25b96aeb3cd83a58c37af871e",
+        "language/expressions/object/method-definition/name-prototype.js": "7873aeaabdd66f55d9cfcaef71b23fa6aafbd3bb70cb5aba5959bf7b7b90b9cb",
+        "language/expressions/object/method-definition/name-super-call-body.js": "2b1d4e1f48ad3e516d80ae1e04520d410fccb60ce64c531c399414b3ba7bea37",
+        "language/expressions/object/method-definition/name-super-call-param.js": "8e2e45d9b8ce764686f3a375c622ebe01bf5bfec1136001068c91c1f151a54e8",
+        "language/expressions/object/method-definition/name-super-prop-body.js": "f9d5f8eb21a42976141dfc8ddf1a41d1f07b5b4d0b7b92c7ac8af4d544a7c45c",
+        "language/expressions/object/method-definition/name-super-prop-param.js": "490c6491daa1e66d66fffe5b0a6da45f88af025849ab75198f890e77d42383e1"
+      }
+    },
+    "in-candidates": {
+      "path": "/tmp/prophet-p066/in-candidates.json",
+      "sha256": "dce47bcb212f11209f5a6898ae12893336169b9257ef7328afc00b5411648d71",
+      "whole": 14,
+      "variants": 27,
+      "passes": [
+        "language/expressions/in/S11.8.7_A2.1_T2.js",
+        "language/expressions/in/S11.8.7_A2.1_T3.js",
+        "language/expressions/in/S11.8.7_A2.4_T2.js",
+        "language/expressions/in/S11.8.7_A2.4_T3.js",
+        "language/expressions/in/S11.8.7_A3.js",
+        "language/expressions/in/S11.8.7_A4.js",
+        "language/expressions/in/S8.12.6_A1.js",
+        "language/expressions/in/S8.12.6_A2_T1.js",
+        "language/expressions/in/S8.12.6_A2_T2.js",
+        "language/expressions/in/S8.12.6_A3.js"
+      ],
+      "active_matches_passing": true,
+      "matching_test262_parser_body_hashes": true,
+      "raw_files_match_locked_archive": true,
+      "raw_sha256": {
+        "language/expressions/in/S11.8.7_A1.js": "eb6874ad99289dc15b1eb764d60ffc68cbdb144b3221c3f6229f20250ce3cdf9",
+        "language/expressions/in/S11.8.7_A2.1_T1.js": "56af360df7c7e7440dc148424475b1caa84fe960e30648251bcd8c1bbd4ed6f9",
+        "language/expressions/in/S11.8.7_A2.1_T2.js": "7c2ae6dc78ce5baaf6ddda25df8e902905978c27b9b88ec384509a1d8fe12025",
+        "language/expressions/in/S11.8.7_A2.1_T3.js": "3597e728bdaf71ae4c391de44ee52433c489fc027e365cbb5d8ad2919878741a",
+        "language/expressions/in/S11.8.7_A2.4_T1.js": "96a159b020a0fbcc31aff12d85777f7326a77f99835d4667955e460038205fd8",
+        "language/expressions/in/S11.8.7_A2.4_T2.js": "d20e4f762d2324376916fd08d713f29e4cf544ce67e164b923814ffe17aa3f8f",
+        "language/expressions/in/S11.8.7_A2.4_T3.js": "67a67f7e7a35e64be64e9f62d43cbfc4177dd9da6f5b19016339052446ec565e",
+        "language/expressions/in/S11.8.7_A2.4_T4.js": "9a3ef3af66393457509ddbf954f1344a774e1cd02dae615ca831277771c988e2",
+        "language/expressions/in/S11.8.7_A3.js": "2f513dd3e9715f970e187edd54c129097cb1914b8563e71b18252b2dedc9dc2e",
+        "language/expressions/in/S11.8.7_A4.js": "0bf6f9e8d14ee281ddcb9edf1251a3d82c1cc8d053fcc2e00cda9928b5f6572a",
+        "language/expressions/in/S8.12.6_A1.js": "da0899a6f26d8eed57685648db34525ad719b40cde085b833aa623cd0adb5768",
+        "language/expressions/in/S8.12.6_A2_T1.js": "01f877b743518207050a53ea4c4c477854390e68c760d42c263f9e8d7c683edb",
+        "language/expressions/in/S8.12.6_A2_T2.js": "f7ccff1e1bd46e7663e471a060a57325bb10fe0252098b16d5acfe8185092f19",
+        "language/expressions/in/S8.12.6_A3.js": "c80e81f16d264a7451d4f39c23902866169215da4c22e9c52f96a2021f2677a6"
+      }
+    }
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9204ebf8ffda37eba2c18d1704c3badceea924ecc5aa359e56c0a37366c254af",
+    "src/Function/Function.ts": "4de33d96924e86dc3aef79defb87e35fb9de3b2eee6cd6479b6c98a0b77acf92",
+    "src/cli/environment.ts": "0d16c95fe7cb2d4e48548d07095095308fcff2b9643a2be1bfd79887f4d5b6f6",
+    "src/cli/runtime.ts": "5de732759af6826a66f39e4651f9a88cdc742a8e770cfea780539484abbcaae6",
+    "src/conversion/toString.ts": "40ecef56819c72a920d09d4a1b9fbbfedf5b942320d486c989957d0aed4103bd",
+    "src/node/process.ts": "c90978eb8156da9d07c133ff331fd2a4890a9996ac7be417ab3456c9f811643a",
+    "src/operators.ts": "10f53b8ab82a81afca673a5a0426ce1224b8590210f219727c555c2b3f89745f",
+    "src/operators/hasProperty.ts": "b45e86453164ec8b228f4af33e0a73bc6a3d6e4d17a85418179e3408ca96d9a9",
+    "src/parseECMACompliant.ts": "c719ec106c12cdddab3d0c453dca0447951db1aec3f214d4d2fc4a05c7ee556b",
+    "test/cli-environment.spec.ts": "13e8e67c51b1140a7f8fa534511ff1d32406ffe1c77287175066a7c013a41bd2",
+    "test/concise-method.spec.ts": "e5928a1a9062f4a795333dcedf42ff350296638c19eeb5f2551beb1e60efa853",
+    "test/in-operator-review.spec.ts": "38d95a504c91e13a9ffea7cf0c7c93ecea8dba2e1e536b2a721e16ec8876d582",
+    "test/in-operator.spec.ts": "a7844f6d6a02b3288e60495595bd680a48780f2e6a241d953da39aca3b25876a",
+    "test/node-opaque-builtins.spec.ts": "e771495e59eb4fbcf63b5549acbd7ac33fb55bf462d166e649f83e93e9ee5fe5",
+    "test/test262.spec.ts": "1b38f3826ec3f00e5a822d37796bc886a2527646938a5c09dd4e2ca5057425aa"
+  },
+  "finished": "2026-12-12T17:56:02.102772+00:00",
+  "verified_commit": "f7a2f98db4e7318e6cac5321c41b7749bbb12e93",
+  "findings": [
+    "Independent Node comparison first exposed own prototype on concise methods. Root corrected creation to remove [[Construct]] and prototype without changing receiver binding. The direct, borrowed, computed and prototype-reassignment cases pass. Two newly passing Test262 files are name-invoke-ctor.js and name-prototype-prop.js.",
+    "Checked property conversion rebinding and branch-specific throw, prototype and partial own absence guards, symbolic density, RHS first check and deferred unsupported paths. Nested grouping, mixed equality and logical expressions, comments and short-circuit side effects agree with pinned Node on admitted cases.",
+    "Compared installed supports-color and has-flag source trees against locked archive files and SHA512. Declared pipe and OS identity, undeclared key split with earlier effects, native comparison for both FORCE_COLOR alternatives and absent with terminator all passed.",
+    "All 15 tested files match f7a2f98 byte-for-byte. No blocking review findings remain."
+  ],
+  "limitations": [
+    "Reconstructed nested binary nodes use outer operand bounds and may omit grouping punctuation. Existing parser admission and NoIn limitations remain.",
+    "Open keys, exotic properties and unmodeled prototypes can stop analysis. Tests cover selected package inputs and declared pipes only, with opaque os and no arbitrary stream operations.",
+    "46 skipped in focused selection. Passing active Test262 cases are not full corpus coverage."
+  ],
+  "test262Archive": {
+    "file": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+  }
+}

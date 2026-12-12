@@ -2627,3 +2627,17 @@ The [survey](agent-tasks/P065-array-indexof/array-candidates.json) retains
 every error including four metadata exclusions. The [inventory](agent-tasks/P065-array-indexof/test262-inventory.json)
 preserves all historical skips. Native argv checks and unchanged has-flag
 are separate from language conformance. No stable gap closes.
+
+## P066 reconciliation — property presence and output pipes
+
+OBJ-001/003 and LANG-001/006/009 cover presence through 128 prototype objects,
+cycles, exotic or symbolic keys, custom conversion protocols, segmented arrays,
+partial hosts and unknown prototypes. Unsupported lookups cannot establish
+absence. Concise methods lack construction. Broader method metadata and super
+remain open. Relational precedence repair leaves approximate inner grouping
+ranges and does not extend NoIn grammar.
+
+PROCESS-001/HOST-002/REPORT-001 retain [pipe assumptions](node-process.md#declared-pipe-observations),
+opaque os APIs, terminal detection and write outcomes. TEST-001/004 retain
+[all historical skips](agent-tasks/P066-property-presence/test262-inventory.json)
+and the remaining candidate failures. No gap closes.

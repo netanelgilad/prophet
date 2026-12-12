@@ -127,3 +127,11 @@ unchanged package behavior. The following complete tests remain outside scope.
 - [test-process-argv-0.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-argv-0.js) uses child streams and an exit handler.
 - [test-process-exec-argv.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-process-exec-argv.js) exercises subprocess and worker execution flags.
 - [test-preload-print-process-argv.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-preload-print-process-argv.js) creates a preload file and spawns a child.
+
+### Declared pipe observations
+
+See [CLI pipes](cli.md#output-pipes). Node v24.21.0 captured pipes provide
+the native control. Remaining upstream candidates at 955266bfdd854cd280dffd47548673914484e4c0
+include test/parallel/test-stdout-stderr-reading.js (socket reads),
+test-stdout-stderr-write.js (writes) and test-os.js (OS APIs including tmpdir).
+The opaque os export supplies identity only. These cases remain inactive.
