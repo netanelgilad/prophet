@@ -464,7 +464,7 @@ test("the imported Layer request helper forwards only the thrown branch to next"
   }
 });
 
-test("the original Layer constructor reaches the loop after parameter replacement",()=>{
+test("the original Layer constructor reaches regex execution after parameter replacement",()=>{
   installExpressLayer();
   const source=`
     const Layer=require("express/lib/router/layer");
@@ -474,7 +474,7 @@ test("the original Layer constructor reaches the loop after parameter replacemen
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/WhileStatement/);
+  expect(result.diagnostic).toMatch(/Unmodeled host property .exec./);
   expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
