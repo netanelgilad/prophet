@@ -527,6 +527,15 @@ for (const maxEvents of [0, 1]) test(`a declared flag controls a nested dependen
       expect(resolveBoolean(strictEquality(submit.args[index],expected,knowledge),knowledge)).toBe(true);
     }
     expect(submit.origin.activation).toBeUndefined();
+    // The helper has already returned. Its actual enqueue site still explains
+    // why this deferred host operation runs, without reviving its stack.
+    const cause = submit.origin.scheduledBy;
+    expect(cause).toBeDefined();
+    expect(cause).toBe(calls(events,"net.socket.initiate")[0].call.origin.scheduledBy);
+    expect(cause.sourceFile).toBe(filename);
+    expect(cause.activation).toBe(connect.origin.activation);
+    expect(cause.parent).toBeUndefined();
+    expect(connect.origin.scheduledBy).toBeUndefined();
     const state = phase(socket,context);
     const stopped = isExecutionBoundary(completion);
     const accepted = state.phase.value !== "submission-failed";
@@ -543,6 +552,7 @@ for (const maxEvents of [0, 1]) test(`a declared flag controls a nested dependen
     expect(maxEvents).toBe(1);
     expect(completed).toHaveLength(1);
     expect(completed[0].call.receiver).toBe(socket);
+    expect(completed[0].call.origin.scheduledBy).toBeUndefined();
     expect(state.completionPending).toMatchObject({value:false});
     expect(operations.indexOf("net.socket.completion")).toBeGreaterThan(operations.indexOf("net.socket.submit"));
     if (stopped) {

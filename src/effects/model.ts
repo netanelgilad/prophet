@@ -1,6 +1,6 @@
 import { Any, TESBoolean } from "../types";
 import { Heap } from "../execution-context/Heap";
-import { InterpretedActivation } from "../execution-context/ExecutionContext";
+import { InterpretedActivation, JobOrigin } from "../execution-context/ExecutionContext";
 import { Knowledge } from "../symbolic/model";
 
 export type HostCall = {
@@ -12,6 +12,7 @@ export type HostCall = {
   readonly origin: {
     readonly sourceFile?: string;
     readonly activation?: InterpretedActivation;
+    readonly scheduledBy?: JobOrigin;
   };
 };
 

@@ -34,6 +34,14 @@ export type InterpretedActivation = {
   readonly parent?: InterpretedActivation;
 };
 
+// A distinct immutable identity per FIFO enqueue. The parent is the cause
+// of the currently delivered job, separate from synchronous caller ancestry.
+export type JobOrigin = {
+  readonly sourceFile?: string;
+  readonly activation?: InterpretedActivation;
+  readonly parent?: JobOrigin;
+};
+
 export type TExecutionContext = {
   value: {
     thisValue: Any;
@@ -53,6 +61,7 @@ export type TExecutionContext = {
     // creation. This is not a V8 stack: generated/eval source remains unknown.
     sourceFile?: string;
     activation?: InterpretedActivation;
+    scheduledBy?: JobOrigin;
     // Temporary proof-session hooks, never installed for ordinary execution.
     interceptCall?: (
       callee: Any, args: Any[], context: TExecutionContext, receiver?: Any
@@ -92,10 +101,10 @@ export function ExecutionContext(value: any): TExecutionContext & { type: "Execu
       }
     });
   }
-  return {
-    type: "ExecutionContext",
-    value: { stderr: "", ...value, environment, environments, scope }
-  };
+  const state = { stderr: "", ...value, environment, environments, scope };
+  // No scheduling metadata is present outside FIFO delivery.
+  if (state.scheduledBy === undefined) delete state.scheduledBy;
+  return { type: "ExecutionContext", value: state };
 }
 
 export function resolveBinding(

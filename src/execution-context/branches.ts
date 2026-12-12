@@ -34,6 +34,9 @@ export function mergeContexts(
   if (consequent.value.activation !== alternate.value.activation) {
     throw new Error("Cannot merge contexts with different interpreted activations");
   }
+  if (consequent.value.scheduledBy !== alternate.value.scheduledBy) {
+    throw new Error("Cannot merge contexts with different active job origins");
+  }
   const knowledge = base.value.knowledge || [];
   const select = (yes: Any, no: Any) => selectValue(condition, yes, no, knowledge);
   const mergeProperties = (
@@ -131,6 +134,7 @@ export function mergeContexts(
     environments,
     strict: consequent.value.strict,
     activation: consequent.value.activation,
+    scheduledBy: consequent.value.scheduledBy,
     sourceFile: consequent.value.sourceFile === alternate.value.sourceFile
       ? consequent.value.sourceFile : undefined,
     thisValue: select(consequent.value.thisValue, alternate.value.thisValue),

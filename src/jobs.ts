@@ -5,7 +5,7 @@ import { mapCompletions } from "./evaluate";
 import { captureExecutionBoundary, ExecutionBudgetError, withAnalysisFailureContext } from "./execution-context/analysis-failure";
 import { assumeInContext, BranchResult, mergeBranchResults } from "./execution-context/branches";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
-import { TExecutionContext } from "./execution-context/ExecutionContext";
+import { ExecutionContext, JobOrigin, TExecutionContext } from "./execution-context/ExecutionContext";
 import { getArrayElements, getProperties, writeProperty } from "./execution-context/Heap";
 import { ESObject, TESObject } from "./Object";
 import { choiceOf, resolveBoolean } from "./symbolic";
@@ -33,7 +33,14 @@ export function createJobQueue(): JobQueue {
   return {
     state,
     enqueue(callback, args, context, receiver = Undefined) {
+      const { sourceFile, activation, scheduledBy: parent } = context.value;
+      const scheduledBy: JobOrigin = Object.freeze({
+        ...(sourceFile !== undefined && { sourceFile }),
+        ...(activation && { activation }),
+        ...(parent && { parent })
+      });
       const job = ESObject({ callback, args: ESArray(args.slice()), receiver });
+      job.hostSlots = Object.freeze({ scheduledBy });
       return withValue(getProperties(state, context).pending, context, (pending, branch) =>
         [Undefined, save(entries(pending, branch).concat([job]), branch)]);
     },
@@ -107,12 +114,16 @@ export function createJobQueue(): JobQueue {
             delivered++;
             const job = jobs[0] as TESObject;
             const fields = getProperties(job, current);
-            const active = writeProperty(state, "active", job, save(jobs.slice(1), current));
+            const dequeued = writeProperty(state, "active", job, save(jobs.slice(1), current));
+            const active = ExecutionContext({ ...dequeued.value, scheduledBy: job.hostSlots!.scheduledBy });
             // Analysis failures retain active work. Language completions clear
             // it, including throws whose remaining queue must stay unexecuted.
             return withAnalysisFailureContext(active, () => mapCompletions(
               invoke(fields.callback, entries(fields.args, active), active, fields.receiver),
-              (completion, after) => [completion, writeProperty(state, "active", Undefined, after)]));
+              (completion, after) => {
+                const cleared = writeProperty(state, "active", Undefined, after);
+                return [completion, ExecutionContext({ ...cleared.value, scheduledBy: current.value.scheduledBy })];
+              }));
           }));
           if (scheduled) break;
           result = step;

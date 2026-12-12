@@ -23,7 +23,8 @@ export function createHostFunction(operation: string, model?: HostModel) {
     if (!model) throw new Error(`Unmodeled host operation '${operation}'`);
     const call: HostCall = Object.freeze({ id: {}, operation, target: fn, receiver,
       args: Object.freeze(args.slice()),
-      origin: Object.freeze({ sourceFile: context.value.sourceFile, activation: context.value.activation }) });
+      origin: Object.freeze({ sourceFile: context.value.sourceFile, activation: context.value.activation,
+        ...(context.value.scheduledBy && { scheduledBy: context.value.scheduledBy }) }) });
     const snapshot = (current: TExecutionContext) => ({ call,
       heap: current.value.heap, knowledge: current.value.knowledge || [] });
     const started = appendEffect({ ...snapshot(context), kind: "call" }, context);
