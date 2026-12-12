@@ -6,7 +6,9 @@ import { tmpdir } from "os";
 import { join, resolve } from "path";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
 import { getArrayElements, getProperties } from "../src/execution-context/Heap";
-import { choiceOf, resolveBoolean } from "../src/symbolic";
+import { choiceOf, resolveBoolean, strictEquality } from "../src/symbolic";
+import { ESString } from "../src/string/String";
+import { ESNumber } from "../src/types";
 
 const packageDirectory = resolve("node_modules/node-notifier");
 const sourceHash = "6d8fdba983f2589ac744b68437918c63e679a962c4e06007b4f81cb089fdb103";
@@ -47,16 +49,20 @@ function decodeGraph(graph: any): any {
   for (const key of Object.keys(graph.roots)) roots[key] = decode(graph.roots[key]);
   return roots;
 }
-function cli(source: string, expectedStatus = 2, maxEvents = 0) {
-  const target = join(directory, "node_modules/node-notifier");
-  mkdirSync(join(directory, "node_modules"), { recursive:true });
+function cli(source: string, expectedStatus = 2, maxEvents = 0,
+  options?: { callerDirectory: string; environment: object }) {
+  const caller = options ? options.callerDirectory : directory;
+  const target = join(caller, "node_modules/node-notifier");
+  mkdirSync(join(caller, "node_modules"), { recursive:true });
   // Keep the complete existing package available; never rewrite/extract a helper.
   copySync(packageDirectory, target);
   expect(hash(readFileSync(join(target, "lib/checkGrowl.js")))).toBe(sourceHash);
   expect(hash(readFileSync(join(target, "package.json")))).toBe(manifestHash);
   writeFileSync(join(directory, "entry.cjs"), source);
+  if (options) writeFileSync(join(directory, "input.json"), JSON.stringify(options.environment));
+  const envArgs = options ? ["--environment", "input.json"] : [];
   const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-    [resolve("bin/prophet.js"), "--max-events", String(maxEvents), "--", "entry.cjs"], {
+    [resolve("bin/prophet.js"), ...envArgs, "--max-events", String(maxEvents), "--", "entry.cjs"], {
       cwd:directory,encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,
       env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}
     });
@@ -419,3 +425,146 @@ test("second selected arrival completes unchanged checkGrowl shutdown while read
  expect(path.context.value.activation).toBeUndefined();
  expect(getProperties(path.context.value.global.hostSlots.externalEvents,path.context).active).toMatchObject({type:'undefined'});
 });
+
+for (const maxEvents of [0, 1]) test(`a declared flag controls a nested dependency's deferred TCP submission with horizon ${maxEvents}`, () => {
+  const callerDirectory = join(directory, "node_modules/status-indicator");
+  mkdirSync(callerDirectory, { recursive:true });
+  const callerFile = join(callerDirectory, "index.js");
+  const callerManifest = join(callerDirectory, "package.json");
+  writeFileSync(join(directory, "package.json"), JSON.stringify({
+    name:"desktop-fixture", version:"1.0.0", dependencies:{ "status-indicator":"1.0.0" }
+  }));
+  writeFileSync(callerManifest, JSON.stringify({
+    name:"status-indicator", version:"1.0.0", main:"index.js", dependencies:{ "node-notifier":"5.4.0" }
+  }));
+  writeFileSync(callerFile, `
+    const check = require("node-notifier/lib/checkGrowl");
+    if (typeof check !== "function") throw "missing helper";
+    console.log("loaded");
+    module.exports = function updateStatus() {
+      if (process.env.CHECK_STATUS === "yes") {
+        check({host:process.env.STATUS_HOST, port:23053}, function(error, available) {
+          console.log(available ? "available" : "unavailable");
+        });
+      }
+    };
+  `);
+  const { roots, target } = cli(`
+    const manifest = require("./package.json");
+    const update = require("status-indicator");
+    update();
+    console.log("returned");
+    module.exports = manifest.version;
+  `, 2, maxEvents, { callerDirectory, environment: {
+    version:1, values:{ enabled:{symbolic:"boolean"}, direct:{symbolic:"boolean"} },
+    process:{ env:{
+      CHECK_STATUS:{select:{condition:{ref:"enabled"}, then:"yes", else:"no"}},
+      STATUS_HOST: maxEvents === 0 ? "127.0.0.1" :
+        {select:{condition:{ref:"direct"}, then:"127.0.0.1", else:"localhost"}}
+    } }
+  }});
+  const entry = join(directory, "entry.cjs");
+  const filename = join(target, "lib/checkGrowl.js");
+  const sources = roots.program.sources;
+  for (const path of [entry, join(directory,"package.json"), callerManifest, callerFile]) {
+    const bytes = readFileSync(path);
+    expect(sources.get(path)).toEqual({sha256:hash(bytes), byteLength:bytes.length});
+  }
+  expect(sources.get(filename)).toEqual({sha256:sourceHash,byteLength:536});
+  expect(sources.get(join(target, "package.json"))).toEqual({sha256:manifestHash,byteLength:1954});
+  const values = roots.initial.value.global.hostSlots["node.environment"].values;
+  const enabled = values.get("enabled");
+  expect(enabled).toMatchObject({type:"boolean",value:undefined});
+  const all = paths(roots);
+  expect(all).toHaveLength(maxEvents === 0 ? 3 : 8);
+  const histories: string[] = [];
+  for (const {events, context, completion} of all) {
+    const active = resolveBoolean(enabled, context.value.knowledge);
+    expect(active).toBeDefined();
+    const direct = resolveBoolean(values.get("direct"), context.value.knowledge);
+    const loaded = calls(events, "console.log")[0].call;
+    expect(loaded.args[0].value).toBe("loaded");
+    expect(loaded.origin.sourceFile).toBe(callerFile);
+    if (!isExecutionBoundary(completion)) expect(completion).toMatchObject({type:"string",value:"1.0.0"});
+    const operations = events.filter(e=>e.kind==="call").map(e=>e.call.operation);
+    if (!active) {
+      expect(direct).toBeUndefined();
+      expect(messages(events)).toEqual(["loaded","returned"]);
+      expect(operations.filter(op=>op.startsWith("net."))).toEqual([]);
+      expect(isExecutionBoundary(completion)).toBe(false);
+      histories.push("disabled");
+      continue;
+    }
+    expect(calls(events,"net.connect")).toHaveLength(1);
+    const connect = calls(events, "net.connect")[0].call;
+    expect(connect.origin.sourceFile).toBe(filename);
+    expect(connect.origin.activation.sourceFile).toBe(filename);
+    expect(connect.origin.activation.parent.sourceFile).toBe(callerFile);
+    expect(connect.origin.activation.parent.parent.sourceFile).toBe(entry);
+    const knowledge = context.value.knowledge;
+    if (maxEvents === 1) expect(direct).toBeDefined();
+    const address = direct === false ? "localhost" : "127.0.0.1";
+    expect(resolveBoolean(strictEquality(connect.args[1], ESString(address), knowledge), knowledge)).toBe(true);
+    expect(connect.args[0].value).toBe(23053);
+    if (direct === false) {
+      expect(completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+      expect(completion.message).toMatch(/canonical IPv4/);
+      expect(messages(events)).toEqual(["loaded"]);
+      expect(operations.filter(op=>op.startsWith("net."))).toEqual(["net.connect"]);
+      expect(events.some(e=>e.kind==="return" && e.call===connect)).toBe(false);
+      histories.push("dns");
+      continue;
+    }
+    expect(operations.filter(op=>op.startsWith("net.") || op==="console.log").slice(0,6)).toEqual([
+      "console.log", "net.connect", "net.socket.setTimeout", "console.log", "net.socket.initiate", "net.socket.submit"
+    ]);
+    const socket = socketOf(events);
+    expect(calls(events,"net.socket.submit")).toHaveLength(1);
+    const submit = calls(events,"net.socket.submit")[0].call;
+    expect(submit.receiver).toBe(socket);
+    expect(submit.args).toHaveLength(3);
+    for (const [index, expected] of [ESString("127.0.0.1"), ESNumber(23053), ESNumber(4)].entries()) {
+      expect(resolveBoolean(strictEquality(submit.args[index],expected,knowledge),knowledge)).toBe(true);
+    }
+    expect(submit.origin.activation).toBeUndefined();
+    const state = phase(socket,context);
+    const stopped = isExecutionBoundary(completion);
+    const accepted = state.phase.value !== "submission-failed";
+    expect(resolveBoolean(state.submissionAccepted, knowledge)).toBe(accepted);
+    const completed = calls(events,"net.socket.completion");
+    if (!completed.length) {
+      expect(stopped).toBe(!accepted);
+      expect(messages(events)).toEqual(["loaded","returned"]);
+      if (stopped) expect(completion.message).toMatch(/immediate submission failure/);
+      else expect(state.completionPending).toMatchObject({value:true});
+      histories.push(state.phase.value);
+      continue;
+    }
+    expect(maxEvents).toBe(1);
+    expect(completed).toHaveLength(1);
+    expect(completed[0].call.receiver).toBe(socket);
+    expect(state.completionPending).toMatchObject({value:false});
+    expect(operations.indexOf("net.socket.completion")).toBeGreaterThan(operations.indexOf("net.socket.submit"));
+    if (stopped) {
+      expect(messages(events)).toEqual(["loaded","returned"]);
+      expect(calls(events,"net.socket.end")).toHaveLength(0);
+      const reason = completion.message.match(/connection completion failure|partial readable|partial writable/);
+      expect(reason).toBeTruthy();
+      histories.push(reason[0]);
+    } else {
+      expect(state.phase.value).toBe("connected");
+      expect(messages(events)).toEqual(["loaded","returned","available"]);
+      const end = calls(events,"net.socket.end")[0].call;
+      expect(end.receiver).toBe(socket);
+      expect(end.origin.sourceFile).toBe(filename);
+      expect(end.origin.activation.parent).toBeUndefined();
+      const report = calls(events,"console.log")[2].call;
+      expect(report.origin.sourceFile).toBe(callerFile);
+      expect(report.origin.activation.parent).toBe(end.origin.activation);
+      histories.push("connected");
+    }
+  }
+  const expected = ["disabled","submission-failed","submitted"];
+  if (maxEvents === 1) expected.push("dns","connection completion failure","partial readable","partial writable","connected");
+  expect(histories.sort()).toEqual(expected.sort());
+}, 40000);
