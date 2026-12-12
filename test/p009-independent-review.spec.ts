@@ -148,7 +148,7 @@ for(const expression of ['String.prototype.toLowerCase.caller','String.prototype
   'String.prototype.toLowerCase.caller=123','String.prototype.toLowerCase.arguments=123',
   'String.prototype.toLowerCase.name="changed"','String.prototype.toLowerCase.length=9',
   'String.prototype.toLowerCase.hasOwnProperty','Object.keys(String.prototype.toLowerCase)',
-  '({...String.prototype.toLowerCase})','"ABC".toUpperCase',
+  '({...String.prototype.toLowerCase})',
   'Object.prototype.hasOwnProperty.call(String.prototype,"charAt")']){
   test("independent conservative metadata/deferred boundary "+expression,()=>{
     const [completion]=run(`let mark=0;if(selected){mark=1;const result=(${expression});mark=2;}else mark=3;`,{selected:ESBoolean()});
@@ -157,6 +157,12 @@ for(const expression of ['String.prototype.toLowerCase.caller','String.prototype
     expect(completion.consequent[1].value.scope.mark).toMatchObject({value:1});expect(completion.alternate[1].value.scope.mark).toMatchObject({value:3});
   });
 }
+
+test("uppercase is now inherited from the current String prototype",()=>{
+  const [done,after]=run('const f="ABC".toUpperCase;const proof=f===String.prototype.toUpperCase&&f.call("ab")==="AB";');
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
 
 test("independent complete unchanged upstream candidates on pinned Node", () => {
   const result=native(`const fs=require("fs"),path=require("path"),vm=require("vm"),crypto=require("crypto");

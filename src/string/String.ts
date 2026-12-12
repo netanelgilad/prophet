@@ -22,6 +22,7 @@ import { concat } from "./concat";
 import { stringSlice } from "./slice";
 import { stringTrim } from "./trim";
 import { stringToLowerCase } from "./toLowerCase";
+import { stringToUpperCase } from "./toUpperCase";
 import { stringLastIndexOf } from "./lastIndexOf";
 import { stringCharCodeAt } from "./charCodeAt";
 import { stringIncludes } from "./includes";
@@ -55,7 +56,7 @@ const deferredPrototypeNames = ["anchor", "at", "big", "blink", "bold", "charAt"
   "repeat", "replaceAll", "search", "small", "split", "strike",
   "sub", "substr", "sup", "toWellFormed",
   "trimStart", "trimLeft", "trimEnd", "trimRight", "toLocaleLowerCase",
-  "toLocaleUpperCase", "toUpperCase"];
+  "toLocaleUpperCase"];
 export function getStringPrototype(): TESObject {
   if (!stringPrototype) {
     const prototype: TESObject & { stringData: true } = markPartialIntrinsic({
@@ -75,6 +76,14 @@ export function getStringPrototype(): TESObject {
       ...ESBuiltinFunction(stringToLowerCase),
       properties: { length: ESNumber(0), name: ESString("toLowerCase") },
       unknownProperties: "String.toLowerCase metadata",
+      modeledInheritedProperties: ["call", "prototype"],
+      unmodeledPropertyReads: ["caller", "arguments"],
+      unmodeledPropertyWrites: ["length", "name"]
+    });
+    prototype.properties.toUpperCase = markUnsupportedBoundaryObject({
+      ...ESBuiltinFunction(stringToUpperCase),
+      properties: { length: ESNumber(0), name: ESString("toUpperCase") },
+      unknownProperties: "String.toUpperCase metadata",
       modeledInheritedProperties: ["call", "prototype"],
       unmodeledPropertyReads: ["caller", "arguments"],
       unmodeledPropertyWrites: ["length", "name"]
