@@ -2879,3 +2879,13 @@ TEST-001/004 retain 111 incomplete [operator files](agent-tasks/P085-hash/candid
 three [Math.abs cases](agent-tasks/P085-hash/abs/candidates.json) and
 [46 historical skips](agent-tasks/P085-hash/test262-inventory.json).
 No stable gap closes.
+
+## P086 reconciliation — Express handler names and dispatch
+
+LANG-001/009 and OBJ-001/003 retain unsupported computed keys, missing
+source locations on grouped assignments, incomplete host function names
+and metadata mutation. Direct invocation on a supplied receiver bypasses
+route selection. HTTP-001 retains full framework dispatch and request
+handling. The constructor reaches capture-based parameter replacement.
+TEST-001/004 retain unselected [survey cases](agent-tasks/P086-express-layer/candidates.json)
+and [all 46 historical skips](agent-tasks/P086-express-layer/test262-inventory.json). No stable gap closes.

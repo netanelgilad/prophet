@@ -1,0 +1,1495 @@
+{
+  "node": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "rows": [
+    {
+      "file": "built-ins/Function/instance-name.js",
+      "sha256": "c1dab727bcc6c8c62e176cc7ab9afcadb0a23b2109dcbeecb5906a59e9f9df07",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/instance-name.js",
+      "sha256": "c1dab727bcc6c8c62e176cc7ab9afcadb0a23b2109dcbeecb5906a59e9f9df07",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-chained.js",
+      "sha256": "fefd6a9a8daee9990cb5eac4ff31d2b10e1108f3f05a821e88656d389667b54e",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-chained.js",
+      "sha256": "fefd6a9a8daee9990cb5eac4ff31d2b10e1108f3f05a821e88656d389667b54e",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-error.js",
+      "sha256": "f2ddd71c22212f1134e73794c53efe79f91d8d443b8d3e34e98e484e174db8e3",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-error.js",
+      "sha256": "f2ddd71c22212f1134e73794c53efe79f91d8d443b8d3e34e98e484e174db8e3",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-non-string.js",
+      "sha256": "22c17043efb29f011adba9e5e782fe82751d982acae21655b91fd8b2cebf2732",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name-non-string.js",
+      "sha256": "22c17043efb29f011adba9e5e782fe82751d982acae21655b91fd8b2cebf2732",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name.js",
+      "sha256": "a9d78345cd23aea975df095ff2d0936f643f742d05cbc6d5a36920443e218f17",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "built-ins/Function/prototype/bind/instance-name.js",
+      "sha256": "a9d78345cd23aea975df095ff2d0936f643f742d05cbc6d5a36920443e218f17",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "5788d1d4eb6bcca6977d505a37a67d5bf1ffecd53b934a7813bf30abedd9eab0",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "5788d1d4eb6bcca6977d505a37a67d5bf1ffecd53b934a7813bf30abedd9eab0",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "85c41f7c4292d1a17eb6151a6115e1295fc2b7d9ee86c077ea5bbc6d327a1915",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "85c41f7c4292d1a17eb6151a6115e1295fc2b7d9ee86c077ea5bbc6d327a1915",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "c880fef159e2404a71f08c6c3561ad3fa5a3f64cedf1735621de0930b1a9fa40",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "c880fef159e2404a71f08c6c3561ad3fa5a3f64cedf1735621de0930b1a9fa40",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "f7a049d33c69567ecccced8f604859425c9473942c118ac9207a9df2145c84d2",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "f7a049d33c69567ecccced8f604859425c9473942c118ac9207a9df2145c84d2",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "63132f6d20c5735fd4670f77d6af9b2973613b315f272585de24592224db887a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "63132f6d20c5735fd4670f77d6af9b2973613b315f272585de24592224db887a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "a22d64247120fb52af9a474d6e2a163c0cd0d7b2b164955463b025cfa287f903",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "a22d64247120fb52af9a474d6e2a163c0cd0d7b2b164955463b025cfa287f903",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "a7dca09bdcaf62683d97f9aed419c72b4a0ecf6d6acc706b9cdff121d49ce996",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "a7dca09bdcaf62683d97f9aed419c72b4a0ecf6d6acc706b9cdff121d49ce996",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "76dcc2e821ffb583bff1e6d8345ec76a007c2c5e8b66fafeeba182109c78fe5e",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "76dcc2e821ffb583bff1e6d8345ec76a007c2c5e8b66fafeeba182109c78fe5e",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "1b80641d7e3cfd4a2352cd50c7e6eda204abc1082255d63c9af19b020088ceb8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "1b80641d7e3cfd4a2352cd50c7e6eda204abc1082255d63c9af19b020088ceb8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "60fc348cbeddaeaff70e4c850c5ad22d65144e384676a2826806eff04607efc8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "60fc348cbeddaeaff70e4c850c5ad22d65144e384676a2826806eff04607efc8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "7c201b9008e4440c3abfe188e085bae3ff169c9aa38fafe2ea83f8c95a223d62",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "7c201b9008e4440c3abfe188e085bae3ff169c9aa38fafe2ea83f8c95a223d62",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "41efaa6f110d73960f62d64ff716900e00ba6567ff5c2a45d8503bec56ba0dc9",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/arrow-function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "41efaa6f110d73960f62d64ff716900e00ba6567ff5c2a45d8503bec56ba0dc9",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-arrow.js",
+      "sha256": "9b2b3deff3d74ea9fc8f3d6aae6c80c572f47c0a0f61a1fc190a1f09c39964ad",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-arrow.js",
+      "sha256": "9b2b3deff3d74ea9fc8f3d6aae6c80c572f47c0a0f61a1fc190a1f09c39964ad",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-cover.js",
+      "sha256": "98ce9880cfd4b98d6916cfbbee801ccc33d560f951240ceadda05b5d515ab588",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-cover.js",
+      "sha256": "98ce9880cfd4b98d6916cfbbee801ccc33d560f951240ceadda05b5d515ab588",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-fn.js",
+      "sha256": "3d1a7c1d5f73a4a683acba71f4cf65f093d0ca51ccb1f118a6899b6a5e20098f",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/array-elem-init-fn-name-fn.js",
+      "sha256": "3d1a7c1d5f73a4a683acba71f4cf65f093d0ca51ccb1f118a6899b6a5e20098f",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-arrow.js",
+      "sha256": "f1c935d97a39714f002f9e4041ba6c11003d8c197806e8888728d7de46d0bb04",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-arrow.js",
+      "sha256": "f1c935d97a39714f002f9e4041ba6c11003d8c197806e8888728d7de46d0bb04",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-cover.js",
+      "sha256": "65bf6c96b09cb63b30c48b2af6bde174c27c25bf63394a5b912ae5d3f3b29358",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-cover.js",
+      "sha256": "65bf6c96b09cb63b30c48b2af6bde174c27c25bf63394a5b912ae5d3f3b29358",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-fn.js",
+      "sha256": "9a9fed33d1c9deaa99e0869c24921692bff6e29620101fd920f1ebb08b864ee3",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-id-init-fn-name-fn.js",
+      "sha256": "9a9fed33d1c9deaa99e0869c24921692bff6e29620101fd920f1ebb08b864ee3",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-arrow.js",
+      "sha256": "ed58773a146eec572ea6d9783ab1278ccab2da60df6579f39b9e00026e1935fa",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-arrow.js",
+      "sha256": "ed58773a146eec572ea6d9783ab1278ccab2da60df6579f39b9e00026e1935fa",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-cover.js",
+      "sha256": "69d5a34f876310d3b3fb34463867ed1a18ffa25d2d20e4b4a1422aa496295183",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-cover.js",
+      "sha256": "69d5a34f876310d3b3fb34463867ed1a18ffa25d2d20e4b4a1422aa496295183",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-fn.js",
+      "sha256": "2194f869f0b74b383ddf811793171aebcb5bcc01b5a6bb18405ccee6a00c2744",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/dstr/obj-prop-elem-init-fn-name-fn.js",
+      "sha256": "2194f869f0b74b383ddf811793171aebcb5bcc01b5a6bb18405ccee6a00c2744",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-arrow.js",
+      "sha256": "71ed70231044696d13ddd61ec6a54eee1a7724fa2010fd552cb81475f657366a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-arrow.js",
+      "sha256": "71ed70231044696d13ddd61ec6a54eee1a7724fa2010fd552cb81475f657366a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-cover.js",
+      "sha256": "deabb816ca3519b05290b73677738c2022bfae8aa7ab697850fe8f7b8c1af61b",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-cover.js",
+      "sha256": "deabb816ca3519b05290b73677738c2022bfae8aa7ab697850fe8f7b8c1af61b",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-fn.js",
+      "sha256": "e32cd78f9d7a0b159d5dd909ccf0b323c7c91b4bffd9993c01a16c00ebff10ed",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-fn.js",
+      "sha256": "e32cd78f9d7a0b159d5dd909ccf0b323c7c91b4bffd9993c01a16c00ebff10ed",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-cover.js",
+      "sha256": "cac50acfa1c3497c5f8f91790c0f595c71a117c397e7a4742911bb55f6a5a5fc",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-cover.js",
+      "sha256": "cac50acfa1c3497c5f8f91790c0f595c71a117c397e7a4742911bb55f6a5a5fc",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-member.js",
+      "sha256": "cb822dd395231625ce4585c40d1f9dbb09ede90d225256b9158286d855c5620a",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-member.js",
+      "sha256": "cb822dd395231625ce4585c40d1f9dbb09ede90d225256b9158286d855c5620a",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "3afe77cc4daca60007a29442cb5c56c94442e8fdf335e3cb598bfdd18e19bbba",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "3afe77cc4daca60007a29442cb5c56c94442e8fdf335e3cb598bfdd18e19bbba",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "9b9863014571b3adaeb0342a02d390c32ffd14ef799cbcca8af471e3845f3adc",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "9b9863014571b3adaeb0342a02d390c32ffd14ef799cbcca8af471e3845f3adc",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "574c961c44683e9f6ce26da090aec8d61badef80a7756c8916c9d25a741e4192",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "574c961c44683e9f6ce26da090aec8d61badef80a7756c8916c9d25a741e4192",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "59605b56dfcafe514a53e6a27257c6ab5b47c0fa5018407ffa1f5134f2ac5650",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "59605b56dfcafe514a53e6a27257c6ab5b47c0fa5018407ffa1f5134f2ac5650",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "621ce01427b543bff7a5822d0e0b7ad6db492082f3aa1663781dddab36275bc4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "621ce01427b543bff7a5822d0e0b7ad6db492082f3aa1663781dddab36275bc4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "22b0ddb6f3c120f7245154d8e42057ada1dc312b5d12604ba14b65db57592b84",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "22b0ddb6f3c120f7245154d8e42057ada1dc312b5d12604ba14b65db57592b84",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "39b63cdd37bd48ebb68cda924e55660f2b6bc1c4c74c4218ddb6c73cfcecd6e4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "39b63cdd37bd48ebb68cda924e55660f2b6bc1c4c74c4218ddb6c73cfcecd6e4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "99d36a5c7489e4c065de8d22debb8acd70d0f7ba0c3506d8d4d607544e483f24",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "99d36a5c7489e4c065de8d22debb8acd70d0f7ba0c3506d8d4d607544e483f24",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "ec5d028eaa92657d4723c271512195580a0f47c6de1f74d6db1a03dd11310cba",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "ec5d028eaa92657d4723c271512195580a0f47c6de1f74d6db1a03dd11310cba",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "a55d2a0105bc2708c385876c69c1a4db956b84b0ea177cfdd37abc44022b8778",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "a55d2a0105bc2708c385876c69c1a4db956b84b0ea177cfdd37abc44022b8778",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "1d7cdc3971d2c458eaa9f710d2a123224fceae7b9a4749daf67ebfa5910f72fb",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "1d7cdc3971d2c458eaa9f710d2a123224fceae7b9a4749daf67ebfa5910f72fb",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "9ad7d823888b5817a6a33441f940fe1f801829761f65299a582ea1ad0161ecf6",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "9ad7d823888b5817a6a33441f940fe1f801829761f65299a582ea1ad0161ecf6",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/function/name.js",
+      "sha256": "bb976006ba26b7ac85b2e803034b33a715d6b27c2af429baf59220b8007e922c",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/function/name.js",
+      "sha256": "bb976006ba26b7ac85b2e803034b33a715d6b27c2af429baf59220b8007e922c",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(«true», «false») to be true"
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "1010058d255f5a55a31ea47a374a6934fff285d88a5817e2a903295e334a1929",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "1010058d255f5a55a31ea47a374a6934fff285d88a5817e2a903295e334a1929",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "6f3e909082dbd303c4d0baa7527dbf18cc9aa231d4545acdab28b895abe61b95",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "6f3e909082dbd303c4d0baa7527dbf18cc9aa231d4545acdab28b895abe61b95",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "2ff131fb0aab476c12788b2479c23b4c3ec53e70a641d0b2a19da4fbe8116d19",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "2ff131fb0aab476c12788b2479c23b4c3ec53e70a641d0b2a19da4fbe8116d19",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "e3cd0098744587e25708d0a0e445737460a9b725047f21b24e36ac4510c6e88d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "e3cd0098744587e25708d0a0e445737460a9b725047f21b24e36ac4510c6e88d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "46f5ebe4606087e664f2cb72e8e60666eda278680836ac2b61862dfdb387660d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "46f5ebe4606087e664f2cb72e8e60666eda278680836ac2b61862dfdb387660d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "c00448451a9421c83b91a5c5d3e59e3ec59a7b0d792878c14fc0707aeb8fd642",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "c00448451a9421c83b91a5c5d3e59e3ec59a7b0d792878c14fc0707aeb8fd642",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "080c2d344ce7d3d0cc03e21470705784a1d614cfe41058da1b417b19ae0b42ef",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "080c2d344ce7d3d0cc03e21470705784a1d614cfe41058da1b417b19ae0b42ef",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "6df72fa46cbae1a6a86977aa8f04557b3fb3663ce4a627b9931840b6982857f0",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "6df72fa46cbae1a6a86977aa8f04557b3fb3663ce4a627b9931840b6982857f0",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "f3c488f050e366f0f7ccde5efceeb8e3fccdb4c0a6d6a5c838dd295193ece45d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "f3c488f050e366f0f7ccde5efceeb8e3fccdb4c0a6d6a5c838dd295193ece45d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "4f7b706222d2c88b926975d73434040c5787feb1febfad8ff13f8892964fbc7c",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "4f7b706222d2c88b926975d73434040c5787feb1febfad8ff13f8892964fbc7c",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "9cb0056d743e12b11188f767adaea251010efc856f9847ea41ce3c9b0a322843",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "9cb0056d743e12b11188f767adaea251010efc856f9847ea41ce3c9b0a322843",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "4c3214e3e14471b6a1ecd7e43c881a2775c417e91e36427ff0ab5ac58b2c121a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/async-gen-meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "4c3214e3e14471b6a1ecd7e43c881a2775c417e91e36427ff0ab5ac58b2c121a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "aad4943c47d2ad30b7501a1a0e56ffe833fc6910302653acf8cca048716478fd",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "aad4943c47d2ad30b7501a1a0e56ffe833fc6910302653acf8cca048716478fd",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "a7363b51fbf41ef5eb24a4b687026764cf8f26325d4d1437af9b483cff2e0740",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "a7363b51fbf41ef5eb24a4b687026764cf8f26325d4d1437af9b483cff2e0740",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "39a7cb4203bbca627e1752179bef7d8402f441068d07e908125d40b190273acf",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "39a7cb4203bbca627e1752179bef7d8402f441068d07e908125d40b190273acf",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "a2f5cb923621b11de1b25a4f91239f85ef5699fefc52120668afc3d1e8e46c34",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "a2f5cb923621b11de1b25a4f91239f85ef5699fefc52120668afc3d1e8e46c34",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "e292de53e3c4222d8265bc37c9265296c9a4541bc40993b891676cc1f8521790",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "e292de53e3c4222d8265bc37c9265296c9a4541bc40993b891676cc1f8521790",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "cc7d694cc7de5d56335342ad048509a44ffa8f159806240a7ede595dc8b57b6c",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "cc7d694cc7de5d56335342ad048509a44ffa8f159806240a7ede595dc8b57b6c",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "33b3376bb71bb8dfde12b491015733d6c519d33a9ee59d5185361059cf7d81dd",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "33b3376bb71bb8dfde12b491015733d6c519d33a9ee59d5185361059cf7d81dd",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "a401e24c865633118c7a2c0c845a025b7842f17efc1797c19889b91f1ba617cc",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "a401e24c865633118c7a2c0c845a025b7842f17efc1797c19889b91f1ba617cc",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "c1b08aaf072886ea22403299fbe63da5444ff8caa5f2433f28ca76415387c4dd",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "c1b08aaf072886ea22403299fbe63da5444ff8caa5f2433f28ca76415387c4dd",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "3b438555d14348fe9f88b7cba5830da54e989b84cd6229288deabd343c1280f4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "3b438555d14348fe9f88b7cba5830da54e989b84cd6229288deabd343c1280f4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "11a20f7ed6e051cc2a2f0a072cf68e82ab4f95981060572d8b814f1929e05a22",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "11a20f7ed6e051cc2a2f0a072cf68e82ab4f95981060572d8b814f1929e05a22",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "797dced7c946776c9dea4a6a5f81293653b7cc5f2ffba0b9ce47774669a4a7b4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/gen-meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "797dced7c946776c9dea4a6a5f81293653b7cc5f2ffba0b9ce47774669a4a7b4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "b251e8c5d28c55dd80b41c3e8d3d92272b22cf9e66756cadf08f13fd5db9671d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "b251e8c5d28c55dd80b41c3e8d3d92272b22cf9e66756cadf08f13fd5db9671d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "40cf35cb63bc79a3dc7e3522ba6b55a106d814aed8c8accd443975159597afee",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "40cf35cb63bc79a3dc7e3522ba6b55a106d814aed8c8accd443975159597afee",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "9f338e256c26482b0e7e8848d285fca8d13148b32557e2f66190f09d318cf5f6",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "9f338e256c26482b0e7e8848d285fca8d13148b32557e2f66190f09d318cf5f6",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "178ecd595bab404f617c8472171a58fe62ad1f11291a1b0a0296b0037865789a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "178ecd595bab404f617c8472171a58fe62ad1f11291a1b0a0296b0037865789a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "be15bd90247777817e07038afb97f2e495b284e663cbf9e59abde840eda0913c",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "be15bd90247777817e07038afb97f2e495b284e663cbf9e59abde840eda0913c",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "12ae378765fc7d010ca8d468b7e6436b6644c8d63bb284a825c2329066cbedff",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "12ae378765fc7d010ca8d468b7e6436b6644c8d63bb284a825c2329066cbedff",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "2ee89d44e1c63be90ea646658b11928f580e2edee29ba7053d6521e41fd0df98",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "2ee89d44e1c63be90ea646658b11928f580e2edee29ba7053d6521e41fd0df98",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "feda886cbdbdd55ad32c17613567661d4c06c4ecc127255d681c16f1333548e4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "feda886cbdbdd55ad32c17613567661d4c06c4ecc127255d681c16f1333548e4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "35a84ff846e679a7757c32865fe3356b6f2fd0c58ac1efdfaf41b4206f5cf9f8",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "35a84ff846e679a7757c32865fe3356b6f2fd0c58ac1efdfaf41b4206f5cf9f8",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "b6979875c6ad023e6204878113589c09bdd2062a1d5b957143e09e20b4ff45ed",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "b6979875c6ad023e6204878113589c09bdd2062a1d5b957143e09e20b4ff45ed",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "7ccf5385da3d6018cb7ed9eeba39f03b04ae6087ea14b8dbf9a63c180262d84d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "7ccf5385da3d6018cb7ed9eeba39f03b04ae6087ea14b8dbf9a63c180262d84d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "60f6687a5c1121f5606e0dca2e4c1f529299c50d0d63c0e647fa7174c546d2ac",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/dstr/meth-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "60f6687a5c1121f5606e0dca2e4c1f529299c50d0d63c0e647fa7174c546d2ac",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-arrow.js",
+      "sha256": "16f52b7a15d26a8db374c07101a1fc612879418d408309a42c514f57e9270501",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-arrow.js",
+      "sha256": "16f52b7a15d26a8db374c07101a1fc612879418d408309a42c514f57e9270501",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-cover.js",
+      "sha256": "8c7947d06775b42682e4de30378419f9a6feb3a0a75094821bbf8bdd722e31bc",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-cover.js",
+      "sha256": "8c7947d06775b42682e4de30378419f9a6feb3a0a75094821bbf8bdd722e31bc",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-fn.js",
+      "sha256": "219b9e12c122ac5fbe5976e2defda96cc4578fd1bfbba4f0b76f1dbb2c7fba30",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/fn-name-fn.js",
+      "sha256": "219b9e12c122ac5fbe5976e2defda96cc4578fd1bfbba4f0b76f1dbb2c7fba30",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/method-definition/fn-name-fn.js",
+      "sha256": "453577537f94c9d17b3b04e0ea8a138e7275724d226b4e119c89d0d7b1f2ad1d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/expressions/object/method-definition/fn-name-fn.js",
+      "sha256": "453577537f94c9d17b3b04e0ea8a138e7275724d226b4e119c89d0d7b1f2ad1d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "aa11065e15138d2d8b404f7b2f1a1877f48dead4d634124b9b72ed6b9aa18075",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "aa11065e15138d2d8b404f7b2f1a1877f48dead4d634124b9b72ed6b9aa18075",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "670a7c371a8b439ef4cbe2f34aa55da784a537b8d5fdbe36898e36719f27cb9c",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "670a7c371a8b439ef4cbe2f34aa55da784a537b8d5fdbe36898e36719f27cb9c",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "78f787cd44160001d94f9303425262ca2dbd8f2de4901402f0a6ea0d0c6ddccf",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "78f787cd44160001d94f9303425262ca2dbd8f2de4901402f0a6ea0d0c6ddccf",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "8ace34035e881173bedf85338b1bf2fd2f9c834f05f33e7d4cb5cf28d0e2f7da",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "8ace34035e881173bedf85338b1bf2fd2f9c834f05f33e7d4cb5cf28d0e2f7da",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "78d207234287bf76bc255b4ca7febe3752e0eb16ad113257b69e49aa0b19ff4b",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "78d207234287bf76bc255b4ca7febe3752e0eb16ad113257b69e49aa0b19ff4b",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "5d39d23f7b4d85bd3b7527543187a97d558e6b5e6a461f7468e76e2457a5bfa4",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "5d39d23f7b4d85bd3b7527543187a97d558e6b5e6a461f7468e76e2457a5bfa4",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-arrow.js",
+      "sha256": "278fddf634026a99ce5e0284b8b29b7b71d81a28c96f148fb165a42d8d8da4ee",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-arrow.js",
+      "sha256": "278fddf634026a99ce5e0284b8b29b7b71d81a28c96f148fb165a42d8d8da4ee",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-cover.js",
+      "sha256": "8066b9196477f28b5a8da4647b19b412ed5ee92118bd800fb5254829c5234dfa",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-cover.js",
+      "sha256": "8066b9196477f28b5a8da4647b19b412ed5ee92118bd800fb5254829c5234dfa",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-fn.js",
+      "sha256": "4167ba14ba2e0ff2e557fb20defc403493c17078cd8115520b6e658b96b86b4d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/const/fn-name-fn.js",
+      "sha256": "4167ba14ba2e0ff2e557fb20defc403493c17078cd8115520b6e658b96b86b4d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "3b6f72033482c7e187b049c5d116f53f32d32b48901895dc1a8e971c81c29160",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "3b6f72033482c7e187b049c5d116f53f32d32b48901895dc1a8e971c81c29160",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "0493fa00c3d82f888b756db6d93ed960d85117426a4fd6b3f818f1a70b6e8423",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "0493fa00c3d82f888b756db6d93ed960d85117426a4fd6b3f818f1a70b6e8423",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "10863e6c0a2f9b8c08ce5c36dcf97c48e94e9e4f0fed94993a681d1f3b5218ea",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "10863e6c0a2f9b8c08ce5c36dcf97c48e94e9e4f0fed94993a681d1f3b5218ea",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "7b853d0a40bd8d1d7d42dc2fa642424d6992d0aa4ebd1f3a93c8d2fea280c680",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "7b853d0a40bd8d1d7d42dc2fa642424d6992d0aa4ebd1f3a93c8d2fea280c680",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "3873ad87c9bfd5395abc404190cce2b25b89b6673e3049b54fa8bf9d3d2a3840",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "3873ad87c9bfd5395abc404190cce2b25b89b6673e3049b54fa8bf9d3d2a3840",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "31d710564517cb22579b133cab4ac0bb380d7f4f1bc022c9ffb447557c6692a2",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "31d710564517cb22579b133cab4ac0bb380d7f4f1bc022c9ffb447557c6692a2",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "861ced5310c5dac299f30ad99756bfd1387b26099d1ce6cc2ed974d4c05e05e0",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "861ced5310c5dac299f30ad99756bfd1387b26099d1ce6cc2ed974d4c05e05e0",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "8b44ac28d2f6171a340433a25ba54359cdbd5ed3d72ba468d939c88a9bc41d00",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "8b44ac28d2f6171a340433a25ba54359cdbd5ed3d72ba468d939c88a9bc41d00",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "2953d655a1a82fd0c3ee44a8280d5feb5dccbb508bdc45bc92e7f90089432d5a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/dflt-obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "2953d655a1a82fd0c3ee44a8280d5feb5dccbb508bdc45bc92e7f90089432d5a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "2930c4f5db5fedc63b593f4ad7faa239656cd0535984db292e6d417bd80c1c91",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "2930c4f5db5fedc63b593f4ad7faa239656cd0535984db292e6d417bd80c1c91",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "199e56432ddc2b9d6c375f463cd74d267f5d6f13e123ff8728a7facd85361091",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "199e56432ddc2b9d6c375f463cd74d267f5d6f13e123ff8728a7facd85361091",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "3b765d32966a6064512cfec842f3b0612faf26163dcd656ab08d920e15de2917",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "3b765d32966a6064512cfec842f3b0612faf26163dcd656ab08d920e15de2917",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/name.js",
+      "sha256": "444944e7a388ecf480729a1a9f591dcf665fbe4a05aa747ecab20a043e9799fe",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/function/name.js",
+      "sha256": "444944e7a388ecf480729a1a9f591dcf665fbe4a05aa747ecab20a043e9799fe",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "4318167d3cd7598fac4dc362a3c38a6c287e0d2796f3a7cb1ede91b0b4abac12",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "4318167d3cd7598fac4dc362a3c38a6c287e0d2796f3a7cb1ede91b0b4abac12",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "ef8f2b4fa327f57f0dfe02536482740480f26ef773ab23beed96be481466074a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "ef8f2b4fa327f57f0dfe02536482740480f26ef773ab23beed96be481466074a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "f3a31c4a49047aef9d6222c26af7d763abf9d145a666f5c0cc8f76e4440b2cc7",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "f3a31c4a49047aef9d6222c26af7d763abf9d145a666f5c0cc8f76e4440b2cc7",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "763f403320681ab67791c3f1605d2c62dd50183e17d0bba6b78c0858065dbd0a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "763f403320681ab67791c3f1605d2c62dd50183e17d0bba6b78c0858065dbd0a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "b39d2786169e8806455e7feed7fae6b93afe08ce48b67d72cffe6a735faa208a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "b39d2786169e8806455e7feed7fae6b93afe08ce48b67d72cffe6a735faa208a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "046c2a37320c55a10eea8d5c8d03f1a2816edd4a94baf02a86b27963014ce38a",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "046c2a37320c55a10eea8d5c8d03f1a2816edd4a94baf02a86b27963014ce38a",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-arrow.js",
+      "sha256": "85de2f8313427253a9e142d51515046212724dbcb47fec755694d742da70ff54",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-arrow.js",
+      "sha256": "85de2f8313427253a9e142d51515046212724dbcb47fec755694d742da70ff54",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-cover.js",
+      "sha256": "ad8b9b5fde441e68323a3493d05aa2b0325e8b37f69c2df90c4bc7bf1f9f71e9",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-cover.js",
+      "sha256": "ad8b9b5fde441e68323a3493d05aa2b0325e8b37f69c2df90c4bc7bf1f9f71e9",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-fn.js",
+      "sha256": "b45b04677eb92a7a4825beed28c3d8ae40bb28b3494de25d771b65fca12b38a9",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/let/fn-name-fn.js",
+      "sha256": "b45b04677eb92a7a4825beed28c3d8ae40bb28b3494de25d771b65fca12b38a9",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "306e3ce82939881fbba9d1bf9cbc0cc1ce3259fbdcde72e08d699098fb9d5fc1",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-arrow.js",
+      "sha256": "306e3ce82939881fbba9d1bf9cbc0cc1ce3259fbdcde72e08d699098fb9d5fc1",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "46fd4e0bcb953557ee6a37170d8b2b3b3d985da268648e4ae21ce15a657e3d37",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-cover.js",
+      "sha256": "46fd4e0bcb953557ee6a37170d8b2b3b3d985da268648e4ae21ce15a657e3d37",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "e9c69da95f5765a125fbe748f05a059bbb52063fdc493959f164247ad618c160",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/ary-ptrn-elem-id-init-fn-name-fn.js",
+      "sha256": "e9c69da95f5765a125fbe748f05a059bbb52063fdc493959f164247ad618c160",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "3d159843464dd2633792cfa52ff69b8447d9cc9ea83d218867a555928fb04e2c",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-arrow.js",
+      "sha256": "3d159843464dd2633792cfa52ff69b8447d9cc9ea83d218867a555928fb04e2c",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "918194a771c8982f68e266a89594e11c9346885b1a0ea26ce5411132445855b5",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-cover.js",
+      "sha256": "918194a771c8982f68e266a89594e11c9346885b1a0ea26ce5411132445855b5",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "3499b7e30bdf700b071d5503d6cb7c59ba6db68cbc3a3920ccd39afe1e9bddac",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/dstr/obj-ptrn-id-init-fn-name-fn.js",
+      "sha256": "3499b7e30bdf700b071d5503d6cb7c59ba6db68cbc3a3920ccd39afe1e9bddac",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-arrow.js",
+      "sha256": "8053359020cfe88d622f87ca9c84471ce174e283e1784e94edba17d2d876e684",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-arrow.js",
+      "sha256": "8053359020cfe88d622f87ca9c84471ce174e283e1784e94edba17d2d876e684",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-cover.js",
+      "sha256": "96887195a273e9df086be31f3b77d3716d89b7f5c0bb77331bab7a5b07c2ce0d",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-cover.js",
+      "sha256": "96887195a273e9df086be31f3b77d3716d89b7f5c0bb77331bab7a5b07c2ce0d",
+      "variant": "strict",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-fn.js",
+      "sha256": "7b5698d0bd4914f61cee162d1195c237a27288a39890b246b3a6c4220bb046e0",
+      "variant": "sloppy",
+      "error": ""
+    },
+    {
+      "file": "language/statements/variable/fn-name-fn.js",
+      "sha256": "7b5698d0bd4914f61cee162d1195c237a27288a39890b246b3a6c4220bb046e0",
+      "variant": "strict",
+      "error": ""
+    }
+  ]
+}

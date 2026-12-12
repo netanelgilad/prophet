@@ -100,3 +100,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Imported, called and submitted](transitive-submission.md) distinguishes source presence, invocation and transport attempts.
 - [Following a queued effect](scheduling-origins.md) distinguishes delivery, enqueue origins and serialization order.
 - [First-match reasoning](first-match.md) covers conditional holes, captured length and the executable argument.
+
+- [P086 Express handler names and dispatch](../agent-tasks/P086-express-layer/task.md) — Infer names when creating functions. Reusing a function through an alias must preserve the original name.

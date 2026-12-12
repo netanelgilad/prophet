@@ -1040,3 +1040,5 @@ The [color predicate](debug-target.md#color-selection) queries descriptor
 P085 reaches [disabled logger creation](debug-target.md#logger-creation).
 Keep real package probes through the next caller, including the route
 compiler in Express, with unfinished paths beside successful calls.
+
+[P086](agent-tasks/P086-express-layer/task.md) The Express Layer import and direct request helper pass. Continue through capture-based parameter replacement in the constructor.

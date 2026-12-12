@@ -79,3 +79,14 @@ The disabled logger factory now chooses a color from the namespace hash
 and returns its function. UTF-16 units, signed wrapping and absolute
 value matter here. Creation and the disabled return leave enabled
 formatting, stream writes and successful delivery untested.
+
+## Express caller
+
+The [package fixture](agent-tasks/P086-express-layer/packages.json) imports
+the original express/lib/router/layer with an empty environment and pipe
+outputs. It creates the disabled namespace in the original module.
+A direct call to Layer.prototype.handle_request on a supplied receiver
+returns through the handler or passes its thrown error to next. One
+symbolic flag controls that choice. Both traces match Node. This bypasses
+the router, HTTP events and parameter parsing. Separately, constructing
+the layer for /items/:id reaches the path compiler's replacement pattern.

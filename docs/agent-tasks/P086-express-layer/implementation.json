@@ -1,0 +1,95 @@
+{
+  "task": "P086 source function names",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p086-express-layer/prophet",
+  "base": "65e453a3429b783ef242cf2979a707ec03de984a",
+  "worker": "Codex p074_review",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/ASTResolvers.ts": "ed2369a81cc3097a5e3e2431b85c7775addd69d896a94453670eb12668257492",
+    "src/Function/Function.ts": "78a6d793b0b2e815badb8fde510e52cacb55462d25f23fe8d64c52f91f12aab5",
+    "src/Function/bind.ts": "8f924c7cb839e8172c2027c242e3bc6b7c0d693f5a2f058da605dd434e75960c",
+    "src/Function/binding-patterns.ts": "e751054f84070d4cec1929b2b9bae77a1701112161bb3bec2d3d5d3393a6aa68",
+    "src/Function/name.ts": "8d79e1b3d03f7b530e808afce577a994e09f022802c8b6db1416c6c1fcc13c2d",
+    "src/Function/parameters.ts": "1d41e7e600cf48d646e7f97e3880513146c857eba9d213ed44d8d7231c9c6438",
+    "test/arrow-functions.spec.ts": "53f2622bf0e4e61184385a07c55cbc3ea2b4775a084b698f97ed724e3f01a533",
+    "test/function-name.spec.ts": "74010fd7aba2e55f69240c8c70555897b08f6e208ee466dc8d866d5e98ddf0f5",
+    "test/function-bind.spec.ts": "507c834667bf9d2e5891ab821009e861155681f6b2b77379aa222309e13d79ec",
+    "test/function-parameters-metadata.spec.ts": "d35b225690ee35f63927eaaf0b9aa384d026a31733d47f00756d095c1b94248f",
+    "test/object-bindings.spec.ts": "25feb98d9e2432c781471de565b5e9726b9b3925ba720290d0815b45399e1127",
+    "test/test262.spec.ts": "4dc8f30426608af5136b4be453519fbfea729f1010e2323ec5621b81c50c71f8"
+  },
+  "runs": {
+    "red": {
+      "command": "bash $T/survey-run.sh red-candidates red",
+      "exit": 1,
+      "logSHA256": "5943e74bb1d44a6b8b32f4a5cc15204a285571f2e9f6205eef63fcb8e56c5757"
+    },
+    "first": {
+      "command": "bash $T/survey-run.sh candidates first",
+      "exit": 0,
+      "logSHA256": "56ca48944e2ce0ea033ff036018c660064fbb1a241c21dab2fdcd3a0e5a0bbd2"
+    },
+    "final": {
+      "command": "bash $T/survey-run.sh candidates final",
+      "exit": 0,
+      "logSHA256": "fe6a4d4ee51508faa15085d58c66e756d88b3314ed72ff6a65c9bc0a09d325be"
+    },
+    "unknown-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-name.spec.ts",
+      "exit": 1,
+      "logSHA256": "56e0473a4e8bc4dcd05e33eac8f3352e9666ee72686db5fe294219dfa57d6887"
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-*.spec.ts test/arrow-functions.spec.ts test/object-bindings.spec.ts test/opaque-host-functions.spec.ts test/conditional-member-keys.spec.ts test/in-operator.spec.ts test/delete.spec.ts test/define-property.spec.ts test/lexical-environments.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "logSHA256": "5d2f52dae43d0d3c4b262d42cc8c36784385892391052f00c2af5034cfa4dfdd"
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archive": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "verified": "yarn.lock SHA512 and both surveys candidate SHA256 checked against installed and locked files. Active diff equals every passing whole file. Metadata errors count as one row each.",
+    "surveySHA256": "2d38d99d63b959ff12fe995439a907c037c01e8baad9177fb0ee94c5ba222b19",
+    "red": {
+      "files": 124,
+      "variants": 205,
+      "passingFiles": 0,
+      "passingVariants": 0,
+      "completeVariants": 0,
+      "sha256": "a5b22e2865a4f0f0534a698358c76af449a2f7527011bbc0a7c19e99f8309432"
+    },
+    "final": {
+      "files": 124,
+      "variants": 205,
+      "passingFiles": 18,
+      "passingVariants": 36,
+      "completeVariants": 36,
+      "sha256": "9e6144b058518871fcfc7006135473c5e91ae137bd9b1fb4bf51569fef608fc6"
+    },
+    "selection": "fn-name-{fn,cover,arrow,lhs-member,lhs-cover} and name.js under expressions/{assignment,object,function,arrow-function}, statements/{variable,let,const,function}, Function and bind instance-name. Legacy lhs-cover and lhs-member tests expect absent own name while Node v24.21.0 observes an own empty string. Both remain inactive."
+  },
+  "summary": "Initial red 11 failed (including initial diagnostic shape for Object.keys corrected before green), added unconditional and conditional checks and red for open computed name. Final 14 function-name tests green. Typecheck and git diff --check clean. 14 suites 3398 passed 46 pre-existing skips. Full gate left to root.",
+  "guards": [
+    "Anonymous assignment requires source location to distinguish grouped LHS",
+    "Computed object keys support concrete string/number and bounded choices, other keys stop",
+    "Guest name and length writes, deletion, enumeration and redefinition still guarded",
+    "Partial intrinsic bound names and unsourced wrappers remain unmodeled"
+  ],
+  "scope": "Declarations, explicit and anonymous expressions, variable/identifier and property initializers including methods, single-identifier parameter defaults, declaration binding defaults, dynamic Function bodies and bound names. Does not add symbol keys, destructuring assignment, classes, async or generator functions. P085 overlay was present. Only ASTResolvers.patch applies to the pre-name overlay, other 11 paths complete. Red and green candidate sweeps used an isolated detached tree with source overlays copied by survey-run.sh.",
+  "overlay": {
+    "pre-name-ASTResolvers.ts": "ceb60dc9c6859c16895bc4ea103b0c89d0124f124b9484f39452ea83c4bcd60e",
+    "ASTResolvers.patch": "42aaca2e7dbf24b936fed82eea5471f33d2f2fb531bb3acfdb4d733321e04b0c",
+    "files.json": "0e9c898a3c333654d071c3e64e82ff571e29013f49fa88fcb0801c7f4d87eef6",
+    "survey-run.sh": "90935c43de92d38d3d8aa5da142f155266b72cd0ac5604ebdc429a8266ef348a"
+  }
+}

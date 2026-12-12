@@ -1,0 +1,153 @@
+{
+  "reviewer": "Codex p074_filter",
+  "base": "a08e3a9296f9d908c7c5f1af9ba804cca1f48e1b",
+  "verified": "05c1395765c7044506c7cabc63d57d8520c07c51",
+  "head": "05c1395765c7044506c7cabc63d57d8520c07c51",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p086-express-layer/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "f61af3e9ad94a19b14d5d51004bff9f6684e48d5d92a5676c0572d9d1199b0d5",
+    "src/Function/Function.ts": "78a6d793b0b2e815badb8fde510e52cacb55462d25f23fe8d64c52f91f12aab5",
+    "src/Function/bind.ts": "8f924c7cb839e8172c2027c242e3bc6b7c0d693f5a2f058da605dd434e75960c",
+    "src/Function/binding-patterns.ts": "e751054f84070d4cec1929b2b9bae77a1701112161bb3bec2d3d5d3393a6aa68",
+    "src/Function/name.ts": "8d79e1b3d03f7b530e808afce577a994e09f022802c8b6db1416c6c1fcc13c2d",
+    "src/Function/parameters.ts": "1d41e7e600cf48d646e7f97e3880513146c857eba9d213ed44d8d7231c9c6438",
+    "test/arrow-functions.spec.ts": "53f2622bf0e4e61184385a07c55cbc3ea2b4775a084b698f97ed724e3f01a533",
+    "test/debug-import.spec.ts": "ca5d159207401538ac81bd884b3e40f4b0b25bb8c420dee4975e31e26a90da0b",
+    "test/function-bind.spec.ts": "507c834667bf9d2e5891ab821009e861155681f6b2b77379aa222309e13d79ec",
+    "test/function-name.spec.ts": "74010fd7aba2e55f69240c8c70555897b08f6e208ee466dc8d866d5e98ddf0f5",
+    "test/function-parameters-metadata.spec.ts": "d35b225690ee35f63927eaaf0b9aa384d026a31733d47f00756d095c1b94248f",
+    "test/object-bindings.spec.ts": "25feb98d9e2432c781471de565b5e9726b9b3925ba720290d0815b45399e1127",
+    "test/test262.spec.ts": "add9e6e782e41385cdd0ccb43dab690ea8793ed8cc507784a09dc4f46c030242"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "f61af3e9ad94a19b14d5d51004bff9f6684e48d5d92a5676c0572d9d1199b0d5",
+    "src/Function/Function.ts": "78a6d793b0b2e815badb8fde510e52cacb55462d25f23fe8d64c52f91f12aab5",
+    "src/Function/bind.ts": "8f924c7cb839e8172c2027c242e3bc6b7c0d693f5a2f058da605dd434e75960c",
+    "src/Function/binding-patterns.ts": "e751054f84070d4cec1929b2b9bae77a1701112161bb3bec2d3d5d3393a6aa68",
+    "src/Function/name.ts": "8d79e1b3d03f7b530e808afce577a994e09f022802c8b6db1416c6c1fcc13c2d",
+    "src/Function/parameters.ts": "1d41e7e600cf48d646e7f97e3880513146c857eba9d213ed44d8d7231c9c6438",
+    "test/arrow-functions.spec.ts": "53f2622bf0e4e61184385a07c55cbc3ea2b4775a084b698f97ed724e3f01a533",
+    "test/debug-import.spec.ts": "ca5d159207401538ac81bd884b3e40f4b0b25bb8c420dee4975e31e26a90da0b",
+    "test/function-bind.spec.ts": "507c834667bf9d2e5891ab821009e861155681f6b2b77379aa222309e13d79ec",
+    "test/function-name.spec.ts": "74010fd7aba2e55f69240c8c70555897b08f6e208ee466dc8d866d5e98ddf0f5",
+    "test/function-parameters-metadata.spec.ts": "d35b225690ee35f63927eaaf0b9aa384d026a31733d47f00756d095c1b94248f",
+    "test/object-bindings.spec.ts": "25feb98d9e2432c781471de565b5e9726b9b3925ba720290d0815b45399e1127",
+    "test/test262.spec.ts": "add9e6e782e41385cdd0ccb43dab690ea8793ed8cc507784a09dc4f46c030242"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archives": {
+    ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip": {
+      "count": 16,
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e"
+    },
+    ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip": {
+      "count": 4,
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e"
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "count": 17,
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6"
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "count": 4,
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4"
+    },
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "count": 124,
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b"
+    }
+  },
+  "commands": [
+    "git diff --name-only a08e3a9 05c1395 |xargs shasum -a 256 >/tmp/prophet-p086/rev-before",
+    "REVIEW_STAGE=review-candidates node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-names-survey.spec.ts test/function-*.spec.ts test/arrow-functions.spec.ts test/object-bindings.spec.ts test/opaque-host-functions.spec.ts test/conditional-member-keys.spec.ts test/bitwise-binary.spec.ts test/addition-assignment.spec.ts test/in-operator.spec.ts test/delete.spec.ts test/define-property.spec.ts test/lexical-environments.spec.ts test/test262.spec.ts test/debug-import.spec.ts >/tmp/prophet-p086/review-target.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >/tmp/prophet-p086/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review-names-extra.spec.ts >/tmp/prophet-p086/review-extra.log 2>&1",
+    "python3 /tmp/prophet-p086/review-archives.py",
+    "node /tmp/prophet-p086/review-native.js >/tmp/prophet-p086/review-native.json",
+    "git show a08e3a9:src/ASTResolvers.ts >/tmp/prophet-p086/review-base.ts",
+    "patch -o /tmp/prophet-p086/review-applied.ts /tmp/prophet-p086/review-base.ts </tmp/prophet-p086/ASTResolvers.patch",
+    "cmp /tmp/prophet-p086/review-applied.ts src/ASTResolvers.ts",
+    "git diff --check a08e3a9 05c1395",
+    "git diff --name-only a08e3a9 05c1395 |xargs shasum -a 256 >/tmp/prophet-p086/rev-after"
+  ],
+  "artifacts": {
+    "/tmp/prophet-p086/review-native.json": "bb36fe2545b4461068c43102415a190711c78d55f679387ac972853acd859887",
+    "/tmp/prophet-p086/review-archives.py": "1500f2bc8d9ae19b8acf5144d3e40eebe1df56f3628dc1be51b204a2440fd9e6",
+    "/tmp/prophet-p086/review-native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p086/review-candidates.json": "9e6144b058518871fcfc7006135473c5e91ae137bd9b1fb4bf51569fef608fc6",
+    "/tmp/prophet-p086/review-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p086/review-native.js": "e569f8afb67a281f3199a23c8b143fd9571561164a5c1eb7c3c955779597ee72",
+    "/tmp/prophet-p086/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/prophet-p086/review-extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p086/review-target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "/tmp/prophet-p086/review-survey.txt": "2d38d99d63b959ff12fe995439a907c037c01e8baad9177fb0ee94c5ba222b19",
+    "/tmp/prophet-p086/review-extra.txt": "a574be3339ab42f21fc100ae4650cbe643b3ea3304e9736a4d87d56b2bde7566",
+    "/tmp/prophet-p086/review-report.py": "058737a1ada8c24edb5eb9dad33b315d06868a6cecc37a0623482595f6ebfab1",
+    "/tmp/prophet-p086/review-target.log": "4a5a30df6109bb71a3ac604d1ae2c190a13a64ebb96c0181e87d829f2507213c",
+    "/tmp/prophet-p086/review-base.ts": "6c6d46d7b45223669e8565cc76be8a453dad8f13a4ceb38a7c5b5b8d7bdc9f5d",
+    "/tmp/prophet-p086/review-applied.ts": "f61af3e9ad94a19b14d5d51004bff9f6684e48d5d92a5676c0572d9d1199b0d5",
+    "/tmp/prophet-p086/review-extra.log": "a271c75562578fe7294712086578863e6ec9da70a3810221c5b30209b1ca0649"
+  },
+  "disputes": [
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-cover.js",
+      "sha256": "cac50acfa1c3497c5f8f91790c0f595c71a117c397e7a4742911bb55f6a5a5fc",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-cover.js",
+      "sha256": "cac50acfa1c3497c5f8f91790c0f595c71a117c397e7a4742911bb55f6a5a5fc",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-member.js",
+      "sha256": "cb822dd395231625ce4585c40d1f9dbb09ede90d225256b9158286d855c5620a",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    },
+    {
+      "file": "language/expressions/assignment/fn-name-lhs-member.js",
+      "sha256": "cb822dd395231625ce4585c40d1f9dbb09ede90d225256b9158286d855c5620a",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    },
+    {
+      "file": "language/expressions/function/name.js",
+      "sha256": "bb976006ba26b7ac85b2e803034b33a715d6b27c2af429baf59220b8007e922c",
+      "variant": "sloppy",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    },
+    {
+      "file": "language/expressions/function/name.js",
+      "sha256": "bb976006ba26b7ac85b2e803034b33a715d6b27c2af429baf59220b8007e922c",
+      "variant": "strict",
+      "error": "Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+    }
+  ],
+  "temporarySpecs": "Untracked test/review-names-{survey,extra}.spec.ts retained at /tmp/prophet-p086/review-{survey,extra}.txt respectively. Reran worker survey independently and reused unchanged package fixture setup for extra tests.",
+  "results": "Typecheck and 18 suites passed. 3634 passed and 46 skipped. All 12 independent extra tests passed. Locked archive SHA512 vs yarn.lock, installed SHA256 vs ZIP, all 16 Express, 4 path-to-regexp, 17 debug and 4 ms files verified. All 124 Test262 files and 205 rows reproduced. 18 complete files, 36 variants activated. Native 242/248 matched, including every active variant.",
+  "probes": [
+    "Inferred name without lexical self-binding",
+    "Grouped and commented assignment targets",
+    "Conditional aliases and bind",
+    "Fresh factory calls",
+    "Dynamic property overwrite and order",
+    "Conditional destructuring defaults",
+    "Conditional throw before later entries",
+    "P085 computed keys via |= and <<=",
+    "Nested binding and lexical reference",
+    "Twice-bound name and forwarding",
+    "Computed __proto__ and constructor",
+    "Express Layer.handle_request and handle_error arity selection, method names and conditional handlers under both native environment values"
+  ],
+  "review": "Accepted with no blocker. All 13 final hashes verified twice against commit. Ten original function files unchanged. Applying ASTResolvers.patch to a08e3a9 reproduces final source exactly, preserving the intervening captured-reference correction. Reconstructed frozen Test262 additions on worker base and confirmed the merged activation diff preserves all prior rows. Direct unchanged Layer handler invocation agrees with pinned Node.",
+  "limitations": [
+    "Direct invocation on a supplied receiver is not an Express server request or route proof. Real Layer constructor stops on capture-based parameter compilation.",
+    "106 selected files inactive. Three old Test262 expectations disagree with Node about own empty name, each in both variants: assignment/fn-name-lhs-cover.js, assignment/fn-name-lhs-member.js, function/name.js.",
+    "Ordinary source functions and known own bound names only. Descriptor mutation, unsupported host metadata and unresolved computed keys remain outside scope."
+  ]
+}

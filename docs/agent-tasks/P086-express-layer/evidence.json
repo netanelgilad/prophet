@@ -1,0 +1,120 @@
+{
+  "implementation": "8c3331080f3968e07e9e4236c25fcd03a777c76d",
+  "base": "7546d960fb1cc8bf2ddf7fcb95f308760b3e221d",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/ASTResolvers.ts": "f61af3e9ad94a19b14d5d51004bff9f6684e48d5d92a5676c0572d9d1199b0d5",
+    "src/Function/Function.ts": "78a6d793b0b2e815badb8fde510e52cacb55462d25f23fe8d64c52f91f12aab5",
+    "src/Function/bind.ts": "8f924c7cb839e8172c2027c242e3bc6b7c0d693f5a2f058da605dd434e75960c",
+    "src/Function/binding-patterns.ts": "e751054f84070d4cec1929b2b9bae77a1701112161bb3bec2d3d5d3393a6aa68",
+    "src/Function/name.ts": "8d79e1b3d03f7b530e808afce577a994e09f022802c8b6db1416c6c1fcc13c2d",
+    "src/Function/parameters.ts": "1d41e7e600cf48d646e7f97e3880513146c857eba9d213ed44d8d7231c9c6438",
+    "test/arrow-functions.spec.ts": "53f2622bf0e4e61184385a07c55cbc3ea2b4775a084b698f97ed724e3f01a533",
+    "test/debug-import.spec.ts": "ca5d159207401538ac81bd884b3e40f4b0b25bb8c420dee4975e31e26a90da0b",
+    "test/function-bind.spec.ts": "507c834667bf9d2e5891ab821009e861155681f6b2b77379aa222309e13d79ec",
+    "test/function-name.spec.ts": "74010fd7aba2e55f69240c8c70555897b08f6e208ee466dc8d866d5e98ddf0f5",
+    "test/function-parameters-metadata.spec.ts": "d35b225690ee35f63927eaaf0b9aa384d026a31733d47f00756d095c1b94248f",
+    "test/object-bindings.spec.ts": "25feb98d9e2432c781471de565b5e9726b9b3925ba720290d0815b45399e1127",
+    "test/test262.spec.ts": "add9e6e782e41385cdd0ccb43dab690ea8793ed8cc507784a09dc4f46c030242"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p086/root-full.log",
+      "sha256": "1d6e39591ee86dd74c39485f0d0754bedbb27e9c9e5e7a4dabbb093377e297ad"
+    },
+    {
+      "argv": [
+        "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": "/tmp/prophet-p086/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1104,
+      "sha256": "d63a8eb0e40e3a131b26cf5840dcb2992a50cafb416a2a9394550c45f74efcaf",
+      "log": "/tmp/prophet-p086/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "1cefd5184492a6bd16c5dcb60cfaf3756f023d24f3afc6692edada5059f2b80d",
+      "log": "/tmp/prophet-p086/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "cd0f10d1471d4805570cea323b275fff95810adaa32739bad2a4a5a0c35c56be",
+      "log": "/tmp/prophet-p086/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 5394,
+      "sha256": "38fc466b6f58848e805740ba5e6659bd1b006870d2a25d1604d5b973e7c96b9d",
+      "log": "/tmp/prophet-p086/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 276 passed, 276 total",
+    "Tests:       46 skipped, 9690 passed, 9736 total",
+    "Time:        469.707s"
+  ]
+}

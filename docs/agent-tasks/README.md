@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P086 Express handler names and dispatch
+
+[Task](P086-express-layer/task.md), [review](P086-express-layer/review.md)
+and [validation](P086-express-layer/evidence.json). Root added the package checks and integrated Codex p074_review’s name implementation.
+Codex p074_filter independently verified the result.
+
 ## P085 signed hashing
 
 [Task](P085-hash/task.md), [review](P085-hash/review.md)
@@ -18,6 +24,8 @@ and [validation](P084-debug-factory/evidence.json). Root implemented
 the launch query. Codex p075_reduce independently verified it.
 
 ## P083 debug release comparison
+
+[Published at b17956c](P083-debug-releases/publication.json).
 
 [Task](P083-debug-releases/task.md), [review](P083-debug-releases/review.md)
 and [validation](P083-debug-releases/evidence.json). Root implemented the

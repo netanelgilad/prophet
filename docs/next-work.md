@@ -1,8 +1,8 @@
-# Next work after P085
+# Next work after P086
 
 ## Current checkpoint
 
-Disabled logger creation passes. Follow the Express router layer into its path compiler.
+The Express Layer import and direct request helper pass. Continue through capture-based parameter replacement in the constructor.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
