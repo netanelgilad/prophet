@@ -161,3 +161,28 @@ test("effect DAG serialization preserves shared prefixes and historical heap sna
   };
   expect(sharedPrefix(choice.consequent)).toEqual(sharedPrefix(choice.alternate));
 });
+
+test("deep mixed records, arrays and maps retain depth-first IDs and shared back edges", () => {
+  const back: { next?: unknown } = {};
+  const key = { id: "key" };
+  let cursor: unknown = back;
+  const depth = 5000;
+  for (let i=0; i<depth; i++) cursor = { child: [new Map([[cursor, key]])], sibling: key };
+  back.next = cursor;
+  const graph = encodeGraph({ cursor, back, key });
+  expect(graph.nodes).toHaveLength(3 * depth + 2);
+  expect(graph.roots.cursor).toEqual({ref:"n0"});
+  expect(graph.roots.back).toEqual({ref:"n15000"});
+  expect(graph.roots.key).toEqual({ref:"n15001"});
+  expect(graph.nodes[2].entries).toEqual([[{ref:"n3"}, graph.roots.key]]);
+  expect(graph.nodes[15000].entries).toEqual([["next", graph.roots.cursor]]);
+  expect(JSON.parse(JSON.stringify(graph)).nodes.length).toBe(graph.nodes.length);
+});
+
+test("deep traversal rejects a nested accessor without invoking it", () => {
+  let called = false;
+  let current: object = { get hidden() { called = true; return 1; } };
+  for (let i=0; i<10000; i++) current = { current };
+  expect(() => encodeGraph({ current })).toThrow(/accessor property 'hidden'/);
+  expect(called).toBe(false);
+});

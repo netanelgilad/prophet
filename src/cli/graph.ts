@@ -43,9 +43,24 @@ export function encodeGraph(roots: { [name: string]: unknown }): EncodedGraph {
     return descriptor.value;
   };
 
-  const entries = (properties: PropertyDescriptorMap, names = Object.keys(properties)): DataEntries =>
-    names.filter(name => Object.prototype.hasOwnProperty.call(properties, name) && properties[name].enumerable)
-      .map(name => [name, encode(dataValue(properties[name], name))] as [string, EncodedValue]);
+  // Resume each container after its current child. This preserves the
+  // depth-first identity order without using a native frame per graph edge.
+  const work: Array<() => void> = [];
+  const entries = (properties: PropertyDescriptorMap, names = Object.keys(properties)): DataEntries => {
+    const output: DataEntries = [];
+    let index = 0;
+    const next = () => {
+      while (index < names.length) {
+        const name = names[index++];
+        if (!Object.prototype.hasOwnProperty.call(properties, name) || !properties[name].enumerable) continue;
+        if (index < names.length) work.push(next);
+        output.push([name, encode(dataValue(properties[name], name))]);
+        return;
+      }
+    };
+    if (names.length) work.push(next);
+    return output;
+  };
 
   const plain = (value: object): boolean => {
     const prototype = Object.getPrototypeOf(value);
@@ -78,6 +93,8 @@ export function encodeGraph(roots: { [name: string]: unknown }): EncodedGraph {
     const node: GraphNode = { id, kind: "record", entries: [] };
     nodes.push(node);
     const properties = descriptors(object);
+    const definition = functionDefinition(object);
+    if (definition) work.push(() => { node.definition = encode(definition); });
 
     if (typeof value === "function") {
       const name = properties.name ? dataValue(properties.name, "name") : "";
@@ -97,7 +114,16 @@ export function encodeGraph(roots: { [name: string]: unknown }): EncodedGraph {
       }
       const encoded: Array<[EncodedValue, EncodedValue]> = [];
       Object.assign(node, { kind: "map", entries: encoded });
-      Map.prototype.forEach.call(value, (entry: unknown, key: unknown) => encoded.push([encode(key), encode(entry)]));
+      const iterator: IterableIterator<[unknown, unknown]> = Map.prototype.entries.call(value);
+      const next = () => {
+        const item = iterator.next();
+        if (item.done) return;
+        const [key, entry] = item.value;
+        // Finish all descendants of a map key before assigning the value ID.
+        work.push(next, () => { encoded.push([encodedKey, encode(entry)]); });
+        const encodedKey = encode(key);
+      };
+      work.push(next);
     } else {
       if (!plain(object)) throw new Error("Graph serialization does not support this object prototype");
       const type = properties.type && dataValue(properties.type, "type");
@@ -112,13 +138,12 @@ export function encodeGraph(roots: { [name: string]: unknown }): EncodedGraph {
       }
     }
 
-    const definition = functionDefinition(object);
-    if (definition) node.definition = encode(definition);
     return { ref: id };
   };
 
   if (!plain(roots)) throw new Error("Graph roots require a plain record");
   const rootEntries = entries(descriptors(roots));
+  while (work.length) work.pop()!();
   const encodedRoots: { [name: string]: EncodedValue } = Object.create(null);
   rootEntries.forEach(([name, value]) => { encodedRoots[name] = value; });
   return { roots: encodedRoots, nodes };

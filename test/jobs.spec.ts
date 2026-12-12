@@ -5,6 +5,7 @@ import { analysisFailureContext } from "../src/execution-context/analysis-failur
 import { assumeInContext } from "../src/execution-context/branches";
 import { ExecutionContext, setVariablesInScope, TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { getArrayElements, getProperties, writeProperty } from "../src/execution-context/Heap";
+import { encodeGraph } from "../src/cli/graph";
 import { createJobQueue } from "../src/jobs";
 import { ESObject, TESObject } from "../src/Object";
 import { ESString } from "../src/string/String";
@@ -196,6 +197,13 @@ test("a long native callback enqueue chain reaches the explicit job budget witho
   expect(isExecutionBoundary(boundary) && boundary.message).toMatch(/job.*budget/i);
   expect(checkpoint).toBeDefined();
   expect(getProperties(counter, checkpoint).value).toMatchObject({ value: 3000 });
+  const pending = queued(queue.state, checkpoint)[0];
+  const encoded = encodeGraph({ pending, checkpoint });
+  expect(JSON.stringify(encoded)).toContain('"scheduledBy"');
+  const causes = encodeGraph({ cause: pending.hostSlots!.scheduledBy });
+  expect(causes.nodes).toHaveLength(3001);
+  expect(causes.nodes[0].entries).toEqual([["parent", {ref:"n1"}]]);
+  expect(causes.nodes[3000].entries).toEqual([]);
   expect(queued(queue.state, checkpoint)).toHaveLength(1);
   expect(getProperties(queued(queue.state, checkpoint)[0], checkpoint).callback).toBe(cycle);
   expect(getProperties(queue.state, checkpoint).active).toBe(Undefined);
