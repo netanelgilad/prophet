@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P076 complete process environment
+
+[Task](P076-env-keys/task.md), [review](P076-env-keys/review.md) and
+[validation](P076-env-keys/evidence.json). Root implemented and corrected
+the model. Codex p074_review found the constructor issue and checked the fix.
+
 ## P075 reduction
 
 [Task](P075-reduce/task.md), [review](P075-reduce/review.md) and

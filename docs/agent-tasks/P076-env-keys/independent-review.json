@@ -1,0 +1,57 @@
+{
+  "reviewer": "Codex p074_review",
+  "base": "5d818bf3a644ea283cc2da2e50ba171f0f9d0980",
+  "verified": "d59fd5a00816c1845c34b07582fb370c09de49f1",
+  "head": "d59fd5a00816c1845c34b07582fb370c09de49f1",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p076-env-keys/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "9e4eeec41ac0cf0a8df2a8b1784b6f394733256b1489361e70e426adfc26f73e",
+    "src/Object/enumeration.ts": "64fa271b305dd408e5c08459f9a0297d7429d16b369dd0ce6d114f1e8742b7ee",
+    "src/cli/environment.ts": "c5f0791d1c0497a23d480eaea33b0ad32de7a0968e5ff8ec794a5c9fa0ac52aa",
+    "src/cli/runtime.ts": "8c7e69eb66752ba329e0975d8a7c5de5e581113293ba07e55ea7a0e7f0466cd4",
+    "src/effects/index.ts": "df9a4fa5666c396246c8c8d5d8342ea87c17f7be2a49408c7006a814e1d68a98",
+    "src/node/process.ts": "aac9f86016d778baf8de37b6fd1e277817184265191200ce7f42958a03d7810b",
+    "src/types.ts": "ff02892d62ada0e1ffb3830ae20376ba3f64bb49850b1f6a0ac16cc9582e5286",
+    "test/cli-env-keys.spec.ts": "d0ea75789291cc59d2a3a1e7577ed91047fff96b4ed68141db948cce2671a409",
+    "test/debug-import.spec.ts": "5e55d9f8b8c9e5b28db7955fb967334c52a21086a0a170fe8f174315f38427e1"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9e4eeec41ac0cf0a8df2a8b1784b6f394733256b1489361e70e426adfc26f73e",
+    "src/Object/enumeration.ts": "64fa271b305dd408e5c08459f9a0297d7429d16b369dd0ce6d114f1e8742b7ee",
+    "src/cli/environment.ts": "c5f0791d1c0497a23d480eaea33b0ad32de7a0968e5ff8ec794a5c9fa0ac52aa",
+    "src/cli/runtime.ts": "8c7e69eb66752ba329e0975d8a7c5de5e581113293ba07e55ea7a0e7f0466cd4",
+    "src/effects/index.ts": "df9a4fa5666c396246c8c8d5d8342ea87c17f7be2a49408c7006a814e1d68a98",
+    "src/node/process.ts": "aac9f86016d778baf8de37b6fd1e277817184265191200ce7f42958a03d7810b",
+    "src/types.ts": "ff02892d62ada0e1ffb3830ae20376ba3f64bb49850b1f6a0ac16cc9582e5286",
+    "test/cli-env-keys.spec.ts": "d0ea75789291cc59d2a3a1e7577ed91047fff96b4ed68141db948cce2671a409",
+    "test/debug-import.spec.ts": "5e55d9f8b8c9e5b28db7955fb967334c52a21086a0a170fe8f174315f38427e1"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check 5d818bf d59fd5a",
+    "git diff --name-only 5d818bf d59fd5a | xargs shasum -a 256",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/recheck-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-*env*.spec.ts test/node-process*.spec.ts test/object-*.spec.ts test/host-effects.spec.ts test/effect-origin-integration.spec.ts test/debug-import.spec.ts test/in-operator.spec.ts > $T/recheck-suite.log 2>&1",
+    "python3 $T/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/recheck.spec.ts (detached disposable d59fd5a, copy retained at $T/recheck.spec.ts)"
+  ],
+  "results": "Typecheck passed. Test Suites: 17 passed, 17 total Tests:       269 passed, 269 total 18 of 18 extra controls passed. SHA512 against yarn.lock and SHA256 against installed copies matched for 17 debug and 4 nested ms files.",
+  "probes": [
+    "Conditional linked pair plus enumeration, in and reads",
+    "256 variables and spread",
+    "Fresh keys",
+    "Missing has/get",
+    "Instanceof Object",
+    "Alias write, delete, Object.assign, replacement, compound assignment",
+    "process.env.constructor!==Object",
+    "for-in with and without inherited key",
+    "Object.keys exclusion plus inherited get",
+    "Computed constructor, __proto__ and Object.getPrototypeOf paths stop"
+  ],
+  "review": "No outstanding blocker. The incorrect direct Object constructor proof in a25fea9 now stops before making a claim. The added prototype preserves inherited reads and for-in. The key snapshot excludes inherited keys. Partial enumeration leaves call only. With complete empty env debug reaches DEBUG_FD parseInt stop. See recheck-probes.log.",
+  "limitations": [
+    "Focused suite only. No complete debug import.",
+    "Conditional budget is finite. Environment must be explicitly closed, POSIX names restricted, mutation unsupported."
+  ]
+}

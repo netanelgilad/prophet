@@ -13,6 +13,8 @@ than DEBUG can affect debug options. When ENABLE_LOGGING selects whether
 to import, the skipped path still returns false. Loading the modules
 does not establish which log messages would be emitted.
 
-The next checkpoint is an explicitly complete environment. Exercise the
+With a complete empty environment, the package now filters and reduces
+the empty key list and reads DEBUG_FD. It stops at parseInt(undefined).
+The partial control remains unfinished at enumeration. Exercise the
 filter and reduce callbacks on real option names, including disabled
 logging. Keep an incomplete-input control beside each successful import.

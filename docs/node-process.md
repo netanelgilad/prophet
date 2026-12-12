@@ -88,14 +88,28 @@ The declared object belongs to the shared process. Named references retain
 their VM identity. Known absence is represented separately from the partial
 property table. Omission of the whole section retains the default process.
 An empty env object allows access to its identity but supplies no names.
-Undeclared reads, enumeration, writes and replacement stop the affected path.
+By default undeclared reads and enumeration stop the affected path.
+Set `process.envComplete` to true alongside an explicit env object to
+declare all variables. False keeps the default. Unlisted variables are
+then absent as own properties in the complete case. Inherited lookup still
+applies. The environment has a distinct prototype and lookup of its
+constructor stops. Own descriptor inspection remains unsupported.
+
+[Enumeration controls](../test/cli-env-keys.spec.ts) cover Object.keys,
+spread and for-in. The host operation `process.env.keys` takes no arguments.
+Its return snapshot contains only present own names in declaration order.
+Spread also reads each selected value. A partial enumeration records an
+attempt only. Conditional presence permits 16 nested choices and 128
+splits per enumeration. Reaching the budget leaves unfinished branches
+beside completed ones. The CLI limit remains 256 declared variables.
+Writes and replacement stop the affected path.
 The current slice does not model mutation, startup interpretation of environment
 flags, Windows key folding, or OS updates. Reads use the ordinary property model.
 The host records `process.env.get` for concrete member reads and
 `process.env.has` for presence checks through `in`. The receiver and target
 are the environment object. The first argument is the key. A paired return
 carries the actual result including undefined or false for known absence.
-An undeclared lookup records its attempt before stopping. Aliases share the
+In a partial environment an undeclared lookup records its attempt before stopping. Aliases share the
 registration. An unresolved key can stop before dispatch. Registration is
 internal to live VM identities. Inspection of the graph cannot resume it.
 

@@ -1,0 +1,54 @@
+{
+  "reviewer": "Codex p074_review",
+  "base": "5d818bf3a644ea283cc2da2e50ba171f0f9d0980",
+  "verified": "a25fea92b6395863c0776aa04bab08fc11b75714",
+  "head": "a25fea92b6395863c0776aa04bab08fc11b75714",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p076-env-keys/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "9e4eeec41ac0cf0a8df2a8b1784b6f394733256b1489361e70e426adfc26f73e",
+    "src/Object/enumeration.ts": "64fa271b305dd408e5c08459f9a0297d7429d16b369dd0ce6d114f1e8742b7ee",
+    "src/cli/environment.ts": "c5f0791d1c0497a23d480eaea33b0ad32de7a0968e5ff8ec794a5c9fa0ac52aa",
+    "src/cli/runtime.ts": "8c7e69eb66752ba329e0975d8a7c5de5e581113293ba07e55ea7a0e7f0466cd4",
+    "src/effects/index.ts": "df9a4fa5666c396246c8c8d5d8342ea87c17f7be2a49408c7006a814e1d68a98",
+    "src/node/process.ts": "04ff3850b0db3a71a637eb45c36d25c62934c933259db955f58aab7a42ece6d8",
+    "src/types.ts": "ff02892d62ada0e1ffb3830ae20376ba3f64bb49850b1f6a0ac16cc9582e5286",
+    "test/cli-env-keys.spec.ts": "3353b0f932aefa364745ffbe56f65003e7403b769e2f68f5404261537b1aeee8",
+    "test/debug-import.spec.ts": "5e55d9f8b8c9e5b28db7955fb967334c52a21086a0a170fe8f174315f38427e1"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9e4eeec41ac0cf0a8df2a8b1784b6f394733256b1489361e70e426adfc26f73e",
+    "src/Object/enumeration.ts": "64fa271b305dd408e5c08459f9a0297d7429d16b369dd0ce6d114f1e8742b7ee",
+    "src/cli/environment.ts": "c5f0791d1c0497a23d480eaea33b0ad32de7a0968e5ff8ec794a5c9fa0ac52aa",
+    "src/cli/runtime.ts": "8c7e69eb66752ba329e0975d8a7c5de5e581113293ba07e55ea7a0e7f0466cd4",
+    "src/effects/index.ts": "df9a4fa5666c396246c8c8d5d8342ea87c17f7be2a49408c7006a814e1d68a98",
+    "src/node/process.ts": "04ff3850b0db3a71a637eb45c36d25c62934c933259db955f58aab7a42ece6d8",
+    "src/types.ts": "ff02892d62ada0e1ffb3830ae20376ba3f64bb49850b1f6a0ac16cc9582e5286",
+    "test/cli-env-keys.spec.ts": "3353b0f932aefa364745ffbe56f65003e7403b769e2f68f5404261537b1aeee8",
+    "test/debug-import.spec.ts": "5e55d9f8b8c9e5b28db7955fb967334c52a21086a0a170fe8f174315f38427e1"
+  },
+  "node": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "commands": [
+    "git diff --check 5d818bf a25fea9",
+    "git diff --name-only 5d818bf a25fea9 | xargs shasum -a 256",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck >$T/review-types.log 2>&1",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/cli-*env*.spec.ts test/node-process*.spec.ts test/object-*.spec.ts test/host-effects.spec.ts test/effect-origin-integration.spec.ts test/debug-import.spec.ts test/in-operator.spec.ts > $T/review-suite.log 2>&1",
+    "python3 $T/review-archives.py",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts (detached disposable a25fea9, copy retained at $T/review.spec.ts)"
+  ],
+  "results": "Typecheck passed. 17 suites passed, 268 tests passed. 11 of 12 extra controls passed. SHA512 against yarn.lock and SHA256 against installed copies matched for 17 debug and 4 nested ms files.",
+  "probes": [
+    "Conditional linked pair plus enumeration, in and reads",
+    "256 variables and spread",
+    "Fresh keys",
+    "Missing has/get",
+    "Instanceof Object",
+    "Alias write, delete, Object.assign, replacement, compound assignment",
+    "process.env.constructor!==Object"
+  ],
+  "review": "BLOCKER. With envComplete:true, process.env.constructor===Object evaluates true in VM but false in Node v24.21.0. Its immediate prototype has a distinct own constructor. Other controls passed. Partial enumeration leaves call only. Complete debug import advances to DEBUG_FD parseInt stop. See review-probes.log.",
+  "limitations": [
+    "Focused suite only. No complete debug import.",
+    "Conditional budget is finite. Environment must be explicitly closed, POSIX names restricted, mutation unsupported."
+  ]
+}

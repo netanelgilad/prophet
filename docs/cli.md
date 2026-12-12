@@ -210,6 +210,13 @@ Here `DEBUG` reads as undefined and `PREFIX` as the empty string. A read of
 it. The analyzer never copies its shell variables into the model. Values are
 visible in the output graph, so use synthetic inputs for sensitive variables.
 
+To model a process with exactly one variable, use
+`{"version":1,"process":{"envComplete":true,"env":{"LOG":"1"}}}`.
+This permits key enumeration and establishes absence of other own
+variables. Omitting the flag leaves the declaration partial.
+A `process.env.keys` attempt has a paired return containing the selected
+names only on paths where enumeration succeeds.
+
 `filesystem` accepts only `descriptorAvailable` and
 `emptyPathBeforeOpenDescriptorCheck`, each a Boolean expression. Omission keeps
 the existing symbolic descriptor fact and platform-dependent open-ordering fact.

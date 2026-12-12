@@ -22,3 +22,8 @@ In [reduce](../../src/array/reduce.ts), no initial accumulator differs
 from a guest undefined seed. Holes do not seed the reduction. A present
 callback result of false still replaces the accumulator. Keep these
 states separate even when a conditional write changes a future index.
+
+A complete environment gives known own variable names. Its prototype is
+distinct from Object.prototype in pinned Node. Never infer constructor
+identity from a complete key list. In a mixed budget result, inspect each
+forked completion context for the history of that branch.

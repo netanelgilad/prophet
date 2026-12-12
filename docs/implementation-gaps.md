@@ -2767,3 +2767,15 @@ positions and 128 prototype objects. TEST-001/004 retain 169
 unselected [reduce files](agent-tasks/P075-reduce/candidates.json)
 and [46 historical skips](agent-tasks/P075-reduce/test262-inventory.json).
 The native listen oracle discrepancy remains unexplained. No gap closes.
+
+## P076 reconciliation — complete environments
+
+PROCESS-001/HOST-002/REPORT-001 retain partial enumeration stops,
+prototype constructor and descriptor gaps, read-only data, open POSIX
+string approximation, unsupported startup flags and OS changes. The
+[complete declaration](node-process.md#declared-processenv-reads) permits
+256 variables, 16 nested presence choices and 128 splits per enumeration.
+A return records a key snapshot. Heap costs and resumption limits remain.
+TEST-001 retains [all historical skips](agent-tasks/P076-env-keys/test262-inventory.json).
+Node candidates still require spawning, mutation or the inspector.
+No stable gap closes.
