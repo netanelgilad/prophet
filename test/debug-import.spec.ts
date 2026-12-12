@@ -7,7 +7,7 @@ import { tmpdir } from "os";
 import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
-import { ESString } from "../src/string/String";
+import { ESString, TESString } from "../src/string/String";
 import { TESBoolean } from "../src/types";
 import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
 
@@ -210,4 +210,100 @@ test("a symbolic namespace exclusion controls the result after wildcard expansio
     expect(resolveBoolean(strictEquality(write.call.args[1],ESString(name),knowledge),knowledge)).toBe(true);
     expect(resolveBoolean(answer,knowledge)).toBe(enabled);
   }
+});
+
+function installPreviousDebug() {
+  const target=join(directory,"node_modules/debug");
+  const modules=resolve("node_modules/socket.io/node_modules");
+  copySync(join(modules,"debug"),target);
+  copySync(join(modules,"ms"),join(target,"node_modules/ms"));
+  const files:Record<string,string>={
+    "package.json": "52e804db05c49d5d9975af689fb68a6f10f1bdbbf3234371ec991aa34f845ede",
+    "node.js": "fb8e17ea5969f4a43803c7776d31a1533f0dd9a186474ce2ee80cce3051ae274",
+    "index.js": "9a34fedeb2d269c46ed94e6f13039eb0d16d866dd460ec66fa3acd78122fa9fe",
+    "debug.js": "e456471b1ef3ee475b4c8cfb33247453a75a36479572bc5f3a691c16579a96a1",
+    "node_modules/ms/package.json": "0a6ea00593e95e1847e5c57c60a2f9f46b5f909593f9f74fea8f099b2b2ccf2d",
+    "node_modules/ms/index.js": "fa2dcc3c5ceeb749a1f0b2ba342634e7bb16556e5e9c373c72bf18842e8b719e"
+  };
+  for(const name of Object.keys(files)) {
+    expect(createHash("sha256").update(readFileSync(join(target,name))).digest("hex")).toBe(files[name]);
+  }
+  return target;
+}
+
+// Observe the real package in a child with synthetic variables. Ignore
+// runtime internals by checking the nearest JavaScript caller of each trap.
+function traceNativeDebug(source:string,enabled:boolean,origin:string) {
+  writeFileSync(join(directory,"entry.cjs"),source);
+  const code=`
+    const original=process.env;
+    delete original.__CF_USER_TEXT_ENCODING;
+    const events=[];
+    Error.prepareStackTrace=(_,frames)=>frames;
+    function record(op,key){
+      const frames=new Error().stack;
+      const caller=frames.slice(2).find(frame=>frame.getFileName());
+      if(caller && caller.getFileName()===${JSON.stringify(origin)})events.push([op,key]);
+    }
+    process.env=new Proxy(original,{
+      get(t,k){record('get',k);return t[k]},
+      ownKeys(t){record('keys',null);return Reflect.ownKeys(t)},
+      set(t,k,v){record('set',k);t[k]=v;return true},
+      deleteProperty(t,k){record('delete',k);return delete t[k]}
+    });
+    const value=require('./entry.cjs');
+    process.env=original;
+    process.stdout.write(JSON.stringify({events,value}));
+  `;
+  return JSON.parse(execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+    ["--no-global-search-paths","-e",code],{cwd:directory,encoding:"utf8",timeout:10000,
+      env:enabled?{DEBUG:"app",OTHER:"unused"}:{OTHER:"unused"}}));
+}
+
+for(const version of ["2.3.3","2.6.9"]) test("debug "+version+" import observations match native operations for both namespace choices",()=>{
+  const previous=version==="2.3.3";
+  const target=previous?installPreviousDebug():installDebug();
+  const source='module.exports=require("debug").enabled("app");';
+  const result=analyze(source,{envComplete:true,stdout:"pipe",stderr:"pipe",env:{
+    DEBUG:{select:{condition:{symbolic:"boolean"},then:"app",else:null}},OTHER:"unused"}});
+  expect(result.diagnostic).toBeUndefined();
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  for(const enabled of [false,true]) {
+    const origin=join(target,previous?"node.js":"src/node.js");
+    const expected=[...(previous?[]:[["keys",null]]),["get","DEBUG_FD"],["get","DEBUG"],[enabled?"set":"delete","DEBUG"]];
+    expect(traceNativeDebug(source,enabled,origin)).toEqual({events:expected,value:enabled});
+    const matching=paths.filter(path=>resolveBoolean(result.completion as TESBoolean,path.knowledge)===enabled);
+    expect(matching).toHaveLength(1);
+    const ms=join(target,"node_modules/ms/index.js");
+    expect(result.input.sources.get(ms)!.sha256).toBe(createHash("sha256").update(readFileSync(ms)).digest("hex"));
+    if(!previous) {
+      const names=enabled?["DEBUG","OTHER"]:["OTHER"];
+      expect(matching[0].events[1]).toMatchObject({kind:"return",value:{value:names.map(value=>({value}))}});
+    }
+    const calls=matching[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+    expect(calls.map(call=>[call.operation.slice("process.env.".length),call.args.length?(call.args[0] as TESString).value:null])).toEqual(expected);
+    for(const call of calls) {
+      expect(call.origin.sourceFile).toBe(origin);
+      expect(call.operation).toMatch(/^process\.env\./);
+    }
+  }
+});
+
+test("util.inspect exposes stable metadata and explicitly stops before formatting",()=>{
+  const source=`
+    const inspect=require("util").inspect;
+    module.exports=inspect===require("node:util").inspect && typeof inspect==="function" &&
+      inspect.name==="inspect" && inspect.length===2;
+  `;
+  expect(native(source)).toBe(true);
+  expect(analyze(source).completion).toMatchObject({value:true});
+  for (const extra of ['require("util").inspect=1','require("util").inspect.length=1',
+    'require("util").inspect.name=""','new (require("util").inspect)()']) {
+    expect(analyze(extra).status).toBe("analysis-stop");
+  }
+  const call=analyze('require("util").inspect({})');
+  expect(call.status).toBe("analysis-stop");
+  expect(effectPaths(call.current.value.effects)[0].events.map(e=>[e.kind,e.call.operation]))
+    .toEqual([["call","util.inspect"]]);
 });
