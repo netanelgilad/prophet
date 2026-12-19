@@ -10,7 +10,6 @@ import { functionDefinition } from "../Function/definition";
 import { writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
-import { resolveBoolean } from "../symbolic";
 import { ESString } from "../string/String";
 import { Any, Undefined, ThrownValue, WithProperties, isESString, isESNull, isUndefined, isESNumber, isESBoolean } from "../types";
 
@@ -39,15 +38,24 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
         // Source function names start configurable, non-enumerable and read-only.
         // Preserve that invariant on every supported redefinition. An omitted
         // value keeps the current name, including any effects of field reads.
-        const sameFlag = (item: Any, flag: boolean) => isUndefined(item) ||
-          isESBoolean(item) && resolveBoolean(item, current.value.knowledge) === flag;
-        if (accessor || !sameFlag(values[0], false) || !sameFlag(values[1], true) ||
-            !sameFlag(values[3], false)) return unsupported("function name attribute change");
-        if (!hasValue) return [target, current];
-        return withValue(values[2], current, (item, branch) => {
-          if (!isESString(item)) return unsupported("non-string function name");
-          return [target, writeProperty(target, name, item, branch)];
-        });
+        if (accessor) return unsupported("function name accessor");
+        const keep = (index: number, ready: TExecutionContext): BranchResult => {
+          if (index === 4) {
+            if (!hasValue) return [target, ready];
+            return withValue(values[2], ready, (item, branch) => {
+              if (!isESString(item)) return unsupported("non-string function name");
+              return [target, writeProperty(target, name, item, branch)];
+            });
+          }
+          const flag = values[index];
+          const next = (branch: TExecutionContext) => keep(index + 1, branch);
+          if (index === 2 || isUndefined(flag)) return next(ready);
+          if (!isESBoolean(flag)) return unsupported("unclassified function attribute");
+          const change = () => unsupported("function name attribute change");
+          return index === 1 ? evaluateBranches(flag, ready, next, change)
+            : evaluateBranches(flag, ready, change, next);
+        };
+        return keep(0, current);
       }
       if (callable && !accessor) return unsupported("function data descriptors");
       if (accessor && !isUndefined(values[5])) return unsupported("setter descriptors");

@@ -178,3 +178,19 @@ test("recursive key conversion during redefinition retains the skipped name",()=
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+for(const [field,allowed] of [["enumerable",false],["writable",false],["configurable",true]])
+  test("symbolic "+field+" preserves compatible redefinition after field conversion",()=>{
+    const source=`
+      function f(){}
+      const d={value:"After",${field}:flag};
+      Object.defineProperty(f,"name",d);
+      const proof=f.name==="After";
+    `;
+    const [done]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done))throw Error("Expected a conditional flag boundary");
+    const valid=allowed?done.consequent:done.alternate;
+    const invalid=allowed?done.alternate:done.consequent;
+    expect(valid[1].value.scope.proof).toMatchObject({value:true});
+    expect(invalid[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  });
