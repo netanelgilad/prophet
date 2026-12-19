@@ -112,3 +112,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P090 Unicode uppercase and debug options](../agent-tasks/P090-uppercase/task.md) — A camel-case replacement can expand a single character. Count UTF-16 units after conversion and preserve unmatched surrogates.
 
 - [P091 Stateful regular expression execution](../agent-tasks/P091-exec/task.md) — Global and sticky executions reset the index on a miss. An empty match does not advance the index inside exec.
+
+- [P092 Negative lookahead in ordered matching](../agent-tasks/P092-lookahead/task.md) — A negative assertion may inspect the remaining text without consuming it. Captures from a failing attempt must not leak.

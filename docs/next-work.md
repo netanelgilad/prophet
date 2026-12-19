@@ -1,8 +1,8 @@
-# Next work after P091
+# Next work after P092
 
 ## Current checkpoint
 
-The path compiler reaches its negative assertion. Extend the ordered matcher and keep unsupported syntax explicit.
+The original compiler distinguishes the item route from a miss. Continue with ordinary property assignments on the resulting RegExp.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

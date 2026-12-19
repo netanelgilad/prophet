@@ -1052,3 +1052,5 @@ compiler in Express, with unfinished paths beside successful calls.
 [P090](agent-tasks/P090-uppercase/task.md) The original debug option callback completes on both values of DEBUG_SHOW_HIDDEN. Continue through the Express compiler’s stateful matching.
 
 [P091](agent-tasks/P091-exec/task.md) The path compiler reaches its negative assertion. Extend the ordered matcher and keep unsupported syntax explicit.
+
+[P092](agent-tasks/P092-lookahead/task.md) The original compiler distinguishes the item route from a miss. Continue with ordinary property assignments on the resulting RegExp.

@@ -1,0 +1,92 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "a123163b9117defe22d83c1dbc8f89369df9f0dd",
+  "head": "7dd41882dd35e84d88215aeb7f3905781733bdcb",
+  "verified": "7dd41882dd35e84d88215aeb7f3905781733bdcb",
+  "before": {
+    "src/regexp/matcher.ts": "3cd9892a197515c18403aae28311de37e8a9fab3ecfcb450ffe7a867eb193189",
+    "test/debug-import.spec.ts": "1bca80f8d602db09d8c1b8eb16e7890778653ea5428e253f9abdd510f6d57e15",
+    "test/regexp-negative-lookahead.spec.ts": "c4588fc0ee1ddb6270c07443a692cf214a2e281d3a12b6c3fd20e17e8c742e4a",
+    "test/test262.spec.ts": "91e187eaaf5cac5c282010df6482e9351d042a54ccc56e34b89703c5ade075f9"
+  },
+  "after": {
+    "src/regexp/matcher.ts": "3cd9892a197515c18403aae28311de37e8a9fab3ecfcb450ffe7a867eb193189",
+    "test/debug-import.spec.ts": "1bca80f8d602db09d8c1b8eb16e7890778653ea5428e253f9abdd510f6d57e15",
+    "test/regexp-negative-lookahead.spec.ts": "c4588fc0ee1ddb6270c07443a692cf214a2e281d3a12b6c3fd20e17e8c742e4a",
+    "test/test262.spec.ts": "91e187eaaf5cac5c282010df6482e9351d042a54ccc56e34b89703c5ade075f9"
+  },
+  "runtime": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "packageFiles": {
+    "node_modules/express/lib/router/layer.js": {
+      "archive": ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip",
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "sha256": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02"
+    },
+    "node_modules/path-to-regexp/index.js": {
+      "archive": ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip",
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "sha256": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7"
+    },
+    "node_modules/debug/src/node.js": {
+      "archive": ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip",
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "sha256": "a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0"
+    }
+  },
+  "test262ArchiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "survey": {
+    "scope": "Both split directories and all files containing (?! in the pinned Test262 test tree. Verified unchanged source bytes against the locked archive.",
+    "files": 166,
+    "rows": 327,
+    "redComplete": 12,
+    "greenComplete": 20,
+    "newlyPassing": [
+      "annexB/language/literals/regexp/quantifiable-assertion-not-followed-by.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T10.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T11.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T2.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T5.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T6.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T7.js",
+      "built-ins/RegExp/S15.10.2.8_A2_T9.js"
+    ],
+    "nativeActiveVariants": 40
+  },
+  "commands": [
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p092-recovery.spec.ts test/test262.spec.ts test/regexp-negative-lookahead.spec.ts test/debug-import.spec.ts test/string-split.spec.ts test/string-replace.spec.ts test/regexp-{exec,test,ignorecase,literals,syntax,constructor}.spec.ts",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p092-extra.spec.ts",
+    "git diff --check a123163 HEAD"
+  ],
+  "artifacts": {
+    "after": "9f3ccc530d97ab7eda61a48abea3bb263d8bbf65ddca14f786145e7814ff87e5",
+    "archive.json": "cbfeceead001db250cde0486a997c91f28c530e2810a178e37ea03f57dd6ce82",
+    "archive.py": "7b8818dc9ac2e7a1e78e242b9d3183d62a4dae690cf0b61502f4f95d8cf8633b",
+    "before": "9f3ccc530d97ab7eda61a48abea3bb263d8bbf65ddca14f786145e7814ff87e5",
+    "candidates.json": "8494783c14724da04c8b17bbca223f50b472f58fba011f0e6ef856bf743779be",
+    "extra.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "extra.json": "41c0b88c56d2d656515fa51f52fb9daa9f249c9ef94315e426b974d76ebf4900",
+    "extra.log": "b9439b6e073269ae8c9374ce4a8397bc41fbc9400ecea07d92bfb86f5fec7e76",
+    "extra.txt": "0f291f7c5d9803785924bb7591a5bbe5e7b86f1954e71b48d659fbb358dc5826",
+    "native.cjs": "d60802f065b1b595e3b0e69528586c94e16bc4ab12617a0639ea242549b0c7c6",
+    "native.json": "949262f5f3a55b7a0f8ad1623f919b03faf78da70450d55db8f324a6ce45f046",
+    "packages.json": "69c0228d1ca8046b7901e19d22371fbd1e90f26c6dab5185fdbb45b65997d3fb",
+    "red-candidates.json": "97c9c751ebe22e92769af9f9f58523ec57277f1994db95217f3f21f3ae994319",
+    "red.log": "d838b775296e9855e3d534ade89b7b068baf3b188a98f11cee9b9c449cc84dbd",
+    "survey-red.txt": "fce8e6f7ffa5d4be8020ec0a2308154b70d1f38abc40021fc55970483bb1707e",
+    "survey-run.txt": "fce8e6f7ffa5d4be8020ec0a2308154b70d1f38abc40021fc55970483bb1707e",
+    "survey.txt": "fce8e6f7ffa5d4be8020ec0a2308154b70d1f38abc40021fc55970483bb1707e",
+    "target.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "target.log": "35f68869f184961dcaab31ce93f2547f3457e03c79b0fb0b79fcfba938fa2c23",
+    "types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results": "Typecheck and diff clean. 3911 focused tests passed across 12 suites, 46 skips. Independent matrix passed 12320 sticky attempts comparing endpoints and numbered captures with Node v24.21.0. All 40 active survey variants passed native Node.",
+  "review": "Accepted. Negative assertions preserve the outer stack and registers. A child match removes its sibling paths and the pending assertion success. Child failure resumes at the original position. Work and slot limits are shared. Unchanged path-to-regexp captures 42 from /ITEMS/42 versus a miss for /elsewhere under a shared Boolean. Express Layer reaches its guarded fast_star assignment.",
+  "limitations": [
+    "146 surveyed files remain incomplete. Three of the added activation rows concern existing Unicode parse rejection.",
+    "Only ordered matching supports negative lookahead. The Boolean matcher, positive lookahead, lookbehind and backreferences remain limited.",
+    "The finite path comparison does not establish general routing or HTTP dispatch."
+  ]
+}

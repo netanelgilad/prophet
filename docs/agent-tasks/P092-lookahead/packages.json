@@ -1,0 +1,17 @@
+{
+  "node_modules/express/lib/router/layer.js": {
+    "archive": ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip",
+    "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+    "sha256": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02"
+  },
+  "node_modules/path-to-regexp/index.js": {
+    "archive": ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip",
+    "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+    "sha256": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7"
+  },
+  "node_modules/debug/src/node.js": {
+    "archive": ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip",
+    "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+    "sha256": "a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0"
+  }
+}

@@ -2933,3 +2933,9 @@ No stable gap closes.
 REGEXP-001/SYM-004 retain unsupported flags beyond g, i and y, unclassified inputs, open stateful indices, custom dispatch and unsupported matcher syntax. Existing work and capture caps apply. TEST-004 retains 48 incomplete files. See the [survey](agent-tasks/P091-exec/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P091-exec/test262-inventory.json).
 No stable gap closes.
+
+## P092 reconciliation — Negative lookahead in ordered matching
+
+REGEXP-001/STRING-003 retain positive lookahead, lookbehind, backreferences and the separate Boolean matcher’s lookaround boundary. TEST-004 retains 146 incomplete files. See the [survey](agent-tasks/P092-lookahead/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P092-lookahead/test262-inventory.json).
+No stable gap closes.

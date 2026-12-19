@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P092 Negative lookahead in ordered matching
+
+[Task](P092-lookahead/task.md), [review](P092-lookahead/review.md)
+and [validation](P092-lookahead/evidence.json). Codex p075_reduce implemented the matcher. Root integrated the path compiler and activated the additional exec cases.
+Codex lookahead_review independently reviewed the change.
+
 ## P091 Stateful regular expression execution
 
 [Task](P091-exec/task.md), [review](P091-exec/review.md)

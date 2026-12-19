@@ -90,3 +90,7 @@ returns through the handler or passes its thrown error to next. One
 symbolic flag controls that choice. Both traces match Node. This bypasses
 the router, HTTP events and parameter parsing. Separately, constructing
 the layer for /items/:id reaches the path compiler's replacement pattern.
+
+## Negative lookahead in ordered matching
+
+The unchanged compiler builds /items/:id. One symbolic request selects /ITEMS/42 or /elsewhere. The first produces the capture 42 and the second misses. Layer construction next reaches the assignment of fast_star on the returned RegExp.
