@@ -1,0 +1,56 @@
+{
+  "verified": "bceadc8cf10b33f53a2bee2e4add8c0480288284",
+  "reviewer": "/root/uppercase_review",
+  "head": "bceadc8cf10b33f53a2bee2e4add8c0480288284",
+  "base": "084c01e56e717fd6d762c078719a61258bea2f90",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "test/p007-independent-review.spec.ts": "35224eb0a92e8a1b58318ac0c57aee855b77066e4f871d0b379de5dc14c5d0bd"
+  },
+  "after": {
+    "test/p007-independent-review.spec.ts": "35224eb0a92e8a1b58318ac0c57aee855b77066e4f871d0b379de5dc14c5d0bd"
+  },
+  "verdict": "pass",
+  "checks": [
+    "P092 Linux CI log lines 109\u2013125 point to E2BIG from native child spawn at the all-activated RegExp test.",
+    "git diff --check clean. Only native transport in test/p007-independent-review.spec.ts changed, pinned Node version, timeout, output and all selection assertions retained.",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p007-independent-review.spec.ts 35 passed",
+    "Unmodified git archives baseline and head, spawned Node with --require review-observe.cjs for Jest only, monitored 14 native calls on each side. All serialized input bytes and child stdout had identical SHA256 hashes per pair. All 14 converted from argv to stdin, no child failures.",
+    "All 357 unique RegExp files and harness sta.js/assert.js byte-matched SHA512 locked Test262 archive. Node executed 714 variants. Former 461608-byte argument now stdin only. Corpus call argument sizes [2,521]."
+  ],
+  "corpus": {
+    "transport": "stdin",
+    "args": [
+      2,
+      521
+    ],
+    "bytes": 461608,
+    "hash": "dfdff3d0344d869d46215c73e17c2f3edb68c990cad0d0ab9b9aea0e6e9b8afd",
+    "status": 0,
+    "stdout": "c66bbe9d118f554bfdba35a609848b9ab2d9c22e6bed77be6f8a55e96c295549",
+    "files": 357,
+    "unique": 357,
+    "harness": [
+      "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5",
+      "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46"
+    ],
+    "variants": 714
+  },
+  "limitations": [
+    "Validation on macOS pinned Node, Linux CI rerun remains separate. No full suite, source edits or push."
+  ],
+  "evidence": {
+    "review-084c01e.jsonl": "40767e072fe1d63d2e52c9f22a1b5e5e9a9c83168d3487fefaa5b0517a5217eb",
+    "review-084c01e.log": "a2eab789c327051ec3fe5686934a37dba63d5b9cbd7c8827ed0293901d12a7e2",
+    "review-archive.json": "a136630d29a9fdfba92477a85230406537bcc272f92e19e0eac38eb4e1af28d5",
+    "review-bceadc8.jsonl": "cca341e693b402113ee9c0189e9d0e720774897c31f8f84aab6c81c405fb2454",
+    "review-bceadc8.log": "a5885ac9a1f3856994da14bf8071f921c19baafca4f225b187987654523f5bb8",
+    "review-before.txt": "01afa1df40cc4dac5ad155b5b9d117567ca04d2b8967e2fc95e717092f64cd2a",
+    "review-observe.cjs": "b42041b85a69f51c81f094dd5a7b7f4bd2dd309b2c462d473c11ebe08c3977a4",
+    "review-target.log": "5c79e3cf1cd7ff84600d0a522059d42a0f8f0c67ed7e98ca4dc3a1c9f72a1dc6",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "../p092/ci.log": "c32392562279775099b8b76e01c29e82dac6a79b39baf63d777ae6c076d763d3"
+  }
+}

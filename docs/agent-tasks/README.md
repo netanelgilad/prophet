@@ -5,6 +5,11 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P094 follow-up for native RegExp validation
+
+[Linux failure, correction and independent checks](P094fix-stdin/task.md).
+Root corrected the test transport. Codex uppercase_review checked the exact input and output bytes.
+
 ## P094 Decoding route parameters
 
 [Task](P094-decode-component/task.md), [review](P094-decode-component/review.md)
@@ -24,6 +29,8 @@ and [validation](P092-lookahead/evidence.json). Codex p075_reduce implemented th
 Codex lookahead_review independently reviewed the change.
 
 ## P091 Stateful regular expression execution
+
+[Published with 909462b](P091-exec/publication.json).
 
 [Task](P091-exec/task.md), [review](P091-exec/review.md)
 and [validation](P091-exec/evidence.json). Root implemented the intrinsic and corrected two issues identified by Codex p075_reduce.

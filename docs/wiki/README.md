@@ -118,3 +118,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P093 Ordinary RegExp properties and route matching](../agent-tasks/P093-regexp-properties/task.md) — Adding an annotation to a regular expression should preserve both object identity and matching state. Keep intrinsic protocol names guarded.
 
 - [P094 Decoding route parameters](../agent-tasks/P094-decode-component/task.md) — decodeURI preserves reserved escape spelling. decodeURIComponent decodes it and raises URIError on invalid UTF-8.
+
+- [RegExp test transport](../agent-tasks/P094fix-stdin/task.md) — A growing Test262 selection can exceed the platform limit for a single argument. Send variable-sized source through stdin and keep the command fixed.

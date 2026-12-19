@@ -2951,3 +2951,7 @@ No stable gap closes.
 STRING-003/SYM-004 retain open strings, exotic conversions and the 65,536-unit input bound. TEST-004 retains 18 incomplete files. The test-only formatter does not establish guest support for the original harness’s shift and mask operations. See the [survey](agent-tasks/P094-decode-component/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P094-decode-component/test262-inventory.json).
 No stable gap closes.
+
+## P094 native comparison portability
+
+TEST-001 and TEST-004 remain open. The [stdin change](agent-tasks/P094fix-stdin/task.md) preserves the complete selection and resolves the observed argument size failure locally. Child runtime, output and resource limits remain. The [46 historical skips](agent-tasks/P094fix-stdin/test262-inventory.json) are unchanged.

@@ -1,0 +1,82 @@
+{
+  "implementation": "bceadc8cf10b33f53a2bee2e4add8c0480288284",
+  "base": "084c01e56e717fd6d762c078719a61258bea2f90",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "test/p007-independent-review.spec.ts": "35224eb0a92e8a1b58318ac0c57aee855b77066e4f871d0b379de5dc14c5d0bd"
+  },
+  "review": "independent-review.json",
+  "validation": [],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1109,
+      "sha256": "75c60d62f8ef7db32f781909d5f6871765e34f612fa722e47173655279f2c528",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p094fix/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "f4ff8ec3a0b6a660b28136d5a30eeb97eff322b91d75fa7ffadd8742f9869f45",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p094fix/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "eee623948b223acab21a1a8120ddfd91c2f6fb34d12ea58f905979a72f4ef1e4",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p094fix/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 6363,
+      "sha256": "dddf0eece90dc6d269427a62f23594289e10dcd2c5e2cb6e74308d77052ac0d7",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p094fix/audit-boundaries.log"
+    }
+  ],
+  "integration": "Native test transport correction and P095\u2013P106 direct dispatch. Tests and typecheck cover the combined tree recorded in validation."
+}
