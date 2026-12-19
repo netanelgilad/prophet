@@ -527,3 +527,21 @@ The CLI retains a successful skipped branch beside each incomplete import.
 Earlier initializer effects remain on the branch that evaluated them.
 These checks cover package setup. Codec execution and request parsing
 remain separate work.
+
+At P163, each of the four lazy parser imports completes after traversing
+the 2,279-entry MIME database. The [package spec](../test/express-import.spec.ts)
+checks the names and arity of json, raw, text and urlencoded, the exact
+source list and hashes, and ordered host calls. Native Node independently
+confirms that selecting each getter loads just that parser. For the
+conditional JSON getter, the decoded CLI graph retains both alternatives.
+
+| LOAD | Export | Modeled host calls |
+| --- | --- | ---: |
+| yes | json factory | 56 |
+| no | original body function | 6 |
+
+These are counts of call events for the declared launch and environment.
+They include setup and environment reads. The test does not deliver a
+request body or establish what calling the factory will do. The full
+Express import still stops at the array length descriptor probe inside
+gopd. The alternative that skips Express completes.

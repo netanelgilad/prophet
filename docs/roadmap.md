@@ -28,13 +28,13 @@ Automatic witness generation is another consumer of execution results.
 
 The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
 now isolates the exact request order that reads an environment value.
-The [full entry and delayed parser probes](real-world-target.md#express-imports)
-reach a prototype setter in object-inspect and path.extname in mime-types.
-Unchanged destroy, safer-buffer and iconv-lite imports complete. Model
-literal prototype links and POSIX extension lookup next. Repeat the import
-and skip checks before advancing to application setup and request delivery
-with each unmodified dependency. Measure import, invocation and completed
-effects separately and retain each unresolved alternative.
+The [body-parser import checks](real-world-target.md#express-imports)
+resolve all four lazy exports. The CLI preserves the JSON parser and
+the original body function under different values of one environment
+variable. The Express entry reaches the array length descriptor probe
+in gopd. Model that lookup and the strict arguments accessor next, then
+continue to unchanged application creation and request delivery. Measure
+loading, invocation and observed effects separately.
 
 ## Earlier checkpoint — 2026-10-21
 

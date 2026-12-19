@@ -188,15 +188,13 @@ siblings. Unknown/segmented/symbolic-snapshot
 layouts, generic/boxed receivers and their length coercion, and sloppy
 primitive thisArg boxing remain explicit boundaries.
 
-Normal visits advance imperatively, so host stack depth stays flat across the
-whole captured range; only genuine forks consume host recursion. A documented
-1024-element analysis limit caps captured visits per path before the loop, in
-addition to the maximum-length coherence check: exceeding it, like the
-inherited-state and layout stops, is a typed unsupported boundary preserving
-all input state, never a language throw. Callback-added appends beyond the
-captured range can never extend host iteration. The cap bounds per-path host
-work, not total symbolic fork growth (callbacks that fork on every visit can
-still grow the completion tree), allocation failure, or scheduling fairness.
+Normal visits advance iteratively. The captured length is limited to 4,096
+elements per path. Larger inputs stop before any callback runs. Appends
+beyond the captured range cannot extend iteration. When a callback forks,
+normal outcomes that need further visits share a budget of 64 continuations.
+A branch that exhausts this budget stops with its effects intact. Completed
+and throwing siblings keep their results. This budget does not bound work
+inside an individual callback or control scheduler fairness.
 [Local specs](../test/array-foreach.spec.ts) compare concrete behavior
 independently with pinned Node v24.21.0 and assert ordering, holes versus own
 undefined, inherited values, current-state mutation, thisArg rules, throws,
