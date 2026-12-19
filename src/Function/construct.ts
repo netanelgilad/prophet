@@ -1,7 +1,7 @@
 import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { isCollectionIntrinsic } from "../collection/intrinsics";
 import { captureExecutionBoundary, UnsupportedAnalysisError, unsupportedPropertyError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
-import { Any, FunctionBinding, Type, ThrownValue, isThrownValue, isArray } from "../types";
+import { Any, WithProperties, FunctionBinding, Type, ThrownValue, isThrownValue, isArray } from "../types";
 import { TExecutionContext, setCurrentThisValue } from "../execution-context/ExecutionContext";
 import { tuple } from "@deaven/tuple";
 import { choiceOf, selectValue, assume, Knowledge } from "../symbolic";
@@ -54,8 +54,13 @@ export function createNewObjectFromConstructor(
   }
   return bindNormal(readMember(callee, "prototype", execContext), (selected, afterRead) =>
     withValue(selected, afterRead, (prototype, branch) => {
-      // Installing a partial collection intrinsic here could bypass its
-      // descriptor guards through inherited assignment (e.g. getter-only size).
+      // Inherited assignment could otherwise bypass the descriptor guards
+      // on partial intrinsics, e.g. read-only function names or collection size.
+      const model = prototype as WithProperties;
+      if ((prototype as {type:string}).type === "function" && model.unknownProperties &&
+          model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.length) {
+        throw new UnsupportedAnalysisError("Construction with a partially modeled function prototype");
+      }
       if (isOpaqueReference(prototype)) {
         throw new UnsupportedAnalysisError("Construction with an opaque reference as prototype");
       }

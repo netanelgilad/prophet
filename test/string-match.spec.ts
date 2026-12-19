@@ -104,3 +104,27 @@ test("borrowed intrinsic matcher rejects a primitive before converting its input
   expect(done===Undefined).toBe(true);
   expect(after.value.scope.hit).toMatchObject({value:1});
 });
+
+for(const key of ["name","length"])test("inheritance from a partial builtin guards "+key,()=>{
+  const source=`
+    function F(){} F.prototype=String.prototype.match;
+    const x=new F(); x.${key}=42; module.exports=x.${key}===42;
+  `;
+  const [done]=evaluateCode(source,nodeInitialExecutionContext);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+for(const flags of ["g","gy","y"])test("guard lastIndex after string conversion for "+flags,()=>{
+  const re=createRegExpLiteral("a",flags);
+  Object.assign(re,{unmodeledPropertyWrites:["lastIndex"]});
+  const [done]=evaluateCode(`
+    let seen=0;
+    const input={toString(){seen++;return "a";}};
+    if(flag)String.prototype.match.call(input,re);
+    const proof=seen===0;
+  `,setVariablesInScope(nodeInitialExecutionContext,{re,flag:ESBoolean()}));
+  if(!isForkedCompletion(done))throw Error("Expected a lastIndex guard");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.seen).toMatchObject({value:1});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});

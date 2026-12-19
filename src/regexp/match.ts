@@ -64,6 +64,10 @@ export const regexpMatch: FunctionImplementation = function*(self, args, context
             return unsupported("custom flags or exec");
           }
           const flags = re.regexpData.originalFlags;
+          if ((flags.includes("g") || flags.includes("y")) && re.unmodeledPropertyWrites &&
+              re.unmodeledPropertyWrites.includes("lastIndex")) {
+            return unsupported("unmodeled lastIndex write");
+          }
           if (!flags.includes("g")) return invoke(getRegExpExec(), [input], ready, re);
           for (const flag of flags) if (!"giy".includes(flag)) return unsupported("global flags beyond giy");
           return globalMatches(re, input, ready);
