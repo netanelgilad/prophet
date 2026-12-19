@@ -7,7 +7,7 @@ import { Any, ESNumber, Undefined } from "../types";
 import { getRegExpTest } from "./intrinsic";
 import { ESBuiltinFunction } from "../Function/Function";
 import { matchSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
-import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { regexpMatch } from "./match";
 
 export type TESRegExp = TESObject & {
   // ECMAScript internal source/flags, separate from guest properties. No native
@@ -30,9 +30,10 @@ export function getRegExpPrototype(): TESObject {
     prototype: getObjectPrototype(), modeledPrototype: true,
     unknownProperties: "RegExp prototype API",
     knownAbsentOwnSymbols: [toPrimitiveSymbol],
-    wellKnownSymbols: new Map([[matchSymbol, markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*() {
-      throw new UnsupportedAnalysisError("RegExp Symbol.match execution is not yet supported");
-    }), { unknownProperties: "RegExp Symbol.match API", modeledInheritedProperties: ["call"] }))]]),
+    wellKnownSymbols: new Map([[matchSymbol, markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(regexpMatch), {
+      unknownProperties: "RegExp Symbol.match API", modeledInheritedProperties: ["call"],
+      unmodeledPropertyWrites: ["call"]
+    }))]]),
     unmodeledPropertyWrites: ["exec", "test"],
     unmodeledOwnPropertyInspection: "RegExp prototype descriptors"
   }));

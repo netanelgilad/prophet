@@ -31,6 +31,7 @@ import { stringStartsWith } from "./startsWith";
 import { stringIndexOf } from "./indexOf";
 import { stringSubstring } from "./substring";
 import { stringNormalize } from "./normalize";
+import { stringMatch } from "./match";
 import { stringReplace } from "./replace";
 import { markPartialIntrinsic } from "../execution-context/Heap";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
@@ -53,7 +54,7 @@ var stringPrototype: TESObject | undefined;
 const deferredPrototypeNames = ["anchor", "at", "big", "blink", "bold",
   "codePointAt", "endsWith", "fontcolor", "fontsize", "fixed",
   "isWellFormed", "italics", "link",
-  "localeCompare", "match", "matchAll", "padEnd", "padStart",
+  "localeCompare", "matchAll", "padEnd", "padStart",
   "repeat", "replaceAll", "search", "small", "split", "strike",
   "sub", "substr", "sup", "toWellFormed",
   "trimStart", "trimLeft", "trimEnd", "trimRight", "toLocaleLowerCase",
@@ -88,6 +89,14 @@ export function getStringPrototype(): TESObject {
       modeledInheritedProperties: ["call", "prototype"],
       unmodeledPropertyReads: ["caller", "arguments"],
       unmodeledPropertyWrites: ["length", "name"]
+    });
+    prototype.properties.match = markUnsupportedBoundaryObject({
+      ...ESBuiltinFunction(stringMatch),
+      properties: { length: ESNumber(1), name: ESString("match") },
+      unknownProperties: "String.match metadata",
+      modeledInheritedProperties: ["call", "apply", "prototype"],
+      unmodeledPropertyReads: ["caller", "arguments"],
+      unmodeledPropertyWrites: ["length", "name", "caller", "arguments"]
     });
     prototype.properties.charAt = markUnsupportedBoundaryObject({
       ...ESBuiltinFunction(stringCharAt),
