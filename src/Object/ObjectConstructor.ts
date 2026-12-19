@@ -8,6 +8,7 @@ import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESStrin
 import { tuple } from "@deaven/tuple";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { ESObject, isESObject } from "../Object";
+import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype, setPrototypeOf } from "./setPrototypeOf";
 import { withEnumerableOwnProperties } from "./enumeration";
 import { createError } from "../error/Error";
@@ -113,6 +114,7 @@ const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_
     if (!isESNull(proto) && !ordinaryPrototype(proto) && !opaquePrototypeWrites(proto)) {
       throw new UnsupportedAnalysisError("Object.create requires a null or ordinary prototype");
     }
+    checkCreationChain(proto, branch, true);
     return withValue(args[1] || Undefined, branch, (properties, ready) => {
       // ToObject(null) throws. A nonempty string's first enumerable index
       // contains a primitive, which cannot be a property descriptor.

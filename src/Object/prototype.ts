@@ -1,7 +1,7 @@
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
-import { opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
+import { isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -112,6 +112,21 @@ export function prototypeOf(value: Any, context: TExecutionContext): Any {
   const type = (value as Type<string>).type;
   if (type === "boolean" && sloppyBoxPrototypes.boolean) return sloppyBoxPrototypes.boolean;
   return type === "function" ? getFunctionPrototype() : type === "object" ? getObjectPrototype() : ESNull;
+}
+
+// A string list registered on an opaque embedding does not prove the
+// absence of inherited descriptors. Object.create can retain an explicitly
+// registered parent, but descriptor field conversion needs ordinary lookup.
+export function checkCreationChain(value: Any, context: TExecutionContext, allowRegistered: boolean): void {
+  let depth = 0;
+  for (let link = value; !isESNull(link); link = prototypeOf(link, context)) {
+    if (++depth > 256) throw new ExecutionBudgetError("Object.create exceeds 256 prototype links");
+    if (choiceOf(link)) throw new UnsupportedAnalysisError("Object.create requires a concrete prototype chain");
+    if (isOpaqueReference(link)) {
+      if (allowRegistered && opaquePrototypeWrites(link)) return;
+      throw new UnsupportedAnalysisError("Object.create cannot assume opaque prototype descriptors");
+    }
+  }
 }
 
 // Unlike the legacy property-lookup fallback, operations proving prototype

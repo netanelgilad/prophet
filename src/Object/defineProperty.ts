@@ -7,6 +7,8 @@ import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-con
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { functionDefinition } from "../Function/definition";
+import { isOpaqueReference } from "../execution-context/opaque-reference";
+import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype } from "./setPrototypeOf";
 import { withKeyOrder } from "./enumeration";
 import { DataAttributes, dataAttributes, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
@@ -151,7 +153,7 @@ function define(args: Any[], context: TExecutionContext): BranchResult {
 // delete or replace a later entry. Apply only after all conversions return.
 let activeMaps = 0;
 export function defineCreatedProperties(target: WithProperties, map: Any, context: TExecutionContext): BranchResult {
-  if (!isESObject(map) || map.ownPropertyModel !== "enumerable-data" || !ordinaryPrototype(map)) {
+  if (isOpaqueReference(map) || !isESObject(map) || map.ownPropertyModel !== "enumerable-data" || !ordinaryPrototype(map)) {
     throw new UnsupportedAnalysisError("Object.create requires an ordinary data descriptor map");
   }
   if (activeMaps >= 4) throw new ExecutionBudgetError("Object.create exceeds 4 nested descriptor maps");
@@ -178,6 +180,7 @@ export function defineCreatedProperties(target: WithProperties, map: Any, contex
               if (!isPrimitive(source) && !ordinaryPrototype(source) && !functionDefinition(source)) {
                 throw new UnsupportedAnalysisError("Object.create requires a modeled descriptor source");
               }
+              if (!isPrimitive(source)) checkCreationChain(source, ready, false);
               return descriptor(target, name, source, ready, false,
                 (entry, next) => collect(index + 1, entries.concat(entry), next));
             }));

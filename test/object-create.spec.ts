@@ -4,6 +4,7 @@ import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { getProperties } from "../src/execution-context/Heap";
 import { ESObject } from "../src/Object";
+import { opaqueReference, registerOpaqueStrings } from "../src/execution-context/opaque-reference";
 import { resolveBoolean } from "../src/symbolic";
 import { Any, ESNull, ESNumber, TESBoolean, Undefined, WithProperties } from "../src/types";
 import { assertPinnedNode } from "./commonjs/oracle";
@@ -196,4 +197,26 @@ test("descriptor collection bounds independent conditional attribute combination
     while(isForkedCompletion(stopped))stopped=stopped.alternate[0];
     expect(stopped).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
   }
+});
+
+for(const args of ["partial","inherited","null,partial","null,{x:partial}","null,{x:inherited}"]){
+  test("opaque string lists cannot establish prototype or descriptor completeness for "+args,()=>{
+    const partial=opaqueReference(ESObject());
+    registerOpaqueStrings(partial,partial.properties);
+    const inherited=Object.assign(ESObject(),{prototype:partial});
+    const [done]=run("if(flag){Object.create("+args+");}const proof=true;",{flag:ESBoolean(),partial,inherited});
+    if(!isForkedCompletion(done))throw Error("Expected a guarded embedding path");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}
+
+test("creation chain budgets do not erase an unrelated prototype choice",()=>{
+  const cyclic=ESObject();
+  cyclic.prototype=cyclic;
+  const [done]=run("const o=Object.create(flag?cyclic:null); const proof=!(o instanceof Object);",
+    {flag:ESBoolean(),cyclic});
+  if(!isForkedCompletion(done))throw Error("Expected a bounded creation branch");
+  expect(done.consequent[0]).toMatchObject({kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
