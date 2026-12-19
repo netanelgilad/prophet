@@ -3131,3 +3131,9 @@ No stable gap closes.
 REPORT-001 and SYM-004 retain wider input and schedule coverage. The set comparison checks distinct projected histories and does not count equivalent graph paths. Completion of end does not establish successful transport.
 TEST-001 retains [46 historical skips](agent-tasks/P122-ordered-router/test262-inventory.json).
 No stable gap closes.
+
+## P123 reconciliation — Pinned Express import graph
+
+REPORT-001 and OBJ-001 retain full Express initialization, function property definitions and lazy exports. The initial checkpoint is superseded by subsequent parser checks.
+TEST-001 retains [46 historical skips](agent-tasks/P123-express-import/test262-inventory.json).
+No stable gap closes.

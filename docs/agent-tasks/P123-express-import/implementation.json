@@ -1,0 +1,40 @@
+{
+  "task": "P123 Express and body-parser import checkpoint",
+  "worker": "Codex lookahead_review",
+  "head": "a366ee541d228aa914d69258ab26e067be0bb973",
+  "base": "6d5477d059af80159328aba72a2e1aa063cb62da",
+  "before": {
+    "test/express-import.spec.ts": null
+  },
+  "after": {
+    "test/express-import.spec.ts": "aad803f5c7f9530e0591dc089e1c103c066f1fa7b74863a79dde0ef3af511f3f"
+  },
+  "files": {
+    "test/express-import.spec.ts": "aad803f5c7f9530e0591dc089e1c103c066f1fa7b74863a79dde0ef3af511f3f"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p123-import/prophet",
+  "tree": "f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a",
+  "packageCount": 74,
+  "fileCount": 689,
+  "checks": [
+    "Initial probe reproduced both boundaries. Complete fixture verified against 74 installed runtime package copies and Yarn cache lock SHA512 for each archive, per-file SHA256 for 689 files. Aggregate tree digest checked before native and VM execution. See packages.json and verify.py.",
+    "Pinned Node v24.21.0 required the same external CommonJS files via fresh -e children with global search paths disabled. Fresh body-parser import is a length-1 function with four configurable enumerable lazy getters and no parser implementation loaded. Express import is a length-0 function sharing all four loaded parsers.",
+    "Both runFile entries stop at actual body-parser/index.js source line 45 (wrapper 46), first json getter definition on a depd-generated callable target. Frames, payload, input source hashes and effects checked. Actual Express CLI status 2 and graph round-trip retain this boundary and effect order. Conditional skipped path retains only LOAD lookup.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/express-import.spec.ts passed all 3. node .yarn/releases/yarn-3.1.1.cjs typecheck and git diff --cached --check clean."
+  ],
+  "limitations": [
+    "Spec only. No engine changes. Prophet has not completed either import or analyzed later parser implementation, middleware invocation or Express application creation. No guest request or HTTP event. Closed environment, pipes, fresh cache, maxSteps 100000 and maxEvents 0. Native uses require(entry) while Prophet starts entry as main. No full suite or push."
+  ],
+  "artifacts": {
+    "verify.py": "90a273b6bbdefc16278ad425459cbec345e4fd6a3a9833d81dadf9be4b8a987b",
+    "packages.json": "6e92a21bb2884c16d1326dcade9b2bdbc1aac0ac3d06a60cbd1f722662390b25",
+    "probe.log": "9ad929878dde3cd3dc2e4d26bb6d849961172de9f3362014c408382e166fd441",
+    "probe.txt": "66d30f9435c1a09058a723b200ccf19e311661a8d77837bdb56b841ef01d589a",
+    "check.log": "ef0729b4c7936620815bd3f6418d0a5ec1058c0a6f427929f027bf922fa4c624",
+    "check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

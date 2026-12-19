@@ -180,3 +180,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P121 Joint Boolean proofs across conditional prototype links](../agent-tasks/P121-boolean-identity/task.md) — A property can hold under every valuation while the event it describes remains conditional. Check both the property and the event.
 
 - [P122 Two-request conditions through Express Router](../agent-tasks/P122-ordered-router/task.md) — Only identical persistent entries are shared across a join. Changed entries still need guarded presence, descriptor, prototype and value merging.
+
+- [P123 Pinned Express import graph](../agent-tasks/P123-express-import/task.md) — A dependency graph records what can be resolved. Only the captured execution identifies which sources were actually read.

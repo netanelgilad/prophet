@@ -1124,3 +1124,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P121](agent-tasks/P121-boolean-identity/task.md) Use shared decisions to verify when earlier inputs change later effects, while retaining the observed branch guard.
 
 [P122](agent-tasks/P122-ordered-router/task.md) The unchanged Router preserves conditions across two requests. Follow the full Express import through body-parser and its lazy exports.
+
+[P123](agent-tasks/P123-express-import/task.md) Verify the generated callable export supports named lazy getters before advancing the Express import.

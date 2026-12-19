@@ -1,8 +1,8 @@
-# Next work after P122
+# Next work after P123
 
 ## Current checkpoint
 
-The unchanged Router preserves conditions across two requests. Follow the full Express import through body-parser and its lazy exports.
+Verify the generated callable export supports named lazy getters before advancing the Express import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

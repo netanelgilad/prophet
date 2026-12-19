@@ -1,0 +1,36 @@
+{
+  "task": "P123 pinned Express import frontier",
+  "verdict": "pass",
+  "reviewer": "/root/uppercase_review",
+  "base": "6d5477d059af80159328aba72a2e1aa063cb62da",
+  "verified": "a366ee541d228aa914d69258ab26e067be0bb973",
+  "head": "a366ee541d228aa914d69258ab26e067be0bb973",
+  "node": "v24.21.0",
+  "before": {
+    "test/express-import.spec.ts": "aad803f5c7f9530e0591dc089e1c103c066f1fa7b74863a79dde0ef3af511f3f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "aad803f5c7f9530e0591dc089e1c103c066f1fa7b74863a79dde0ef3af511f3f"
+  },
+  "baseHashes": {
+    "test/express-import.spec.ts": null
+  },
+  "checks": [
+    "Frozen archive SHA256 before/after and git blobs match, git diff --check clean, typecheck clean",
+    "3 focused tests plus independent isolated control verifying symbolic branches resolve oppositely and CLI LOAD=no returns false exit 0 vs LOAD=yes unsupported exit 2.",
+    "Recomputed packages.json exact match. Native CJS path ordering applied to 131 edges including optional dependencies, all semver ranges satisfied. All 74 installed package copies matched lock entry name, version, SHA512 and archive contents, covering 66 roots and 689 files.",
+    "Pinned native v24.21.0 same bytes, fresh closed environment. Body-parser getters lazy versus Express forcing parser loads. VM and CLI frontier at body-parser/index.js:45 defining json getter on callable exports, expected source provenance, depd effects retained."
+  ],
+  "limitations": [
+    "Import checkpoint only. No completed Prophet import, middleware call, application creation or HTTP events. Native uses require and VM starts entry as main."
+  ],
+  "artifacts": {
+    "review-controls.txt": "f3298d3ba336cbbb8f7f59b1606d9bbb8f56bb2078e0b760ab1f03f00c7bc493",
+    "review-archives.log": "3bc1d860eefae1a246e5a78724006738b817062669a01b17a86d1fd82faa4299",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-graph.json": "22ad6bd4e90e45ef8bac0166d6190dbbbb53cd9fa9900afdfb453845c4c9d88a",
+    "review-controls.log": "85bca54c835b8f5b7eb802a8b3f8ac16884c54e0acf93114fab6c5dad785d83e",
+    "review-closure.cjs": "74249db6386b4f62730b53c3ddbd1181898ebe7a5b0cd8b827781a0455e622d7",
+    "review-tests.log": "08df8eae26aa01b14f474a29ea73ba1e1e5d2c9e6a74e4ad75197f18f2952acb"
+  }
+}

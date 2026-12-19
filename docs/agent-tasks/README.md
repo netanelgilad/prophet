@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P123 Pinned Express import graph
+
+[Task](P123-express-import/task.md), [review](P123-express-import/review.md)
+and [validation](P123-express-import/evidence.json). Codex lookahead_review assembled the locked dependency fixture and the first import controls.
+/root/uppercase_review independently reviewed the change.
+
 ## P122 Two-request conditions through Express Router
 
 [Task](P122-ordered-router/task.md), [review](P122-ordered-router/review.md)
