@@ -1,8 +1,8 @@
-# Next work after P155
+# Next work after P156
 
 ## Current checkpoint
 
-Check Node metadata accessed by object-inspect.
+Check both loading and skipping unmodified dependencies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

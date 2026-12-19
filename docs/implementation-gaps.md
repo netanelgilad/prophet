@@ -3329,3 +3329,9 @@ No stable gap closes.
 OBJ-001, LIB-001 and TEST-001 retain unclassified prototype links, unsupported wrappers and 29 inactive files in this survey. See the [survey](agent-tasks/P155-prototype-reflection/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P155-prototype-reflection/test262-inventory.json).
 No stable gap closes.
+
+## P156 reconciliation — Node custom inspection symbol
+
+LIB-001, OBJ-001 and REPORT-001 retain formatting, registry lookup, symbol keys, metadata writes and custom dispatch.
+TEST-001 retains [46 historical skips](agent-tasks/P156-inspect-custom/test262-inventory.json).
+No stable gap closes.

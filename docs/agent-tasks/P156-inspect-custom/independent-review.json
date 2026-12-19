@@ -1,0 +1,37 @@
+{
+  "task": "P156",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "f4930031b37596b82583bdb4c9f4491693b145ca",
+  "base": "4c1acde8c81a4a4da0f769ebdf46993f4e91c6df",
+  "before": {
+    "src/Object/symbol-probes.ts": "9a4178929d79a800d70e9addc09fa4ef58b7799d8f2c458287663dd40b23479b",
+    "src/execution-context/ESInitialGlobal.ts": "d8e03299e32eb893c921f09588c1657e09fe0d2ab4150c0e66282537349066be",
+    "src/node/util.ts": "706d541ae0fb61bdccf39f7dda704297a7879cfc12f5734b8177d0b1d18c50be",
+    "test/debug-import.spec.ts": "bb712163a2949e0ef3756be5850fc89c19a14532d45e6fd305ccb3dbe9cd9054"
+  },
+  "after": {
+    "src/Object/symbol-probes.ts": "9a4178929d79a800d70e9addc09fa4ef58b7799d8f2c458287663dd40b23479b",
+    "src/execution-context/ESInitialGlobal.ts": "d8e03299e32eb893c921f09588c1657e09fe0d2ab4150c0e66282537349066be",
+    "src/node/util.ts": "706d541ae0fb61bdccf39f7dda704297a7879cfc12f5734b8177d0b1d18c50be",
+    "test/debug-import.spec.ts": "bb712163a2949e0ef3756be5850fc89c19a14532d45e6fd305ccb3dbe9cd9054"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-after.txt": "a0a3e4fb2eeffe50c42dc73b45524b254510d54c80ab2371b1cca01ce4a94e63",
+    "review-files.txt": "a7571bb21585f1c7d8f0d64e5a63c02cab4361660345731dba8eee03c5d61756",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-before.txt": "a0a3e4fb2eeffe50c42dc73b45524b254510d54c80ab2371b1cca01ce4a94e63",
+    "review-focused.log": "c3e8f6467ad49911f0e05981bc5a6307aaaa4394bb1db77f3c8bc811af2c84a2",
+    "review-controls.ts": "4c71fdf3136ef3e01f482c945923998113f713965eefa6428b1f32d9b80fa23e",
+    "review-extra.log": "b61504f7d793cc721abded1ac2ef1ea3ff8e7814e214f25e0429df62fcc4e2e6"
+  },
+  "checks": [
+    "142 focused tests in debug-import, symbol-probes and prototype-reflection, typecheck exit 0.",
+    "16 independent controls including seven native comparisons for shared realm and aliases, identity, coercion, reflection, numeric rejection, invocation, and eight guarded partial paths. Decoded CLI graph preserves symbol identity and shared prototype."
+  ],
+  "limitations": [
+    "Node inspect invocation, custom symbol property keys, mutation, symbol registry and descriptor inspection remain unsupported. No full-suite or unstaged integration review."
+  ]
+}

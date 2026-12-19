@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P156 Node custom inspection symbol
+
+[Task](P156-inspect-custom/task.md), [review](P156-inspect-custom/review.md)
+and [validation](P156-inspect-custom/evidence.json). Codex root shared the Symbol primitive factory between the initial global and Node util.
+Codex exec_review independently reviewed the change.
+
 ## P155 Object and Reflect prototype reads
 
 [Task](P155-prototype-reflection/task.md), [review](P155-prototype-reflection/review.md)

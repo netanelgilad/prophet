@@ -210,3 +210,7 @@ Object.create can collect supported ordinary data descriptors before defining pr
 ## Object and Reflect prototype reads
 
 Object.getPrototypeOf and Reflect.getPrototypeOf follow modeled internal prototype links. The readers distinguish nullish failures, supported primitives and guarded opaque objects.
+
+## Node custom inspection symbol
+
+Node util.inspect.custom exposes a stable Symbol(nodejs.util.inspect.custom) identity. Its description and prototype match the pinned Node observations. Formatting, mutations and custom callbacks remain guarded.

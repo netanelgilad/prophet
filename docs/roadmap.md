@@ -1193,3 +1193,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P154](agent-tasks/P154-descriptor-maps/task.md) Apply reflection only to known prototype links.
 
 [P155](agent-tasks/P155-prototype-reflection/task.md) Check Node metadata accessed by object-inspect.
+
+[P156](agent-tasks/P156-inspect-custom/task.md) Check both loading and skipping unmodified dependencies.
