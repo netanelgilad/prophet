@@ -3119,3 +3119,9 @@ No stable gap closes.
 OBJ-001 and LIB-001 retain sparse method limitations, a 4096 unit storage work limit, vector restoration only for definite layouts of at most 65536 elements, and bounded conditional key-order processing. Earlier deadlines came from exploring extreme sparse indices. See the [survey](agent-tasks/P120-sparse-writes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P120-sparse-writes/test262-inventory.json).
 No stable gap closes.
+
+## P121 reconciliation — Joint Boolean proofs across conditional prototype links
+
+SYM-004 retains incomplete Boolean reasoning. The new proof accepts only Boolean literals and inputs, negation, selection and Boolean strict equality within four inputs, 64 evaluations and depth 12. Different wrappers may conservatively count as distinct inputs.
+TEST-001 retains [46 historical skips](agent-tasks/P121-boolean-identity/test262-inventory.json).
+No stable gap closes.

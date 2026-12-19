@@ -1112,3 +1112,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P119](agent-tasks/P119-cache-presence/task.md) Extend request-level checks to a second arrival with distinct caches and state shared across invocations.
 
 [P120](agent-tasks/P120-sparse-writes/task.md) Continue with joint Boolean proofs while retaining explicit limits on large and conditional arrays.
+
+[P121](agent-tasks/P121-boolean-identity/task.md) Use shared decisions to verify when earlier inputs change later effects, while retaining the observed branch guard.

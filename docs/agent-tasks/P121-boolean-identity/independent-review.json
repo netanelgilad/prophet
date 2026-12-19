@@ -1,0 +1,46 @@
+{
+  "task": "P121 bounded boolean identity reduction",
+  "verdict": "pass",
+  "reviewer": "/root/uppercase_review",
+  "base": "21170832ea700613b292d14dad141b074c8f3f8f",
+  "verified": "be96307d4219bd4727e60a49fdf161a7c420c9b9",
+  "head": "be96307d4219bd4727e60a49fdf161a7c420c9b9",
+  "node": "v24.21.0",
+  "before": {
+    "src/symbolic/boolean-identity.ts": "0a0e61480fba8b6d6f83a33d975cc493497deeea5548c12c5556686a090001db",
+    "src/symbolic/index.ts": "3bccec6a787c3b449ba704f9055bf27e9501c308ce5905ce489bbc52363658af",
+    "test/boolean-identity.spec.ts": "a2b8d26ef842b327e8232363d0c0147ca2604932afd7d65bfbbbd225804eeb9e"
+  },
+  "after": {
+    "src/symbolic/boolean-identity.ts": "0a0e61480fba8b6d6f83a33d975cc493497deeea5548c12c5556686a090001db",
+    "src/symbolic/index.ts": "3bccec6a787c3b449ba704f9055bf27e9501c308ce5905ce489bbc52363658af",
+    "test/boolean-identity.spec.ts": "a2b8d26ef842b327e8232363d0c0147ca2604932afd7d65bfbbbd225804eeb9e"
+  },
+  "baseHashes": {
+    "src/symbolic/boolean-identity.ts": null,
+    "src/symbolic/index.ts": "7e0d1944d6f70d5ee801c56f6cbdb170850c8df6c5e66af50671f99dcccc24a5",
+    "test/boolean-identity.spec.ts": null
+  },
+  "checks": [
+    "Frozen archive SHA256 before/after and git blobs match, git diff --check clean, typecheck clean",
+    "32 suites, 499 passed. Three independent scratch controls passed.",
+    "4000 deterministic generated formula samples with native JavaScript on all 16 input assignments per sample agree exactly with direct booleanIdentity. 400 interpreted formula samples yielded no false proofs.",
+    "Repeated input object references share one column. Distinct inputs remain independent. Same-id separate wrappers conservatively overapproximated as independent in helper, with strictEquality retaining known same-identity proof. Unsupported truthiness, cycles, live call count, mixed results, deep tree work limit checked."
+  ],
+  "counts": {
+    "yes": 551,
+    "no": 572,
+    "mixed": 2877,
+    "vm": 400
+  },
+  "limitations": [
+    "Boolean expression subset only. Four distinct input references, 64 uncached evaluations, recursive visit depth 12. No path knowledge consulted by helper. Unknown remains possible even for valid identities outside domain."
+  ],
+  "artifacts": {
+    "review-controls.txt": "2b1ed3948051fd90a6e21cf4c0e7c02628128fe2bff43ca596d43d20e42ed3ff",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "3f3400101aa512d3fb9fed05ecf074384662b2c6032db99c4eba2bded42dfa33",
+    "review-counts.json": "5688f08590eb3bd42a7f23fbc7b50d41d933df70a7a04ac04a8ee9a13b3346be",
+    "review-control.log": "f54b81051d70ab8a4c56317c075023e9b4976dfecebc3285865d1fb7055c8874"
+  }
+}

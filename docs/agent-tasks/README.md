@@ -7,6 +7,12 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
 
+## P121 Joint Boolean proofs across conditional prototype links
+
+[Task](P121-boolean-identity/task.md), [review](P121-boolean-identity/review.md)
+and [validation](P121-boolean-identity/evidence.json). Root implemented bounded Boolean reduction after Codex exec_review found the unreduced cycle case.
+/root/uppercase_review independently reviewed the change.
+
 ## P120 Sparse array writes at extreme indices
 
 [Task](P120-sparse-writes/task.md), [review](P120-sparse-writes/review.md)

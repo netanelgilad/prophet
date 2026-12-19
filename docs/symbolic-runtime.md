@@ -378,3 +378,7 @@ An interpreted function can have a current internal prototype link in its heap e
 ## Sparse array writes at extreme indices
 
 For large array writes the heap can retain a property table with an explicit length and no materialized elements vector. Truncation permits vector recovery at 65536 slots or fewer when the retained layout is definite. Holes, stored undefined and non-index keys remain distinct. Operations requiring a vector may still stop on larger or unresolved layouts.
+
+## Joint Boolean proofs across conditional prototype links
+
+A bounded truth table can collapse a pure Boolean identity when all rows agree. It uses up to four independent inputs, 64 evaluations and depth 12, sharing already evaluated nodes by identity. Mixed rows, extra inputs or non-Boolean operations yield no extra inference. The underlying observation can remain unknown even when an assertion relating it to its inputs is proved.

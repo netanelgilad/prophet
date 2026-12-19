@@ -1,8 +1,8 @@
-# Next work after P120
+# Next work after P121
 
 ## Current checkpoint
 
-Continue with joint Boolean proofs while retaining explicit limits on large and conditional arrays.
+Use shared decisions to verify when earlier inputs change later effects, while retaining the observed branch guard.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
