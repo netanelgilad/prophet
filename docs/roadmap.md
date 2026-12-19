@@ -1128,3 +1128,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P123](agent-tasks/P123-express-import/task.md) Verify the generated callable export supports named lazy getters before advancing the Express import.
 
 [P124](agent-tasks/P124-getter/task.md) Verify body-parser creates all four getter slots without reading any parser implementation.
+
+[P125](agent-tasks/P125-body-parser/task.md) Keep conditional dependency paths when an unmodeled builtin is encountered, then model the numeric operation reached by bytes.

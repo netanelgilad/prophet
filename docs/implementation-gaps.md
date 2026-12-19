@@ -3143,3 +3143,9 @@ No stable gap closes.
 OBJ-001 and LANG-006 retain setters, redefinition, nonordinary and indexed targets, reserved or conversion names, callable data definitions, deletion and descriptor inspection. Getter recursion stops after 16 active calls. LEGACY-001 retains function and conditional vm sandbox limits. See the [survey](agent-tasks/P124-getter/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P124-getter/test262-inventory.json).
 No stable gap closes.
+
+## P125 reconciliation — Body-parser import and parser demand
+
+REPORT-001 and LIB-001 retain later parser initialization and the full Express import. At this stage Math.pow and the unmodeled async_hooks import stop different paths.
+TEST-001 retains [46 historical skips](agent-tasks/P125-body-parser/test262-inventory.json).
+No stable gap closes.

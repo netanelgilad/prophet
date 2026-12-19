@@ -1,0 +1,39 @@
+{
+  "task": "P125 body-parser getter checkpoints and Express frontier",
+  "worker": "Codex lookahead_review",
+  "head": "238d7f6c0c9471a0935fee8d8cb08b199b6d35b5",
+  "base": "2f83acf476b510fb648559c003ae2b8f2bd33791",
+  "before": {
+    "test/express-import.spec.ts": "aad803f5c7f9530e0591dc089e1c103c066f1fa7b74863a79dde0ef3af511f3f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "85d9ef7cf7843721557c25d9febc73f93c1160e413f9cc4153256d01cd980b46"
+  },
+  "files": {
+    "test/express-import.spec.ts": "85d9ef7cf7843721557c25d9febc73f93c1160e413f9cc4153256d01cd980b46"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p125-import/prophet",
+  "checks": [
+    "P123 stale baseline 3 red. 14 passing in updated express-import and function-getter suites via node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/express-import.spec.ts test/function-getter.spec.ts. Typecheck and git diff --cached --check clean. Reverified all 689 files in 74 physical packages against pinned Yarn archive SHA512 and per-file SHA256. Identical package evidence to P123.",
+    "Pinned Node v24.21.0 compared to fresh VM imports. body-parser 1.20.8 returns actual function export with four distinct lazy getters and no parser implementations loaded. Reading each getter independently reaches its parser and bytes 3.1.2 Math.pow(1024,4) boundary. Native verifies selected module and repeated property identity.",
+    "Actual CLI transports successful import with getters, conditional json read with unresolved base and healthy sibling, and full Express checkpoint with legacy no-completion diagnostic. Input source order, hashes and effect order checked."
+  ],
+  "limitations": [
+    "Spec only. Node starts via require(entry), VM starts entry as main. Complete empty env except explicit LOAD selection, fresh cache and pipes, maxSteps 100000 and maxEvents 0. No actual middleware invocation or app creation.",
+    "Full Express 4.22.1 reaches on-finished/index.js require(async_hooks) at line 207. Legacy loader failure has no typed completion or retained sibling. Conditional proof is specifically on body-parser lazy access. No full suite or push."
+  ],
+  "artifacts": {
+    "verify.py": "90a273b6bbdefc16278ad425459cbec345e4fd6a3a9833d81dadf9be4b8a987b",
+    "packages.json": "6e92a21bb2884c16d1326dcade9b2bdbc1aac0ac3d06a60cbd1f722662390b25",
+    "probe.log": "3fc65e40321249ba31273a9706a216a14462d1cd5831688fe3c404b416526eeb",
+    "probe.txt": "92a3ab2e35752e2ecbc81bc25a4f7bd4ba9c91e104c6e9c18ed4e35ffd480a8b",
+    "red.log": "384a44599530d60d00d28ade2f497caeaec58a816cee28e65de5a4a54483a4c3",
+    "red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "check.log": "6323d54c42bc2d80279f1be2107c68bcc72944f2d835c6266a05e72c9dcad106",
+    "check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

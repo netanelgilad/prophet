@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "238d7f6c0c9471a0935fee8d8cb08b199b6d35b5",
+  "base": "2f83acf476b510fb648559c003ae2b8f2bd33791",
+  "before": {
+    "test/express-import.spec.ts": "85d9ef7cf7843721557c25d9febc73f93c1160e413f9cc4153256d01cd980b46"
+  },
+  "after": {
+    "test/express-import.spec.ts": "85d9ef7cf7843721557c25d9febc73f93c1160e413f9cc4153256d01cd980b46"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "3c9a2a3e99d712355153a0a7d27354af8e27a00e2d50166193b88017d9138ffb",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-import.log": "eaf9b9d9e6cdac6d46aeee7555194c860fb30b217d1826578fb3ffadf2fd816e",
+    "review-previous.log": "9598417b370410b93fabb1d74a6cfb4f51224002b424b61ab57db5237e945c3f",
+    "review-extra.log": "1c36072aaa3c73cb8c368ff1fc4f5bd2cdff5cc19fa1448522fa1c777ffa6ac4",
+    "review-provenance.log": "7e84c1b06b0314d61dbaf501912942e89889c37d17750972e1183e613b58d4cd",
+    "packages.json": "6e92a21bb2884c16d1326dcade9b2bdbc1aac0ac3d06a60cbd1f722662390b25"
+  },
+  "checks": [
+    "git diff --check, frozen SHA256 and typecheck clean. Verified 689 installed files against 74 archive trees and per-resolution yarn.lock SHA512.",
+    "Reproduced all three P123 stale failures. Seven replacement checks passed on v24.21.0 with CLI graph transport, fresh caches, closed input environment and exact source order. bytes/index.js:33 Math.pow(1024,4) and on-finished/index.js:207 async_hooks confirmed.",
+    "Two extra probes passed: guarded require(body-parser).text retains skipped sibling with no depd effects in VM and CLI. Guarded full Express stops without fork completion while concrete skipped case returns false."
+  ],
+  "limitations": [
+    "Full Express no longer reaches a typed stop. The async_hooks missing host model leaves a checkpoint only and loses the skipped sibling in symbolic conditional require. Revisit conditional full Express coverage after loader improvement.",
+    "Native fully loads parser functions. VM stops during parser import at Math.pow. No parser invocation, app setup or full suite."
+  ]
+}

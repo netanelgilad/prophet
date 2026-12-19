@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P125 Body-parser import and parser demand
+
+[Task](P125-body-parser/task.md), [review](P125-body-parser/review.md)
+and [validation](P125-body-parser/evidence.json). Codex lookahead_review replaced the callable-target rejection with direct observation of the lazy parser exports.
+Codex exec_review independently reviewed the change.
+
 ## P124 Lazy named getters on interpreted functions
 
 [Task](P124-getter/task.md), [review](P124-getter/review.md)

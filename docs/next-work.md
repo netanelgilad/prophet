@@ -1,8 +1,8 @@
-# Next work after P124
+# Next work after P125
 
 ## Current checkpoint
 
-Verify body-parser creates all four getter slots without reading any parser implementation.
+Keep conditional dependency paths when an unmodeled builtin is encountered, then model the numeric operation reached by bytes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

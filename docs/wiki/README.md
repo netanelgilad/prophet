@@ -184,3 +184,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P123 Pinned Express import graph](../agent-tasks/P123-express-import/task.md) — A dependency graph records what can be resolved. Only the captured execution identifies which sources were actually read.
 
 - [P124 Lazy named getters on interpreted functions](../agent-tasks/P124-getter/task.md) — An internal getter slot must remain inert during graph capture. Invoke it only on the selected property read, preserving the receiver.
+
+- [P125 Body-parser import and parser demand](../agent-tasks/P125-body-parser/task.md) — Source capture before and after a property read distinguishes a registered callback from an executed callback.
