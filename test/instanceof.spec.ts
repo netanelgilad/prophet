@@ -303,13 +303,14 @@ test("custom Symbol.hasInstance source stops explicitly before pretending to eva
     module.exports = 1 instanceof target;`;
   expect(withModuleFixture(source, filename => nodeModuleObservation(filename)))
     .toEqual({ kind: "return", value: { type: "boolean", value: true } });
-  expect(() => run(`let caught = false;
+  expect(evaluateCode(`let caught = false;
     try { const target = { [Symbol.hasInstance]: function() { return true; } }; 1 instanceof target; }
-    catch (error) { caught = true; }`)).toThrow(/Symbol|unmodeled|unsupported/i);
+    catch (error) { caught = true; }`,nodeInitialExecutionContext)[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
 test("unmodeled Symbol creation remains an analysis boundary outside interpreted catch", () => {
-  expect(() => run('try { Symbol("input"); } catch (error) {}')).toThrow(/Symbol|unmodeled|unsupported/i);
+  expect(evaluateCode('try { Symbol("input"); } catch (error) {}',nodeInitialExecutionContext)[0])
+    .toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
 

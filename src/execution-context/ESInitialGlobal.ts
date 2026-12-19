@@ -1,3 +1,4 @@
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "./analysis-failure";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
@@ -33,8 +34,10 @@ installBooleanValueOf();
 // implemented. Valid Symbol use must stop analysis, not fabricate an ordinary
 // missing-global ReferenceError that application code could catch as a result.
 const unavailableSymbol = Object.assign(ESBuiltinFunction(function*() {
-  throw new Error("Symbol creation is not yet supported");
+  throw new UnsupportedAnalysisError("Symbol creation is not yet supported");
 }), { unknownProperties: "Symbol API", unmodeledOwnPropertyInspection: "Symbol descriptors" });
+
+markUnsupportedBoundaryObject(unavailableSymbol);
 
 export const ESInitialGlobal = ESObject({
   undefined: Undefined,

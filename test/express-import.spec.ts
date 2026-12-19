@@ -92,7 +92,7 @@ const deprecationChecks=["Error.captureStackTrace","process.env.get","process.en
 const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
 // One abstract base class and the 41 concrete status constructors.
 const errorStartup=[...deprecationChecks,...Array(42).fill("util.inherits")];
-const streamBoundary="CommonJS builtin loading is not yet supported: no model registered for 'stream'";
+const versionsBoundary="Unmodeled host property 'versions': Node process warning API";
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -122,11 +122,11 @@ function checkBody(value:Any|undefined,ctx:TExecutionContext) {
 function checkLazyStop(value:Any|undefined,parser:string) {
   if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
   expect(value.kind).toBe("unsupported");
-  expect(value.message).toBe(streamBoundary);
-  // The CommonJS wrapper shifts the stream import one line.
+  expect(value.message).toBe(versionsBoundary);
+  // The CommonJS wrapper shifts the versions lookup one line.
   expect(value.frames[0]).toMatchObject({
-    sourceFile:join(directory,"node_modules/destroy/index.js"),
-    node:{type:"CallExpression",loc:{start:{line:18}},callee:{name:"require"}}});
+    sourceFile:join(directory,"node_modules/iconv-lite/lib/index.js"),
+    node:{type:"MemberExpression",loc:{start:{line:139}},property:{name:"versions"}}});
   const frames=value.frames.map(f=>f.sourceFile);
   for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
     expect(frames).toContain(join(directory,path));
@@ -165,7 +165,7 @@ test("body-parser exports four lazy getters without loading a parser",()=>{
   checkSources(cli.program.sources,bodySources);
 },30000);
 
-for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches destroy",()=>{
+for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches iconv-lite",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
   expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true,hierarchy:true,classes:41});
   const result=analyze();
@@ -179,7 +179,9 @@ for(const parser of parsers)test("reading body-parser."+parser+" loads only the 
     "http-errors/node_modules/inherits/inherits.js","toidentifier/package.json","toidentifier/index.js"];
   const sources=["body-parser/lib/types/"+parser+".js","bytes/package.json","bytes/index.js",
     ...(parser==="raw"?[]:["content-type/package.json","content-type/index.js"]),
-    ...(readsFirst?read.concat(errors):errors.concat(read)), "destroy/package.json","destroy/index.js"];
+    ...(readsFirst?read.concat(errors):errors.concat(read)), "destroy/package.json","destroy/index.js",
+    "raw-body/package.json","raw-body/index.js","iconv-lite/package.json","iconv-lite/lib/index.js",
+    "safer-buffer/package.json","safer-buffer/safer.js","iconv-lite/lib/bom-handling.js"];
   checkSources(result.input.sources,[...bodySources,...sources.map(file=>"node_modules/"+file)]);
   expect(callsIn(result.current).map(c=>c.operation)).toEqual([...startup,
     ...(readsFirst?debugStartup.concat(errorStartup):errorStartup.concat(debugStartup)),
@@ -195,7 +197,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  for(const {completion} of [result,transport(streamBoundary)]) {
+  for(const {completion} of [result,transport(versionsBoundary)]) {
     if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
     expect(completion.state).toBe("partial");
     expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
@@ -212,13 +214,13 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },30000);
 
-test("Express loads the Router before the query parser checks Boolean.prototype.valueOf",()=>{
+test("Express loads the Router before the query parser checks Symbol.iterator",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'valueOf': Boolean prototype API");
+  expect(result.diagnostic).toBe("Unmodeled host property 'iterator': Symbol API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
@@ -254,7 +256,7 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'valueOf': Boolean prototype API";
+  const diagnostic="Unmodeled host property 'iterator': Symbol API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -269,4 +271,19 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
     expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(3);
   }
+},30000);
+
+test("safer-buffer copies the safe factories and shares the native prototype",()=>{
+  writeFileSync(join(directory,entry),`
+    const safer=require("safer-buffer"),safe=safer.Buffer;
+    module.exports=safe!==Buffer && safe.prototype===Buffer.prototype &&
+      safe.from===Buffer.from && safe.alloc===Buffer.alloc && safe.from!==Uint8Array.from &&
+      !("allocUnsafe" in safe) && !("allocUnsafeSlow" in safe) && !("SlowBuffer" in safer) &&
+      safer.constants===require("buffer").constants;
+  `);
+  expect(native()).toEqual({value:true,cached:false});
+  const result=analyze();
+  expect(result.status).toBe("evaluated");
+  for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
+  checkSources(result.input.sources,["node_modules/safer-buffer/package.json","node_modules/safer-buffer/safer.js"]);
 },30000);
