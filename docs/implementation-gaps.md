@@ -3077,3 +3077,9 @@ No stable gap closes.
 OBJ-001 and REPORT-001 retain function prototype reassignment, Router factory and end-to-end request dispatch. Import alone does not deliver any requests.
 TEST-001 retains [46 historical skips](agent-tasks/P113-router-import/test262-inventory.json).
 No stable gap closes.
+
+## P114 reconciliation — Persistent prototype links for interpreted functions
+
+OBJ-001 retains ordinary object mutation, partial host models and unsupported custom binding. Long prototype walks are bounded. The internal storage helper assumes admission and cycle checks by its caller.
+TEST-001 retains [46 historical skips](agent-tasks/P114-function-links/test262-inventory.json).
+No stable gap closes.

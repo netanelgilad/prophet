@@ -1,8 +1,8 @@
-# Next work after P113
+# Next work after P114
 
 ## Current checkpoint
 
-Router imports with the expected helper and methods. Next preserve function prototype links across assignments and symbolic joins, then compare Router creation and registration.
+Wire persistent links into Object.setPrototypeOf for admitted interpreted functions and test a Router factory call.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

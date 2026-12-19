@@ -1098,3 +1098,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P112](agent-tasks/P112-set-prototype/task.md) Check Router import against the native helper export, then model changes to the prototype of an interpreted function.
 
 [P113](agent-tasks/P113-router-import/task.md) Router imports with the expected helper and methods. Next preserve function prototype links across assignments and symbolic joins, then compare Router creation and registration.
+
+[P114](agent-tasks/P114-function-links/task.md) Wire persistent links into Object.setPrototypeOf for admitted interpreted functions and test a Router factory call.

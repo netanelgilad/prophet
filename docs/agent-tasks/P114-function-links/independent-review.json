@@ -1,0 +1,70 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "9efc21153b14a8d8557c14e54ea3931549163f7c",
+  "base": "eb54f994ebf27f4c9cf91b3c0baec505bf3d8009",
+  "before": {
+    "src/ASTResolvers.ts": "be1a5fce7c40308405061d412e3dbe3bd6f076a2021c104af71c89c53e2851c1",
+    "src/Function/bind.ts": "fb450817bbdb6dc108881666035c7f51e26db7dd5d2119ae6e2ea03142c4d58f",
+    "src/Function/binding-patterns.ts": "1afd26ba5a2eb0ef279f731488c51a9a583a7e216a3f7b81aaf1a39323d2a02e",
+    "src/Function/instanceof.ts": "4d69b424b511ce272d7d9231a3d37bac78be2fa04be0178c67d05117b135d549",
+    "src/Object/prototype.ts": "ad6540413d463a79941adb1a1369d20f56802c66f28f4f02d807f57a6e1d0f6e",
+    "src/Object/symbol-protocol.ts": "9c00ef398475382691dfed446202dff1d1f62a2b96b2ab7f6e0f292943f51bc1",
+    "src/array/concat.ts": "42a0945e21de6cb4f01a729d3570bdaf3dbc8461745a8d43b932573a17a4044d",
+    "src/array/forEach.ts": "91fae55b4bcf18ce13877b88b7c3c72a6caafeb3a5f6172d62d6cf1227a0d0ca",
+    "src/array/inherited-elements.ts": "27368843efd888e2ddf92a1c6407cba2cf15d52ff6d284a1b343dd7415277cc8",
+    "src/array/joined-write.ts": "d7f172a1ec959aea5590a3dcea9292b678023fd6b00f697d56e3d988f845e743",
+    "src/array/map.ts": "70bf4c4e68d8da83f6dcef0111d9284b38f73e676f869d5772f1d64b4c8ab4b6",
+    "src/array/search.ts": "a751c3f6c19c689bc77c008ce32bb9ddc530847fe98dd8a776dbb90aa6a69aef",
+    "src/array/spread.ts": "cd79697171a298033c2283b179023313d9fb44b4a5d421669b75f370ef4d5029",
+    "src/array/symbolic.ts": "17beacfb9c9b69e9064d8893c358761c69a99a9064557d359b47df3d02555761",
+    "src/array/unshift.ts": "e4019f08f338f08025a5fee48e103adaeee2619ba18ac902bceea7fcd63ab1a0",
+    "src/execution-context/Heap.ts": "af493a27f494206cced8ae22573306e725b2415d35e28383662c9b883e84dece",
+    "src/execution-context/branches.ts": "42f252b8fe570a6857c580179eea0e0bc192bc256930fd1b6767795ee7e42a31",
+    "src/loops/for-in.ts": "ecdb70dac2d52c6c89ba20e32d46bfe777168c6f58913e975a8f4b39f744dfda",
+    "src/node/net.ts": "a55609323e2f012e403716269861e56a1fee3a571ddb927dbd6f8cf2f00ad954",
+    "src/operators/hasProperty.ts": "a0cde9056bdf1906604a44f70b1c4819dc7f61bc4c5e479547e7bb090d289389",
+    "src/string/replace.ts": "37b377c21e43049267572a4266c43d9b9be4a7a8f6eab007d3c647ddc11410d6",
+    "test/function-prototype-state.spec.ts": "3a506806fc6f211b986779920fe20538df32a5dfa050f0da785db94e17ec4c31"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "be1a5fce7c40308405061d412e3dbe3bd6f076a2021c104af71c89c53e2851c1",
+    "src/Function/bind.ts": "fb450817bbdb6dc108881666035c7f51e26db7dd5d2119ae6e2ea03142c4d58f",
+    "src/Function/binding-patterns.ts": "1afd26ba5a2eb0ef279f731488c51a9a583a7e216a3f7b81aaf1a39323d2a02e",
+    "src/Function/instanceof.ts": "4d69b424b511ce272d7d9231a3d37bac78be2fa04be0178c67d05117b135d549",
+    "src/Object/prototype.ts": "ad6540413d463a79941adb1a1369d20f56802c66f28f4f02d807f57a6e1d0f6e",
+    "src/Object/symbol-protocol.ts": "9c00ef398475382691dfed446202dff1d1f62a2b96b2ab7f6e0f292943f51bc1",
+    "src/array/concat.ts": "42a0945e21de6cb4f01a729d3570bdaf3dbc8461745a8d43b932573a17a4044d",
+    "src/array/forEach.ts": "91fae55b4bcf18ce13877b88b7c3c72a6caafeb3a5f6172d62d6cf1227a0d0ca",
+    "src/array/inherited-elements.ts": "27368843efd888e2ddf92a1c6407cba2cf15d52ff6d284a1b343dd7415277cc8",
+    "src/array/joined-write.ts": "d7f172a1ec959aea5590a3dcea9292b678023fd6b00f697d56e3d988f845e743",
+    "src/array/map.ts": "70bf4c4e68d8da83f6dcef0111d9284b38f73e676f869d5772f1d64b4c8ab4b6",
+    "src/array/search.ts": "a751c3f6c19c689bc77c008ce32bb9ddc530847fe98dd8a776dbb90aa6a69aef",
+    "src/array/spread.ts": "cd79697171a298033c2283b179023313d9fb44b4a5d421669b75f370ef4d5029",
+    "src/array/symbolic.ts": "17beacfb9c9b69e9064d8893c358761c69a99a9064557d359b47df3d02555761",
+    "src/array/unshift.ts": "e4019f08f338f08025a5fee48e103adaeee2619ba18ac902bceea7fcd63ab1a0",
+    "src/execution-context/Heap.ts": "af493a27f494206cced8ae22573306e725b2415d35e28383662c9b883e84dece",
+    "src/execution-context/branches.ts": "42f252b8fe570a6857c580179eea0e0bc192bc256930fd1b6767795ee7e42a31",
+    "src/loops/for-in.ts": "ecdb70dac2d52c6c89ba20e32d46bfe777168c6f58913e975a8f4b39f744dfda",
+    "src/node/net.ts": "a55609323e2f012e403716269861e56a1fee3a571ddb927dbd6f8cf2f00ad954",
+    "src/operators/hasProperty.ts": "a0cde9056bdf1906604a44f70b1c4819dc7f61bc4c5e479547e7bb090d289389",
+    "src/string/replace.ts": "37b377c21e43049267572a4266c43d9b9be4a7a8f6eab007d3c647ddc11410d6",
+    "test/function-prototype-state.spec.ts": "3a506806fc6f211b986779920fe20538df32a5dfa050f0da785db94e17ec4c31"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "70499bb40b7da5ef03465bd6fa7f734897e1645709b70cc93748af094c7da5ed",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "d128e5b9172d030d5443273cd56687bd0eabecf79c404e94fdde9769aede9b53",
+    "review-deep.log": "8ca8a4a952d1a4d4ae80e1adedd92a9d9452d06871e2b83522d7684d2b574ae4",
+    "review-missing-bin.log": "b27f4cd1f6d7af89774e0c4526a3a20e4336e8202c695f7b703fbd1381e64360"
+  },
+  "checks": [
+    "PASS frozen archive. 55 focused suites, 1186 tests; typecheck, diff check clean. The first incomplete archive omitted bin, causing 26 CLI failures; restored matching bin and reran all 55 successfully.",
+    "Twelve extra controls green: nine native comparisons for inherited call/apply, custom toString, binding patterns, descendant instances, indexed generic methods, shadowing, constructor isolation and Function identity. Nested independent joins, effect-snapshot identity and four deep budget probes passed.",
+    "Audited direct prototype fields and getFunctionPrototype uses. Remaining direct reads apply to specific non-function shapes, intrinsic identity guards and intentionally new receivers. No newly missed function link found."
+  ],
+  "limitations": [
+    "Internal primitive assumes classified ordinary functions and validated acyclic links. Public mutation/deep cycle checks belong to P115. Existing partial metadata, exotic object and function enumeration restrictions remain. Focused review only."
+  ]
+}

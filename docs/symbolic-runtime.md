@@ -370,3 +370,7 @@ the spelling of a key. See [the process model](node-process.md#declared-processe
 ## Synchronous CommonJS call positions
 
 An internal live host operation can inspect up to 32 synchronous source sites. The prefix ends at a module wrapper, a missing edge or the requested limit. Wrapper adjustment accounts for line offsets and UTF-16 columns. Indirect calls, escaped or parenthesized forms and eval can leave a shorter prefix. No fields are added to the public graph.
+
+## Persistent prototype links for interpreted functions
+
+An interpreted function can have a current internal prototype link in its heap entry. The entry belongs to the execution context, including the heap captured at an effect. A join selects between the effective links on both paths. The initial link remains the fallback when a path has no override. Constructor prototype properties stay ordinary guest properties.
