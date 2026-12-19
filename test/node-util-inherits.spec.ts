@@ -211,3 +211,19 @@ test("a conditional Error reparenting preserves the original error branch",()=>{
   for(const flag of [true,false])compare("const flag="+flag+";"+source);
   expect(load(source,{flag:ESBoolean()})[0]).toMatchObject({value:true});
 });
+
+test("an incomplete prototype input stops only the affected Error branch", () => {
+  let reads = 0;
+  const properties = Object.defineProperty({}, "constructor", {
+    get() { reads++; return undefined; }
+  });
+  for (const input of [{type:"object", ownPropertyModel:"unmodeled"} as Any, ESObject(properties, "unmodeled")]) {
+    const [done] = load("const e=Error();if(flag)Object.setPrototypeOf(e,input);module.exports=true;", {
+      flag: ESBoolean(), input
+    });
+    if (!isForkedCompletion(done)) throw Error("Expected a guarded branch");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[0]).toMatchObject({value:true});
+  }
+  expect(reads).toBe(0);
+});

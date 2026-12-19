@@ -62,9 +62,12 @@ function originalInstancePrototype(link: Any): boolean {
       link.propertyAccess || link.hostSlots || link.unknownProperties || link.unmodeledPrototype ||
       link.unmodeledOwnPropertyInspection || link.unmodeledPropertyReads ||
       link.unmodeledPropertyWrites || link.wellKnownSymbols ||
-      !Object.prototype.hasOwnProperty.call(link.properties, "constructor")) return false;
-  const ctor = link.properties["constructor"];
-  return interpretedConstructor(ctor) && ctor.properties.prototype === link;
+      !link.properties) return false;
+  const descriptor = Object.getOwnPropertyDescriptor(link.properties, "constructor");
+  const ctor = descriptor && descriptor.value;
+  if (!interpretedConstructor(ctor) || !ctor.properties) return false;
+  const prototype = Object.getOwnPropertyDescriptor(ctor.properties, "prototype");
+  return !!prototype && prototype.value === link;
 }
 
 // Error subtypes in user code can replace an instance's internal link.
