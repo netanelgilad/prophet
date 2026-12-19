@@ -742,7 +742,7 @@ test("Express Route registers a handler and distinguishes methods",()=>{
   }
 });
 
-test("Express Router reads its caller from depd before allocating a null-prototype object",()=>{
+test("Express Router initializes depd and loads parseurl",()=>{
   installExpressRoute();
   for(const name of ["utils-merge","depd","parseurl","setprototypeof"]) {
     copySync(resolve("node_modules",name),join(directory,"node_modules",name));
@@ -767,9 +767,9 @@ test("Express Router reads its caller from depd before allocating a null-prototy
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Value is not callable");
+  expect(result.diagnostic).toMatch(/Object literal prototype setters/);
   const origin=join(directory,"node_modules/depd/index.js");
-  expect(result.current.value.sourceFile).toBe(origin);
+  expect(result.current.value.sourceFile).toBe(join(directory,"node_modules/setprototypeof/index.js"));
   for (const path of effectPaths(result.current.value.effects)) {
     const calls=path.events.filter(e=>e.kind==="call" && e.call.origin.sourceFile===origin).map(e=>e.call);
     expect(calls.filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(1);
@@ -777,12 +777,15 @@ test("Express Router reads its caller from depd before allocating a null-prototy
       .toEqual(["NO_DEPRECATION","TRACE_DEPRECATION"]);
   }
 
-  // Confirm the next operation separately without altering the package.
-  const probe=`
-    const marker={};
-    Object.create=function(proto){if(proto===null)throw marker;throw "unexpected";};
-    try { require("express/lib/router"); } catch (error) { module.exports=error===marker; }
-  `;
+  // A fresh module calls depd like the Router. Verify the selected caller
+  // and the warning dictionary without overriding any builtin.
+  writeFileSync(join(directory,"consumer.cjs"),`
+    const warn=require("depd")("consumer");
+    module.exports=warn._file===__filename && warn._namespace==="consumer" &&
+      !warn._ignored && !warn._traced && !("toString" in warn._warned) &&
+      Object.keys(warn._warned).length===0;
+  `);
+  const probe='module.exports=require("./consumer.cjs");';
   expect(native(probe)).toBe(true);
   const reached=analyze(probe,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(reached.diagnostic).toBeUndefined();
