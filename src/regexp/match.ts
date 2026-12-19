@@ -1,13 +1,14 @@
 import { invoke } from "../ASTResolvers";
 import { Array as ESArray } from "../array/Array";
 import { isObjectValue, withValue } from "../conversion/toString";
+import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
 import { ExecutionBudgetError, UnsupportedAnalysisError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { getProperties, writeProperty } from "../execution-context/Heap";
 import { ESString } from "../string/String";
-import { Any, ESNull, ESNumber, FunctionImplementation, isESString, Undefined, WithProperties } from "../types";
+import { Any, ESNull, ESNumber, FunctionImplementation, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
 import { getRegExpExec, intrinsicExecLayout } from "./exec";
 import { orderedCaptureMatcher } from "./matcher";
 import { withoutRegExpPrimitive } from "./protocol";
@@ -49,7 +50,10 @@ export const regexpMatch: FunctionImplementation = function*(self, args, context
   active++;
   try {
     return withValue(self, context, (re, branch) => {
-      if (!isObjectValue(re)) return unsupported("non-object receiver");
+      if (isUndefined(re) || isESNull(re) || isESNumber(re) || isESString(re) || isESBoolean(re)) {
+        return [ThrownValue(createError("TypeError", ESString())), branch];
+      }
+      if (!isObjectValue(re)) return unsupported("unclassified receiver");
       return bindNormal(withoutRegExpPrimitive(args[0] || Undefined, branch, "string", "RegExp Symbol.match"), (text, after) =>
         withValue(text, after, (input, ready) => {
           if (!isRegExp(re) || !hasIntrinsicRegExpPrototype(re)) return unsupported("custom receiver");

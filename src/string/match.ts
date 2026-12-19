@@ -24,7 +24,8 @@ function dispatch(pattern: Any, receiver: Any, context: TExecutionContext, fallb
     withValue(method, after, (hook, ready) => {
       if (fallback && (isUndefined(hook) || isESNull(hook))) return fallback(ready);
       if ((hook as FunctionBinding).function) return invoke(hook, [receiver], ready, pattern);
-      if (!isObjectValue(hook) && !isESString(hook) && !isESNumber(hook) && !isESBoolean(hook)) {
+      if ((hook as {type:string}).type === "function" ||
+          !isObjectValue(hook) && !isESString(hook) && !isESNumber(hook) && !isESBoolean(hook)) {
         return unsupported("unclassified Symbol.match hook");
       }
       return [ThrownValue(createError("TypeError", ESString())), ready];

@@ -1,9 +1,10 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { getProperties } from "../src/execution-context/Heap";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { ESObject } from "../src/Object";
 import { matchSymbol } from "../src/Object/wellKnownSymbols";
-import { createRegExpLiteral } from "../src/regexp/RegExp";
+import { createRegExpLiteral, getRegExpPrototype } from "../src/regexp/RegExp";
 import { ESString } from "../src/string/String";
 import { resolveBoolean } from "../src/symbolic";
 import { TESBoolean, Undefined } from "../src/types";
@@ -73,4 +74,33 @@ test("escaped spaces denote literal spaces, including inside a legacy class",()=
     module.exports=text.match(/\ /g).length===2&&text.match(/[\ ]/).index===1&&
       /\ /.test(" ")&&!/\ /.test("\t")&&"a- b".match(/[-\ ]+/)[0]==="- ";
   `).loaded).toMatchObject({value:true});
+});
+
+test("global match resets the index before the matcher stops on an open input",()=>{
+  const re=createRegExpLiteral("x","g");
+  const [done]=evaluateCode('r.lastIndex=8;if(flag)open.match(r);const proof=r.lastIndex===8;',
+    setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),open:ESString(),r:re}));
+  if(!isForkedCompletion(done))throw Error("Expected guarded match");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(getProperties(re,done.consequent[1]).lastIndex).toMatchObject({value:0});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("a custom match method receives the raw receiver before coercion",()=>{
+  const search=ESObject();
+  const [,setup]=evaluateCode('function hook(x){return this===search&&x===receiver;}',nodeInitialExecutionContext);
+  search.wellKnownSymbols=new Map([[matchSymbol,setup.value.scope.hook]]);
+  const [done,after]=evaluateCode('const receiver={toString(){throw 1;}};const proof=String.prototype.match.call(receiver,search);',
+    setVariablesInScope(setup,{search}));
+  expect(done===Undefined).toBe(true);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("borrowed intrinsic matcher rejects a primitive before converting its input",()=>{
+  const hook=getRegExpPrototype().wellKnownSymbols!.get(matchSymbol);
+  if(!hook)throw Error("Expected a match hook");
+  const [done,after]=evaluateCode('let hit=0;try{hook.call(1,{toString(){hit=2;}});}catch(e){if(e instanceof TypeError)hit++;}',
+    setVariablesInScope(nodeInitialExecutionContext,{hook}));
+  expect(done===Undefined).toBe(true);
+  expect(after.value.scope.hit).toMatchObject({value:1});
 });
