@@ -99,11 +99,24 @@ test("small caller budget is sufficient for positive induction", () => {
   expect(hasExecutionBoundary(completion)).toBe(false);
   expect(context.value.scope.result).toMatchObject({value:false});
 });
-test("unrelated local allocation retains the conservative heap-identity boundary", () => {
-  const [completion, context] = run(program.replace('let negative', 'const box = {v:0}; let negative') +
-    ' const result = miscounted(input);', 65);
+const withBox = program.replace('let negative', 'const box = {v:0}; let negative');
+test("an unchanged local allocation preserves the counter proof", () => {
+  const source = withBox.replace('return negative', 'return box.v !== 0 || negative');
+  const [completion, context] = run(source + ' const result = miscounted(input);', 65);
+  expect(hasExecutionBoundary(completion)).toBe(false);
+  expect(context.value.scope.result).toMatchObject({value:false});
+});
+
+test("a guarded heap mutation still prevents a pure counter summary", () => {
+  const source = withBox.replace('negative++; else', '{box.v=1; negative++;} else')
+    .replace('return negative', 'return box.v !== 0 || negative');
+  const [completion, context] = run(source + ' const result = miscounted(input);', 65);
   expect(hasExecutionBoundary(completion)).toBe(true);
   expect(context.value.scope.result).toBeUndefined();
+  const output=execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,[
+    '-e', source+'console.log(JSON.stringify([miscounted([]),miscounted([-1]),miscounted([1])]))'
+  ],{encoding:'utf8'});
+  expect(JSON.parse(output)).toEqual([false,true,false]);
 });
 
 test("candidate-pair search has an explicit bounded fallback", () => {
