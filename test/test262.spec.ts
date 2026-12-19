@@ -794,6 +794,7 @@ const activeCorpus = [
   "built-ins/Number/isNaN/nan.js",
   "built-ins/Number/isNaN/not-nan.js",
   // Coercing global isNaN.
+  "built-ins/isNaN/return-abrupt-from-tonumber-number-symbol.js",
   "built-ins/isNaN/S15.1.2.4_A2.6.js",
   "built-ins/isNaN/S15.1.2.4_A2.7.js",
   "built-ins/isNaN/return-abrupt-from-tonumber-number.js",
