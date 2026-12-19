@@ -90,3 +90,27 @@ for (const operation of ["new Uint8Array(++n)", "Uint8Array.from([++n])"]) {
     expect(result.alternate[1].value.scope.n).toMatchObject({ value: 2 });
   });
 }
+
+test("reflecting the typed array constructor preserves the inherited factory",()=>{
+  const source=`
+    const C=Uint8Array, parent=Reflect.getPrototypeOf(C);
+    module.exports=typeof parent==="function" && parent!==C && parent!==Function.prototype &&
+      Object.getPrototypeOf(C)===parent && parent.from===C.from &&
+      Object.getPrototypeOf(parent)===Function.prototype &&
+      Reflect.getPrototypeOf(parent.from)===Function.prototype;
+  `;
+  expect(compareModule(source).loaded).toMatchObject({value:true});
+});
+
+for(const action of ["parent()","new parent()","parent.from=[]","parent.prototype","parent.of","Object.keys(parent)"]){
+  test("reflecting Uint8Array does not authorize "+action,()=>{
+    const [done]=evaluateCode(`
+      const parent=Object.getPrototypeOf(Uint8Array);
+      let proof=false;
+      if(flag){${action};}else proof=parent.from===Uint8Array.from;
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done))throw Error("Expected a guarded typed array operation");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}

@@ -9,6 +9,7 @@ import { ThrownValue, WithProperties } from "../types";
 function partial(fn: WithProperties, label: string, inherited: string[] = []) {
   return opaqueReference(markUnsupportedBoundaryObject(Object.assign(fn, {
     unknownProperties: label + " API",
+    modeledPrototype: true,
     unmodeledOwnPropertyInspection: label + " descriptors",
     modeledInheritedProperties: ["call", ...inherited],
     unmodeledPropertyWrites: ["call", "from"]
