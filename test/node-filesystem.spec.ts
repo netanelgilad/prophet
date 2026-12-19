@@ -250,6 +250,13 @@ for (const body of [
 ]) {
   test(`unmodeled filesystem behavior is an explicit analysis boundary: ${body}`, () => {
     expect(typeof createFileSystemModel).toBe("function");
+    if (body.startsWith("fs.openSync =")) {
+      const { value, context } = load(body);
+      expect(value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+        message:"Unmodeled host property write 'openSync'"});
+      expect(effectPaths(context.value.effects)[0].events).toHaveLength(0);
+      return;
+    }
     if (body === 'fs.statSync("nested").size;') {
       const {value: done} = load(body);expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:"Unmodeled host property 'size': Node Stats fields"});
       return;

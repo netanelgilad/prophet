@@ -93,7 +93,6 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   });
   const path = createPosixPathModel({ process: processModel.process });
   const url = createLegacyURLModel(warnings);
-  markUnsupportedBoundaryObject(filesystem.module);
   const externalEvents = createExternalEvents();
   const events = createEventEmitterModel();
   const net = createNetModel(events, { nextTick, externalEvents });

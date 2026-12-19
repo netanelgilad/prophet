@@ -11,6 +11,7 @@ import { ESObject, isESObject, TESObject } from "../Object";
 import { invoke, readMember } from "../ASTResolvers";
 import { bindNormal } from "../evaluate";
 import { createEventEmitterModel } from "./events";
+import { createOpaqueHostFunction } from "./opaque";
 import { getObjectPrototype, hasProperty } from "../Object/prototype";
 import { ESString } from "../string/String";
 import { choiceOf, resolveBoolean } from "../symbolic";
@@ -369,12 +370,16 @@ export function createFileSystemModel(options: { root: Any; cwd?: string; fileDe
       if (typeof selected.value !== "string") return reject("open symbolic path strings");
       return next(utf8(selected.value), branch);
     });
-  const module = Object.assign(ESObject(), {
+  // Node exposes ReadStream through a replaceable accessor. Only its
+  // initial callable identity is known, independent of createReadStream.
+  const module = markUnsupportedBoundaryObject(Object.assign(ESObject({
+    ReadStream: createOpaqueHostFunction("fs.ReadStream")
+  }), {
     unknownProperties: "Node filesystem API", unmodeledOwnPropertyInspection: "Node filesystem module descriptors",
     // Default readFileSync calls the current exported helpers. Those APIs and
     // their replacement effects require a descriptor/FD model; never ignore it.
-    unmodeledPropertyWrites: ["openSync", "fstatSync", "readSync", "closeSync"]
-  });
+    unmodeledPropertyWrites: ["ReadStream", "openSync", "fstatSync", "readSync", "closeSync"]
+  }));
   // A complete list of names is a separate fact from the acquired child table.
   // In particular, listing an open directory neither stats children nor reads files.
   const enumerate = (directory: TESObject, context: TExecutionContext): BranchResult =>
