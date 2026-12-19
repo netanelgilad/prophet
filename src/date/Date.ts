@@ -1,11 +1,14 @@
 import { withValue } from "../conversion/toString";
 import { createHostFunction, HostModel } from "../effects";
-import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
+import { ESFunction } from "../Function/Function";
+import { opaqueReference } from "../execution-context/opaque-reference";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ESObject, TESObject } from "../Object";
 import { ESString } from "../string/String";
-import { Any, ESNumber } from "../types";
+import { Any, ESNumber, isESNumber } from "../types";
 
 // ECMAScript TimeClip: a Date time value is an integral millisecond count
 // within +/- 8.64e15 of the epoch. Observed fractional counts truncate the
@@ -57,7 +60,7 @@ export function utcDateString(milliseconds: number): string {
 }
 
 function unsupported(detail: string): never {
-  throw new Error(`Date analysis is not yet supported: ${detail}`);
+  throw new UnsupportedAnalysisError(`Date analysis is not yet supported: ${detail}`);
 }
 
 function operation(name: string, length: number, model: HostModel, publicName = name) {
@@ -88,10 +91,12 @@ let datePrototype: TESObject | undefined;
 
 function getDatePrototype(): TESObject {
   if (!datePrototype) {
-    datePrototype = Object.assign(ESObject(), {
+    datePrototype = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
+      modeledPrototype: true,
+      unmodeledPropertyWrites: ["constructor", "getTime", "toUTCString"],
       unknownProperties: "Date prototype API",
       unmodeledOwnPropertyInspection: "Date prototype descriptors"
-    });
+    })));
     datePrototype.properties.getTime = dateMethod("getTime", milliseconds => ESNumber(milliseconds));
     datePrototype.properties.toUTCString = dateMethod("toUTCString", milliseconds => ESString(utcDateString(milliseconds)));
   }
@@ -103,12 +108,40 @@ export function boundedDate(milliseconds: number): TESObject {
   // Marked so reached unmodeled Date fields stop as retained typed boundaries
   // beside their siblings, never as host failures losing state.
   const result = markUnsupportedBoundaryObject(Object.assign(ESObject(), {
-    prototype: getDatePrototype(),
+    prototype: getDatePrototype(), modeledPrototype: true,
     unknownProperties: "Date instance fields",
-    modeledInheritedProperties: ["getTime", "toUTCString"],
+    modeledInheritedProperties: ["constructor", "getTime", "toUTCString"],
     unmodeledOwnPropertyInspection: "Date instance descriptors",
     unmodeledPropertyWrites: ["__proto__"]
   }));
   dateValues.set(result, milliseconds);
   return result;
+}
+
+// Function calls and zero-argument construction require an environment
+// clock. A single concrete number needs neither that clock nor a timezone.
+export function createDateConstructor() {
+  const ctor = ESFunction(function*() {
+    return unsupported("Date() requires a clock and timezone");
+  });
+  const prototype = getDatePrototype();
+  Object.assign(prototype.properties, {constructor: ctor});
+  Object.assign(ctor.properties, {prototype, name: ESString("Date"), length: ESNumber(7)});
+  return opaqueReference(markUnsupportedBoundaryObject(Object.assign(ctor, {
+    modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
+    unknownProperties: "Date constructor API",
+    modeledInheritedProperties: ["call", "apply"],
+    unmodeledPropertyWrites: ["prototype", "name", "length", "call", "apply"],
+    unmodeledOwnPropertyInspection: "Date constructor descriptors",
+    construct: (args: Any[], context: TExecutionContext): BranchResult => {
+      if (args.length !== 1) return unsupported("construction requires a single numeric timestamp");
+      return withValue(args[0], context, (value, branch) => {
+        if (!isESNumber(value) || typeof value.value !== "number" ||
+            !Number.isFinite(value.value) || Math.abs(value.value) > 8.64e15) {
+          return unsupported("construction requires a known timestamp within the TimeClip range");
+        }
+        return [boundedDate(validateDateMilliseconds(value.value)), branch];
+      });
+    }
+  })));
 }
