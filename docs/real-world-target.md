@@ -497,3 +497,13 @@ body-parser alone succeeds. Reading any of its four lazy exports reaches
 util.inherits via http-errors. The skipped alternative retains the export
 and avoids the parser load. Both stops are incomplete evaluations.
 These probes measure import progress separately from the Router histories.
+
+At P140, all four lazy reads progress through the 42 inheritance calls
+needed for the abstract HTTP error and its 41 concrete subclasses. The
+[review](agent-tasks/P140-conditional-imports/independent-review.json)
+also compares the names, status codes, exposure flags and links in pinned
+Node, the VM and the CLI graph. The parsers stop in destroy at the stream
+import. Express itself progresses through Map, Set, WeakMap, WeakSet and
+WeakRef probes and reaches Boolean.prototype.valueOf in object-inspect.
+The skipped alternatives remain complete. No collection storage, request
+body decoding or full Express startup follows from these probes.
