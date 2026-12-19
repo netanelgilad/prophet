@@ -1,3 +1,5 @@
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError, captureExecutionBoundary } from "../execution-context/analysis-failure";
+import { opaqueReference } from "../execution-context/opaque-reference";
 import { withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -59,33 +61,37 @@ export function withBufferBytes(value: Any, context: TExecutionContext,
   return step(0, [], context);
 }
 
-function getBufferPrototype(): TESObject {
+export function getBufferPrototype(): TESObject {
   if (bufferPrototype) return bufferPrototype;
+  const stop = (reason: string): never => {
+    throw new UnsupportedAnalysisError("Buffer.toString " + reason);
+  };
   const toString = Object.assign(createHostFunction("Buffer.toString", (call, context) =>
-    withValue(call.receiver, context, (receiver, branch) => {
+    captureExecutionBoundary(context, () => withValue(call.receiver, context, (receiver, branch) => {
       const length = lengths.get(receiver);
-      if (length === undefined) return unsupported("toString borrowed by an unmodeled receiver");
+      if (length === undefined) return stop("borrowed by an unmodeled receiver");
       // Start/end coercions and their observable effects are a separate slice.
       return withValue(call.args[1] || Undefined, branch, (start, afterStart) =>
         withValue(call.args[2] || Undefined, afterStart, (end, afterEnd) => {
-          if (!isUndefined(start) || !isUndefined(end)) return unsupported("toString start/end ranges and coercion");
+          if (!isUndefined(start) || !isUndefined(end)) return stop("start/end ranges and coercion");
           if (length === 0) return [ESString(""), afterEnd];
           return withValue(call.args[0] || Undefined, afterEnd, (encoding, afterEncoding) => {
             if (!isUndefined(encoding) && !(isESString(encoding) && typeof encoding.value === "string" &&
                 ["utf8", "utf-8"].includes(encoding.value.toLowerCase()))) {
-              return unsupported("toString encodings and encoding coercion");
+              return stop("encodings and encoding coercion");
             }
             return withBufferBytes(receiver, afterEncoding, (bytes, afterBytes) =>
               [ESString(Buffer.from(bytes.slice()).toString("utf8")), afterBytes]);
           });
         }));
-    })), {
+    }))), {
     nonConstructible: false, unmodeledConstruct: "Buffer toString construction is not yet supported",
     unknownProperties: "Buffer toString function API", modeledInheritedProperties: ["call"],
     unmodeledOwnPropertyInspection: "Buffer function descriptors",
     unmodeledPropertyReads: ["caller", "arguments"],
     unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
   });
+  markUnsupportedBoundaryObject(toString);
   Object.assign(toString.properties, { name: ESString("toString"), length: ESNumber(3) });
   // Preserve the real chain for generic prototype reasoning, independently of
   // whether each prototype's methods/descriptors are exposed to user code.
@@ -100,9 +106,9 @@ function getBufferPrototype(): TESObject {
   bufferPrototype = Object.assign(ESObject({ toString }, "unmodeled"), {
     prototype: uint8ArrayPrototype, modeledPrototype: true,
     unknownProperties: "Buffer and Uint8Array prototype API",
-    unmodeledOwnPropertyInspection: "Buffer prototype descriptors"
+    unmodeledPropertyWrites: ["toString"], unmodeledOwnPropertyInspection: "Buffer prototype descriptors"
   });
-  return bufferPrototype;
+  return opaqueReference(markUnsupportedBoundaryObject(bufferPrototype));
 }
 
 /** Embedding input: fresh Buffer identity with copied, concrete unsigned bytes.

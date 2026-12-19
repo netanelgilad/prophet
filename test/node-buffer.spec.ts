@@ -1,3 +1,4 @@
+import { createBufferModule } from "../src/node/buffer-module";
 import { execFileSync } from "child_process";
 import { join } from "path";
 import { createBufferValue, createCommonJSLoader, createFileSystemModel, fileSystemDirectory, fileSystemFile,
@@ -263,7 +264,6 @@ for (const body of [
   'bytes[0] = "67";', 'bytes[99] = "67";', 'bytes[0] = {};', 'bytes[99] = {};',
   'bytes.length = 0;', 'bytes.byteLength = 0;', 'bytes.buffer;', 'bytes.byteOffset;',
   'bytes.constructor;', 'bytes.__proto__;', 'bytes.__proto__ = {};',
-  'bytes.toString("hex");', 'bytes.toString("utf8", 0, 1);', 'bytes.toString.call({});',
   'Object.keys(bytes);', 'module.exports = { ...bytes };'
 ]) {
   test(`unmodeled Buffer behavior remains an explicit analysis boundary: ${body}`, () => {
@@ -306,4 +306,20 @@ test("concrete byte decoding handles a complete 10000-byte file-sized value", ()
   const bytes = new Array<number>(10000).fill(65);
   compareBuffer(bytes, `module.exports = bytes.length === 10000 &&
     bytes.toString() === ${JSON.stringify("A".repeat(10000))};`);
+});
+
+test("filesystem results inherit the same Buffer prototype exposed by the module",()=>{
+  const body=`
+    const bytes=fs.readFileSync("ascii.txt");
+    const method=Buffer.prototype.toString;
+    module.exports=bytes.toString===method && method.call(bytes)==="hello\\n" && bytes instanceof Buffer;
+  `;
+  expect(native(body)).toBe(true);
+  expect(load(body,{Buffer:createBufferModule().Buffer}).value).toMatchObject({value:true});
+});
+
+for(const body of [
+  'bytes.toString("hex");', 'bytes.toString("utf8", 0, 1);', 'bytes.toString.call({});',
+])test("partial Buffer method preserves a typed boundary for "+body,()=>{
+  expect(load(body,{bytes:createBufferValue([65])}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });

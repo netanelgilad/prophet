@@ -273,7 +273,12 @@ for (const constructor of ["Object", "Function", "Number", "Boolean"]) {
       module.exports = ${constructor}.prototype === original;`;
     expect(withModuleFixture(source, filename => nodeModuleObservation(filename)))
       .toEqual({ kind: "return", value: { type: "boolean", value: true } });
-    expect(() => run(`${constructor}.prototype = {};`)).toThrow(/prototype|unmodeled/i);
+    if (constructor === "Object") {
+      const [stop]=evaluateCode("Object.prototype = {};",nodeInitialExecutionContext);
+      expect(stop).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringMatching(/prototype/)});
+    } else {
+      expect(() => run(`${constructor}.prototype = {};`)).toThrow(/prototype|unmodeled/i);
+    }
   });
 }
 

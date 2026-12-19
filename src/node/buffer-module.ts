@@ -1,3 +1,6 @@
+import { getFunctionPrototype } from "../Function/prototype";
+import { hasInstanceSymbol, registerInheritedSymbols } from "../Object/wellKnownSymbols";
+import { getBufferPrototype } from "./buffer";
 import { registerOpaqueStrings } from "../execution-context/opaque-reference";
 import { ESNumber, WithProperties } from "../types";
 import { createOpaqueBuiltinModule, createOpaqueHostFunction } from "./opaque";
@@ -24,6 +27,12 @@ export function createBufferModule() {
     Object.assign(Buffer.properties, { [name]:createOpaqueHostFunction("Buffer." + name) });
   }
   lockExports(Buffer);
+  // Non-enumerable. Filesystem results share this exact prototype.
+  Object.assign(Buffer.properties, {prototype: getBufferPrototype()});
+  Buffer.unmodeledPropertyWrites.push("prototype");
+  // Node inherits the ordinary Function.prototype method via Uint8Array.
+  const methods = (getFunctionPrototype() as WithProperties).wellKnownSymbols!;
+  registerInheritedSymbols(Buffer, new Map([[hasInstanceSymbol, methods.get(hasInstanceSymbol)!]]));
   const fn = (name: string) => createOpaqueHostFunction("buffer." + name);
   Object.assign(module.properties, {
     Buffer, SlowBuffer:fn("SlowBuffer"), transcode:fn("transcode"), isUtf8:fn("isUtf8"), isAscii:fn("isAscii"),

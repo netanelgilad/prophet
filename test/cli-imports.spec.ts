@@ -453,7 +453,8 @@ for(const name of ["buffer","node:buffer"])test("inspect "+name+" exports before
 
 for(const expression of ["api.Buffer=1","Buffer.from=1","api.INSPECT_MAX_BYTES=12",
   "delete Buffer.alloc","Object.getOwnPropertyDescriptor(api,'INSPECT_MAX_BYTES')",
-  "Buffer.alloc(3)","new Buffer(2)","Buffer(1)","Buffer.prototype","Buffer.hasOwnProperty('name')",
+  "Buffer.alloc(3)","new Buffer(2)","Buffer(1)","Buffer.prototype=1","Buffer.prototype.unknown","Buffer.prototype.toString.call({})",
+  "Buffer.prototype.toString=1","Buffer.prototype.toString.unknown","Buffer.hasOwnProperty('name')",
   "Object.keys(api.constants)","api.constants.MAX_LENGTH","({...Buffer})","Object.assign({},Buffer)"])
   test("buffer API boundary "+expression,()=>{
     const result=run({"entry.cjs":`
@@ -475,4 +476,14 @@ test("host enumeration does not assume pristine inherited keys after a write",()
   if(!isForkedCompletion(result.completion))throw Error("Expected a guarded enumeration "+result.diagnostic);
   expect(result.completion.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(result.completion.alternate[0]).toMatchObject({value:true});
+});
+
+test("Buffer prototype retrieval and alias identity agree with pinned Node",()=>{
+  const result=run({"entry.cjs":`
+    const p=require("node:buffer").Buffer.prototype;
+    const ok=p===Buffer.prototype && typeof p==="object" && typeof p.toString==="function";
+    console.log(ok?"ok":"bad"); module.exports=ok;
+  `});
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
 });

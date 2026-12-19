@@ -12,6 +12,13 @@ export const replaceSymbol = Object.freeze({ name: "Symbol.replace" });
 export const matchSymbol = Object.freeze({ name: "Symbol.match" });
 export const hasInstanceSymbol = Object.freeze({ name: "Symbol.hasInstance" });
 
+// Some immutable host chains have a known inherited method while other
+// prototype members remain unavailable. Keep it out of the own slot table.
+const inherited = new WeakMap<object, ReadonlyMap<object, Any>>();
+export function registerInheritedSymbols(target: object, methods: ReadonlyMap<object, Any>) {
+  inherited.set(target, new Map(methods));
+}
+
 export function readWellKnownSymbol(
   value: Any, key: { name: string }, context: TExecutionContext, seen: Any[] = []
 ): BranchResult {
@@ -20,6 +27,8 @@ export function readWellKnownSymbol(
     if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic symbol lookup prototypes are not yet supported");
     const slots = (object as WithProperties).wellKnownSymbols;
     if (slots && slots.has(key)) return [slots.get(key)!, branch];
+    const methods = inherited.get(object);
+    if (methods && methods.has(key)) return [methods.get(key)!, branch];
     const partial = (object as WithProperties).unknownProperties;
     const absentOwn = (object as WithProperties).knownAbsentOwnSymbols;
     if (partial && !(absentOwn && absentOwn.includes(key))) {
