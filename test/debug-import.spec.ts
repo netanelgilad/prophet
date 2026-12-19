@@ -1583,3 +1583,93 @@ test("a function exported from a nested module cannot borrow its old loader fram
   writeFileSync(join(directory,"nested.cjs"),'module.exports=function f(){const t={}; Error.captureStackTrace(t);return t;};');
   expect(analyze('const f=require("./nested.cjs");module.exports=f();').diagnostic).toMatch(/exceeds known synchronous/);
 });
+
+test("only GET then POST reads a label through the same Express Router",()=>{
+  installExpressRouter();
+  const source=`
+    const Router=require("express/lib/router");
+    const router=Router();
+    let ready=false;
+    router.get("/ticket",function open(req,res){
+      ready=true;
+      res.end("open");
+    });
+    router.post("/ticket",function submit(req,res){
+      if(!ready)return res.end("closed");
+      ready=false;
+      res.end(process.env.TICKET_LABEL);
+    });
+    const server=require("http").createServer(function serve(req,res){
+      router(req,res,function done(){res.end("miss");});
+    });
+  `;
+  const env={TICKET_LABEL:"issued"};
+  const fixture=join(directory,"env.json"), entry=join(directory,"entry.cjs");
+  const methods=["GET","POST"];
+  const expected=new Set(["bind error","waiting"]);
+  for(const first of methods)for(const second of methods){
+    const trace=native(source+`
+      const log=[];
+      process.env=new Proxy(process.env,{get(target,key){
+        if(key==="TICKET_LABEL")log.push("read");
+        return target[key];
+      }});
+      function emit(method){
+        log.push(method);
+        const req=new (require("http").IncomingMessage)();
+        req.url="/ticket";req.method=method;
+        server.emit("request",req,{end(body){log.push(body);}});
+      }
+      emit("${first}");emit("${second}");
+      module.exports=log;
+    `,env);
+    expect(trace).toEqual([first,first==="GET"?"open":"closed",second,
+      ...(second==="GET"?["open"]:first==="GET"?["read","issued"]:["closed"])]);
+    expected.add(trace.slice(0,2).join(","));
+    expected.add(trace.join(","));
+  }
+  expect(expected.size).toBe(8);
+  writeFileSync(fixture,JSON.stringify({version:1,process:{envComplete:true,env,stdout:"pipe",stderr:"pipe"},
+    http:{requests:{url:"/ticket",method:{select:{condition:{symbolic:"boolean"},then:"GET",else:"POST"}}}}}));
+  writeFileSync(entry,source+"server.listen(8080);");
+  const current=cliHistory(fixture,2);
+  const actual=new Set<string>();
+  for(const path of effectPaths(current.value.effects)){
+    const trace:string[]=[];
+    const requests=new Set();
+    let waiting=false,failed=false,response:unknown;
+    for(const event of path.events){
+      if(event.kind!=="call")continue;
+      const call=event.call;
+      if(call.operation==="http.server.listening")waiting=true;
+      if(call.operation==="http.server.error")failed=true;
+      if(call.operation==="http.server.request"){
+        expect(waiting).toBe(true);
+        expect(response).toBeUndefined();
+        expect(requests.has(call.args[1])).toBe(false);
+        requests.add(call.args[1]);
+        response=call.args[2];
+        const input=getProperties(call.args[1] as WithProperties,current).method;
+        const selected=methods.filter(m=>resolveBoolean(strictEquality(input,ESString(m),path.knowledge),path.knowledge)===true);
+        expect(selected).toHaveLength(1);
+        trace.push(selected[0]);
+      }
+      if(call.operation==="process.env.get" && (call.args[0] as TESString).value==="TICKET_LABEL"){
+        expect(call.origin.sourceFile).toBe(entry);
+        trace.push("read");
+      }
+      if(call.operation==="http.response.end"){
+        expect(call.receiver).toBe(response);
+        response=undefined;
+        const body=["open","closed","issued"].filter(v=>
+          resolveBoolean(strictEquality(call.args[0],ESString(v),path.knowledge),path.knowledge)===true);
+        expect(body).toHaveLength(1);
+        trace.push(body[0]);
+      }
+    }
+    expect(response).toBeUndefined();
+    expect(waiting).toBe(!failed);
+    actual.add(trace.length?trace.join(","):failed?"bind error":"waiting");
+  }
+  expect(actual).toEqual(expected);
+},40000);
