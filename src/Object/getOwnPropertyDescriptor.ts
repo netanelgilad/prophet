@@ -3,7 +3,7 @@ import { withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
-import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { dataAttributes, getProperties, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
@@ -57,15 +57,23 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
     }), absent => [Undefined, absent]);
 }
 
+// Key coercion can synchronously re-enter the intrinsic through guest code.
+let activeCalls = 0;
 export function getOwnPropertyDescriptor(args: Any[], context: TExecutionContext): BranchResult {
-  return withValue(args[0] || Undefined, context, (target, branch) => {
-    if (isUndefined(target) || isESNull(target)) {
-      return [ThrownValue(createError("TypeError", ESString())), branch];
-    }
-    return bindNormal(propertyKey(args[1] || Undefined, branch, "Object.getOwnPropertyDescriptor"),
-      (key, converted) => withValue(key, converted, (name, ready) => {
-        if (!isESString(name) || typeof name.value !== "string") return unsupported("requires a concrete key");
-        return inspect(target, name.value, ready);
-      }));
-  });
+  if (activeCalls >= 16) throw new ExecutionBudgetError("Object.getOwnPropertyDescriptor exceeds 16 nested calls");
+  activeCalls++;
+  try {
+    return withValue(args[0] || Undefined, context, (target, branch) => {
+      if (isUndefined(target) || isESNull(target)) {
+        return [ThrownValue(createError("TypeError", ESString())), branch];
+      }
+      return bindNormal(propertyKey(args[1] || Undefined, branch, "Object.getOwnPropertyDescriptor"),
+        (key, converted) => withValue(key, converted, (name, ready) => {
+          if (!isESString(name) || typeof name.value !== "string") return unsupported("requires a concrete key");
+          return inspect(target, name.value, ready);
+        }));
+    });
+  } finally {
+    activeCalls--;
+  }
 }

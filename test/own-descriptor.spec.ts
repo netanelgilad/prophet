@@ -86,3 +86,14 @@ test("an unmodeled target does not become a missing property",()=>{
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+test("recursive key conversion stops only its path and releases the depth budget",()=>{
+  const [done]=evaluateCode(`
+    const read=Object.getOwnPropertyDescriptor,o={x:1};
+    const key={toString(){return read(o,key);}};
+    const result=flag?read(o,key):read(o,"x").value;
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  if(!isForkedCompletion(done))throw Error("Expected a guarded result");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(done.alternate[1].value.scope.result).toMatchObject({value:1});
+});
