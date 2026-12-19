@@ -19,7 +19,7 @@ import { assertNoInheritedArrayElements } from './inherited-elements';
 // TypeErrors for non-iterables are not fabricated.
 const maximumSpreadElements = 1024;
 
-export function assertOrdinaryArrayIterator(value: Any): void {
+export function assertOrdinaryArrayIterator(value: Any, context: TExecutionContext): void {
   if (!isArray(value) || value === getArrayPrototype()) {
     return arrayBoundary('spread requires an ordinary array argument, not other iterables');
   }
@@ -36,8 +36,8 @@ export function assertOrdinaryArrayIterator(value: Any): void {
   // the intrinsic links) would redirect iteration; prove the chain carries no
   // symbol state and no custom links before answering from current elements.
   if (!hasDefaultArrayPrototypeIndexedLookup(getArrayPrototype()) ||
-    prototypeOf(getArrayPrototype()) !== getObjectPrototype() ||
-    !isESNull(prototypeOf(getObjectPrototype()))) {
+    prototypeOf(getArrayPrototype(), context) !== getObjectPrototype() ||
+    !isESNull(prototypeOf(getObjectPrototype(), context))) {
     return arrayBoundary('custom prototype chain in spread operands');
   }
   for (const link of [getArrayPrototype(), getObjectPrototype()]) {
@@ -50,7 +50,7 @@ export function assertOrdinaryArrayIterator(value: Any): void {
 }
 
 export function ordinarySpreadElements(value: Any, context: TExecutionContext): Any[] {
-  assertOrdinaryArrayIterator(value);
+  assertOrdinaryArrayIterator(value, context);
   const array = value as ArrayValue;
   const elements = getArrayElements(array, context), length = getProperties(array, context).length;
   if (!elements || !isESNumber(length) || typeof length.value !== 'number' || length.value !== elements.length) {

@@ -125,7 +125,7 @@ function visitOne(array: ArrayValue, callback: Any, thisArg: Any, index: number,
   // never touch it; unknown inherited state stops honestly at the reached
   // lookup instead of guessing absence or content.
   if (resolveBoolean(ownPropertyPresence(array, name, context), context.value.knowledge) !== true) {
-    assertCleanInheritedIndex(name);
+    assertCleanInheritedIndex(name, context);
   }
   return evaluateBranches(hasProperty(array, name, context), context,
     present => bindNormal(readMember(array, name, present), (element, afterRead) =>
@@ -141,9 +141,9 @@ function visitOne(array: ArrayValue, callback: Any, thisArg: Any, index: number,
 // spreadability lookup observes, but this algorithm does not) cannot stop
 // iteration here. Ordinary inherited values then flow through the shared
 // HasProperty/Get operations above; anything else stops before a guess.
-function assertCleanInheritedIndex(name: string): void {
-  if (prototypeOf(getArrayPrototype()) !== getObjectPrototype() ||
-    !isESNull(prototypeOf(getObjectPrototype()))) {
+function assertCleanInheritedIndex(name: string, context: TExecutionContext): void {
+  if (prototypeOf(getArrayPrototype(), context) !== getObjectPrototype() ||
+    !isESNull(prototypeOf(getObjectPrototype(), context))) {
     return arrayBoundary('custom prototype forEach receivers');
   }
   for (const link of [getArrayPrototype(), getObjectPrototype()]) {

@@ -1,3 +1,4 @@
+import { ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { Any, FunctionBinding, isESNull, isUndefined, ThrownValue } from "../types";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
@@ -32,6 +33,7 @@ export function ordinaryHasInstance(ctor: Any, instance: Any, context: TExecutio
         withValue(selected, afterRead, (prototype, afterPrototype) => {
           if (!isObjectValue(prototype)) return typeError(afterPrototype);
           const walk = (current: Any, currentContext: TExecutionContext, seen: Any[]): BranchResult => {
+            if (seen.length >= 256) throw new ExecutionBudgetError("instanceof lookup exceeds 256 prototype objects");
             if (seen.includes(current)) throw new Error("Cyclic instanceof prototype chains are not yet supported");
             return withInternalPrototype(current, currentContext, (parent, afterParent) => {
               if (isESNull(parent)) return [ESBoolean(false), afterParent];

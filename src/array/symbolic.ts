@@ -136,7 +136,7 @@ export function assertSymbolicIndexedLookup(
 
 function noInheritedIndex(array: Any, name: string | undefined,
   context: TExecutionContext): boolean {
-  let prototype = prototypeOf(array);
+  let prototype = prototypeOf(array, context);
   const seen = new Set<Any>();
   while (!isESNull(prototype)) {
     if (seen.has(prototype) || prototype !== getArrayPrototype() &&
@@ -160,7 +160,7 @@ function noInheritedIndex(array: Any, name: string | undefined,
         if (isArrayIndex(key) && ownPropertyPresence(object, key, context).value !== false) return false;
       }
     }
-    prototype = prototypeOf(prototype);
+    prototype = prototypeOf(prototype, context);
   }
   return true;
 }

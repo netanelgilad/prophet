@@ -78,7 +78,7 @@ function ordinaryElements(array: ArrayValue, context: TExecutionContext): Any[] 
     (getArrayConstructor().wellKnownSymbols && getArrayConstructor().wellKnownSymbols!.size)) {
     return arrayBoundary('custom constructor/species array concat operands');
   }
-  assertNoInheritedSpreadableFlag();
+  assertNoInheritedSpreadableFlag(context);
   const elements = getArrayElements(array, context), length = getProperties(array, context).length;
   if (!elements || !isESNumber(length) || typeof length.value !== 'number' || length.value !== elements.length) {
     return arrayBoundary('concat requires a known current array length and element structure');
@@ -97,9 +97,9 @@ function ordinaryElements(array: ArrayValue, context: TExecutionContext): Any[] 
 // defers to ordinary lookup by returning undefined. Any slot anywhere stops
 // conservatively: the guard cannot enumerate which symbol a slot holds, so it
 // makes no claim that a hasInstance slot itself affects spreading.
-function assertNoInheritedSpreadableFlag(): void {
-  if (prototypeOf(getArrayPrototype()) !== getObjectPrototype() ||
-    !isESNull(prototypeOf(getObjectPrototype()))) {
+function assertNoInheritedSpreadableFlag(context: TExecutionContext): void {
+  if (prototypeOf(getArrayPrototype(), context) !== getObjectPrototype() ||
+    !isESNull(prototypeOf(getObjectPrototype(), context))) {
     return arrayBoundary('custom prototype concat operands');
   }
   for (const link of [getArrayPrototype(), getObjectPrototype()]) {
@@ -114,7 +114,7 @@ function assertNoInheritedSpreadableFlag(): void {
 // IsConcatSpreadable observes @@isConcatSpreadable through the prototype chain.
 // Public symbol keys remain unsupported, so an ordinary chain without internal
 // slots cannot carry the flag; anything else stops before spreading or appending.
-function assertNoSpreadableFlag(value: Any): void {
+function assertNoSpreadableFlag(value: Any, context: TExecutionContext): void {
   let current: Any = value;
   const seen = new Set<Any>();
   while (true) {
@@ -125,7 +125,7 @@ function assertNoSpreadableFlag(value: Any): void {
       model.propertyAccess || model.unknownProperties || model.unmodeledPrototype) {
       return arrayBoundary('custom spread/species effects in concat operands');
     }
-    const prototype = prototypeOf(current);
+    const prototype = prototypeOf(current, context);
     if (isESNull(prototype)) return;
     if (prototype !== getObjectPrototype() && prototype !== getArrayPrototype() && prototype !== getFunctionPrototype()) {
       return arrayBoundary('custom prototype concat operands');
@@ -156,7 +156,7 @@ function appendOperand(item: Any, combined: Any[], context: TExecutionContext): 
     combined.length = base + elements.length;
     return combined;
   }
-  if (isObjectValue(item)) assertNoSpreadableFlag(item);
+  if (isObjectValue(item)) assertNoSpreadableFlag(item, context);
   if (combined.length + 1 > 0xffffffff) return arrayBoundary('concat overflow and partial maximum-length writes');
   if (combined.length + 1 > maximumConcatElements) {
     return arrayBoundary('concat exceeds the supported element limit');

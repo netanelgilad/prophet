@@ -66,9 +66,9 @@ export function assertDefaultSpecies(array: ArrayValue, context: TExecutionConte
   // The intrinsic constructor's species lookup follows its Function/Object
   // prototype chain. Public symbols are deferred; only the unrelated known
   // @@hasInstance slot can be ignored. Unknown slots stop conservatively.
-  if (prototypeOf(constructor) !== getFunctionPrototype() ||
-    prototypeOf(getFunctionPrototype()) !== getObjectPrototype() ||
-    !isESNull(prototypeOf(getObjectPrototype()))) {
+  if (prototypeOf(constructor, context) !== getFunctionPrototype() ||
+    prototypeOf(getFunctionPrototype(), context) !== getObjectPrototype() ||
+    !isESNull(prototypeOf(getObjectPrototype(), context))) {
     return arrayBoundary('custom constructor prototype/species in ' + method + ' receivers');
   }
   for (const link of [constructor, getFunctionPrototype(), getObjectPrototype()]) {
@@ -124,7 +124,7 @@ function visitOne(array: ArrayValue, callback: Any, thisArg: Any, index: number,
     }
     const name = String(index);
     if (resolveBoolean(ownPropertyPresence(array, name, context), context.value.knowledge) !== true) {
-      assertCleanInheritedIndex(name);
+      assertCleanInheritedIndex(name, context);
     }
     return evaluateBranches(hasProperty(array, name, context), context,
       present => bindNormal(readMember(array, name, present), (element, afterRead) =>
@@ -141,9 +141,9 @@ function visitOne(array: ArrayValue, callback: Any, thisArg: Any, index: number,
   });
 }
 
-function assertCleanInheritedIndex(name: string): void {
-  if (prototypeOf(getArrayPrototype()) !== getObjectPrototype() ||
-    !isESNull(prototypeOf(getObjectPrototype())) ||
+function assertCleanInheritedIndex(name: string, context: TExecutionContext): void {
+  if (prototypeOf(getArrayPrototype(), context) !== getObjectPrototype() ||
+    !isESNull(prototypeOf(getObjectPrototype(), context)) ||
     !hasDefaultArrayPrototypeIndexedLookup(getArrayPrototype()) || getObjectPrototype().propertyAccess) {
     return arrayBoundary('custom prototype or inherited index hook in map receivers');
   }

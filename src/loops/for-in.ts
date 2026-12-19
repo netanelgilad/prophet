@@ -58,9 +58,9 @@ import { tuple } from "@deaven/tuple";
 // eval-value semantics remain out of scope under LANG-003.
 const maximumForInIterations = 1024;
 const maximumForInSteps = 8192;
-function enumerationPrototype(value: Any): Any {
+function enumerationPrototype(value: Any, context: TExecutionContext): Any {
   const kind = (value as {type: string}).type;
-  return kind === "number" ? sloppyBoxPrototypes.number! : kind === "boolean" ? sloppyBoxPrototypes.boolean! : prototypeOf(value);
+  return kind === "number" ? sloppyBoxPrototypes.number! : kind === "boolean" ? sloppyBoxPrototypes.boolean! : prototypeOf(value, context);
 }
 
 function budgetBoundary(message: string): ExecutionBoundary {
@@ -83,17 +83,17 @@ function presenceInChain(head: Any, key: string, context: TExecutionContext): Br
       "For-in presence checks on an unknown string are not yet supported");
     const index = Number(key);
     if (Number.isInteger(index) && index >= 0 && index < head.value.length) return tuple(ESBoolean(true), context);
-    return presenceInChain(prototypeOf(head), key, context);
+    return presenceInChain(prototypeOf(head, context), key, context);
   }
   const object = head as WithProperties;
   return evaluateBranches(ownPropertyPresence(object, key, context), context,
     present => tuple(ESBoolean(true), present),
     absent => {
-      const prototype = enumerationPrototype(object);
+      const prototype = enumerationPrototype(object, absent);
       if (prototype === undefined || isESNull(prototype)) {
         return tuple(ESBoolean(false), absent);
       }
-      return presenceInChain(prototype, key, absent);
+      return withValue(prototype, absent, (parent, after) => presenceInChain(parent, key, after));
     });
 }
 
@@ -115,15 +115,16 @@ function withChainKeys(head: Any, context: TExecutionContext,
         const added = keys.filter(key => !Object.prototype.hasOwnProperty.call(intrinsic.properties, key));
         if (seen.length + added.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
         const fresh = added.filter(key => !seen.includes(key));
-        return walk(prototypeOf(intrinsic), seen.concat(fresh), visible.concat(fresh), after, depth + 1);
+        return walk(prototypeOf(intrinsic, after), seen.concat(fresh), visible.concat(fresh), after, depth + 1);
       });
     }
     return withEnumerableOwnProperties(current, walkContext, (_object, keys, after, all) => {
       if (seen.length + all.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
       const merged = visible.concat(keys.filter(key => !seen.includes(key)));
-      const prototype = enumerationPrototype(current);
+      const prototype = enumerationPrototype(current, after);
       if (prototype === undefined || isESNull(prototype)) return continuation(merged, after);
-      return walk(prototype, seen.concat(all.filter(key => !seen.includes(key))), merged, after, depth + 1);
+      return withValue(prototype, after, (parent, ready) =>
+        walk(parent, seen.concat(all.filter(key => !seen.includes(key))), merged, ready, depth + 1));
     });
   };
   return walk(head, [], [], context);

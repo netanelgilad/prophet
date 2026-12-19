@@ -23,7 +23,7 @@ export function assignJoinedArray(
       array.prototype !== getArrayPrototype()) {
     return arrayBoundary('joined writes require complete ordinary array storage');
   }
-  if (name !== 'length') assertOrdinaryDestination(name);
+  if (name !== 'length') assertOrdinaryDestination(name, context);
   if (name === 'length' && !validLength(assigned)) {
     return arrayBoundary('joined array length requires a concrete valid numeric length');
   }
@@ -84,9 +84,9 @@ function validLength(value: Any): boolean {
     value.value >= 0 && value.value <= 0xffffffff;
 }
 
-function assertOrdinaryDestination(name: string): void {
+function assertOrdinaryDestination(name: string, context: TExecutionContext): void {
   const arrayPrototype = getArrayPrototype(), objectPrototype = getObjectPrototype();
-  if (prototypeOf(arrayPrototype) !== objectPrototype || !isESNull(prototypeOf(objectPrototype)) ||
+  if (prototypeOf(arrayPrototype, context) !== objectPrototype || !isESNull(prototypeOf(objectPrototype, context)) ||
       !hasDefaultArrayPrototypeIndexedLookup(arrayPrototype) || !hasDefaultArrayPrototypeIndexedWrite(arrayPrototype) ||
       objectPrototype.propertyAccess) return arrayBoundary('custom inherited destination hooks in joined writes');
   for (const link of [arrayPrototype, objectPrototype]) {

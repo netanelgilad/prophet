@@ -97,7 +97,7 @@ function selectedPresence(receiver: Any, name: string, branch: TExecutionContext
             !functionDefinition(receiver) && !inherited)) {
         throw new UnsupportedAnalysisError("Unmodeled intrinsic property presence '" + name + "'");
       }
-      return presence(prototypeOf(receiver), name, absent, seen.concat([receiver]));
+      return presence(prototypeOf(receiver, absent), name, absent, seen.concat([receiver]));
     });
 }
 

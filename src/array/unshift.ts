@@ -49,14 +49,14 @@ export function unshift(receiver: Any, args: Any[], context: TExecutionContext):
     // establish its ordinary writable own length; no index/prototype lookup
     // is reached in that case. Retain the dense-domain restriction explicitly.
     if (!args.length) return [ESNumber(count), branch];
-    assertOrdinaryNewDestinations(count, finalCount);
+    assertOrdinaryNewDestinations(count, finalCount, branch);
     return [ESNumber(finalCount), writeArrayElements(array, args.concat(elements), branch)];
   });
 }
 
-function assertOrdinaryNewDestinations(first: number, end: number): void {
+function assertOrdinaryNewDestinations(first: number, end: number, context: TExecutionContext): void {
   const arrayPrototype = getArrayPrototype(), objectPrototype = getObjectPrototype();
-  if (prototypeOf(arrayPrototype) !== objectPrototype || !isESNull(prototypeOf(objectPrototype)) ||
+  if (prototypeOf(arrayPrototype, context) !== objectPrototype || !isESNull(prototypeOf(objectPrototype, context)) ||
     !hasDefaultArrayPrototypeIndexedLookup(arrayPrototype) ||
     !hasDefaultArrayPrototypeIndexedWrite(arrayPrototype) || objectPrototype.propertyAccess) {
     return arrayBoundary('custom inherited destination hooks in unshift receivers');

@@ -135,7 +135,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
       if (!isESObject(record) || dataAttributes(record, branch) || record.ownPropertyModel !== "enumerable-data" || record.unknownProperties ||
           record.unmodeledOwnPropertyInspection || record.unmodeledPrototype || record.propertyAccess || record.wellKnownSymbols ||
           (record.unmodeledPropertyReads && record.unmodeledPropertyReads.length) || Object.getOwnPropertySymbols(record.properties).length) return completionError();
-      const prototype = prototypeOf(record);
+      const prototype = prototypeOf(record, branch);
       if (prototype !== getObjectPrototype() && !isESNull(prototype)) return completionError();
       const properties = getProperties(record, branch);
       // Trusted model records still must honor their declared data-property
@@ -201,7 +201,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
     bindNormal(eligibleCompletion(call.receiver, context), (eligible, checked) => evaluateBranches(eligible as TESBoolean, checked, pending => {
       const socket = call.receiver as TESObject, state = socketState(socket);
       requirePristineDefaults(pending);
-      if (prototypeOf(socket) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
+      if (prototypeOf(socket, context) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
         return unsupported("completion requires the original socket property domain");
       }
       const endpoint = getProperties(state, pending);
@@ -254,7 +254,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
   const read = operation("net.socket.read", (call, context) => {
     const socket = call.receiver as TESObject, state = socketState(socket);
     return readDefaults(context, pristine => {
-      if (prototypeOf(socket) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
+      if (prototypeOf(socket, context) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
         return unsupported("read requires the original socket property domain");
       }
       const readable = readables.get(socket)!, transport = reads.get(socket)!;
@@ -342,7 +342,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
     if (context.value.heap && context.value.heap.has(getFunctionPrototype())) {
       return unsupported("altered or conditional Function.prototype defaults at socket end");
     }
-    if (prototypeOf(socket) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
+    if (prototypeOf(socket, context) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
       return unsupported("end requires the original socket property domain");
     }
     const writable = writables.get(socket)!, shutdownState = shutdowns.get(socket)!;
@@ -375,7 +375,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
     if (call.args.length !== 1) return unsupported("setTimeout requires exactly one duration argument");
     const state = socketState(call.receiver), socket = call.receiver as TESObject;
     requirePristineDefaults(context);
-    if (prototypeOf(socket) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
+    if (prototypeOf(socket, context) !== getObjectPrototype() || socket.propertyAccess || socket.unmodeledPrototype || socket.wellKnownSymbols) {
       return unsupported("setTimeout requires the original socket property domain");
     }
     return withValue(getProperties(state, context).phase, context, (phase, branch) => {
@@ -465,7 +465,7 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
         (value.unmodeledPropertyReads && value.unmodeledPropertyReads.length) || value.wellKnownSymbols ||
         Object.getOwnPropertySymbols(value.properties).length) return unsupported("options require closed enumerable data properties");
     requirePristineDefaults(branch);
-    return withValue(prototypeOf(value), branch, (prototype, afterPrototype) => {
+    return withValue(prototypeOf(value, branch), branch, (prototype, afterPrototype) => {
       if (!isESNull(prototype) && prototype !== getObjectPrototype()) return unsupported("options prototype requires ordinary or null prototype");
       return withKeyOrder(getPropertyKeys(value, afterPrototype), afterPrototype, (keys, afterKeys) => {
         const inspect = (index: number, current: TExecutionContext): BranchResult => {

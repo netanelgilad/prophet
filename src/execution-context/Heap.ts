@@ -18,6 +18,8 @@ export type DataAttributes = {
 };
 
 export type HeapEntry = {
+  // Internal [[Prototype]] override, never the constructor's own "prototype" key.
+  functionPrototype?: Any;
   attributes?: ReadonlyMap<string, DataAttributes>;
   properties: { [name: string]: Any };
   // A property created on only one path is not an own undefined property on
@@ -99,6 +101,15 @@ function writeEntry(
   return ExecutionContext({ ...context.value, heap });
 }
 
+// The caller has selected two ordinary interpreted functions and checked
+// the proposed link for cycles on this path. Keep both identities intact.
+export function writeFunctionPrototype(
+  target: WithProperties, parent: Any, context: TExecutionContext
+): TExecutionContext {
+  const prior = context.value.heap && context.value.heap.get(target);
+  return writeEntry(target, { ...prior, properties: getProperties(target, context), functionPrototype: parent }, context);
+}
+
 export function writeArrayElements(
   value: TArray<any>,
   elements: Any[],
@@ -145,6 +156,7 @@ export function removeProperty(
     return { kind: "keys", keys: order.keys.filter(key => key !== name) };
   };
   return writeEntry(value, {
+    ...prior && prior.functionPrototype && { functionPrototype: prior.functionPrototype },
     ...attributes && { attributes },
     properties: nextProperties,
     presence: nextPresence,
@@ -170,6 +182,7 @@ export function writeProperty(
     throw new UnsupportedAnalysisError("Direct write requires a writable data property");
   }
   return writeEntry(value, {
+    ...prior && prior.functionPrototype && { functionPrototype: prior.functionPrototype },
     ...attributes && { attributes },
     properties: { ...properties, [name]: assigned },
     presence: { ...(prior && prior.presence), [name]: ESBoolean(true) },

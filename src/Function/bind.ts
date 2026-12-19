@@ -1,4 +1,5 @@
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { withValue } from "../conversion/toString";
 import { invoke } from "../ASTResolvers";
 import { Any, ESNumber, isESString, FunctionBinding, WithProperties, ThrownValue, Undefined } from "../types";
 import { ESString } from "../string/String";
@@ -18,8 +19,13 @@ function bind(self: Any, args: Any[], context: TExecutionContext): BranchResult 
   if (!(self as FunctionBinding).function) {
     return [ThrownValue(createError("TypeError", ESString("Function.prototype.bind requires a callable receiver"))), context];
   }
+  return withValue(prototypeOf(self, context), context, (parent, branch) =>
+    bindSelected(self, parent, args, branch));
+}
+
+function bindSelected(self: Any, parent: Any, args: Any[], context: TExecutionContext): BranchResult {
   const model = self as WithProperties;
-  if (model.propertyAccess || model.unmodeledPrototype || prototypeOf(self) !== getFunctionPrototype()) {
+  if (model.propertyAccess || model.unmodeledPrototype || parent !== getFunctionPrototype()) {
     throw new UnsupportedAnalysisError("Function.prototype.bind custom metadata or prototype lookup is not yet supported");
   }
   const receiver = args.length ? args[0] : Undefined;

@@ -331,10 +331,14 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
         throw new UnsupportedAnalysisError(lookup.operation + " lookup has an unmodeled prototype");
       }
     }
-    const prototype = prototypeOf(object);
-    if (lookup) return withValue(prototype, branch, (parent, after) =>
+    const prototype = prototypeOf(object, branch);
+    // Mutating links near the tail can extend an already long chain. Reuse
+    // the bounded lookup walker from the first mutable link onward.
+    const entry = branch.value.heap && branch.value.heap.get(object);
+    const walk = lookup || (entry && entry.functionPrototype && { operation: "Function prototype" });
+    if (walk) return withValue(prototype, branch, (parent, after) =>
       isESNull(parent) ? tuple(Undefined, after) : readMember(parent, name, after,
-        { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) }, true));
+        { operation: walk.operation, seen: (walk.seen || []).concat([object]) }, true));
     return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch, undefined, true);
   });
 }

@@ -59,7 +59,7 @@ export function atIndex(receiver: Any, index: number, search: IndexedVisitor, co
         if (object.unknownProperties || object.unmodeledPrototype || isArray(value) && !object.modeledPrototype) {
           return arrayBoundary(search.method + " unresolved inherited index");
         }
-        return atIndex(prototypeOf(value), index, search, absent, seen.concat([value]));
+        return atIndex(prototypeOf(value, absent), index, search, absent, seen.concat([value]));
       });
   });
 }

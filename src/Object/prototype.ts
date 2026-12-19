@@ -30,7 +30,7 @@ function withModeledStringTag(
     if (unknown) throw new UnsupportedAnalysisError(`Unmodeled host Symbol.toStringTag read: ${unknown}`);
     if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic prototype graphs are not yet supported");
     if ((object as WithProperties).unmodeledPrototype) throw new UnsupportedAnalysisError("Object.prototype.toString unmodeled symbol tag lookup prototype");
-    return withValue(prototypeOf(object), branch, (prototype, after) => {
+    return withValue(prototypeOf(object, branch), branch, (prototype, after) => {
       if (!isESNull(prototype) && !isObjectValue(prototype)) throw new UnsupportedAnalysisError("Object.prototype.toString invalid symbol tag lookup prototype");
       return isESNull(prototype) ? continuation(after) :
         withModeledStringTag(prototype, after, continuation, seen.concat([object]));
@@ -88,7 +88,9 @@ export function getObjectPrototype(): TESObject {
   return objectPrototype;
 }
 
-export function prototypeOf(value: Any): Any {
+export function prototypeOf(value: Any, context: TExecutionContext): Any {
+  const entry = context.value.heap && context.value.heap.get(value);
+  if (entry && entry.functionPrototype) return entry.functionPrototype;
   const explicit = (value as WithProperties).prototype;
   if (explicit) return explicit;
   const type = (value as Type<string>).type;
@@ -110,7 +112,7 @@ export function withInternalPrototype(
     if ((object as Type<string>).type === "array" && !model.modeledPrototype) {
       throw new Error("Array prototype relationships are not yet supported");
     }
-    return withValue(prototypeOf(object), branch, (prototype, after) => {
+    return withValue(prototypeOf(object, branch), branch, (prototype, after) => {
       if (!isESNull(prototype) && !isObjectValue(prototype)) throw new Error("Invalid internal prototype model");
       return next(prototype, after);
     });
@@ -139,7 +141,8 @@ export function withDataWrite(
     }
     const attributes = dataAttributes(holder, current);
     const descriptor = attributes && attributes.get(name);
-    const prototype = holder.prototype;
+    const entry = current.value.heap && current.value.heap.get(holder);
+    const prototype = (entry && entry.functionPrototype) || holder.prototype;
     if (!descriptor && (!prototype || isESNull(prototype))) return write(current);
     return evaluateBranches(ownPropertyPresence(holder, name, current), current,
       own => !descriptor ? write(own) : evaluateBranches(descriptor.writable, own, allowed => {
@@ -166,6 +169,7 @@ export function withoutPrototypeSetter(
   seen: Any[] = []
 ): BranchResult {
   return withValue(value, context, (object, branch) => {
+    if (seen.length >= 256) throw new ExecutionBudgetError("__proto__ lookup exceeds 256 prototype objects");
     if (object === getObjectPrototype()) throw new Error("Inherited __proto__ setter is not yet supported");
     if (seen.includes(object)) throw new Error("Cyclic prototype writes are not yet supported");
     return evaluateBranches(ownPropertyPresence(object as WithProperties, "__proto__", branch), branch,
@@ -176,15 +180,16 @@ export function withoutPrototypeSetter(
 
 // HasProperty does not read values or invoke conversion methods. Keep own
 // presence distinct from inherited presence, including after a heap join.
-export function hasProperty(value: Any, name: string, context: TExecutionContext): TESBoolean {
+export function hasProperty(value: Any, name: string, context: TExecutionContext, depth = 0): TESBoolean {
+  if (depth >= 256) throw new ExecutionBudgetError("Property presence exceeds 256 prototype objects");
   const choice = choiceOf(value);
   if (choice) {
     const knownChoice = resolveBoolean(choice.condition, context.value.knowledge);
     if (knownChoice !== undefined) return hasProperty(knownChoice ? choice.consequent : choice.alternate,
-      name, assumeInContext(context, choice.condition, knownChoice));
+      name, assumeInContext(context, choice.condition, knownChoice), depth);
     return selectValue(choice.condition,
-      hasProperty(choice.consequent, name, assumeInContext(context, choice.condition, true)),
-      hasProperty(choice.alternate, name, assumeInContext(context, choice.condition, false)),
+      hasProperty(choice.consequent, name, assumeInContext(context, choice.condition, true), depth),
+      hasProperty(choice.alternate, name, assumeInContext(context, choice.condition, false), depth),
       context.value.knowledge) as TESBoolean;
   }
   const object = value as WithProperties;
@@ -197,8 +202,8 @@ export function hasProperty(value: Any, name: string, context: TExecutionContext
   if (object.unknownProperties && !hasOrdinaryName(object, name) && !(object.modeledInheritedProperties || []).includes(name)) {
     throw unsupportedPropertyError(object, `Unmodeled host property presence '${name}'`);
   }
-  const prototype = prototypeOf(value);
+  const prototype = prototypeOf(value, context);
   const inherited = isESNull(prototype) ? ESBoolean(false) :
-    hasProperty(prototype, name, assumeInContext(context, own, false));
+    hasProperty(prototype, name, assumeInContext(context, own, false), depth + 1);
   return known === false ? inherited : selectValue(own, ESBoolean(true), inherited, context.value.knowledge) as TESBoolean;
 }

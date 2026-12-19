@@ -22,7 +22,7 @@ export function readSymbolProtocol(value: Any, key: { name: string }, context: T
         (object as {type:string}).type === "array" && !model.modeledPrototype) {
       throw new UnsupportedAnalysisError(operation + " has an unmodeled prototype");
     }
-    return withValue(prototypeOf(object), branch, (prototype, after) => isESNull(prototype)
+    return withValue(prototypeOf(object, branch), branch, (prototype, after) => isESNull(prototype)
       ? [Undefined, after] : readSymbolProtocol(prototype, key, after, operation, seen.concat([object])));
   });
 }

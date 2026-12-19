@@ -62,17 +62,17 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
       "TypeError", ESString("String.prototype.replace called on null or undefined"))), branch];
     const preflightSearch = (search: Any, ready: TExecutionContext, proceed: (context: TExecutionContext) => BranchResult): BranchResult => {
       if (isESNull(search) || isUndefined(search)) return proceed(ready);
-      let holder = search;
-      const seen = new Set<Any>();
-      while (!isESNull(holder)) {
-        if (seen.has(holder)) throw new UnsupportedAnalysisError("Cyclic String.replace symbol lookup is not yet supported");
-        seen.add(holder);
+      const visit = (holder: Any, current: TExecutionContext, seen: Any[]): BranchResult => {
+        if (isESNull(holder)) return proceed(current);
+        if (seen.length >= 256) throw new ExecutionBudgetError("String.replace symbol lookup exceeds 256 prototype objects");
+        if (seen.includes(holder)) throw new UnsupportedAnalysisError("Cyclic String.replace symbol lookup is not yet supported");
         const model = holder as WithProperties;
         if (model.wellKnownSymbols && model.wellKnownSymbols.has(replaceSymbol)) throw new UnsupportedAnalysisError("String.replace custom Symbol.replace dispatch is not yet supported");
         if (model.propertyAccess || (model.unknownProperties && !isRegExp(search))) throw new UnsupportedAnalysisError("String.replace unknown Symbol.replace dispatch is not yet supported");
-        holder = prototypeOf(holder);
-      }
-      return proceed(ready);
+        return withValue(prototypeOf(holder, current), current, (parent, after) =>
+          visit(parent, after, seen.concat([holder])));
+      };
+      return visit(search, ready, []);
     };
     const kind = (receiver as {type: string}).type;
     if (kind === "array" || kind === "function") {

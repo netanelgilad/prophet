@@ -9,6 +9,7 @@ import { getArrayElements, getProperties, getPropertyKeys, ownPropertyPresence, 
 import { mergePropertyKeys } from "./PropertyKeys";
 import { captureExecutionBoundary } from "./analysis-failure";
 import { hasExecutionBoundary, isForkedCompletion } from "./Completion";
+import { prototypeOf } from "../Object/prototype";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { mergeEffectTraces } from "../effects/trace";
 
@@ -69,6 +70,12 @@ export function mergeContexts(
         getProperties(object, alternate)
       )
     };
+    const yesEntry = consequent.value.heap && consequent.value.heap.get(value);
+    const noEntry = alternate.value.heap && alternate.value.heap.get(value);
+    if ((yesEntry && yesEntry.functionPrototype) || (noEntry && noEntry.functionPrototype)) {
+      // A branch without an override still inherits Function.prototype.
+      entry.functionPrototype = select(prototypeOf(object, consequent), prototypeOf(object, alternate));
+    }
     const presence: { [name: string]: TESBoolean } = Object.create(null);
     Object.keys(entry.properties).forEach(name => {
       presence[name] = select(ownPropertyPresence(object, name, consequent),

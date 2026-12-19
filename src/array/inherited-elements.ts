@@ -19,7 +19,7 @@ export function assertNoInheritedArrayElements(
       receiver.propertyAccess && receiver !== getArrayPrototype()) {
     arrayBoundary('sparse legacy methods require ordinary modeled prototype lookup');
   }
-  let prototype = prototypeOf(receiver);
+  let prototype = prototypeOf(receiver, context);
   const seen = new Set<Any>();
   while (!isESNull(prototype)) {
     if (seen.has(prototype) || prototype !== getArrayPrototype() && prototype !== getObjectPrototype()) {
@@ -34,6 +34,6 @@ export function assertNoInheritedArrayElements(
         arrayBoundary('inherited indexed elements in sparse reverse/join/slice');
       }
     }
-    prototype = prototypeOf(prototype);
+    prototype = prototypeOf(prototype, context);
   }
 }

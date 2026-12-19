@@ -73,7 +73,7 @@ export function initializeBindingPattern(pattern: ESTree.Pattern, value: Any,
       // iterables take the real protocol and stay an explicit gap, as do
       // accessor-driven index reads.
       if (isArray(source)) {
-        assertOrdinaryArrayIterator(source);
+        assertOrdinaryArrayIterator(source, branch);
         if (pattern.elements.length > 64) throw new ExecutionBudgetError("Array binding exceeds 64 elements");
         const initializeElement = (index: number, current: TExecutionContext, done = false): BranchResult => {
           if (index >= pattern.elements.length) return [Undefined, current];
@@ -122,7 +122,7 @@ export function initializeBindingPattern(pattern: ESTree.Pattern, value: Any,
             (marked.unmodeledPropertyReads && marked.unmodeledPropertyReads.length) ||
             marked.propertyAccess || marked.unmodeledPrototype ||
             (marked.ownPropertyModel !== undefined && marked.ownPropertyModel !== "enumerable-data") ||
-            prototypeOf(source) !== getObjectPrototype()) {
+            prototypeOf(source, branch) !== getObjectPrototype()) {
           throw new Error("Array binding pattern host-object sources that may carry an iterator are not yet supported");
         }
       }
