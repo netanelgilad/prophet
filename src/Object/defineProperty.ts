@@ -6,7 +6,9 @@ import { bindNormal } from "../evaluate";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
+import { functionDefinition } from "../Function/definition";
+import { ESBoolean } from "../boolean/ESBoolean";
+import { isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
 import { ESString } from "../string/String";
@@ -27,35 +29,50 @@ function isPrimitive(value: Any) {
 // ToPropertyDescriptor examines inherited fields too. Keep the specified
 // HasProperty/Get order and don't treat an explicit undefined accessor as absent.
 const fields = ["enumerable", "configurable", "value", "writable", "get", "set"];
-function descriptor(target: WithProperties, name: string, source: Any, context: TExecutionContext): BranchResult {
+function descriptor(target: WithProperties, name: string, source: Any, context: TExecutionContext, callable: boolean): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
-  const collect = (index: number, values: Any[], current: TExecutionContext): BranchResult => {
+  const collect = (index: number, values: Any[], current: TExecutionContext, data = false, accessor = false): BranchResult => {
     if (index === fields.length) {
+      if (accessor && data) return typeError(current);
+      if (callable && !accessor) return unsupported("function data descriptors");
+      if (accessor && !isUndefined(values[5])) return unsupported("setter descriptors");
+      // Store the getter itself in an internal slot. Absence of a setter
+      // uses the same assignment rules as a read-only data property.
+      const stored = accessor ? { type: "function-getter", get: values[4] } : values[2];
       return evaluateBranches(ownPropertyPresence(target, name, current), current,
         () => unsupported("redefinition of an existing property"),
-        ready => [target, defineDataProperty(target, name, values[2], {
+        ready => [target, defineDataProperty(target, name, stored, {
           enumerable: coerceToBoolean(values[0], ready.value.knowledge),
           configurable: coerceToBoolean(values[1], ready.value.knowledge),
-          writable: coerceToBoolean(values[3], ready.value.knowledge)
+          writable: accessor ? ESBoolean(false) : coerceToBoolean(values[3], ready.value.knowledge)
         }, ready)]);
     }
     const key = fields[index];
     return bindNormal(inOperator(ESString(key), source, current), (exists, after) =>
       evaluateBranches(coerceToBoolean(exists, after.value.knowledge), after, present => {
-        if (key === "get" || key === "set") return unsupported("accessor descriptors");
+        if (!callable && (key === "get" || key === "set")) return unsupported("accessor descriptors");
         return bindNormal(readMember(source, key, present, {operation:"Object.defineProperty"}),
           (value, next) => {
-            if (key === "value") return collect(index + 1, values.concat(value), next);
+            if (key === "get" || key === "set") {
+              return withValue(value, next, (item, branch) => {
+                if (!isUndefined(item) && !functionDefinition(item)) {
+                  if (isPrimitive(item) || isESObject(item)) return typeError(branch);
+                  return unsupported("unclassified or exotic accessor");
+                }
+                return collect(index + 1, values.concat(item), branch, data, true);
+              });
+            }
+            if (key === "value") return collect(index + 1, values.concat(value), next, true, accessor);
             // ToBoolean belongs to this field's read. Do not inspect later
             // descriptor fields on a branch whose conversion cannot complete.
             return withValue(value, next, (item, branch) => {
               if (!isPrimitive(item) && !isObjectValue(item)) return unsupported("unclassified " + key);
               const flag = coerceToBoolean(item, branch.value.knowledge);
-              return collect(index + 1, values.concat(flag), branch);
+              return collect(index + 1, values.concat(flag), branch, data || key === "writable", accessor);
             });
           });
-      }, absent => collect(index + 1, values.concat(Undefined), absent)));
+      }, absent => collect(index + 1, values.concat(Undefined), absent, data, accessor)));
   };
   return collect(0, [], context);
 }
@@ -68,12 +85,17 @@ export function defineProperty(args: Any[], context: TExecutionContext): BranchR
     return bindNormal(propertyKey(args[1] || Undefined, branch, "Object.defineProperty"), (key, converted) =>
       withValue(key, converted, (name, after) => {
         if (!isESString(name) || typeof name.value !== "string") return unsupported("open property key");
-        if (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
+        const callable = !!functionDefinition(target) && !(target as {nonConstructible?:boolean}).nonConstructible;
+        if (callable && (isArrayIndex(name.value) ||
+            ["name","length","prototype","caller","arguments"].includes(name.value))) {
+          return unsupported("reserved or indexed function key");
+        }
+        if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
             target.propertyAccess || target.unmodeledOwnPropertyInspection || target.unmodeledPrototype ||
             target.unmodeledPropertyReads || target.unmodeledPropertyWrites || target.hostSlots ||
-            target.wellKnownSymbols) return unsupported("requires an ordinary data target");
+            target.wellKnownSymbols)) return unsupported("requires an ordinary data target");
         const field = name.value;
-        return withValue(args[2] || Undefined, after, (source, ready) => descriptor(target, field, source, ready));
+        return withValue(args[2] || Undefined, after, (source, ready) => descriptor(target as WithProperties, field, source, ready, callable));
       }));
   });
 }

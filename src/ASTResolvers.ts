@@ -5,6 +5,7 @@ import { hasOrdinaryName } from "./Object/ordinary-names";
 import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisError } from "./execution-context/analysis-failure";
 
 import { ESString, TESString } from "./string/String";
+import { functionDefinition } from "./Function/definition";
 import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import {
   WithProperties, isFunction, Any, Undefined, FunctionBinding, isThrownValue,
@@ -38,7 +39,7 @@ import { ordinarySpreadElements } from "./array/spread";
 import { choiceOf } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { maxArrayVectorLength, getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
-  writeProperty, isArrayIndex } from "./execution-context/Heap";
+  dataAttributes, writeProperty, isArrayIndex } from "./execution-context/Heap";
 import { getSymbolicArrayShape, readSymbolicIndex,
   assertSymbolicIndexedLookup, symbolicIndexPresence, assignSymbolicArray } from "./array/symbolic";
 import { summarizeCall } from "./Function/summaries";
@@ -226,11 +227,11 @@ export type ClassifiedMemberLookup = { operation: string; seen?: ReadonlyArray<A
 // Opt-in actual-lookup guards for protocols that must retain stopped siblings.
 // Existing callers keep their established property and prototype admission.
 export function readMember(object: Any, name: string, context: TExecutionContext,
-  lookup?: ClassifiedMemberLookup, inherited = false): BranchResult {
+  lookup?: ClassifiedMemberLookup, inherited = false, receiver?: Any): BranchResult {
   const choice = choiceOf(object);
   if (choice) return evaluateBranches(choice.condition, context,
-    branch => readMember(choice.consequent, name, branch, lookup, inherited),
-    branch => readMember(choice.alternate, name, branch, lookup, inherited));
+    branch => readMember(choice.consequent, name, branch, lookup, inherited, receiver),
+    branch => readMember(choice.alternate, name, branch, lookup, inherited, receiver));
   if (lookup) {
     const seen = lookup.seen || [];
     if (seen.length >= 256) throw new ExecutionBudgetError(lookup.operation + " lookup exceeds 256 prototype objects");
@@ -240,7 +241,7 @@ export function readMember(object: Any, name: string, context: TExecutionContext
     }
   }
   return withPropertyObservation(object, "get", name, context,
-    current => readSelectedMember(object, name, current, lookup, inherited));
+    current => readSelectedMember(object, name, current, lookup, inherited, receiver || object));
 }
 
 // StringGetOwnProperty exposes individual UTF-16 code units. A miss
@@ -267,8 +268,9 @@ function stringUnit(text: TESString, index: number): TESString | undefined {
   return undefined;
 }
 
+let activeGetters = 0;
 function readSelectedMember(object: Any, name: string, context: TExecutionContext,
-  lookup?: ClassifiedMemberLookup, inherited = false): BranchResult {
+  lookup?: ClassifiedMemberLookup, inherited = false, receiver?: Any): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
   if (isESString(object) && isArrayIndex(name)) {
     const unit = stringUnit(object, Number(name));
@@ -294,6 +296,20 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
   if (!lookup) assertModeledProperty(object, name, properties);
   return evaluateBranches(ownPropertyPresence(object as WithProperties, name, context), context, branch => {
     const property = properties[name];
+    if (functionDefinition(object)) {
+      const attributes = dataAttributes(object as WithProperties, branch);
+      if (attributes && attributes.has(name)) {
+        return withValue(property, branch, (value, ready) => {
+          const slot = value as { type: string; get: Any };
+          if (slot.type !== "function-getter") return [value, ready];
+          if (isUndefined(slot.get)) return [Undefined, ready];
+          if (activeGetters >= 16) throw new ExecutionBudgetError("Getter nesting exceeds 16 calls");
+          activeGetters++;
+          try { return invoke(slot.get, [], ready, receiver); }
+          finally { activeGetters--; }
+        });
+      }
+    }
     if (name === "stack" && (isStackAccessor(property) || choiceOf(property))) {
       return withValue(property, branch, (slot, ready) => {
         if (!isStackAccessor(slot)) return [slot, ready];
@@ -338,8 +354,8 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
     const walk = lookup || (entry && entry.functionPrototype && { operation: "Function prototype" });
     if (walk) return withValue(prototype, branch, (parent, after) =>
       isESNull(parent) ? tuple(Undefined, after) : readMember(parent, name, after,
-        { operation: walk.operation, seen: (walk.seen || []).concat([object]) }, true));
-    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch, undefined, true);
+        { operation: walk.operation, seen: (walk.seen || []).concat([object]) }, true, receiver));
+    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch, undefined, true, receiver);
   });
 }
 
