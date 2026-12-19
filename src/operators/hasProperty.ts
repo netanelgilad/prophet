@@ -50,7 +50,7 @@ export function propertyKey(value: Any, context: TExecutionContext, operation = 
 
 // Legacy prototypes omit some standard members. Their absence from a VM
 // property table cannot prove absence from the JavaScript prototype.
-const deferredObjectNames = ["isPrototypeOf", "propertyIsEnumerable", "toLocaleString",
+const deferredObjectNames = ["isPrototypeOf", "toLocaleString",
   "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"];
 const deferredFunctionNames = ["name", "length", "arguments", "caller", "apply"];
 

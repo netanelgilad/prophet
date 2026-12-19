@@ -1,3 +1,4 @@
+import { createPropertyIsEnumerable } from "../Object/propertyIsEnumerable";
 import { createSymbolConstructor } from "../Object/symbol-probes";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
@@ -21,7 +22,7 @@ import { createUint8ArrayConstructor } from "../array/uint8-array";
 import { getRegExpConstructor } from "../regexp/constructor";
 
 ObjectConstructor.properties.prototype = getObjectPrototype();
-Object.assign(ObjectConstructor.properties.prototype.properties, { constructor: ObjectConstructor });
+Object.assign(ObjectConstructor.properties.prototype.properties, { constructor: ObjectConstructor, propertyIsEnumerable: createPropertyIsEnumerable() });
 Object.assign(FunctionConstructor.properties, { prototype: getFunctionPrototype() });
 Object.assign(FunctionConstructor.properties.prototype.properties, { constructor: FunctionConstructor });
 Object.assign(ObjectConstructor, { unmodeledPropertyWrites: ["prototype"] });
