@@ -1030,6 +1030,11 @@ const activeCorpus = [
   "built-ins/Array/length/S15.4.4_A1.3_T1.js",
   "built-ins/Array/length/S15.4.5.1_A1.2_T1.js",
   "built-ins/Array/property-cast-number.js",
+  // P120 sparse jumps.
+  "built-ins/Array/S15.4.5.2_A1_T1.js",
+  "built-ins/Array/S15.4_A1.1_T10.js",
+  "built-ins/Array/length/15.4.5.1-3.d-3.js",
+  "built-ins/Array/length/S15.4.5.2_A3_T4.js",
   // P069 complete Array.isArray cases.
   "built-ins/Array/isArray/15.4.3.2-0-1.js",
   "built-ins/Array/isArray/15.4.3.2-0-2.js",

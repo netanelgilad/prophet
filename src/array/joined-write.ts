@@ -15,7 +15,7 @@ import { arrayBoundary, getArrayPrototype, hasDefaultArrayPrototypeIndexedLookup
 export function assignJoinedArray(
   array: ArrayValue, name: string, assigned: Any, context: TExecutionContext
 ): BranchResult {
-  if (array.shape.kind !== 'elements' || !context.value.heap || !context.value.heap.has(array) ||
+  if (array.shape.kind !== 'elements' ||
       array === getArrayPrototype() || array.propertyAccess || array.unknownProperties ||
       array.unmodeledPrototype || array.unmodeledOwnPropertyInspection ||
       array.unmodeledPropertyReads && array.unmodeledPropertyReads.length ||

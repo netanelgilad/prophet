@@ -573,7 +573,16 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     const array = unsafeCast<TArray<Any>>(object);
     const current = getArrayElements(array, context);
     if (!current) return assignJoinedArray(array as ArrayValue, name, assigned, context);
-    const elements = current!.slice();
+    // Do not materialize a vector for a sparse jump. A length near 2^32
+    // contains only as many own keys as the program actually stored.
+    const requested = name !== "length" ? Number(name) + 1 :
+      isESNumber(assigned) && typeof assigned.value === "number" ? assigned.value : 0;
+    const maxVectorLength = 65536;
+    const sparseGrowth = requested > 4096 && requested > current.length + 1024;
+    if (current.length > maxVectorLength || requested > maxVectorLength || sparseGrowth) {
+      return assignJoinedArray(array as ArrayValue, name, assigned, context);
+    }
+    const elements = current.slice();
     if (name === "length") {
       assert(isESNumber(assigned) && typeof assigned.value === "number" &&
         Number.isInteger(assigned.value) && assigned.value >= 0 && assigned.value < 0x100000000,

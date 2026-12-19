@@ -211,7 +211,7 @@ export function writeJoinedArrayProperty(
   value: TArray<any> & WithProperties, name: string, assigned: Any, length: Any,
   context: TExecutionContext
 ): TExecutionContext {
-  const prior = context.value.heap!.get(value)!;
+  const prior: HeapEntry = context.value.heap && context.value.heap.get(value) || { properties: value.properties };
   const limit = 4096;
   let work = 0;
   const count = (): void => {
