@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P164 Snapshots of ordinary and symbolic array lengths
+
+[Task](P164-array-length/task.md), [review](P164-array-length/review.md)
+and [validation](P164-array-length/evidence.json). Codex exec_review implemented array length descriptors. Root added current storage checks and opaque receiver guards after independent review.
+Codex lookahead_review independently reviewed the change.
+
 ## P163 Four lazy body-parser exports and conditional effects
 
 [Task](P163-parser-exports/task.md), [review](P163-parser-exports/review.md)

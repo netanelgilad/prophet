@@ -1,8 +1,8 @@
-# Next work after P163
+# Next work after P164
 
 ## Current checkpoint
 
-Read the own length descriptor on ordinary arrays, then verify the strict arguments probe and the next unchanged dependency paths.
+Model the throwing callee accessor used to discover the intrinsic TypeError function.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,35 @@
+{
+  "task": "P164",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes requested",
+  "verified": "94906c89226b9d6b56c1f9970e23e3a040edf1de",
+  "base": "5f7d070c2e79b42dec6f8fb73fb774f6c5985265",
+  "replayBase": "96ecb82c45303a1d11df48b89a07f48c820958c6",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "58d7ad75a6f092b5eb21a79ba59c1659545027fa7583f89f99ae8cce977868a0",
+    "test/array-length-descriptor.spec.ts": "38163b81950d8663716b6e04c6c29cf85cc2fbc04363767f928fe562c5d5411a"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "58d7ad75a6f092b5eb21a79ba59c1659545027fa7583f89f99ae8cce977868a0",
+    "test/array-length-descriptor.spec.ts": "38163b81950d8663716b6e04c6c29cf85cc2fbc04363767f928fe562c5d5411a"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "P164 applied in frozen archive over 96ecb82. Typecheck and 240 focused tests green. Five separate native/VM comparisons passed including maximum array index, snapshot alias and abrupt conversion.",
+    "Supplied locked survey with no new passing files. 83 green whole files activated of 323."
+  ],
+  "limitations": [
+    "P163 Express gopd checkpoint needs migration when P164 integrates. No full suite or push."
+  ],
+  "artifacts": [
+    "review-depth.spec.ts",
+    "review-probes.log",
+    "review-round1-focused.log",
+    "review-round1-types.exit"
+  ],
+  "blockers": [
+    "Opaque ESArray claims writable descriptor, missing typed stop on affected branch.",
+    "Malformed embedding with valid initial storage but current heap length negative, fractional, NaN, unconstrained or inconsistent with current vector also claims a writable descriptor. These invalid snapshots are embedding controls, not claimed guest-reachable behavior."
+  ]
+}

@@ -637,3 +637,5 @@ records nine variants that differ from pinned Node.
 [P161 survey](../../docs/agent-tasks/P161-number-isnan/candidates.json) — 2 of 6 complete files pass. The active corpus grows by 2 files and 4 variants.
 
 [P162 survey](../../docs/agent-tasks/P162-foreach-visits/candidates.json) — 44 of 184 complete files pass. The active corpus grows by 37 files and 71 variants.
+
+[P164 survey](../../docs/agent-tasks/P164-array-length/candidates.json) — 83 of 323 complete files pass. The active corpus grows by 0 files and 0 variants.

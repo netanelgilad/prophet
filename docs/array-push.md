@@ -333,3 +333,7 @@ The public slice operation accepts ordinary array-like receivers, arguments obje
 ## Large forEach inputs and bounded callback continuations
 
 forEach accepts at most 4,096 captured indices per path. A larger length stops before callbacks run. After a callback forks, each normal leaf that still has indices to visit consumes one of 64 shared continuations for that traversal. On exhaustion the VM reports a budget outcome at the current checkpoint. It preserves earlier effects, reached throws and already completed alternatives.
+
+## Snapshots of ordinary and symbolic array lengths
+
+Object.getOwnPropertyDescriptor on a modeled array length returns a fresh snapshot with writable true and enumerable and configurable false. Joined lengths retain their conditions. Opaque targets, incoherent vectors and unbounded ordinary lengths cannot establish descriptor flags.

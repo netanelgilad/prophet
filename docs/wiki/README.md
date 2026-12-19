@@ -262,3 +262,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P162 Large forEach inputs and bounded callback continuations](../agent-tasks/P162-foreach-visits/task.md) — Raising a per-array iteration limit requires separately bounding the number of symbolic continuations.
 
 - [P163 Four lazy body-parser exports and conditional effects](../agent-tasks/P163-parser-exports/task.md) — A successful load can still yield distinct function values and effects for each symbolic choice.
+
+- [P164 Snapshots of ordinary and symbolic array lengths](../agent-tasks/P164-array-length/task.md) — Validity of the initial array cannot establish validity of the current heap vector.

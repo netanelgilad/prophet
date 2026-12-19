@@ -3377,3 +3377,9 @@ No stable gap closes.
 LIB-001, OBJ-001, SYM-004 and REPORT-001 retain actual middleware invocation, request-body delivery, unresolved array descriptors and full Express initialization. A verified export is not a verified callback execution.
 TEST-001 retains [46 historical skips](agent-tasks/P163-parser-exports/test262-inventory.json).
 No stable gap closes.
+
+## P164 reconciliation — Snapshots of ordinary and symbolic array lengths
+
+ARRAY-001, OBJ-001 and TEST-001 retain index and custom descriptors, unknown shapes and incomplete receivers. Current-length validation permits at most 256 expanded choice nodes. See the [survey](agent-tasks/P164-array-length/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P164-array-length/test262-inventory.json).
+No stable gap closes.

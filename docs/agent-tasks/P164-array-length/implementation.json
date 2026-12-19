@@ -1,0 +1,56 @@
+{
+  "task": "P164",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "5f7d070c2e79b42dec6f8fb73fb774f6c5985265",
+  "head": "94906c89226b9d6b56c1f9970e23e3a040edf1de",
+  "verified": "94906c89226b9d6b56c1f9970e23e3a040edf1de",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "58d7ad75a6f092b5eb21a79ba59c1659545027fa7583f89f99ae8cce977868a0",
+    "test/array-length-descriptor.spec.ts": "38163b81950d8663716b6e04c6c29cf85cc2fbc04363767f928fe562c5d5411a"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "58d7ad75a6f092b5eb21a79ba59c1659545027fa7583f89f99ae8cce977868a0",
+    "test/array-length-descriptor.spec.ts": "38163b81950d8663716b6e04c6c29cf85cc2fbc04363767f928fe562c5d5411a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "15 local reds before implementation and separate invalid storage regression before guard. Final 18 new tests including joined heap correlation, symbolic arrays, snapshots, sparse writes, guarded unresolved targets, key conversion and native differential.",
+    "426 passed across 21 array, descriptor and propertyIsEnumerable suites. Typecheck exit 0. Git diff --cached --check passed.",
+    "Unchanged gopd 1.2.0 entry and gOPD.js probe with matching pinned Node result. Installed files verified against Yarn lock and archive.",
+    "All 323 files from locked Test262 built-ins/Object/getOwnPropertyDescriptor and built-ins/Object/prototype/propertyIsEnumerable surveyed pre/post, 640 runner modes plus three metadata-blocked files, 83 green files both times, no inactive green or lost passes. All 166 selected modes passed. 646 native modes passed."
+  ],
+  "limitations": [
+    "No general array index, Array.prototype, custom own name, segmented or unknown shape descriptor support. No descriptor redefinition support added.",
+    "Focused suites only. Express integration and full gates owned by root."
+  ],
+  "survey": {
+    "head": "94906c89226b9d6b56c1f9970e23e3a040edf1de",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 323,
+    "modes": 640,
+    "green": 83,
+    "metadataBlocked": 3,
+    "active": 83,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 323,
+    "modes": 646,
+    "failed": []
+  },
+  "package": {
+    "sha512": "cc6d8e655e360955bdccaca51a12a474268f95bb793fc3e1f2bdadb075f28bfd1fd988dab872daf77a61d78cbaf13744bc8727a17cfb1d150d76047d805375f3",
+    "files": {
+      "node_modules/gopd/package.json": "33ace32dc861f6da9d1fd9d0a44c66e8c6ff3b13358d070683c1c2978ff5f19f",
+      "node_modules/gopd/gOPD.js": "48a04dcb3fb5cccb6c8541a3a8227b8d9f881ea3ffef3177ac4bb0338556b839",
+      "node_modules/gopd/index.js": "8f8092ee3aaa2932a71e9f264a9b273dc33f7c52f4cdb0815956fccf80230d8c"
+    }
+  }
+}
