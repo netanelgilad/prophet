@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P183 URI encoding and conversion
+
+[Task](P183-uri-encoding/task.md), [review](P183-uri-encoding/review.md)
+and [validation](P183-uri-encoding/evidence.json). Codex lookahead_review implemented the URI encoders.
+Codex uppercase_review independently reviewed the change.
+
 ## P182 Bounded timestamp construction
 
 [Task](P182-numeric-date/task.md), [review](P182-numeric-date/review.md)

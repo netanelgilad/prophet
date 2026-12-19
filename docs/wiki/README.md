@@ -300,3 +300,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P181 Guarded built-in constructors](../agent-tasks/P181-guarded-constructors/task.md) — A known prototype and a verified failure without new can coexist with unresolved allocation.
 
 - [P182 Bounded timestamp construction](../agent-tasks/P182-numeric-date/task.md) — TimeClip on known milliseconds needs no local timezone. Local date construction requires additional environment facts.
+
+- [P183 URI encoding and conversion](../agent-tasks/P183-uri-encoding/task.md) — An isolated surrogate raises URIError before subsequent code can observe a result.

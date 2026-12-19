@@ -1,0 +1,32 @@
+{
+  "task": "P183",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "aab21c780864cea87c8fcf75ae35dd4b9938f243",
+  "head": "f7c22668b9105b531e14c2e1eceb4082f1ab5794",
+  "verified": "f7c22668b9105b531e14c2e1eceb4082f1ab5794",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "9f0606a45b0dbbc3344d5b736f81d57ece82f5b2c2a4b2c432fe2b9058022132",
+    "src/string/encode-uri.ts": "0218b23bf848edfa8181de0581407db8664f0701ce8d45e11e6427f263600ee8",
+    "test/encode-uri.spec.ts": "faecc25b7dd3e0db62961c094ae25d86a1b6ae152825be937ec6580c9438ca1d",
+    "test/test262.spec.ts": "27901de2bdf5d3a36581cbe30206cb236e6f6e9c1694264c99563bdc8b8e14f3"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "9f0606a45b0dbbc3344d5b736f81d57ece82f5b2c2a4b2c432fe2b9058022132",
+    "src/string/encode-uri.ts": "0218b23bf848edfa8181de0581407db8664f0701ce8d45e11e6427f263600ee8",
+    "test/encode-uri.spec.ts": "faecc25b7dd3e0db62961c094ae25d86a1b6ae152825be937ec6580c9438ca1d",
+    "test/test262.spec.ts": "27901de2bdf5d3a36581cbe30206cb236e6f6e9c1694264c99563bdc8b8e14f3"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Fresh git archive, git diff --check, tsc --noEmit, 201 passing checks including P182 Date controls in 9 focused suites and 52/52 activated Test262 modes.",
+    "Pinned Node comparison for every Unicode scalar in batches, 2048 isolated surrogate errors per encoder, guarded opaque/direct/inherited conversions and effects. Unsupported inputs retain sibling paths and recursion stops explicitly.",
+    "Locked 58-file Test262 archive and harness verified, 108 attempted modes with 4 metadata-blocked files. Final survey matched exactly. 26 whole files green and active. Independent pinned native replay matched 116/116.",
+    "Unmodified get-intrinsic archive and dependency sources verified. Native probe true. VM reaches isFinite availability at get-intrinsic/index.js."
+  ],
+  "limitations": [
+    "Bounded concrete UTF-16 text, guarded ordinary coercion only. Opaque, broad strings, arrays and functions remain explicit boundaries. No complete package claim."
+  ],
+  "findings": []
+}

@@ -310,3 +310,7 @@ DataView and two other built-ins share a guarded constructor factory with ArrayB
 ## Bounded timestamp construction
 
 The Date constructor can consume one known number in range, including a finite choice, and share getTime and toUTCString with file timestamps. The model reads no wall clock.
+
+## URI encoding and conversion
+
+Both URI encoding functions use guest conversion and keep failure paths separate. Unresolved conversion hooks remain boundaries.

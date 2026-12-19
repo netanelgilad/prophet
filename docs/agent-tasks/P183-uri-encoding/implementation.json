@@ -1,0 +1,160 @@
+{
+  "task": "P183 bounded URI encoding",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for review",
+  "verified": "1b998336904a30d2b7f004abc1c4a822a8d9cdb9",
+  "head": "1b998336904a30d2b7f004abc1c4a822a8d9cdb9",
+  "base": "7c98c487db819f10abc9993ccec7e7bc3111aabb",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "9f0606a45b0dbbc3344d5b736f81d57ece82f5b2c2a4b2c432fe2b9058022132",
+    "src/string/encode-uri.ts": "0218b23bf848edfa8181de0581407db8664f0701ce8d45e11e6427f263600ee8",
+    "test/encode-uri.spec.ts": "faecc25b7dd3e0db62961c094ae25d86a1b6ae152825be937ec6580c9438ca1d",
+    "test/test262.spec.ts": "27901de2bdf5d3a36581cbe30206cb236e6f6e9c1694264c99563bdc8b8e14f3"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "9f0606a45b0dbbc3344d5b736f81d57ece82f5b2c2a4b2c432fe2b9058022132",
+    "src/string/encode-uri.ts": "0218b23bf848edfa8181de0581407db8664f0701ce8d45e11e6427f263600ee8",
+    "test/encode-uri.spec.ts": "faecc25b7dd3e0db62961c094ae25d86a1b6ae152825be937ec6580c9438ca1d",
+    "test/test262.spec.ts": "27901de2bdf5d3a36581cbe30206cb236e6f6e9c1694264c99563bdc8b8e14f3"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "46 focused red then green. 62 final focused, 225 tests across 5 suites incl both decoders and sirv",
+    "52 modes in 26 newly active complete cases, no active failing or inactive green files",
+    "Pinned native all 58 files in 116 modes. Initial VM red run timed out at 90 seconds, resumed with same commit and remaining files.",
+    "get-intrinsic@1.3.1 from 15 locked archives, 71 hashed files, 45 observed sources; same native true, same package closure. encodeURI:80 to isFinite:94",
+    "tsc --noEmit, diff --check passed"
+  ],
+  "survey": {
+    "head": "1b998336904a30d2b7f004abc1c4a822a8d9cdb9",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 58,
+    "modes": 108,
+    "green": 26,
+    "metadataBlocked": 4,
+    "active": 26,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 58,
+    "modes": 116,
+    "failed": []
+  },
+  "frames": [
+    [
+      "node_modules/get-intrinsic/index.js",
+      {
+        "start": {
+          "line": 80,
+          "column": 16
+        },
+        "end": {
+          "line": 80,
+          "column": 25
+        }
+      }
+    ],
+    [
+      "node_modules/get-intrinsic/index.js",
+      {
+        "start": {
+          "line": 94,
+          "column": 15
+        },
+        "end": {
+          "line": 94,
+          "column": 23
+        }
+      }
+    ]
+  ],
+  "limitations": [
+    "Limit 65536 UTF-16 input units after conversion, maximum 589824 output units. Depth 16 recursive calls, 256 nodes and depth 16 input choices, 256 prototype links. Arrays, functions, custom conversion hooks, opaque chains, open and segmented inputs and metadata mutation unsupported. Four propertyHelper exclusions, 20 unfinished cases and eight bitwise-and cases. No full suite or push."
+  ],
+  "artifacts": [
+    "active.exit",
+    "active.log",
+    "archive.json",
+    "candidates.json",
+    "checked-candidates.json",
+    "checked-head",
+    "checked-path",
+    "checked-pending.txt",
+    "checked-summary.json",
+    "checked-summary.log",
+    "checked-survey.jsonl",
+    "checked-survey.log",
+    "evidence.py",
+    "extra.exit",
+    "extra.log",
+    "final-candidates.json",
+    "final-head",
+    "final-package.json",
+    "final-path",
+    "final-pending.txt",
+    "final-summary.json",
+    "final-summary.log",
+    "final-survey.jsonl",
+    "final-survey.log",
+    "first-reviewer-extra.spec.ts",
+    "focused.exit",
+    "focused.log",
+    "green-package.json",
+    "green.exit",
+    "green.log",
+    "independent-active.log",
+    "independent-after",
+    "independent-before",
+    "independent-extra.log",
+    "independent-extra.ts",
+    "independent-files",
+    "independent-focused.log",
+    "independent-native.log",
+    "independent-package.json",
+    "independent-pending.txt",
+    "independent-survey.jsonl",
+    "independent-type.log",
+    "native-preliminary.log",
+    "native-summary.json",
+    "native.cjs",
+    "native.json",
+    "native.log",
+    "package-archives.json",
+    "probe-final.log",
+    "probe-green.log",
+    "probe-red.log",
+    "probe.txt",
+    "red-candidates.json",
+    "red-head",
+    "red-initial-path",
+    "red-package.json",
+    "red-path",
+    "red-pending.txt",
+    "red-summary.json",
+    "red-summary.log",
+    "red-survey.jsonl",
+    "red-survey.log",
+    "red-timeout.log",
+    "red.exit",
+    "red.log",
+    "review-path",
+    "summary.json",
+    "survey.py",
+    "survey.txt",
+    "types.exit",
+    "types.log",
+    "verify-packages.py"
+  ],
+  "exits": {
+    "red.exit": 1,
+    "green.exit": 0,
+    "focused.exit": 0,
+    "extra.exit": 0,
+    "types.exit": 0,
+    "active.exit": 0
+  }
+}

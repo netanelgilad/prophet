@@ -1,8 +1,8 @@
-# Next work after P182
+# Next work after P183
 
 ## Current checkpoint
 
-Exercise URI encoding during intrinsic discovery.
+Check global isFinite without conflating finite values and non-NaNs.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
