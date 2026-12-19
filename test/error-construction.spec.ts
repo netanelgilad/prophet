@@ -99,8 +99,10 @@ test("symbolic message conversion keeps both callback outcomes and their effects
 });
 
 test("Error stack inspection remains an explicit host-model gap", () => {
-  expect(() => run('const result = Error("x").stack;')).toThrow(/Unmodeled.*stack/);
-  expect(() => run('const result = Error("x").hasOwnProperty("stack");')).toThrow(/Unmodeled.*stack/);
+  for (const use of ['.stack', '.hasOwnProperty("stack")']) {
+    const [done] = evaluateCode('const result=Error("x")'+use+';', nodeInitialExecutionContext);
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringMatching(/Unmodeled.*stack/)});
+  }
   expect(() => run('const result = Error("x", { cause: 1 });')).toThrow(/cause options.*not yet supported/);
 });
 

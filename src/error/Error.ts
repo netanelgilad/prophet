@@ -1,3 +1,4 @@
+import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { ESObject, TESObject } from "../Object";
 import { Any, Undefined, ThrownValue, isUndefined, ESNumber } from "../types";
@@ -15,11 +16,19 @@ export type ErrorName = "Error" | "EvalError" | "RangeError" | "ReferenceError" 
 const prototypes = new Map<ErrorName, TESObject>();
 const constructors = new Map<ErrorName, ReturnType<typeof ESFunction>>();
 
+// Prototype inheritance and copied metadata cannot confer the native brand.
+const nativeErrors = new WeakSet<Any>();
+export function isNativeError(value: Any): boolean {
+  return nativeErrors.has(value);
+}
+
 export function createError(name: ErrorName, message?: Any): TESObject {
-  return Object.assign(ESObject(message === undefined ? {} : { message }, "unmodeled"), {
+  const error = Object.assign(ESObject(message === undefined ? {} : { message }, "unmodeled"), {
     prototype: getErrorPrototype(name), errorData: true,
     unmodeledPropertyReads: ["stack"], unmodeledPropertyWrites: ["stack"]
   });
+  nativeErrors.add(error);
+  return markUnsupportedBoundaryObject(error);
 }
 
 function getErrorPrototype(name: ErrorName): TESObject {
