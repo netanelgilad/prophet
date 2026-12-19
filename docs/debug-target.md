@@ -122,3 +122,7 @@ The modeled loader can supply up to seven additional opaque site identities afte
 ## Null and ordinary prototypes in Object.create
 
 Object.create(null) supports the warning dictionary used by depd. Ordinary prototype links preserve shared inherited data. Descriptor maps and nonordinary prototypes still stop analysis.
+
+## Express Router dependency initialization
+
+A separate CommonJS consumer verifies the file selected by depd and its null-prototype warning dictionary. Router initialization advances through parseurl to setprototypeof. Its fallback attempts an object literal prototype setter while the native runtime selects the intrinsic.

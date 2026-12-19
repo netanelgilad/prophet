@@ -3059,3 +3059,9 @@ No stable gap closes.
 URL-001 and URL-002 retain direct stateful prototype parsing, unmodeled URL formats, arbitrary constructor receivers and unknown diagnostics. At most eight active parser overrides are admitted. Beyond that bound analysis stops.
 TEST-001 retains [46 historical skips](agent-tasks/P110-legacy-url/test262-inventory.json).
 No stable gap closes.
+
+## P111 reconciliation — Express Router dependency initialization
+
+OBJ-001 and REPORT-001 retain prototype reassignment, object literal prototype setters and incomplete Router execution. The helper attempts its fallback because the intrinsic is missing.
+TEST-001 retains [46 historical skips](agent-tasks/P111-router-dependencies/test262-inventory.json).
+No stable gap closes.

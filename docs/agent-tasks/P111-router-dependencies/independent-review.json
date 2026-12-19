@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "4368792a5368c3923e66197e9f2c81f38ab3a646",
+  "base": "7b930c4c2cae24ab1753c892b0184b5d61c601ca",
+  "scope": "P111 only. Reviewed test/debug-import.spec.ts exclusively. P110 source and tests in the aggregate commit are excluded and reviewed separately.",
+  "before": {
+    "test/debug-import.spec.ts": "18288e1e08edc2ddf57ed8ad6f0d81a6cf4b55f8c72145b266586e0499f08547"
+  },
+  "after": {
+    "test/debug-import.spec.ts": "18288e1e08edc2ddf57ed8ad6f0d81a6cf4b55f8c72145b266586e0499f08547"
+  },
+  "baseHashes": {
+    "test/debug-import.spec.ts": "7a26f11af3cce864414f7a980e7bb12a845395062b752d2667e1bc174ccca509"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "PASS: isolated Express Router initializes depd and loads parseurl via pinned Node. 1 passed, 101 filtered. Spec diff check clean.",
+    "Verified all 11 pinned files in this test against five locked archives. Unmodified Router requires depd, array-flatten, parseurl then setprototypeof. Current interpreter reaches setprototypeof, with a single depd capture and ordered environment observations. Native Router import returns callable; separate unchanged depd consumer verifies caller and null-prototype dictionary behavior.",
+    "Marker is a transient stopping frontier only. Native Node has Object.setPrototypeOf and skips the literal fallback. No parity claim for the fallback or full Router import in this revision."
+  ],
+  "artifacts": {
+    "review-focused.log": "0ae46690b4d27d8db6abbffa668906cc607f8e4879a2ab71481c60baeb50cdcf",
+    "review-provenance.json": "dc0f13e024bdca41a8c80d2692ae03743637a5972f00748abca5ab0cadc7f7c0"
+  }
+}

@@ -1,8 +1,8 @@
-# Next work after P110
+# Next work after P111
 
 ## Current checkpoint
 
-The unchanged parseurl helper chooses between a cache hit and fresh parsing. Check which prototype helper the Router loads next.
+The setprototypeof helper needs the Object.setPrototypeOf intrinsic. Verify its identity before exercising the Router factory.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

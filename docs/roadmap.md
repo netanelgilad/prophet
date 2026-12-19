@@ -1092,3 +1092,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P109](agent-tasks/P109-object-create/task.md) The warning dictionary in depd can now be created. Verify legacy Url construction before advancing the Router import.
 
 [P110](agent-tasks/P110-legacy-url/task.md) The unchanged parseurl helper chooses between a cache hit and fresh parsing. Check which prototype helper the Router loads next.
+
+[P111](agent-tasks/P111-router-dependencies/task.md) The setprototypeof helper needs the Object.setPrototypeOf intrinsic. Verify its identity before exercising the Router factory.

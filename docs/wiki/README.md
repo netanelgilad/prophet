@@ -156,3 +156,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P109 Null and ordinary prototypes in Object.create](../agent-tasks/P109-object-create/task.md) — A null-prototype dictionary should start without inherited names and remain independently writable.
 
 - [P110 Legacy Url construction and parseurl cache identity](../agent-tasks/P110-legacy-url/task.md) — Cache behavior requires preserving the request’s previous parsed object and its raw input across calls.
+
+- [P111 Express Router dependency initialization](../agent-tasks/P111-router-dependencies/task.md) — A feature detection branch can take the wrong fallback even when the package loads successfully. Check which export was selected.
