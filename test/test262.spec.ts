@@ -1510,6 +1510,16 @@ const activeCorpus = [
 
   "built-ins/Atomics/proto.js",
   "built-ins/ArrayBuffer/undefined-newtarget-throws.js",
+  "built-ins/TypedArrayConstructors/BigInt64Array/constructor.js",
+  "built-ins/TypedArrayConstructors/BigUint64Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Float32Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Float64Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Int16Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Int32Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Int8Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Uint16Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Uint32Array/constructor.js",
+  "built-ins/TypedArrayConstructors/Uint8ClampedArray/constructor.js",
   "built-ins/TypedArrayConstructors/Uint8Array/constructor.js",
   // P153 propertyIsEnumerable complete cases.
   "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A12.js",
