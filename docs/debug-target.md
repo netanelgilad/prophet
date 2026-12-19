@@ -114,3 +114,7 @@ The default CLI launch exposes the writable stack limit and hook identities on E
 ## Queued requests through Express Route
 
 One parsed HEAD or POST arrival invokes the unchanged registered route on an ordinary record containing method and URL. Only the HEAD fallback reads PUBLIC_LABEL. Both outcomes retain the actual response identity. Direct incoming message dispatch still stops when assigning route at this checkpoint.
+
+## Opaque loader frames for nested CommonJS modules
+
+The modeled loader can supply up to seven additional opaque site identities after a verified fresh nested CommonJS wrapper. The empirical lower bound is specific to the [pinned Node probes](agent-tasks/P108-loader-tail/native.json). A request for more sites or for metadata on a loader site remains unfinished. The Express dependency selects the third captured site, a real interpreted wrapper. The later NO_DEPRECATION and TRACE_DEPRECATION reads are attributed to depd.

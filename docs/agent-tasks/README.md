@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P108 Opaque loader frames for nested CommonJS modules
+
+[Task](P108-loader-tail/task.md), [review](P108-loader-tail/review.md)
+and [validation](P108-loader-tail/evidence.json). Root implemented the fresh activation marker, bounded opaque tail, Router comparison and negative controls. Codex uppercase_review supplied the native measurements.
+Codex lookahead_review independently reviewed the change.
+
 ## P107 Bounded synchronous stack capture
 
 [Task](P107-call-sites/task.md), [review](P107-call-sites/review.md)

@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "7d8c6724ec42d8fe6084e0dc62af968aebe0fdfd",
+  "head": "cffe41bc21eefa21d39b0b10f97c456ac292144e",
+  "verified": "cffe41bc21eefa21d39b0b10f97c456ac292144e",
+  "before": {
+    "src/error/call-site.ts": "e2c496fc9416db8aac4141fb3ecd30ab4125b4703e4eb0cc0270205fbcf89fee",
+    "src/error/stack-accessor.ts": "2df5717c7e2bec1300f33415c446d22653bf9e398741ce1273dc7d001ccc70e5",
+    "src/execution-context/source-sites.ts": "39ab36189a7b619e0de312cbefe1118d56116ca4874f2f0515a0c6378801f209",
+    "src/node/error-stack.ts": "203ad002104f528259d3e0191830a4e5758ed5c9eaa32c8d63183004e82908d8",
+    "src/require/commonjs.ts": "978a69a3e8395e46b860386db528d47f02972394bffb8e769d0ac77172d19a9f",
+    "src/require/loader.ts": "d14228efc7af7aceaca75e1be08946170d3e3c6be033ae126197b33775f3ce7b",
+    "test/debug-import.spec.ts": "7a26f11af3cce864414f7a980e7bb12a845395062b752d2667e1bc174ccca509"
+  },
+  "after": {
+    "src/error/call-site.ts": "e2c496fc9416db8aac4141fb3ecd30ab4125b4703e4eb0cc0270205fbcf89fee",
+    "src/error/stack-accessor.ts": "2df5717c7e2bec1300f33415c446d22653bf9e398741ce1273dc7d001ccc70e5",
+    "src/execution-context/source-sites.ts": "39ab36189a7b619e0de312cbefe1118d56116ca4874f2f0515a0c6378801f209",
+    "src/node/error-stack.ts": "203ad002104f528259d3e0191830a4e5758ed5c9eaa32c8d63183004e82908d8",
+    "src/require/commonjs.ts": "978a69a3e8395e46b860386db528d47f02972394bffb8e769d0ac77172d19a9f",
+    "src/require/loader.ts": "d14228efc7af7aceaca75e1be08946170d3e3c6be033ae126197b33775f3ce7b",
+    "test/debug-import.spec.ts": "7a26f11af3cce864414f7a980e7bb12a845395062b752d2667e1bc174ccca509"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review.log": "63b9a1bb3d69b98fb77d3a0aad66dd77af1b0a668eb5ee3a2b7ce366c4ee06fe",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review.sh": "9790f0962ce24f12e256c483c43bddcf5b5ee9a99669779f3aa9f35c435939a6",
+    "review-extra.log": "e1791401740ffe0c01dc42195e169507f5dd67aaebd1f014dfaa7b84bc01b7ea",
+    "review-loader.txt": "9bb094fa35fabaadf51de16fd97fc27eaa41b093467451c0005ea5d5f9010fc6",
+    "native.json": "f1c0b065859fa3c3e3a7319530936fbf318ac745d7bfd69d19d5208ad6e16670"
+  },
+  "checks": [
+    "git diff --check clean, no tracked changes.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/source-sites.spec.ts test/commonjs-loader-symbolic.spec.ts test/commonjs-loader-compat.spec.ts test/commonjs-symbolic.spec.ts test/commonjs-compat.spec.ts test/commonjs-package-symbolic.spec.ts \u2014 201 passed across seven suites.",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0.",
+    "Isolated temporary Jest spec over git archive HEAD, 9 passed. Same wrapper target re-entered with fresh activation loses nestedLoader bit. Symbolic conditional require with cache hit or fresh initialization retains one capture call on each path for .js and .cjs. Extensionless stops. All five modeled queries stop on opaque frame while retaining exact source-line sibling.",
+    "Reviewed provided uppercase_review native.json evidence and rechecked hashes and rows. 39 launches, 32 fresh nested observations. For direct wrapper and two-source-call cases all 32 had distinct identities at limit 10, seven node: slots at minimum immediately below the wrapper at limit 64. Only two nested source calls plus wrapper guarantee ten slots under this assumption.",
+    "CallSite identity allocated per site and formatting attempt. New Router test confirms depd reaches Object.create(null) after stack capture and both environment reads, via separate native and VM probe."
+  ],
+  "limitations": [
+    "Seven opaque slots are a pinned launch assumption based on finite Node 24.21.0 Darwin arm64 evidence. Scope is ordinary synchronous fresh nested .js/.cjs loads. No guarantee for custom loader, transformed source, alternate launch flags or other platforms.",
+    "An eighth slot is unsupported even where native has more. Opaque loader metadata, entry/escaped/replayed wrappers without a proven loader activation, unknown indirect call edges and constructor filtering remain guarded.",
+    "Express Router import does not complete. The uninstrumented run hits legacy Value is not callable in depd."
+  ],
+  "issues": []
+}

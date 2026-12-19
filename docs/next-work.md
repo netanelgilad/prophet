@@ -1,8 +1,8 @@
-# Next work after P107
+# Next work after P108
 
 ## Current checkpoint
 
-The CLI now formats verified synchronous frames. Determine how many additional opaque sites a fresh CommonJS require contributes.
+The unchanged Router reaches Object.create(null) in depd after looking up the Express caller. Implement null and ordinary prototype creation next.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

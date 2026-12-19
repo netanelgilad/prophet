@@ -1,0 +1,81 @@
+{
+  "task": "P108 pinned native CommonJS caller depth",
+  "reviewer": "/root/uppercase_review",
+  "platform": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.21.0",
+    "v8": "13.6.233.17-node.53"
+  },
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "launchCount": 39,
+  "measuredNested": 32,
+  "measuredEntry": 3,
+  "minimumObservedNestedCallerSlots": 7,
+  "conclusion": "For the pinned ordinary fresh synchronous CommonJS require domain, seven is a sharp observed lower bound immediately below the child wrapper. Treat it as a launch-model assumption, not a portable Node guarantee. At a limit of 10 with two interpreted calls plus the wrapper this permits exactly seven additional opaque CallSite identities. Never infer an eighth.",
+  "assumptions": [
+    "Direct native Node v24.21.0 process launching a CommonJS .js or .cjs entry. Empty NODE_OPTIONS and NODE_PATH, no preload, source transformation, custom module hooks, wrapper rewriting, embedder or inspector. Ordinary synchronous require with a fresh module execution, not a cache hit or wrapper replay.",
+    "Fresh ordinary object capture with native Error.captureStackTrace and no second argument. Numeric Error.stackTraceLimit 10 at capture. Error.prepareStackTrace returns the CallSite array unchanged, synchronous capture and access. Limit 64 measured separately for depth.",
+    "Admit the seven slots only below a proven fresh wrapper activation reached by standard Node CommonJS loading, after a continuous verified interpreted prefix. Opaque slots have distinct identities, not verified names, locations, receivers, functions or other properties. Do not leak a guessed parent frame. If the requested prefix exceeds the known lower bound, retain an unknown tail."
+  ],
+  "checks": [
+    "Separate temporary Jest spec in isolated scratch copy only. Spawned pinned binary with fresh fixture directories and observed public stack CallSite objects through Error.prepareStackTrace. No internal loader emulation or named internal frames. See native-spec.txt and native-rows.json.",
+    "Each successful standard case checked both direct wrapper capture and two nested direct calls, including calls into a separate loaded driver, at limits 10 and 64. All ten-site samples had ten distinct identities. Stack access returned the same array object on repeated reads. Direct recapture yielded disjoint CallSite identities.",
+    "For each standard nested case, the first seven slots beneath the wrapper were from node: files. Default synchronous require from a direct entry wrapper yielded 15 frames below child, including the parent wrapper after seven. Promise.then(require) and bound require from a microtask yielded exactly 7.",
+    "Plain .js and .cjs, explicit commonjs, .cjs in module package, strict wrapper, bare package resolution, symlinks preserved and resolved, and restricted file read permission granted all retained the seven slots. Denied file read exited before wrapper entry."
+  ],
+  "counterexamples": [
+    "Entry direct capture has 8 total sites (wrapper plus seven), not 10. At two direct calls it has 10. This is a distinct launch case.",
+    "Replaying the same sloppy wrapper function via Promise.resolve().then(arguments.callee) produced only three source sites and zero slots below the replayed wrapper. Wrapper function identity is insufficient evidence of a live loader activation.",
+    "Cached exported function during a later promise yielded three total sites with no active child wrapper. An absent constructor filter target yielded an empty stack despite fresh wrapper execution."
+  ],
+  "unknowns": [
+    "No unconditional lower bound outside the admitted domain. Finite native compatibility data only, no Linux or Windows reruns. ESM, transformed code, alternate launch options or runtime builds, stack filtering, custom accessors or hooks, inspector and eval execution are not established.",
+    "No claim that all loader tails have this exact length or any particular contents. No changes made to VM behavior."
+  ],
+  "entryCallerDepthsAt64": {
+    "main.cjs-entry": 7,
+    "main.js-entry": 7,
+    "no-flags-entry": 7
+  },
+  "nestedCallerDepthsAt64": {
+    "main.cjs-child.cjs": 15,
+    "main.cjs-child.cjs-external": 15,
+    "main.cjs-child.cjs-commonjs": 15,
+    "main.cjs-child.js": 15,
+    "main.cjs-child.js-external": 15,
+    "main.cjs-child.js-commonjs": 15,
+    "main.js-child.cjs": 15,
+    "main.js-child.cjs-external": 15,
+    "main.js-child.cjs-commonjs": 15,
+    "main.js-child.js": 15,
+    "main.js-child.js-external": 15,
+    "main.js-child.js-commonjs": 15,
+    "no-flags-child": 15,
+    "strict-child": 15,
+    "strict-split": 15,
+    "explicit-js": 15,
+    "no-detect": 15,
+    "no-async": 15,
+    "no-require-module": 15,
+    "no-snapshot": 15,
+    "source-map": 15,
+    "require-microtask": 7,
+    "bound": 7,
+    "type-module": 15,
+    "package": 15,
+    "symlink": 15,
+    "preserve-symlinks": 15,
+    "permission": 15,
+    "nextTick": 9,
+    "immediate": 9,
+    "microtask": 8,
+    "callback": 8
+  },
+  "evidence": {
+    "native-rows.json": "87714c7913931f42daa512a39ad339e8e23865b966b329720c1c480b5d788d2a",
+    "native-final.log": "ae45241716313878c37655172edc3280fefaf0dbdf686311d81a496964b4e8a0",
+    "native-spec.txt": "714e378e4564de659fed9482853259ad68616ad842f4fe7476fe737a277f1e59",
+    "platform.json": "3f21e7e96561cdbe010191e41f63d926ae8c0336946adb8b6452dae5572c98f9"
+  }
+}

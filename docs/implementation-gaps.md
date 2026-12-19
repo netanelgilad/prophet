@@ -3041,3 +3041,9 @@ LANG-004 retains mapped arguments and special parameter cases. TEST-001 retains 
 HOST-002 and OBJ-001 retain non-wrapper function names, unverified locations, formatter defaults, inherited stack mutation, opaque metadata and unsupported call edges. The stack limit must be an integer from 0 through 32 and the requested prefix must be known.
 TEST-001 retains [46 historical skips](agent-tasks/P107-call-sites/test262-inventory.json).
 No stable gap closes.
+
+## P108 reconciliation — Opaque loader frames for nested CommonJS modules
+
+HOST-002 and CJS-006 retain the rest of the loader tail and all metadata on opaque sites. Seven slots are a pinned runtime assumption on fresh nested .js and .cjs loads. Entry, reentered wrapper, asynchronous ancestry and arbitrary loaders do not receive this allowance.
+TEST-001 retains [46 historical skips](agent-tasks/P108-loader-tail/test262-inventory.json).
+No stable gap closes.

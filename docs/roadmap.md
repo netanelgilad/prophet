@@ -1086,3 +1086,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P106](agent-tasks/P106-request-fields/task.md) Express Route.dispatch now uses the delivered request directly. Full Router import still needs stack call sites in depd.
 
 [P107](agent-tasks/P107-call-sites/task.md) The CLI now formats verified synchronous frames. Determine how many additional opaque sites a fresh CommonJS require contributes.
+
+[P108](agent-tasks/P108-loader-tail/task.md) The unchanged Router reaches Object.create(null) in depd after looking up the Express caller. Implement null and ordinary prototype creation next.

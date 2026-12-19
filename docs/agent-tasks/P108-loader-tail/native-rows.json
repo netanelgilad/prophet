@@ -1,0 +1,3496 @@
+[
+  {
+    "id": "main.cjs-entry",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.cjs",
+            "main.cjs",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.cjs",
+            "main.cjs",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.cjs",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.cjs-external",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.cjs-commonjs",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.js",
+    "entry": "main.cjs",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.js-external",
+    "entry": "main.cjs",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.cjs-child.js-commonjs",
+    "entry": "main.cjs",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-entry",
+    "entry": "main.js",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.js",
+            "main.js",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.js",
+            "main.js",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.cjs",
+    "entry": "main.js",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.cjs-external",
+    "entry": "main.js",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.cjs-commonjs",
+    "entry": "main.js",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.js",
+    "entry": "main.js",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.js-external",
+    "entry": "main.js",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "main.js-child.js-commonjs",
+    "entry": "main.js",
+    "child": "child.js",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-flags-child",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-flags-entry",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.cjs",
+            "main.cjs",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "main.cjs",
+            "main.cjs",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "strict-child",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "strict-split",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "driver.cjs",
+            "driver.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "explicit-js",
+    "entry": "main.js",
+    "child": "child.js",
+    "flags": [],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.js",
+            "child.js",
+            "child.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-detect",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--no-experimental-detect-module"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-async",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--no-async-stack-traces"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-require-module",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--no-experimental-require-module"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "no-snapshot",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--no-node-snapshot"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "source-map",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--enable-source-maps"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "require-microtask",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "bound",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 8,
+          "unique": 8,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "type-module",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "package",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "index.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "index.js",
+            "index.js",
+            "index.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "index.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "index.js",
+            "index.js",
+            "index.js",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "symlink",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "preserve-symlinks",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--preserve-symlinks",
+      "--preserve-symlinks-main"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "alias.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main-link.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "alias.cjs",
+            "alias.cjs",
+            "alias.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "alias.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main-link.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "alias.cjs",
+            "alias.cjs",
+            "alias.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main-link.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "permission",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths",
+      "--permission",
+      "--allow-fs-read=/Users/netanelgilad/.codex/prophet-validation/p108/native-scratch/test/native-p108-HQZ96n/permission"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 16,
+          "unique": 16,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 18,
+          "unique": 18,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "denied",
+    "flags": [
+      "--no-global-search-paths",
+      "--permission",
+      "--allow-fs-read=/Users/netanelgilad/.codex/prophet-validation/p108/native-scratch/test/native-p108-HQZ96n/denied/main.cjs"
+    ],
+    "exit": 1,
+    "diagnostic": "node:fs:483\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: Access to this API has been restricted. Use --allow-fs-read to manage permissions.\n    at Object.readFileSync (node:fs:483:20)\n    at defaultLoadImpl (node:internal/modules/cjs/loader:1243:17)"
+  },
+  {
+    "id": "nextTick",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 12,
+          "unique": 12,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "immediate",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 12,
+          "unique": 12,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "microtask",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 9,
+          "unique": 9,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 9,
+          "unique": 9,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 11,
+          "unique": 11,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "callback",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": [
+      {
+        "direct": {
+          "limit": 10,
+          "len": 9,
+          "unique": 9,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 10,
+          "len": 10,
+          "unique": 10,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      },
+      {
+        "direct": {
+          "limit": 64,
+          "len": 9,
+          "unique": 9,
+          "files": [
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "two": {
+          "limit": 64,
+          "len": 11,
+          "unique": 11,
+          "files": [
+            "child.cjs",
+            "child.cjs",
+            "child.cjs",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "node",
+            "main.cjs"
+          ],
+          "same": true
+        },
+        "distinctFromEarlier": true
+      }
+    ]
+  },
+  {
+    "id": "filtered",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": {
+      "missingConstructorFilter": {
+        "limit": 10,
+        "len": 0,
+        "unique": 0,
+        "files": [],
+        "same": true
+      }
+    }
+  },
+  {
+    "id": "reentered-wrapper",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": {
+      "limit": 64,
+      "len": 3,
+      "unique": 3,
+      "files": [
+        "child.cjs",
+        "child.cjs",
+        "child.cjs"
+      ],
+      "same": true
+    }
+  },
+  {
+    "id": "cached-async",
+    "entry": "main.cjs",
+    "child": "child.cjs",
+    "flags": [
+      "--no-global-search-paths"
+    ],
+    "rows": {
+      "limit": 10,
+      "len": 3,
+      "unique": 3,
+      "files": [
+        "child.cjs",
+        "child.cjs",
+        "main.cjs"
+      ],
+      "same": true
+    }
+  }
+]
