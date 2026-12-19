@@ -1,6 +1,6 @@
 import { invoke, readMember } from "../ASTResolvers";
 import { Array as ESArray } from "../array/Array";
-import { withValue } from "../conversion/toString";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { bindNormal, mapCompletions } from "../evaluate";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
@@ -8,7 +8,6 @@ import { ExecutionContext, TExecutionContext } from "../execution-context/Execut
 import { writeProperty } from "../execution-context/Heap";
 import { isESFunction } from "../Function/Function";
 import { Any, WithProperties, isThrownValue } from "../types";
-import { getErrorConstructor } from "./Error";
 
 // Explicit internal heap storage, never a guest value or host getter. The
 // absent cache is distinct from the VM's undefined value. A conditional
@@ -28,8 +27,17 @@ export function readStackAccessor(target: WithProperties, slot: StackAccessor,
   current: TExecutionContext): BranchResult {
   if (slot.cached !== undefined) return [slot.cached, current];
   if (current.value.formattingStack) throw new UnsupportedAnalysisError("Unsupported recursive stack formatting");
-  const error = getErrorConstructor("Error");
-  return bindNormal(readMember(error, "prepareStackTrace", current), (hook, after) =>
+  // V8 uses the current global Error object, independent of lexical
+  // bindings and of the intrinsic that supplied captureStackTrace.
+  return bindNormal(readMember(current.value.global, "Error", current), (globalError, after) =>
+    withValue(globalError, after, (error, branch) => {
+      if (!isObjectValue(error)) throw new UnsupportedAnalysisError("Non-object global Error fallback formatting");
+      return formatStack(target, error, branch);
+    }));
+}
+
+function formatStack(target: WithProperties, error: Any, current: TExecutionContext): BranchResult {
+  return bindNormal(readMember(error, "prepareStackTrace", current, {operation:"Error.prepareStackTrace"}), (hook, after) =>
     withValue(hook, after, (prepare, branch) => {
       if (!isESFunction(prepare)) throw new UnsupportedAnalysisError("Non-callable Error.prepareStackTrace fallback formatting");
       const active = ExecutionContext({ ...branch.value, formattingStack: target });

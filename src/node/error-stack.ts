@@ -2,18 +2,46 @@ import { readMember } from "../ASTResolvers";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { stackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
-import { isESObject } from "../Object";
+import { isESObject, TESObject } from "../Object";
 import { getObjectPrototype } from "../Object/prototype";
 import { resolveBoolean } from "../symbolic";
 import { withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
 import { createError, getErrorConstructor } from "../error/Error";
-import { captureExecutionBoundary, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { BranchResult, evaluateBranches } from "../execution-context/branches";
+import { ExecutionBudgetError, captureExecutionBoundary, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { defineDataProperty, getProperties, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { ESString } from "../string/String";
 import { ESNumber, isESNumber, ThrownValue, Undefined } from "../types";
 import { createOpaqueHostFunction } from "./opaque";
+
+// A joined property table includes keys absent on some paths. Reject
+// nonempty targets only on the branches where an own key is present.
+function installEmptyStack(target: TESObject, current: TExecutionContext): BranchResult {
+  const keys = Object.keys(getProperties(target, current));
+  const reject = (): never => {
+    throw new UnsupportedAnalysisError("Error.captureStackTrace requires an empty ordinary target without inherited stack");
+  };
+  const check = (start: number, branch: TExecutionContext, splits: number): BranchResult => {
+    for (let i = start; i < keys.length; i++) {
+      const present = ownPropertyPresence(target, keys[i], branch);
+      const known = resolveBoolean(present, branch.value.knowledge);
+      if (known) return reject();
+      if (known === undefined) {
+        if (splits >= 32) throw new ExecutionBudgetError("Error.captureStackTrace exceeds 32 conditional target keys");
+        return evaluateBranches(present, branch, reject, absent => check(i + 1, absent, splits + 1));
+      }
+    }
+    return evaluateBranches(ownPropertyPresence(getObjectPrototype(), "stack", branch), branch, reject,
+      // The writable bit admits the setter. The slot itself records
+      // accessor semantics, including across assignment and caching.
+      absent => [Undefined, defineDataProperty(target, "stack", stackAccessor(), {
+        writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(true)
+      }, absent)]);
+  };
+  return check(0, current, 0);
+}
 
 // Node launch defaults belong to this heap. Error and its subclass constructors
 // are shared intrinsics, so writing directly to their properties leaks launches.
@@ -40,16 +68,10 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
             if (call.args.length !== 1 || !isESObject(target) || target.ownPropertyModel !== "enumerable-data" ||
                 target.prototype || target.propertyAccess || target.unknownProperties || target.unmodeledPrototype ||
                 target.hostSlots || target.wellKnownSymbols || target.unmodeledPropertyReads ||
-                target.unmodeledPropertyWrites || target.unmodeledOwnPropertyInspection ||
-                Object.keys(getProperties(target, ready)).length ||
-                resolveBoolean(ownPropertyPresence(getObjectPrototype(), "stack", ready), ready.value.knowledge) !== false) {
-              throw new UnsupportedAnalysisError("Error.captureStackTrace requires an empty ordinary target and no constructor filter");
+                target.unmodeledPropertyWrites || target.unmodeledOwnPropertyInspection) {
+              throw new UnsupportedAnalysisError("Error.captureStackTrace requires an ordinary target and no constructor filter");
             }
-            // The writable bit admits the setter. The slot itself records
-            // accessor semantics, including across assignment and caching.
-            return [Undefined, defineDataProperty(target, "stack", stackAccessor(), {
-              writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(true)
-            }, ready)];
+            return installEmptyStack(target, ready);
           }));
       }))), {
     properties: {name: ESString("captureStackTrace"), length: ESNumber(2)},

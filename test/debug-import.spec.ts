@@ -1087,6 +1087,85 @@ test("zero-frame capture retries only the throwing symbolic branch",()=>{
   }
 });
 
+for(const [name,body] of [
+  ["uses the live global formatter and receiver", `
+    Error.prepareStackTrace=()=>1;
+    Error.captureStackTrace(target);
+    const replacement={prepareStackTrace:function(object,frames){
+      return this===replacement && object===target && frames.length===0 ? 9 : -1;
+    }};
+    Error=replacement;
+    const first=target.stack;
+    globalThis.Error={prepareStackTrace:()=>7};
+    module.exports=first===9 && target.stack===9;
+  `],
+  ["retains the intrinsic capture limit after global replacement", `
+    const capture=Error.captureStackTrace;
+    globalThis.Error={stackTraceLimit:4,prepareStackTrace:(_,frames)=>frames.length};
+    capture(target);
+    module.exports=target.stack===0;
+  `],
+  ["ignores a lexical shadow of the global Error", `
+    Error.prepareStackTrace=()=>1;
+    Error.captureStackTrace(target);
+    function read(Error){return target.stack;}
+    module.exports=read({prepareStackTrace:()=>9})===1;
+  `],
+  ["rechecks the global formatter after a throw", `
+    Error.captureStackTrace(target);
+    Error.prepareStackTrace=function(){
+      globalThis.Error={prepareStackTrace:()=>9};
+      throw "retry";
+    };
+    let caught=false;
+    try{target.stack;}catch(e){caught=e==="retry";}
+    module.exports=caught && target.stack===9;
+  `]
+]) test("zero-frame capture "+name,()=>{
+  const source=captureZero+body;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+for(const mutation of ["target.stack=0","target.x=1","Object.prototype.stack=0","globalThis.Error=null","globalThis.Error={}"]) {
+  test("zero-frame capture keeps the supported sibling of "+mutation,()=>{
+    const source=captureZero+`
+      Error.prepareStackTrace=()=>7;
+      const capture=Error.captureStackTrace;
+      if(process.env.SELECT==="yes"){${mutation};}
+      capture(target);
+      module.exports=target.stack===7;
+    `;
+    expect(native(source,{SELECT:"no"})).toBe(true);
+    const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+    const done=result.completion;
+    if(!done||!isForkedCompletion(done))throw Error("expected guarded unsupported replacement");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(done.alternate[0]).toMatchObject({value:true});
+  });
+}
+
+test("zero-frame capture selects the formatter on the current global object",()=>{
+  const source=captureZero+`
+    Error.prepareStackTrace=()=>1;
+    Error.captureStackTrace(target);
+    if(process.env.SELECT==="yes")globalThis.Error={prepareStackTrace:()=>9};
+    module.exports=""+target.stack;
+  `;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("flag");
+  for(const selected of [true,false]){
+    const expected=native(source,{SELECT:selected?"yes":"no"});
+    expect(expected).toBe(selected?"9":"1");
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),[]),[])).toBeUndefined();
+    const facts=assume([],flag,selected);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
+  }
+});
+
 test("zero-frame capture isolates recursive formatting from a successful hook",()=>{
   const source=captureZero+`
     const other={};
