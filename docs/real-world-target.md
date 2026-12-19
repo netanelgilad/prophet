@@ -461,3 +461,29 @@ A useful unit of progress is one entry point, its declared inputs, and an observ
 | [Express Layer](../test/debug-import.spec.ts) | Conditional literal paths select a handler or miss. Matching then missing clears the layer state. | Calls target the Layer helper directly. Encoded parameter handling still needs decodeURIComponent here. |
 
 For a new package, pin its bytes and runtime, choose one actual import or invocation, and record the first unsupported operation. Compare ordered effects, returns, exceptions and unresolved alternatives separately. The [test inventory](../test/test262/README.md) measures selected language cases. It cannot predict whether a package will finish.
+
+## Express Router over two events
+
+The [CLI spec](../test/debug-import.spec.ts) named “only GET then POST” uses
+the unmodified Express Router in a small application. Two handlers share a
+Boolean variable. GET sets it. POST can consume it. The chosen inputs permit
+at most two requests, each independently GET or POST on `/ticket`. The
+environment contains `TICKET_LABEL=issued`.
+
+| History | Arguments passed to response end, in order | Reads of TICKET_LABEL |
+| --- | --- | --- |
+| Bind failure | None | 0 |
+| Listening without an arrival | None | 0 |
+| GET | open | 0 |
+| POST | closed | 0 |
+| GET, GET | open, open | 0 |
+| GET, POST | open, issued | 1, during the second handler |
+| POST, GET | closed, open | 0 |
+| POST, POST | closed, closed | 0 |
+
+The assertion compares distinct projections of the CLI graph with concrete
+handler observations from pinned Node. The two startup outcomes are checked
+separately from the native request emits. This establishes a condition on a
+specific read within the declared horizon. The fixture uses parsed events,
+does not establish wire delivery and does not cover the full Express entry.
+No policy decision follows from the read alone.

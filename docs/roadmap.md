@@ -24,7 +24,15 @@ effects. Generic origin/dependency information or operation observations can
 support many consumers; application-specific meaning stays outside the VM.
 Automatic witness generation is another consumer of execution results.
 
-## Current next increment — 2026-10-21
+## Current package milestone
+
+Start with the [two-event Express Router check](real-world-target.md#express-router-over-two-events).
+Next evaluate the full package entry and retain both completed and unfinished
+branches when an optional dependency loads. Compare the exact dependency
+sources, order of reads and effects, and the selected branch with pinned Node.
+Continue advancing generic runtime operations one reached blocker at a time.
+
+## Earlier checkpoint — 2026-10-21
 
 The reviewed Instinct P012–P034 integration is published at `573f8cc`. The unchanged
 sirv factory and selected GET/HEAD/404/range/validator requests now complete with
