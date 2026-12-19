@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P112 Object.setPrototypeOf validation and unchanged links
+
+[Task](P112-set-prototype/task.md), [review](P112-set-prototype/review.md)
+and [validation](P112-set-prototype/evidence.json). Codex lookahead_review implemented the intrinsic and activated the upstream cases.
+Codex exec_review independently reviewed the change.
+
 ## P111 Express Router dependency initialization
 
 [Task](P111-router-dependencies/task.md), [review](P111-router-dependencies/review.md)

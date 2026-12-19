@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "eddc8b4f357e29cb4efe25398f0267d090b4e1f0",
+  "base": "7b930c4c2cae24ab1753c892b0184b5d61c601ca",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "22d7d04841a06b754eb832ebe7ce3761dbf5f8f8b97f3d12d114634a3e44693f",
+    "src/Object/setPrototypeOf.ts": "15fe61459d3a83c47511eb0824698027cb59e26e72be736b41f68f9c8a8166b5",
+    "test/object-set-prototype-of.spec.ts": "0a163a87bf39e21f43c09eb9cfceb7028207a6caca6251bb6e76c99b14e4fc51",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "22d7d04841a06b754eb832ebe7ce3761dbf5f8f8b97f3d12d114634a3e44693f",
+    "src/Object/setPrototypeOf.ts": "15fe61459d3a83c47511eb0824698027cb59e26e72be736b41f68f9c8a8166b5",
+    "test/object-set-prototype-of.spec.ts": "0a163a87bf39e21f43c09eb9cfceb7028207a6caca6251bb6e76c99b14e4fc51",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "3719611fe85a37c6d1e2caa7251d353b1695e603cf6fe0a5984a22403ea4041d",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "5effd24cb67175ef3a9017c9f5dd87fe366af2f13f3be60c67b0ae3a4dbdd900",
+    "review-active.log": "5adc92eceb0187a76dbee125449b1cda3335610c0624a754bff7e04c172a1b71",
+    "review-extra.log": "063350797894a71ac81b5fd796a756b89f409c2a77bb4065b7e9c89c3c004dc4",
+    "review-native.json": "e607910dbf8b556803814123aca9b17bae8c81180ff5796ad46c0ca54f994b9c",
+    "review-red-candidates.json": "860d6ac77b6411e4e7f78e60e13cbcf09ef8cf26b053f5aa1ed7f902806bf2b7",
+    "review-candidates.json": "c24c51154b799541c06e10df0ac16a402e89a05dc71cd0fcdca5125d9dc7748e",
+    "review-setprototypeof-npm-1.2.0.json": "ed7f35b2ab56f900f7c1b045c59e322c22c7241fecbbfe67b21c41dd9b721e4c",
+    "review-test262-https.json": "ebebbdd1414aa09d25741bdbf61d5aa0ebc645568b3c0a1bd2272ad38a6c326d"
+  },
+  "checks": [
+    "PASS on frozen git archive eddc8b4; typecheck, diff check clean. 109 tests across six focused suites, 26 filtered Test262 Object.create and Object.setPrototypeOf modes passed.",
+    "Verified all 11 locked built-ins/Object/setPrototypeOf files and three harness scripts, native 22/22 passed. Red and green surveys match author evidence byte for byte: 0 to 4 supported modes of 2 complete files. Three files depend on unsupported propertyHelper.js. Six locked setprototypeof package files matched against installed bytes, original module selects Object.setPrototypeOf.",
+    "Nine additional probes and survey passed. Included descriptor inheritance, method receiver, ordinary keys named prototype and __proto__, immutable Object.prototype, evaluation order, detached aliases, no coercion, unsupported relink preserving identity and symbolic sibling, malformed cyclic embedding."
+  ],
+  "limitations": [
+    "No support for actual prototype reassignment, mutation on function or exotic targets, unknown prototype links or proposals beyond 128 links. Validation only establishes supported identities, rejection and explicit boundaries.",
+    "Focused archive review only. Shared integration and full suite are root responsibilities."
+  ]
+}

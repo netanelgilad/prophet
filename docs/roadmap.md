@@ -1094,3 +1094,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P110](agent-tasks/P110-legacy-url/task.md) The unchanged parseurl helper chooses between a cache hit and fresh parsing. Check which prototype helper the Router loads next.
 
 [P111](agent-tasks/P111-router-dependencies/task.md) The setprototypeof helper needs the Object.setPrototypeOf intrinsic. Verify its identity before exercising the Router factory.
+
+[P112](agent-tasks/P112-set-prototype/task.md) Check Router import against the native helper export, then model changes to the prototype of an interpreted function.

@@ -3065,3 +3065,9 @@ No stable gap closes.
 OBJ-001 and REPORT-001 retain prototype reassignment, object literal prototype setters and incomplete Router execution. The helper attempts its fallback because the intrinsic is missing.
 TEST-001 retains [46 historical skips](agent-tasks/P111-router-dependencies/test262-inventory.json).
 No stable gap closes.
+
+## P112 reconciliation — Object.setPrototypeOf validation and unchanged links
+
+OBJ-001 retains changed prototype links and unmodeled array, function and host targets. Walks are bounded at 128 objects. LIB-001 retains incomplete intrinsic metadata. See the [survey](agent-tasks/P112-set-prototype/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P112-set-prototype/test262-inventory.json).
+No stable gap closes.

@@ -158,3 +158,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P110 Legacy Url construction and parseurl cache identity](../agent-tasks/P110-legacy-url/task.md) — Cache behavior requires preserving the request’s previous parsed object and its raw input across calls.
 
 - [P111 Express Router dependency initialization](../agent-tasks/P111-router-dependencies/task.md) — A feature detection branch can take the wrong fallback even when the package loads successfully. Check which export was selected.
+
+- [P112 Object.setPrototypeOf validation and unchanged links](../agent-tasks/P112-set-prototype/task.md) — Validate the proposed prototype even when the target is a primitive. The helper’s fallback should stay unevaluated.

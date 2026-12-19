@@ -1,8 +1,8 @@
-# Next work after P111
+# Next work after P112
 
 ## Current checkpoint
 
-The setprototypeof helper needs the Object.setPrototypeOf intrinsic. Verify its identity before exercising the Router factory.
+Check Router import against the native helper export, then model changes to the prototype of an interpreted function.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

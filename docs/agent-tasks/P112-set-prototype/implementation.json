@@ -1,0 +1,135 @@
+{
+  "task": "P112 Object.setPrototypeOf",
+  "worker": "Codex lookahead_review",
+  "base": "7b930c4c2cae24ab1753c892b0184b5d61c601ca",
+  "head": "eddc8b4f357e29cb4efe25398f0267d090b4e1f0",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p112-set-prototype/prophet",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "src/Object/ObjectConstructor.ts": "22d7d04841a06b754eb832ebe7ce3761dbf5f8f8b97f3d12d114634a3e44693f",
+    "src/Object/setPrototypeOf.ts": "15fe61459d3a83c47511eb0824698027cb59e26e72be736b41f68f9c8a8166b5",
+    "test/object-set-prototype-of.spec.ts": "0a163a87bf39e21f43c09eb9cfceb7028207a6caca6251bb6e76c99b14e4fc51",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "before": {
+    "src/Object/ObjectConstructor.ts": "397d56198c1086375e8225ec0f23a5b26ccf52bdb7b01bc371dc5d143a269795",
+    "src/Object/setPrototypeOf.ts": null,
+    "test/object-set-prototype-of.spec.ts": null,
+    "test/test262.spec.ts": "f55e0be4b3dd147397e3fc61bb193e6a1c545d72b0d7f28881b83129caed5b9d"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "22d7d04841a06b754eb832ebe7ce3761dbf5f8f8b97f3d12d114634a3e44693f",
+    "src/Object/setPrototypeOf.ts": "15fe61459d3a83c47511eb0824698027cb59e26e72be736b41f68f9c8a8166b5",
+    "test/object-set-prototype-of.spec.ts": "0a163a87bf39e21f43c09eb9cfceb7028207a6caca6251bb6e76c99b14e4fc51",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/object-set-prototype-of.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/red.log",
+      "sha256": "2d98a5ece6e831b3b3603e4cdb6800f35b4d16bf30e8ba284e246f2e5c6ac05c",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       14 failed, 14 total",
+        "Time:        1.075s"
+      ]
+    },
+    "redSurvey": {
+      "command": "SURVEY=red- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p112-survey.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/red-survey.log",
+      "sha256": "6c42499cf40a8eca8d9129bbf7d437f690467d1cc8d3f0e2471a917c6946426c",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total",
+        "Time:        3.747s"
+      ]
+    },
+    "greenSurvey": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/object-set-prototype-of.spec.ts test/object-create.spec.ts test/p112-survey.spec.ts test/bitwise-not.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/first.log",
+      "sha256": "09a42e79bec8e843451c097b01d500ae8a80a4584d46def679e114543465a542",
+      "summary": [
+        "Test Suites: 4 passed, 4 total",
+        "Tests:       213 passed, 213 total",
+        "Time:        3.416s, estimated 5s"
+      ]
+    },
+    "focused": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/object-set-prototype-of.spec.ts test/object-create.spec.ts test/for-in.spec.ts test/define-property.spec.ts test/branch-state.spec.ts test/bitwise-not.spec.ts test/instanceof-internal.spec.ts test/prototype-state.spec.ts test/intrinsic-construction.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/target.log",
+      "sha256": "97b81615a82536a83a1ba774d35a2c09653de55b39090f8af11178520ce53cc7",
+      "summary": [
+        "Test Suites: 9 passed, 9 total",
+        "Tests:       326 passed, 326 total",
+        "Time:        5.786s"
+      ]
+    },
+    "active": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/test262.spec.ts -t 'built-ins/Object/(setPrototypeOf|create|defineProperty)/|language/expressions/new/spread-(mult|sngl)-(empty|literal|expr)'",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/active.log",
+      "sha256": "0676192351ad61f040416403ffaeb2c0aa2e40c27bbd1a6a94a036ea82773daa",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       4029 skipped, 286 passed, 4315 total",
+        "Time:        1.437s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p112/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "test262": {
+    "source": "built-ins/Object/setPrototypeOf entire directory",
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "before": {
+      "files": 11,
+      "records": 19,
+      "metadata": 3,
+      "whole": 0,
+      "passing": [],
+      "variants": 0
+    },
+    "after": {
+      "files": 11,
+      "records": 19,
+      "metadata": 3,
+      "whole": 2,
+      "passing": [
+        "built-ins/Object/setPrototypeOf/o-not-obj-coercible.js",
+        "built-ins/Object/setPrototypeOf/set-failure-cycle.js"
+      ],
+      "variants": 4
+    },
+    "nativePassed": 22
+  },
+  "checks": [
+    "Spec-first 14 local failures, then 16 passing local checks. Includes method metadata, feature selection, aliases and non-construction, validation order, identity, primitive preservation, cycles, immutable Object.prototype, conditional guest errors and unknowns, supported siblings beside unsupported cases and bounded walks.",
+    "Unchanged setprototypeof 1.2.0 package selects actual intrinsic in pinned Node and shared VM. Manifest/index checked against locked Yarn archive. No package-specific model or Router changes.",
+    "Reused Object.create prototype predicate in the new helper. All licensed pinned test sources and harness inputs verified against lockfile SHA512 plus SHA256 per case. Survey uses a temporary spec removed before commit."
+  ],
+  "limitations": [
+    "Real prototype reassignment requires persistent state and remains a typed stop. No mutation of shared links. Unsupported array/function/host target operations, unknown prototype chains, ambiguous kinds and metadata. Traversal budget 128 ordinary objects. Guest TypeError messages are unknown strings.",
+    "9 incomplete Test262 files, including three propertyHelper metadata frontiers and Symbol/BigInt, Proxy, preventExtensions and real reassignment. Separately 22 native variants pass. No full suite or push."
+  ],
+  "artifacts": {
+    "archive.json": "9910d94e6a046bfaf3fb1f0f7c5f0a827c872d1b9bf608f14ed9fd5e221789ac",
+    "verify.py": "6a875cdfe27e8239ae64536f882b30b8f874731712d3b6467b850b08db8107b6",
+    "package.json": "ffee142a74877f73365ed5122f4f591ea379b6b5f39fac2005f40df39fff0530",
+    "survey.txt": "ecb7f30c1fdd3435657cf63dcb69ccac42363cf6b13d8ab56150ce47af3f076b",
+    "red-candidates.json": "860d6ac77b6411e4e7f78e60e13cbcf09ef8cf26b053f5aa1ed7f902806bf2b7",
+    "candidates.json": "c24c51154b799541c06e10df0ac16a402e89a05dc71cd0fcdca5125d9dc7748e",
+    "native.cjs": "63311a11bd55c3cbacc3077eba81fe17a501029081cd5e780c6e6c763deac0b2",
+    "native.json": "e607910dbf8b556803814123aca9b17bae8c81180ff5796ad46c0ca54f994b9c"
+  }
+}

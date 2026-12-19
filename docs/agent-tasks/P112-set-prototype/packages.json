@@ -1,0 +1,8 @@
+{
+  "archive": ".yarn/cache/setprototypeof-npm-1.2.0-0fedbdcd3a-be18cbbf70.zip",
+  "sha512": "be18cbbf70e7d8097c97f713a2e76edf84e87299b40d085c6bf8b65314e994cc15e2e317727342fa6996e38e1f52c59720b53fe621e2eb593a6847bf0356db89",
+  "files": {
+    "node_modules/setprototypeof/package.json": "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538",
+    "node_modules/setprototypeof/index.js": "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+  }
+}

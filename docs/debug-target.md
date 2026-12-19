@@ -126,3 +126,7 @@ Object.create(null) supports the warning dictionary used by depd. Ordinary proto
 ## Express Router dependency initialization
 
 A separate CommonJS consumer verifies the file selected by depd and its null-prototype warning dictionary. Router initialization advances through parseurl to setprototypeof. Its fallback attempts an object literal prototype setter while the native runtime selects the intrinsic.
+
+## Object.setPrototypeOf validation and unchanged links
+
+The setprototypeof 1.2.0 entry selects Object.setPrototypeOf. Current support includes primitive returns, unchanged ordinary links, cycle errors and the immutable Object prototype. Changing a link still requires persistent state.
