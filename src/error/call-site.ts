@@ -3,7 +3,7 @@ import { ESBoolean } from "../boolean/ESBoolean";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { defineDataProperty } from "../execution-context/Heap";
-import { SourceSite } from "../execution-context/source-sites";
+import { CapturedSite, SourceSite } from "../execution-context/source-sites";
 import { ESBuiltinFunction } from "../Function/Function";
 import { ESObject, TESObject } from "../Object";
 import { ESString } from "../string/String";
@@ -28,7 +28,9 @@ function method(name: string, query: (site: SourceSite) => Any) {
     if (!slots || !Object.prototype.hasOwnProperty.call(slots, "node.callSite")) {
       throw new UnsupportedAnalysisError("CallSite method requires a genuine receiver");
     }
-    return tuple(query(slots["node.callSite"] as SourceSite), context);
+    const site = slots["node.callSite"] as CapturedSite;
+    if ("opaque" in site) throw new UnsupportedAnalysisError("CallSite metadata for an opaque loader frame");
+    return tuple(query(site), context);
   });
   Object.assign(fn.properties, { name: ESString(name), length: ESNumber(0) });
   return markUnsupportedBoundaryObject(Object.assign(fn, {
@@ -58,7 +60,7 @@ export function installCallSitePrototype(context: TExecutionContext) {
   return context;
 }
 
-export function createCallSite(site: SourceSite) {
+export function createCallSite(site: CapturedSite) {
   if (!prototype) throw new UnsupportedAnalysisError("Missing CallSite prototype");
   return markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "host-data"), {
     prototype, hostSlots: Object.freeze({ "node.callSite": site })

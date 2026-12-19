@@ -1,5 +1,5 @@
 import { installCallSitePrototype } from "../error/call-site";
-import { SourceSite, synchronousSites } from "../execution-context/source-sites";
+import { CapturedSite, synchronousSites } from "../execution-context/source-sites";
 import { readMember } from "../ASTResolvers";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { stackAccessor } from "../error/stack-accessor";
@@ -20,7 +20,7 @@ import { createOpaqueHostFunction } from "./opaque";
 
 // A joined property table includes keys absent on some paths. Reject
 // nonempty targets only on the branches where an own key is present.
-function installStack(target: TESObject, sites: SourceSite[], current: TExecutionContext): BranchResult {
+function installStack(target: TESObject, sites: CapturedSite[], current: TExecutionContext): BranchResult {
   const keys = Object.keys(getProperties(target, current));
   const reject = (): never => {
     throw new UnsupportedAnalysisError("Error.captureStackTrace requires an empty ordinary target without inherited stack");
@@ -69,7 +69,14 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
               throw new UnsupportedAnalysisError("Error.captureStackTrace requires an integer limit from 0 to 32");
             }
             const prefix = synchronousSites(current, count.value);
-            if (prefix.sites.length !== count.value) {
+            // Pinned Node exposes at least seven additional frames for a
+            // fresh nested CommonJS load. Only their identities are known.
+            const sites: CapturedSite[] = prefix.sites.slice();
+            const remaining = count.value - sites.length;
+            if (prefix.nestedLoader && remaining <= 7) {
+              while (sites.length < count.value) sites.push({opaque: true});
+            }
+            if (sites.length !== count.value) {
               throw new UnsupportedAnalysisError("Error.captureStackTrace exceeds known synchronous source sites: " + prefix.tail);
             }
             if (call.args.length !== 1 || !isESObject(target) || target.ownPropertyModel !== "enumerable-data" ||
@@ -78,7 +85,7 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
                 target.unmodeledPropertyWrites || target.unmodeledOwnPropertyInspection) {
               throw new UnsupportedAnalysisError("Error.captureStackTrace requires an ordinary target and no constructor filter");
             }
-            return installStack(target, prefix.sites, ready);
+            return installStack(target, sites, ready);
           }));
       }))), {
     properties: {name: ESString("captureStackTrace"), length: ESNumber(2)},

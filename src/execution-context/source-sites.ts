@@ -4,14 +4,20 @@ import { InterpretedActivation, TExecutionContext } from "./ExecutionContext";
 
 type Position = { file: string; line: number; column: number };
 export type SourceSite = Position & { wrapper: boolean };
-type Prefix = { sites: SourceSite[]; tail: "commonjs" | "unknown" | "limit" };
+export type CapturedSite = SourceSite | { opaque: true };
+type Prefix = { nestedLoader?: true; sites: SourceSite[]; tail: "commonjs" | "unknown" | "limit" };
 
 // AST identity, rather than the current filename alone, excludes eval and
 // Function bodies compiled while a module is executing.
 const positions = new WeakMap<ESTree.CallExpression, Position>();
+// Only the initial invocation of a required wrapper has this ancestry.
+// A later call to the same function object has no such guarantee.
+const pendingLoad = new WeakSet<Any>();
+const loaderActivations = new WeakSet<InterpretedActivation>();
 const wrappers = new WeakSet<Any>();
 export function registerModuleSites(wrapper: ESTree.FunctionExpression, target: Any, file: string,
-  body: string, bom: boolean) {
+  body: string, bom: boolean, nested = false) {
+  if (nested) pendingLoad.add(target);
   wrappers.add(target);
   const lines = body.split(/\r\n|[\n\r\u2028\u2029]/);
   function register(call: ESTree.CallExpression) {
@@ -66,6 +72,7 @@ function takePosition(context: TExecutionContext, target: Any) {
 }
 
 export function enterSourceFunction(context: TExecutionContext, activation: InterpretedActivation) {
+  if (pendingLoad.delete(activation.target)) loaderActivations.add(activation);
   const position = takePosition(context, activation.target);
   if (position) incoming.set(activation, position);
 }
@@ -88,7 +95,8 @@ export function synchronousSites(context: TExecutionContext, limit: number): Pre
     if (!position || !activation) return { sites, tail: "unknown" };
     const wrapper = wrappers.has(activation.target);
     sites.push({ ...position, wrapper });
-    if (wrapper) return { sites, tail: "commonjs" };
+    if (wrapper) return loaderActivations.has(activation)
+      ? { sites, tail: "commonjs", nestedLoader: true } : { sites, tail: "commonjs" };
     position = incoming.get(activation);
     activation = activation.parent;
   }

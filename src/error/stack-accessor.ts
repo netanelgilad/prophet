@@ -1,4 +1,4 @@
-import { SourceSite } from "../execution-context/source-sites";
+import { CapturedSite } from "../execution-context/source-sites";
 import { invoke, readMember } from "../ASTResolvers";
 import { Array as ESArray } from "../array/Array";
 import { isObjectValue, withValue } from "../conversion/toString";
@@ -14,9 +14,9 @@ import { createCallSite } from "./call-site";
 // Explicit internal heap storage, never a guest value or host getter. The
 // absent cache is distinct from the VM's undefined value. A conditional
 // heap merge can select this slot, an ordinary value or an absent property.
-type StackAccessor = { type: "stack-accessor"; frameCount: number; sites?: ReadonlyArray<SourceSite>; cached?: Any };
+type StackAccessor = { type: "stack-accessor"; frameCount: number; sites?: ReadonlyArray<CapturedSite>; cached?: Any };
 
-export function stackAccessor(sites: SourceSite[]): StackAccessor {
+export function stackAccessor(sites: CapturedSite[]): StackAccessor {
   return sites.length === 0 ? { type: "stack-accessor", frameCount: 0 } :
     { type: "stack-accessor", frameCount: sites.length, sites: Object.freeze(sites.map(site => Object.freeze(site))) };
 }

@@ -94,7 +94,7 @@ export function createCommonJSLoaderFromResolver(
     return loadRequest(request.value, context, parent);
   };
 
-  const initialize = (filename: string, source: string, format: ModuleFormat, context: TExecutionContext): BranchResult => {
+  const initialize = (filename: string, source: string, format: ModuleFormat, context: TExecutionContext, nested: boolean): BranchResult => {
     const scopedRequire: FunctionBinding = {
       ...ESFunction(function*(_self, args, caller) {
         return requireFrom(args.length ? args[0] : Undefined, filename, caller);
@@ -120,7 +120,7 @@ export function createCommonJSLoaderFromResolver(
         result = [loaderError("SyntaxError"), entered];
       }
     } else {
-      result = executeCommonJS(source, filename, entered, module, scopedRequire, format === "ambiguous");
+      result = executeCommonJS(source, filename, entered, module, scopedRequire, format === "ambiguous", nested);
     }
     return mapCompletions(result, (value, after) => {
       if (isThrownValue(value)) {
@@ -133,15 +133,15 @@ export function createCommonJSLoaderFromResolver(
   };
 
   const cachedOrInitialize = (
-    entry: Any, filename: string, context: TExecutionContext
+    entry: Any, filename: string, context: TExecutionContext, nested: boolean
   ): BranchResult => {
     const choice = choiceOf(entry);
     if (choice) return evaluateBranches(choice.condition, context,
-      branch => cachedOrInitialize(choice.consequent, filename, branch),
-      branch => cachedOrInitialize(choice.alternate, filename, branch));
+      branch => cachedOrInitialize(choice.consequent, filename, branch, nested),
+      branch => cachedOrInitialize(choice.alternate, filename, branch, nested));
     if (!isUndefined(entry)) return [getProperties(entry as WithProperties, context).exports, context];
     const format = resolver.format(filename);
-    return initialize(filename, resolver.readSource(filename), format, context);
+    return initialize(filename, resolver.readSource(filename), format, context, nested);
   };
 
   const loadRequest = (request: string, context: TExecutionContext, parent?: string): BranchResult => {
@@ -157,7 +157,7 @@ export function createCommonJSLoaderFromResolver(
       if (path === undefined) return [loaderError("Error", "MODULE_NOT_FOUND"), context];
       const entries = getProperties(cache, context);
       const entry = Object.prototype.hasOwnProperty.call(entries, path) ? entries[path] : Undefined;
-      return cachedOrInitialize(entry, path, context);
+      return cachedOrInitialize(entry, path, context, parent !== undefined && /\.c?js$/.test(path));
     } catch (error) {
       if (error instanceof InvalidPackageConfig) {
         return [loaderError("Error", "ERR_INVALID_PACKAGE_CONFIG"), context];

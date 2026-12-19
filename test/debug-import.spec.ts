@@ -742,7 +742,7 @@ test("Express Route registers a handler and distinguishes methods",()=>{
   }
 });
 
-test("Express Router reaches depd stack capture through its original dependencies",()=>{
+test("Express Router reads its caller from depd before allocating a null-prototype object",()=>{
   installExpressRoute();
   for(const name of ["utils-merge","depd","parseurl","setprototypeof"]) {
     copySync(resolve("node_modules",name),join(directory,"node_modules",name));
@@ -767,15 +767,20 @@ test("Express Router reaches depd stack capture through its original dependencie
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/Error.captureStackTrace/);
-  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
-  expect(result.current.value.sourceFile).toBe(join(directory,"node_modules/depd/index.js"));
+  expect(result.diagnostic).toBe("Value is not callable");
+  const origin=join(directory,"node_modules/depd/index.js");
+  expect(result.current.value.sourceFile).toBe(origin);
+  for (const path of effectPaths(result.current.value.effects)) {
+    const calls=path.events.filter(e=>e.kind==="call" && e.call.origin.sourceFile===origin).map(e=>e.call);
+    expect(calls.filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(1);
+    expect(calls.filter(c=>c.operation==="process.env.get").map(c=>(c.args[0] as TESString).value))
+      .toEqual(["NO_DEPRECATION","TRACE_DEPRECATION"]);
+  }
 
-  // Confirm the exact
-  // call site separately, without modifying any package or simulating a stack.
+  // Confirm the next operation separately without altering the package.
   const probe=`
     const marker={};
-    Error.captureStackTrace=function(){throw marker;};
+    Object.create=function(proto){if(proto===null)throw marker;throw "unexpected";};
     try { require("express/lib/router"); } catch (error) { module.exports=error===marker; }
   `;
   expect(native(probe)).toBe(true);
@@ -1461,4 +1466,58 @@ test("bounded stack methods stay read-only through a derived receiver",()=>{
   const result=analyze(source);
   expect(result.diagnostic).toBeUndefined();
   expect(result.completion).toMatchObject({value:true});
+});
+
+const nestedTrace = `
+  function capture() {
+    const t={};
+    Error.captureStackTrace(t);
+    return t;
+  }
+  function factory(){return capture();}
+  module.exports=factory();
+`;
+
+test("a fresh nested CommonJS capture keeps seven opaque loader frames through delayed formatting",()=>{
+  writeFileSync(join(directory,"nested.cjs"),nestedTrace);
+  const source=`
+    const target=require("./nested.cjs");
+    Error.prepareStackTrace=(_,sites)=>sites;
+    const frames=target.stack;
+    const tail=frames.slice(3);
+    module.exports=frames.length===10 && frames[2].getFileName()===__dirname+"/nested.cjs" &&
+      frames[2].getFunctionName()===null && tail.length===7 &&
+      tail[0]!==tail[1] && tail[6]===frames[9] && tail[0].getFileName===frames[0].getFileName &&
+      target.stack===frames;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("an opaque loader site has identity but no invented source location",()=>{
+  writeFileSync(join(directory,"nested.cjs"),nestedTrace);
+  const source=`
+    const target=require("./nested.cjs");
+    Error.prepareStackTrace=(_,sites)=>sites;
+    const frames=target.stack;
+    module.exports=process.env.SELECT==="yes"?frames[3].getFileName():frames[2].getLineNumber();
+  `;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done))throw Error("expected opaque frame branch");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("opaque")});
+  expect(done.alternate[0]).toMatchObject({value:native(source,{SELECT:"no"})});
+});
+
+test("a required module cannot claim an eighth loader frame",()=>{
+  writeFileSync(join(directory,"nested.cjs"),nestedTrace);
+  const result=analyze('Error.stackTraceLimit=11;module.exports=require("./nested.cjs");');
+  expect(result.diagnostic).toMatch(/exceeds known synchronous/);
+});
+
+test("a function exported from a nested module cannot borrow its old loader frames",()=>{
+  writeFileSync(join(directory,"nested.cjs"),'module.exports=function f(){const t={}; Error.captureStackTrace(t);return t;};');
+  expect(analyze('const f=require("./nested.cjs");module.exports=f();').diagnostic).toMatch(/exceeds known synchronous/);
 });

@@ -60,7 +60,7 @@ export function evaluateCommonJS(
 // same record can enter the cache before any source executes (including cycles).
 export function executeCommonJS(
   source: string, filename: string, caller: TExecutionContext,
-  module: WithProperties, require: FunctionBinding, detectModuleSyntax = false
+  module: WithProperties, require: FunctionBinding, detectModuleSyntax = false, nested = false
 ): BranchResult {
   if (!isAbsolute(filename)) throw new Error("CommonJS execution requires an absolute filename");
   const body = moduleBody(source);
@@ -89,7 +89,7 @@ export function executeCommonJS(
   const prepared = ExecutionContext({ ...caller.value, environments });
   const creation = ExecutionContext({ ...prepared.value, environment, strict: false, sourceFile: path });
   const fn = createFunction(wrapper.body.body, wrapper.params, creation);
-  registerModuleSites(wrapper, fn, path, body, source.startsWith("\uFEFF"));
+  registerModuleSites(wrapper, fn, path, body, source.startsWith("\uFEFF"), nested);
   const result = evaluateThrowableIterator(fn.function.implementation(exported, args,
     ExecutionContext({ ...prepared.value, thisValue: exported })));
   return mapCompletions(result, (completion, after) => [
