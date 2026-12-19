@@ -1,6 +1,7 @@
 import { Any, isArray, isESNull, isESNumber, Undefined, WithProperties } from '../types';
 import { getArrayElements, getProperties } from '../execution-context/Heap';
 import { TExecutionContext } from '../execution-context/ExecutionContext';
+import { isOpaqueReference } from '../execution-context/opaque-reference';
 import { getObjectPrototype, prototypeOf } from '../Object/prototype';
 import { ArrayValue, TArray } from './Array';
 import { arrayBoundary, getArrayPrototype, hasDefaultArrayPrototypeIndexedLookup } from './prototype';
@@ -24,7 +25,9 @@ export function assertOrdinaryArrayIterator(value: Any, context: TExecutionConte
     return arrayBoundary('spread requires an ordinary array argument, not other iterables');
   }
   const array = value as ArrayValue;
-  if (array.propertyAccess || array.unknownProperties || array.unmodeledPrototype ||
+  if (isOpaqueReference(array) || array.hostSlots || array.ownPropertyModel !== "unmodeled" ||
+    !array.modeledPrototype || prototypeOf(array, context) !== getArrayPrototype() ||
+    array.propertyAccess || array.unknownProperties || array.unmodeledPrototype ||
     array.unmodeledOwnPropertyInspection ||
     (array.unmodeledPropertyReads && array.unmodeledPropertyReads.length) ||
     array.prototype !== getArrayPrototype() ||
@@ -32,6 +35,10 @@ export function assertOrdinaryArrayIterator(value: Any, context: TExecutionConte
     (array.wellKnownSymbols && array.wellKnownSymbols.size)) {
     return arrayBoundary('exotic/accessor/custom-iterator array spread operands');
   }
+  assertIteratorPrototypeChain(context);
+}
+
+export function assertIteratorPrototypeChain(context: TExecutionContext): void {
   // A guest write to Array.prototype[Symbol.iterator] (or any symbol slot on
   // the intrinsic links) would redirect iteration; prove the chain carries no
   // symbol state and no custom links before answering from current elements.
@@ -42,7 +49,7 @@ export function assertOrdinaryArrayIterator(value: Any, context: TExecutionConte
   }
   for (const link of [getArrayPrototype(), getObjectPrototype()]) {
     const model = link as WithProperties;
-    if ((model.wellKnownSymbols && model.wellKnownSymbols.size) ||
+    if (isOpaqueReference(model) || model.hostSlots || (model.wellKnownSymbols && model.wellKnownSymbols.size) ||
       model.unknownProperties || model.unmodeledPrototype || (link === getObjectPrototype() && model.propertyAccess)) {
       return arrayBoundary('unresolved inherited symbol state in spread operands');
     }

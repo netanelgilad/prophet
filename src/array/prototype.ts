@@ -90,7 +90,9 @@ export function getArrayPrototype(): ArrayValue {
       tuple(createValuesIterator(receiver, branch), branch));
   });
   Object.assign(prototype.properties, {
-    values: valuesMethod,
+    values: Object.assign(valuesMethod, {unmodeledPropertyWrites: [
+      ...valuesMethod.unmodeledPropertyWrites, "call", "apply", "prototype", "constructor"
+    ]}),
     push: method('push', 1, function*(self, args, context) { return push(self, args, context); }),
     unshift: method('unshift', 1, function*(self, args, context) { return unshift(self, args, context); }),
     reverse: method('reverse', 0, function*(self, args, context) {

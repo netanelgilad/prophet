@@ -42,8 +42,9 @@ import { withAnalysisFailureContext } from "./execution-context/analysis-failure
 import { unimplemented } from "@deaven/unimplemented";
 import { Array as ESArray, TArray, ArrayValue } from "./array/Array";
 import { assignJoinedArray, assertOrdinaryArrayWrite } from "./array/joined-write";
-import { getArrayPrototype, getArrayValuesMethod } from "./array/prototype";
-import { assertOrdinaryArrayIterator, ordinarySpreadElements } from "./array/spread";
+import { checkValuesReceiver } from "./array/iterator";
+import { getArrayValuesMethod } from "./array/prototype";
+import { ordinarySpreadElements } from "./array/spread";
 import { choiceOf, isChoice } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { maxArrayVectorLength, getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
@@ -212,7 +213,7 @@ export function withMemberReference(
   return withMemberOperands(ast, context, (object, key, branch) => {
     if (iteratorRead && iteratorKeys.has(key)) {
       return withValue(object, branch, (receiver, selected) => {
-        if (receiver !== getArrayPrototype()) assertOrdinaryArrayIterator(receiver, selected);
+        checkValuesReceiver(receiver, selected);
         return iteratorRead(receiver, getArrayValuesMethod(), selected);
       });
     }
