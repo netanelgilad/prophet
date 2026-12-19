@@ -2,7 +2,7 @@ import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from ".
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { Undefined } from "../src/types";
-import { assertPinnedNode, compareModule } from "./commonjs/oracle";
+import { assertPinnedNode, compareModule, withModuleFixture, nodeModuleObservation } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
 for (const [title, source] of [
@@ -84,4 +84,26 @@ for (const expr of [
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.consequent[1].value.scope.n).toMatchObject({value:0});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("a sloppy write to unmapped callee stops after the right hand side on the affected branch",()=>{
+  const source=`
+    function strictArgs(){"use strict";return arguments;}
+    const obj=strictArgs();
+    let n=0;
+    if(flag){try{obj.callee=++n;}catch(e){if(e instanceof TypeError)n++;}}
+    else n=3;
+  `;
+  // Pinned V8 silently ignores this sloppy write even though the descriptor
+  // exposes the realm's throwing setter. Do not infer either outcome.
+  withModuleFixture("const flag=true;"+source+"module.exports=n===1;",path=>{
+    expect(nodeModuleObservation(path)).toMatchObject({kind:"return",value:{type:"boolean",value:true}});
+  });
+  expect(compareModule('"use strict"; const flag=true;'+source+"module.exports=n===2;").loaded)
+    .toMatchObject({value:true});
+  const [done]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  if(!isForkedCompletion(done))throw Error("Expected an explicit sloppy callee write boundary");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+  expect(done.alternate[1].value.scope.n).toMatchObject({value:3});
 });

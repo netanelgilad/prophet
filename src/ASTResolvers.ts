@@ -612,7 +612,14 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   const hostWrite = writeHostProperty(object, name, assigned, context);
   if (hostWrite) return hostWrite;
   const callee = name === "callee" && calleeAccessor(object);
-  if (callee) return invoke(callee, [assigned], context, object);
+  if (callee) {
+    // Pinned Node ignores a sloppy write despite the exposed throwing
+    // setter. Preserve the evaluated RHS until that difference is modeled.
+    if (!context.value.strict) return withAnalysisFailureContext(context, () => {
+      throw new UnsupportedAnalysisError("Sloppy assignment to unmapped arguments.callee");
+    });
+    return invoke(callee, [assigned], context, object);
+  }
   const unmodeledWrites = (object as WithProperties).unmodeledPropertyWrites;
   if ((object as WithProperties).ownPropertyModel === "host-data" ||
       (unmodeledWrites && unmodeledWrites.includes(name))) {
