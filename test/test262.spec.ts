@@ -13,6 +13,8 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  "built-ins/Date/TimeClip_negative_zero.js",
+  "built-ins/Date/prototype/getTime/this-value-valid-date.js",
   "built-ins/Array/prototype/values/returns-iterator.js",
   // P097 arguments objects, strict restrictions and non-aliasing.
   "language/arguments-object/10.5-1-s.js",
