@@ -100,3 +100,24 @@ for(const key of ["0","valueOf","toString","name","caller","prototype","length",
     expect(ctx.value.scope.reads).toMatchObject({value:0});
   });
 }
+
+test("a host-augmented interpreted function cannot bypass descriptor storage",()=>{
+  const [,base]=evaluateCode("function f(){}",nodeInitialExecutionContext);
+  const target=base.value.scope.f;
+  Object.assign(target,{propertyAccess:{read(name:string,context:typeof base){
+    if(name==="x")return [ESBoolean(false),context];
+    return undefined;
+  }}});
+  const [done]=evaluateCode('Object.defineProperty(f,"x",{get:function(){return true;}});f.x;',base);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+test("a symbolic choice of function sandboxes cannot expose accessor storage",()=>{
+  const [done]=evaluateCode(`
+    const vm=require("vm");
+    function a(){}function b(){}
+    Object.defineProperty(a,"x",{get:function(){return 3;}});
+    vm.runInContext("typeof x",vm.createContext(flag?a:b));
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});

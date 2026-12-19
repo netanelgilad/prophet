@@ -85,6 +85,13 @@ export function defineProperty(args: Any[], context: TExecutionContext): BranchR
       withValue(key, converted, (name, after) => {
         if (!isESString(name) || typeof name.value !== "string") return unsupported("open property key");
         const callable = !!functionDefinition(target) && !(target as {nonConstructible?:boolean}).nonConstructible;
+        const model = target as WithProperties;
+        if (callable && (model.propertyAccess || model.hostSlots || model.unknownProperties ||
+            model.unmodeledPrototype || model.unmodeledOwnPropertyInspection || model.wellKnownSymbols ||
+            model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name.value) ||
+            model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value))) {
+          return unsupported("custom function property model");
+        }
         if (callable && (isArrayIndex(name.value) ||
             ["name","length","prototype","caller","arguments","valueOf","toString"].includes(name.value))) {
           return unsupported("reserved or indexed function key");

@@ -11,6 +11,7 @@ import { TESObject, ESObject } from "../Object";
 import { createNewObjectFromConstructor } from "../Function/construct";
 import { tuple } from "@deaven/tuple";
 import { SyntaxErrorConstructor } from "../error/SyntaxError";
+import { choiceOf } from "../symbolic";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { getProperties } from "../execution-context/Heap";
 
@@ -38,8 +39,8 @@ export const vm = {
         ) {
           // Copying a function's property table could expose internal
           // descriptor storage without invoking a guest accessor.
-          if (args[1] && (args[1] as {type?:string}).type === "function") {
-            throw new UnsupportedAnalysisError("vm.runInContext with a function sandbox");
+          if (args[1] && (choiceOf(args[1]) || (args[1] as {type?:string}).type === "function")) {
+            throw new UnsupportedAnalysisError("vm.runInContext with a function or conditional sandbox");
           }
           const evalExecContext = ExecutionContext({
             ...execContext.value,
