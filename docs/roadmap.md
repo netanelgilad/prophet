@@ -1158,3 +1158,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P137](agent-tasks/P137-parser-classes/task.md) Retain the identity of fs.ReadStream without executing a filesystem operation.
 
 [P138](agent-tasks/P138-readstream/task.md) Inspect the remaining collection checks in object-inspect.
+
+[P139](agent-tasks/P139-weak-probes/task.md) Preserve the sibling path when later prototype inspection hits an unavailable method.

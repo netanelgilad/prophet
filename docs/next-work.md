@@ -1,8 +1,8 @@
-# Next work after P138
+# Next work after P139
 
 ## Current checkpoint
 
-Inspect the remaining collection checks in object-inspect.
+Preserve the sibling path when later prototype inspection hits an unavailable method.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

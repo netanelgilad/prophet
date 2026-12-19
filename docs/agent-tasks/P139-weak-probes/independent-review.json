@@ -1,0 +1,42 @@
+{
+  "task": "P139",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "50f1abb3dfa8b2be194346fc4a102ff9a1f8e3f6",
+  "base": "a9872fd65f4e7dc8dff268d82a4a5ff3b682ca8c",
+  "before": {
+    "src/collection/intrinsics.ts": "214dc135b382f5ad6d60f6ca6bb9f9b7e8bfd8adaf2b448d3be883116a27f74a",
+    "src/execution-context/ESInitialGlobal.ts": "52d5e3f171c22365e4d2107f267afbd499f80ca0d36048829c269e5dffe661cf",
+    "test/test262.spec.ts": "b9ae18c29a9b8e97fa88437acd29870a1c6b8ce58524f672dda981e1afa4cad1",
+    "test/weak-collection-probes.spec.ts": "c9bd8e272125c4a393f18da34fe44911467ee7ced4d449fa170fb7999b68e178"
+  },
+  "after": {
+    "src/collection/intrinsics.ts": "214dc135b382f5ad6d60f6ca6bb9f9b7e8bfd8adaf2b448d3be883116a27f74a",
+    "src/execution-context/ESInitialGlobal.ts": "52d5e3f171c22365e4d2107f267afbd499f80ca0d36048829c269e5dffe661cf",
+    "test/test262.spec.ts": "b9ae18c29a9b8e97fa88437acd29870a1c6b8ce58524f672dda981e1afa4cad1",
+    "test/weak-collection-probes.spec.ts": "c9bd8e272125c4a393f18da34fe44911467ee7ced4d449fa170fb7999b68e178"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-before.txt": "589efadadca499dbadef16aa8ee3d4a14fda1fd735e030bf0501919d470a618b",
+    "review-after.txt": "589efadadca499dbadef16aa8ee3d4a14fda1fd735e030bf0501919d470a618b",
+    "review-controls.ts": "81c2a7cdd108d19fd2cd0381268bb6a114d36b98e5799e8912520c6ba4320a0d",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "95170231263f7b0ac462d9476f638ed1d2287f0276e81eb8c099044018d84001",
+    "review-extra.log": "496e7808cd1bb447c7f10995942ab9faf66cb6ad22441ea3170fadcce4984bd6",
+    "review-active.log": "6d902dc83e3d940ed83df04c719a8f480c266215f7ee0136acb4208a38c077f1",
+    "review-frozen-candidates.json": "479bb143ed1f8f28a00c8ce331fe8f0df93a9c05ea6f8d700f66b2c9f0db622f",
+    "review-native.cjs": "2c4ba37a1c08857f7d0ae4be297b801602a0f037943fe60161c5c633a8c504fa",
+    "review-native.json": "ecd51efd094d129f1121fbd75cb2a3b099815d0d14e5435141cbfd5af436906d",
+    "review-symbols.json": "1e7a16be0b6588e86b3875293ee543d111f3844c4e20bbdb6621d589cbf0374b"
+  },
+  "checks": [
+    "Verified merged frozen diff and checksums. Stable patch id a9e4340f4e22249123a4d0989762743b842baf4b identical to original 5cde8da..d1ec073. Typecheck clean and 205 focused tests passed in 9 suites.",
+    "48 extra controls passed, including bound prototype injection, metadata, mutations, alias survival after global replacement, wrong receiver and opaque input siblings.",
+    "Locked 163-file weak collection survey reproduced, 5 whole green and active. 20 active Map/Set and weak modes passed. Independent native rerun reproduces 320/326 modes, all deviations confined to three inactive Symbol rejection files. Direct Node probes accept fresh and well-known symbols as weak keys and reject registered symbols and numbers."
+  ],
+  "limitations": [
+    "No weak storage, garbage collection, valid construction, or genuine instance operation support. 158 inactive weak files, including 35 blocked by metadata. Six inactive symbol rejection modes conflict with pinned Node. No full suite or push."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "task": "P139 WeakMap, WeakSet and WeakRef feature probes",
+  "worker": "/root/uppercase_review",
+  "head": "d1ec07369a597d2d558c4658f0741304383cf4d0",
+  "implementation": "023fb0150b4d32d82a10923fc240a9bf41781852",
+  "base": "5cde8da2fb6dccb6478c9068281b8714e9c5a0f8",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/collection/intrinsics.ts": "33644ee53c7663556e811463dd2f8c748d0517127e203f906d182672e66102a2",
+    "src/execution-context/ESInitialGlobal.ts": "eb53b282df0ceb393c65d74c5b2e9b36bf3a28416816cfb91ae05c27638be86f",
+    "test/test262.spec.ts": "f55d248907079dfe348d6b7847af39cf7a66a9037cf9d28a634c227784cb5d90",
+    "test/weak-collection-probes.spec.ts": null
+  },
+  "after": {
+    "src/collection/intrinsics.ts": "214dc135b382f5ad6d60f6ca6bb9f9b7e8bfd8adaf2b448d3be883116a27f74a",
+    "src/execution-context/ESInitialGlobal.ts": "52d5e3f171c22365e4d2107f267afbd499f80ca0d36048829c269e5dffe661cf",
+    "test/test262.spec.ts": "b9ae18c29a9b8e97fa88437acd29870a1c6b8ce58524f672dda981e1afa4cad1",
+    "test/weak-collection-probes.spec.ts": "c9bd8e272125c4a393f18da34fe44911467ee7ced4d449fa170fb7999b68e178"
+  },
+  "checks": [
+    "Initial 46 failing probes before implementation, then all passed. Follow-up conditional unsupported receiver guard control passed.",
+    "14 focused suites 400 passed including 47 weak collection tests, own descriptors, inherited mutation protection, construction and CLI runtime",
+    "Test262 built-ins/(WeakMap|WeakSet|WeakRef|Map|Set)/ filter 20 passed, 4964 excluded or skipped",
+    "typecheck and git diff --check clean"
+  ],
+  "package": {
+    "name": "object-inspect",
+    "version": "1.13.4",
+    "archive": "object-inspect-npm-1.13.4-4e741f9806-582810c6a8.zip",
+    "sha512": "582810c6a8d2ef988ea0a39e69e115a138dad8f42dd445383b394877e5816eb4268489f316a6f74ee9c4e0a984b3eab1028e3e79d62b1ed67c726661d55c7a8b",
+    "files": {
+      "node_modules/object-inspect/index.js": "9aad508be54fbe29d82145d54352e7a19c01e19b70e1202b0123449fe9afcde6",
+      "node_modules/object-inspect/package.json": "21c5c63f653705f44a60f5fe93752b231caf6ff07b01805740bd89b71b2d6d8a"
+    },
+    "observations": "Read-only Express import probe advances through WeakMap, WeakSet, WeakRef to Boolean.prototype.valueOf at object-inspect index.js line 15. Existing test stale at Map failure, left for root. No whole-package import success claim."
+  },
+  "survey": {
+    "pin": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "scope": "Complete built-ins/WeakMap and WeakSet subtrees. No WeakRef files at this pin, installed files and harness compared byte-for-byte with locked Yarn cache",
+    "files": 163,
+    "variants": 256,
+    "metadataBlocked": 35,
+    "baseline": 0,
+    "newlyPassing": 5,
+    "totalPassing": 5,
+    "activated": 5,
+    "nativePassed": 320,
+    "nativeFailures": [
+      {
+        "file": "built-ins/WeakMap/prototype/set/key-not-object-throw.js",
+        "sha256": "3dfe3a94f17ece243bd1980059e8f32f5d149266166d964763a2ffb2a240d9d1",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+          "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+        ]
+      },
+      {
+        "file": "built-ins/WeakSet/prototype/add/value-not-object-throw.js",
+        "sha256": "d7923694fa68599be14c8a4222270836e9f30677d0c39e4a4d59781dfbd68e66",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+          "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+        ]
+      },
+      {
+        "file": "built-ins/WeakSet/symbol-disallowed-as-weakset-key.js",
+        "sha256": "7ed368caa59b1182a5f27757bb0ae08f08bbd17c652d249e1d6c87f154719efe",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+          "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+        ]
+      }
+    ],
+    "nativeDrift": "Node 24.21.0 accepts unregistered Symbol() keys for WeakMap and WeakSet. The pinned Test262 files expect TypeError, see symbol-keys.json. No overlap with activated files.",
+    "notes": "All native files and variants with fresh contexts and cross-realm helper, plus full red and green Prophet survey using temporary Jest spec in git archives. No partial activations."
+  },
+  "limitations": [
+    "WeakMap, WeakSet, WeakRef constructor and prototype identity, has and deref metadata, invalid receivers only. No instance construction or actual weak storage or GC outcomes. No WeakRef files at this Test262 revision. Pinned native Jest oracle covers WeakRef.",
+    "General descriptors, mutation, enumeration, specialized hidden slots, private receivers, valid weak operations remain guarded. Weak collection prototypes never receive strong collection size descriptors.",
+    "No full suite, docs, Express spec changes or push."
+  ],
+  "artifacts": {
+    "active.log": "806072c9ff3f29a7eac9339ca558b5e189f52c767464f3004db852cbfed2debb",
+    "focused.log": "dd6b59b1edc309d82cf0d87d573aba619d5bbc4d021d2288b5ebb3e54a748c65",
+    "red.log": "cbb37a7d6acdbf3b6109bcd39814e1469933825f20c2039b757aa8f5d9ff8bdc",
+    "symbol-keys.json": "2391b2389e89f95e5c1e0eb3065cf8a398636477421003607fb2b3dde667f098",
+    "green.log": "6eaf9e1fd732820e4ab56804a8e4f4c8d7e57e47e3ab0545f8c400dc416c7548",
+    "frontier.log": "0a34d1337e1e4419e2b5656d8185e48e83cb7e65ee75df018973ee3121be2521",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "survey.py": "a61ff65e684dd2ba344ea1a4a52dec252be16c7c1700ba31c578841abc254696",
+    "survey.txt": "31a78868bb74e59d85243c1910ecb8fd4b95da2b02bb96977b8e99edd70d2204",
+    "archive.json": "31006a60cc77e5dede0ebedfc4ac86ff36a4f606a93f623413f0d171fe00799e",
+    "red-summary.json": "10be4f4c94cd9f0a6f8010296612d1f2e2c5422da27c42f1ae5d3fd8f0775d3c",
+    "summary.json": "654667c3618f5d5ad0ed02d0e54fc18c6cdaa1753308acc1e4e557b93369724f",
+    "red-candidates.json": "15218420f0c2afeab8612da26188754e954b74a88d27caf5f5c495a9f7b701e8",
+    "candidates.json": "479bb143ed1f8f28a00c8ce331fe8f0df93a9c05ea6f8d700f66b2c9f0db622f",
+    "native.cjs": "b6d6c53b05cbe356f7ec230245784c4d64c7bbf2995eec9a01fe921a26c316dc",
+    "native.json": "ecd51efd094d129f1121fbd75cb2a3b099815d0d14e5435141cbfd5af436906d",
+    "native-summary.json": "ce4a3a92a2e38714b13ebcdc39f464eb131ca02775c096ee4ba0b90210d22911"
+  }
+}

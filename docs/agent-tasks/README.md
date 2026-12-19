@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P139 Weak collection and WeakRef probes
+
+[Task](P139-weak-probes/task.md), [review](P139-weak-probes/review.md)
+and [validation](P139-weak-probes/evidence.json). Codex uppercase_review modeled the weak collection identities and guarded receivers.
+Codex exec_review independently reviewed the change.
+
 ## P138 Filesystem stream constructor identity
 
 [Task](P138-readstream/task.md), [review](P138-readstream/review.md)

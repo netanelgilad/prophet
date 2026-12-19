@@ -3227,3 +3227,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain construction, calls, brand checks, arbitrary members and filesystem stream effects. Other unavailable filesystem members continue to stop their path.
 TEST-001 retains [46 historical skips](agent-tasks/P138-readstream/test262-inventory.json).
 No stable gap closes.
+
+## P139 reconciliation — Weak collection and WeakRef probes
+
+LIB-001 and TEST-001 retain weak collection construction and storage, reachability, the absent WeakRef corpus and six divergent native variants. No divergent case is active. See the [survey](agent-tasks/P139-weak-probes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P139-weak-probes/test262-inventory.json).
+No stable gap closes.

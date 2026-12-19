@@ -430,3 +430,7 @@ Map and Set have stable constructor, prototype, forEach and size getter identiti
 ## Filesystem stream constructor identity
 
 The filesystem module exposes a stable ReadStream function reference. The reference does not create a stream. Calling or constructing it and testing unclassified receiver brands remain unresolved. Both embeddings and the CLI use the same filesystem boundary.
+
+## Weak collection and WeakRef probes
+
+WeakMap, WeakSet and WeakRef expose callable and prototype identities for has or deref. Their incompatible receivers have explicit errors for supported types. Reachability, storage and garbage collection remain unmodeled.
