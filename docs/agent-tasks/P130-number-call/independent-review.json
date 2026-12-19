@@ -1,0 +1,43 @@
+{
+  "task": "P130",
+  "reviewer": "Codex lookahead_review",
+  "verified": "e7c17bc25c45edc6a9214e09974505caae0a82f3",
+  "base": "6c4de1d728d41636cfd6feba665a9757383aa580",
+  "before": {
+    "src/conversion/classifiedNumber.ts": "5332a414d962d85be20135a8118203e750479186fd32d4764804c93992b2c92d",
+    "src/execution-context/ESInitialGlobal.ts": "ffde5cb0271435b0c0eb74c7d526b8b08d5530daa9bf2adb12edcb8fe121842b",
+    "src/number/Number.ts": "d860c76885732fb65e1c60d4ec68447dde3eebbdb79960b8167e6bf3abb7911d",
+    "test/cli-runtime.spec.ts": "e89f5401cf5d65a3764ee5dba73e45a40243c265997a05d94e1684442782b2c8",
+    "test/legacy-intrinsic-boundaries.spec.ts": "8bf228faf306544e1bdd7bb1255cd92997113fe6f78d36622d2ca9b6949bd46a",
+    "test/number-conversion.spec.ts": "2637d7f56f09ee4032e644acb44be1ddff9368781eb2783baedfbbbf7d708698",
+    "test/test262.spec.ts": "6e3f4cd0a756ba67b734ac303615d6210a4255a03058841e021a4f9d3b16ff96"
+  },
+  "after": {
+    "src/conversion/classifiedNumber.ts": "5332a414d962d85be20135a8118203e750479186fd32d4764804c93992b2c92d",
+    "src/execution-context/ESInitialGlobal.ts": "ffde5cb0271435b0c0eb74c7d526b8b08d5530daa9bf2adb12edcb8fe121842b",
+    "src/number/Number.ts": "d860c76885732fb65e1c60d4ec68447dde3eebbdb79960b8167e6bf3abb7911d",
+    "test/cli-runtime.spec.ts": "e89f5401cf5d65a3764ee5dba73e45a40243c265997a05d94e1684442782b2c8",
+    "test/legacy-intrinsic-boundaries.spec.ts": "8bf228faf306544e1bdd7bb1255cd92997113fe6f78d36622d2ca9b6949bd46a",
+    "test/number-conversion.spec.ts": "2637d7f56f09ee4032e644acb44be1ddff9368781eb2783baedfbbbf7d708698",
+    "test/test262.spec.ts": "6e3f4cd0a756ba67b734ac303615d6210a4255a03058841e021a4f9d3b16ff96"
+  },
+  "status": "approved",
+  "checks": [
+    "Frozen isolated archive verified before and after against seven changed Git blobs. Reviewed coercion order, no-argument zero, existing number passthrough, symbol and typed unknown guards, 16 active conversion limit, Number constructor remaining separate, cache and metadata changes.",
+    "Verified full statuses 2.0.2 archive against installed bytes and Yarn SHA512. Independent pinned native versus Prophet harness checked all 63 numeric status entries in code order and all reverse lowercase mappings, plus four native controls on inherited conversions, fallback mutation, constructor alias replacement and abrupt effects.",
+    "346 checks passed across 10 suites including P128 typeof fetch typed stop, shared math/array-like coercion paths, CLI and numeric aliases. Typecheck passed.",
+    "Verified exact archive and installed source hashes for all 281 Number Test262 files. Independent frozen survey produced identical 76 whole passing files, all active. Native repeated all 562 modes on pinned Node. Combined active 152 Number plus 52 Math.pow/E/PI variants passed."
+  ],
+  "limitations": [
+    "No full suite or push. Number wrappers remain unsupported. Partial static properties, mixed exotic input and custom primitive conversions are still outside the tested ordinary domain. 205 inactive Number Test262 cases."
+  ],
+  "artifacts": {
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-before.txt": "1f4e6cb432fd45ab2c16dff529b02eea1e23de4adafebb92d1abba00d855c76f",
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-survey.jsonl": "70b0ffa6f7da505f730613255714d270bc93753e240703517be383c885691ef8",
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-focused.log": "dd683393e12bd2572c62bd87098785e0e972d541c7f2c67f1dcfa115426b9991",
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-active.log": "ad244de4a5f0e25ec49e001d79430dfecc35959b37ff58be34012948cd7944bf",
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-native.log": "e6ec343a8dae2728211cb8d0b14e76ed6e9e02c4fb16b709585af5feb5094718",
+    "/Users/netanelgilad/.codex/prophet-validation/p130/review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test/p130-review.spec.ts": "3c54a406e0894155e75be473ce5702dcd51baa2729b7a3690f39ad5394c0f5fd"
+  }
+}

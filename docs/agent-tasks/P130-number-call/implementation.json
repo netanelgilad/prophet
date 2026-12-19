@@ -1,0 +1,80 @@
+{
+  "task": "P130 generic Number() conversion",
+  "worker": "/root/uppercase_review",
+  "head": "16b66a5452378dd6db8fef150a551ab316f50789",
+  "base": "6b5418eca18a145e5fa3b581d4d2c82c0638f590",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/conversion/classifiedNumber.ts": "178db0a034a0c6e54df8875106b9c82cbaf066a6abce8df8f4681a625796ab90",
+    "src/execution-context/ESInitialGlobal.ts": "f399b1008016cc138005dc8ea140f6f4152004901a36e9058fdf3ab1add63f85",
+    "src/number/Number.ts": "ed575cb24704c21092376b5639b56cccfa19b292c29255b1ffec0e8da9adf77e",
+    "test/cli-runtime.spec.ts": "639de157f330ace057bcaebf8ddef612995f3be4288d14577066d9d754f98920",
+    "test/legacy-intrinsic-boundaries.spec.ts": "8e90f09cf1672f4210281c0ed20034826dbf03ec2ed66718f7e5541fbe4e1eca",
+    "test/number-conversion.spec.ts": null,
+    "test/test262.spec.ts": "9eec9a48b356be83e25ea8ad9f75ed28a397f0a2664510f15709ce6504b48162"
+  },
+  "after": {
+    "src/conversion/classifiedNumber.ts": "5332a414d962d85be20135a8118203e750479186fd32d4764804c93992b2c92d",
+    "src/execution-context/ESInitialGlobal.ts": "ffde5cb0271435b0c0eb74c7d526b8b08d5530daa9bf2adb12edcb8fe121842b",
+    "src/number/Number.ts": "d860c76885732fb65e1c60d4ec68447dde3eebbdb79960b8167e6bf3abb7911d",
+    "test/cli-runtime.spec.ts": "a021d623c0c5b9e7ba95c8f06b612b9558e387c70437c6943d3a366c5cb556f9",
+    "test/legacy-intrinsic-boundaries.spec.ts": "8bf228faf306544e1bdd7bb1255cd92997113fe6f78d36622d2ca9b6949bd46a",
+    "test/number-conversion.spec.ts": "2637d7f56f09ee4032e644acb44be1ddff9368781eb2783baedfbbbf7d708698",
+    "test/test262.spec.ts": "3ce3c4b11db57c01e7500e4e484a7c76e323e85733ba12b1efe862e6e9770b7a"
+  },
+  "checks": [
+    "33 failing tests before implementation, then 89 passed across initial 3 suites. Added red metadata and method controls.",
+    "26 focused suites 567 passed including CLI runtime, legacy intrinsic, unchanged statuses 2.0.2, Number edge cases and classifiedNumber consumers",
+    "Test262 built-ins/Number filter 152 passed, 4522 excluded or skipped",
+    "typecheck and git diff --check clean"
+  ],
+  "package": {
+    "name": "statuses",
+    "version": "2.0.2",
+    "archive": "statuses-npm-2.0.2-2d84c63b8c-6927feb50c.zip",
+    "sha512": "6927feb50c2a75b2a4caab2c565491f7a93ad3d8dbad7b1398d52359e9243a20e2ebe35e33726dee945125ef7a515e9097d8a1b910ba2bbd818265a2f6c39879",
+    "files": {
+      "node_modules/statuses/index.js": "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a",
+      "node_modules/statuses/codes.json": "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b",
+      "node_modules/statuses/package.json": "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+    },
+    "observations": "Unmodified CommonJS require builds status.codes and status.code. Native and Prophet agree on representative codes and 404 message. No Express integration changes."
+  },
+  "survey": {
+    "pin": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "scope": "Complete built-ins/Number subtree, installed files and harness compared byte-for-byte with locked Yarn cache",
+    "files": 281,
+    "variants": 468,
+    "metadataBlocked": 47,
+    "baseline": 1,
+    "newlyPassing": 75,
+    "totalPassing": 76,
+    "activated": 76,
+    "nativePassed": 562,
+    "notes": "All native files and variants with fresh contexts and cross-realm helper, plus full red and green Prophet survey using temporary Jest spec in git archives. No partial activations."
+  },
+  "limitations": [
+    "Number primitive and ordinary object conversion through classifiedNumber. Array, callable, boxed, BigInt, Symbol, exotic hooks, unsupported coercion members and prototypes remain guarded. Unknown strings retain ToNumber expressions. 16 synchronous conversion depth limit.",
+    "Construction of boxed numbers and static Number constants/methods remain outside this increment. No full suite, docs or push."
+  ],
+  "artifacts": {
+    "active.log": "2436a24cb1e786b46dddc40d295b22e9fab1e3d5fee28e6a4e7c938ce512acee",
+    "focused.log": "a2bebb5976e898fdfbd36cc8a6454ff460a7334d722b0c19f5fa933ce2af4f54",
+    "red.log": "cdc14fd682475d90335a0eeb886c549e5197a1a3dae322ef96c60c801ad6f8cd",
+    "second-red.log": "0bd6e742f4ff29b6228e065e8d6412c771c0995a142d03be564e130bea0f420a",
+    "green.log": "59de30a917b2cdcd80d700e153732fdc54cc1d2e1c8db4999ad133c49613d003",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "survey.py": "40546399298464526dbe4b50bfb4d84a5b3b335172b4a32e58648d1d5ec37164",
+    "survey.txt": "f1b27a3e21239539cfd3e7a29144791f9eae982a774515a3ae939166cccf4239",
+    "archive.json": "be0b1875c7ffb9c9857de12f797054d3f5b1d80bfb1a9068f71d3495166dd167",
+    "red-summary.json": "c9dddf0b1926ed95a1075949068dee2526544a8979ae00609b73a67140af83c2",
+    "summary.json": "4180c3803def3f3667f8415d97dd88451593d87a1be8dfff1f8718f71f674ed4",
+    "red-candidates.json": "007aa91e75e55fb9dace96090d1c0afa2b33114fe668e4bc5b554a29749320da",
+    "candidates.json": "640b896c622574c924254691e21fba1a3e0236b4e79ae9a6b979b09252d63a11",
+    "native.cjs": "b6d6c53b05cbe356f7ec230245784c4d64c7bbf2995eec9a01fe921a26c316dc",
+    "native.json": "118e77602bc0b472ffb3733b203bdc5ded0e7d7fcfb0166acd31f6ff817509b6",
+    "native-summary.json": "086fb906227536179a2810df09cb3dea283f9d6d80ee794126829bbb588b8588"
+  }
+}

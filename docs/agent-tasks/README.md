@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P130 Number conversion and statuses
+
+[Task](P130-number-call/task.md), [review](P130-number-call/review.md)
+and [validation](P130-number-call/evidence.json). Codex uppercase_review implemented Number conversion and validated statuses.
+Codex lookahead_review independently reviewed the change.
+
 ## P129 Recognition of setImmediate
 
 [Task](P129-immediate/task.md), [review](P129-immediate/review.md)

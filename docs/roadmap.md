@@ -1138,3 +1138,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P128](agent-tasks/P128-opaque-host/task.md) Distinguish setImmediate detection from scheduling.
 
 [P129](agent-tasks/P129-immediate/task.md) Evaluate Number conversions during statuses initialization.
+
+[P130](agent-tasks/P130-number-call/task.md) Recheck the locked Express root and each delayed parser read.

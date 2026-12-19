@@ -1,8 +1,8 @@
-# Next work after P129
+# Next work after P130
 
 ## Current checkpoint
 
-Evaluate Number conversions during statuses initialization.
+Recheck the locked Express root and each delayed parser read.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

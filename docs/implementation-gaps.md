@@ -3173,3 +3173,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain immediate execution, timing and cancellation.
 TEST-001 retains [46 historical skips](agent-tasks/P129-immediate/test262-inventory.json).
 No stable gap closes.
+
+## P130 reconciliation — Number conversion and statuses
+
+LIB-001 and SYM-004 retain unsupported conversions, wrapper construction and 47 survey metadata failures. See the [survey](agent-tasks/P130-number-call/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P130-number-call/test262-inventory.json).
+No stable gap closes.

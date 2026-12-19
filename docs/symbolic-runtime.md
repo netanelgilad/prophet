@@ -402,3 +402,7 @@ The CommonJS async_hooks object has stable identity. Its operations remain unsup
 ## Recognition of setImmediate
 
 The CLI recognizes setImmediate as callable. A call records an attempted operation and ends that path as unsupported. No scheduling success or callback execution follows from the trace.
+
+## Number conversion and statuses
+
+Calling Number on supported primitive inputs performs numeric conversion. This covers the conversion during statuses initialization. General object conversion and wrapper construction remain separate work.
