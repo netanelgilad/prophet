@@ -1,3 +1,5 @@
+import { isForkedCompletion } from "../src";
+import { ESBoolean } from "../src/boolean/ESBoolean";
 import { CodeEvaluationError, evaluate, evaluateCode } from "../src/evaluate";
 import { isExecutionBoundary } from "../src/execution-context/Completion";
 import { effectPaths } from "../src/effects";
@@ -113,3 +115,23 @@ test("a nested failure retains its branch condition and inner scope, not a joine
   expect(resolveBoolean(checkpoint.value.scope.selected as TESBoolean, checkpoint.value.knowledge)).toBe(true);
   expect(console.inspectOutput(checkpoint)[0].chunks.map(chunk => chunk.value)).toEqual(["inner\n"]);
 });
+
+for (const key of ["__proto__", "'__proto__'"]) {
+  test("unsupported prototype setter keeps earlier initializer effects for " + key, () => {
+    const console = createConsoleModel();
+    const initial = setVariablesInScope(nodeInitialExecutionContext, {flag:ESBoolean(),console:console.module});
+    const [done] = evaluateCode(`
+      let n=0;
+      if(flag){
+        try { const obj={a:++n,b:console.log("before"),${key}:++n,c:++n}; }
+        catch(e){ n=99; }
+      } else n=4;
+    `,initial);
+    if(!isForkedCompletion(done))throw Error("Expected both literal and skip paths");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+    expect(console.inspectOutput(done.consequent[1])[0].chunks.map(chunk=>chunk.value)).toEqual(["before\n"]);
+    expect(done.alternate[1].value.scope.n).toMatchObject({value:4});
+    expect(console.inspectOutput(done.alternate[1])[0].chunks).toEqual([]);
+  });
+}
