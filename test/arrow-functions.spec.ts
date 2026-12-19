@@ -120,13 +120,12 @@ test("arguments can be an arrow parameter or an explicit local binding in sloppy
   `);
 });
 
-test("reading a captured implicit arguments object remains an explicit shared VM gap", () => {
-  expect(() => evaluateCode(`
+test("arrows retain the outer arguments object across calls", () => {
+  compare(`
     function outer() { return () => arguments; }
     const read = outer(17);
-    let caught = false;
-    try { read(); } catch (error) { caught = true; }
-  `, nodeInitialExecutionContext)).toThrow(/arguments objects/);
+    const result = read(8)[0]===17 && read()===read();
+  `);
 });
 
 test("arrows inherit strictness from their enclosing code", () => {

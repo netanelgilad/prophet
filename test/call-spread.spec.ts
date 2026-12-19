@@ -26,7 +26,7 @@ function compare(source: string) {
 }
 // Bounded ordinary-array call/new spread. Native controls are pinned Node
 // 24.21.0; the VM asserts the same answers for the supported domain and typed
-// boundaries elsewhere. The implicit arguments object and rest parameters are
+// boundaries elsewhere. Mapped arguments and rest parameters are
 // unmodeled in the VM, so arity is proven through named parameters.
 
 test('ordinary arrays spread in place, in order, including holes as undefined', () => {

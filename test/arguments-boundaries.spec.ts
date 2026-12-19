@@ -22,25 +22,26 @@ describe("implicit arguments boundaries", () => {
 
   test("does not accidentally read a host-supplied or enclosing arguments binding", () => {
     const initial = setVariablesInScope(nodeInitialExecutionContext, { arguments: ESNumber(99) });
-    expect(() => evaluateCode("function inspect() { return arguments; } inspect();", initial))
-      .toThrow(unsupportedArguments);
-    expect(() => evaluateCode(`
+    const [,context] = evaluateCode(`
+      function inspect() { return arguments; }
       function outer(arguments) {
         function inner() { return arguments; }
-        return inner();
+        return inner(7);
       }
-      outer(99);
-    `, nodeInitialExecutionContext)).toThrow(unsupportedArguments);
+      const proof = inspect().length === 0 && outer(99)[0] === 7;
+    `, initial);
+    expect(context.value.scope.proof).toMatchObject({value:true});
   });
 
-  test("keeps the unsupported boundary in returned functions and dynamic eval", () => {
+  test("escaped functions allocate fresh objects before dynamic eval", () => {
     const [, prepared] = evaluateCode(`
       function factory() {
         return function() { return eval("arguments"); };
       }
       const escaped = factory();
     `, nodeInitialExecutionContext);
-    expect(() => evaluateCode("escaped(17);", prepared)).toThrow(unsupportedArguments);
+    const [, after] = evaluateCode("const a=escaped(17), b=escaped(23); const proof=a!==b && a[0]===17 && b[0]===23;",prepared);
+    expect(after.value.scope.proof).toMatchObject({value:true});
   });
 
   test.each([

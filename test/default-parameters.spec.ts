@@ -270,22 +270,18 @@ test("ordinary defaults see the call receiver while arrow defaults retain their 
   `);
 });
 
-test("a skipped default does not require an implicit arguments object but reading it is still an explicit gap", () => {
+test("arguments distinguish omitted and explicit undefined inputs before parameter defaults", () => {
   compare(`
-    function run(value = arguments[0]) { return value; }
-    const result = run(7) === 7;
+    function run(value = arguments.length) { return value; }
+    const result = run(7) === 7 && run() === 0 && run(undefined) === 1;
   `);
-  expect(() => evaluateCode(`
-    function run(value = arguments[0]) { return value; }
-    try { run(); } catch (error) {}
-  `, nodeInitialExecutionContext)).toThrow(/arguments objects/);
 });
 
-test("eval redeclaration across an unmodeled implicit arguments binding stays an explicit gap", () => {
-  expect(() => evaluateCode(`
-    function run(value = eval("var arguments = 1")) { return value; }
-    try { run(); } catch (error) {}
-  `, nodeInitialExecutionContext)).toThrow(/arguments/);
+test("sloppy eval in a default may redeclare the implicit arguments binding", () => {
+  compare(`
+    function run(read=()=>arguments, value=eval("var arguments = 1")) { return read()===1 && arguments===1; }
+    const result=run();
+  `);
 });
 
 for (const parameters of ["...values", "{ value } = {}", "[value] = []"]) {

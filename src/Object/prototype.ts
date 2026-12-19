@@ -47,7 +47,8 @@ export function getObjectPrototype(): TESObject {
       // Deriving a tag from a partial host model's broad VM type would invent
       // a concrete result, including through an ordinary object's prototype.
       const type = (value as Type<string>).type;
-      const tag = (value as { errorData?: boolean }).errorData ? "Error" :
+      const tag = (value as { argumentsData?: boolean }).argumentsData ? "Arguments" :
+        (value as { errorData?: boolean }).errorData ? "Error" :
         (value as { stringData?: boolean }).stringData ? "String" :
         ({ object: "Object", array: "Array", function: "Function", string: "String",
           number: "Number", boolean: "Boolean", null: "Null", undefined: "Undefined" } as {[key: string]: string})[type];

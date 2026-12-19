@@ -101,6 +101,9 @@ export function initializeBindingPattern(pattern: ESTree.Pattern, value: Any,
       if (isESString(source)) {
         throw new Error("Array binding pattern sources must be ordinary arrays; the iterator protocol is not yet supported");
       }
+      if ((source as { argumentsData?: boolean }).argumentsData) {
+        throw new UnsupportedAnalysisError("Arguments object iteration in array binding is not yet supported");
+      }
       // The TypeError below is only valid for sources PROVABLY lacking a
       // Symbol.iterator. Guest-ordinary objects qualify: Symbol APIs are
       // unmodeled, so no guest source can carry an iterator binding. Host
