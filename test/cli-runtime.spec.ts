@@ -121,14 +121,20 @@ test("source acquisition rejects directories before reading them as program sour
 });
 
 test.each([
-  `Number("1") === 1`, `Number.MAX_VALUE`, `Function(1)`, `Function()`,
+  `Number.MAX_VALUE`, `Function(1)`, `Function()`,
   `new Number(1)`, `new Boolean(false)`,
   `(function() {}).constructor(1)`, `String.constructor("a", 1)`,
-  `Number.prototype.constructor("1")`, `Function.prototype.constructor(1)`
+  `Function.prototype.constructor(1)`
 ])("known incomplete intrinsic surfaces stop instead of fabricating a result: %s", expression => {
   const result = run(`module.exports = ${expression};`);
   expect(result.status).toBe("analysis-stop");
   expect(result.completion).toBeUndefined();
+});
+
+test.each([`Number("1")`, `Number.prototype.constructor("1")`])("numeric string conversion through %s", expression => {
+  const result = run(`module.exports = ${expression};`);
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({ type: "number", value: 1 });
 });
 
 test("automatic round now returns the actual value for the former unsupported program", () => {

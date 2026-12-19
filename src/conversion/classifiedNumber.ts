@@ -4,9 +4,9 @@ import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
-import { Any, isESBoolean, isESNull, isESNumber, isESString, isUndefined } from "../types";
+import { Any, FunctionBinding, isESBoolean, isESNull, isESNumber, isESString, isUndefined } from "../types";
 import { ordinaryNumberHint, toNumber } from "./toNumber";
-import { withValue } from "./toString";
+import { isObjectValue, withValue } from "./toString";
 
 const primitive = (v: Any) => isESNumber(v) || isESString(v) || isUndefined(v) || isESNull(v) || isESBoolean(v);
 
@@ -25,7 +25,19 @@ export function classifiedNumber(value: Any, context: TExecutionContext,
         return ordinaryNumberHint(v, ready, (result, after) => {
           if (!primitive(result)) return boundary("unclassified numeric primitive");
           return toNumber(result, after);
-        }, 0, (object, key, current) => readMember(object, key, current, { operation }));
+        }, 0, (object, key, current) =>
+          bindNormal(readMember(object, key, current, { operation }), (method, afterRead) =>
+            withValue(method, afterRead, (candidate, selected) => {
+              // An opaque conversion member may be callable. Skipping it
+              // would fabricate a successful fallback and erase effects.
+              if (!primitive(candidate) && !isObjectValue(candidate)) return boundary("unclassified " + key);
+              const binding = candidate as FunctionBinding;
+              if ((candidate as {type:string}).type === "function" &&
+                  (!binding.function || typeof binding.function.implementation !== "function")) {
+                return boundary("unmodeled " + key);
+              }
+              return [candidate, selected];
+            })));
       }));
   });
 }

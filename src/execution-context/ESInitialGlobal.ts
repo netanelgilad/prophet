@@ -21,7 +21,7 @@ Object.assign(FunctionConstructor.properties, { prototype: getFunctionPrototype(
 Object.assign(FunctionConstructor.properties.prototype.properties, { constructor: FunctionConstructor });
 Object.assign(ObjectConstructor, { unmodeledPropertyWrites: ["prototype"] });
 Object.assign(FunctionConstructor, { unmodeledPropertyWrites: ["prototype"] });
-Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype"] });
+Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype", "name", "length"] });
 Object.assign(ESBooleanConstructor, { unmodeledPropertyWrites: ["prototype"] });
 
 // Availability is known even though symbol creation/properties are not yet

@@ -26,13 +26,13 @@ test("Number retains its existing numeric passthrough including special and symb
   }
 });
 
-test.each([
-  "Number()", "Number(undefined)", "Number(null)", "Number(true)", "Number('1')",
-  "Number({ valueOf: function() { return 1; } })",
-  "Number.prototype.constructor('1')", "Number.call(null, '1')",
-  "const alias = Number; alias('1')"
-])("Number stops unsupported conversion instead of returning the input unchanged: %s", source => {
-  expect(() => run(source)).toThrow("Number conversion is not yet supported");
+test("Number conversion works through the original constructor aliases", () => {
+  const [, context] = run(`
+    const alias = Number;
+    const proof = Number("1") === 1 && Number.call(null, "1") === 1 &&
+      Number.prototype.constructor("1") === 1 && alias("1") === 1;
+  `);
+  expect(context.value.scope.proof).toMatchObject({ value: true });
 });
 
 test.each([
@@ -112,7 +112,6 @@ test.each(["Function('/*', '*/ return 7;')", "Function('a) { return 7; } //', 'r
 
 test("constructor and conversion boundaries retain completed argument effects without running a catch", () => {
   for (const source of [
-    'Number(console.log("argument"))',
     'new Number(console.log("argument"))',
     'new Boolean(console.log("argument"))',
     'Function("first", console.log("argument"))'
@@ -134,4 +133,11 @@ test("ignored extra Number arguments still execute before the supported numeric 
   const [, context] = run('const result = Number(3, console.log("extra"));', { console: console.module });
   expect(context.value.scope.result).toMatchObject({ value: 3 });
   expect(console.inspectOutput(context)[0].chunks.map(chunk => chunk.value)).toEqual(["extra\n"]);
+});
+
+test("Number converts the result of a completed console call to NaN", () => {
+  const console = createConsoleModel();
+  const [, context] = run('const result = Number(console.log("argument"));', { console: console.module });
+  expect(context.value.scope.result).toMatchObject({ value: NaN });
+  expect(console.inspectOutput(context)[0].chunks.map(chunk => chunk.value)).toEqual(["argument\n"]);
 });
