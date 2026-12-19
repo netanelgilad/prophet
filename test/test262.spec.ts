@@ -793,6 +793,11 @@ const activeCorpus = [
   // P130 Number calls and conversion.
   "built-ins/Number/isNaN/nan.js",
   "built-ins/Number/isNaN/not-nan.js",
+  // Coercing global isNaN.
+  "built-ins/isNaN/S15.1.2.4_A2.6.js",
+  "built-ins/isNaN/S15.1.2.4_A2.7.js",
+  "built-ins/isNaN/return-abrupt-from-tonumber-number.js",
+  "built-ins/isNaN/return-false-not-nan-numbers.js",
   "built-ins/Number/S15.7.3_A1.js",
   "built-ins/Number/S15.7.3_A8.js",
   "built-ins/Number/S8.12.8_A3.js",
