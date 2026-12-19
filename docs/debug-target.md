@@ -238,3 +238,7 @@ The unchanged math-intrinsics isNaN entry selects Number.isNaN. The predicate do
 ## Four lazy body-parser exports and conditional effects
 
 Each unchanged body-parser getter resolves to its named one-argument function after MIME initialization. The JSON selection and skipped alternative are both complete, including ordered host observations. The Express root reaches the array length probe in gopd. No parser has been invoked on a request body in this check.
+
+## Throwing callee accessor on unmapped arguments
+
+The strict callee read throws a guest TypeError. Reading its descriptor exposes the shared getter and setter without invoking them. The pinned get-intrinsic entry reaches has-symbols. Sloppy writes remain explicit boundaries with earlier effects preserved.

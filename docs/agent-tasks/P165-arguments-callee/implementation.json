@@ -1,0 +1,148 @@
+{
+  "task": "P165",
+  "status": "implemented",
+  "implementer": "Codex uppercase_review",
+  "base": "faefd46f883ed12a5fb977be882cfcaa520c1f4b",
+  "head": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "verified": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "before": {
+    "src/ASTResolvers.ts": "6e9e99330146928bfa2b8b8ac31f7c0fd4071ef16ed125d5a23aee50888145e6",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "60204ce7c1823cff5981e4458af462a4411f09db2ea0bcb1445008382a247280",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "6e9e99330146928bfa2b8b8ac31f7c0fd4071ef16ed125d5a23aee50888145e6",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "60204ce7c1823cff5981e4458af462a4411f09db2ea0bcb1445008382a247280",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "provenance": "Drafted on 96ecb82 as 3c55313, then replayed over faefd46 with P164 array descriptor guards intact. Final survey covers faefd46 and corrected combined HEAD.",
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "baseline": {
+      "head": "faefd46f883ed12a5fb977be882cfcaa520c1f4b",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 275,
+      "modes": 343,
+      "green": 34,
+      "metadataBlocked": 81,
+      "active": 34,
+      "inactiveGreen": [],
+      "activeRed": []
+    },
+    "green": {
+      "head": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 275,
+      "modes": 343,
+      "green": 44,
+      "metadataBlocked": 81,
+      "active": 44,
+      "inactiveGreen": [],
+      "activeRed": [],
+      "newGreen": [
+        "built-ins/ThrowTypeError/is-function.js",
+        "built-ins/ThrowTypeError/prototype.js",
+        "built-ins/ThrowTypeError/throws-type-error.js",
+        "built-ins/ThrowTypeError/unique-per-realm-non-simple.js",
+        "built-ins/ThrowTypeError/unique-per-realm-unmapped-args.js",
+        "language/arguments-object/10.6-13-c-1-s.js",
+        "language/arguments-object/10.6-13-c-3-s.js",
+        "language/arguments-object/10.6-14-1-s.js",
+        "language/arguments-object/10.6-14-c-4-s.js",
+        "language/arguments-object/10.6-2gs.js"
+      ],
+      "lostGreen": []
+    },
+    "native": {
+      "node": "v24.21.0",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 275,
+      "modes": 485,
+      "failed": [
+        {
+          "file": "built-ins/ThrowTypeError/name.js",
+          "sha256": "43e85d9b2a188ee15a91376595884d1dd5db64db6c847f69928b989afafd68f9",
+          "variants": [
+            "sloppy",
+            "strict"
+          ],
+          "errors": [
+            "sloppy Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true",
+            "strict Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    "16 failures, 1 pass initially. Guarded inherited setter bypass initially failed and was protected via opaque prototype guard.",
+    "262 focused tests across 14 suites and 75 active Test262 variants passed. Typecheck passed, git diff --check clean.",
+    "Pinned Node comparisons include strict read and assignment order, default arguments, shared getter/setter, invocation, fresh descriptors and metadata. Additional actual CLI graph check verified identity cycles and caught TypeError.",
+    "15 package archives checked against yarn.lock, 71 package files verified byte for byte. Native get-intrinsic@1.3.1 returns %ThrowTypeError% from the descriptor. VM moved from get-intrinsic/index.js wrapper line 34 callee to has-symbols/index.js wrapper line 11 Symbol()."
+  ],
+  "limitations": [
+    "Sloppy simple parameter callee remains guarded. Aliased mapped arguments reads now stop explicitly as typed unsupported. No general arguments descriptor, iteration, deletion or setter redefinition coverage.",
+    "One modeled VM realm. %ThrowTypeError% metadata mutation, extensibility, Function.prototype caller/arguments and cross-realm identity remain outside scope. Error message left open.",
+    "275 files surveyed, 81 metadata blocked. Pinned Node 24.21.0 passes 483 of 485 variants. Both modes of historic built-ins/ThrowTypeError/name.js expect no own name property; Node instead exposes own empty name. Case inactive.",
+    "No Express changes, full suite, push or docs in this worker."
+  ],
+  "artifacts": {
+    "active.log": "ded2751346a965ecff05878e281b52e4ddee5c4b8699fc1e8af9089405934e2e",
+    "archive.json": "2ad16a52e0c0ab174cc363ae9d21202cd8ecfad9338ca52e17b3e7a751bde6c8",
+    "candidates.json": "e1e15637558860f338a19cde86c77ca9e33d0c8dca3ca35cf9b295d19672974b",
+    "cli-probe.log": "41f78d4341533c7ed5105a4326212110f5940e6ca65d59de7ad5d6a176520da1",
+    "cli-probe.ts": "972135ca220522b9f27bebe713dd9cd977cef6f00a14661e6c37d52be858b8d0",
+    "ctor-red.log": "9b171206801f96a1290aca92ccac9be76353eaf6a0df79d12a57e0bad51ef378",
+    "final-package.json": "7b77e95ef265034c90558c0600719cb62be7237d6e8367b8598c0941011b75a5",
+    "final-package.log": "0966db5134ad6fede2ce6544448d8e0235315a290ebd146b6411d8ab87f9d5e8",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first.log": "0fd48db48378b58488601f805b912ebc87fc4276f25ef86758a09b224211bedc",
+    "focused.log": "477fdefc2f98f709a448c84a753599a1ecbeeabf40ee8d6ce8a1733d01e526a6",
+    "green.log": "822f150615e14d97eaf7f515235a073b42b1864588eb2ad3f319cd0af52d0afc",
+    "implement.py": "c6e8941603a0bbd47b10716e080617b59bbb53437331d60684342b7271e1dabc",
+    "initial-red-candidates.json": "1bd9f3a7115dca56df66fa3a5db7933b6c01969746eccb129bab6d56a8bb5473",
+    "initial-red-package.json": "b043b6152e7d5cbb80049095eb6bb2edcc849d53a86061bf1b10f9d91c40e991",
+    "initial-red-package.log": "ffa9974c99d4c5e98cd6bf281f356269b82a7fb2b2a8a4c83539464b6bc2ab87",
+    "initial-red-summary.json": "9e39f4f83a2a03bf0a55805efc9b501816d3fc7b51f94d2a91e88143828d54c9",
+    "initial-red-summary.log": "9e39f4f83a2a03bf0a55805efc9b501816d3fc7b51f94d2a91e88143828d54c9",
+    "initial-red-survey.log": "e18e552ebf0f731ed8e62558d49989346fd46732903203a5eaad7c12f78e3c66",
+    "native-summary.json": "6c7a7d57c085f83e8cd57cda79fef4579629baca92cd94951e806d7c764063e5",
+    "native.cjs": "0dde2f2440f1835172e9bfd58f26d0eec04a8517c1f0c382044a1e4ef77604f5",
+    "native.json": "c1ecfd7a184352f319f9ce69be40c1bf3c3b13f85ce796f4612d6cee87ff505d",
+    "native.log": "d141e48c44dd8bfe0814fc996ab4a772618a57c4412b0fc352d563dd3e5a1261",
+    "package-archives.json": "44bbe6aaa0ae97f4e1372687b6ee3412a5ac6cab9f1cc57121e9c9a02770a960",
+    "package-probe.ts": "dfd97df0b6e1dbece3034ea9dca470657e1588179304aeae26e73160b083d3a6",
+    "pre-candidates.json": "e1e15637558860f338a19cde86c77ca9e33d0c8dca3ca35cf9b295d19672974b",
+    "pre-package.json": "7b77e95ef265034c90558c0600719cb62be7237d6e8367b8598c0941011b75a5",
+    "pre-package.log": "51214fe58cacc2a2b61d1e71df24cb65fae5ee256fd23afd4977f72380a60b3b",
+    "pre-summary.json": "82a3d5a8ea2379267de5e1e83e247e65e76e44046706474cdbb636566c5d8986",
+    "pre-summary.log": "82a3d5a8ea2379267de5e1e83e247e65e76e44046706474cdbb636566c5d8986",
+    "pre-survey.log": "4bca90bc2bfa3d7a4dee00ccb1af3eb22445e281cff8a7b13672b70ee57014f7",
+    "red-candidates.json": "1bd9f3a7115dca56df66fa3a5db7933b6c01969746eccb129bab6d56a8bb5473",
+    "red-package.json": "b043b6152e7d5cbb80049095eb6bb2edcc849d53a86061bf1b10f9d91c40e991",
+    "red-package.log": "9c5125edc8bac624f148a774bba8755e77049cef1ce4adc3e86906bc206c11b8",
+    "red-summary.json": "0eb7c4f90eda6749c59acd80240f758de85577cfbdd0170ca404a46fc10c1697",
+    "red-summary.log": "0eb7c4f90eda6749c59acd80240f758de85577cfbdd0170ca404a46fc10c1697",
+    "red-survey.log": "cebcccfeff9f1825667b53800ae600e3739dab73ec94359d879b5994b8c9099c",
+    "red.log": "e1d4f5dfea13224d8d7786c6318175c949157708687b9dc920d16ed24511d37b",
+    "summary.json": "c2d3f260ebdbd00ffb8f68e154588fbb752febac85ff09ce0cd45ae9f3175960",
+    "summary.log": "c2d3f260ebdbd00ffb8f68e154588fbb752febac85ff09ce0cd45ae9f3175960",
+    "survey.log": "6f3c8f4fae6de303b4fcb3e3e400b166489f3432212de73263d002eadc4d464b",
+    "survey.py": "96aa1b13a02374d94207bbfbcade56cf21c8f6f5dc8553bed3f7821f4c6c8419",
+    "types.log": "adc05177760085e92b6f74b6a255327a889c561eec3446c6b867908166002f59",
+    "types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

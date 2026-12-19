@@ -3383,3 +3383,9 @@ No stable gap closes.
 ARRAY-001, OBJ-001 and TEST-001 retain index and custom descriptors, unknown shapes and incomplete receivers. Current-length validation permits at most 256 expanded choice nodes. See the [survey](agent-tasks/P164-array-length/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P164-array-length/test262-inventory.json).
 No stable gap closes.
+
+## P165 reconciliation — Throwing callee accessor on unmapped arguments
+
+LANG-003, OBJ-001 and TEST-001 retain mapped arguments, unsupported descriptors and the native name discrepancy. Sloppy assignment to unmapped callee stops after the right-hand effects because Node ignores the write despite exposing the throwing setter. See the [survey](agent-tasks/P165-arguments-callee/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P165-arguments-callee/test262-inventory.json).
+No stable gap closes.

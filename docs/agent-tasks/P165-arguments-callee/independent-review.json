@@ -1,0 +1,50 @@
+{
+  "task": "P165",
+  "reviewer": "Codex exec_review",
+  "status": "approved",
+  "base": "faefd46f883ed12a5fb977be882cfcaa520c1f4b",
+  "head": "583c6191bd22363bca8e930392b72188ab3ffd8d",
+  "verified": "583c6191bd22363bca8e930392b72188ab3ffd8d",
+  "before": {
+    "src/ASTResolvers.ts": "2db7e7d1c42023e71722da127893e76629b6ba0996bf4754e08a66441685876b",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "d9d8d46643cf36332fd73bc729b0affcb2ea908fc0020538d7dcf13354aad926",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "2db7e7d1c42023e71722da127893e76629b6ba0996bf4754e08a66441685876b",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "d9d8d46643cf36332fd73bc729b0affcb2ea908fc0020538d7dcf13354aad926",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Final isolated archive. 83/83 tests across 5 suites including 11 independent controls plus 75 active Test262 variants passed and tsc --noEmit exited 0.",
+    "Checked installed hashes for all 275 upstream files, all 44 selected green files passed native evidence. Inactive ThrowTypeError/name.js differs in both Node variants.",
+    "Independent review-extra-final.txt probes verify computed sloppy assignment guard preserves RHS and successful sibling, for default and strict unmapped arguments, and detached setters throw independent of caller strictness. Fresh descriptors, indirect apply and inherited write controls passed.",
+    "Confirmed regular and computed sloppy assignments in pinned Node for strict, default and rest arguments objects. Assignment completes without throw, strict writes throw and detached setter calls throw. See review-native-sloppy.log.",
+    "Repeated entire upstream survey against frozen final commit. 44 active green files, no inactive passes or active failures. Sloppy assignment remains an explicit unsupported boundary."
+  ],
+  "findings": [],
+  "survey": {
+    "head": "583c6191bd22363bca8e930392b72188ab3ffd8d",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 275,
+    "modes": 343,
+    "green": 44,
+    "metadataBlocked": 81,
+    "active": 44,
+    "inactiveGreen": [],
+    "activeRed": []
+  }
+}

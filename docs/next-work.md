@@ -1,8 +1,8 @@
-# Next work after P164
+# Next work after P165
 
 ## Current checkpoint
 
-Model the throwing callee accessor used to discover the intrinsic TypeError function.
+Follow has-symbols through actual Symbol creation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

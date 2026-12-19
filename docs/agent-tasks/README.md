@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P165 Throwing callee accessor on unmapped arguments
+
+[Task](P165-arguments-callee/task.md), [review](P165-arguments-callee/review.md)
+and [validation](P165-arguments-callee/evidence.json). Codex uppercase_review modeled the shared thrower. Root classified a sloppy write discrepancy found by independent review.
+Codex exec_review independently reviewed the change.
+
 ## P164 Snapshots of ordinary and symbolic array lengths
 
 [Task](P164-array-length/task.md), [review](P164-array-length/review.md)

@@ -264,3 +264,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P163 Four lazy body-parser exports and conditional effects](../agent-tasks/P163-parser-exports/task.md) — A successful load can still yield distinct function values and effects for each symbolic choice.
 
 - [P164 Snapshots of ordinary and symbolic array lengths](../agent-tasks/P164-array-length/task.md) — Validity of the initial array cannot establish validity of the current heap vector.
+
+- [P165 Throwing callee accessor on unmapped arguments](../agent-tasks/P165-arguments-callee/task.md) — A descriptor observation and a direct assignment require separate runtime comparisons.

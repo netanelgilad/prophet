@@ -1212,3 +1212,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P163](agent-tasks/P163-parser-exports/task.md) Read the own length descriptor on ordinary arrays, then verify the strict arguments probe and the next unchanged dependency paths.
 
 [P164](agent-tasks/P164-array-length/task.md) Model the throwing callee accessor used to discover the intrinsic TypeError function.
+
+[P165](agent-tasks/P165-arguments-callee/task.md) Follow has-symbols through actual Symbol creation.

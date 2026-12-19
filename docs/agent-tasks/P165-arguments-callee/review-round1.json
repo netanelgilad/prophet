@@ -1,0 +1,40 @@
+{
+  "task": "P165",
+  "reviewer": "Codex exec_review",
+  "status": "changes requested",
+  "base": "faefd46f883ed12a5fb977be882cfcaa520c1f4b",
+  "head": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "verified": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "before": {
+    "src/ASTResolvers.ts": "6e9e99330146928bfa2b8b8ac31f7c0fd4071ef16ed125d5a23aee50888145e6",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "60204ce7c1823cff5981e4458af462a4411f09db2ea0bcb1445008382a247280",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "6e9e99330146928bfa2b8b8ac31f7c0fd4071ef16ed125d5a23aee50888145e6",
+    "src/Function/arguments-callee.ts": "484efde93c77b0930fb443ffd79a6e0a90473f2cedbe21b2dcf651c654769226",
+    "src/Function/parameters.ts": "fc814d3d53ee66037b855291a2cf8a50543f702a1ada5948cbc55fab4da04c47",
+    "src/Object/getOwnPropertyDescriptor.ts": "093f74da73cedb5a68058d88888ff9105c66438611e317f7af2dba8dd45c494c",
+    "src/execution-context/bindings.ts": "4a02138601d692908ab76fd2cb0f46eee96e43e328b863cec9e3f4f0cd3aabd1",
+    "test/arguments-boundaries.spec.ts": "775a7139301d1d0e74fc7b38f82b3665625571cac5e208068a39dddae1885fe6",
+    "test/arguments-callee.spec.ts": "60204ce7c1823cff5981e4458af462a4411f09db2ea0bcb1445008382a247280",
+    "test/test262.spec.ts": "268fb882ed22f527fbf146913a0498e751ef7ad69a7a75636f69f219926e2f2c",
+    "test/unmapped-arguments.spec.ts": "48a0b7f9125e7f7af750f824d72d5a3fbfc43d595b83526992bc26343fbd793e"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Isolated Git archive. 71/71 tests across 4 suites plus 75 active Test262 variants passed and tsc --noEmit exited 0.",
+    "Checked installed hashes for all 275 upstream files, all 44 selected green files passed native evidence. Inactive ThrowTypeError/name.js differs in both Node variants.",
+    "Independent extra-review.txt and extra-review.log: 7/8 probes green. Default and inherited strictness, fresh descriptor, indirect apply and inherited-write controls. Sloppy setter differs.",
+    "Confirmed regular and computed sloppy assignments in pinned Node for strict, default and rest arguments objects. Assignment completes without throw, strict writes throw and detached setter calls throw. See review-native-sloppy.log."
+  ],
+  "findings": [
+    "Sloppy writer o.callee=++n for strict arguments object throws in VM yet succeeds in Node. Preserve post-RHS state and report unsupported on this path while keeping strict and explicit setter calls."
+  ]
+}
