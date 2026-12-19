@@ -19,7 +19,11 @@ import { propertyKey } from "./operators/hasProperty";
 import { deleteMember } from "./operators/delete";
 import { deleteHostProperty, writeHostProperty, withPropertyObservation } from "./effects";
 import { evaluate, evaluateThrowableIterator, evaluateStatements, mapCompletions, bindNormal } from "./evaluate";
-import { BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers, UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus } from "./operators";
+import {
+  BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers,
+  UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus,
+  hasSymbolAlternative, isSymbolOperand, numericOperators, symbolBinaryFailure, symbolTypeError
+} from "./operators";
 import {
   TExecutionContext, setCurrentThisValue, enterEnvironment, setEnvironment,
   declareBinding, ExecutionContext
@@ -38,7 +42,7 @@ import { unimplemented } from "@deaven/unimplemented";
 import { Array as ESArray, TArray, ArrayValue } from "./array/Array";
 import { assignJoinedArray } from "./array/joined-write";
 import { ordinarySpreadElements } from "./array/spread";
-import { choiceOf } from "./symbolic";
+import { choiceOf, isChoice } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { maxArrayVectorLength, getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
   dataAttributes, writeProperty, isArrayIndex } from "./execution-context/Heap";
@@ -432,6 +436,7 @@ export function invoke(callee: Any, args: Any[], context: TExecutionContext, rec
   if (choice) return evaluateBranches(choice.condition, context,
     branch => invoke(choice.consequent, args, branch, receiver, directEval, call),
     branch => invoke(choice.alternate, args, branch, receiver, directEval, call));
+  if (isSymbolOperand(callee)) return symbolTypeError(context);
   const binding = unsafeCast<FunctionBinding>(callee);
   if (!binding.function && isOpaqueReference(callee)) {
     return [ThrownValue(createError("TypeError", ESString())), context];
@@ -452,15 +457,34 @@ export function invoke(callee: Any, args: Any[], context: TExecutionContext, rec
   return mapCompletions(result, (value, after) => tuple(value, setCurrentThisValue(after, context.value.thisValue)));
 }
 
+// Mixed choices can select a Symbol. Homogeneous numbers retain their
+// aggregate symbolic order facts and do not need effectful splitting.
+function withNumericOperand(value: Any, context: TExecutionContext,
+  next: (operand: Any, branch: TExecutionContext) => BranchResult): BranchResult {
+  return isChoice(value) && hasSymbolAlternative(value) ? withMemberChoices(value, context, next) : next(value, context);
+}
+
+function resolveBinary(operator: string, left: Any, right: Any, context: TExecutionContext): BranchResult {
+  const apply = (a: Any, b: Any, branch: TExecutionContext): BranchResult => {
+    const effectful = EffectfulBinaryOperatorResolvers.get(operator);
+    if (effectful) return effectful(a, b, branch);
+    const resolver = BinaryOperatorResolvers.get(operator);
+    if (!resolver && (a !== left || b !== right)) {
+      throw new UnsupportedAnalysisError("Unimplemented binary operation " + operator + " on a selected operand");
+    }
+    assert(resolver, `Binary operator resolver for ${operator} hasn't been implemented yet`);
+    return tuple(resolver!(a, b, branch), branch);
+  };
+  if (!numericOperators.has(operator)) return apply(left, right, context);
+  return withNumericOperand(left, context, (a, after) =>
+    withNumericOperand(right, after, (b, branch) =>
+      symbolBinaryFailure(operator, a, b, branch) || apply(a, b, branch)));
+}
+
 export const BinaryExpressionResolver: ASTResolver<ESTree.BinaryExpression> = (ast, context) =>
   bindNormal(evaluate(ast.left, context), (left, afterLeft) =>
-    bindNormal(evaluate(ast.right, afterLeft), (right, afterRight) => {
-      const effectful = EffectfulBinaryOperatorResolvers.get(ast.operator);
-      if (effectful) return effectful(left, right, afterRight);
-      const resolver = BinaryOperatorResolvers.get(ast.operator);
-      assert(resolver, `Binary operator resolver for ${ast.operator} hasn't been implemented yet`);
-      return tuple(resolver!(left, right, afterRight), afterRight);
-    }));
+    bindNormal(evaluate(ast.right, afterLeft), (right, afterRight) =>
+      resolveBinary(ast.operator, left, right, afterRight)));
 
 export const ProgramResolver: ASTResolver<ESTree.Program> = (ast, context) => {
   const statements = unsafeCast<ESTree.Statement[]>(ast.body);
@@ -491,12 +515,12 @@ export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, 
 
 export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpression> = (ast, context) => {
   if (ast.operator === "+=" || ast.operator === "<<=" || ast.operator === "|=") {
-    const apply = EffectfulBinaryOperatorResolvers.get(ast.operator.slice(0, -1))!;
+    const operator = ast.operator.slice(0, -1);
     const operation = ast.operator === "+=" ? "Addition assignment" : ast.operator + " assignment";
     const computeAndWrite = (old: Any, afterRead: TExecutionContext,
       write: (value: Any, after: TExecutionContext) => BranchResult): BranchResult =>
       bindNormal(evaluate(ast.right, afterRead), (right, afterRight) =>
-        bindNormal(apply(old, right, afterRight), (result, afterOperation) =>
+        bindNormal(resolveBinary(operator, old, right, afterRight), (result, afterOperation) =>
           bindNormal(write(result, afterOperation), (_written, afterWrite) => tuple(result, afterWrite))));
     if (ast.left.type === "MemberExpression") {
       return withMemberOperands(ast.left, context, (object, key, afterReference) =>
@@ -570,6 +594,12 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   if (isArray(object) && name === "length" && choiceOf(assigned)) {
     return withMemberChoices(assigned, context,
       (length, branch) => assignMember(object, name, length, branch));
+  }
+  if (isArray(object) && name === "length" && isSymbolOperand(assigned)) {
+    if ((object as ArrayValue).shape.kind !== "elements" || (object as WithProperties).propertyAccess) {
+      throw new UnsupportedAnalysisError("Symbol length assignment requires an ordinary array");
+    }
+    return symbolTypeError(context);
   }
   // A joined ordinary array must establish its write model before invoking
   // any receiver hook; unsupported metadata cannot execute a hidden mutation.
@@ -865,12 +895,14 @@ export const UpdateExpressionResolver: ASTResolver<ESTree.UpdateExpression> = (a
   if (ast.argument.type !== "Identifier") return unimplemented();
   const name = ast.argument.name;
   const reference = bindingReference(context, name);
-  return bindNormal(evaluate(ast.argument, context), (value, afterRead) => {
-    assert(isESNumber(value), "Update of non-numeric values is not yet supported");
-    const updated = (ast.operator === "++" ? plus : minus)(value, ESNumber(1), afterRead);
-    return bindNormal(assignBinding(afterRead, name, updated, reference), (_assigned, afterWrite) =>
-      tuple(ast.prefix ? updated : value, afterWrite));
-  });
+  return bindNormal(evaluate(ast.argument, context), (input, after) =>
+    withNumericOperand(input, after, (value, afterRead) => {
+      if (isSymbolOperand(value)) return symbolTypeError(afterRead);
+      assert(isESNumber(value), "Update of non-numeric values is not yet supported");
+      const updated = (ast.operator === "++" ? plus : minus)(value, ESNumber(1), afterRead);
+      return bindNormal(assignBinding(afterRead, name, updated, reference), (_assigned, afterWrite) =>
+        tuple(ast.prefix ? updated : value, afterWrite));
+    }));
 };
 
 export const UnaryExpressionResolver: ASTResolver<ESTree.UnaryExpression> = (ast, context) => {
@@ -903,13 +935,16 @@ export const UnaryExpressionResolver: ASTResolver<ESTree.UnaryExpression> = (ast
         UnaryOperatorResolvers.get("typeof")!(argument, after)),
       branch => tuple(ESString("undefined"), branch));
   }
-  return bindNormal(evaluate(ast.argument, context), (value, after) => {
+  const apply = (value: Any, after: TExecutionContext): BranchResult => {
     const resolver = UnaryOperatorResolvers.get(ast.operator);
     const effectful = EffectfulUnaryOperatorResolvers.get(ast.operator);
     if (effectful) return effectful(value, after);
     assert(resolver, `Unary operator resolver for ${ast.operator} hasn't been implemented yet`);
     return resolver!(value, after);
-  });
+  };
+  return bindNormal(evaluate(ast.argument, context), (value, after) =>
+    ["+", "-", "~"].includes(ast.operator) ? withNumericOperand(value, after, (input, branch) =>
+      isSymbolOperand(input) ? symbolTypeError(branch) : apply(input, branch)) : apply(value, after));
 };
 
 export const ASTResolvers = new Map<string, ASTResolver<any>>([

@@ -1,5 +1,7 @@
+import { symbolDescription } from "./Object/symbol-value";
+import { createError } from "./error/Error";
 import {
-  Any, TESNumber, isUndefined, isESNull,
+  Any, TESNumber, ThrownValue, isUndefined, isESNull,
   isESNumber, ESNumber, isESBoolean, isESString, Type, Undefined
 } from "./types";
 import { ESString, TESString } from "./string/String";
@@ -9,7 +11,7 @@ import { evaluate, bindNormal } from "./evaluate";
 import { tuple } from "@deaven/tuple";
 import { ESTree } from "cherow";
 import { compareNumbers } from "./number/symbolic";
-import { Knowledge, choiceOf, assume, selectValue, strictEquality, negate, resolveBoolean } from "./symbolic";
+import { Knowledge, isChoice, choiceOf, assume, selectValue, strictEquality, negate, resolveBoolean } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { ArithmeticOperator, arithmeticNumber, negateNumber } from "./symbolic/arithmetic";
 import { concatenateStrings } from "./string/concat";
@@ -263,3 +265,54 @@ export const UnaryOperatorResolvers = new Map<string, UnaryOperatorResolver>([
 // unary resolvers retain their tuple contract and symbolic rules.
 export const EffectfulUnaryOperatorResolvers = new Map<string,
   (argument: Any, context: TExecutionContext) => BranchResult>([["~", bitwiseNot]]);
+
+// A select with a uniform primitive kind cannot contain a Symbol. Preserve
+// pure lifting for all other non-symbol selections as well. Never visit a
+// shared subtree twice, and avoid recursing through arbitrary embedding data.
+export function hasSymbolAlternative(value: Any): boolean {
+  if (!isChoice(value)) return (value as Type<string>).type === "symbol";
+  const seen = new Set<Any>();
+  const pending: Any[] = [value];
+  while (pending.length) {
+    const current: Any = pending.pop()!;
+    if ((current as Type<string>).type === "symbol") return true;
+    if (!isChoice(current) || seen.has(current)) continue;
+    seen.add(current);
+    const choice = choiceOf(current);
+    if (choice) pending.push(choice.consequent, choice.alternate);
+  }
+  return false;
+}
+
+// Only registered primitives establish a guest TypeError. An embedding with
+// a similar tag is not evidence of symbol identity or conversion behavior.
+export function isSymbolOperand(value: Any): boolean {
+  if (symbolDescription(value) !== undefined) return true;
+  if ((value as Type<string>).type === "symbol") {
+    throw new UnsupportedAnalysisError("Unclassified symbol operand");
+  }
+  return false;
+}
+
+export function symbolTypeError(context: TExecutionContext): BranchResult {
+  return [ThrownValue(createError("TypeError", ESString())), context];
+}
+
+export const numericOperators = new Set(["+", "-", "*", "/", "%", "**", "<", ">", "<=", ">=",
+  "<<", ">>", ">>>", "|", "&", "^"]);
+
+// After both expressions have run, addition and relational comparison perform
+// both ToPrimitive operations before the failing conversion. Other arithmetic
+// converts the left operand to numeric before converting the right.
+export function symbolBinaryFailure(operator: string, left: Any, right: Any,
+  context: TExecutionContext): BranchResult | undefined {
+  const first = isSymbolOperand(left);
+  if (!first && !isSymbolOperand(right)) return undefined;
+  const other = first ? right : left;
+  if ((!first || ["+", "<", ">", "<=", ">="].includes(operator)) &&
+      !(isESNumber(other) || isESString(other) || isESBoolean(other) || isESNull(other) ||
+        isUndefined(other) || isSymbolOperand(other))) {
+    throw new UnsupportedAnalysisError("Symbol operator requires prior operand coercion");
+  }
+  return symbolTypeError(context);
+}
