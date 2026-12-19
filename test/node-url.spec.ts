@@ -260,12 +260,16 @@ test("unknown numeric input still has a certain TypeError with an unknown diagno
   expect(properties.message).toMatchObject({ type: "string", value: undefined });
 });
 
-for (const body of ['url.parse({});', 'url.parse(function() {});',
-  'try { url.parse(null); } catch (error) { error.toString(); }']) {
-  test(`legacy URL argument diagnostic guard remains an engine failure: ${body}`, () => {
-    expect(() => load(body)).toThrow(/URL|[Uu]rl|Unmodeled (?:host )?property/);
+for (const body of ['url.parse({});', 'url.parse(function() {});']) {
+  test("invalid Url object diagnostics stay unsupported: " + body, () => {
+    expect(load(body).value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
   });
 }
+
+test("legacy URL coded error formatting remains an engine failure", () => {
+  expect(() => load('try { url.parse(null); } catch (error) { error.toString(); }'))
+    .toThrow(/Unmodeled (?:host )?property/);
+});
 
 test("Url initializes twelve fresh writable null fields in order, without parsing or warning", () => {
   const { model, context } = compare(`
@@ -366,10 +370,52 @@ for (const body of [
   expect(load(body).value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
 });
 
-test("a replaced prototype parser cannot recurse through the module parser without a bound", () => {
-  expect(load('url.Url.prototype.parse = url.parse; url.parse("/");').value)
-    .toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+for (const parser of ["url.parse", "Function.prototype.bind.call(url.parse,null)", "function(x){url.parse(x);}"]) {
+  test("synchronous Url overrides stop recursive calls at a budget: " + parser, () => {
+    expect(load("url.Url.prototype.parse = " + parser + "; url.parse('/');").value)
+      .toMatchObject({ type: "ExecutionBoundary", kind: "budget" });
+  });
+}
+
+test("finite parser reentry restores depth after a throw and across independent calls", () => {
+  compare(`
+    const proto = url.Url.prototype;
+    let calls = 0;
+    proto.parse = function(x) {
+      calls++;
+      if (x === 0) throw "leaf";
+      this.path = x === 1 ? "ok" : url.parse(x-1).path;
+    };
+    let caught = false;
+    try { url.parse(0); } catch (e) { caught = e === "leaf"; }
+    module.exports = caught && url.parse(8).path === "ok" && url.parse(8).path === "ok" && calls === 17;
+  `, true);
 });
+
+test("unmodeled object diagnostics leave the valid Url sibling and warning intact", () => {
+  const model = createLegacyURLModel();
+  const initial = ExecutionContext({ ...nodeInitialExecutionContext.value,
+    global: ESObject({ ...nodeInitialExecutionContext.value.global.properties, flag: ESBoolean() }) });
+  const file = "/app/url.cjs";
+  const [done] = createCommonJSLoader({ [file]: source(`
+    const x = new url.Url();
+    module.exports = url.parse(flag ? {} : x) === x;
+  `) }, { builtins: { url: model.module } }).load(file, initial);
+  if (!isForkedCompletion(done)) throw Error("Expected conditional Url diagnostics");
+  expect(done.consequent[0]).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  expect(done.alternate[0]).toMatchObject({ type: "boolean", value: true });
+  for (const [, branch] of [done.consequent, done.alternate]) {
+    expect(model.warnings.inspectPending(branch)[0].warnings).toHaveLength(1);
+  }
+});
+
+for (const target of ["url.Url.prototype.parse", "require('process').emitWarning"]) {
+  test("unclassified replacement cannot prove noncallability for " + target, () => {
+    const result = load(target + " = opaque; try { url.parse('/'); } catch(e) { module.exports = e.name; }",
+      { opaque: {} });
+    expect(result.value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  });
+}
 
 test("callback dispatch sees three arguments, ignores a fourth and shares ordinary Url state", () => {
   compare(`

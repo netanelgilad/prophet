@@ -1,4 +1,4 @@
-import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { invoke, readMember } from "../ASTResolvers";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
@@ -15,7 +15,8 @@ import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { createOpaqueHostFunction } from "./opaque";
 import { ESString, getStringPrototype } from "../string/String";
 import { resolveBoolean, strictEquality } from "../symbolic";
-import { Any, ESNull, ESNumber, isESNull, isUndefined, TESBoolean, ThrownValue, Undefined } from "../types";
+import { Any, ESNull, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
+  TESBoolean, ThrownValue, Undefined } from "../types";
 import { withStringArgument } from "./arguments";
 import { createWarningModel } from "./warnings";
 
@@ -25,6 +26,16 @@ const deprecation = '`url.parse()` behavior is not standardized and prone to ' +
 
 function unsupported(detail: string): never {
   throw new UnsupportedAnalysisError(`Legacy URL analysis is not yet supported: ${detail}`);
+}
+
+function knownPrimitive(value: Any) {
+  return isUndefined(value) || isESNull(value) || isESBoolean(value) || isESNumber(value) || isESString(value);
+}
+
+function callable(value: Any) {
+  if (isESFunction(value) && value.function && typeof value.function.implementation === "function") return true;
+  if (knownPrimitive(value) || isESObject(value) || isArray(value)) return false;
+  return unsupported("unknown callback callability");
 }
 
 const fieldNames = ["protocol", "slashes", "auth", "host", "port", "hostname",
@@ -119,21 +130,31 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
   Object.assign(Url.properties, { name: ESString("Url"), length: ESNumber(0), prototype });
   Object.assign(prototype.properties, { constructor: Url });
 
+  // Bound or interpreted replacements can re-enter url.parse without
+  // advancing the VM's statement budget. Count only live synchronous
+  // overrides, releasing each slot even when a callback throws or stops.
+  let overrideDepth = 0;
   const parseFresh = (value: Any, args: ReadonlyArray<Any>, branch: TExecutionContext): BranchResult =>
     bindNormal(readMember(prototype, "parse", branch), (method, after) =>
       withValue(method, after, (selected, ready) => {
         if (selected !== originalParse) {
-          if (!isESFunction(selected)) {
+          if (!callable(selected)) {
             return [ThrownValue(createError("TypeError", ESString("urlObject.parse is not a function"))), ready];
           }
-          // A direct cycle contains no guest statements to charge against
-          // the VM step budget. Never recurse on the interpreter's own stack.
-          if (selected === parse) return unsupported("recursive Url.prototype.parse alias");
+          if (overrideDepth >= 8) throw new ExecutionBudgetError("Url.prototype.parse exceeds 8 nested overrides");
           const receiver = Object.assign(ESObject(), { prototype });
           const initialized = initialize(receiver, ready);
-          return bindNormal(invoke(selected, [value, args[1] || Undefined, args[2] || Undefined], initialized, receiver),
-            (_ignored, done) => [receiver, done]);
+          overrideDepth++;
+          try {
+            return bindNormal(invoke(selected, [value, args[1] || Undefined, args[2] || Undefined], initialized, receiver),
+              (_ignored, done) => [receiver, done]);
+          } finally {
+            overrideDepth--;
+          }
         }
+        // Node may inspect a rejected object to build its argument diagnostic.
+        // Keep this uncertainty local to the selected input and parser.
+        if (!knownPrimitive(value)) return unsupported("object or unknown argument diagnostics");
         return withStringArgument("url", value, ready, (input, afterString) =>
           evaluateBranches(coerceToBoolean(args[1] || Undefined, afterString.value.knowledge), afterString,
             () => unsupported("query-string object parsing"), afterQuery =>
@@ -177,7 +198,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
         // when that replacement throws or input validation later fails.
         const marked = writeProperty(state, "warned", ESBoolean(true), fresh);
         return bindNormal(readMember(warnings.process, "emitWarning", marked), (method, afterRead) =>
-          bindNormal(withValue(method, afterRead, (callee, branch) => isESFunction(callee)
+          bindNormal(withValue(method, afterRead, (callee, branch) => callable(callee)
             ? invoke(callee, [ESString(deprecation), ESString("DeprecationWarning"), ESString("DEP0169")], branch, warnings.process)
             : [ThrownValue(createError("TypeError", ESString("process.emitWarning is not a function"))), branch]),
           (_ignored, afterWarning) => parseInput(call.args, afterWarning)));
