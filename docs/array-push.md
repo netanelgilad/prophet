@@ -327,3 +327,7 @@ ordered guarded writes and shared read-over-write. Receiver/key capture, RHS
 ordering, slice snapshots and aliases are tested explicitly. Sequence length,
 holes and aggregate mutation invariants remain separate work; push/unshift domains
 are unchanged. Final validation status is in the P053 task.
+
+## Slicing ordinary array-like receivers
+
+The public slice operation accepts ordinary array-like receivers, arguments objects and concrete strings. It snapshots length and reads the selected indices after conversion. Present undefined values and holes stay distinct. The low-level helper remains for dense snapshots and symbolic suffixes.

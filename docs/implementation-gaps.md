@@ -2973,3 +2973,9 @@ No stable gap closes.
 LANG-004 and LANG-006 retain mapped aliases in sloppy calls with overlapping parameters, rest and destructured calls, callee access, descriptors, enumeration, deletion and iteration. See the [survey](agent-tasks/P097-arguments/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P097-arguments/test262-inventory.json).
 No stable gap closes.
+
+## P098 reconciliation — Slicing ordinary array-like receivers
+
+ARRAY-001 and SYM-002 retain open bounds, custom species, exotic receivers and accessor gaps. A call shares 4096 positions across alternatives, permits 16 unresolved position continuations per path and bounds prototype traversal at 128. Previously accepted large dense slices can stop. Dense symbolic suffixes require nonnegative starts and omitted or undefined ends. See the [survey](agent-tasks/P098-array-slice/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P098-array-slice/test262-inventory.json).
+No stable gap closes.

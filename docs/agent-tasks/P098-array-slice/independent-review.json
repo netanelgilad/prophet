@@ -1,0 +1,130 @@
+{
+  "task": "P098 generic Array.prototype.slice and Express Route handler registration",
+  "reviewer": "/root/uppercase_review",
+  "base": "3fe8441756a88196e535c3f58a0e69338175c35f",
+  "head": "5d6c98ed783eb1892427cb251326e334aec69161",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/array/map.ts": "794b88e466d6c381e2df875f3c51835b9130cefa484213b52948f266b09fb06a",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/array/search.ts": "e179817d6b2913601398c27d23c98cf8c9c8ec2cfd5bf4328630579f6b0628ea",
+    "src/array/slice.ts": "afa04b0b1d99f450465450d896ab248cc45e28fce6510206865304b726b145bf",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/array-slice.spec.ts": "d2f5984797c78e12dee744c566301e4db5e9f13b2724d7f9e00a72face072dcc",
+    "test/branch-state.spec.ts": "7ed6afa304bd2f2a40184b7678b20a79638c72e030439c9c8f1d8069a2aebe5d",
+    "test/debug-import.spec.ts": "d6cb1894d1344c13c4d587c212c260ebf73da6a5d52f14b5a77cff67642e0059",
+    "test/test262.spec.ts": "ee208baa7ef8e89679dd810a2e69d8d2c762e809bc9f9edb400d124e37ea8112"
+  },
+  "after": {
+    "src/array/map.ts": "794b88e466d6c381e2df875f3c51835b9130cefa484213b52948f266b09fb06a",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/array/search.ts": "e179817d6b2913601398c27d23c98cf8c9c8ec2cfd5bf4328630579f6b0628ea",
+    "src/array/slice.ts": "afa04b0b1d99f450465450d896ab248cc45e28fce6510206865304b726b145bf",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/array-slice.spec.ts": "d2f5984797c78e12dee744c566301e4db5e9f13b2724d7f9e00a72face072dcc",
+    "test/branch-state.spec.ts": "7ed6afa304bd2f2a40184b7678b20a79638c72e030439c9c8f1d8069a2aebe5d",
+    "test/debug-import.spec.ts": "d6cb1894d1344c13c4d587c212c260ebf73da6a5d52f14b5a77cff67642e0059",
+    "test/test262.spec.ts": "ee208baa7ef8e89679dd810a2e69d8d2c762e809bc9f9edb400d124e37ea8112"
+  },
+  "firstHead": "e8aa076",
+  "firstHashes": {
+    "src/array/map.ts": "794b88e466d6c381e2df875f3c51835b9130cefa484213b52948f266b09fb06a",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/array/search.ts": "e179817d6b2913601398c27d23c98cf8c9c8ec2cfd5bf4328630579f6b0628ea",
+    "src/array/slice.ts": "6b69ddfef4f393fff250663bcf8ab80c31855cd39cb555016fc40c479007588c",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/array-slice.spec.ts": "c07733f51eb55fba028c006c7ac4922a74cb3cfeef624ec9196ce266d6f6ad93",
+    "test/debug-import.spec.ts": "d6cb1894d1344c13c4d587c212c260ebf73da6a5d52f14b5a77cff67642e0059",
+    "test/test262.spec.ts": "0d5070686941d0c8bd95bbf2fd0b1e82ba05f28012ff6421631153900db9912e"
+  },
+  "markerCorrection": "de6af60",
+  "markerCorrectionHashes": {
+    "src/array/map.ts": "794b88e466d6c381e2df875f3c51835b9130cefa484213b52948f266b09fb06a",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/array/search.ts": "e179817d6b2913601398c27d23c98cf8c9c8ec2cfd5bf4328630579f6b0628ea",
+    "src/array/slice.ts": "6b69ddfef4f393fff250663bcf8ab80c31855cd39cb555016fc40c479007588c",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/array-slice.spec.ts": "c07733f51eb55fba028c006c7ac4922a74cb3cfeef624ec9196ce266d6f6ad93",
+    "test/debug-import.spec.ts": "d6cb1894d1344c13c4d587c212c260ebf73da6a5d52f14b5a77cff67642e0059",
+    "test/test262.spec.ts": "ee208baa7ef8e89679dd810a2e69d8d2c762e809bc9f9edb400d124e37ea8112"
+  },
+  "findings": [
+    "e8aa076 TS1185 and diff --check failures at test/test262.spec.ts lines 16, 52, 91. de6af60 removes only these markers with both selections intact.",
+    "de6af60 symbolic suffix snapshots skipped declared unmodeled reads for length and 0. Independent scratch probes failed before correction and pass at reviewed head."
+  ],
+  "surveys": {
+    "review-3fe8441-candidates": {
+      "files": 65,
+      "records": 124,
+      "passingFiles": 26,
+      "passingVariants": 52
+    },
+    "review-final-candidates": {
+      "files": 65,
+      "records": 124,
+      "passingFiles": 37,
+      "passingVariants": 74
+    },
+    "review-final-native": {
+      "files": 37,
+      "records": 74,
+      "passingFiles": 37,
+      "passingVariants": 74
+    }
+  },
+  "checks": [
+    "git diff --check 3fe8441 HEAD",
+    "typecheck",
+    "complete unmodified pinned Test262 slice directory replayed on both git archives with temporary Jest survey. Locked cache SHA512 and installed bytes compared, active variants replayed in pinned native VM",
+    "independent controls for joined length mutations, conditional holes, strict arguments, conversion writes, Infinity and correlated bounds",
+    "Express Route registration from unchanged package, symbolic HEAD accepted via GET and POST rejected against native controls",
+    "5d6c98e changes test/branch-state.spec.ts only. Joined lengths preserve guarded presence and open hasSecond, stored copy independent. Four suites (branch-state, array-slice, array-push, unknown-length) 88 passed, typecheck clean."
+  ],
+  "limitations": [
+    "No full suite or push. Registration and method matching do not establish request dispatch.",
+    "28 slice files incomplete. Custom species, proxies, exotic access, generalized primitive boxing, open bounds, negative or explicit-end symbolic suffixes remain incomplete.",
+    "4096 position budget shared across branches, 16 unresolved continuations, 128 prototype objects."
+  ],
+  "evidence": {
+    "review-3fe8441-candidates.json": "3298dac01d770f8eabd5b7f7c9fe0e47b7995922359fbbbae6def70de0215ff4",
+    "review-3fe8441.log": "ce0ad36619918fb041399a91fc5f92721aeba7995180785211c5ba82ef669bd6",
+    "review-archive.json": "ccf53bcbed3ec99a60e6d0c6c5020942ac3289342edb311c273a3d86b1335e67",
+    "review-archive.py": "bbfe043bf3f2603239d5bbee11a4079df7f15d0aa051d34da1154360d442db25",
+    "review-before.txt": "1900dbdc9797f0ac7091b8443e0a5bcd210ae65c5cd9631bc5b85de34d160c10",
+    "review-de6af60-candidates.json": "9cf9f0b6125f6ead26fcc7dc2ae2786fb65a1d24be1a6b4512994a84c358cb4b",
+    "review-de6af60.log": "1d869a1247009ff667e3f32caf9d8ea85ed69bedf396917fe5c14bc107166787",
+    "review-direct.log": "1ca26db2c286d03d816e7717f51b97761c52611ea496a06281af25aa0a0f2d61",
+    "review-extra.log": "d2ffc8f9127b12c54f36b60cd7a7df9b84002833528adf74542829f6a7e79e8c",
+    "review-extra.txt": "290fe276e393f3f1192cee43ceeceff159eb58ac4bc4c4a4015c2a22ee7b74de",
+    "review-final-before.txt": "b70b8c948c509088542576a15b233c7f7a3f48d2c9e00edb0df7453bad9dbddb",
+    "review-final-candidates.json": "9cf9f0b6125f6ead26fcc7dc2ae2786fb65a1d24be1a6b4512994a84c358cb4b",
+    "review-final-native.json": "c793abcad85da807eb0ffe494863e6f4adfc4c14e7e011f7cff56ae57190d859",
+    "review-final-probes.log": "86950ba493d6fb661b03aac17c8002f4af88bdefa58401373122b8ad5098eef8",
+    "review-final-target.log": "dc576f1388bc19545f3c1b139741d25297a63f677f38df8ba9a9183d0884b9fc",
+    "review-final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-fixed-before.txt": "64bdb49092a9c7cf9062cb553ff2dcbdd0f8adefb6ceddb189e28a9d5838195a",
+    "review-fixed-native.json": "c793abcad85da807eb0ffe494863e6f4adfc4c14e7e011f7cff56ae57190d859",
+    "review-fixed-target.log": "52e91aac1d11d45b23774ddc61bd9b325c5d0baf997923ed8f887f04f3a89df4",
+    "review-fixed-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-native.json": "c793abcad85da807eb0ffe494863e6f4adfc4c14e7e011f7cff56ae57190d859",
+    "review-read.log": "e2a171c23e883a513d4efe8607cac8ff58703f47a480ddc5d197cdd31ffb6c92",
+    "review-read.txt": "676d4eb6c025a98fae9e11b761fdd01dfe0e1730ef0f59c1d4b47816e486b434",
+    "review-record.py": "f9dfab6ff036707a776ea9d67be4a047375502b04a3fb5b575faa78f73a09af7",
+    "review-target.log": "b9cdd3d48f7226dd10e93fcad68937b1248cdf33ca19d5845dcfde866c483f90",
+    "review-types.log": "feaadfa3c02753b40d90cc2a55ec492caa6c447997af21312236a53fcafac425",
+    "review-round1.json": "5a3da3245ccf1cb73a36652363f8ab9758804f3c04f0276e04c1f8d6a6f4909c",
+    "round2-target.log": "35f756b858eb2bea1043907aaed9bcedb91896cb79dde2e22c8c8272b03991a1",
+    "round2-before.txt": "2ff7812b50e6dd182def4a95c165abfef667b8d57c7546b23919444c280f1a2e",
+    "round2-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verdict": "pass",
+  "focused": "7 suites 167 passed plus 3 scratch suites 9 passed, including survey. Typecheck exit 0.",
+  "commands": [
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/{array-slice,array-push,debug-import,unknown-length,symbolic-array-stores,symbolic-array-index,unmapped-arguments}.spec.ts",
+    "PREFIX=review-final- node node_modules/jest/bin/jest.js --runInBand test/review-{p098,extra,read}.spec.ts"
+  ],
+  "round1": "c084480dbc7e359953b22391cf21199e2a00232a",
+  "round2": "5d6c98e changes test/branch-state.spec.ts only. Joined lengths preserve guarded presence and open hasSecond, stored copy independent. Four suites (branch-state, array-slice, array-push, unknown-length) 88 passed, typecheck clean."
+}

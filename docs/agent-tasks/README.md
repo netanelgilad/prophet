@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P098 Slicing ordinary array-like receivers
+
+[Task](P098-array-slice/task.md), [review](P098-array-slice/review.md)
+and [validation](P098-array-slice/evidence.json). Codex lookahead_review extended slice. Root combined both upstream selections, added Express registration coverage and corrected symbolic read guards after review.
+/root/uppercase_review independently reviewed the change.
+
 ## P097 Unmapped arguments in interpreted functions
 
 [Task](P097-arguments/task.md), [review](P097-arguments/review.md)

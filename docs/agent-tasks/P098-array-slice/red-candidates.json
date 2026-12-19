@@ -1,0 +1,746 @@
+[
+  {
+    "file": "built-ins/Array/prototype/slice/15.4.4.10-10-c-ii-1.js",
+    "sha256": "9a864c69bf529a237adc5318df0f9290c951c8efcf28f62ca4ce6d5e26b95735",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/15.4.4.10-10-c-ii-1.js",
+    "sha256": "9a864c69bf529a237adc5318df0f9290c951c8efcf28f62ca4ce6d5e26b95735",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T1.js",
+    "sha256": "1e6d6d2b64af6b5dc1c00ee9793f842a3b89d4da7b252b3053d3542b6fab8899",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T1.js",
+    "sha256": "1e6d6d2b64af6b5dc1c00ee9793f842a3b89d4da7b252b3053d3542b6fab8899",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T2.js",
+    "sha256": "61d9641a6def439c197274c626d3efc2d5dbba84419d5f36ef9a5da5cb0073d3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T2.js",
+    "sha256": "61d9641a6def439c197274c626d3efc2d5dbba84419d5f36ef9a5da5cb0073d3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T3.js",
+    "sha256": "f04d4a977ac9442f88786aafd7c390b20f01d1bbbabb68b0fa07522f7e95644d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T3.js",
+    "sha256": "f04d4a977ac9442f88786aafd7c390b20f01d1bbbabb68b0fa07522f7e95644d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T4.js",
+    "sha256": "a0728f009631993fa0887ddea67f1c0d8379d1284397bdf061891c922f425700",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T4.js",
+    "sha256": "a0728f009631993fa0887ddea67f1c0d8379d1284397bdf061891c922f425700",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T5.js",
+    "sha256": "3239a3a5f70bbd2ac70d9ef86fbcd25b64204c462a20f0ce8b1075e9c2f5ed09",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T5.js",
+    "sha256": "3239a3a5f70bbd2ac70d9ef86fbcd25b64204c462a20f0ce8b1075e9c2f5ed09",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T6.js",
+    "sha256": "893698d125eeeef1f5b7a109e54eca3343b750a4306d94da1f79c1f82dff8f98",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T6.js",
+    "sha256": "893698d125eeeef1f5b7a109e54eca3343b750a4306d94da1f79c1f82dff8f98",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T7.js",
+    "sha256": "8ad820ae552c7b146100fe9313c92c0b1d561c7da0fe51bfe2fd83eb18c41567",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T7.js",
+    "sha256": "8ad820ae552c7b146100fe9313c92c0b1d561c7da0fe51bfe2fd83eb18c41567",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T1.js",
+    "sha256": "bf22e92d2f10a604f86b648d6dc1f58991371a1ff89ded12c216248ce868d0f0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T1.js",
+    "sha256": "bf22e92d2f10a604f86b648d6dc1f58991371a1ff89ded12c216248ce868d0f0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T2.js",
+    "sha256": "035c20b41424775f90e7be2760123fbe2e6cbd21ef8f547371e284ce251883c6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T2.js",
+    "sha256": "035c20b41424775f90e7be2760123fbe2e6cbd21ef8f547371e284ce251883c6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T3.js",
+    "sha256": "cbcb815c1fe48544fcf933c1e78b9c81f2249fd8acce9367fd6af269e4832c77",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T3.js",
+    "sha256": "cbcb815c1fe48544fcf933c1e78b9c81f2249fd8acce9367fd6af269e4832c77",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T4.js",
+    "sha256": "79169c5dc6ac7966d2a881ec425a0f7f9a64168da9c455d0ee5b09f051c01be3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.2_T4.js",
+    "sha256": "79169c5dc6ac7966d2a881ec425a0f7f9a64168da9c455d0ee5b09f051c01be3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T1.js",
+    "sha256": "fe708bf43d6770a87e088c3088529c0062452531237ae62aed1eb4e5a1508983",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T1.js",
+    "sha256": "fe708bf43d6770a87e088c3088529c0062452531237ae62aed1eb4e5a1508983",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T2.js",
+    "sha256": "d821534795e26f1fa1e5187d065618b2fffe12e28a59a2f7e7cecc1bc1723d49",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T2.js",
+    "sha256": "d821534795e26f1fa1e5187d065618b2fffe12e28a59a2f7e7cecc1bc1723d49",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T3.js",
+    "sha256": "e6419fc0fb5a4e5d61e85eb6a890091d2564254f3cee6348402e458252d04067",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T3.js",
+    "sha256": "e6419fc0fb5a4e5d61e85eb6a890091d2564254f3cee6348402e458252d04067",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T4.js",
+    "sha256": "7798c5d1676c522efd7741f540964b6f72b12d8a47a673da3f4f1c43f069c3f3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.3_T4.js",
+    "sha256": "7798c5d1676c522efd7741f540964b6f72b12d8a47a673da3f4f1c43f069c3f3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T1.js",
+    "sha256": "47950efca266590445941d93159e600184e8b789473bc6155cbe52b8b2cdcfbe",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T1.js",
+    "sha256": "47950efca266590445941d93159e600184e8b789473bc6155cbe52b8b2cdcfbe",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T2.js",
+    "sha256": "1b820a8aa3e704346c0d8e5bda3f9b2b5e153753447bf2859c346ecd4c261981",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T2.js",
+    "sha256": "1b820a8aa3e704346c0d8e5bda3f9b2b5e153753447bf2859c346ecd4c261981",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T3.js",
+    "sha256": "e8892bedae2212fc6e66569cf1d888e73ef5cf32dcd8b8c035cc6900d8c10ce2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T3.js",
+    "sha256": "e8892bedae2212fc6e66569cf1d888e73ef5cf32dcd8b8c035cc6900d8c10ce2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T4.js",
+    "sha256": "523d75e1dd91347292b34e34498cf7071d82ea1b55920912452273591fd9907f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.4_T4.js",
+    "sha256": "523d75e1dd91347292b34e34498cf7071d82ea1b55920912452273591fd9907f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.5_T1.js",
+    "sha256": "af98e52d94463c6d76a4d31459670e29528fc6c56542d8f3a94c90c056175b23",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.5_T1.js",
+    "sha256": "af98e52d94463c6d76a4d31459670e29528fc6c56542d8f3a94c90c056175b23",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.5_T2.js",
+    "sha256": "76abbfac5ea34705285f3a3281b5bf391b1ce0162128b695586af317e1168ae7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A1.5_T2.js",
+    "sha256": "76abbfac5ea34705285f3a3281b5bf391b1ce0162128b695586af317e1168ae7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T1.js",
+    "sha256": "89ab6bf4a371aec71c7b6be65bedf08f5a7835a8138df04e717f704e88d12085",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T1.js",
+    "sha256": "89ab6bf4a371aec71c7b6be65bedf08f5a7835a8138df04e717f704e88d12085",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T2.js",
+    "sha256": "1b25b935b9f1df3f9819898379f64d21677570abe4f0cb77c99f9ec5fbd2e249",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T2.js",
+    "sha256": "1b25b935b9f1df3f9819898379f64d21677570abe4f0cb77c99f9ec5fbd2e249",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T3.js",
+    "sha256": "ec6a67818715ba5dfa53728bd5afea71fa0dea85b39c40848514cae6a2f15801",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T3.js",
+    "sha256": "ec6a67818715ba5dfa53728bd5afea71fa0dea85b39c40848514cae6a2f15801",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T4.js",
+    "sha256": "25b63075a00b37758d906bad2a84c308ea204db11deabaa6aeb556848a0f8b5a",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'NEGATIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T4.js",
+    "sha256": "25b63075a00b37758d906bad2a84c308ea204db11deabaa6aeb556848a0f8b5a",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'NEGATIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T5.js",
+    "sha256": "e8adadd05ef6b5a555410142488cf9a280aac949cd93cf099a8cb06d209b8d35",
+    "variant": "sloppy",
+    "error": "Error: Array.slice requires concrete numeric bounds"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.1_T5.js",
+    "sha256": "e8adadd05ef6b5a555410142488cf9a280aac949cd93cf099a8cb06d209b8d35",
+    "variant": "strict",
+    "error": "Error: Array.slice requires concrete numeric bounds"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T1.js",
+    "sha256": "37d7e597c9336b85f666684bf69f2e27008c5ba5f7385dfec9b04148690add46",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T1.js",
+    "sha256": "37d7e597c9336b85f666684bf69f2e27008c5ba5f7385dfec9b04148690add46",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T2.js",
+    "sha256": "c44bbadec5c791964db6260ef47160efbd95d7f561be840214283c8aa0f949de",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T2.js",
+    "sha256": "c44bbadec5c791964db6260ef47160efbd95d7f561be840214283c8aa0f949de",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T3.js",
+    "sha256": "d7a791d2c201fcc7bda507fb01ccf5943f775fd78fe3b0befb75d7c83e6a30a8",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T3.js",
+    "sha256": "d7a791d2c201fcc7bda507fb01ccf5943f775fd78fe3b0befb75d7c83e6a30a8",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T4.js",
+    "sha256": "51ab9f0506a4fb9cdac1a6fc0080c3b3c022ec28b2b4b9b9bb834db6d1654e90",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'NEGATIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T4.js",
+    "sha256": "51ab9f0506a4fb9cdac1a6fc0080c3b3c022ec28b2b4b9b9bb834db6d1654e90",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'NEGATIVE_INFINITY': Number constructor API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T5.js",
+    "sha256": "1eaf64a449135383e7644a16112d13d2593845d4897b8b6c8eb61acda6553044",
+    "variant": "sloppy",
+    "error": "Error: Array.slice requires concrete numeric bounds"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2.2_T5.js",
+    "sha256": "1eaf64a449135383e7644a16112d13d2593845d4897b8b6c8eb61acda6553044",
+    "variant": "strict",
+    "error": "Error: Array.slice requires concrete numeric bounds"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T1.js",
+    "sha256": "8d8bf70deedd7eb6fd1f8e4aada654bb95d486017db3f4c3e4404bd8f6a4ea2d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T1.js",
+    "sha256": "8d8bf70deedd7eb6fd1f8e4aada654bb95d486017db3f4c3e4404bd8f6a4ea2d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T2.js",
+    "sha256": "8e22392af2e1d9e1418b4a5e2561aa887c3e0dc9d857b163137fdf5182e7e7dd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T2.js",
+    "sha256": "8e22392af2e1d9e1418b4a5e2561aa887c3e0dc9d857b163137fdf5182e7e7dd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T3.js",
+    "sha256": "96d2dcecafba35c66947720d3a2d9088d690c5a1f3dadb12bae00716b15a0d65",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T3.js",
+    "sha256": "96d2dcecafba35c66947720d3a2d9088d690c5a1f3dadb12bae00716b15a0d65",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T4.js",
+    "sha256": "ee5a102b759b2755c52651a627b0e3aa08d2293745a56a718daef6fdd1952e2e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T4.js",
+    "sha256": "ee5a102b759b2755c52651a627b0e3aa08d2293745a56a718daef6fdd1952e2e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T5.js",
+    "sha256": "eecd11fd44e64912ab7adab6a1df93ad11bc0b978abe01d48fad262e7189e769",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T5.js",
+    "sha256": "eecd11fd44e64912ab7adab6a1df93ad11bc0b978abe01d48fad262e7189e769",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T6.js",
+    "sha256": "9f566d2362d05f0f9c156509751e3d7f0bd60558113db6094e3185eb86bcfcef",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A2_T6.js",
+    "sha256": "9f566d2362d05f0f9c156509751e3d7f0bd60558113db6094e3185eb86bcfcef",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T1.js",
+    "sha256": "5909cc05d68023d5811b5d3e4e3d8a8033a57ac41c2b17065622dbb834e90dca",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T1.js",
+    "sha256": "5909cc05d68023d5811b5d3e4e3d8a8033a57ac41c2b17065622dbb834e90dca",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T2.js",
+    "sha256": "3ef3de20a8bd60464ffa5239d61857ec8b91866acb0249a2517cc445968f6a55",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T2.js",
+    "sha256": "3ef3de20a8bd60464ffa5239d61857ec8b91866acb0249a2517cc445968f6a55",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T3.js",
+    "sha256": "587ef9cd81bfb454d1fb926e4fac92b25f0fb0c80b8b3c671cf1ef804b8831ec",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A3_T3.js",
+    "sha256": "587ef9cd81bfb454d1fb926e4fac92b25f0fb0c80b8b3c671cf1ef804b8831ec",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A4_T1.js",
+    "sha256": "b73d51a98450e7b5f62a33c0accd5aaa9246d32452b305e91a1b0c51428ca1cb",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A4_T1.js",
+    "sha256": "b73d51a98450e7b5f62a33c0accd5aaa9246d32452b305e91a1b0c51428ca1cb",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A5.7.js",
+    "sha256": "4d2bea85e033130b2d2453ab1c31cf54be3ab7eca71dcd967b49bc460b9db9ae",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/S15.4.4.10_A5.7.js",
+    "sha256": "4d2bea85e033130b2d2453ab1c31cf54be3ab7eca71dcd967b49bc460b9db9ae",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-ctor-non-object.js",
+    "sha256": "f29ddc2ed3a86185e07c29ce9652c10b54abd9573c466ab7c91dcbb1692e7f74",
+    "variant": "sloppy",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-ctor-non-object.js",
+    "sha256": "f29ddc2ed3a86185e07c29ce9652c10b54abd9573c466ab7c91dcbb1692e7f74",
+    "variant": "strict",
+    "error": "Error: assert.throws expected an exception"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-ctor-poisoned.js",
+    "sha256": "e220eff31a5142109f361d10122f99eb3b700385684b03247bdfea2b44cf1fd5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-ctor-poisoned.js",
+    "sha256": "e220eff31a5142109f361d10122f99eb3b700385684b03247bdfea2b44cf1fd5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-non-array-invalid-len.js",
+    "sha256": "139b14d5374df7ad4e0661b1dddaac19cea57b81353f88309bb979ebb22defa3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-non-array-invalid-len.js",
+    "sha256": "139b14d5374df7ad4e0661b1dddaac19cea57b81353f88309bb979ebb22defa3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-non-array.js",
+    "sha256": "b61c790858d3dead9022e654a2302f068084a7a207fb1cf5f3b7dbfc1e30cea7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-non-array.js",
+    "sha256": "b61c790858d3dead9022e654a2302f068084a7a207fb1cf5f3b7dbfc1e30cea7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proto-from-ctor-realm-array.js",
+    "sha256": "edd3f321c7a73d9e477b2ea9c8efa490c89db9cfcda8bc1fa50b4a6c6622d7b2",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proto-from-ctor-realm-array.js",
+    "sha256": "edd3f321c7a73d9e477b2ea9c8efa490c89db9cfcda8bc1fa50b4a6c6622d7b2",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proto-from-ctor-realm-non-array.js",
+    "sha256": "feaa4148af7a5c0bc916a85864e4db03c0c892e0752f36ca30fba6b194199a38",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proto-from-ctor-realm-non-array.js",
+    "sha256": "feaa4148af7a5c0bc916a85864e4db03c0c892e0752f36ca30fba6b194199a38",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proxied-array-invalid-len.js",
+    "sha256": "26706693d2963762ab8820865ced068e95a3572a77df2834cb26cf758bf51cfd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proxied-array-invalid-len.js",
+    "sha256": "26706693d2963762ab8820865ced068e95a3572a77df2834cb26cf758bf51cfd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proxy.js",
+    "sha256": "25fd13f368a51143befb879817190c64bd39ff6e9b62aa7127fc8e79f4e8ca8e",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-proxy.js",
+    "sha256": "25fd13f368a51143befb879817190c64bd39ff6e9b62aa7127fc8e79f4e8ca8e",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-revoked-proxy.js",
+    "sha256": "b08b27085a832f9f5bd94a16e5f4d70c390b9c4fab25f4c5b55a7011cdf9e629",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-revoked-proxy.js",
+    "sha256": "b08b27085a832f9f5bd94a16e5f4d70c390b9c4fab25f4c5b55a7011cdf9e629",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-abrupt.js",
+    "sha256": "60c783156c9a7cd06e2d537406c5143e75acc0eaf26e05ec1f9bf832d6c8aabb",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-abrupt.js",
+    "sha256": "60c783156c9a7cd06e2d537406c5143e75acc0eaf26e05ec1f9bf832d6c8aabb",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-neg-zero.js",
+    "sha256": "7f1a294294e3afd21a05452a0c127d06ed237bbe3debc8d8539cbe2bd59c3d5d",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-neg-zero.js",
+    "sha256": "7f1a294294e3afd21a05452a0c127d06ed237bbe3debc8d8539cbe2bd59c3d5d",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-non-ctor.js",
+    "sha256": "79d26c48d48aed2a3cb2fb430decc1947eab01ecfbda47597ac95ee29be2938a",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-non-ctor.js",
+    "sha256": "79d26c48d48aed2a3cb2fb430decc1947eab01ecfbda47597ac95ee29be2938a",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-null.js",
+    "sha256": "df1d33fec5f7966a89f137a77d500baeab3e28ea056d502cbfc0475376eec698",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-null.js",
+    "sha256": "df1d33fec5f7966a89f137a77d500baeab3e28ea056d502cbfc0475376eec698",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-poisoned.js",
+    "sha256": "bc4f4039b08981290ca3c1e97cacffcd0f5790af672c7e5c72c290fd3f3c6809",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-poisoned.js",
+    "sha256": "bc4f4039b08981290ca3c1e97cacffcd0f5790af672c7e5c72c290fd3f3c6809",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-undef.js",
+    "sha256": "f51e3724701f4bf9308eb9b1a70a7ca7e92a7195ee57bb19c22eed4a45d095f6",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species-undef.js",
+    "sha256": "f51e3724701f4bf9308eb9b1a70a7ca7e92a7195ee57bb19c22eed4a45d095f6",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species.js",
+    "sha256": "b8a3129835982a920d47b5130d3f561e87f2fb8ba024e005aa3e93afa3ad249e",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/create-species.js",
+    "sha256": "b8a3129835982a920d47b5130d3f561e87f2fb8ba024e005aa3e93afa3ad249e",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'species': Symbol API"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/length-exceeding-integer-limit-proxied-array.js",
+    "sha256": "dfb99940e5ddc7028a0b65072dbf27cb508491daedb500c5da0d3fa1bb07734f",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: compareArray.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/length-exceeding-integer-limit.js",
+    "sha256": "a68bf35af75bc056eb5474d37fea03eb27f9fc2801dbe6e4a60bae6e30abefc8",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: compareArray.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/length.js",
+    "sha256": "372ae8a6b42f11d444ebc7bdec19b3e617784a21dcdf92d0586b016cd4dabdcb",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/name.js",
+    "sha256": "7d62e9822e4b16b32d520c6820aa139fa27d37495b56e50759342c804ed7c020",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/prop-desc.js",
+    "sha256": "a48eddf10d428b24cb6923f80cf0103784b8e7d1807e45183624f74f74db8159",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/Array/prototype/slice/target-array-with-non-writable-property.js",
+    "sha256": "38f3048df953b3bf189aad56dd699f906b27c4172949b4d3628c8b1755a7521e",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

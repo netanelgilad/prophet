@@ -126,3 +126,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P096 HTTP methods and Express Route import](../agent-tasks/P096-http-methods/task.md) — Construct shared mutable built-in data per launch. Changing an alias in one execution must leave another execution intact.
 
 - [P097 Unmapped arguments in interpreted functions](../agent-tasks/P097-arguments/task.md) — A missing actual and an explicit undefined can have equal values and different own index presence.
+
+- [P098 Slicing ordinary array-like receivers](../agent-tasks/P098-array-slice/task.md) — Length precedes bound conversion. Element presence and values come from the resulting state.

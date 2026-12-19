@@ -1066,3 +1066,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P096](agent-tasks/P096-http-methods/task.md) Express Route loads its verb methods. Continue through arguments collection and array-like slicing during registration.
 
 [P097](agent-tasks/P097-arguments/task.md) Express Route registration reaches Array.prototype.slice.call(arguments). Support ordinary array-like receivers next.
+
+[P098](agent-tasks/P098-array-slice/task.md) A registered GET handler answers the Express method predicate for HEAD and declines POST. Exercise invocation and next calls.

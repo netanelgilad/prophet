@@ -1,0 +1,150 @@
+{
+  "task": "P098 generic Array.prototype.slice",
+  "base": "9b8d9610848b0791cac0ab562c2573e6bba37118",
+  "head": "4f23ede66f35682b5dbb05ebec09691b4d461c2a",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p098-array-slice/prophet",
+  "worker": "Codex lookahead_review",
+  "node": {
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/array/map.ts": "794b88e466d6c381e2df875f3c51835b9130cefa484213b52948f266b09fb06a",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/array/search.ts": "e179817d6b2913601398c27d23c98cf8c9c8ec2cfd5bf4328630579f6b0628ea",
+    "src/array/slice.ts": "6b69ddfef4f393fff250663bcf8ab80c31855cd39cb555016fc40c479007588c",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/array-slice.spec.ts": "c07733f51eb55fba028c006c7ac4922a74cb3cfeef624ec9196ce266d6f6ad93",
+    "test/test262.spec.ts": "132c17dd02f41b1a946d4673369e71985e5d4dd48c28656ab37cfde80d948079"
+  },
+  "runs": {
+    "red": {
+      "exit": 1,
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-slice.spec.ts"
+      ],
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p098/red.log",
+      "sha256": "ae8ec85f7a2beebae0954e729325519b8f0d126a9e67520b8eb50e083435c091",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       17 failed, 17 total",
+        "Time:        0.929s"
+      ]
+    },
+    "redSurvey": {
+      "exit": 0,
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/p098-survey.spec.ts"
+      ],
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p098/red-survey.log",
+      "sha256": "449fbb0169426f1877654649333976e95ec48b417055fc0786ad8d7b03e17d9d",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total",
+        "Time:        3.543s"
+      ]
+    },
+    "greenSurvey": {
+      "exit": 0,
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-slice.spec.ts",
+        "test/array-push.spec.ts",
+        "test/arrays.spec.ts",
+        "test/symbolic-arrays.spec.ts",
+        "test/p098-survey.spec.ts"
+      ],
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p098/third.log",
+      "sha256": "2e912e0c44fe8a8906a895cf0eb0992e6d248499a4573cdc850c4dc27a6e55c0",
+      "summary": [
+        "Test Suites: 5 passed, 5 total",
+        "Tests:       90 passed, 90 total",
+        "Time:        1.847s, estimated 2s"
+      ]
+    },
+    "types": {
+      "exit": 0,
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p098/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "focused": {
+      "exit": 0,
+      "argv": [
+        "node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand",
+        "test/array-slice.spec.ts",
+        "test/arrays.spec.ts",
+        "test/array-push.spec.ts",
+        "test/array-filter.spec.ts",
+        "test/array-map.spec.ts",
+        "test/array-indexof.spec.ts",
+        "test/symbolic-arrays.spec.ts",
+        "test/symbolic-array-stores.spec.ts",
+        "test/symbolic-index-stores.spec.ts",
+        "test/symbolic-numbers.spec.ts",
+        "test/unknown-length.spec.ts",
+        "test/loop-min.spec.ts",
+        "test/test262.spec.ts"
+      ],
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p098/target.log",
+      "sha256": "6f4a41f5d09011d9f92e4bea8a66bf8fd727061f0cf16ee59cbefc0d73e6f628",
+      "summary": [
+        "Test Suites: 13 passed, 13 total",
+        "Tests:       46 skipped, 4382 passed, 4428 total",
+        "Time:        115.669s"
+      ]
+    }
+  },
+  "test262": {
+    "source": "built-ins/Array/prototype/slice all .js files, SHA512 locked archive and SHA256 source checks",
+    "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "before": {
+      "files": 65,
+      "records": 124,
+      "whole": 26,
+      "variants": 52
+    },
+    "after": {
+      "files": 65,
+      "records": 124,
+      "whole": 37,
+      "variants": 74
+    },
+    "nativeVariantsPassed": 74,
+    "artifacts": {
+      "survey.txt": "4bbae8bab786816f2d957ff5299f221de987404135efbfd3fd9bb34bb0a9a055",
+      "native.cjs": "d60802f065b1b595e3b0e69528586c94e16bc4ab12617a0639ea242549b0c7c6",
+      "native.json": "c793abcad85da807eb0ffe494863e6f4adfc4c14e7e011f7cff56ae57190d859",
+      "red-candidates.json": "3298dac01d770f8eabd5b7f7c9fe0e47b7995922359fbbbae6def70de0215ff4",
+      "candidates.json": "9cf9f0b6125f6ead26fcc7dc2ae2786fb65a1d24be1a6b4512994a84c358cb4b",
+      "archive.json": "ccf53bcbed3ec99a60e6d0c6c5020942ac3289342edb311c273a3d86b1335e67"
+    }
+  },
+  "summary": "20 local tests, including 12 pinned native comparisons. Shared indexed traversal observes bounds conversion and current indexed state. Species checked after conversions. Captured length survives mutations. Earlier sparse rejection cases replaced by positive and symbolic tests. Earlier direct snapshot tests still pass.",
+  "scope": "Ordinary array-like data including arguments-style own length and indices, known strings in UTF-16 units, finite arrays and symbolic dense suffixes. Actual arguments construction and package integration belong to P097 and root replay.",
+  "guards": [
+    "4096 positions across alternatives, 16 unresolved position continuations per path and 128 prototype objects. Larger concrete slices may stop even when prior host slicing succeeded. Counts beyond 2^32-1 are guest RangeError for default allocation.",
+    "Open lengths or bounds, exotic or primitive boxing except literal strings, accessor/proxy models and custom array constructors/species remain explicit gaps. Symbolic dense slices still require nonnegative starts and no end bound.",
+    "28 incomplete Test262 files including helper metadata, proxies, species, unsupported builtins and accessor cases."
+  ],
+  "notes": "Initial direct-helper tests drove retention of the snapshot helper for dense arrays and symbolic suffixes. The public method uses conditional VM completions. The temporary survey spec was removed after the locked survey."
+}
