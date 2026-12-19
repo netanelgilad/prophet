@@ -1379,6 +1379,7 @@ const activeCorpus = [
   "built-ins/Object/defineProperty/15.2.3.6-4-414.js",
   "built-ins/Object/defineProperty/15.2.3.6-4-416.js",
 
+  "built-ins/TypedArrayConstructors/Uint8Array/constructor.js",
   // P142 complete Boolean.prototype.valueOf cases.
   "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T4.js",
   "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T5.js",
