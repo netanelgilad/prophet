@@ -82,13 +82,19 @@ function* errorToString(self: Any, _args: Any[], context: TExecutionContext) {
 export function getErrorConstructor(name: ErrorName) {
   const existing = constructors.get(name);
   if (existing) return existing;
+  // Register each fresh instance before a message conversion can rejoin
+  // different constructor results into a symbolic choice.
+  function construct(message?: Any) {
+    const instance = createError(name, message);
+    constructedErrors.add(instance);
+    return instance;
+  }
   const constructor = ESFunction(function*(_self, args, context) {
     return bindNormal(withValue(args[0] || Undefined, context, (message, branch) =>
-      isUndefined(message) ? [createError(name), branch] :
-        bindNormal(toString(message, branch), (text, after) => [createError(name, text), after])), (error, afterMessage) =>
+      isUndefined(message) ? [construct(), branch] :
+        bindNormal(toString(message, branch), (text, after) => [construct(text), after])), (error, afterMessage) =>
       withValue(args[1] || Undefined, afterMessage, (options, after) => {
         if (isObjectValue(options)) throw new Error("Error cause options are not yet supported");
-        constructedErrors.add(error);
         return [error, after];
       }));
   });

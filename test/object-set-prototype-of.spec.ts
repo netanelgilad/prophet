@@ -231,3 +231,17 @@ for(const action of ["Object.getPrototypeOf(e)","Reflect.getPrototypeOf(e)","Obj
     });
   });
 }
+
+for(const argument of ["flag?'one':undefined","flag?'one':'two'","flag?1:2"]){
+  test("construction preserves each Error identity before joining "+argument,()=>{
+    const [done,ctx]=run(`
+      const e=new TypeError(${argument});
+      const before=Object.getPrototypeOf(e)===TypeError.prototype;
+      const parent={detail:true};
+      Object.setPrototypeOf(e,parent);
+      const proof=before && e.detail && Reflect.getPrototypeOf(e)===parent;
+    `,{flag:ESBoolean()});
+    expect(done===Undefined).toBe(true);
+    expect(ctx.value.scope.proof).toMatchObject({value:true});
+  });
+}
