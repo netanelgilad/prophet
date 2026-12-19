@@ -89,7 +89,7 @@ export function getBufferPrototype(): TESObject {
     unknownProperties: "Buffer toString function API", modeledInheritedProperties: ["call"],
     unmodeledOwnPropertyInspection: "Buffer function descriptors",
     unmodeledPropertyReads: ["caller", "arguments"],
-    unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
+    unmodeledPropertyWrites: ["name", "length", "caller", "arguments", "call"]
   });
   markUnsupportedBoundaryObject(toString);
   Object.assign(toString.properties, { name: ESString("toString"), length: ESNumber(3) });
