@@ -284,3 +284,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P173 Error data descriptors and property key conversion](../agent-tasks/P173-error-data/task.md) — A fallback conversion method cannot be selected while an earlier method may still be callable.
 
 - [P174 Typed array constructor links](../agent-tasks/P174-typed-array-links/task.md) — A known constructor link can be inspected independently of storage semantics.
+
+- [P175 Conditional JSON charset rejection](../agent-tasks/P175-json-charset/task.md) — A conditional error can be proved before any request bytes are consumed. Establish exactly which callback observed it.

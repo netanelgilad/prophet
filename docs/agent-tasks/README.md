@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P175 Conditional JSON charset rejection
+
+[Task](P175-json-charset/task.md), [review](P175-json-charset/review.md)
+and [validation](P175-json-charset/evidence.json). Codex root implemented original constructor prototype recognition and corrected two embedding guards after review. Codex lookahead_review updated URL and Error enumeration tests.
+Codex uppercase_review independently reviewed the change.
+
 ## P174 Typed array constructor links
 
 [Task](P174-typed-array-links/task.md), [review](P174-typed-array-links/review.md)

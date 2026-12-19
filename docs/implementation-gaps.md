@@ -3443,3 +3443,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain typed storage, construction, mutations and 21 harness-blocked files. See the [survey](agent-tasks/P174-typed-array-links/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P174-typed-array-links/test262-inventory.json).
 No stable gap closes.
+
+## P175 reconciliation — Conditional JSON charset rejection
+
+LIB-001, OBJ-001, REPORT-001 and TEST-001 retain the AggregateError boundary, incomplete input chains, body delivery and remaining upstream cases. This is a direct invocation with supplied headers. See the [survey](agent-tasks/P175-json-charset/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P175-json-charset/test262-inventory.json).
+No stable gap closes.

@@ -1,0 +1,32 @@
+{
+  "task": "P175",
+  "status": "changes requested",
+  "reviewer": "Codex uppercase_review",
+  "base": "f60ed3faeecc0962694b9eb5ebd0de5db14e5bee",
+  "head": "e6227e3ffb13c229fc37758bd7f74c5eb0af3b23",
+  "verified": "e6227e3ffb13c229fc37758bd7f74c5eb0af3b23",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "eff0fd9f758f7e97636f2190e4663451c3960e19631423cfec036ea0b4966c0d",
+    "test/express-import.spec.ts": "935099641296b4e98433473728415e159950a5d42d7f1e4f08e4c35b5f82ad9f",
+    "test/node-util-inherits.spec.ts": "5587edaaf45035d63bc562e328aa645f3ecbefb59149eb1bb7a56c1c24d8740c"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "eff0fd9f758f7e97636f2190e4663451c3960e19631423cfec036ea0b4966c0d",
+    "test/express-import.spec.ts": "935099641296b4e98433473728415e159950a5d42d7f1e4f08e4c35b5f82ad9f",
+    "test/node-util-inherits.spec.ts": "5587edaaf45035d63bc562e328aa645f3ecbefb59149eb1bb7a56c1c24d8740c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Detached clean checkout, 220 tests across ten focused suites, typecheck and git diff --check passed. 3 Express CLI tests passed including unchanged 689-file package tree and two pinned Node branches.",
+    "Independent extra probes: 11 copied, opaque, altered or reassigned prototype/constructor guards retained valid siblings. 5 pinned Node alias reparenting and cycle controls passed.",
+    "Additional 415 middleware control verified true/false alternatives under pinned Node and unknown under symbolic MATCH, observing statusCode, class and guarded middleware result."
+  ],
+  "limitations": [
+    "The middleware proof covers one bounded call with two content types and one charset on a plain request object. Express import remains incomplete at AggregateError."
+  ],
+  "findings": [
+    "Unmodeled input lacking a properties bag enters host TypeError before its guarded sibling can complete. See independent-malformed.ts/.log.",
+    "Inspecting properties.constructor directly dispatches a native getter on an unmodeled embedding map. See independent-accessor.ts/.log. Guard missing bags and consult own data descriptors without invoking getters."
+  ]
+}

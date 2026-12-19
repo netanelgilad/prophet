@@ -1232,3 +1232,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P173](agent-tasks/P173-error-data/task.md) Verify message and name on the unsupported charset path.
 
 [P174](agent-tasks/P174-typed-array-links/task.md) Continue the get-intrinsic global checks.
+
+[P175](agent-tasks/P175-json-charset/task.md) Follow the AggregateError check and then the subsequent global probes. Exercise actual stream paths separately.

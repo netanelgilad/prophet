@@ -1,0 +1,61 @@
+{
+  "task": "P175",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "7ee31b15c450cb013271c64c2121a427bf67c190",
+  "head": "c821e97f74602f356aecdf9cd73ed2c0a74e8d36",
+  "verified": "c821e97f74602f356aecdf9cd73ed2c0a74e8d36",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "e3dbc934d129c05f46ce82620012b04d6fdf897b1e91c57c39027f27f18a36c1",
+    "test/express-import.spec.ts": "935099641296b4e98433473728415e159950a5d42d7f1e4f08e4c35b5f82ad9f",
+    "test/node-path-parse.spec.ts": "6f887ceb8c88b2efd4e19002d26162669db05af04c465f9950db6bc12ad1ae19",
+    "test/node-path.spec.ts": "bfed07be5c854c1b7ebad95efc3362684b350c48269e211b2dd7808018a30b62",
+    "test/node-url.spec.ts": "2fb6eb673b0ac3780548ec4b42a387f1a057ab9d84a0aec9c1e35a72e764937d",
+    "test/node-util-inherits.spec.ts": "c51fa06c270601e22ad83f75765e6f9a7b13dbc937e1df48115158456ac9b27b",
+    "test/object-spread.spec.ts": "c1646515935a0c11989558ce08c43594a7e18e302069270862693d4a84d0b863"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "e3dbc934d129c05f46ce82620012b04d6fdf897b1e91c57c39027f27f18a36c1",
+    "test/express-import.spec.ts": "935099641296b4e98433473728415e159950a5d42d7f1e4f08e4c35b5f82ad9f",
+    "test/node-path-parse.spec.ts": "6f887ceb8c88b2efd4e19002d26162669db05af04c465f9950db6bc12ad1ae19",
+    "test/node-path.spec.ts": "bfed07be5c854c1b7ebad95efc3362684b350c48269e211b2dd7808018a30b62",
+    "test/node-url.spec.ts": "2fb6eb673b0ac3780548ec4b42a387f1a057ab9d84a0aec9c1e35a72e764937d",
+    "test/node-util-inherits.spec.ts": "c51fa06c270601e22ad83f75765e6f9a7b13dbc937e1df48115158456ac9b27b",
+    "test/object-spread.spec.ts": "c1646515935a0c11989558ce08c43594a7e18e302069270862693d4a84d0b863"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Previous review at 7f58aa794e96dd685ae89fb50c18df5133d30446 with identical runtime and Express coverage: Detached clean checkout, 225 tests across ten focused suites, typecheck and git diff --check passed. 3 Express CLI tests passed including unchanged 689-file package tree and two pinned Node branches.",
+    "Independent extra probes: 11 copied, opaque, altered or reassigned prototype/constructor guards retained valid siblings. 5 pinned Node alias reparenting and cycle controls passed.",
+    "Additional 415 middleware control verified true/false alternatives under pinned Node and unknown under symbolic MATCH, observing statusCode, class and guarded middleware result.",
+    "Both previously failing incomplete-map and accessor probes passed with untouched siblings. Three more opposite-link controls rejected inherited or missing property maps and a native prototype accessor without invoking it. 22 supplemental tests total, all passing.",
+    "Independent diagnostic-probe.ts reverified all six typed path diagnostic guards and preservation of successful siblings under a nested guest try/catch. Coded errors are caught normally. Their stack, constructor and toString observations individually return explicit unsupported boundaries.",
+    "Only node-path and node-path-parse tests differ since round two. Original object/function formatting failures remain covered, with the same six accesses now checked for the precise typed unsupported diagnostic. Typecheck and git diff --check passed. Tests:       371 passed, 371 total",
+    "Compared with round three, changes are restricted to node-url and object-spread expectations. Coded error formatting checks exact unsupported toString read. Error spread and Object.keys check unsupported and preceding effects beside the normal branch. Previous raw rejection cases for unrelated layouts remain active.",
+    "489 tests passed across 14 focused suites including all four stale suites, plus typecheck and git diff --check. Three extra diagnostic-url.ts controls passed on identical runtime with nested guest catches, checking unmodeled coded error reads and retained normal siblings."
+  ],
+  "limitations": [
+    "The middleware proof covers one bounded call with two content types and one charset on a plain request object. Express import remains incomplete at AggregateError."
+  ],
+  "findings": [],
+  "baseHashes": {
+    "src/Object/setPrototypeOf.ts": "54cdb6aafdb2edef7adbc585ce30532aa7826b4aae7229bfa5c960a930e8fa28",
+    "test/express-import.spec.ts": "c93e43bfa418e6c72d04bf3789dc6d59669879ef9c1627fa3e93a77e8e6843b2",
+    "test/node-path-parse.spec.ts": "3c2d14d288877edfaee277041ac6ecca648ca0c77a93c57b37daedb22301b457",
+    "test/node-path.spec.ts": "125d6d83a0b4aeac079549e118acec7533d5b5188854a2bd7034ccdd2ac86d02",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939",
+    "test/node-util-inherits.spec.ts": "7df1bf9d2c3e33fdf5687fc4ca8441c4266295b2d4f15adde97c57ab92529c21",
+    "test/object-spread.spec.ts": "c9f4af55d9e8d8d7c77394040060a98ae0d9165d14f003012f230744310d4290"
+  },
+  "finalHashes": {
+    "src/Object/setPrototypeOf.ts": "e3dbc934d129c05f46ce82620012b04d6fdf897b1e91c57c39027f27f18a36c1",
+    "test/express-import.spec.ts": "935099641296b4e98433473728415e159950a5d42d7f1e4f08e4c35b5f82ad9f",
+    "test/node-path-parse.spec.ts": "6f887ceb8c88b2efd4e19002d26162669db05af04c465f9950db6bc12ad1ae19",
+    "test/node-path.spec.ts": "bfed07be5c854c1b7ebad95efc3362684b350c48269e211b2dd7808018a30b62",
+    "test/node-url.spec.ts": "2fb6eb673b0ac3780548ec4b42a387f1a057ab9d84a0aec9c1e35a72e764937d",
+    "test/node-util-inherits.spec.ts": "c51fa06c270601e22ad83f75765e6f9a7b13dbc937e1df48115158456ac9b27b",
+    "test/object-spread.spec.ts": "c1646515935a0c11989558ce08c43594a7e18e302069270862693d4a84d0b863"
+  },
+  "priorReview": "review-round3.json"
+}
