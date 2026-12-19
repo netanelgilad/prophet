@@ -3,6 +3,7 @@ import { dirname, join } from "path";
 import { evaluate, nodeInitialExecutionContext } from "../../src";
 import { parseECMACompliant } from "../../src/parseECMACompliant";
 import { ESFunction } from "../../src/Function/Function";
+import { ESString } from "../../src/string/String";
 import { ESBoolean } from "../../src/boolean/ESBoolean";
 import { Any, Undefined, isThrownValue } from "../../src/types";
 import { hasExecutionBoundary, isForkedCompletion } from "../../src/execution-context/Completion";
@@ -43,7 +44,7 @@ export function variantsFor(file: Test262File): Variant[] {
       throw new Error(`Unsupported Test262 flag: ${flag} (${file.file})`);
     }
   }
-  if (includes.length) {
+  if (includes.length && (flags.raw || includes.length !== 1 || includes[0] !== "decimalToHexString.js")) {
     throw new Error(`Unsupported Test262 includes: ${includes.join(", ")}`);
   }
   if (negative && (negative.phase !== "parse" || negative.type !== "SyntaxError")) {
@@ -99,7 +100,18 @@ function callback(check: (args: Any[]) => Any) {
   });
 }
 
-function assertionContext(): TExecutionContext {
+// Test262 harness only. Match the pinned decimalToHexString.js helpers for
+// concrete numbers. Reject other inputs before host coercion or guest effects.
+function hexFormatter(percent: boolean) {
+  return callback(args => {
+    const number = args.length ? concretePrimitive(args[0]) : undefined;
+    if (typeof number !== "number") throw new Error("Test262 hex helpers require a concrete number");
+    const value = percent ? number & 0xff : number >>> 0;
+    return ESString((percent ? "%" : "") + value.toString(16).toUpperCase().padStart(percent ? 2 : 4, "0"));
+  });
+}
+
+function assertionContext(includes: string[]): TExecutionContext {
   const failure = callback(args => {
     const message = args.length ? String(concretePrimitive(args[0])) : "Test262 failure";
     throw new Error(message);
@@ -141,7 +153,11 @@ function assertionContext(): TExecutionContext {
   if (isThrownValue(harnessCompletion) || isForkedCompletion(harnessCompletion) || hasExecutionBoundary(harnessCompletion)) {
     throw new Error("Standard Test262 harness initialization did not complete");
   }
-  return setVariablesInScope(harness, {
+  const context = includes.includes("decimalToHexString.js") ? setVariablesInScope(harness, {
+    decimalToHexString: hexFormatter(false),
+    decimalToPercentHexString: hexFormatter(true)
+  }) : harness;
+  return setVariablesInScope(context, {
     assert,
     $ERROR: failure,
     $DONOTEVALUATE: callback(() => {
@@ -170,7 +186,7 @@ export function runTest262Variant(file: Test262File, variant: Variant): void {
   const ast = parseECMACompliant(source);
   const [completion, context] = evaluate(
     ast,
-    variant === "raw" ? nodeInitialExecutionContext : assertionContext()
+    variant === "raw" ? nodeInitialExecutionContext : assertionContext(file.attrs.includes)
   );
   if (hasExecutionBoundary(completion)) throw new Error("Unfinished execution in Test262 test");
   if (isForkedCompletion(completion)) {

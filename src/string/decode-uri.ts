@@ -1,95 +1,41 @@
 import { ESBuiltinFunction } from "../Function/Function";
 import { ESString, TESString } from "./String";
-import { Any, ESNumber, isESNull, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
-import { isObjectValue, toString, withValue } from "../conversion/toString";
+import { Any, ESNumber, isESNull, isUndefined, ThrownValue, Undefined } from "../types";
+import { isObjectValue, ordinaryStringHint, toString, withValue } from "../conversion/toString";
 import { bindNormal } from "../evaluate";
-import { BranchResult, evaluateBranches } from "../execution-context/branches";
+import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
-import { prototypeOf } from "../Object/prototype";
+import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { createError } from "../error/Error";
-import { invoke, readMember } from "../ASTResolvers";
-import { assertModeledOwnAbsence, getProperties, ownPropertyPresence } from "../execution-context/Heap";
+import { readMember } from "../ASTResolvers";
 
-function unsupported(detail: string): never {
-  throw new UnsupportedAnalysisError("decodeURI " + detail + " is not yet supported");
-}
+type Decoder = "decodeURI" | "decodeURIComponent";
 
-// Scoped typed admission: shared symbol lookup still has legacy-error paths.
-// Establish current inherited absence before using ordinary string-hint conversion.
-function primitiveHook(input: Any, context: TExecutionContext, seen: Any[] = []): BranchResult {
-  return withValue(input, context, (value, branch) => {
-    if (seen.length >= 256) throw new ExecutionBudgetError("decodeURI symbol lookup exceeds 256 prototype objects");
-    if (seen.includes(value)) return unsupported("cyclic symbol lookup");
-    const object = value as WithProperties;
-    if (object.wellKnownSymbols && object.wellKnownSymbols.has(toPrimitiveSymbol)) {
-      return [object.wellKnownSymbols.get(toPrimitiveSymbol)!, branch];
-    }
-    if (object.unknownProperties) return unsupported("symbol lookup on partial objects");
-    if (object.unmodeledPrototype) return unsupported("unmodeled symbol lookup prototype");
-    const prototype = prototypeOf(value);
-    if (isESNull(prototype)) return [Undefined, branch];
-    if (!isObjectValue(prototype)) return unsupported("invalid symbol lookup prototype");
-    return primitiveHook(prototype, branch, seen.concat([value]));
-  });
-}
-
-// Admit only the lookup actually reached. An own ordinary method can shadow an
-// incomplete parent; valueOf is inspected only after toString fails to produce
-// a primitive. Check current heap presence independently on each branch.
-function admitMethod(input: Any, name: string, context: TExecutionContext, seen: Any[] = []): BranchResult {
-  return withValue(input, context, (value, branch) => {
-    if (seen.length >= 256) throw new ExecutionBudgetError("decodeURI ordinary lookup exceeds 256 prototype objects");
-    if (seen.includes(value)) return unsupported("cyclic ordinary lookup");
-    const object = value as WithProperties;
-    if (object.propertyAccess || (object.unmodeledPropertyReads && object.unmodeledPropertyReads.includes(name))) {
-      return unsupported("exotic or unmodeled ordinary method lookup");
-    }
-    const properties = getProperties(object, branch);
-    if (!properties) return unsupported("invalid ordinary lookup object");
-    if (object.unknownProperties && !(object.modeledInheritedProperties || []).includes(name) &&
-        !Object.prototype.hasOwnProperty.call(properties, name)) return unsupported("ordinary lookup on partial objects");
-    return evaluateBranches(ownPropertyPresence(object, name, branch), branch,
-      own => [Undefined, own], absent => {
-        assertModeledOwnAbsence(object, name);
-        if (object.unmodeledPrototype) return unsupported("unmodeled ordinary lookup prototype");
-        const prototype = prototypeOf(value);
-        if (isESNull(prototype)) return [Undefined, absent];
-        if (!isObjectValue(prototype)) return unsupported("invalid ordinary lookup prototype");
-        return admitMethod(prototype, name, absent, seen.concat([value]));
-      });
-  });
-}
-
-function ordinaryConvert(input: Any, context: TExecutionContext, index = 0): BranchResult {
-  if (index === 2) return [ThrownValue(createError("TypeError", ESString("Cannot convert object to primitive value"))), context];
-  const name = index === 0 ? "toString" : "valueOf";
-  return bindNormal(admitMethod(input, name, context), (_admitted, ready) =>
-    bindNormal(readMember(input, name, ready), (method, afterRead) => withValue(method, afterRead, (callee, branch) => {
-      if (!(callee as {function?: object}).function) return ordinaryConvert(input, branch, index + 1);
-      return bindNormal(invoke(callee, [], branch, input), (result, afterCall) => withValue(result, afterCall, (value, after) =>
-        isObjectValue(value) ? ordinaryConvert(input, after, index + 1) : toString(value, after)));
-    })));
-}
-
-function convert(input: Any, context: TExecutionContext): BranchResult {
+function convert(input: Any, context: TExecutionContext, operation: Decoder): BranchResult {
   return withValue(input, context, (value, branch) => {
     if (!["undefined", "null", "number", "boolean", "string", "object"].includes((value as { type: string }).type)) {
-      return unsupported("array/function or exotic operand conversion");
+      throw new UnsupportedAnalysisError(operation + " array/function or exotic operand conversion is not yet supported");
     }
     if (!isObjectValue(value)) return toString(value, branch);
-    return bindNormal(primitiveHook(value, branch), (method, after) => withValue(method, after, (hook, ready) => {
-      if (!isUndefined(hook) && !isESNull(hook)) return unsupported("custom Symbol.toPrimitive conversion");
-      return ordinaryConvert(value, ready);
-    }));
+    return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, operation + " symbol"), (method, after) =>
+      withValue(method, after, (hook, ready) => {
+        if (!isUndefined(hook) && !isESNull(hook)) {
+          throw new UnsupportedAnalysisError(operation + " custom Symbol.toPrimitive conversion is not yet supported");
+        }
+        // A guest method can return a branch-dependent primitive. Reapply
+        // admission before ToString so an unclassified exit keeps its peers.
+        return ordinaryStringHint(value, ready, (primitive, current) => convert(primitive, current, operation), 0,
+          (object, key, current) => readMember(object, key, current, { operation: operation + " ordinary" }));
+      }));
   });
 }
 
 // A malformed encoding is a guest URIError. The decoder returns undefined for
 // that case, avoiding host exceptions or replacement characters. Raw UTF-16
 // units (even lone surrogates) are copied; only percent-encoded bytes use UTF-8.
-function decode(text: string): string | undefined {
+function decode(text: string, reserved: string): string | undefined {
   const hex = (code: number): number => code >= 48 && code <= 57 ? code - 48 :
     code >= 65 && code <= 70 ? code - 55 : code >= 97 && code <= 102 ? code - 87 : -1;
   const byte = (position: number): number => {
@@ -104,7 +50,7 @@ function decode(text: string): string | undefined {
     if (first < 0) return undefined;
     if (first < 128) {
       const character = String.fromCharCode(first);
-      output.push(";/?:@&=+$,#".includes(character) ? text.slice(position, position + 3) : character);
+      output.push(reserved.includes(character) ? text.slice(position, position + 3) : character);
       position += 3;
       continue;
     }
@@ -129,22 +75,27 @@ function decode(text: string): string | undefined {
   return output.join("");
 }
 
-export const decodeURIGlobal = markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*(_self, args, context) {
-  return bindNormal(convert(args.length ? args[0] : Undefined, context), (converted, after) =>
-    withValue(converted, after, (value, ready) => {
-      const text = (value as TESString).value;
-      if (typeof text !== "string") return unsupported("open symbolic or legacy chunk input");
-      // Conversion happens first. Cap before any scan or output allocation;
-      // decoder work and output storage are linear in the admitted input.
-      if (text.length > 65536) throw new ExecutionBudgetError("decodeURI input exceeds 65536 UTF-16 units");
-      const decoded = decode(text);
-      return [decoded === undefined ? ThrownValue(createError("URIError", ESString("URI malformed"))) : ESString(decoded), ready];
-    }));
-}), {
-  properties: { name: ESString("decodeURI"), length: ESNumber(1) },
-  unknownProperties: "decodeURI metadata",
-  modeledInheritedProperties: ["call", "prototype"],
-  unmodeledOwnPropertyInspection: "decodeURI descriptors",
-  unmodeledPropertyReads: ["caller", "arguments"],
-  unmodeledPropertyWrites: ["name", "length", "call", "prototype", "caller", "arguments"]
-}));
+function decoder(operation: Decoder, reserved: string) {
+  return markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*(_self, args, context) {
+    return bindNormal(convert(args.length ? args[0] : Undefined, context, operation), (converted, after) =>
+      withValue(converted, after, (value, ready) => {
+        const text = (value as TESString).value;
+        if (typeof text !== "string") throw new UnsupportedAnalysisError(operation + " open symbolic or legacy chunk input is not yet supported");
+        // Conversion happens first. Cap before any scan or output allocation;
+        // decoder work and output storage are linear in the admitted input.
+        if (text.length > 65536) throw new ExecutionBudgetError(operation + " input exceeds 65536 UTF-16 units");
+        const decoded = decode(text, reserved);
+        return [decoded === undefined ? ThrownValue(createError("URIError", ESString("URI malformed"))) : ESString(decoded), ready];
+      }));
+  }), {
+    properties: { name: ESString(operation), length: ESNumber(1) },
+    unknownProperties: operation + " metadata",
+    modeledInheritedProperties: ["call", "prototype"],
+    unmodeledOwnPropertyInspection: operation + " descriptors",
+    unmodeledPropertyReads: ["caller", "arguments"],
+    unmodeledPropertyWrites: ["name", "length", "call", "prototype", "caller", "arguments"]
+  }));
+}
+
+export const decodeURIGlobal = decoder("decodeURI", ";/?:@&=+$,#");
+export const decodeURIComponentGlobal = decoder("decodeURIComponent", "");

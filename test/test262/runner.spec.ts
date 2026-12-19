@@ -120,3 +120,40 @@ test("the complete standard harness provides an independent Test262Error constru
   const mismatch = parseTest262('assert.throws(Test262Error, function() { throw new Error("wrong"); });');
   expect(() => runTest262Variant(mismatch, "sloppy")).toThrow(/constructor/);
 });
+
+describe("decimalToHexString.js harness boundary", () => {
+  const include = "/*---\nincludes: [decimalToHexString.js]\n---*/\n";
+  test("unsigned conversion, minimum width and low byte formatting in both strictness variants", () => {
+    const file = parseTest262(include + `
+      assert.sameValue(decimalToHexString(0), "0000");
+      assert.sameValue(decimalToHexString(0x123ab), "123AB");
+      assert.sameValue(decimalToHexString(-1), "FFFFFFFF");
+      assert.sameValue(decimalToHexString(0x10000000A), "000A");
+      assert.sameValue(decimalToPercentHexString(4), "%04");
+      assert.sameValue(decimalToPercentHexString(0x123ab), "%AB");
+      assert.sameValue(decimalToPercentHexString(-1), "%FF");
+    `);
+    for (const variant of variantsFor(file)) runTest262Variant(file, variant);
+  });
+
+  test("unrequested helpers remain absent and assertions still fail", () => {
+    run(include + 'assert.sameValue(decimalToPercentHexString(255), "%FF");');
+    expect(() => run('decimalToPercentHexString(255);')).toThrow();
+    expect(() => run(include + 'assert.sameValue(decimalToHexString(0), "wrong");')).toThrow("sameValue failed");
+  });
+
+  test("unknown and non-numeric arguments fail without implicit coercion", () => {
+    expect(() => run(include + 'decimalToHexString(Math.random());')).toThrow(/concrete/);
+    expect(() => run(include + 'decimalToPercentHexString("12");')).toThrow(/concrete/);
+    expect(() => run(include + 'decimalToHexString();')).toThrow(/concrete/);
+  });
+
+  test("raw, duplicate, path-like and mixed include requests are rejected", () => {
+    for (const metadata of [
+      "flags: [raw]\nincludes: [decimalToHexString.js]",
+      "includes: [decimalToHexString.js, decimalToHexString.js]",
+      "includes: [../decimalToHexString.js]",
+      "includes: [decimalToHexString.js, propertyHelper.js]"
+    ]) expect(() => variantsFor(parseTest262(`/*---\n${metadata}\n---*/`))).toThrow("Unsupported Test262");
+  });
+});

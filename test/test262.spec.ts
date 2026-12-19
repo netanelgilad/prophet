@@ -1509,6 +1509,19 @@ const activeCorpus = [
   "built-ins/Math/floor/S15.8.2.9_A5.js",
   "built-ins/Math/floor/S15.8.2.9_A6.js",
 
+  // P094 complete decodeURIComponent cases.
+  "built-ins/decodeURIComponent/S15.1.3.2_A1.1_T1.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A3_T1.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A3_T2.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A3_T3.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A4_T1.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A4_T2.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A4_T3.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A4_T4.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A5.4.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A5.6.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A5.7.js",
+  "built-ins/decodeURIComponent/S15.1.3.2_A6_T1.js",
   // P046: whole decodeURI reserved, malformed, conversion and metadata cases.
   "built-ins/decodeURI/S15.1.3.1_A1.1_T1.js",
   "built-ins/decodeURI/S15.1.3.1_A3_T1.js",
