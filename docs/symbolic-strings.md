@@ -392,3 +392,7 @@ substitutions, unmatched groups and callbacks. Matched spans are collected
 before invoking callbacks. Each returned value is converted before the
 next call. An abrupt result stops that branch. Empty global matches step
 one UTF-16 unit in the supported modes. See the [review](agent-tasks/P088-replacers/review.md).
+
+## Unicode uppercase and debug options
+
+The generator now accepts a third output path for the uppercase table. The same pinned Unicode 17 sources supply 1,580 mappings. Tests compare every code point and isolated surrogates with Node 24.21.0. The debug callback turns DEBUG_SHOW_HIDDEN into showHidden. Its enabled and off values remain correlated with the symbolic environment.

@@ -2921,3 +2921,9 @@ visits. Ten surveyed files remain incomplete, including labels,
 completion values, subtraction assignment and tail call tests.
 TEST-001/004 retain unselected [survey cases](agent-tasks/P089-while/candidates.json)
 and [all 46 historical skips](agent-tasks/P089-while/test262-inventory.json). No stable gap closes.
+
+## P090 reconciliation — Unicode uppercase and debug options
+
+STRING-003/SYM-004 retain locale-sensitive rules, exotic coercion and open strings. Limit input to 65,536 UTF-16 units and output to 196,608 units. TEST-004 retains 13 incomplete files. See the [survey](agent-tasks/P090-uppercase/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P090-uppercase/test262-inventory.json).
+No stable gap closes.

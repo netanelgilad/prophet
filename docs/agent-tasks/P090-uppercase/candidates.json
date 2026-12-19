@@ -1,0 +1,290 @@
+[
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A10.js",
+    "sha256": "142e65310449a857b0dace7dcb0c69a106fd3ce6ea0093c53d51667caa9d1b77",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A11.js",
+    "sha256": "ad2ec38010a46cc7757286f153d4d86950886fbee2e208535dc406fb167ae71b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A11.js",
+    "sha256": "ad2ec38010a46cc7757286f153d4d86950886fbee2e208535dc406fb167ae71b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T1.js",
+    "sha256": "465cfea7db984ada2cdda39364cfc464b0e38f1af94e832a63505e17d4e2c97e",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T1.js",
+    "sha256": "465cfea7db984ada2cdda39364cfc464b0e38f1af94e832a63505e17d4e2c97e",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T10.js",
+    "sha256": "3aa267e3b0645f22f875b9080cc19844a81a599f3ba37e3cb1f287aa1817cbe8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T10.js",
+    "sha256": "3aa267e3b0645f22f875b9080cc19844a81a599f3ba37e3cb1f287aa1817cbe8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T11.js",
+    "sha256": "e43360f1a86b0218e1deb1fbf1ae64b96f2a99784875044b75576a89dc908461",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T11.js",
+    "sha256": "e43360f1a86b0218e1deb1fbf1ae64b96f2a99784875044b75576a89dc908461",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T12.js",
+    "sha256": "c9e27885e7ca448ab20c47386aebf3963fe6a48d900e02f762d99f925dbd9d69",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T12.js",
+    "sha256": "c9e27885e7ca448ab20c47386aebf3963fe6a48d900e02f762d99f925dbd9d69",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T13.js",
+    "sha256": "027eac1f80a1b61bc87686e5e43aff45c06bd02d0f14569fda5c721251af9b6d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T13.js",
+    "sha256": "027eac1f80a1b61bc87686e5e43aff45c06bd02d0f14569fda5c721251af9b6d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T14.js",
+    "sha256": "80d4ed9d137cc487d6b9b2cb76826bdfe27daadb1932870358d5d23dcf670ac1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T14.js",
+    "sha256": "80d4ed9d137cc487d6b9b2cb76826bdfe27daadb1932870358d5d23dcf670ac1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T2.js",
+    "sha256": "a30287d30e952c2b266b662652982216f70a39776bd2fe309e333a596df38239",
+    "variant": "sloppy",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T2.js",
+    "sha256": "a30287d30e952c2b266b662652982216f70a39776bd2fe309e333a596df38239",
+    "variant": "strict",
+    "error": "Error: Boolean wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T3.js",
+    "sha256": "14737000022ef6795645444a8123d74b55e4248d9e9af64fadf1623421920e1c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T3.js",
+    "sha256": "14737000022ef6795645444a8123d74b55e4248d9e9af64fadf1623421920e1c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T4.js",
+    "sha256": "92ead7cff55c3c984af3a87845f8575b0a385823348ceace44239f7e1f90003d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T4.js",
+    "sha256": "92ead7cff55c3c984af3a87845f8575b0a385823348ceace44239f7e1f90003d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T5.js",
+    "sha256": "2fc941bce7662bc27d501549e13d86eed4eedd91c0ff6b0b739a7239f4bbf481",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T5.js",
+    "sha256": "2fc941bce7662bc27d501549e13d86eed4eedd91c0ff6b0b739a7239f4bbf481",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T6.js",
+    "sha256": "01aaef759d4fb6947064e52f286c200d4b9c10883dcb460746fcf5e1f0939f16",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T6.js",
+    "sha256": "01aaef759d4fb6947064e52f286c200d4b9c10883dcb460746fcf5e1f0939f16",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T7.js",
+    "sha256": "be9e12affa5cb14ccbb4c669d432c1ea6de826943d8bc50ebc9b0f0dba01b2c3",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T7.js",
+    "sha256": "be9e12affa5cb14ccbb4c669d432c1ea6de826943d8bc50ebc9b0f0dba01b2c3",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T8.js",
+    "sha256": "5a888b1e076318ea6b3510a825aabefe4d1cee6bf021d832d258efc55550728c",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T8.js",
+    "sha256": "5a888b1e076318ea6b3510a825aabefe4d1cee6bf021d832d258efc55550728c",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'toUpperCase': Number prototype API"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T9.js",
+    "sha256": "019617376f3a54b3ca36bfe1b2515ce9d7c4281d3e2b0d8e100d52ca9e709c01",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A1_T9.js",
+    "sha256": "019617376f3a54b3ca36bfe1b2515ce9d7c4281d3e2b0d8e100d52ca9e709c01",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A2_T1.js",
+    "sha256": "0d3f10d6fa4880611f204ed71186b377486408cd2807632b3fcff9b05d0d2ca9",
+    "variant": "sloppy",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A2_T1.js",
+    "sha256": "0d3f10d6fa4880611f204ed71186b377486408cd2807632b3fcff9b05d0d2ca9",
+    "variant": "strict",
+    "error": "Error: String wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A6.js",
+    "sha256": "b06207aec009f73bbacc658cb528ec018bdbed4170686f6317076cbcc6c2b8c9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A6.js",
+    "sha256": "b06207aec009f73bbacc658cb528ec018bdbed4170686f6317076cbcc6c2b8c9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A7.js",
+    "sha256": "4e291203b385e8f3ae0869c718e1cf18feb8a0e65167c4257aa77817fd8853d7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A7.js",
+    "sha256": "4e291203b385e8f3ae0869c718e1cf18feb8a0e65167c4257aa77817fd8853d7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A8.js",
+    "sha256": "b50edb307a55cf9cae7056958b1d5fd145b92b3b02dc134d21a690844d55d522",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A8.js",
+    "sha256": "b50edb307a55cf9cae7056958b1d5fd145b92b3b02dc134d21a690844d55d522",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A9.js",
+    "sha256": "63bcc67f4260cf2ec697d5c84be939e59b8c90875b319aed74e6b0be7a45f5d3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/S15.5.4.18_A9.js",
+    "sha256": "63bcc67f4260cf2ec697d5c84be939e59b8c90875b319aed74e6b0be7a45f5d3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/name.js",
+    "sha256": "837fab16c6c74f0c384c907b5ec25c9a2fcf012ef4157094ca0e8b3ff8c7abd7",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/special_casing.js",
+    "sha256": "16c100e3290cf1ce9454d7512dbd4c4ae89fcb6a9fcc3063bb85c582d411a9ff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/special_casing.js",
+    "sha256": "16c100e3290cf1ce9454d7512dbd4c4ae89fcb6a9fcc3063bb85c582d411a9ff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/supplementary_plane.js",
+    "sha256": "90f4837347d838d2a04a4582424e2301fc30fab1d217d2ab073f17c77dd86142",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/supplementary_plane.js",
+    "sha256": "90f4837347d838d2a04a4582424e2301fc30fab1d217d2ab073f17c77dd86142",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/this-value-not-obj-coercible.js",
+    "sha256": "6933630023194e2ec26162c7aab6b81169445b366ccc2d465c204871cb971eda",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/String/prototype/toUpperCase/this-value-not-obj-coercible.js",
+    "sha256": "6933630023194e2ec26162c7aab6b81169445b366ccc2d465c204871cb971eda",
+    "variant": "strict",
+    "error": ""
+  }
+]

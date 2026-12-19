@@ -1,0 +1,119 @@
+{
+  "implementation": "caaf07dbcbdff753bd4defbccd0a35b731022d50",
+  "base": "29d5cce650f934a8461f6f5d5b1638e2f8294e4f",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/string/String.ts": "28f89e374b8d6b4ae572cd787b68c242cf3dbcd63124c3aafeab972dc3cb3ac0",
+    "src/string/toUpperCase.ts": "f784ae2f3907e6cc45c24db55c657f4520cfca42ef769b29e2ea01e5c46cc180",
+    "src/string/unicode-uppercase-data.ts": "34e9d06d326b02b9f4e48f647b54fa907748114404a18cbae1994e60f277b8ff",
+    "test/debug-import.spec.ts": "9eb83f54e954af35d353c6262239bcc618c8ec6e768a0e03aae572bf550e0147",
+    "test/p008-independent-correction.spec.ts": "0f98cd59a468a4cc9cae3578e612d365192d362d050ff730cc0cee0e94103379",
+    "test/p009-independent-review.spec.ts": "d8e4eefdb2714dc98051dc908267b8705308557e73badd3c02d96e61b5c9b953",
+    "test/string-trim.spec.ts": "9a45206ea5ea802e722bccff9cb4ac6b1b89cbb6b1cacd2289830d8cc3712bed",
+    "test/string-uppercase.spec.ts": "ff148982ccff88748f2c5f51d32e2798edb70dcd518accc77ebaf0697d6ec9cb",
+    "test/test262.spec.ts": "c339a989963bdac14de64838676aba32a967fc2a02bea430e0735eebeef939d9",
+    "tools/generate-unicode-lowercase.js": "ad2e8c7b9d65961c2fb754e1dfb70483c6f6c9f52a472ad0871617540b8e1c32"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "head": "47940ec4b55a049b447fcc608bbc9774887383db",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/root-full.log",
+      "sha256": "d6860aae07c0f9fba2c10445e1cacecfcdbd3753a77684b86db42f4623b049db"
+    },
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "head": "47940ec4b55a049b447fcc608bbc9774887383db",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1117,
+      "sha256": "c4d38b7f7e3450a46f2213fc35b9a86eebb9afda8db45cf23f61b39f29b23d38",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "7bf38edf79ca7933bd0475cebb5a0d7cecb547c8be8e59a1094892b3bee23016",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "203e0d18348a31f56db793467d2c09d3b1024b92e81cc4a3e4b7b5ee661adc97",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 5878,
+      "sha256": "d285f05fc2ddbc52f2b53e085c7386b8a6cf3c375d95717a3b56a2f1adab3529",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p090/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 278 passed, 278 total",
+    "Tests:       46 skipped, 9847 passed, 9893 total",
+    "Time:        387.235s, estimated 422s"
+  ]
+}

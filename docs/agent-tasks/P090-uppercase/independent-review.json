@@ -1,0 +1,71 @@
+{
+  "reviewer": "Codex uppercase_review",
+  "verified": "78c643963281a26a346240e314466b4ca786e7d7",
+  "head": "78c643963281a26a346240e314466b4ca786e7d7",
+  "base": "1cd15cf3cf761885293bfabaa7b104b8a3bf0b0b",
+  "before": {
+    "src/string/String.ts": "28f89e374b8d6b4ae572cd787b68c242cf3dbcd63124c3aafeab972dc3cb3ac0",
+    "src/string/toUpperCase.ts": "f784ae2f3907e6cc45c24db55c657f4520cfca42ef769b29e2ea01e5c46cc180",
+    "src/string/unicode-uppercase-data.ts": "34e9d06d326b02b9f4e48f647b54fa907748114404a18cbae1994e60f277b8ff",
+    "test/debug-import.spec.ts": "9eb83f54e954af35d353c6262239bcc618c8ec6e768a0e03aae572bf550e0147",
+    "test/p008-independent-correction.spec.ts": "0f98cd59a468a4cc9cae3578e612d365192d362d050ff730cc0cee0e94103379",
+    "test/p009-independent-review.spec.ts": "d8e4eefdb2714dc98051dc908267b8705308557e73badd3c02d96e61b5c9b953",
+    "test/string-trim.spec.ts": "9a45206ea5ea802e722bccff9cb4ac6b1b89cbb6b1cacd2289830d8cc3712bed",
+    "test/string-uppercase.spec.ts": "ff148982ccff88748f2c5f51d32e2798edb70dcd518accc77ebaf0697d6ec9cb",
+    "test/test262.spec.ts": "c339a989963bdac14de64838676aba32a967fc2a02bea430e0735eebeef939d9",
+    "tools/generate-unicode-lowercase.js": "ad2e8c7b9d65961c2fb754e1dfb70483c6f6c9f52a472ad0871617540b8e1c32"
+  },
+  "after": {
+    "src/string/String.ts": "28f89e374b8d6b4ae572cd787b68c242cf3dbcd63124c3aafeab972dc3cb3ac0",
+    "src/string/toUpperCase.ts": "f784ae2f3907e6cc45c24db55c657f4520cfca42ef769b29e2ea01e5c46cc180",
+    "src/string/unicode-uppercase-data.ts": "34e9d06d326b02b9f4e48f647b54fa907748114404a18cbae1994e60f277b8ff",
+    "test/debug-import.spec.ts": "9eb83f54e954af35d353c6262239bcc618c8ec6e768a0e03aae572bf550e0147",
+    "test/p008-independent-correction.spec.ts": "0f98cd59a468a4cc9cae3578e612d365192d362d050ff730cc0cee0e94103379",
+    "test/p009-independent-review.spec.ts": "d8e4eefdb2714dc98051dc908267b8705308557e73badd3c02d96e61b5c9b953",
+    "test/string-trim.spec.ts": "9a45206ea5ea802e722bccff9cb4ac6b1b89cbb6b1cacd2289830d8cc3712bed",
+    "test/string-uppercase.spec.ts": "ff148982ccff88748f2c5f51d32e2798edb70dcd518accc77ebaf0697d6ec9cb",
+    "test/test262.spec.ts": "c339a989963bdac14de64838676aba32a967fc2a02bea430e0735eebeef939d9",
+    "tools/generate-unicode-lowercase.js": "ad2e8c7b9d65961c2fb754e1dfb70483c6f6c9f52a472ad0871617540b8e1c32"
+  },
+  "archives": {
+    ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip": {
+      "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+      "verifiedFiles": 25
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "verifiedFiles": 17
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "verifiedFiles": 4
+    }
+  },
+  "artifacts": {
+    "red.log": "5f08c4aeae7485920de3ee3c6c321de1dee3d745e1ead5adf347d942c35a1e03",
+    "review-target.log": "30bb5e35a575e638aa568d2b22abf42c218a97eb58dbc699b1014105880e5a83",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extra.log": "a3d15cccfe8f06f7e3dffcd57f968efef125665e9385ce96137583ad663159fd",
+    "extra.txt": "9e2aa1c5aaf4f1a4f3750824af35b3b4e9c3282f0ff40849907b135295bf62da",
+    "survey.txt": "99939fc1d4719532264f5ef25ba3c03d6cb45fb6c20f143ce72d86b02ce8cf7f",
+    "native.json": "e8da9ef558fba119441e5fd2109214541a6718c591a92ad83ec5971b91ffbfd0",
+    "candidates.json": "07eb79bf66d5cc6e06e4ba2b2be317b1fed451ed1f60b26ae042e0a303d8c03c",
+    "red-candidates.json": "227605448282e6a08d0fe9b399c74d703307bc695c7bc919f99c3088bd4a38dc",
+    "lower.ts": "156037c90857e8f0e0aeb7df9cff21920e874d8b87e30d517878baa36c2a28cc",
+    "upper.ts": "34e9d06d326b02b9f4e48f647b54fa907748114404a18cbae1994e60f277b8ff",
+    "review-round1.json": "944f99bf6eaeb0d72bc0a21efad69e8bfec37be28969bc999dd860fe1380eb66",
+    "correction-target.log": "5d3b87b62c7f044a3b2c0ff84292af447d0a7c013c6110f62bb80d869714b4cf",
+    "correction-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "review": "Accepted corrected 78c6439. Accepted. Reconstructed after temporary log expiry in isolated detached checkout. No implementation edits. Red survey used 1cd15cf, green and independent probes used a56e714.",
+  "results": "Seven suites passed, 3736 tests, 46 historical skips, plus one independent joint debug options probe with four symbolic projections against Node. git diff --check passed. Typecheck passed on clean candidate after removing temporary probes with unused imports. 50 native variants passed. All 12 passing files active, 13 remain inactive.",
+  "unicode": "Regenerated upper and lower tables byte-identically after downloading and hashing the four locked inputs. Corruption of each rejected. Independently reconstructed 1580 uppercase mappings. Included all-code-point differential against Node.",
+  "limitations": [
+    "Concrete strings up to 65536 UTF-16 units with 196608 output units, finite symbolic choices, ordinary classified conversion. Open strings, locale tailoring, custom primitive hooks and exotic conversion remain unsupported.",
+    "Declared complete environments and selected inspect options only. No enabled output or stream delivery established."
+  ],
+  "previous": "a56e7143fe8524e34417f9b51f92e962aad615c5",
+  "correction": "Root full run exposed stale P008 rejection. Only test/p008-independent-correction.spec.ts changed relative to a56e714. Preserves 52 native names and remaining guards, now compares own property, function type and Straße expansion against pinned Node. All ten hashes verified stable. P008, uppercase and debug import passed 64 tests across three suites. Clean candidate typecheck and git diff --check passed."
+}

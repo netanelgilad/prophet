@@ -1,8 +1,8 @@
-# Next work after P089
+# Next work after P090
 
 ## Current checkpoint
 
-The Express compiler reaches RegExp.exec in a while guard. Continue through stateful matching and debug option normalization.
+The original debug option callback completes on both values of DEBUG_SHOW_HIDDEN. Continue through the Express compiler’s stateful matching.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

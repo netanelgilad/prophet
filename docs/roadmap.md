@@ -1048,3 +1048,5 @@ compiler in Express, with unfinished paths beside successful calls.
 [P088](agent-tasks/P088-replacers/task.md) Replacement callbacks reach the Express compiler loop and the debug uppercase operation. Follow those real package paths.
 
 [P089](agent-tasks/P089-while/task.md) The Express compiler reaches RegExp.exec in a while guard. Continue through stateful matching and debug option normalization.
+
+[P090](agent-tasks/P090-uppercase/task.md) The original debug option callback completes on both values of DEBUG_SHOW_HIDDEN. Continue through the Express compiler’s stateful matching.
