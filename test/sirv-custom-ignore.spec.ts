@@ -12,7 +12,7 @@ import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join } from "path";
 import { CompletionBranch, isExecutionBoundary, executionBoundaries, hasExecutionBoundary, isForkedCompletion } from "../src/execution-context/Completion";
-import { getProperties } from "../src/execution-context/Heap";
+import { getProperties, ownPropertyPresence } from "../src/execution-context/Heap";
 import { Any, ESNumber, isThrownValue, Undefined, WithProperties } from "../src/types";
 import { effectPaths } from "../src/effects";
 import { assertPinnedNode } from "./commonjs/oracle";
@@ -176,7 +176,8 @@ for (const open of [false, true]) test("one sirv request preserves ignore and fa
         // Long open URLs stop while looking for '#'. Short ones cache the
         // parse, then stop at the percent probe in the handler itself.
         const parsed = getProperties(request,context)._parsedUrl;
-        if (isLong) expect(parsed).toBe(Undefined);
+        expect(resolveBoolean(ownPropertyPresence(request,"_parsedUrl",context),knowledge)).toBe(!isLong);
+        if (isLong) expect(parsed).toBeUndefined();
         else {
           const pathname = getProperties(parsed as WithProperties,context).pathname;
           expect(withValue(pathname,context,(v,c)=>[v,c])[0]).toBe(raw);
