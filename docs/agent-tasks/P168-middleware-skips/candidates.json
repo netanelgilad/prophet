@@ -1,0 +1,119 @@
+[
+  {
+    "file": "built-ins/String/prototype/normalize/form-is-not-valid-throws.js",
+    "sha256": "317209738ee1d92a70790847d0763370da873228e4205c2bdd4c3be5891dc1e6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/length.js",
+    "sha256": "a9033f4b87d8e7d2a897126a9731cab7c69d900f4cef8b0fcd141182b0f4cc60",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/name.js",
+    "sha256": "ebb20b11d26ae54f9c22163888d8cddb796d54e9c22b9f8e4b1d977670e97f24",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/normalize.js",
+    "sha256": "7f28be5486ecac637951cdf702798711a33cff417a6cf66d67ebb26d5b9091f0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-abrupt-from-form-as-symbol.js",
+    "sha256": "e206ea1276a25af584f7c72327d68fe1f058e0c6a52fbbfe807c011b4e015f21",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-abrupt-from-form.js",
+    "sha256": "0b1588ee0cbfd7bc3da5fd3718b348e5e89b939e4ecc9a66369b5ab3a5c191d2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-abrupt-from-this-as-symbol.js",
+    "sha256": "8ca9cc8349aa19212b0bc804bd2907dd6adfa6bedb0699edc16a4458ce485cdf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-abrupt-from-this.js",
+    "sha256": "f528eb75450e5ef7217cd94be5c699f6de14afe68d95888459259bf9d172bcd8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-normalized-string-from-coerced-form.js",
+    "sha256": "cb832a5d246be020cb83db5bab2f6ab07e580b894331dbac4985dfbf6963d470",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-normalized-string-using-default-parameter.js",
+    "sha256": "b09839b9a6be038e3ca07311cf88b1ffcc2e7bde5bc36fa3e160ee08e6093ffe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/return-normalized-string.js",
+    "sha256": "5977bafdc604ceec3cb51de27ccb193756769e95a034e0eb9975ccab0965bd38",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/this-is-null-throws.js",
+    "sha256": "389b803129883c1e9711d402eb886e020f924717f74b1ff826496dafb10b93a7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/normalize/this-is-undefined-throws.js",
+    "sha256": "86a6a629b7a5ed29ccd4b0709ec4b32f67458f8af03acaf9d80d4a58afb4c8bb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

@@ -250,3 +250,7 @@ Symbol calls allocate new VM identities. Equal descriptions do not imply equal s
 ## Coercing global isNaN
 
 Global isNaN evaluates numeric conversion and preserves thrown values and ordered conversion effects. Number.isNaN continues to avoid conversion. A missing request content-length value now follows the NaN path in type-is.
+
+## Conditional JSON middleware and Express imports
+
+The pinned JSON factory rejects a non-callable verify option and returns middleware for default options. For an already processed request the body remains absent. For empty headers on a fresh request the body becomes an empty object. Both cases return undefined and call next once without an error. These are direct calls with declared request objects.

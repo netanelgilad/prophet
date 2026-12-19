@@ -1,0 +1,73 @@
+{
+  "task": "P168",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "verified": "9eeb38aaab05969bb799fc97fff8541f143f9466",
+  "base": "db004aeb2838b93723bbee8acd49e7463fa71ba7",
+  "before": {
+    "test/commonjs-compat.spec.ts": "bed82a2df335c69ecb819d75f657e9d62af9adf912a3cac6cdb12156795e49dc",
+    "test/express-import.spec.ts": "c93e43bfa418e6c72d04bf3789dc6d59669879ef9c1627fa3e93a77e8e6843b2",
+    "test/test262.spec.ts": "df70fd269ed65f6e5522365a37123b7f4e53fa7efc6d6832bc025aad3cbf6eb0",
+    "test/unicode-normalization.spec.ts": "1a02f8e034eebac8021bf0a4ae6fea257013d88266cf3c009251887f54f84b85"
+  },
+  "after": {
+    "test/commonjs-compat.spec.ts": "bed82a2df335c69ecb819d75f657e9d62af9adf912a3cac6cdb12156795e49dc",
+    "test/express-import.spec.ts": "c93e43bfa418e6c72d04bf3789dc6d59669879ef9c1627fa3e93a77e8e6843b2",
+    "test/test262.spec.ts": "df70fd269ed65f6e5522365a37123b7f4e53fa7efc6d6832bc025aad3cbf6eb0",
+    "test/unicode-normalization.spec.ts": "1a02f8e034eebac8021bf0a4ae6fea257013d88266cf3c009251887f54f84b85"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive, typecheck and diff --check passed. All three changed tests green. Tree checks continue pinning all 689 files and native comparisons. Native invalid verify TypeError, exactly one no-error next, return and request postconditions on both inputs checked against direct and decoded CLI Boolean result.",
+    "Independent conditional callback witness with a throwing type checker. Node and both direct and decoded CLI distinguish no body (callback reports 11) from new empty body (22), with unresolved base choice, one callback, zero type checks, and exact startup order followed by DONE read.",
+    "Express native returns expected function. Both VM and CLI identify unsupported Reflect.apply in call-bind-apply-helpers/reflectApply.js at wrapper line 5, preserving 104 exact dependency source names and hashes plus entry. Conditional sibling skips import.",
+    "Aggregate frozen archive: git diff --check and typecheck clean. 90 commonjs-compat, arguments-callee and unicode-normalization focused checks, 18 active normalize variants and three affected Express CLI/native tests passed. Three mapped arguments references (direct, typeof, eval) require a typed boundary. Express spec unchanged from initial review.",
+    "Independent complete locked normalize survey db004ae vs 9eeb38a, 13 SHA256-pinned files, nine whole green on both, two newly activated Symbol TypeError cases, zero inactive green. Three propertyHelper.js limits and one unresolved coerced form remain. 26/26 Node variants passed."
+  ],
+  "limitations": [
+    "Already-processed or empty request, no body-byte parsing or HTTP dispatch. The branch witness is an independent review probe. Only affected tests, no full suite or push."
+  ],
+  "artifacts": [
+    "review-extra.txt",
+    "review-focused.log",
+    "review-types.exit",
+    "review-body.log",
+    "review-initial.json",
+    "archive.json",
+    "red-candidates.json",
+    "candidates.json",
+    "red-summary.json",
+    "summary.json",
+    "native.json",
+    "native-summary.json",
+    "survey.py",
+    "survey.txt",
+    "native.cjs",
+    "final-focused.log",
+    "final-express.log",
+    "final-active.log",
+    "final-types.log"
+  ],
+  "blockers": [],
+  "survey": {
+    "head": "9eeb38aaab05969bb799fc97fff8541f143f9466",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 13,
+    "modes": 20,
+    "green": 9,
+    "metadataBlocked": 3,
+    "active": 9,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 13,
+    "modes": 26,
+    "failed": []
+  }
+}

@@ -3401,3 +3401,9 @@ No stable gap closes.
 LIB-001, SYM-004 and TEST-001 retain custom symbol hooks, array coercion, unknown number relations, 16 nested conversions and choice traversal bounds. See the [survey](agent-tasks/P167-global-isnan/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P167-global-isnan/test262-inventory.json).
 No stable gap closes.
+
+## P168 reconciliation — Conditional JSON middleware and Express imports
+
+LIB-001, OBJ-001, LANG-003 and TEST-001 retain the Reflect.apply probe, custom request streams, body parsing and inactive normalization files. The input is a handler fixture with empty headers. See the [survey](agent-tasks/P168-middleware-skips/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P168-middleware-skips/test262-inventory.json).
+No stable gap closes.

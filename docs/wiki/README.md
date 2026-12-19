@@ -270,3 +270,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P166 Fresh guest Symbol identities and description conversion](../agent-tasks/P166-fresh-symbols/task.md) — Even an ordinary receiver may inherit an unobservable primitive conversion hook.
 
 - [P167 Coercing global isNaN](../agent-tasks/P167-global-isnan/task.md) — Global isNaN applies numeric conversion. Number.isNaN inspects the input type directly.
+
+- [P168 Conditional JSON middleware and Express imports](../agent-tasks/P168-middleware-skips/task.md) — Invoking a factory and calling the returned middleware are two different observations. Both require direct evidence.

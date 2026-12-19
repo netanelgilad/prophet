@@ -1,8 +1,8 @@
-# Next work after P167
+# Next work after P168
 
 ## Current checkpoint
 
-Verify conditional request skips through the unchanged JSON middleware.
+Follow Reflect.apply and exercise a matching unsupported charset through the same middleware.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

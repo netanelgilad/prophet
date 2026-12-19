@@ -1,0 +1,24 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/String/prototype/normalize/form-is-not-valid-throws.js": "317209738ee1d92a70790847d0763370da873228e4205c2bdd4c3be5891dc1e6",
+    "built-ins/String/prototype/normalize/length.js": "a9033f4b87d8e7d2a897126a9731cab7c69d900f4cef8b0fcd141182b0f4cc60",
+    "built-ins/String/prototype/normalize/name.js": "ebb20b11d26ae54f9c22163888d8cddb796d54e9c22b9f8e4b1d977670e97f24",
+    "built-ins/String/prototype/normalize/normalize.js": "7f28be5486ecac637951cdf702798711a33cff417a6cf66d67ebb26d5b9091f0",
+    "built-ins/String/prototype/normalize/return-abrupt-from-form-as-symbol.js": "e206ea1276a25af584f7c72327d68fe1f058e0c6a52fbbfe807c011b4e015f21",
+    "built-ins/String/prototype/normalize/return-abrupt-from-form.js": "0b1588ee0cbfd7bc3da5fd3718b348e5e89b939e4ecc9a66369b5ab3a5c191d2",
+    "built-ins/String/prototype/normalize/return-abrupt-from-this-as-symbol.js": "8ca9cc8349aa19212b0bc804bd2907dd6adfa6bedb0699edc16a4458ce485cdf",
+    "built-ins/String/prototype/normalize/return-abrupt-from-this.js": "f528eb75450e5ef7217cd94be5c699f6de14afe68d95888459259bf9d172bcd8",
+    "built-ins/String/prototype/normalize/return-normalized-string-from-coerced-form.js": "cb832a5d246be020cb83db5bab2f6ab07e580b894331dbac4985dfbf6963d470",
+    "built-ins/String/prototype/normalize/return-normalized-string-using-default-parameter.js": "b09839b9a6be038e3ca07311cf88b1ffcc2e7bde5bc36fa3e160ee08e6093ffe",
+    "built-ins/String/prototype/normalize/return-normalized-string.js": "5977bafdc604ceec3cb51de27ccb193756769e95a034e0eb9975ccab0965bd38",
+    "built-ins/String/prototype/normalize/this-is-null-throws.js": "389b803129883c1e9711d402eb886e020f924717f74b1ff826496dafb10b93a7",
+    "built-ins/String/prototype/normalize/this-is-undefined-throws.js": "86a6a629b7a5ed29ccd4b0709ec4b32f67458f8af03acaf9d80d4a58afb4c8bb"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5"
+  }
+}

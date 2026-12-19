@@ -1218,3 +1218,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P166](agent-tasks/P166-fresh-symbols/task.md) Recheck global numeric conversion and activation after adding Symbols.
 
 [P167](agent-tasks/P167-global-isnan/task.md) Verify conditional request skips through the unchanged JSON middleware.
+
+[P168](agent-tasks/P168-middleware-skips/task.md) Follow Reflect.apply and exercise a matching unsupported charset through the same middleware.
