@@ -1,0 +1,458 @@
+[
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.10_T1.js",
+    "sha256": "f460bf41625d2d672ac7a2720e2908238d2e16e1620ca5bba7fefed5ed283844",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.10_T1.js",
+    "sha256": "f460bf41625d2d672ac7a2720e2908238d2e16e1620ca5bba7fefed5ed283844",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.11_T1.js",
+    "sha256": "01e5bedfac9e9f8bbcff6e0d1eed0d17776784bf4bdec6c1f223d1c23331b818",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.11_T1.js",
+    "sha256": "01e5bedfac9e9f8bbcff6e0d1eed0d17776784bf4bdec6c1f223d1c23331b818",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.11_T2.js",
+    "sha256": "a7aa4707163abbdb3b1c9426962af323f46ba485cb5c52649543885653d39390",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.11_T2.js",
+    "sha256": "a7aa4707163abbdb3b1c9426962af323f46ba485cb5c52649543885653d39390",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T1.js",
+    "sha256": "7fb7c2ad6854b39f662b4e91e1688aa9f2d24c373137eca35e6aa089b68d36e2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T1.js",
+    "sha256": "7fb7c2ad6854b39f662b4e91e1688aa9f2d24c373137eca35e6aa089b68d36e2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T2.js",
+    "sha256": "6b8ae9fa79425afd19fe967739280c55e5ffcff961919ca7e7c071e60c9b570e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T2.js",
+    "sha256": "6b8ae9fa79425afd19fe967739280c55e5ffcff961919ca7e7c071e60c9b570e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T3.js",
+    "sha256": "c7cffc2f1bb7ac225a466d543c8e036e3a15a2efd676bdea7cb98d092d99dd28",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.12_T3.js",
+    "sha256": "c7cffc2f1bb7ac225a466d543c8e036e3a15a2efd676bdea7cb98d092d99dd28",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.13_T1.js",
+    "sha256": "cdabdbf6e2c95b8b3a34d6e97d41786d6387e6a2ec50ae24187a99acb0046ccf",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.13_T2.js",
+    "sha256": "6e0899ea4ecb03259f7cf2b9f76d24a0b345ca12873c6a1e3f17c4d8058d1759",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.14_T1.js",
+    "sha256": "109b6b7827dda09370aeb4de1cfe4ed67686a28dccf6faca18d73d519fc09c29",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.14_T2.js",
+    "sha256": "019a10dc69ab15972dba09ea9d89e7db4ccf77e39c3609af73d07e78b90f0481",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.14_T3.js",
+    "sha256": "b8c7b4e63e97c53293ecf1ea89cb05f3273bd7f9c0ff23e86aebc49098532feb",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.14_T4.js",
+    "sha256": "2664388f59e8591c61d6397209f1cfc3b12b59fe2f7e7ada41b5940bdc679d82",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T1.js",
+    "sha256": "13cfdbd4276cd1dd0a69241aa5027adab191b6d52e23eaee95113f84c7701eab",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T2.js",
+    "sha256": "88c5cfe9eb8b85b40c33b552ca211d4dabcb6c030bedb032ce39d81857a151fb",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T3.js",
+    "sha256": "d3f10c26030a1938a0b84a9e15ec159088905a3e9832224c97ee45cdb793ac76",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T4.js",
+    "sha256": "14f90beb2604aa227b9b26c77a1326c085cc167810380a98a977af6ff160ff8a",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T5.js",
+    "sha256": "3d778846ab32a4b1afdc13742797ebae899839fab9c46f9e9f7348411acc82c4",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.15_T6.js",
+    "sha256": "4ee2d9d030459ae6da9eafb97ad5f7c984bd7c6e2858c5843298a52d74acbb33",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.1_T1.js",
+    "sha256": "42d3782ec664aa52b7916d5308c41e52d3ca98ad25faa5081c18ac9f8b88a187",
+    "variant": "sloppy",
+    "error": "Error: #1: If string.charAt(k) equal \"%\" and k + 2 >= string.length, throw URIError"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.1_T1.js",
+    "sha256": "42d3782ec664aa52b7916d5308c41e52d3ca98ad25faa5081c18ac9f8b88a187",
+    "variant": "strict",
+    "error": "Error: #1: If string.charAt(k) equal \"%\" and k + 2 >= string.length, throw URIError"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.2_T1.js",
+    "sha256": "3523150dbe98dcb9676d09b4b89d7fc5c07c558488f010bd890e5afd8fca8b71",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.2_T1.js",
+    "sha256": "3523150dbe98dcb9676d09b4b89d7fc5c07c558488f010bd890e5afd8fca8b71",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.2_T2.js",
+    "sha256": "ca4f45bc6ab2277148b0c70f71dcdb3b32ce782df550c16c6f4ab8614e006dd1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.2_T2.js",
+    "sha256": "ca4f45bc6ab2277148b0c70f71dcdb3b32ce782df550c16c6f4ab8614e006dd1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.3_T1.js",
+    "sha256": "e7407e10fc4178b87a772dffb21a8dc24dd7c60b1da6366c42dda3f54d8272c5",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.3_T2.js",
+    "sha256": "31c3fea97116e0b3e03557a515779c7bbea4f9b9dad0417297d9bd0117ad02f9",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.4_T1.js",
+    "sha256": "76b26abe7f2c47244d8e5339f74d7993da00db36aad66af212adf492a77bc586",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.5_T1.js",
+    "sha256": "5767b35c1292e202c6a7b9a0cb5318d38a67994ff6908970319008a6a333bfba",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.6_T1.js",
+    "sha256": "868fd03022f5a974d72607cd3cb0585c78ff0eccad045a7cd5848902fc1c847e",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.7_T1.js",
+    "sha256": "72375fcd684d73c92e07a5b1d9b9d3bfacbcae5e03a3e60f3bdebb9e452cf37b",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.8_T1.js",
+    "sha256": "ed6f907e70c842df6e3a6dcd5c2fde3573492dff0791c1404e5a671334510dfe",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.8_T2.js",
+    "sha256": "5c65ac4a96f9cb946bcd59052898156f5f354908d9447e8fa1e9e7132d60fd5e",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.9_T1.js",
+    "sha256": "5151a8626c03345c4849d600ce80ca99252185a705e9856a9539696040f34109",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.9_T2.js",
+    "sha256": "da968bd2fe6d37dc43cd4fba4be0bcb564c0b5c01b3bdd41a91271a4aaa8d490",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A1.9_T3.js",
+    "sha256": "8e4d2eddc2bcf248067105e97c5ae4213074f8a88b441396b52c4b6a237fc2d9",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A2.1_T1.js",
+    "sha256": "771ff3720bdf5cb098dd509c470051a9a6daabd6002c934e21ac6cd9d9367cc0",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A2.2_T1.js",
+    "sha256": "ec8139433ca3108732e4913bcd4a7204516416e40c0ea09990afcddc99d6d06c",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A2.3_T1.js",
+    "sha256": "3b6ee73df54322abedb6adc8f2408260731646c4c2e005df74dacb547d479045",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A2.4_T1.js",
+    "sha256": "736e365c4e057c3742c485b01f6c38823d424519a577c497f98cd33293ffe0e3",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js",
+    "sha256": "5d4adfc6e6d8f4029f56d241cdd98095c54e3989212189b4d1a2630047d41f4d",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: decimalToHexString.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T1.js",
+    "sha256": "1232c5f1e3baf9030ffc686d2e2b2c35712a11e71ddbec57f550ff7e686eb9ed",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T1.js",
+    "sha256": "1232c5f1e3baf9030ffc686d2e2b2c35712a11e71ddbec57f550ff7e686eb9ed",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T2.js",
+    "sha256": "8d886ce63525da8e7ba8ce2dd6e701f84d37f9f2f78a004055a64229ae343a1e",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T2.js",
+    "sha256": "8d886ce63525da8e7ba8ce2dd6e701f84d37f9f2f78a004055a64229ae343a1e",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T3.js",
+    "sha256": "3d5144b7c86f03e8aa65a594601e45b81dfd6a7e46d67129de81dc22944460c4",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A3_T3.js",
+    "sha256": "3d5144b7c86f03e8aa65a594601e45b81dfd6a7e46d67129de81dc22944460c4",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T1.js",
+    "sha256": "699458faea6d61a121469523aa14ffb05637b42f117d324fa60af8e3ece7b30c",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T1.js",
+    "sha256": "699458faea6d61a121469523aa14ffb05637b42f117d324fa60af8e3ece7b30c",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T2.js",
+    "sha256": "d7b7e5faef6e0fff13217d864297b3ea146c2f5601b545b6f30139a34eb9024c",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T2.js",
+    "sha256": "d7b7e5faef6e0fff13217d864297b3ea146c2f5601b545b6f30139a34eb9024c",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T3.js",
+    "sha256": "cd5ae6f20f17d9221e0efb25d245542dcc48e3128df8540165a1097dd6e87b06",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T3.js",
+    "sha256": "cd5ae6f20f17d9221e0efb25d245542dcc48e3128df8540165a1097dd6e87b06",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T4.js",
+    "sha256": "ba3d1071da621bda1870415e6bdc73432baaa8a63335d4014d9b2ff9dda79d96",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A4_T4.js",
+    "sha256": "ba3d1071da621bda1870415e6bdc73432baaa8a63335d4014d9b2ff9dda79d96",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.1.js",
+    "sha256": "c417534dd89df533dd85e82e6e592c58f05fcea8663ff12d2bf41e9917867b9d",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.1.js",
+    "sha256": "c417534dd89df533dd85e82e6e592c58f05fcea8663ff12d2bf41e9917867b9d",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.2.js",
+    "sha256": "b15962682e48fb342fb6de5e4df1b014eb53681b7a9d76b0bf9328e56975222f",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.2.js",
+    "sha256": "b15962682e48fb342fb6de5e4df1b014eb53681b7a9d76b0bf9328e56975222f",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.3.js",
+    "sha256": "9f7fb0738f2bb82a7f76a7d9209a6a802afa5c26d8f222b49bfd400b308c414f",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.4.js",
+    "sha256": "ebae4db8c4abd74ec79b7b9dc0e98f34f8767d68a911c44500e323c4e9d7b4a1",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.4.js",
+    "sha256": "ebae4db8c4abd74ec79b7b9dc0e98f34f8767d68a911c44500e323c4e9d7b4a1",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.5.js",
+    "sha256": "8d6ec6a1e8df8808b170075b55a9110d8736b92493554609851fde5770461769",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.5.js",
+    "sha256": "8d6ec6a1e8df8808b170075b55a9110d8736b92493554609851fde5770461769",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.6.js",
+    "sha256": "54bb7de01168a4b4281f8298641ae91b18d87546daca23a0e16d74b241811972",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.6.js",
+    "sha256": "54bb7de01168a4b4281f8298641ae91b18d87546daca23a0e16d74b241811972",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.7.js",
+    "sha256": "8d7fd282c16cb77cd32b3f2ae448a717fc337825dffffbb147b8e50f2c5008ec",
+    "variant": "sloppy",
+    "error": "Error: #1.2: new decodeURIComponent() throw TypeError. Actual: ReferenceError: decodeURIComponent is not defined"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A5.7.js",
+    "sha256": "8d7fd282c16cb77cd32b3f2ae448a717fc337825dffffbb147b8e50f2c5008ec",
+    "variant": "strict",
+    "error": "Error: #1.2: new decodeURIComponent() throw TypeError. Actual: ReferenceError: decodeURIComponent is not defined"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A6_T1.js",
+    "sha256": "f751d4df2fea9fdd87cee9ca8cfae96b8c8ce3e9be97cd3f98a9858c4777a621",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/S15.1.3.2_A6_T1.js",
+    "sha256": "f751d4df2fea9fdd87cee9ca8cfae96b8c8ce3e9be97cd3f98a9858c4777a621",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/decodeURIComponent/name.js",
+    "sha256": "0bc010147d135effbb03bc847f705748075272cd88e1924f41dd88c6f36f54fb",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  }
+]

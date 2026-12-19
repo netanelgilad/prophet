@@ -116,3 +116,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P092 Negative lookahead in ordered matching](../agent-tasks/P092-lookahead/task.md) — A negative assertion may inspect the remaining text without consuming it. Captures from a failing attempt must not leak.
 
 - [P093 Ordinary RegExp properties and route matching](../agent-tasks/P093-regexp-properties/task.md) — Adding an annotation to a regular expression should preserve both object identity and matching state. Keep intrinsic protocol names guarded.
+
+- [P094 Decoding route parameters](../agent-tasks/P094-decode-component/task.md) — decodeURI preserves reserved escape spelling. decodeURIComponent decodes it and raises URIError on invalid UTF-8.

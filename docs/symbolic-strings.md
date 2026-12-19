@@ -400,3 +400,7 @@ The generator now accepts a third output path for the uppercase table. The same 
 ## Stateful regular expression execution
 
 The ordered path returns fresh arrays with UTF-16 index, input, numbered captures and an undefined groups property. Global and sticky matching convert the current index and persist the next position. Plain matching still performs index conversion for its effects. A failed input conversion can leave another branch executable.
+
+## Decoding route parameters
+
+Express 4.22.1 accepts /items/a%2Fb%20%C3%A9 and extracts a/b é. On /items/%C0%AF, the decoder throws URIError. The guest package changes the message and sets status and statusCode to 400 before rethrowing. The runtime itself assigns no HTTP status.

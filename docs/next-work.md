@@ -1,8 +1,8 @@
-# Next work after P093
+# Next work after P094
 
 ## Current checkpoint
 
-The Express layer selects a literal route and clears state after a miss. Continue through encoded parameters and malformed input.
+The original Layer decodes valid IDs and annotates malformed inputs with status 400. Follow these paths through queued HTTP arrivals.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

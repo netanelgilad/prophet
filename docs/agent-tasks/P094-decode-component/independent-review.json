@@ -1,0 +1,66 @@
+{
+  "reviewer": "Codex uppercase_review",
+  "verified": "1caeaaded10bb26fe267f90cefebaedd2be5dd9d",
+  "head": "1caeaaded10bb26fe267f90cefebaedd2be5dd9d",
+  "base": "0e4328b4cef11c19b26a0384216675d2b2711c5e",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "f399b1008016cc138005dc8ea140f6f4152004901a36e9058fdf3ab1add63f85",
+    "src/string/decode-uri.ts": "ef81b4bf12906e3e3088d710b9d81b9d1d701dc5f0eef9e5a66a9517c7c75ced",
+    "test/debug-import.spec.ts": "4a0bc44f2e0d6e2d1f96bb507b7898b0d7d24554e38bda33ee864fa77432a368",
+    "test/decode-uri-component.spec.ts": "d391f04387f25552f1128a5e9e1665604c1f0538a5045dd4dc2ba211b138f0f7",
+    "test/test262.spec.ts": "12fee529a83b103a4e445ffa43e3d3d2d27f4f239527bbd67779f939c65fc411",
+    "test/test262/runner.spec.ts": "644b3ae4c958ad8e1bf5c9c86a01072528ab092f44ed85d24d5975f6333970e2",
+    "test/test262/runner.ts": "f2e5048a353ef37a8ea6fb32fe93f8f6084fcfec1763e94c0a50d67e45075f6d"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "f399b1008016cc138005dc8ea140f6f4152004901a36e9058fdf3ab1add63f85",
+    "src/string/decode-uri.ts": "ef81b4bf12906e3e3088d710b9d81b9d1d701dc5f0eef9e5a66a9517c7c75ced",
+    "test/debug-import.spec.ts": "4a0bc44f2e0d6e2d1f96bb507b7898b0d7d24554e38bda33ee864fa77432a368",
+    "test/decode-uri-component.spec.ts": "d391f04387f25552f1128a5e9e1665604c1f0538a5045dd4dc2ba211b138f0f7",
+    "test/test262.spec.ts": "12fee529a83b103a4e445ffa43e3d3d2d27f4f239527bbd67779f939c65fc411",
+    "test/test262/runner.spec.ts": "644b3ae4c958ad8e1bf5c9c86a01072528ab092f44ed85d24d5975f6333970e2",
+    "test/test262/runner.ts": "f2e5048a353ef37a8ea6fb32fe93f8f6084fcfec1763e94c0a50d67e45075f6d"
+  },
+  "archives": {
+    "test262": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip": {
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "verifiedFiles": 16
+    },
+    ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip": {
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "verifiedFiles": 4
+    },
+    ".yarn/cache/debug-npm-2.6.9-7d4cb597dc-d2f51589ca.zip": {
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "verifiedFiles": 17
+    },
+    ".yarn/cache/ms-npm-2.0.0-9e1101a471-0e6a22b8b7.zip": {
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "verifiedFiles": 4
+    }
+  },
+  "artifacts": {
+    "review-red.log": "a173e4d845d0ff883966516841322eb80c9c55e37d9c66d9b74f722b5bb8d33d",
+    "review-target.log": "db992efe53a6cd89846340f015c6526d113aaa5cd1d7efb6430907b7e63b7f68",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extra.log": "504444b61d3b5dcdd75e619ba1de768bc782ecbaf49815a50dabc21c6133ed3e",
+    "extra.txt": "74a9eda6c858523f7e823493cfeef9770c5c652dfbb1727f6a1a79e3dafadc59",
+    "survey.txt": "2434ae9a6c2e9175668d308f45520258952dd39955816d58554867f508a6afee",
+    "native.json": "c9d026e9ae94a5b8f34d345aece592199619a881b47e5659e5a9a393b6097cb3",
+    "candidates.json": "048665a244ab949591b526f4ea6825581f792123ea49f9daac1dc93860414478",
+    "red-candidates.json": "6c9d234e5653e3393fe938a067ebcfdfdbbb8f217f155f6bd88d7f1cf53ce0b2"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "review": "Accepted. Independent detached worktree. Red survey on 0e4328b, green and independent controls on 1caeaad. No candidate edits.",
+  "summary": [
+    "Test Suites: 7 passed, 7 total",
+    "Tests:       206 passed, 206 total"
+  ],
+  "results": "Typecheck, diff clean. Survey reproduced byte-identically, 0 to 35 complete passing files of 53. All 106 native variants passed with original harness. Verified all 53 locked source files, sta.js, assert.js, decimalToHexString.js. Extra probes checked 576 independent URI and component results across UTF-8 boundaries and reserved escapes, plus both formatters on 15 numbers in both modes versus original harness. Express Layer symbolic success and malformed URIError 400 both agree with pinned Node.",
+  "limitations": [
+    "Harness only supports concrete numeric arguments and exact single include. Actual helper implementation uses operations outside guest VM coverage. 18 files remain incomplete.",
+    "Open inputs and exotic coercions remain unsupported. 65536 UTF16 units. No full HTTP server or full router claim."
+  ]
+}

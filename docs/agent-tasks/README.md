@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P094 Decoding route parameters
+
+[Task](P094-decode-component/task.md), [review](P094-decode-component/review.md)
+and [validation](P094-decode-component/evidence.json). Codex p075_reduce supplied the decoder and initial harness draft before the quota break. Root verified the archive, expanded the selection and added the unchanged Layer comparison.
+Codex uppercase_review independently reviewed the change.
+
 ## P093 Ordinary RegExp properties and route matching
 
 [Task](P093-regexp-properties/task.md), [review](P093-regexp-properties/review.md)
