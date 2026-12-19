@@ -1216,3 +1216,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P165](agent-tasks/P165-arguments-callee/task.md) Follow has-symbols through actual Symbol creation.
 
 [P166](agent-tasks/P166-fresh-symbols/task.md) Recheck global numeric conversion and activation after adding Symbols.
+
+[P167](agent-tasks/P167-global-isnan/task.md) Verify conditional request skips through the unchanged JSON middleware.

@@ -1,0 +1,78 @@
+{
+  "task": "P167",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for independent review",
+  "head": "92568227099c6ba2f01033d88ae48572ff843a9b",
+  "verified": "92568227099c6ba2f01033d88ae48572ff843a9b",
+  "base": "96ecb82c45303a1d11df48b89a07f48c820958c6",
+  "before": {
+    "src/Object/prototype.ts": "427956cdb8197f86076e413ebaa5bcfa8d5391acbced9a424b052026af11c0fb",
+    "src/execution-context/ESInitialGlobal.ts": "4ce79356bbececbf000dfbabedd877fe196104dd251dbf52bd64418866fa02c8",
+    "src/number/global-isnan.ts": "3f1c9188924967a4b15ada3b6649f118224b0df105b77e955491c84ff2966b42",
+    "test/global-isnan.spec.ts": "5e367dfe9366937b861dc55f693276c7a0e723f35c27678819eeabdb82287ff8",
+    "test/test262.spec.ts": "5d891d8c70f9dccf7140c42fe16e682ea04a40c2c9a11772b689f721d748c0b4"
+  },
+  "after": {
+    "src/Object/prototype.ts": "427956cdb8197f86076e413ebaa5bcfa8d5391acbced9a424b052026af11c0fb",
+    "src/execution-context/ESInitialGlobal.ts": "4ce79356bbececbf000dfbabedd877fe196104dd251dbf52bd64418866fa02c8",
+    "src/number/global-isnan.ts": "3f1c9188924967a4b15ada3b6649f118224b0df105b77e955491c84ff2966b42",
+    "test/global-isnan.spec.ts": "5e367dfe9366937b861dc55f693276c7a0e723f35c27678819eeabdb82287ff8",
+    "test/test262.spec.ts": "5d891d8c70f9dccf7140c42fe16e682ea04a40c2c9a11772b689f721d748c0b4"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec-first on 96ecb82, 17 baseline failures. Two initial controls required moving global alias checks to the actual Node CLI runtime from the lower level CommonJS fixture. Final 20 local cases including six native comparisons and separate CLI runtime aliases with native control.",
+    "Frozen git diff --check and typecheck clean, 382 checks across 10 focused suites and 12 active global and static isNaN Test262 variants passed.",
+    "All 16 locked built-ins/isNaN files, baseline 0 green, 4 new green activated, 24 VM variants, 4 metadata blocked. Pinned native 32/32 variants."
+  ],
+  "survey": {
+    "head": "92568227099c6ba2f01033d88ae48572ff843a9b",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 16,
+    "modes": 24,
+    "green": 4,
+    "metadataBlocked": 4,
+    "active": 4,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [
+      "built-ins/isNaN/S15.1.2.4_A2.6.js",
+      "built-ins/isNaN/S15.1.2.4_A2.7.js",
+      "built-ins/isNaN/return-abrupt-from-tonumber-number.js",
+      "built-ins/isNaN/return-false-not-nan-numbers.js"
+    ],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 16,
+    "modes": 32,
+    "failed": []
+  },
+  "limitations": [
+    "Primitive inputs and ordinary numbers-first object conversion. Exotic receivers including arrays and functions, opaque or unclassified values, custom Symbol.toPrimitive, unmodeled metadata and writes stop explicitly. No fresh-symbol creation. Three propertyHelper.js and one nans.js file metadata blocked. 16 synchronous reentries and selection depth, 256 visited values per call, concrete prototype chain capped at 256.",
+    "No Express fixture changes, full suite, documentation or push."
+  ],
+  "artifacts": [
+    "red.log",
+    "first.log",
+    "third.log",
+    "extra.log",
+    "focused.log",
+    "active.log",
+    "types-final.log",
+    "archive.json",
+    "native-summary.json",
+    "native.json",
+    "red-candidates.json",
+    "red-summary.json",
+    "candidates.json",
+    "summary.json",
+    "check.sh",
+    "survey.py",
+    "survey.txt",
+    "native.cjs"
+  ]
+}

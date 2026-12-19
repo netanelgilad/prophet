@@ -1,0 +1,48 @@
+{
+  "task": "P167",
+  "reviewer": "Codex exec_review",
+  "status": "approved",
+  "base": "b9232aa6dac29dc2389d445536fbc335acd82fb8",
+  "head": "db004aeb2838b93723bbee8acd49e7463fa71ba7",
+  "verified": "db004aeb2838b93723bbee8acd49e7463fa71ba7",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "4ce79356bbececbf000dfbabedd877fe196104dd251dbf52bd64418866fa02c8",
+    "src/number/global-isnan.ts": "3f1c9188924967a4b15ada3b6649f118224b0df105b77e955491c84ff2966b42",
+    "test/global-isnan.spec.ts": "5e367dfe9366937b861dc55f693276c7a0e723f35c27678819eeabdb82287ff8",
+    "test/test262.spec.ts": "5d3b4039afe63d53a432a383bad707c02b9a2801a55cdc9d9138240c8b695324"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "4ce79356bbececbf000dfbabedd877fe196104dd251dbf52bd64418866fa02c8",
+    "src/number/global-isnan.ts": "3f1c9188924967a4b15ada3b6649f118224b0df105b77e955491c84ff2966b42",
+    "test/global-isnan.spec.ts": "5e367dfe9366937b861dc55f693276c7a0e723f35c27678819eeabdb82287ff8",
+    "test/test262.spec.ts": "5d3b4039afe63d53a432a383bad707c02b9a2801a55cdc9d9138240c8b695324"
+  },
+  "node": "24.21.0",
+  "survey": {
+    "head": "db004aeb2838b93723bbee8acd49e7463fa71ba7",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 16,
+    "modes": 24,
+    "green": 5,
+    "metadataBlocked": 4,
+    "active": 5,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 16,
+    "modes": 32,
+    "failed": []
+  },
+  "checks": [
+    "Frozen archive: 94 passes across 4 suites with CLI global aliases, Number.isNaN, symbols, coercion effects, deep budget, guarded recovery. TypeScript noEmit and diff check passed.",
+    "Independent 14/14 controls in review-extra.txt: pinned Node Symbol direct and valueOf throws, alias replacement in conversion, fallback order, string cases, call/apply, malformed symbol inputs, opaque inheritance, metadata and inherited write stops.",
+    "Survey repeated on final db004ae: 5 green of 16 locked files, 4 metadata-blocked, no inactive green or active red. All 10 active modes pass including both modes of return-abrupt-from-tonumber-number-symbol.js. Independent Node 32/32 native modes passed."
+  ],
+  "findings": [],
+  "limitations": [
+    "Arrays, boxed and other exotic conversions, custom primitive conversion hooks, unresolved host data and over-budget paths remain guarded. No full suite run."
+  ]
+}

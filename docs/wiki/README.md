@@ -268,3 +268,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P165 Throwing callee accessor on unmapped arguments](../agent-tasks/P165-arguments-callee/task.md) — A descriptor observation and a direct assignment require separate runtime comparisons.
 
 - [P166 Fresh guest Symbol identities and description conversion](../agent-tasks/P166-fresh-symbols/task.md) — Even an ordinary receiver may inherit an unobservable primitive conversion hook.
+
+- [P167 Coercing global isNaN](../agent-tasks/P167-global-isnan/task.md) — Global isNaN applies numeric conversion. Number.isNaN inspects the input type directly.

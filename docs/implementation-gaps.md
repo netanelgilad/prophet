@@ -3395,3 +3395,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain registry operations, boxing, arbitrary symbol keys and unsupported description conversion. Description choice traversal and reentry are bounded. See the [survey](agent-tasks/P166-fresh-symbols/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P166-fresh-symbols/test262-inventory.json).
 No stable gap closes.
+
+## P167 reconciliation — Coercing global isNaN
+
+LIB-001, SYM-004 and TEST-001 retain custom symbol hooks, array coercion, unknown number relations, 16 nested conversions and choice traversal bounds. See the [survey](agent-tasks/P167-global-isnan/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P167-global-isnan/test262-inventory.json).
+No stable gap closes.

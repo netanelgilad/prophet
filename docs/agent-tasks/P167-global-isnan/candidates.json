@@ -1,0 +1,163 @@
+[
+  {
+    "file": "built-ins/isNaN/S15.1.2.4_A2.6.js",
+    "sha256": "06c42a2159f00a43b05594542a5f2e1f0298b25db71bdbad33bdf3357e982c9c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/isNaN/S15.1.2.4_A2.7.js",
+    "sha256": "99f60c4e4cf7d1b6f8e90090d6c05f9a080e09c346e0df8de3b1a890949062ba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/isNaN/length.js",
+    "sha256": "20ebefe28dd42b1d2f44fbdef3ca2ed1c53691bfa4206f1489618cbc3b047357",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/name.js",
+    "sha256": "d0a319a1da6577a358b8c369dadd9e3b67f8031b96ad0fe48e7fded557acd13b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/prop-desc.js",
+    "sha256": "b4759bb4e118342aacc43095b3f5b36c888d34c1e1dd4dd4f6490754b097f4e9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/return-abrupt-from-tonumber-number-symbol.js",
+    "sha256": "e45ceed5edd0601d1f2af5656813f72c78ee41d86ab3032033ef8f8d10b37b4e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/isNaN/return-abrupt-from-tonumber-number.js",
+    "sha256": "8149ea9e9688de559360189a7da04f25f1c920410cd6af333487101b224b147c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/isNaN/return-false-not-nan-numbers.js",
+    "sha256": "cc91009520d72f9b40d9e3d5a54e83b6fa1c2b2d4fc7ed4a24c824c9a9cd6fe2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/isNaN/return-true-nan.js",
+    "sha256": "bbc3b94617681c4b601423ebd17a8371f54b256f19d485051f1af97653ec98d0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: nans.js"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/tonumber-operations.js",
+    "sha256": "fd10520dd32907db93fad3a546e1b81f52a21015c405aa3fd55ac787d525f445",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-call-abrupt.js",
+    "sha256": "df5701643b25da20318ff929eb7f6da70fbf470021c36ab796aa939c39f7466d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-get-abrupt.js",
+    "sha256": "7c19f018509543df50385776f05b9f7537df5460e9f00c714e57e219e516a8e5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-not-callable-throws.js",
+    "sha256": "13cc3e69e262d9a03fe441d2b09517c3fa40f05c38552040e1a31441e5cef054",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-result-is-object-throws.js",
+    "sha256": "fbf1d2fe5e298021e94aa92566c8d69602ef705c435611b975a1dbeb412cb76c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-result-is-symbol-throws.js",
+    "sha256": "0c998a7549a278d5948e0dbf0b7156d09a8bab1da749932a2cb58b0e0de61bcc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/isNaN/toprimitive-valid-result.js",
+    "sha256": "340ba9c7a10023bad7e7dfbf7a6145e3173680f61d796b253b89ebd5a3894f2b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  }
+]

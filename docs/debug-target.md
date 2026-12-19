@@ -246,3 +246,7 @@ The strict callee read throws a guest TypeError. Reading its descriptor exposes 
 ## Fresh guest Symbol identities and description conversion
 
 Symbol calls allocate new VM identities. Equal descriptions do not imply equal symbols. The model retains the prototype and guarded conversion failures, and rejects construction. The unchanged has-symbols entry selects its native feature path.
+
+## Coercing global isNaN
+
+Global isNaN evaluates numeric conversion and preserves thrown values and ordered conversion effects. Number.isNaN continues to avoid conversion. A missing request content-length value now follows the NaN path in type-is.

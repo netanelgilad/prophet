@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P167 Coercing global isNaN
+
+[Task](P167-global-isnan/task.md), [review](P167-global-isnan/review.md)
+and [validation](P167-global-isnan/evidence.json). Codex lookahead_review implemented global isNaN. Root combined the shared prototype guard and added a newly passing Symbol conversion case.
+Codex exec_review independently reviewed the change.
+
 ## P166 Fresh guest Symbol identities and description conversion
 
 [Task](P166-fresh-symbols/task.md), [review](P166-fresh-symbols/review.md)

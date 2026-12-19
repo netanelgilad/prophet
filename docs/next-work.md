@@ -1,8 +1,8 @@
-# Next work after P166
+# Next work after P167
 
 ## Current checkpoint
 
-Recheck global numeric conversion and activation after adding Symbols.
+Verify conditional request skips through the unchanged JSON middleware.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
