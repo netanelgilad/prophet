@@ -224,3 +224,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P143 Bounded String match dispatch](../agent-tasks/P143-string-match/task.md) — A global search needs one budget across repeated matches, including zero-length progress.
 
 - [P144 Node buffer string exports](../agent-tasks/P144-buffer-exports/task.md) — An exact string list leaves symbol-aware copying unresolved.
+
+- [P145 BigInt intrinsic checks](../agent-tasks/P145-bigint-probes/task.md) — Feature detection only needs intrinsic identity. A successful value conversion needs its own representation.

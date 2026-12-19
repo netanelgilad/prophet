@@ -3263,3 +3263,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain allocation, arbitrary descriptors, prototype mutation, symbol copying and incomplete Object.getPrototypeOf and Symbol.species checks. Object.assign now stops explicitly. The Object prototype write assertion is reconciled with the typed guard in P146.
 TEST-001 retains [46 historical skips](agent-tasks/P144-buffer-exports/test262-inventory.json).
 No stable gap closes.
+
+## P145 reconciliation — BigInt intrinsic checks
+
+LIB-001 and SYM-004 retain successful conversion, arithmetic, BigInt values and unclassified receiver operations. Sixty-one files remain inactive. See the [survey](agent-tasks/P145-bigint-probes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P145-bigint-probes/test262-inventory.json).
+No stable gap closes.

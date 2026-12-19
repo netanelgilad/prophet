@@ -1,0 +1,47 @@
+{
+  "worker": "Codex lookahead_review",
+  "task": "P145",
+  "base": "9f36b182b196b2da1e1109277fe35153d750d865",
+  "spec": "613088db559a769393a4dc16574c7e0aa8893a98",
+  "implementation": "f35e176364cbbba1164a23723afee24352e6cce9",
+  "head": "2aafdb8ce255290700f0693c546d21532b1b7be2",
+  "verified": "2aafdb8ce255290700f0693c546d21532b1b7be2",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "3ef8a257f3d8541cf6068c8b541f1ef51f4b94b42a922d5826112ba591b1c73a",
+    "src/number/BigInt.ts": null,
+    "test/bigint-probe.spec.ts": null,
+    "test/test262.spec.ts": "1f6e9ead0a5dc90c6ab80e2f136384114b8ced8563ffd0c2353ae1ee91ee992b"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "7c0288094966558fb96a1b60026caedf3c26defd707ccf239f1890ddb8d9c56b",
+    "src/number/BigInt.ts": "f1848b3b21939669795c4fc396c87896e7a623a5131091bcc8e743e00ebc354d",
+    "test/bigint-probe.spec.ts": "3dc3294722b881e29a0011373586e38162380482ad4e1ae362a1e2337ab1dd7f",
+    "test/test262.spec.ts": "ce9eac64d470f959e39c1c9c901212240eccccab1f0d5be3d637c7ce7366ef22"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "35 spec failures at baseline. Typed boundaries, identity, constructor/receiver TypeErrors, ordinary conversion order, mutation guards, known non-integer RangeErrors, symbolic sibling and depth recovery.",
+    "370 focused tests across nine suites, 168 selected active BigInt/Number/Boolean Test262 variants, noEmit passed.",
+    "Complete locked built-ins/BigInt survey: 67 files, 98 VM modes, 18 metadata blocks, 0 whole baseline. All six green files activated (12 new variants), 134/134 pinned native modes pass including isolated realm probe.",
+    "Real CLI with P141 unchanged 689-file dependency tree, max steps 100000 and max-events 0, closed empty pipe environment now stops at Symbol.iterator (legacy diagnostic with no completion root)."
+  ],
+  "limitations": [
+    "No BigInt values, wrappers, arithmetic, literals, string parsing or static methods. Known nullish inputs and incompatible receivers TypeError, known non-integral or nonfinite numbers RangeError. Ordinary number-hint object coercion only, custom symbol conversions and unknown receivers guarded. Depth capped at 16 conversions.",
+    "Unsupported wrappers and Symbol APIs prevent whole valueOf upstream files. Number.MIN_VALUE required by the complete non-integer file remains unmodeled. No full suite, docs, Express fixture edits or push."
+  ],
+  "artifacts": {
+    "red.log": "f9b2e3b3ebff2cd9093e0abd11440eae5c54fc1242ff191d348a5814ee32ccc0",
+    "focused.log": "30ca2814525016bbf8999a3d0026d4d38d65691de48b4ef0b5edc122a981d9da",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "active.log": "6a100c3871ebe55754e789f603b55506465eb06baf2871dbd4f1fc44b525ade7",
+    "express.json": "f1f31cfa218cae358382ffc8dbb404482582c7412078f41ae2dbe1139feb95bb",
+    "native-probes.json": "1fb4dd043a1cd5745a85b250cad2cee63ab9dcb9872aed1b55e612515707a42f",
+    "archive.json": "8b0fc1c0fd2315834a95e6af10ea243e62203a1932c0dad9aa39e47004882d82",
+    "red-candidates.json": "2b00c4e033847752457f46d95cc684ff13f0341a32348169da5ebd8816035781",
+    "candidates.json": "0e55fed772de385fc8ecbc7f7c7296daaafc7dd0f159b412019d4ddd852700f4",
+    "native.json": "193ccd2f04ed4b2030dc2e7f41c03d051bef20c1581490bc8f259082fd037bab",
+    "summary.json": "6732328ce684ff9a22253812fb30f04b93a16db3ff891d6ca93684f3c7025c7c",
+    "native-summary.json": "83080c17f3dccf59166299dd467af1c0f950de041a30ce56e8c14fab532023e7"
+  }
+}

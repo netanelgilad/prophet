@@ -1,0 +1,52 @@
+{
+  "task": "P145",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "2aafdb8ce255290700f0693c546d21532b1b7be2",
+  "base": "9f36b182b196b2da1e1109277fe35153d750d865",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "7c0288094966558fb96a1b60026caedf3c26defd707ccf239f1890ddb8d9c56b",
+    "src/number/BigInt.ts": "f1848b3b21939669795c4fc396c87896e7a623a5131091bcc8e743e00ebc354d",
+    "test/bigint-probe.spec.ts": "3dc3294722b881e29a0011373586e38162380482ad4e1ae362a1e2337ab1dd7f",
+    "test/test262.spec.ts": "ce9eac64d470f959e39c1c9c901212240eccccab1f0d5be3d637c7ce7366ef22"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "7c0288094966558fb96a1b60026caedf3c26defd707ccf239f1890ddb8d9c56b",
+    "src/number/BigInt.ts": "f1848b3b21939669795c4fc396c87896e7a623a5131091bcc8e743e00ebc354d",
+    "test/bigint-probe.spec.ts": "3dc3294722b881e29a0011373586e38162380482ad4e1ae362a1e2337ab1dd7f",
+    "test/test262.spec.ts": "ce9eac64d470f959e39c1c9c901212240eccccab1f0d5be3d637c7ce7366ef22"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent--summary.json": "83080c17f3dccf59166299dd467af1c0f950de041a30ce56e8c14fab532023e7",
+    "independent-.json": "193ccd2f04ed4b2030dc2e7f41c03d051bef20c1581490bc8f259082fd037bab",
+    "independent-active.log": "f1852289fdf175835d2595a1e8392afa300b94b13b6c17b09b152d163a7579da",
+    "independent-after.txt": "248c26d1bef8c41fa4ec25480bc0019014a6a119ec297c9bedaa217521b6a081",
+    "independent-before.txt": "248c26d1bef8c41fa4ec25480bc0019014a6a119ec297c9bedaa217521b6a081",
+    "independent-bigint-candidates.json": "0e55fed772de385fc8ecbc7f7c7296daaafc7dd0f159b412019d4ddd852700f4",
+    "independent-bigint-native.json": "193ccd2f04ed4b2030dc2e7f41c03d051bef20c1581490bc8f259082fd037bab",
+    "independent-bigint-native.log": "7e3cb3eb929eeedd5b7531a8ce48abd165620bc2f7d398d1d6b342c88b48747f",
+    "independent-bigint-survey.log": "c0e61af15ceb1cf812d23284916174a36d8641dce1f89ae136ea7234757f828b",
+    "independent-checks.json": "0b5e01ca57eba03ba50ca57fd8bd320610e3da170180c694d2a5190e970db4e7",
+    "independent-extra.log": "2bdd97d30c840582707a32278d42529404cbc3df7d0be043cc51890a74f6b1b6",
+    "independent-extra.ts": "fbba6b474a531796dc8b00eac99567b9ccbc7078171ff4936d9260d5a886b456",
+    "independent-files": "4eaaad9143b7eea79df9974fea272221538bc89cd8d5215ed19edce9b510d6af",
+    "independent-focused.log": "27c96c16a66e67b2096708c8a7fbdbd12795b98b802aff31891b453af8dc0ad1",
+    "independent-native.cjs": "6f655cffe1347e2575af6a8d91c971b31a1849233fcf3eb76d396ea6beae9f0b",
+    "independent-pending.txt": "a55b2e0a38b82e627620a15ee79de591656cc8e8e30a8cbfe6c6da70792c0234",
+    "independent-survey.jsonl": "a98240628d300dcb1f10dbc0b38ce4d162ca2fda4c548b93beaeb443425b65e3",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Verified four changed file hashes against the frozen commit before and after, git diff --check and tsc --noEmit clean. 294 focused tests in 10 suites and 12 selected active BigInt variants green.",
+    "25 independent probes passed, including native checks of abrupt argument ordering, new Target type checks, borrowed valueOf on sloppy primitive boxes, number-hint method order and mutation during conversion. Opaque and exotic values, deferred writes, descriptor inspection, inherited mutation and unclassified conversions preserve sibling and avoid guest catch.",
+    "Independently ran unchanged Express import from the 689-file fixture in pinned Node, runFile, and real CLI. Node loaded all 41 expected http-errors classes. Verified exact Symbol.iterator legacy diagnostic and CLI exit 2 with initial/current/program only, no completion. Verified object-inspect/index.js hash in graph.",
+    "Locked Test262 archive and installed inputs compared bytewise. Reproduced all 67 BigInt file outcomes and 134/134 pinned native variants. Six complete active files, 98 VM variants attempted and 18 files blocked by metadata."
+  ],
+  "findings": [],
+  "limitations": [
+    "Feature probes and selected failures only. No BigInt primitive values, wrappers, arithmetic, successful conversions, general string parsing, static methods or unsupported coercion hooks. Unknowns remain typed boundaries and depth is capped at 16 nested conversions.",
+    "Symbol.iterator remains a legacy failure in this snapshot. No supported completion or all-path claim for the full Express import. Integration owner coordinates superseding frontier assertions."
+  ]
+}

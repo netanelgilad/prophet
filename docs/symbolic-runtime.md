@@ -450,3 +450,7 @@ String.prototype.match uses the ordered VM matcher. The supported global subset 
 ## Node buffer string exports
 
 The CLI models the default Node 24.21.0 buffer export identities and enumerable string names in native order. Object.keys and for-in may use these snapshots. Spread cannot use them because Buffer has an enumerable symbol. Writes to the snapshot and unsupported allocation or encoding calls stop their paths.
+
+## BigInt intrinsic checks
+
+The BigInt callable and prototype are available for inspection. Modeled invalid operations throw guest errors where established. Calls requiring an actual BigInt result and arithmetic remain unsupported.

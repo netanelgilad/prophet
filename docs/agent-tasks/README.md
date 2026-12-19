@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P145 BigInt intrinsic checks
+
+[Task](P145-bigint-probes/task.md), [review](P145-bigint-probes/review.md)
+and [validation](P145-bigint-probes/evidence.json). Codex lookahead_review implemented BigInt detection and supported errors.
+Codex uppercase_review independently reviewed the change.
+
 ## P144 Node buffer string exports
 
 [Task](P144-buffer-exports/task.md), [review](P144-buffer-exports/review.md)
