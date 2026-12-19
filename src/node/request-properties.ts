@@ -1,6 +1,7 @@
 // Own and inherited public string keys of a fresh server IncomingMessage
 // (Node 24.21.0). The live request spec checks the full prototype chain.
-// Keep private names, numeric keys and host protocols outside this domain.
+// The previously modeled URL cache is an application field on a fresh
+// request. Other leading underscores and numeric keys remain unmodeled.
 const reserved = new Set(`
   aborted addListener client closed complete compose connection constructor
   destroy destroyed drop emit errored eventNames every filter find flatMap
@@ -18,5 +19,5 @@ const reserved = new Set(`
 `.trim().split(/\s+/));
 
 export function isRequestExtension(name: string): boolean {
-  return /^[A-Za-z][A-Za-z0-9]*$/.test(name) && !reserved.has(name);
+  return (name === "_parsedUrl" || /^[A-Za-z][A-Za-z0-9]*$/.test(name)) && !reserved.has(name);
 }

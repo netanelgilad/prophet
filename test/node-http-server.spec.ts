@@ -262,6 +262,25 @@ test("parsed requests preserve conditional application properties and values", (
   expect(result.wire.body).toMatchObject({value:"ok"});
 });
 
+test("a fresh parsed request acquires a URL cache key only on the branch that writes it", () => {
+  const source = `
+    const server = require("http").createServer(function(req,res) {
+      const absent = !("_parsedUrl" in req) && req._parsedUrl === undefined;
+      if (req.url === "/cache") req._parsedUrl = undefined;
+      const present = "_parsedUrl" in req;
+      const correct = req.url === "/cache" ? present : !present;
+      res.end(absent && correct && req._parsedUrl === undefined ? "ok" : "wrong");
+    });
+    server.listen(0,"127.0.0.1");
+    module.exports = server;
+  `;
+  for (const url of ["/cache","/skip"]) {
+    expect(realServerObservation("GET", url, source).response.body).toBe("ok");
+  }
+  const url = selectValue(ESBoolean(), ESString("/cache"), ESString("/skip")) as TESString;
+  expect(modeledServer(ESString("GET"), url, source).wire.body).toMatchObject({value:"ok"});
+});
+
 test("native parsed request names stay outside the application property domain", () => {
   const source = `
     const server = require("http").createServer(function(req,res) {

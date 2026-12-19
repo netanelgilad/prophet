@@ -605,10 +605,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
 
   function deliverRequest(server: Any, input: IncomingRequestInput, context: TExecutionContext) {
       if (!isESString(input.method) || !isESString(input.url)) unsupported("request method and URL must be strings");
-      // A freshly delivered IncomingMessage has no cached parse: pinned Node
-      // 24.21.0 reads req._parsedUrl as undefined on raw dispatch. Declaring
-      // it absent lets @polka/url's parse probe fall through to its own
-      // computation; the package's write-back then caches on the request.
+      // Leave the modeled URL cache absent until guest code assigns it.
+      // An own undefined value would change the result of the in operator.
       // A delivered request carries only declared headers: pinned Node
       // 24.21.0 answers an ordinary Object.prototype-linked object whose own
       // names are the lowercased dispatched headers (none for a raw dispatch
@@ -622,7 +620,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
         }
         headerProperties[name] = ESString(value);
       }
-      const request = Object.assign(ESObject({ method: input.method, url: input.url, _parsedUrl: Undefined,
+      const request = Object.assign(ESObject({ method: input.method, url: input.url,
         headers: ESObject(headerProperties) }), {
         unknownProperties: "Node HTTP incoming request API",
         unmodeledOwnPropertyInspection: "Node HTTP incoming request descriptors"
