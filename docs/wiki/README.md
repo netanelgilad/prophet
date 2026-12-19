@@ -128,3 +128,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P097 Unmapped arguments in interpreted functions](../agent-tasks/P097-arguments/task.md) — A missing actual and an explicit undefined can have equal values and different own index presence.
 
 - [P098 Slicing ordinary array-like receivers](../agent-tasks/P098-array-slice/task.md) — Length precedes bound conversion. Element presence and values come from the resulting state.
+
+- [P099 Proxy decisions in request 2.88.0](../agent-tasks/P099-request-proxy/task.md) — A configured proxy and a proxy actually selected on this path are different observations.

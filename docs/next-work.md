@@ -1,8 +1,8 @@
-# Next work after P098
+# Next work after P099
 
 ## Current checkpoint
 
-A registered GET handler answers the Express method predicate for HEAD and declines POST. Exercise invocation and next calls.
+The unchanged request helper now distinguishes direct access and proxy selection. Continue through Express Router dependencies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1068,3 +1068,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P097](agent-tasks/P097-arguments/task.md) Express Route registration reaches Array.prototype.slice.call(arguments). Support ordinary array-like receivers next.
 
 [P098](agent-tasks/P098-array-slice/task.md) A registered GET handler answers the Express method predicate for HEAD and declines POST. Exercise invocation and next calls.
+
+[P099](agent-tasks/P099-request-proxy/task.md) The unchanged request helper now distinguishes direct access and proxy selection. Continue through Express Router dependencies.

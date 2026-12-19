@@ -2979,3 +2979,9 @@ No stable gap closes.
 ARRAY-001 and SYM-002 retain open bounds, custom species, exotic receivers and accessor gaps. A call shares 4096 positions across alternatives, permits 16 unresolved position continuations per path and bounds prototype traversal at 128. Previously accepted large dense slices can stop. Dense symbolic suffixes require nonnegative starts and omitted or undefined ends. See the [survey](agent-tasks/P098-array-slice/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P098-array-slice/test262-inventory.json).
 No stable gap closes.
+
+## P099 reconciliation — Proxy decisions in request 2.88.0
+
+HOST-002, SECURITY-001 and SECURITY-002 retain full request import, network effects, install scripts, enforcement and classification. This fixture observes only proxy selection for declared inputs.
+TEST-001 retains [46 historical skips](agent-tasks/P099-request-proxy/test262-inventory.json).
+No stable gap closes.

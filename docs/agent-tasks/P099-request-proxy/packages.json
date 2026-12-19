@@ -1,0 +1,23 @@
+{
+  "path": ".yarn/cache/request-npm-2.88.0-9de8117818-aecf4f8cdb.zip",
+  "sha512": "aecf4f8cdb0ebd5feac5e29b748d6ab376ac5717ddcbc5a6bb24cc3808bde755ff0fa3a8379a2d25f6c4b969ced1ac065d22a615c71747cd305731efa643e30d",
+  "files": {
+    "node_modules/request/package.json": "46cd705d5a0cb67d98090998ee345ee864af6fd031640eb0597cb59209dccbc9",
+    "node_modules/request/CHANGELOG.md": "e10bb297e8cbc5735c0ce5cb8fb85ffe27eb9eba8c3fc333f97c4929dc87b470",
+    "node_modules/request/index.js": "48b9b0924a9d8ee541cc46b4e1fbdae0d67c50ccc921f728f7a04911a78db82a",
+    "node_modules/request/LICENSE": "d446a8c73d7bbe4872d6524b15ae206f9a2d7eb53f8c9cb6e6c893a43acc5276",
+    "node_modules/request/README.md": "a5bf327c5133233aca8b900e7e771fb271dd12c451ea637156a3099bb97bb2d4",
+    "node_modules/request/request.js": "ce84720bea906404d869b51a2035948edf700b304e019dda3d18cf7959677d0e",
+    "node_modules/request/lib/auth.js": "7f3857a6a9223935ab9207fa9552075cbee4d692a7af06314d41fc6f5bfa3293",
+    "node_modules/request/lib/cookies.js": "e8d8d2b1010ca12a30020f1a4e99035f009d40ab51e51a1f5bac9106ba1ad3ec",
+    "node_modules/request/lib/getProxyFromURI.js": "f04368152a9e53b403376d4af00261ec9ef4ee9ed3102f38b9812e2e292e61fe",
+    "node_modules/request/lib/har.js": "1834263d7a684af5e6a883f02742967385a1213dfd6efef22c8dce5ee83b6256",
+    "node_modules/request/lib/hawk.js": "4cdf71cef3c12528cd7163f6955d55aa77c260a440a3fcb93b77e3a9c4ab1650",
+    "node_modules/request/lib/helpers.js": "50f1b86132ea1a7acda9b48b69016c7623660efad2c79b554bd30c78286f3bf5",
+    "node_modules/request/lib/multipart.js": "af2c0b45347049efcd475a47c15bd448fc714482d34b2caf7e3c912bef3ecf43",
+    "node_modules/request/lib/oauth.js": "53fdc5f23d96f57db1e2a2152fc156949b37fccb5d3d9a39e035e919233798cb",
+    "node_modules/request/lib/querystring.js": "03d39ea220b40c0095a5b33c172afe33e631bb43be84cf9269f533ee5aec7a47",
+    "node_modules/request/lib/redirect.js": "4056494e80f0354a6253c6fc08a526bf10920c1b2bb517efb1249945a1291672",
+    "node_modules/request/lib/tunnel.js": "43f4f4ab7ad358863ce1a215711b0bac297ed0030cdfb8db35329b201a554671"
+  }
+}

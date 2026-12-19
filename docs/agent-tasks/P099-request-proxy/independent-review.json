@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "830897eb72d9c668aab41c53a36745ded00001c6",
+  "verified": "991e68ed7aacee9a6d5b951ee284ccfc9ba35aa9",
+  "before": {
+    "test/request-proxy.spec.ts": "2007ff8df32ba11b0f56a74cb568d0c9496e046cac60e7d60a2d8807a297c6d7"
+  },
+  "after": {
+    "test/request-proxy.spec.ts": "2007ff8df32ba11b0f56a74cb568d0c9496e046cac60e7d60a2d8807a297c6d7"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "git diff --check and clean typecheck passed",
+    "4 suites 44 tests passed including 12 additional controls. All 33 zone/proxy combinations matched values, source and ordered key reads. Mixed unresolved lowercase fallback retains dedicated success using branch facts.",
+    "All 17 request 2.88.0 package files matched archive and recorded SHA256, archive SHA512 verified against lockfile."
+  ],
+  "correction": "Initial reviewer-only assertion expected raw .value despite a retained select expression. Rechecked with conditional strict equality and path facts. Removed temporary probe before clean typecheck.",
+  "artifacts": {
+    "review-confirm.log": "98a6d74733988af394ed3ae51990d1278dc7d07a67bbd67c23bf01262f8e852d",
+    "review-final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-types.log": "43d9bbd60bfc5ad96b8c7d0f54ec177bb55938251522b82bc404dec7d564d216",
+    "review-target.log": "4a6052a5f932d6932b790dd5b5940ac12a479ef35ac5b571d69dca04857d7e22",
+    "review-after": "248a5ad3262712cf39e3083144488d17a44ac7708d645c711f1b53f43f21e900",
+    "review-probes.txt": "94b6f131e180fd3c89fa05da0f1abcc00474db9733cc0ab896dfa6a1540ae7ef",
+    "review-before": "248a5ad3262712cf39e3083144488d17a44ac7708d645c711f1b53f43f21e900",
+    "review-probes-final.txt": "e1cfbe5ce2c6dce21e53669bb9b3ea7b68052cf6d1503fb181034853098cf587"
+  },
+  "review": "Accepted. Controlled helper call short-circuits lookups as observed under pinned Node. Incomplete inputs retain an unfinished sibling.",
+  "limitations": [
+    "The native proxy observes lookups only during the helper invocation. The fixture normalizes null to direct. No full request import, lifecycle, transport or external network execution."
+  ]
+}

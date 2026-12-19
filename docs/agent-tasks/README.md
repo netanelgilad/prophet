@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P099 Proxy decisions in request 2.88.0
+
+[Task](P099-request-proxy/task.md), [review](P099-request-proxy/review.md)
+and [validation](P099-request-proxy/evidence.json). Root wrote the unchanged package comparison and retained its provenance.
+Codex exec_review independently reviewed the change.
+
 ## P098 Slicing ordinary array-like receivers
 
 [Task](P098-array-slice/task.md), [review](P098-array-slice/review.md)

@@ -188,3 +188,7 @@ analyzer's terminal. The [upstream candidate](https://github.com/nodejs/node/blo
 requires a pseudo-terminal. Stream constructor and invalid-fd candidates
 in the [verified inventory](agent-tasks/P084-debug-factory/review-upstream.json)
 remain inactive.
+
+## Proxy decisions in request 2.88.0
+
+The [request proxy comparison](../test/request-proxy.spec.ts) uses a controlled caller of the unmodified helper. The native reference observes environment lookups during invocation. A wildcard exclusion skips proxy reads. Without that exemption an undeclared HTTPS_PROXY can stop the branch. The caller maps null to direct. No request is sent.
