@@ -1,11 +1,11 @@
 import { startSourceCall } from "./execution-context/source-sites";
-import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import { hasOrdinaryName } from "./Object/ordinary-names";
 /// <reference types="node" />
 
 import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisError } from "./execution-context/analysis-failure";
 
 import { ESString, TESString } from "./string/String";
+import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import {
   WithProperties, isFunction, Any, Undefined, FunctionBinding, isThrownValue,
   isReturnValue, isBreakValue, isContinueValue, ReturnValue, ThrownValue, BreakValue, ContinueValue,

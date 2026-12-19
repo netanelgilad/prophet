@@ -1,10 +1,10 @@
-import { isStackAccessor, stackAccessor } from "../error/stack-accessor";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
 import { ESBuiltinFunction } from "../Function/Function";
 import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESNull, isUndefined } from "../types";
 import { ESString, TESString } from "../string/String";
+import { isStackAccessor, stackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
