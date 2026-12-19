@@ -113,6 +113,32 @@ for (const name of ["encodeURI", "encodeURIComponent"]) {
     expect(done.alternate[1].value.scope.result).toMatchObject({value: "%E0%A0%80".repeat(65536)});
   });
 
+  test(name + " preserves conversion effects before an unknown result", () => {
+    const [done] = run(`
+      let touched = false;
+      const input = {toString(){ touched = true; return selected ? open : "%"; }};
+      const result = ${name}(input);
+    `, {selected: ESBoolean(), open: ESString()});
+    if (!isForkedCompletion(done)) throw Error("expected guarded conversion");
+    expect(done.consequent[0]).toMatchObject({kind: "unsupported"});
+    expect(done.consequent[1].value.scope.touched).toMatchObject({value: true});
+    expect(done.alternate[1].value.scope.result).toMatchObject({value: "%25"});
+  });
+
+  for (const op of ["f.length = 0", "f.call = null", "f.apply = null", "f.prototype = {}",
+    "f.name = 'other'", "f.caller", "Object.keys(f)"]) {
+    test(name + " preserves the other branch beside " + op, () => {
+      const [done] = run(`
+        const f = ${name};
+        let result = "";
+        if (selected) { ${op}; } else result = f("%");
+      `, {selected: ESBoolean()});
+      if (!isForkedCompletion(done)) throw Error("expected guarded metadata");
+      expect(done.consequent[0]).toMatchObject({kind: "unsupported"});
+      expect(done.alternate[1].value.scope.result).toMatchObject({value: "%25"});
+    });
+  }
+
   test(name + " bounds recursive conversions and resets after a stop", () => {
     const [done] = run(`const x = {toString(){return ${name}(x);}}; ${name}(x);`);
     expect(done).toMatchObject({kind: "budget"});
