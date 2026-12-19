@@ -1,0 +1,78 @@
+{
+  "task": "P147",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "9f36b182b196b2da1e1109277fe35153d750d865",
+  "head": "46f0855d9be06c19ed1aca0fc36f676f198300c6",
+  "verified": "46f0855d9be06c19ed1aca0fc36f676f198300c6",
+  "before": {
+    "src/array/uint8-array.ts": "ace2f3cba36a33693c500d681e23cb3073ab4725952e2f0ad3c401fafd559db0",
+    "src/execution-context/ESInitialGlobal.ts": "db00a83decaba6643405e63186823478d88c0dd21d7d9478f0074ca1f3685e3b",
+    "test/test262.spec.ts": "631ad4dc832d07d7525021b3fe5badedb4d7093f9e7440fb99f5bf9310517909",
+    "test/uint8-array.spec.ts": "f8355b8298bd922e59832928c3ca4961f291f4f5547255c99cf3f4a37b5dad1e"
+  },
+  "after": {
+    "src/array/uint8-array.ts": "ace2f3cba36a33693c500d681e23cb3073ab4725952e2f0ad3c401fafd559db0",
+    "src/execution-context/ESInitialGlobal.ts": "db00a83decaba6643405e63186823478d88c0dd21d7d9478f0074ca1f3685e3b",
+    "test/test262.spec.ts": "631ad4dc832d07d7525021b3fe5badedb4d7093f9e7440fb99f5bf9310517909",
+    "test/uint8-array.spec.ts": "f8355b8298bd922e59832928c3ca4961f291f4f5547255c99cf3f4a37b5dad1e"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec-first red.log 22 expected failures including both Test262 constructor modes before implementation.",
+    "First run passed 23 selected tests. Corrected TypeScript tuple return inference.",
+    "Final focused.log 331 passed in 10 suites, including 26 Uint8Array controls with Node differential checks, typecheck exit 0 (types2.log).",
+    "Frozen active.log 2/2 constructor variants, locked survey validated archive checksum and all candidate and harness bytes, Node v24.21.0 46/46 modes passed."
+  ],
+  "survey": {
+    "head": "46f0855d9be06c19ed1aca0fc36f676f198300c6",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 23,
+    "modes": 4,
+    "green": 1,
+    "metadataBlocked": 21,
+    "active": 1,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [
+      "built-ins/TypedArrayConstructors/Uint8Array/constructor.js"
+    ],
+    "lostGreen": []
+  },
+  "limitations": [
+    "Only Uint8Array constructor reference and inherited factory identity are modeled. Calling the constructor as a function and constructing the factory throw TypeError. Allocation, factory calls, prototype objects, instance slots and array data remain unsupported.",
+    "Reflection, descriptor mutations and inherited writes stay guarded. Operator in can establish from presence, own-property and descriptor inspection remain unsupported.",
+    "21 upstream cases need testTypedArray.js and/or propertyHelper.js, prototype/not-typedarray-object.js requires prototype.buffer. No full-suite or Express integration run."
+  ],
+  "artifacts": {
+    "candidates.json": "7921b4f593bde97afb2c02cb7136843112a3830c9bc9a77aedff129e4aec4362",
+    "types.log": "e599a1702a9ee380e70b5c6bf4d4dc11f7071d7f3169780cf9f2565ac6471306",
+    "archive.json": "3714ff4bf58155c51e44296b9045beac25a23c8553ff53d0c85bf4e107bacc31",
+    "summary.json": "0db526f22061996ac7e6dee758314df16f386c41ed80d3be2f9f34dfdd50d623",
+    "survey.py": "98cb0fcdd1cf9c401abe7d43d3c3d0d482746390fb542412ab8336f51e8eccb1",
+    "survey.jsonl": "6f24493b4d42b41e28a6cab79a6c7d68c9f5cda4ea6c28e1c87a8147809b13b6",
+    "red-head": "e20cd67a33626ae204e18b0438eddf91cc676a468163c8d5ade797c874fb882c",
+    "first.log": "ee7c3537dd60ab04b8bc9b6661d49455762201cc082df93a721cad0cabd2e19d",
+    "red.log": "8d84864834baaa3601b7fd8d69456126bd9d7b4874af72cadfe60959ea293b74",
+    "active.log": "5c2f65c7bc2c8e59eb6311f76df14297cfa5895a41bcd4564fdbf787bc6cb36d",
+    "before.txt": "8b96313eb4ab03bb4c5a379979a177a8b619b1ceb3205f66c4457a19e00a8769",
+    "survey.txt": "b4c346841978845d4d0382a8cc252b365a11a99b84c485baae6bfbc6b6ebcafd",
+    "path": "baccf91f053999cca7aaff0a7e3539f86b9a786d7f2ef42cf72af20559ad7539",
+    "red-summary.json": "995bd6b4139c0ea1a300c0f1dec682f61bf4b1982b91ae6b6c5ef1d4e245b242",
+    "red-candidates.json": "13e55ef86d66af4e4ddd4614740ce73a4acfbdd78f9558d1859a4b8cb5478b3c",
+    "after.txt": "8b96313eb4ab03bb4c5a379979a177a8b619b1ceb3205f66c4457a19e00a8769",
+    "red-survey.jsonl": "aa1bac30716fe24e881a37d83ed0e9e8a76a1d093770e2926dbf5148378ad223",
+    "native.json": "c3b1e3cdbedf80787e2ade1812636503f01a33885e6bc836a8405bab102edcd2",
+    "head": "762f01ee01082cba7821dfb3d813a1c7f0741d5e9ec6018f3f6321a5391174bd",
+    "red-pending.txt": "05a23f625eab81453ecab3324c80c402f4a0dcdb7ca58161d78ad81cae19eb87",
+    "types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-summary.json": "9d06f75b0bc70bfb6126814cd975cac3631725938a19dda8d5ca19ce8039cbb2",
+    "pending.txt": "05a23f625eab81453ecab3324c80c402f4a0dcdb7ca58161d78ad81cae19eb87",
+    "survey.log": "819356b11644f2717df3d30b39cd889b80f37e6e354fcf581d6c55c8ef0e9ff5",
+    "native.cjs": "c1b365e2133d10e885c21651571e402ae86db60d897a557279ab36984f626001",
+    "focused.log": "165f6629f54efee8f2d55103fedf5ccdbc6c65bdccc83fff5cf351a9f9269a53",
+    "red-survey.log": "e1b391318bece4c30bd1e17563061a96afd2005b1a5f81572d1b1cf44de77c4e",
+    "red-path": "8f7b576465819ecb3e0a9761143dfb06ab430c4862bff94e684749bd231d947d"
+  }
+}

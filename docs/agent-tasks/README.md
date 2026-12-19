@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P147 Typed array factory identity
+
+[Task](P147-uint8-array/task.md), [review](P147-uint8-array/review.md)
+and [validation](P147-uint8-array/evidence.json). Codex exec_review implemented the Uint8Array constructor and inherited from probe. Root merged the global and upstream lists with BigInt.
+Codex uppercase_review independently reviewed the change.
+
 ## P146 Shared Buffer prototype and inherited instance checks
 
 [Task](P146-buffer-prototype/task.md), [review](P146-buffer-prototype/review.md)

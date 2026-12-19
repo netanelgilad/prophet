@@ -1,8 +1,8 @@
-# Next work after P146
+# Next work after P147
 
 ## Current checkpoint
 
-Compare Uint8Array.from with the distinct Buffer factory.
+Verify safe factory selection and the next parser and Express boundaries in the CLI.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

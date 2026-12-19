@@ -3275,3 +3275,9 @@ No stable gap closes.
 OBJ-001 and LIB-001 retain unsupported encodings, ranges, mutation, allocation and unknown receiver brands. Only known inherited symbol methods are admitted. The complete public Symbol API remains open.
 TEST-001 retains [46 historical skips](agent-tasks/P146-buffer-prototype/test262-inventory.json).
 No stable gap closes.
+
+## P147 reconciliation — Typed array factory identity
+
+LIB-001 and OBJ-001 retain typed array construction, storage, factory calls and descriptor inspection. The probes establish factory identity only. See the [survey](agent-tasks/P147-uint8-array/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P147-uint8-array/test262-inventory.json).
+No stable gap closes.

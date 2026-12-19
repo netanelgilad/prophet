@@ -458,3 +458,7 @@ The BigInt callable and prototype are available for inspection. Modeled invalid 
 ## Shared Buffer prototype and inherited instance checks
 
 Modeled file reads share the exposed Buffer.prototype and its UTF-8 toString method. The ordinary inherited hasInstance hook checks the actual prototype chain. Partial decoder operations keep an explicit stop. No byte allocation behavior follows from the constructor reference.
+
+## Typed array factory identity
+
+Uint8Array exposes its inherited from function. Calling the constructor without new throws a TypeError after argument evaluation. Construction and from calls cannot establish storage or buffer allocation yet.

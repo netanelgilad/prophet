@@ -228,3 +228,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P145 BigInt intrinsic checks](../agent-tasks/P145-bigint-probes/task.md) — Feature detection only needs intrinsic identity. A successful value conversion needs its own representation.
 
 - [P146 Shared Buffer prototype and inherited instance checks](../agent-tasks/P146-buffer-prototype/task.md) — An unclassified input cannot prove that a value lacks a particular prototype.
+
+- [P147 Typed array factory identity](../agent-tasks/P147-uint8-array/task.md) — An inherited function must remain distinguishable from an own override.
