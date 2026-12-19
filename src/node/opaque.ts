@@ -34,3 +34,12 @@ export function createOpaqueHostFunction(operation: string) {
     unmodeledOwnPropertyInspection: `Unimplemented host function descriptors '${operation}'`
   }));
 }
+
+/** The stream module exports its own Stream constructor. Keep this cycle
+ * visible to aliases and graph consumers without granting constructor behavior. */
+export function createStreamModule() {
+  const stream = createOpaqueHostFunction("stream.Stream");
+  Object.assign(stream.properties, { Stream: stream });
+  stream.unmodeledPropertyWrites.push("Stream");
+  return stream;
+}

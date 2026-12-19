@@ -1,3 +1,4 @@
+import { decodeGraph } from "./decode-cli-graph";
 import { isForkedCompletion } from "../src";
 import { spawnSync } from "child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "fs";
@@ -386,3 +387,15 @@ for (const expression of [
     expect(events[0].call.args[0]).toMatchObject({ value:42 });
   } else expect(events).toHaveLength(0);
 });
+
+test("the CLI graph retains the stream self-reference", () => {
+  write({ "entry.cjs": 'module.exports=require("node:stream");' });
+  const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"), "--", join(directory, "entry.cjs")],
+    { encoding:"utf8", timeout:30000, env:{ ...process.env, NODE_OPTIONS:"", NODE_PATH:"" } });
+  expect(child.error).toBeUndefined();
+  expect(child.status).toBe(0);
+  expect(child.stderr).toBe("");
+  const { completion } = decodeGraph(JSON.parse(child.stdout));
+  expect(completion.properties.Stream).toBe(completion);
+}, 40000);

@@ -17,7 +17,7 @@ import { installErrorStackHooks } from "../node/error-stack";
 import { createNetModel } from "../node/net";
 import { createEventEmitterModel } from "../node/events";
 import { createHTTPModel } from "../node/http";
-import { createOpaqueBuiltinModule, createOpaqueHostFunction } from "../node/opaque";
+import { createOpaqueBuiltinModule, createOpaqueHostFunction, createStreamModule } from "../node/opaque";
 import { createUtilModule } from "../node/util";
 import { createTTYModule } from "../node/tty";
 import { createPosixPathModel } from "../node/path";
@@ -130,6 +130,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       // Public Node models share identities and one persistent job queue.
       // Filesystem facts are acquired separately from program source.
       https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
+      stream: createStreamModule(), zlib: createOpaqueBuiltinModule("zlib"),
       os: createOpaqueBuiltinModule("os"), async_hooks: createOpaqueBuiltinModule("async_hooks"),
       tty: createTTYModule(environment && environment.pipes), util: createUtilModule(),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,
