@@ -760,6 +760,13 @@ const activeCorpus = [
   "built-ins/WeakSet/constructor.js",
   "built-ins/WeakSet/prototype/constructor/weakset-prototype-constructor-intrinsic.js",
   "built-ins/WeakSet/undefined-newtarget.js",
+  // P145 BigInt constructor and conversion failures.
+  "built-ins/BigInt/infinity-throws-rangeerror.js",
+  "built-ins/BigInt/nan-throws-rangeerror.js",
+  "built-ins/BigInt/negative-infinity-throws.rangeerror.js",
+  "built-ins/BigInt/new-target-throws.js",
+  "built-ins/BigInt/tostring-throws.js",
+  "built-ins/BigInt/valueof-throws.js",
   // P130 Number calls and conversion.
   "built-ins/Number/S15.7.3_A1.js",
   "built-ins/Number/S15.7.3_A8.js",
