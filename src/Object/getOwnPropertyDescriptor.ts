@@ -12,7 +12,9 @@ import { functionDefinition } from "../Function/definition";
 import { ESObject, isESObject } from "../Object";
 import { propertyKey } from "../operators/hasProperty";
 import { ESString } from "../string/String";
-import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
+import { ArrayValue, getArrayPrototype } from "../array/Array";
+import { getSymbolicArrayShape } from "../array/symbolic";
+import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
   ThrownValue, Undefined, WithProperties } from "../types";
 
 function unsupported(reason: string): never {
@@ -41,8 +43,11 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
   if (model.propertyAccess || model.hostSlots || model.unknownProperties || model.wellKnownSymbols ||
       model.unmodeledOwnPropertyInspection || model.unmodeledPrototype ||
       model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name) ||
-      !metadata && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name) ||
-      (fn ? name === "prototype" : !isESObject(target) || model.ownPropertyModel !== "enumerable-data")) {
+      !metadata && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name)) {
+    return unsupported("requires a modeled own descriptor");
+  }
+  if (isArray(target) && name === "length") return arrayLengthDescriptor(target as ArrayValue, context);
+  if (fn ? name === "prototype" : !isESObject(target) || model.ownPropertyModel !== "enumerable-data") {
     return unsupported("requires a modeled own descriptor");
   }
   return evaluateBranches(ownPropertyPresence(model, name, context), context, present =>
@@ -62,6 +67,27 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
       const writable = attributes ? attributes.writable : ESBoolean(true);
       return [ESObject({ value, writable, enumerable, configurable }), ready];
     }), absent => [Undefined, absent]);
+}
+
+// A sparse or branch-joined array may no longer have an elements vector.
+// Copy its current length slot, preserving any guarded value in the snapshot.
+function arrayLengthDescriptor(array: ArrayValue, context: TExecutionContext): BranchResult {
+  const attributes = dataAttributes(array, context);
+  if (!array.shape || !array.properties || array.prototype !== getArrayPrototype() ||
+      !array.modeledPrototype || array.ownPropertyModel !== "unmodeled" ||
+      attributes && attributes.has("length") || ownPropertyPresence(array, "length", context).value !== true) {
+    return unsupported("requires a modeled array length");
+  }
+  const value = getProperties(array, context).length;
+  const symbolic = getSymbolicArrayShape(array, context);
+  if (!value || !isESNumber(value) || (symbolic ? symbolic.length !== value :
+      array.shape.kind !== "elements" || !Array.isArray(array.value) ||
+      !array.properties.length || !Object.is(array.properties.length.value, array.value.length))) {
+    return unsupported("requires ordinary or symbolic array length storage");
+  }
+  return [ESObject({
+    value, writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(false)
+  }), context];
 }
 
 // Key coercion can synchronously re-enter the intrinsic through guest code.
