@@ -40,7 +40,18 @@ export function createOpaqueHostFunction(operation: string) {
  * visible to aliases and graph consumers without granting constructor behavior. */
 export function createStreamModule() {
   const stream = createOpaqueHostFunction("stream.Stream");
-  Object.assign(stream.properties, { Stream: stream });
-  stream.unmodeledPropertyWrites.push("Stream");
+  // Transform's prototype can be captured before any stream is created.
+  // Its Duplex ancestry, descriptors and instance methods remain unknown.
+  const transform = createOpaqueHostFunction("stream.Transform");
+  const prototype = opaqueReference(markUnsupportedBoundaryObject(Object.assign(
+    ESObject({ constructor: transform }, "unmodeled"), {
+      unknownProperties: "stream.Transform prototype API",
+      unmodeledOwnPropertyInspection: "stream.Transform prototype descriptors",
+      unmodeledPropertyWrites: ["constructor"]
+    })));
+  Object.assign(transform.properties, { prototype });
+  transform.unmodeledPropertyWrites.push("prototype");
+  Object.assign(stream.properties, { Stream: stream, Transform: transform });
+  stream.unmodeledPropertyWrites.push("Stream", "Transform");
   return stream;
 }
