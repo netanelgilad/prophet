@@ -8,7 +8,7 @@ import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { resolveBoolean } from "../src/symbolic";
 import { Any, ESNumber, TESBoolean, Undefined } from "../src/types";
 import { assertPinnedNode, compareModule, nodeModuleObservation, withModuleGraphFixture } from "./commonjs/oracle";
-import { opaqueReference } from "../src/execution-context/opaque-reference";
+import { opaqueReference, registerOpaqueStrings } from "../src/execution-context/opaque-reference";
 import { ESObject } from "../src/Object";
 
 beforeAll(assertPinnedNode);
@@ -126,4 +126,20 @@ for(const list of [{type:"array"},{type:"function"},{type:"symbol"}])test("parti
   const [done,after]=run("let called=false;function f(){called=true;}Reflect.apply(f,null,list);",{list});
   expect(done).toMatchObject({kind:"unsupported"});
   expect(after.value.scope.called).toMatchObject({value:false});
+});
+
+for(const length of ["opaque","inherited"])test("unclassified length conversion stops before hooks "+length,()=>{
+  const opaque=opaqueReference(ESObject());
+  registerOpaqueStrings(opaque,opaque.properties);
+  const inherited=Object.assign(ESObject(),{prototype:opaque});
+  const [done]=run(`
+    let trace="";
+    inherited.valueOf=function(){trace+="v";return 1;};
+    function f(){trace+="f";}
+    Reflect.apply(f,null,{length:flag?${length}:1});
+  `,{opaque,inherited,flag:ESBoolean()});
+  if(!isForkedCompletion(done))throw Error("Expected a guarded stop before conversion");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.trace).toMatchObject({value:""});
+  expect(done.alternate[1].value.scope.trace).toMatchObject({value:"f"});
 });

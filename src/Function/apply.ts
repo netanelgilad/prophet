@@ -77,14 +77,20 @@ function apply(operation: Operation, self: Any, receiver: Any, arrayLike: Any, c
         return unsupported("exotic argument list");
       }
       if (isArray(list) && (!(list as ArrayValue).shape || (list as ArrayValue).shape.kind !== "elements")) return unsupported("unknown array layout");
-      return bindNormal(readMember(list, "length", ready, { operation }), (raw, read) =>
-        bindNormal(classifiedNumber(raw, read, operation, unsupported), (length, converted) =>
-          withValue(length, converted, (n, after) => {
-            if (!isESNumber(n) || typeof n.value !== "number") return unsupported("unknown argument count");
-            const count = Math.max(0, Math.trunc(n.value) || 0);
-            if (count > 4096) throw new ExecutionBudgetError(operation + " exceeds 4096 arguments");
-            return collect(operation, target, receiver, list, count, after);
-          })));
+      const numericLength = bindNormal(readMember(list, "length", ready, { operation }), (raw, read) =>
+        withValue(raw, read, (input, selected) => {
+          // A partial chain cannot establish the absence of @@toPrimitive,
+          // even when an ordinary own valueOf is visible.
+          if (isObjectValue(input)) checkCreationChain(input, selected, false, operation);
+          return classifiedNumber(input, selected, operation, unsupported);
+        }));
+      return bindNormal(numericLength, (length, converted) =>
+        withValue(length, converted, (n, after) => {
+          if (!isESNumber(n) || typeof n.value !== "number") return unsupported("unknown argument count");
+          const count = Math.max(0, Math.trunc(n.value) || 0);
+          if (count > 4096) throw new ExecutionBudgetError(operation + " exceeds 4096 arguments");
+          return collect(operation, target, receiver, list, count, after);
+        }));
     });
   });
 }
