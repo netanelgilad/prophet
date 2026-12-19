@@ -1,11 +1,12 @@
 import { tuple } from '@deaven/tuple';
+import { createError } from '../error/Error';
 import { ESBuiltinFunction, ESFunction } from '../Function/Function';
 import { getObjectPrototype } from '../Object/prototype';
-import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from '../execution-context/analysis-failure';
+import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from '../execution-context/analysis-failure';
 import { withValue } from '../conversion/toString';
 import { ESBoolean } from '../boolean/ESBoolean';
 import { isSearchValue } from './search';
-import { Any, ESNumber, FunctionBinding, isArray, Undefined } from '../types';
+import { Any, ESNumber, FunctionBinding, isArray, isESNumber, ThrownValue, Undefined } from '../types';
 import { ESString } from '../string/String';
 import { Array as ESArray, ArrayValue, TArray } from './Array';
 import { push } from './push';
@@ -109,8 +110,20 @@ export function getArrayPrototype(): ArrayValue {
 export function getArrayConstructor(): FunctionBinding {
   if (constructor) return constructor;
   constructor = markUnsupportedBoundaryObject(ESFunction(function*(_self: Any, args, context) {
-    if (args.length) return arrayBoundary('Array constructor overloads other than zero arguments');
-    return tuple(ESArray([]), context);
+    // Only a lone Number specifies a length. All other arguments are
+    // elements, copied by identity without any primitive conversion.
+    if (args.length !== 1) return tuple(ESArray<Any>(args.slice()), context);
+    return withValue(args[0], context, (value, branch) => {
+      if (!isSearchValue(value)) return arrayBoundary('Array constructor unclassified argument');
+      if (!isESNumber(value)) return [ESArray<Any>([value]), branch];
+      const length = value.value;
+      if (typeof length !== 'number') return arrayBoundary('Array constructor open length');
+      if (!Number.isInteger(length) || length < 0 || length > 0xffffffff) {
+        return [ThrownValue(createError('RangeError', ESString('Invalid array length'))), branch];
+      }
+      if (length > 4096) throw new ExecutionBudgetError('Array constructor exceeds 4096 positions');
+      return [ESArray<Any>(new Array<Any>(length)), branch];
+    });
   }));
   Object.assign(constructor, {
     unmodeledPropertyReads: ['from', 'fromAsync', 'of', 'caller', 'arguments'],

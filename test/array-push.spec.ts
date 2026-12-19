@@ -163,7 +163,7 @@ test.each(['null', 'undefined'])('nullish receiver %s throws TypeError with an h
 });
 
 test.each([
-  'Array(1)', 'new Array(1, 2)', 'Array.prototype.push.call({ length: 0 }, 1)',
+  'Array.prototype.push.call({ length: 0 }, 1)',
   'Array.prototype.push.call("text", 1)', 'Array.prototype.push(1)',
   'Array.prototype.push = function() {}', 'Array.prototype[0] = 1', 'Array.prototype.length = 1',
   'Array.prototype.reverse.call(Array.prototype)', 'Array.from'

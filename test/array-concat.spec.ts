@@ -208,7 +208,7 @@ test.each(['null', 'undefined'])('nullish receiver %s throws TypeError with an h
 });
 
 test.each([
-  'Array(1)', 'new Array(1, 2)', 'Array.prototype.concat.call({ length: 0 }, 1)',
+  'Array.prototype.concat.call({ length: 0 }, 1)',
   'Array.prototype.concat.call("text", 1)', 'Array.prototype.concat.call(Array.prototype, 1)',
   'Array.prototype.concat = function() {}', 'Array.prototype[0] = 1', 'Array.prototype.length = 1',
   'Array.from'

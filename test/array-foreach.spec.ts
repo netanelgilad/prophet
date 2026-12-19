@@ -359,7 +359,7 @@ test('same-length conditional writes stay correlated after the join', () => {
 });
 
 test.each([
-  'Array(1)', 'new Array(1, 2)', 'Array.prototype.forEach.call({ length: 1, 0: 7 }, () => {})',
+  'Array.prototype.forEach.call({ length: 1, 0: 7 }, () => {})',
   'Array.prototype.forEach.call("text", () => {})', 'Array.prototype.forEach.call(Array.prototype, () => {})',
   'Array.prototype.forEach = function() {}', 'Array.prototype[0] = 1',
   'Array.from'
