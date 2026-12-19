@@ -1,3 +1,4 @@
+import { nativeWithStdin } from "./native-stdin";
 import { spawnSync } from "child_process";
 import { join } from "path";
 import { mkdirSync, writeFileSync, readFileSync } from "fs";
@@ -23,7 +24,7 @@ function native(body: string, input: any = null): any {
   mkdirSync(logRoot, {recursive:true});
   const source = 'if(process.version!=="v24.21.0")throw Error(process.version);const input=JSON.parse(require("fs").readFileSync(0,"utf8"));' + body;
   const binary = process.env.PROPHET_NODE_BINARY || process.execPath;
-  const child = spawnSync(binary, ["-e", source], {cwd:root, input:JSON.stringify(input), encoding:"utf8", timeout:20000,
+  const child = nativeWithStdin(binary, ["-e", source], {cwd:root, input:JSON.stringify(input), encoding:"utf8", timeout:20000,
     maxBuffer:16*1024*1024, env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   const prefix = join(logRoot, "native-" + sequence++);
   writeFileSync(prefix+".json", JSON.stringify({binary,argv:["-e",source],cwd:root,input,status:child.status,signal:child.signal,error:child.error&&String(child.error)},null,2));

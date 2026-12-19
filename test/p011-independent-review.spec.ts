@@ -1,3 +1,4 @@
+import { nativeWithStdin } from "./native-stdin";
 import { spawnSync } from "child_process";
 import { mkdirSync, writeFileSync, readFileSync } from "fs";
 import { join } from "path";
@@ -24,7 +25,7 @@ function native(body:string,input:any=null):any {
   const source='if(process.version!=="v24.21.0")throw Error(process.version);const input=JSON.parse(require("fs").readFileSync(0,"utf8"));'+body;
   const argv=["--no-global-search-paths","-e",source];
   const start=new Date().toISOString();
-  const child=spawnSync(binary,argv,{cwd:root,input:JSON.stringify(input),encoding:"utf8",timeout:20000,maxBuffer:16*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  const child=nativeWithStdin(binary,argv,{cwd:root,input:JSON.stringify(input),encoding:"utf8",timeout:20000,maxBuffer:16*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   const prefix=join(logs,"native-"+sequence++);
   writeFileSync(prefix+".json",JSON.stringify({binary,argv,cwd:root,input,start,end:new Date().toISOString(),timeoutMs:20000,env:{NODE_OPTIONS:"",NODE_PATH:""},status:child.status,signal:child.signal,error:child.error&&String(child.error)},null,2));
   writeFileSync(prefix+".stdout",child.stdout);writeFileSync(prefix+".stderr",child.stderr);

@@ -1,4 +1,4 @@
-import { spawnSync } from "child_process";
+import { nativeWithStdin } from "./native-stdin";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
@@ -17,7 +17,7 @@ import { test262Root } from "./test262/runner";
 // version-checked process. No worker result data is imported as expectations.
 function native(body: string, input: any = null): any {
   // The complete RegExp selection exceeds Linux's per-argument size limit.
-  const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+  const child = nativeWithStdin(process.env.PROPHET_NODE_BINARY || process.execPath,
     ["-e", 'if (process.version !== "v24.21.0") throw Error(process.version);' +
       'const input = JSON.parse(require("fs").readFileSync(0, "utf8"));' + body],
     { cwd: join(__dirname, ".."), input: JSON.stringify(input),
