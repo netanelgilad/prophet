@@ -1,3 +1,4 @@
+import { collectionSizeDescriptor } from "../collection/intrinsics";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
@@ -21,6 +22,8 @@ function unsupported(reason: string): never {
 // FromPropertyDescriptor constructs a fresh ordinary snapshot. Do not use
 // Get here: it would invoke accessors or select an inherited property.
 function inspect(target: Any, name: string, context: TExecutionContext): BranchResult {
+  const size = name === "size" && collectionSizeDescriptor(target);
+  if (size) return [size, context];
   if (isESNumber(target) || isESBoolean(target)) return [Undefined, context];
   if (isESString(target)) {
     if (name !== "length" && !isArrayIndex(name)) return [Undefined, context];

@@ -1,0 +1,75 @@
+import { ESBoolean } from "../boolean/ESBoolean";
+import { createError } from "../error/Error";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { BranchResult } from "../execution-context/branches";
+import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { ESBuiltinFunction, ESFunction } from "../Function/Function";
+import { ESObject } from "../Object";
+import { ordinaryPrototype } from "../Object/setPrototypeOf";
+import { ESString } from "../string/String";
+import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
+
+// Only these identities have the trusted immutable model. A shape match or
+// inherited constructor reference cannot establish an intrinsic descriptor.
+const sizeGetters = new WeakMap<object, Any>();
+const intrinsics = new WeakSet<object>();
+
+export function isCollectionIntrinsic(value: Any) {
+  return intrinsics.has(value);
+}
+
+export function collectionSizeDescriptor(target: Any) {
+  const get = sizeGetters.get(target);
+  if (get) return ESObject({ get, set: Undefined, enumerable: ESBoolean(false), configurable: ESBoolean(true) });
+}
+
+function typeError(context: TExecutionContext): BranchResult {
+  return [ThrownValue(createError("TypeError", ESString())), context];
+}
+
+// Neither collection prototype has [[MapData]] or [[SetData]]. A plain
+// guest object cannot acquire those slots by copying or borrowing methods.
+// An arbitrary embedding value, however, proves nothing about its slots.
+function checkReceiver(receiver: Any, context: TExecutionContext): BranchResult {
+  if (intrinsics.has(receiver) || isUndefined(receiver) || isESNull(receiver) ||
+      isESNumber(receiver) || isESBoolean(receiver) || isESString(receiver) ||
+      ordinaryPrototype(receiver)) return typeError(context);
+  throw new UnsupportedAnalysisError("Collection receiver internal slots are not modeled");
+}
+
+function metadata(fn: WithProperties, name: string, length: number) {
+  intrinsics.add(fn);
+  Object.assign(fn.properties, { name: ESString(name), length: ESNumber(length) });
+  return markUnsupportedBoundaryObject(Object.assign(fn, {
+    unknownProperties: name + " API",
+    modeledInheritedProperties: ["call", "apply"],
+    unmodeledPropertyWrites: ["call", "apply", "length", "name", "prototype"],
+    unmodeledOwnPropertyInspection: name + " descriptors"
+  }));
+}
+
+export function createCollectionConstructor(name: "Map" | "Set") {
+  const ctor = ESFunction(function*(_self, _args, context) {
+    // Both constructors require new. Valid construction needs actual slots.
+    return typeError(context);
+  });
+  Object.assign(ctor, { unmodeledConstruct: name + " construction" });
+  const prototype = ctor.properties.prototype;
+  const method = (key: string, length: number) => metadata(ESBuiltinFunction(function*(self, _args, context) {
+    return checkReceiver(self, context);
+  }), key, length);
+  intrinsics.add(prototype);
+  sizeGetters.set(prototype, method("get size", 0));
+  Object.assign(prototype.properties, { forEach: method("forEach", 1) });
+  markUnsupportedBoundaryObject(Object.assign(prototype, {
+    unknownProperties: name + ".prototype API",
+    unmodeledOwnPropertyInspection: name + ".prototype descriptors",
+    propertyAccess: {
+      read(key: string, context: TExecutionContext) {
+        return key === "size" ? typeError(context) : undefined;
+      },
+      write() { throw new UnsupportedAnalysisError(name + ".prototype mutation"); }
+    }
+  }));
+  return metadata(ctor, name, 0);
+}

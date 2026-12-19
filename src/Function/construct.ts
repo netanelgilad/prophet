@@ -1,3 +1,4 @@
+import { isCollectionIntrinsic } from "../collection/intrinsics";
 import { captureExecutionBoundary, UnsupportedAnalysisError, unsupportedPropertyError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
 import { Any, FunctionBinding, Type, ThrownValue, isThrownValue, isArray } from "../types";
 import { TExecutionContext, setCurrentThisValue } from "../execution-context/ExecutionContext";
@@ -52,6 +53,11 @@ export function createNewObjectFromConstructor(
   }
   return bindNormal(readMember(callee, "prototype", execContext), (selected, afterRead) =>
     withValue(selected, afterRead, (prototype, branch) => {
+      // Installing a partial collection intrinsic here could bypass its
+      // descriptor guards through inherited assignment (e.g. getter-only size).
+      if (isCollectionIntrinsic(prototype)) {
+        throw new UnsupportedAnalysisError("Construction with a collection intrinsic as prototype");
+      }
       const thisValue = ESObject();
       if (isObjectValue(prototype)) thisValue.prototype = prototype;
       const result = evaluateThrowableIterator(calleeType.function.implementation(

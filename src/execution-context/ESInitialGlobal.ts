@@ -1,3 +1,4 @@
+import { createCollectionConstructor } from "../collection/intrinsics";
 import { FunctionConstructor, ESBuiltinFunction } from "../Function/Function";
 import { Math } from "../math/Math";
 import { evalFn } from "../eval/eval";
@@ -46,6 +47,8 @@ export const ESInitialGlobal = ESObject({
   Boolean: ESBooleanConstructor,
   Object: ObjectConstructor,
   Array: getArrayConstructor(),
+  Map: createCollectionConstructor("Map"),
+  Set: createCollectionConstructor("Set"),
   Symbol: unavailableSymbol,
   RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
