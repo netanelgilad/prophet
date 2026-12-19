@@ -23,7 +23,7 @@ import { ESObject } from "../Object";
 import { getArrayConstructor } from "../array/prototype";
 import { createAtomics } from "../array/atomics";
 import { createArrayBufferConstructor } from "../array/array-buffer";
-import { createUint8ArrayConstructor } from "../array/uint8-array";
+import { createTypedArrayConstructors } from "../array/uint8-array";
 import { getRegExpConstructor } from "../regexp/constructor";
 
 ObjectConstructor.properties.prototype = getObjectPrototype();
@@ -67,7 +67,7 @@ export const ESInitialGlobal = ESObject({
   Symbol: symbols.ctor,
   ArrayBuffer: createArrayBufferConstructor(),
   Atomics: createAtomics(),
-  Uint8Array: createUint8ArrayConstructor(),
+  ...createTypedArrayConstructors(),
   RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
   AggregateError: createAggregateErrorConstructor(),
