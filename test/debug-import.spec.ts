@@ -742,7 +742,7 @@ test("Express Route registers a handler and distinguishes methods",()=>{
   }
 });
 
-test("Express Router initializes depd and loads parseurl",()=>{
+test("Express Router imports with the native prototype helper and initializes depd",()=>{
   installExpressRoute();
   for(const name of ["utils-merge","depd","parseurl","setprototypeof"]) {
     copySync(resolve("node_modules",name),join(directory,"node_modules",name));
@@ -763,19 +763,37 @@ test("Express Router initializes depd and loads parseurl",()=>{
   for(const file of Object.keys(checks)) {
     expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(checks[file]);
   }
-  const source='module.exports=typeof require("express/lib/router")==="function";';
+  const source=`
+    const Router=require("express/lib/router");
+    module.exports=typeof Router==="function" && typeof Router.handle==="function" &&
+      typeof Router.get==="function" && typeof Router.all==="function" &&
+      typeof Object.setPrototypeOf==="function" && require("setprototypeof")===Object.setPrototypeOf;
+  `;
   expect(native(source)).toBe(true);
-  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/Object literal prototype setters/);
+  const processInput={envComplete:true,env:{},stdout:"pipe",stderr:"pipe"};
+  const result=analyze(source,processInput);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
   const origin=join(directory,"node_modules/depd/index.js");
-  expect(result.current.value.sourceFile).toBe(join(directory,"node_modules/setprototypeof/index.js"));
-  for (const path of effectPaths(result.current.value.effects)) {
+  const histories=effectPaths(result.current.value.effects);
+  expect(histories.length).toBeGreaterThan(0);
+  for (const path of histories) {
     const calls=path.events.filter(e=>e.kind==="call" && e.call.origin.sourceFile===origin).map(e=>e.call);
     expect(calls.filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(1);
     expect(calls.filter(c=>c.operation==="process.env.get").map(c=>(c.args[0] as TESString).value))
       .toEqual(["NO_DEPRECATION","TRACE_DEPRECATION"]);
   }
+
+  const factory=`
+    const Router=require("express/lib/router");
+    const router=Router({strict:true});
+    module.exports=router.strict && router.stack.length===0 && router.handle===Router.handle;
+  `;
+  expect(native(factory)).toBe(true);
+  const created=analyze(factory,processInput);
+  expect(created.status).toBe("analysis-stop");
+  expect(created.diagnostic).toMatch(/Object\.setPrototypeOf requires an ordinary target/);
+  expect(created.current.value.sourceFile).toBe(join(directory,"node_modules/express/lib/router/index.js"));
 
   // A fresh module calls depd like the Router. Verify the selected caller
   // and the warning dictionary without overriding any builtin.
