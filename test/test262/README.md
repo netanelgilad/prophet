@@ -619,3 +619,5 @@ records nine variants that differ from pinned Node.
 [P145 survey](../../docs/agent-tasks/P145-bigint-probes/candidates.json) — 6 of 67 complete files pass. The active corpus grows by 6 files and 12 variants.
 
 [P147 survey](../../docs/agent-tasks/P147-uint8-array/candidates.json) — 1 of 23 complete files pass. The active corpus grows by 1 files and 2 variants.
+
+[P149 survey](../../docs/agent-tasks/P149-own-symbols/candidates.json) — 0 of 4 complete files pass. The active corpus grows by 0 files and 0 variants.

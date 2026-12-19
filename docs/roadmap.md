@@ -1179,3 +1179,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P147](agent-tasks/P147-uint8-array/task.md) Verify safe factory selection and the next parser and Express boundaries in the CLI.
 
 [P148](agent-tasks/P148-safer-buffer/task.md) Guard the missing symbol enumeration feature and model pinned process version reads before advancing more dependencies.
+
+[P149](agent-tasks/P149-own-symbols/task.md) Use registered symbols for concrete identity checks.

@@ -1,8 +1,8 @@
-# Next work after P148
+# Next work after P149
 
 ## Current checkpoint
 
-Guard the missing symbol enumeration feature and model pinned process version reads before advancing more dependencies.
+Use registered symbols for concrete identity checks.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "built-ins/Object/getOwnPropertySymbols/length.js",
+    "sha256": "9dee5ad868dde20e29abd0b7cefd88d2bb509833686d89a21d57a29aa772213c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Object/getOwnPropertySymbols/name.js",
+    "sha256": "8d6b756cb506a324d8bc3da51dfa4dfb0886823b5656dabebd10f64e97727511",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Object/getOwnPropertySymbols/object-contains-symbol-property-with-description.js",
+    "sha256": "b79c9d955a154ddd424e9433b66180b960797e1990c9337505306a9f0b086766",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Object/getOwnPropertySymbols/object-contains-symbol-property-without-description.js",
+    "sha256": "35b29e3c42c7194128e56b90193782b831300701a40172f6d84ad95ebb5680a0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  }
+]

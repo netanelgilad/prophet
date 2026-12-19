@@ -182,3 +182,7 @@ At P140 Express reaches Boolean.prototype.valueOf in object-inspect after checki
 ## Unchanged safer-buffer import and conditional parser dependencies
 
 The unchanged safer-buffer 2.1.2 entry evaluates with the modeled Buffer prototype and Uint8Array.from reference. The check compares safe factories, omitted allocators and shared constants with native Node and the CLI. Each body-parser load reaches process.versions in iconv-lite. Express encounters Symbol.iterator after an incomplete Object.getOwnPropertySymbols read. Preserve this limitation until the earlier read is modeled.
+
+## Own symbols on complete string-only values
+
+Object.getOwnPropertySymbols returns a fresh empty list only for proven string-only inputs. Incomplete objects, opaque references and intrinsics without exhaustive keys cannot establish absence.

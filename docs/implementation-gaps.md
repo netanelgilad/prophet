@@ -3287,3 +3287,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and REPORT-001 retain symbol creation, lookup, unknown process metadata and future parser behavior. An earlier missing getOwnPropertySymbols feature read in object-inspect limits the meaning of the observed stop until P149. LANG-003 retains legacy fallbacks.
 TEST-001 retains [46 historical skips](agent-tasks/P148-safer-buffer/test262-inventory.json).
 No stable gap closes.
+
+## P149 reconciliation — Own symbols on complete string-only values
+
+OBJ-001, LIB-001 and TEST-001 retain symbol-bearing stores, incomplete hosts and the four unselected files. See the [survey](agent-tasks/P149-own-symbols/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P149-own-symbols/test262-inventory.json).
+No stable gap closes.

@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P149 Own symbols on complete string-only values
+
+[Task](P149-own-symbols/task.md), [review](P149-own-symbols/review.md)
+and [validation](P149-own-symbols/evidence.json). Codex root implemented the feature and narrowed its accepted receivers after independent review.
+Codex lookahead_review independently reviewed the change.
+
 ## P148 Unchanged safer-buffer import and conditional parser dependencies
 
 [Task](P148-safer-buffer/task.md), [review](P148-safer-buffer/review.md)

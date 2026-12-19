@@ -1,0 +1,35 @@
+{
+  "task": "P149",
+  "status": "changes-requested",
+  "reviewer": "Codex lookahead_review",
+  "verified": "02eb657bcad528e72f63bb37c3452d11bd82e69b",
+  "base": "5f2867543ff2a8b74ac3476c2c077397b86c9f3d",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "ddffc0a7e2e1cbc407d5d385f05c74035525b123243f8405016141d354966d30",
+    "test/own-symbols.spec.ts": "a9079f1eca61804fcc26d328b4826220bee85f42705a74b7a30947bb6a31de9a"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "ddffc0a7e2e1cbc407d5d385f05c74035525b123243f8405016141d354966d30",
+    "test/own-symbols.spec.ts": "a9079f1eca61804fcc26d328b4826220bee85f42705a74b7a30947bb6a31de9a"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [
+    "getObjectPrototype().wellKnownSymbols with matchSymbol mapped to Undefined or false incorrectly proves an empty own symbol list, losing guard in a conditional target.",
+    "Prototype with unknownProperties and ordinary ESObject explicitly registered opaque with only string completeness also incorrectly prove no symbols."
+  ],
+  "checks": [
+    "NoEmit, 200 tests, exact committed 4-file Test262 survey, no VM green (2 metadata blocked), 8 pinned native variants.",
+    "Fresh array identity, ordinary symbols inherited but not own, and clean Object.prototype pass. Pinned Node verifies Object.prototype[Symbol.match]=undefined still contributes an own key."
+  ],
+  "limitations": [
+    "No guest Symbol values or symbol enumeration implemented. No full suite."
+  ],
+  "artifacts": [
+    "review-types-02eb657.log",
+    "review-focused.log",
+    "review-probe2.log",
+    "review-native.json",
+    "review-summary.json"
+  ]
+}

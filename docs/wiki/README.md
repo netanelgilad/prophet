@@ -232,3 +232,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P147 Typed array factory identity](../agent-tasks/P147-uint8-array/task.md) — An inherited function must remain distinguishable from an own override.
 
 - [P148 Unchanged safer-buffer import and conditional parser dependencies](../agent-tasks/P148-safer-buffer/task.md) — A borrowed method can write to a fresh Boolean wrapper without changing the primitive. The same rule must hold while advancing imports.
+
+- [P149 Own symbols on complete string-only values](../agent-tasks/P149-own-symbols/task.md) — A list of known string properties alone cannot exclude symbol properties.
