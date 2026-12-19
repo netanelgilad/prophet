@@ -370,7 +370,9 @@ test("request stream registration remains an explicit gap until flowing and read
     module.exports = { server: server };
   `);
   const [, ready] = model.completeListen(server, context);
-  expect(() => model.deliverRequest(server, request, ready)).toThrow(/HTTP|host property/);
+  expect(model.deliverRequest(server, request, ready).result[0]).toMatchObject({
+    type:"ExecutionBoundary", kind:"unsupported", message:expect.stringContaining("incoming request API")
+  });
 });
 
 for (const event of ["connection", "close"]) {
@@ -449,5 +451,29 @@ for (const operation of ['server.emit("listening")', 'server.emit("request")', '
     expect(() => evaluateCode(operation, setVariablesInScope(delivered.result[1], {
       server, response: delivered.response
     }))).toThrow(/HTTP|EventEmitter/);
+  });
+}
+
+for (const expr of ["req.socket", "req.pipe = 1", "req._custom", "req.headersDistinct"]) {
+  test("a guarded native request key preserves a completed sibling for " + expr, () => {
+    const { model, server, context } = load(`
+      const http = require("node:http");
+      const server = http.createServer(function(req,res) {
+        req.tag = "before";
+        if (flag) { ${expr}; }
+        req.tag = "after";
+        res.end("ok");
+      });
+      server.listen(0,"127.0.0.1");
+      module.exports = {server:server};
+    `, {flag:ESBoolean()});
+    const [, ready] = model.completeListen(server,context);
+    const delivery = model.deliverRequest(server,request,ready);
+    const done = delivery.result[0];
+    if (!isForkedCompletion(done)) throw Error("Expected a partial result");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(getProperties(delivery.request,done.consequent[1]).tag).toMatchObject({value:"before"});
+    expect(done.alternate[0]).toBe(Undefined);
+    expect(getProperties(delivery.request,done.alternate[1]).tag).toMatchObject({value:"after"});
   });
 }

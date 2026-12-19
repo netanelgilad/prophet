@@ -1,4 +1,5 @@
 import { execFileSync } from "child_process";
+import { isRequestExtension } from "../src/node/request-properties";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { resolveBoolean, selectValue, strictEquality } from "../src/symbolic";
@@ -236,4 +237,45 @@ test("a shared URL and method choice dispatches once per path and retains listen
     expect(resolveBoolean(strictEquality(wire.body,ESString(observed.response.body),path.knowledge),path.knowledge)).toBe(true);
     expect(resolveBoolean(strictEquality(wire.statusCode,ESNumber(observed.response.status),path.knowledge),path.knowledge)).toBe(true);
   }
+});
+
+test("parsed requests preserve conditional application properties and values", () => {
+  const source = `
+    const server = require("http").createServer(function(req,res) {
+      const alias = req;
+      const absent = !("requestLabel" in req) && req.requestLabel === undefined;
+      if (req.url === "/attach") alias.requestLabel = { id: req.url };
+      const present = "requestLabel" in req;
+      const correct = req.url === "/attach" ?
+        present && req.requestLabel.id === "/attach" : !present;
+      res.end(absent && correct ? "ok" : "wrong");
+    });
+    server.listen(0,"127.0.0.1");
+    module.exports = server;
+  `;
+  for (const url of ["/attach","/skip"]) {
+    expect(realServerObservation("GET", url, source).response.body).toBe("ok");
+  }
+  const flag = ESBoolean();
+  const url = selectValue(flag, ESString("/attach"), ESString("/skip")) as TESString;
+  const result = modeledServer(ESString("GET"), url, source);
+  expect(result.wire.body).toMatchObject({value:"ok"});
+});
+
+test("native parsed request names stay outside the application property domain", () => {
+  const source = `
+    const server = require("http").createServer(function(req,res) {
+      const names = new Set();
+      for (let obj=req; obj; obj=Object.getPrototypeOf(obj)) {
+        for (const name of Object.getOwnPropertyNames(obj)) names.add(name);
+      }
+      res.end(JSON.stringify([...names].sort()));
+    });
+    server.listen(0,"127.0.0.1");
+    module.exports = server;
+  `;
+  const names: string[] = JSON.parse(realServerObservation("GET", "/", source).response.body);
+  expect(names).toEqual(expect.arrayContaining(["socket","rawHeaders","pipe","on","setTimeout","constructor"]));
+  for (const name of names) expect(isRequestExtension(name)).toBe(false);
+  expect(isRequestExtension("visitorTag")).toBe(true);
 });

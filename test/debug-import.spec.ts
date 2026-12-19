@@ -1215,11 +1215,6 @@ test("one parsed HTTP arrival dispatches through Express Route with HEAD fallbac
     writeFileSync(entry,source(request)+"server.listen(8080);");
     return runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:1,environment:fixture},directory);
   }
-  // Express writes req.route. That extension of IncomingMessage is still
-  // unknown, so the application passes an ordinary record to dispatch.
-  const direct=run("req");
-  expect(direct.status).toBe("analysis-stop");
-  expect(direct.diagnostic).toMatch(/Unmodeled host property 'route': Node HTTP incoming request API/);
   const projected="{method:req.method,url:req.url}";
   const methods=["HEAD","POST"];
   const expected=new Map<string,string[]>();
@@ -1243,7 +1238,7 @@ test("one parsed HTTP arrival dispatches through Express Route with HEAD fallbac
     expect(native(source("req")+emit,env)).toEqual(observed);
     expected.set(method,observed);
   }
-  const result=run(projected);
+  const result=run("req");
   expect(result.diagnostic).toBeUndefined();
   expect(result.status).toBe("evaluated");
   for(const current of [result.current,cliHistory(fixture,1)]) {

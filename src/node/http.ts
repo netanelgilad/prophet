@@ -4,11 +4,13 @@ import { getFunctionPrototype } from "../Function/prototype";
 import { Array as ESArray } from "../array/Array";
 import { ESObject, TESObject } from "../Object";
 import { withEnumerableOwnProperties, withKeyOrder } from "../Object/enumeration";
+import { registerOrdinaryNames } from "../Object/ordinary-names";
+import { isRequestExtension } from "./request-properties";
 import { getObjectPrototype } from "../Object/prototype";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
 import { ordinarySpreadElements } from "../array/spread";
 import { readWellKnownSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
-import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { createHostFunction, HostModel } from "../effects";
 import { createError } from "../error/Error";
@@ -625,6 +627,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
         unknownProperties: "Node HTTP incoming request API",
         unmodeledOwnPropertyInspection: "Node HTTP incoming request descriptors"
       });
+      markUnsupportedBoundaryObject(request);
+      registerOrdinaryNames(request, isRequestExtension, true);
       const response = Object.assign(ESObject({ statusCode: ESNumber(200), statusMessage: Undefined,
         writableEnded: ESBoolean(false), writableFinished: ESBoolean(false),
         headersSent: ESBoolean(false), writeHead, write, end,
