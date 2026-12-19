@@ -1,0 +1,42 @@
+{
+  "task": "P133",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "fb18dbd15244be40be0357e2723463d2ba76f7e7",
+  "base": "10eda2c2be4dbc4705b7f92e3991aca6506c2ae0",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "76901c7c03b571ecad94265b96f64939bd93bd1b75db93deb33c664d6b81b0c1",
+    "src/Object/getOwnPropertyDescriptor.ts": "96e74d1bc1badd6999d043d66aa3ebcc61ba6303cb666778dd1d32c2fd6f585d",
+    "test/own-descriptor.spec.ts": "79b666bc441ca688d303c36ff7bca6a309c27083ff73cbafac1ef21f456a4ee7",
+    "test/test262.spec.ts": "f78899a779981f0ca6bae3ba60817e0757d63bb6dc1a3416274ae7f7f1c1d41c"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "76901c7c03b571ecad94265b96f64939bd93bd1b75db93deb33c664d6b81b0c1",
+    "src/Object/getOwnPropertyDescriptor.ts": "96e74d1bc1badd6999d043d66aa3ebcc61ba6303cb666778dd1d32c2fd6f585d",
+    "test/own-descriptor.spec.ts": "79b666bc441ca688d303c36ff7bca6a309c27083ff73cbafac1ef21f456a4ee7",
+    "test/test262.spec.ts": "f78899a779981f0ca6bae3ba60817e0757d63bb6dc1a3416274ae7f7f1c1d41c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "recheck-before.txt": "d6fa2b1bf76f6e3c28a0d8af79d3eaca70e32952221e9e8b3ce56a9fad610ec9",
+    "recheck-after.txt": "d6fa2b1bf76f6e3c28a0d8af79d3eaca70e32952221e9e8b3ce56a9fad610ec9",
+    "review-depth.ts": "2f53760204b9af6c22928e35402375025b172db102c783843f3577ab3f5366f4",
+    "review-depth.log": "572a9a5485bf2cfe09fb779c8a0b7b313a40103c05c42a85737dcb9e43540459",
+    "recheck-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recheck-focused.log": "793ed8473d70ff65c232a4e15bfda1ae341a8d81fbc6bbd3c723aac97d2b6049",
+    "recheck-extra.log": "25ce3417c5ab1f93327d891c3cdfb404f08351a024df7a0836295d26a4a00cde",
+    "recheck-active.log": "98731980eb423485663f1f7a42add9c5b031602a60be629cf95229d5eded602f",
+    "recheck-candidates.json": "e567f357c519c5c84ac358297d2d27f3f8ca8d2f3c47d53eab9032e12d9c0cec",
+    "review-native.cjs": "73c76807c08efd4c509368a98a352c09e2b959c670abb95d5ad3e8b32037c42d",
+    "review-native.json": "e6c4b5454896d1969a04f5c65ff6a643241d93e233ff32b611562a2aa02ed937"
+  },
+  "checks": [
+    "Frozen git hashes checked. Typecheck and 62 focused tests passed. 20 host/metadata/wrapper guards and seven native extra controls passed.",
+    "Exact locked archive survey 307 files, 76 all-green matched and active, 152 active modes and 614 native modes green.",
+    "Prior overflow reproducer now gives a typed budget sibling plus normal alternate in CLI. Recovery after nested attempts covered. Counter release in finally."
+  ],
+  "limitations": [
+    "16 active descriptor call bound. One metadata-blocked file, 231 inactive cases total. No full suite or push."
+  ]
+}

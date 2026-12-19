@@ -3191,3 +3191,9 @@ No stable gap closes.
 OBJ-001 and LIB-001 retain non-original prototype objects, additional native parents, custom super_ descriptors and legacy enumeration failures. Traversal stops after 128 links.
 TEST-001 retains [46 historical skips](agent-tasks/P132-inherits/test262-inventory.json).
 No stable gap closes.
+
+## P133 reconciliation — Own descriptor inspection
+
+OBJ-001 and LIB-001 retain exotic targets, unresolved keys, stack accessors and incomplete metadata. The 16-level synchronous conversion budget preserves siblings. One file needs additional harness support. See the [survey](agent-tasks/P133-descriptors/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P133-descriptors/test262-inventory.json).
+No stable gap closes.

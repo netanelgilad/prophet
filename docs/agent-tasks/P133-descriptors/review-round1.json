@@ -1,0 +1,43 @@
+{
+  "task": "P133",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "verified": "210ff85a1a3a93ad2e2f794cf357c711cb67ee06",
+  "base": "10eda2c2be4dbc4705b7f92e3991aca6506c2ae0",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "76901c7c03b571ecad94265b96f64939bd93bd1b75db93deb33c664d6b81b0c1",
+    "src/Object/getOwnPropertyDescriptor.ts": "64daada7d92fac0cac1ca999f664c4762560d395d07939d90779d1ddd99cf9f5",
+    "test/own-descriptor.spec.ts": "b096dfc250e8bceb6d6a4cd6bdb0427dbe7b88cf145db8c3ab4a6dd6e3d3840c",
+    "test/test262.spec.ts": "f78899a779981f0ca6bae3ba60817e0757d63bb6dc1a3416274ae7f7f1c1d41c"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "76901c7c03b571ecad94265b96f64939bd93bd1b75db93deb33c664d6b81b0c1",
+    "src/Object/getOwnPropertyDescriptor.ts": "64daada7d92fac0cac1ca999f664c4762560d395d07939d90779d1ddd99cf9f5",
+    "test/own-descriptor.spec.ts": "b096dfc250e8bceb6d6a4cd6bdb0427dbe7b88cf145db8c3ab4a6dd6e3d3840c",
+    "test/test262.spec.ts": "f78899a779981f0ca6bae3ba60817e0757d63bb6dc1a3416274ae7f7f1c1d41c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-before.txt": "ca9e1ee9a22ccc15ba755f3d7ee59e87649dde92b64565d80403e0cdad220ecc",
+    "review-after.txt": "ca9e1ee9a22ccc15ba755f3d7ee59e87649dde92b64565d80403e0cdad220ecc",
+    "review-depth.ts": "2f53760204b9af6c22928e35402375025b172db102c783843f3577ab3f5366f4",
+    "review-depth.log": "572a9a5485bf2cfe09fb779c8a0b7b313a40103c05c42a85737dcb9e43540459",
+    "review-controls.ts": "66ac3bc067dedc9982bde5f4369080c8e13f2c6225c8bef30b17421086c2ea73",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "9c9b70fbafdbf4ed16a07a6f4aa9a8d7196a8602c27aa2fb948cd71e37c998aa",
+    "review-extra.log": "13b20e28fd72788611312df7a2b597372242db8df25415825b21de9696dc95e7",
+    "review-262.log": "6f6001241eca57c7edbc908ee748779afd88ccc3e77e85852af0ab815c585960",
+    "review-frozen-candidates.json": "e567f357c519c5c84ac358297d2d27f3f8ca8d2f3c47d53eab9032e12d9c0cec",
+    "review-native.cjs": "73c76807c08efd4c509368a98a352c09e2b959c670abb95d5ad3e8b32037c42d",
+    "review-native.json": "e6c4b5454896d1969a04f5c65ff6a643241d93e233ff32b611562a2aa02ed937"
+  },
+  "checks": [
+    "Frozen git hashes checked. Typecheck and 61 tests passed. 20 host/metadata/wrapper guards and seven native extra controls passed.",
+    "Exact locked archive survey 307 files, 76 all-green matched, 152 active modes and 614 native modes green.",
+    "Recursive key conversion triggers host stack overflow losing completed sibling."
+  ],
+  "limitations": [
+    "Requires recursive entry guard and retry evidence. One metadata-blocked file, 231 inactive cases. No full suite or push."
+  ]
+}

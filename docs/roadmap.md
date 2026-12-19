@@ -1146,3 +1146,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P131](agent-tasks/P131-express-frontier/task.md) Implement util.inherits for the parser path and inspect own descriptors before modeling the collection prototypes reached by object-inspect.
 
 [P132](agent-tasks/P132-inherits/task.md) Check descriptor reads for ordinary properties and named getters.
+
+[P133](agent-tasks/P133-descriptors/task.md) Follow status-code conversion through charAt.

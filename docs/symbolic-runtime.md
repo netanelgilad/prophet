@@ -410,3 +410,7 @@ Calling Number on supported primitive inputs performs numeric conversion. This c
 ## Prototype linking through util.inherits
 
 The util.inherits model links interpreted constructor prototypes and supports Error as parent. Existing instances follow the updated link. An attempted cycle and invalid nullish inputs have separate error paths. Replaced prototypes and unclassified native parents remain outside the supported domain.
+
+## Own descriptor inspection
+
+Object.getOwnPropertyDescriptor takes a fresh snapshot for supported data and function getter slots. Reflection does not invoke a getter or consult inherited values. The key may itself run guest code. Recursive coercion has a depth limit of 16.

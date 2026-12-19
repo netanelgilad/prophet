@@ -1,8 +1,8 @@
-# Next work after P132
+# Next work after P133
 
 ## Current checkpoint
 
-Check descriptor reads for ordinary properties and named getters.
+Follow status-code conversion through charAt.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

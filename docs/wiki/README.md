@@ -200,3 +200,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P131 Express and lazy parser imports](../agent-tasks/P131-express-frontier/task.md) — Each delayed parser needs a separate observation after import.
 
 - [P132 Prototype linking through util.inherits](../agent-tasks/P132-inherits/task.md) — Reusing the original prototype object lets old instances observe later links.
+
+- [P133 Own descriptor inspection](../agent-tasks/P133-descriptors/task.md) — A returned descriptor describes the property at read time. Later changes must leave that snapshot intact.
