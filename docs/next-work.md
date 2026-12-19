@@ -1,8 +1,8 @@
-# Next work after P153
+# Next work after P154
 
 ## Current checkpoint
 
-Follow descriptor-based creation in iconv-lite.
+Apply reflection only to known prototype links.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

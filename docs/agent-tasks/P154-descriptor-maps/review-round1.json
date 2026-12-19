@@ -1,0 +1,48 @@
+{
+  "task": "P154",
+  "status": "changes-requested",
+  "reviewer": "Codex lookahead_review",
+  "verified": "14341c184c6d54600d258097b7566cace5eb1ffa",
+  "base": "958e0884fa76c00786a0ed9129aa558bf37cb4ee",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "862d4634dfcefef16860db27a184f4cc12b0ecdcc2c33679089fad8a9a1f10ad",
+    "src/Object/defineProperty.ts": "7e72318edfd6ac09f49d1f13704eb71d86821e76ef5e3ba64f9ff0384012cea1",
+    "src/Object/prototype.ts": "615978c31d44e31a191b643bd84a8844396e6f07f6b0a0a09b6be66aaca80469",
+    "src/execution-context/opaque-reference.ts": "82748e914a834fa1cd69e628bc1b5101b03a1d8ba97cd749f316365f195b79ed",
+    "src/node/opaque.ts": "a6d33723b313391f10e0bcd2de59ec4f02c724581015e356acdfc01b85e0defa",
+    "test/node-process-versions.spec.ts": "ca2ecae6d34141558cbb7a7538b1cfeb4d74aeaa877300252eeeaa7a3b63d6cc",
+    "test/node-stream-transform.spec.ts": "e10ad8f739284749dfc87cc29b8fb16d28a35e333a3a2672fe4752cf669c1196",
+    "test/object-create.spec.ts": "b28773bfb515164de15209fd615a72be1b59ba591b55c515f5e0d81133f26dda",
+    "test/test262.spec.ts": "f5fc73e23d5d2119964ad0e2b5a35c99c94675b2403bb15e1d611ba1e9d06071"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "862d4634dfcefef16860db27a184f4cc12b0ecdcc2c33679089fad8a9a1f10ad",
+    "src/Object/defineProperty.ts": "7e72318edfd6ac09f49d1f13704eb71d86821e76ef5e3ba64f9ff0384012cea1",
+    "src/Object/prototype.ts": "615978c31d44e31a191b643bd84a8844396e6f07f6b0a0a09b6be66aaca80469",
+    "src/execution-context/opaque-reference.ts": "82748e914a834fa1cd69e628bc1b5101b03a1d8ba97cd749f316365f195b79ed",
+    "src/node/opaque.ts": "a6d33723b313391f10e0bcd2de59ec4f02c724581015e356acdfc01b85e0defa",
+    "test/node-process-versions.spec.ts": "ca2ecae6d34141558cbb7a7538b1cfeb4d74aeaa877300252eeeaa7a3b63d6cc",
+    "test/node-stream-transform.spec.ts": "e10ad8f739284749dfc87cc29b8fb16d28a35e333a3a2672fe4752cf669c1196",
+    "test/object-create.spec.ts": "b28773bfb515164de15209fd615a72be1b59ba591b55c515f5e0d81133f26dda",
+    "test/test262.spec.ts": "f5fc73e23d5d2119964ad0e2b5a35c99c94675b2403bb15e1d611ba1e9d06071"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [
+    "Opaque registered string-only ESObject accepted as descriptor map, field source and prototype. String enumeration alone cannot prove complete symbol and descriptor information."
+  ],
+  "checks": [
+    "NoEmit, 262 focused tests, 712 selected Object Test262 variants and frozen Object.create survey. 315 files, 90 activated whole green, no inactive greens.",
+    "18 independent Node and VM controls pass for shape, inherited non-writable data, index order and field getters. Three explicit opaque controls fail."
+  ],
+  "limitations": [
+    "No full suite or stream execution."
+  ],
+  "artifacts": [
+    "review-types-14341c1.log",
+    "review-focused.log",
+    "review-extra.log",
+    "review-summary.json",
+    "review-active.log"
+  ]
+}

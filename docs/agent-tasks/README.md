@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P154 Descriptor maps and stream inheritance
+
+[Task](P154-descriptor-maps/task.md), [review](P154-descriptor-maps/review.md)
+and [validation](P154-descriptor-maps/evidence.json). Codex uppercase_review implemented descriptor maps and corrected opaque guards. Codex root reconciled the shared prototype code. Codex lookahead_review replayed and verified the correction.
+Codex lookahead_review independently reviewed the change.
+
 ## P153 Own enumerability after key conversion
 
 [Task](P153-enumerability/task.md), [review](P153-enumerability/review.md)

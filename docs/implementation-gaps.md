@@ -3317,3 +3317,9 @@ No stable gap closes.
 OBJ-001 and TEST-001 retain incomplete descriptors, unsupported keys and the ten remaining files. See the [survey](agent-tasks/P153-enumerability/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P153-enumerability/test262-inventory.json).
 No stable gap closes.
+
+## P154 reconciliation — Descriptor maps and stream inheritance
+
+OBJ-001, LIB-001 and TEST-001 retain accessors, incomplete maps and stream behavior. Collection is bounded to eight keys, four nested maps and 512 collection steps. Ancestor inspection is bounded to 256 links. See the [survey](agent-tasks/P154-descriptor-maps/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P154-descriptor-maps/test262-inventory.json).
+No stable gap closes.

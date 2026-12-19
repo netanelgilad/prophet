@@ -242,3 +242,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P152 Symbol identity, conversion and guarded numeric paths](../agent-tasks/P152-symbol-identity/task.md) — A TypeError proof needs both a known symbol and a classified operation. Partial writes must be checked first.
 
 - [P153 Own enumerability after key conversion](../agent-tasks/P153-enumerability/task.md) — A key conversion can change the property being inspected.
+
+- [P154 Descriptor maps and stream inheritance](../agent-tasks/P154-descriptor-maps/task.md) — Even a registered string snapshot cannot certify a complete descriptor map or ancestor.

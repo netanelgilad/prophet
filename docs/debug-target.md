@@ -202,3 +202,7 @@ Symbol.iterator and Symbol.toStringTag have stable VM identities, truth, explici
 ## Own enumerability after key conversion
 
 Object.prototype.propertyIsEnumerable consults the own descriptor after key conversion. A readable inherited value alone cannot imply enumerability.
+
+## Descriptor maps and stream inheritance
+
+Object.create can collect supported ordinary data descriptors before defining properties. Transform.prototype permits verified stream method shadows. Opaque maps, field sources and incomplete ancestors stop analysis. Loading iconv-lite does not exercise its codecs.

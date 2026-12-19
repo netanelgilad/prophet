@@ -1189,3 +1189,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P152](agent-tasks/P152-symbol-identity/task.md) Share the same primitive identity model with host metadata.
 
 [P153](agent-tasks/P153-enumerability/task.md) Follow descriptor-based creation in iconv-lite.
+
+[P154](agent-tasks/P154-descriptor-maps/task.md) Apply reflection only to known prototype links.
