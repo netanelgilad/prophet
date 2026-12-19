@@ -13,28 +13,29 @@ import { symbolDescription } from "../Object/symbol-value";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
-import { choiceOf, negate, notNaN, strictEquality } from "../symbolic";
+import { choiceOf, isFiniteNumber, negate, notNaN, strictEquality } from "../symbolic";
 import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 
-function unsupported(detail: string): never {
-  throw new UnsupportedAnalysisError("isNaN " + detail);
-}
-
-// https://tc39.es/ecma262/multipage/global-object.html#sec-isnan-number
-// The global predicate applies ToNumber before testing for NaN. An ordinary
-// conversion hook can call the same intrinsic again, even through an alias.
+// Global numeric predicates share ToNumber and its reentrant hook budget.
+// A non-NaN fact alone cannot exclude the two infinities.
 let active = 0;
-export function createGlobalIsNaN() {
+export function createGlobalNumberPredicate(name: "isNaN" | "isFinite") {
+  function unsupported(detail: string): never {
+    throw new UnsupportedAnalysisError(name + " " + detail);
+  }
+  const finite = name === "isFinite";
   const method = ESBuiltinFunction(function*(_self, args, context) {
-    if (active >= 16) throw new ExecutionBudgetError("isNaN exceeds 16 nested conversions");
+    if (active >= 16) throw new ExecutionBudgetError(name + " exceeds 16 nested conversions");
     active++;
     try {
       let remaining = 256;
       function inspect(value: Any, branch: TExecutionContext, depth: number): BranchResult {
-        if (--remaining < 0 || depth > 16) throw new ExecutionBudgetError("isNaN exceeds finite choice budget");
-        // Both results of ToNumber(Boolean) are known non-NaNs.
-        if (isESBoolean(value) || isESNull(value) ||
-            isESNumber(value) && notNaN(value, branch.value.knowledge)) return [ESBoolean(false), branch];
+        if (--remaining < 0 || depth > 16) throw new ExecutionBudgetError(name + " exceeds finite choice budget");
+        // Both results of ToNumber(Boolean) are finite.
+        if (isESBoolean(value) || isESNull(value)) return [ESBoolean(finite), branch];
+        if (isESNumber(value) && (finite ? isFiniteNumber : notNaN)(value, branch.value.knowledge)) {
+          return [ESBoolean(finite), branch];
+        }
         const choice = choiceOf(value);
         if (choice) return evaluateBranches(choice.condition, branch,
           yes => inspect(choice.consequent, yes, depth + 1),
@@ -45,15 +46,21 @@ export function createGlobalIsNaN() {
         if (isESNumber(value) || isESString(value) || isUndefined(value)) {
           return bindNormal(toNumber(value, branch), (number, ready) => {
             const facts = ready.value.knowledge;
-            return [negate(strictEquality(number, number, facts), facts), ready];
+            const valid = strictEquality(number, number, facts);
+            if (!finite) return [negate(valid, facts), ready];
+            return evaluateBranches(valid, ready, known =>
+              evaluateBranches(strictEquality(number, ESNumber(Infinity), known.value.knowledge), known,
+                yes => [ESBoolean(false), yes],
+                no => [negate(strictEquality(number, ESNumber(-Infinity), no.value.knowledge), no.value.knowledge), no]),
+              invalid => [ESBoolean(false), invalid]);
           });
         }
         if (!ordinaryPrototype(value)) return unsupported("requires a modeled numeric conversion");
-        checkCreationChain(value, branch, false, "isNaN");
-        return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, "isNaN"), (hook, ready) => {
+        checkCreationChain(value, branch, false, name);
+        return bindNormal(readSymbolProtocol(value, toPrimitiveSymbol, branch, name), (hook, ready) => {
           if (!isUndefined(hook) && !isESNull(hook)) return unsupported("custom primitive conversion");
           return ordinaryNumberHint(value, ready, (primitive, after) => inspect(primitive, after, depth),
-            0, classifiedMethod("isNaN", unsupported));
+            0, classifiedMethod(name, unsupported));
         });
       }
       return inspect(args[0] || Undefined, context, 0);
@@ -61,12 +68,12 @@ export function createGlobalIsNaN() {
       active--;
     }
   });
-  Object.assign(method.properties, { name: ESString("isNaN"), length: ESNumber(1) });
+  Object.assign(method.properties, { name: ESString(name), length: ESNumber(1) });
   return markUnsupportedBoundaryObject(Object.assign(method, {
-    unknownProperties: "isNaN metadata",
+    unknownProperties: name + " metadata",
     modeledInheritedProperties: ["call", "apply", "prototype"],
     unmodeledPropertyWrites: ["name", "length", "call", "apply", "prototype"],
     unmodeledPropertyReads: ["caller", "arguments"],
-    unmodeledOwnPropertyInspection: "isNaN descriptors"
+    unmodeledOwnPropertyInspection: name + " descriptors"
   }));
 }
