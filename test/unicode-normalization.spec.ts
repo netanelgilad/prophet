@@ -66,11 +66,11 @@ test('long reverse-class sequence is reordered stably across the original starte
  expect(context.value.scope.result).toMatchObject({value:'a'+'\u0323'.repeat(21000)+'\u0300'.repeat(21000)+'\u0315'.repeat(21000)});
 });
 test('remaining complete normalization candidates retain explicit shared frontiers',()=>{
- const files=['return-abrupt-from-form-as-symbol.js','return-abrupt-from-this-as-symbol.js','return-normalized-string-from-coerced-form.js','length.js','name.js','normalize.js'];
+ const files=['return-normalized-string-from-coerced-form.js','length.js','name.js','normalize.js'];
  const results:Array<{file:string;variant:string;error:string}>=[];
  for(const name of files){const file=loadTest262('built-ins/String/prototype/normalize/'+name);
   for(const variant of ['sloppy','strict'] as Array<'sloppy'|'strict'>){let error='';try{runTest262Variant(file,variant);}catch(failure){error=String(failure);}expect(error).not.toBe('');results.push({file:name,variant,error});}
- }expect(results).toHaveLength(12);console.log('P055_INACTIVE_NORMALIZE',JSON.stringify(results));
+ }expect(results).toHaveLength(8);console.log('P055_INACTIVE_NORMALIZE',JSON.stringify(results));
 });
 
 test('ordered external receiver and form effects survive finite normal and thrown results',()=>{

@@ -2083,6 +2083,8 @@ const activeCorpus = [
 
   // P055: complete normalization and coercion cases.
   "built-ins/String/prototype/normalize/form-is-not-valid-throws.js",
+  "built-ins/String/prototype/normalize/return-abrupt-from-form-as-symbol.js",
+  "built-ins/String/prototype/normalize/return-abrupt-from-this-as-symbol.js",
   "built-ins/String/prototype/normalize/return-abrupt-from-form.js",
   "built-ins/String/prototype/normalize/return-abrupt-from-this.js",
   "built-ins/String/prototype/normalize/return-normalized-string.js",

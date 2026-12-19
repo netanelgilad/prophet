@@ -328,7 +328,9 @@ describe("explicit first-layer analysis gaps", () => {
       'module.exports = eval("arguments");'
     ]) {
       withModuleFixture(source, filename => {
-        expect(() => evaluateCommonJS(source, filename, initial)).toThrow(/arguments/i);
+        const [done]=evaluateCommonJS(source, filename, initial);
+        expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+          message:expect.stringContaining("Implicit arguments objects are not yet supported for mapped parameters")});
       });
     }
   });
