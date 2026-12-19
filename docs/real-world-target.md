@@ -558,3 +558,17 @@ HTTP delivery, stream consumption or JSON decoding.
 The full Express entry now loads 104 pinned dependency files and reaches
 Reflect.apply in call-bind-apply-helpers. The load path is unfinished.
 The sibling path that skips Express returns false with just the LOAD read.
+
+At P175, the [same spec](../test/express-import.spec.ts) holds content length
+at one byte and charset at iso-8859-1. A symbolic choice selects either
+application/json or text/plain. In the first case next receives an error
+with status 415, type charset.unsupported and the supplied charset. In the
+second it receives no error. Both paths call next once, return undefined
+and leave _body falsy. Pinned Node checks the concrete inputs. The VM and
+CLI each reduce the combined assertion to true. This proves callback
+behavior before stream consumption. It establishes no HTTP response.
+
+The Express import passes Reflect.apply and reaches the AggregateError
+presence check in get-intrinsic after the same 104 pinned dependency
+files. The VM and CLI preserve the unfinished path and the completed
+alternative that skips loading Express.

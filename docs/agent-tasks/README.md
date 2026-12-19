@@ -19,6 +19,10 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+Published [P158 through P163](P163-parser-exports/publication.json) together on master at `d99c753` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552667479).
+
+Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
+
 ## P175 Conditional JSON charset rejection
 
 [Task](P175-json-charset/task.md), [review](P175-json-charset/review.md)
