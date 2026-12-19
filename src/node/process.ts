@@ -1,6 +1,7 @@
 import { Array as ESArray } from "../array/Array";
 import { createHostFunction, observeHostProperties } from "../effects";
 import { getProperties, Heap, removeProperty, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
+import { opaqueReference } from "../execution-context/opaque-reference";
 import { ESObject, TESObject } from "../Object";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -15,7 +16,7 @@ export type ProcessVariable = TESString | null | { present: TESBoolean; text: TE
 
 export type ProcessModelOptions = {
   cwd: string;
-  launch?: { entryPath: string; args: ReadonlyArray<string>; execPath?: string };
+  launch?: { runtime?: "node@24.21.0"; entryPath: string; args: ReadonlyArray<string>; execPath?: string };
   platform?: "linux" | "darwin";
   pipes?: ReadonlyArray<"stdout" | "stderr">;
   envComplete?: boolean;
@@ -159,5 +160,22 @@ export function createProcessModel(options: ProcessModelOptions) {
   }
   Object.assign(process.properties, { cwd: method });
   process.hostSlots = Object.freeze({ ...previousSlots, "node.process.environment": state });
+  if (options.launch && options.launch.runtime === "node@24.21.0") {
+    // Only the declared target supplies this version. Other component
+    // versions depend on the build, not the analyzer's own executable.
+    const versions = opaqueReference(markUnsupportedBoundaryObject(Object.assign(
+      ESObject({ node: ESString("24.21.0") }, "unmodeled"), {
+        unknownProperties: "Node process.versions component",
+        unmodeledOwnPropertyInspection: "Node process.versions descriptors"
+      })));
+    // Both links are read-only data properties. Publish the link with its
+    // attributes so an embedding omitting the heap still sees an unknown.
+    const attributes = { writable: ESBoolean(false), enumerable: ESBoolean(true), configurable: ESBoolean(true) };
+    if (!initialHeap) initialHeap = new Map();
+    initialHeap.set(process, { properties: { ...process.properties, versions },
+      attributes: new Map([["versions", attributes]]) });
+    initialHeap.set(versions, { properties: versions.properties,
+      attributes: new Map([["node", attributes]]) });
+  }
   return { process, state, warnings, initialHeap };
 }

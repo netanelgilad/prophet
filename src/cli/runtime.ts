@@ -90,7 +90,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
     envComplete: environment && environment.envComplete,
     platform: environment && environment.platform,
     pipes: environment && environment.pipes,
-    launch: { entryPath, args: input.args, execPath: environment && environment.execPath }
+    launch: { runtime: input.runtime, entryPath, args: input.args, execPath: environment && environment.execPath }
   });
   const path = createPosixPathModel({ process: processModel.process });
   const url = createLegacyURLModel(warnings);
