@@ -3251,3 +3251,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain new Boolean construction, arbitrary unclassified objects, custom computed key conversion and two files requiring propertyHelper. See the [survey](agent-tasks/P142-boolean-value/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P142-boolean-value/test262-inventory.json).
 No stable gap closes.
+
+## P143 reconciliation — Bounded String match dispatch
+
+LIB-001 and SYM-004 retain unsupported RegExp layouts and flags, public symbol hooks, legacy ASCII case folding and the shared matcher budgets. Constructor prototypes with unavailable function write permissions now stop. See the [survey](agent-tasks/P143-string-match/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P143-string-match/test262-inventory.json).
+No stable gap closes.

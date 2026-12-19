@@ -1,0 +1,63 @@
+{
+  "worker": "Codex lookahead_review",
+  "task": "P143",
+  "base": "49c5da079d5a5a0aab4ff5fcfc6afda550a76b2e",
+  "spec": "2f1a943fa1b09fd790ec297bb75fce69aa9e1bad",
+  "implementation": "d8b898d667492ba195ceed02d25b3bbe954fab98",
+  "space": "cc6136a060d2dacd4475f4f3dfae9ecd2bf1e104",
+  "head": "50a07a064a763df0c942c97840fd8434b6ef2c68",
+  "verified": "50a07a064a763df0c942c97840fd8434b6ef2c68",
+  "before": {
+    "src/regexp/RegExp.ts": "5764dab5b6b9081bce4dea12dcfef060e046fda0b3f9e58c4d0e25a1774d95a8",
+    "src/regexp/match.ts": null,
+    "src/regexp/matcher.ts": "3cd9892a197515c18403aae28311de37e8a9fab3ecfcb450ffe7a867eb193189",
+    "src/string/String.ts": "3c434079dd73407d0518ba6c1f66e761dd8db945db6977dbc1634973164dd4e3",
+    "src/string/match.ts": null,
+    "test/regexp-constructor-review.spec.ts": "dd270994c7c7d503ac4f58275e17a4f1cba60d612d9b243ccee56de3debab96d",
+    "test/string-match.spec.ts": null,
+    "test/test262.spec.ts": "0279a236ce906634e125e37763103af8e0e223028fc99b5173a3b6b2f66957dd"
+  },
+  "after": {
+    "src/regexp/RegExp.ts": "7818d7d6bf8cdfe6a3b35d8175a00265f163592e28b37c05c65c02245b350446",
+    "src/regexp/match.ts": "224c1ec049e5f37cfb7b78e54dddcb55abf1e52ca95582dc8b9793c247123b2b",
+    "src/regexp/matcher.ts": "7eed8d5dbf6b5e04c49f4ae80be89ee6864228fdea2ff50c444630d3e3db31e6",
+    "src/string/String.ts": "77f117ba85f0abc41b8c5f1e8dd267e06bdc42ef5fffe1fe6eff0af3eef6894b",
+    "src/string/match.ts": "80e78b8d5e0f7b2509866c185ce6b9d3709ecb3789185f5e340eb07f80541e5e",
+    "test/regexp-constructor-review.spec.ts": "ffab8076ca45df48803ed0493ecd9ec74eb52e6996b0fd4728550902fa4a5e6e",
+    "test/string-match.spec.ts": "be1c75fd11288f27384e61e14ce39bb0e2d3d40e62e65819c80372da79584bd2",
+    "test/test262.spec.ts": "1f6e9ead0a5dc90c6ab80e2f136384114b8ced8563ffd0c2353ae1ee91ee992b"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec-first 15 failures against baseline, including direct intrinsic Symbol.match sentinel migration. Escaped space and primitive receiver checks independently red before correction. Initial scratch test reordered Heap after public src entry to avoid circular module initialization.",
+    "674 tests across 14 focused suites, 826 selected active RegExp and String match/replace/split variants, tsc --noEmit passed.",
+    "Frozen String.prototype.match survey 42 files, 80 VM variants, 0 baseline, 16 initial green, 27 green after legacy escaped spaces (54 activated), 84/84 pinned native variants. Supplementary RegExp/prototype/Symbol.match directory 50 files, 94 VM variants, none green or active, 94/100 native variants passed.",
+    "Actual CLI supplemental unchanged Express import, 689-file P141 fixture, max 100000 steps, zero event horizon, explicit empty startup environment. Reaches BigInt in object-inspect."
+  ],
+  "limitations": [
+    "No host regex execution. Existing validator and ordered matcher bounds, flags giy only including ASCII-only ignoreCase. Unsupported custom flags/exec/layout, primitive wrappers, unsupported Symbol API, open inputs/patterns. Sixteen active call depth per match operation. No resumption claim.",
+    "String.match remaining 15 files include wrappers, unsupported Symbol API, propertyHelper and metadata/enumeration. Supplementary RegExp prototype symbol tests inactive; native locked g-get-exec-err, get-global-err, get-unicode-error fail both modes on pinned Node. No full suite, docs, Express fixture edits or push."
+  ],
+  "artifacts": {
+    "red.log": "98a89af01469e034fb30611ea816df73d20f6948ed1332b4a524cab22ebf4787",
+    "space-red.log": "74ca15fba9e0c08d195a65cef4d473df6ee5d0b46fc29c67fe1dbd7f070e612d",
+    "hooks-red2.log": "8afb25c26efabf50a84f70452d223dd3bbad2e25d191c7f09d3a1eec3b47f343",
+    "focused.log": "bd2e6581edd194f0ad9048f734a4f20560693584d7507779c3031f48db796ccb",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "active.log": "1f1a8ad6388057420a43b53114578de86646f62bbe81c3b0238e3e6edb3f2e4b",
+    "express.json": "8ebb64ac8846c12c9ad3e5f4561bd0af67c9dc752048ae159f5c8f49f791c139",
+    "archive.json": "5b7dacc72336043170592b464ebb42881c3f0b51d7b45a0cc4c3fbd309ff0023",
+    "red-candidates.json": "bd3dbddd52a86c5464e3b60558dde8e2fd4aa53a315f16fe5291fe51b8dc18c7",
+    "candidates.json": "83ceeec583f1c7e3a3f7e9a05e75b441456778f70569845768bc890c6a200436",
+    "native.json": "e9b831f30238a5803501ae466edbaa33f4ee754a443cfd59d238407f5b0fd784",
+    "summary.json": "49d8f614ff3a31019b86567365ff165fb2898db8b59062d9a1a947739ef5c816",
+    "native-summary.json": "fc1371725352ac48d8be60f663a795257e78afc76345064d5deb2d1f67842e27",
+    "symbol/archive.json": "f6304959a07ef54bfcabf845115072931af4e8f79f89a3c1cf1001300080ec63",
+    "symbol/red-candidates.json": "fd3022807a0fc499bfb58bf72d2af80f83043a2fa3b05088db3aa1253b6864d2",
+    "symbol/candidates.json": "fd3022807a0fc499bfb58bf72d2af80f83043a2fa3b05088db3aa1253b6864d2",
+    "symbol/native.json": "ac72ad5c9cb5b146d82f30b42cc7208f703fba4d383a2b5081ddfe41d3cd6701",
+    "symbol/summary.json": "4357492ab3ee678e33dffcedbcf8c6d0fe63ccaa07151ca8f2bf9e25ae8d86c9",
+    "symbol/native-summary.json": "a56df92cdcc68b8b4e40928086977c4fdaeb24d057395ec65dd0b179bc8c0ae2"
+  }
+}

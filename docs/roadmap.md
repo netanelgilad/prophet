@@ -1168,3 +1168,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P141](agent-tasks/P141-stream-import/task.md) Unbox Boolean receivers during intrinsic inspection.
 
 [P142](agent-tasks/P142-boolean-value/task.md) Evaluate the match operation borrowed from the String prototype.
+
+[P143](agent-tasks/P143-string-match/task.md) Observe Node buffer string exports without exposing a partial list as full symbol-aware enumeration.

@@ -1,8 +1,8 @@
-# Next work after P142
+# Next work after P143
 
 ## Current checkpoint
 
-Evaluate the match operation borrowed from the String prototype.
+Observe Node buffer string exports without exposing a partial list as full symbol-aware enumeration.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -442,3 +442,7 @@ The CLI shares stream with node:stream and preserves its Stream self-reference. 
 ## Boolean prototype value extraction
 
 Boolean.prototype.valueOf preserves the underlying primitive, including unresolved decisions on supported sloppy wrappers. The intrinsic prototype has value false. Invalid modeled receivers throw TypeError. Unknown host brands stop their own branch.
+
+## Bounded String match dispatch
+
+String.prototype.match uses the ordered VM matcher. The supported global subset uses g, i and y with bounded UTF-16 advancement. A guarded cursor mutation stops before the write after observable input conversion. Captures, failure and cursor reset remain distinct outcomes.

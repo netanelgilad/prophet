@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P143 Bounded String match dispatch
+
+[Task](P143-string-match/task.md), [review](P143-string-match/review.md)
+and [validation](P143-string-match/evidence.json). Codex lookahead_review implemented match and escaped spaces. Root corrected two partial descriptor bypasses found by uppercase_review.
+Codex uppercase_review independently reviewed the change.
+
 ## P142 Boolean prototype value extraction
 
 [Task](P142-boolean-value/task.md), [review](P142-boolean-value/review.md)

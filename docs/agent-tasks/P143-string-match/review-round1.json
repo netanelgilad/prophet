@@ -1,0 +1,66 @@
+{
+  "task": "P143",
+  "status": "changes requested",
+  "reviewer": "Codex uppercase_review",
+  "verified": "50a07a064a763df0c942c97840fd8434b6ef2c68",
+  "base": "49c5da079d5a5a0aab4ff5fcfc6afda550a76b2e",
+  "before": {
+    "src/regexp/RegExp.ts": "7818d7d6bf8cdfe6a3b35d8175a00265f163592e28b37c05c65c02245b350446",
+    "src/regexp/match.ts": "224c1ec049e5f37cfb7b78e54dddcb55abf1e52ca95582dc8b9793c247123b2b",
+    "src/regexp/matcher.ts": "7eed8d5dbf6b5e04c49f4ae80be89ee6864228fdea2ff50c444630d3e3db31e6",
+    "src/string/String.ts": "77f117ba85f0abc41b8c5f1e8dd267e06bdc42ef5fffe1fe6eff0af3eef6894b",
+    "src/string/match.ts": "80e78b8d5e0f7b2509866c185ce6b9d3709ecb3789185f5e340eb07f80541e5e",
+    "test/regexp-constructor-review.spec.ts": "ffab8076ca45df48803ed0493ecd9ec74eb52e6996b0fd4728550902fa4a5e6e",
+    "test/string-match.spec.ts": "be1c75fd11288f27384e61e14ce39bb0e2d3d40e62e65819c80372da79584bd2",
+    "test/test262.spec.ts": "1f6e9ead0a5dc90c6ab80e2f136384114b8ced8563ffd0c2353ae1ee91ee992b"
+  },
+  "after": {
+    "src/regexp/RegExp.ts": "7818d7d6bf8cdfe6a3b35d8175a00265f163592e28b37c05c65c02245b350446",
+    "src/regexp/match.ts": "224c1ec049e5f37cfb7b78e54dddcb55abf1e52ca95582dc8b9793c247123b2b",
+    "src/regexp/matcher.ts": "7eed8d5dbf6b5e04c49f4ae80be89ee6864228fdea2ff50c444630d3e3db31e6",
+    "src/string/String.ts": "77f117ba85f0abc41b8c5f1e8dd267e06bdc42ef5fffe1fe6eff0af3eef6894b",
+    "src/string/match.ts": "80e78b8d5e0f7b2509866c185ce6b9d3709ecb3789185f5e340eb07f80541e5e",
+    "test/regexp-constructor-review.spec.ts": "ffab8076ca45df48803ed0493ecd9ec74eb52e6996b0fd4728550902fa4a5e6e",
+    "test/string-match.spec.ts": "be1c75fd11288f27384e61e14ce39bb0e2d3d40e62e65819c80372da79584bd2",
+    "test/test262.spec.ts": "1f6e9ead0a5dc90c6ab80e2f136384114b8ced8563ffd0c2353ae1ee91ee992b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent--summary.json": "fc1371725352ac48d8be60f663a795257e78afc76345064d5deb2d1f67842e27",
+    "independent-.json": "e9b831f30238a5803501ae466edbaa33f4ee754a443cfd59d238407f5b0fd784",
+    "independent-active.log": "9cdc8e7508b64f3da8b5613c2e34a9175f6d0186563446603069d0020eb124f4",
+    "independent-after.txt": "298cba602ff80cf2a32bb60ff591068a504b4af3f6cdcfaa259275f4990f075a",
+    "independent-before.txt": "298cba602ff80cf2a32bb60ff591068a504b4af3f6cdcfaa259275f4990f075a",
+    "independent-checks.json": "7db6ed3d8185a9d68714605d98188d82bdfa055153ec0f1e40a0619c54228d21",
+    "independent-extra.log": "2b997842456168a2e67c4d3d78456883a3355dbed4cc049e6b6b654e143527ac",
+    "independent-extra.ts": "ab8843df9ba3b351256c854a6923a10bbb0d12cbfbeda12c88e970c7fe060f1f",
+    "independent-files": "a89df0e3ab2d7af9f36574ee77d088ef54c122da63d2b8730ec1ad1809198a41",
+    "independent-focused.log": "95842de13d182be70c7d6412c1a65e1c107e666a005545ef73f57a5efaca1f0c",
+    "independent-native.cjs": "1abf793fad14162823045f23a45bb0e6aea1cbafcd34aa888cb1cec817859b5e",
+    "independent-pending.txt": "17220676dc3dc87b86a2c1ea176d911915bed87d833bcdb237c9b887c902f91e",
+    "independent-string-candidates.json": "83ceeec583f1c7e3a3f7e9a05e75b441456778f70569845768bc890c6a200436",
+    "independent-string-native.json": "e9b831f30238a5803501ae466edbaa33f4ee754a443cfd59d238407f5b0fd784",
+    "independent-string-native.log": "8e7bc51c615af0f917222f293e31b6484107bec2800a3ac5b63db588784d8622",
+    "independent-string-survey.log": "c15ef715c7b1f886ea56b2f5022ac299c4ed4731f285313773a3790b5908eaf1",
+    "independent-survey.jsonl": "f29a22ff2a4123eafeed62dd51f205eb4eefa770f11d6b0c63072ab17761c3cc",
+    "independent-symbol-candidates.json": "fd3022807a0fc499bfb58bf72d2af80f83043a2fa3b05088db3aa1253b6864d2",
+    "independent-symbol-native.json": "cc59a6db4cd33be9c7f126a5ac085cb9d5702b6cd65f79aca15d9efaef6a060e",
+    "independent-symbol-native.log": "dd778779b2ccf7f24670545586c61b7450eafd24ed1cd170e7b83c79524ad7ad",
+    "independent-symbol-survey.log": "4d4d3884e5c445b5b5d2bb364c9f7c4841890cf5daa719579910be0a5106fc44",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Frozen eight files against git objects before/after, git diff --check, tsc --noEmit and 435 focused tests in 11 suites green. 54 active String match Test262 variants green.",
+    "15 independent controls, ten green and five failed. Checked global and sticky resets, empty matches, mutation of String.prototype.match, preserved conversion order, and budget checkpoints for long input, bounded repetitions and the shared scan work limit after prior success with lastIndex 1.",
+    "Locked Test262 zip and installed inputs checked bytewise. Reproduced all 42 String match and 50 RegExp Symbol.match candidate outcomes on the frozen tree. 27/42 and 0/50 passing respectively. Native pinned 84/84 and 94/100 reproduced with identical files and errors."
+  ],
+  "findings": [
+    "function F(){} F.prototype=String.prototype.match; const x=new F(); x.length=42; x.length===42 incorrectly true, also for name. Pinned Node returns false on these inherited read-only fields.",
+    "With createRegExpLiteral('a',flags) carrying unmodeledPropertyWrites:['lastIndex'], String match skips explicit write guards for g, gy and y. Need a typed guard before writing."
+  ],
+  "limitations": [
+    "Native locked Symbol.match disagreements in both variants of g-get-exec-err.js, get-global-err.js and get-unicode-error.js. No activated file relies on them.",
+    "Ordered matching uses bounded syntax, shared work and capture limits, ASCII-only ignoreCase, giy flag subset and known input. General custom exec, wrappers, Unicode flags, unknown texts and unsupported symbol protocols remain outside supported scope."
+  ]
+}

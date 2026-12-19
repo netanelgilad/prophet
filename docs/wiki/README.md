@@ -220,3 +220,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P141 Stream and compression imports](../agent-tasks/P141-stream-import/task.md) — Identity can be cyclic even when a call remains unresolved.
 
 - [P142 Boolean prototype value extraction](../agent-tasks/P142-boolean-value/task.md) — A boxed Boolean owns a private primitive value. Its truthiness alone cannot identify that value.
+
+- [P143 Bounded String match dispatch](../agent-tasks/P143-string-match/task.md) — A global search needs one budget across repeated matches, including zero-length progress.
