@@ -1,3 +1,4 @@
+import { isOpaqueReference } from "./execution-context/opaque-reference";
 import { startSourceCall } from "./execution-context/source-sites";
 import { hasOrdinaryName } from "./Object/ordinary-names";
 /// <reference types="node" />
@@ -430,6 +431,9 @@ export function invoke(callee: Any, args: Any[], context: TExecutionContext, rec
     branch => invoke(choice.consequent, args, branch, receiver, directEval, call),
     branch => invoke(choice.alternate, args, branch, receiver, directEval, call));
   const binding = unsafeCast<FunctionBinding>(callee);
+  if (!binding.function && isOpaqueReference(callee)) {
+    return [ThrownValue(createError("TypeError", ESString())), context];
+  }
   assert(binding.function, "Value is not callable");
   if (context.value.interceptCall) {
     const intercepted = context.value.interceptCall(callee, args, context, receiver);

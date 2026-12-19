@@ -399,3 +399,30 @@ test("the CLI graph retains the stream self-reference", () => {
   const { completion } = decodeGraph(JSON.parse(child.stdout));
   expect(completion.properties.Stream).toBe(completion);
 }, 40000);
+
+for(const [moduleName,key] of [["stream","length"],["stream","name"],["zlib","constants"],["zlib","Z_NO_FLUSH"]])
+  test("unknown inherited write permissions on "+moduleName+"."+key+" retain siblings",()=>{
+    const result=run({"entry.cjs":`
+      function F(){}
+      F.prototype=require("${moduleName}");
+      if(Math.random()<0.5){
+        const x=new F(); x.${key}=33;
+        module.exports=x.${key}===33;
+      }else module.exports=true;
+    `});
+    if(!isForkedCompletion(result.completion))throw Error("Expected a guarded prototype");
+    expect(result.completion.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(result.completion.alternate[0]).toMatchObject({value:true});
+  });
+
+test("calling an opaque noncallable module throws after the argument effect",()=>{
+  const result=run({"entry.cjs":`
+    let n=0;
+    try { require("zlib")(++n); } catch(e){ if(e instanceof TypeError)n++; }
+    console.log(n===2?"ok":"bad");
+    module.exports=n===2;
+  `});
+  if(!result.completion)throw Error(result.diagnostic);
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
+});

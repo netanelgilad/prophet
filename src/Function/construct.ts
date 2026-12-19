@@ -1,3 +1,4 @@
+import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { isCollectionIntrinsic } from "../collection/intrinsics";
 import { captureExecutionBoundary, UnsupportedAnalysisError, unsupportedPropertyError, withAnalysisFailureContext } from "../execution-context/analysis-failure";
 import { Any, FunctionBinding, Type, ThrownValue, isThrownValue, isArray } from "../types";
@@ -55,6 +56,9 @@ export function createNewObjectFromConstructor(
     withValue(selected, afterRead, (prototype, branch) => {
       // Installing a partial collection intrinsic here could bypass its
       // descriptor guards through inherited assignment (e.g. getter-only size).
+      if (isOpaqueReference(prototype)) {
+        throw new UnsupportedAnalysisError("Construction with an opaque reference as prototype");
+      }
       if (isCollectionIntrinsic(prototype)) {
         throw new UnsupportedAnalysisError("Construction with a collection intrinsic as prototype");
       }

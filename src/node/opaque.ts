@@ -1,3 +1,4 @@
+import { opaqueReference } from "../execution-context/opaque-reference";
 import { createHostFunction } from "../effects";
 import { captureExecutionBoundary, UnsupportedAnalysisError, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -10,10 +11,10 @@ import { ESObject, TESObject } from "../Object";
  * Do not apply this to callable builtin exports or auto-register a catalog.
  */
 export function createOpaqueBuiltinModule(name: string): TESObject {
-  return markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
+  return opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
     unknownProperties: `Unimplemented Node ${name} API`,
     unmodeledOwnPropertyInspection: `Unimplemented Node ${name} descriptors`
-  }));
+  })));
 }
 
 /** A runtime-known ordinary callable export, not a modeled implementation.
@@ -22,7 +23,7 @@ export function createOpaqueBuiltinModule(name: string): TESObject {
  * invents a return, guest exception, or resource transition. Metadata and
  * construction are separate unknowns, not evidence of nonconstructibility. */
 export function createOpaqueHostFunction(operation: string) {
-  return markUnsupportedBoundaryObject(Object.assign(createHostFunction(operation, (_call, context) =>
+  return opaqueReference(markUnsupportedBoundaryObject(Object.assign(createHostFunction(operation, (_call, context) =>
     captureExecutionBoundary(context, () => {
       throw new UnsupportedAnalysisError(`Unimplemented host operation '${operation}'`);
     })), {
@@ -32,7 +33,7 @@ export function createOpaqueHostFunction(operation: string) {
     modeledInheritedProperties: ["call"],
     unmodeledPropertyWrites: ["call"],
     unmodeledOwnPropertyInspection: `Unimplemented host function descriptors '${operation}'`
-  }));
+  })));
 }
 
 /** The stream module exports its own Stream constructor. Keep this cycle
