@@ -7,6 +7,12 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
 
+## P115 Function prototype mutation and Router registration
+
+[Task](P115-constructor-links/task.md), [review](P115-constructor-links/review.md)
+and [validation](P115-constructor-links/evidence.json). Root implemented guarded constructor links, updated the two ordinary-object prototype readers and tested Express registration.
+Codex exec_review independently reviewed the change.
+
 ## P114 Persistent prototype links for interpreted functions
 
 [Task](P114-function-links/task.md), [review](P114-function-links/review.md)

@@ -587,3 +587,5 @@ records nine variants that differ from pinned Node.
 [P109 survey](../../docs/agent-tasks/P109-object-create/candidates.json) — 11 of 315 complete files pass. The active corpus grows by 11 files and 22 variants.
 
 [P112 survey](../../docs/agent-tasks/P112-set-prototype/candidates.json) — 2 of 11 complete files pass. The active corpus grows by 2 files and 4 variants.
+
+[P115 survey](../../docs/agent-tasks/P115-constructor-links/candidates.json) — 2 of 11 complete files pass. The active corpus grows by 0 files and 0 variants.

@@ -134,3 +134,7 @@ The setprototypeof 1.2.0 entry selects Object.setPrototypeOf. Current support in
 ## Unchanged Express Router import
 
 The Express Router module loads through its actual dependencies. The Node comparison checks that the export is callable, exposes handle, get and all and selects Object.setPrototypeOf. Router creation currently stops at the first prototype reassignment. The existing Route.dispatch HTTP example bypasses this factory.
+
+## Function prototype mutation and Router registration
+
+Router({strict:true}) constructs a fresh function that inherits the Router methods. A new layer stores the handler and leaves another router’s stack empty. The registered route recognizes HEAD as a GET fallback and excludes POST. A direct HEAD request to the router currently stops in restore at a numeric Array construction.

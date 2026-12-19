@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "936ba7f12c042693763443dd99bfcb6a71636c71",
+  "base": "c3deb748cc7b450732c3d60d81bf084e4ff9c9c9",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "ccddcddaf3378e6b765cf369d94fb1a567a4e4756e65ba116b52f72e1a976138",
+    "test/debug-import.spec.ts": "05bd26b3f952e18ad86e557475aef6733964cfab1633a3fed7a97d0b8c8b08a8",
+    "test/function-prototype-mutation.spec.ts": "6738421ffc51d52f8146c2979c387caa916f0ebc90f9660e0c49be1532334e90"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "ccddcddaf3378e6b765cf369d94fb1a567a4e4756e65ba116b52f72e1a976138",
+    "test/debug-import.spec.ts": "05bd26b3f952e18ad86e557475aef6733964cfab1633a3fed7a97d0b8c8b08a8",
+    "test/function-prototype-mutation.spec.ts": "6738421ffc51d52f8146c2979c387caa916f0ebc90f9660e0c49be1532334e90"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "9c4aff99ee234b9c45f8cb8813b1e708f236e0f060c5d932f8548ff8f45aeb35",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "a3ed746d2f6ab8468727d2f76fff394a2d33d25979ec0934b1e62ef1a0710b5e",
+    "review-edges.log": "017284538c3acfc0acca0dace33d7321ccba98ff617d3ea001b55df2c1d7b7ab",
+    "review-assignments.log": "7d025d2c56f4c11a04770e95fd3e12e401287428381d71225a6c338b090634c6",
+    "review-survey.log": "53111b1c3a3308d96f29640c7dd559b7b95ebda2eea57a65d4935edf69c5bbd8",
+    "review-candidates.json": "c24c51154b799541c06e10df0ac16a402e89a05dc71cd0fcdca5125d9dc7748e"
+  },
+  "checks": [
+    "PASS frozen archive. 15 focused suites, 356 tests including unchanged P112, Router factory and registration, dispatch stopping accurately at Array constructor. Typecheck and diff check clean.",
+    "18 isolated probes green under explicit assignments: 96 native-compared mutation attempts across eight deterministic sequences, seven unsupported parent cases preserving the ordinary sibling, P112 unchanged ordinary object links and rejection, 128 vs 129 proposed chain depth, two independent flags controlling cycle formation.",
+    "Replayed all 11 locked Object.setPrototypeOf files. Candidate survey matches P112 and author P115 evidence. No new full passes beyond the two active files."
+  ],
+  "limitations": [
+    "The VM preserved both paths in the two-flag cycle probe. The combined x===y postcondition did not simplify to true without input facts; resolveBoolean established the expected success and cycle bits for all four complete fact assignments. Initial over-strong reduction assertion recorded in review-edges.log.",
+    "This mutation path covers ordinary interpreted constructible functions and Function.prototype reset. Unsupported arrows, null links, plain-object changes, host and exotic targets remain explicit. No dispatch success inferred from the factory marker. Focused review only."
+  ]
+}

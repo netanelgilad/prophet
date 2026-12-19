@@ -1,8 +1,8 @@
-# Next work after P114
+# Next work after P115
 
 ## Current checkpoint
 
-Wire persistent links into Object.setPrototypeOf for admitted interpreted functions and test a Router factory call.
+Router creation and registration through route(path).get(handler) work. Exercise the shorter registration path through apply and array allocation inside dispatch.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

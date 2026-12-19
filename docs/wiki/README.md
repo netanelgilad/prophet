@@ -164,3 +164,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P113 Unchanged Express Router import](../agent-tasks/P113-router-import/task.md) — Verify feature detection and module identity while keeping initialization and subsequent calls separate.
 
 - [P114 Persistent prototype links for interpreted functions](../agent-tasks/P114-function-links/task.md) — A resumed snapshot needs the prototype link at the time of the event. Reading a later shared pointer would change the meaning of the event.
+
+- [P115 Function prototype mutation and Router registration](../agent-tasks/P115-constructor-links/task.md) — Making a callable inherit methods from another function should leave new and the constructor prototype property independent.

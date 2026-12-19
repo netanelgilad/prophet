@@ -1100,3 +1100,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P113](agent-tasks/P113-router-import/task.md) Router imports with the expected helper and methods. Next preserve function prototype links across assignments and symbolic joins, then compare Router creation and registration.
 
 [P114](agent-tasks/P114-function-links/task.md) Wire persistent links into Object.setPrototypeOf for admitted interpreted functions and test a Router factory call.
+
+[P115](agent-tasks/P115-constructor-links/task.md) Router creation and registration through route(path).get(handler) work. Exercise the shorter registration path through apply and array allocation inside dispatch.

@@ -1,0 +1,17 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/Object/setPrototypeOf/bigint.js": "3118f2cac75dd63a72e243db649afa3a154aafd09170c38ca61d2c9054e8e38a",
+    "built-ins/Object/setPrototypeOf/length.js": "a48e64d63fa54d8b52b33770247ade4b89221cccabaef962475af8f953ec4e7d",
+    "built-ins/Object/setPrototypeOf/name.js": "d6c61e6de7afff407a60790d37a485664ae27695db7506ccc54e1490b0fd5aa0",
+    "built-ins/Object/setPrototypeOf/o-not-obj-coercible.js": "ee211eac6f8878956c51b55c06be224b81a9057a11f5b55e5b713f98b3d5fdc5",
+    "built-ins/Object/setPrototypeOf/o-not-obj.js": "9287af70a381ae85a78d3832b780c3c1ffd1fe88fab4d08c59c59adb4405138f",
+    "built-ins/Object/setPrototypeOf/property-descriptor.js": "edd59e8c47ac3409d1d51225ae29d2d79d7ba75e6cd63099cea099d154bc4aab",
+    "built-ins/Object/setPrototypeOf/proto-not-obj.js": "ab134165a6b00403e7796b85078637ca4244f5915388b98d150805ca395598ba",
+    "built-ins/Object/setPrototypeOf/set-error.js": "a3036635bade2a06df9fd7bbfa81579fa9232735b3f9e74fbe37f5a42dfc0760",
+    "built-ins/Object/setPrototypeOf/set-failure-cycle.js": "3f0a04373ef2cd4684f03a65aadd3f92926cfe4f7b405e997db50039f608dbe9",
+    "built-ins/Object/setPrototypeOf/set-failure-non-extensible.js": "aaf8f18e02750e91acd40d24aab0a6ec073e14321ab888bc12fca5b243f69e33",
+    "built-ins/Object/setPrototypeOf/success.js": "472660c3c20bde3fa1191369f72d42198b480b7ecef411ecbfeaf990f388a0f4"
+  }
+}
