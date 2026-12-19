@@ -1,0 +1,362 @@
+[
+  {
+    "file": "language/arguments-object/10.5-1-s.js",
+    "sha256": "9e2b9ad58f33a7362799c8956c2e32deddd760e879ecddab378433465650ca6f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-1gs.js",
+    "sha256": "3539ae1e029542826b88a5d6f6d79d57d5492f874d58d8fab002b74f4c21cd0c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-7-b-1-s.js",
+    "sha256": "fdbb3c173ab342fc0586b89dd5fbf0f9596437e10bd31562aebef9cf1cc4fd3e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-7-b-2-s.js",
+    "sha256": "084b2decf1306d477c6a09fc2ca0441587f20613499ebafc1913a8b7ab10eed1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-7-b-2-s.js",
+    "sha256": "084b2decf1306d477c6a09fc2ca0441587f20613499ebafc1913a8b7ab10eed1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-7-b-3-s.js",
+    "sha256": "983a24faf9a6be3c3cfa9539f88c40e8144e79ea9127f6969969d17addc5bc9f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.5-7-b-3-s.js",
+    "sha256": "983a24faf9a6be3c3cfa9539f88c40e8144e79ea9127f6969969d17addc5bc9f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-10-c-ii-1-s.js",
+    "sha256": "e963a4f3f5449401bd31f2c549ea41d3f9166cb1099ae9dd4454758745f488ec",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-1gs.js",
+    "sha256": "4d36f5697006a25c5f9fea657f5a6a17a95bb9c7fb71fe654689614ececa228d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-3-s.js",
+    "sha256": "0ec283ed1b1c5539e11df9bcf54277242766d19d8f43cf4ec7cda23e73cdfe36",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-3-s.js",
+    "sha256": "0ec283ed1b1c5539e11df9bcf54277242766d19d8f43cf4ec7cda23e73cdfe36",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-3.js",
+    "sha256": "58760194f41fd5a69cd3412be91e894aabb4ccccc38664c5be527bd3aa7c4e2f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-4-s.js",
+    "sha256": "ac0b39aac6e7314b91563a47460bc0afdc02b38a5adb219b4107333522c5d72f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-4-s.js",
+    "sha256": "ac0b39aac6e7314b91563a47460bc0afdc02b38a5adb219b4107333522c5d72f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/10.6-6-4.js",
+    "sha256": "926041bf157ff19ab0c8c7b6466dae6018d2eb166499180e33802de4972a4483",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A1.js",
+    "sha256": "69df149ffee1129cc47ff750c7d49335cbd0bc1660be3645d590676d8074d273",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A1.js",
+    "sha256": "69df149ffee1129cc47ff750c7d49335cbd0bc1660be3645d590676d8074d273",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A2.js",
+    "sha256": "078d8b774053708a3835392e08991900d803bdc75a63e75c4d9cea40335ce71b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A2.js",
+    "sha256": "078d8b774053708a3835392e08991900d803bdc75a63e75c4d9cea40335ce71b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A5_T1.js",
+    "sha256": "77fba227c827e7487bcbaa48a6de7b7de5ff02fd1e88be35e5dbd16a10cbaabb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A5_T1.js",
+    "sha256": "77fba227c827e7487bcbaa48a6de7b7de5ff02fd1e88be35e5dbd16a10cbaabb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A5_T4.js",
+    "sha256": "847e5a456338943e5d8c5b86ba5d0fa1c3ca8bbeed8d78e0966b5a4a966be815",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A5_T4.js",
+    "sha256": "847e5a456338943e5d8c5b86ba5d0fa1c3ca8bbeed8d78e0966b5a4a966be815",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A6.js",
+    "sha256": "3f219a3c531834c5a06e0f6b76d306cee5d375e51e932ddf615aec905f913168",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A6.js",
+    "sha256": "3f219a3c531834c5a06e0f6b76d306cee5d375e51e932ddf615aec905f913168",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A7.js",
+    "sha256": "cef4fb5b4ec99a6ff51a404485887aaf19dfaca295c2b080cf904f55fc5c6a9e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/S10.6_A7.js",
+    "sha256": "cef4fb5b4ec99a6ff51a404485887aaf19dfaca295c2b080cf904f55fc5c6a9e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-multiple.js",
+    "sha256": "ed76e8db9c5d11a4bfb13dc31ceed4e9cafad171c61ab2ab3d34fd8d3193150c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-multiple.js",
+    "sha256": "ed76e8db9c5d11a4bfb13dc31ceed4e9cafad171c61ab2ab3d34fd8d3193150c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-null.js",
+    "sha256": "80aecea8edd0d7bac1ddcfcd6cb97dc9a513b25a9283bb9cedd21fd77dd64d50",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-null.js",
+    "sha256": "80aecea8edd0d7bac1ddcfcd6cb97dc9a513b25a9283bb9cedd21fd77dd64d50",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-single-args.js",
+    "sha256": "a195c1ede69735663d7100cb4788130b3537c87708d422e7a936127aa7b88f09",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-single-args.js",
+    "sha256": "a195c1ede69735663d7100cb4788130b3537c87708d422e7a936127aa7b88f09",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-spread-operator.js",
+    "sha256": "6dbe3ebfd27c7860c68618c5e5d55e22f064188480f7843d5b009de097318d36",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-spread-operator.js",
+    "sha256": "6dbe3ebfd27c7860c68618c5e5d55e22f064188480f7843d5b009de097318d36",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-undefined.js",
+    "sha256": "f355a301a3818d20f941c957554951a123a0dec11d385f4f103405977162c884",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-decl-args-trailing-comma-undefined.js",
+    "sha256": "f355a301a3818d20f941c957554951a123a0dec11d385f4f103405977162c884",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-multiple.js",
+    "sha256": "3ddcd9cedb1ba16c3eeacf093b33c5c5f248325e55e64b82c1ee1ae7febbafcf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-multiple.js",
+    "sha256": "3ddcd9cedb1ba16c3eeacf093b33c5c5f248325e55e64b82c1ee1ae7febbafcf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-null.js",
+    "sha256": "7167c229238c2ed595b510b0f6586555c84c4a79f663bf436157a084a2e3452a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-null.js",
+    "sha256": "7167c229238c2ed595b510b0f6586555c84c4a79f663bf436157a084a2e3452a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-single-args.js",
+    "sha256": "aa002f7c66312b3a847f627d82b05a92a717a134d071d961940a87b588f4a13e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-single-args.js",
+    "sha256": "aa002f7c66312b3a847f627d82b05a92a717a134d071d961940a87b588f4a13e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-spread-operator.js",
+    "sha256": "859ce37155c7165a9e3655fd499fecebdee5a97dc1d5b01d93a799dd96ee98fc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-spread-operator.js",
+    "sha256": "859ce37155c7165a9e3655fd499fecebdee5a97dc1d5b01d93a799dd96ee98fc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-undefined.js",
+    "sha256": "cf39515a9031db4c81db231a157516bdc97617c392e4ef28890b2ae74777a99e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/func-expr-args-trailing-comma-undefined.js",
+    "sha256": "cf39515a9031db4c81db231a157516bdc97617c392e4ef28890b2ae74777a99e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-multiple.js",
+    "sha256": "55e2309da0eb9085f142f0b67adcb463f8ff4019cc267bf6beb972ea3de86dd6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-multiple.js",
+    "sha256": "55e2309da0eb9085f142f0b67adcb463f8ff4019cc267bf6beb972ea3de86dd6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-null.js",
+    "sha256": "1a4be5ffa135aa0bcff027ef8ac4521b1254cf2295feafeb7b6f24cdd358dc32",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-null.js",
+    "sha256": "1a4be5ffa135aa0bcff027ef8ac4521b1254cf2295feafeb7b6f24cdd358dc32",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-single-args.js",
+    "sha256": "2d591014875a82b93f91d377a443947285b7f6036988bf24cdd87f49fc0fe767",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-single-args.js",
+    "sha256": "2d591014875a82b93f91d377a443947285b7f6036988bf24cdd87f49fc0fe767",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-spread-operator.js",
+    "sha256": "644bef97e8c0e942f500354b89281b5b44e9d7dc3e20c55f3418e4a3de345262",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-spread-operator.js",
+    "sha256": "644bef97e8c0e942f500354b89281b5b44e9d7dc3e20c55f3418e4a3de345262",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-undefined.js",
+    "sha256": "1cef355aac2a99ff2a1c865c6285b0361f371dd31982b98fc27b022bd649bc43",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/meth-args-trailing-comma-undefined.js",
+    "sha256": "1cef355aac2a99ff2a1c865c6285b0361f371dd31982b98fc27b022bd649bc43",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/unmapped/via-params-dflt.js",
+    "sha256": "7dab745e3ffdb6c2babdc7e2f2ae310adbe6c9636e40d6f09a82f8c4f5ae67c8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/unmapped/via-params-dflt.js",
+    "sha256": "7dab745e3ffdb6c2babdc7e2f2ae310adbe6c9636e40d6f09a82f8c4f5ae67c8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "language/arguments-object/unmapped/via-strict.js",
+    "sha256": "c2615e7f757a2de8af9725fa017d974d76de1ea9a875090121f3ca189fc5b8cd",
+    "variant": "strict",
+    "error": ""
+  }
+]

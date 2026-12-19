@@ -2967,3 +2967,9 @@ No stable gap closes.
 HTTP-001/HOST-002 retain full module descriptors, parser behavior, clients and server acceptance of individual methods. LANG-001/009 retain implicit arguments and non-array slicing at this checkpoint. No Test262 expansion is attributed to the host catalog.
 TEST-001 retains [46 historical skips](agent-tasks/P096-http-methods/test262-inventory.json).
 No stable gap closes.
+
+## P097 reconciliation — Unmapped arguments in interpreted functions
+
+LANG-004 and LANG-006 retain mapped aliases in sloppy calls with overlapping parameters, rest and destructured calls, callee access, descriptors, enumeration, deletion and iteration. See the [survey](agent-tasks/P097-arguments/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P097-arguments/test262-inventory.json).
+No stable gap closes.

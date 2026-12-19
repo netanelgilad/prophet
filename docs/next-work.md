@@ -1,8 +1,8 @@
-# Next work after P096
+# Next work after P097
 
 ## Current checkpoint
 
-Express Route loads its verb methods. Continue through arguments collection and array-like slicing during registration.
+Express Route registration reaches Array.prototype.slice.call(arguments). Support ordinary array-like receivers next.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

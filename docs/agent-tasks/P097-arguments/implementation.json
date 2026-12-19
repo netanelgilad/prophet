@@ -1,0 +1,75 @@
+{
+  "worker": "/root/uppercase_review",
+  "base": "9b8d9610848b0791cac0ab562c2573e6bba37118",
+  "head": "2d7863905d4c1e9fa580d533f0ae9ccf44af698d",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "src/Function/binding-patterns.ts": "1140ecd61fef470f3c586f69e4cd95bb03817fa47caebf8997d025ff23b329a7",
+    "src/Function/parameters.ts": "9d5faa1fe1a269b4cc0abb4d8d67a46fc0340463e6c363c6147ee92889c02f38",
+    "src/Object/prototype.ts": "affc3cdc10fd708737ac3cdde6dd8a3f0b6deb258e6ed354173c77f768afbf74",
+    "test/arguments-boundaries.spec.ts": "57ef396d31ed74390194e83121315a5ec503a20e36d84f7d97876eb86ee3c5a2",
+    "test/arrow-functions.spec.ts": "8b9e24f7e42e5bc0265ee4d0d0f99a136d916993d73cae901e7e051a9d6d82b4",
+    "test/call-spread.spec.ts": "ccb59b831c4c91603e2740819d42874c39a8b3092b39993b0d983546be483dbd",
+    "test/default-parameters.spec.ts": "1bda8f26c4c41d6668c9b3e2c8add306b4d5f867ab81e25c24ffd97e1af5b59e",
+    "test/test262.spec.ts": "d9a68c705573c89e934c22614df123a046790bae7ac95a8af0d5e2d3397fc557",
+    "test/unmapped-arguments.spec.ts": "a3251c5ac817bc0e0a0b9eeac49e8ced78406026bbaf7841ca147035a7349f7b"
+  },
+  "evidence": {
+    "candidates.json": "2e5191903dddf5ba158d2fbde6c878fc8435ce9b79ec684c045dd991b4d17e03",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive.json": "282cab679edff352fea81af477cbe8a7984c197bb6a3fed9909480fff34650be",
+    "target.sh": "067dc11724de387fbd0738c976e8eb97d7abe84dcafe4feec454dcb0c151af4f",
+    "red.log": "b67e80c117d43191630271ed46edd353bedb825249fdf1b017c7ace5f22df461",
+    "survey.txt": "cd4e2e3f49b6798af73c176e15fe11372458f67f4324a4583eb0fc0ebd80e800",
+    "active.json": "1c5b735515d41913ef277f135c44845243a0e6d48275421fc533ec3c0a909f28",
+    "green.log": "2e703dcef0ad92ab262d9953bb4e9fb84d5b3c27ddf9caf0380f2dab6ab040bc",
+    "iterator-red.log": "72373f9e337a9b20f958c8782d564a274bf108ce37de272380721ab7e177030b",
+    "red-candidates.json": "352f3be7da4b0b56e57175a85c2beb43143c8535a717ce3eb39cf63cf13140b8",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.json": "1c5b735515d41913ef277f135c44845243a0e6d48275421fc533ec3c0a909f28",
+    "target.log": "c9719dd6a094c5a6a6723b235f1365b0f3b79bcad8a8e55f8e5c22bfa24afe97",
+    "final-candidates.json": "2e5191903dddf5ba158d2fbde6c878fc8435ce9b79ec684c045dd991b4d17e03",
+    "final.log": "634a9e5863863f03410e2bdbcd2384cb525e5e42700b0c2c67c1d01aa7f86a84",
+    "native.cjs": "885e12b9f2ca839e73df8328f59f75a87b208f121ef847502db31b667854f53c",
+    "red-survey.log": "bf6d552b097d1e1acaa044effa436d71e2cea6fd15e678e88c83f4513d9b863e",
+    "frozen.txt": "432e539db7d640a6a417b0d9551370a01ef01e3ed3fc128813abca3be438f8b9"
+  },
+  "survey": {
+    "red-candidates.json": {
+      "files": 262,
+      "records": 399,
+      "completePassingFiles": 4,
+      "passingFileVariants": 4
+    },
+    "candidates.json": {
+      "files": 262,
+      "records": 399,
+      "completePassingFiles": 34,
+      "passingFileVariants": 60
+    },
+    "native.json": {
+      "files": 34,
+      "records": 60,
+      "completePassingFiles": 34,
+      "passingFileVariants": 60
+    }
+  },
+  "checks": [
+    "17 red local specs before implementation",
+    "survey unmodified language/arguments-object/**/*.js validated against SHA512-locked cache and per-file SHA256 in archive.json",
+    "active.json and native.json byte identical",
+    "iterator-red.log regression fixed before final.log",
+    "target.sh 11 suites 4407 pass 46 skipped, includes Test262",
+    "final.log 7 suites 167 pass including temporary survey.txt as test/p097-survey.spec.ts and corrected iterator control",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0",
+    "git diff --cached --check exit 0"
+  ],
+  "scope": "strict and default identifier functions, zero formals or zero actuals, indexed slots and independent length, lexical arrows and shadowing, object identity, CommonJS and symbolic controls",
+  "gaps": [
+    "sloppy mapped aliases",
+    "rest and destructured parameter invocation",
+    "exotic descriptors, enumeration/deletion, callee, iterator protocols",
+    "debug-import migration reserved for root"
+  ]
+}

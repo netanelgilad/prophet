@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P097 Unmapped arguments in interpreted functions
+
+[Task](P097-arguments/task.md), [review](P097-arguments/review.md)
+and [validation](P097-arguments/evidence.json). Codex uppercase_review implemented the function changes. Root adapted the Express registration probe and checked the remaining slice boundary.
+Codex exec_review independently reviewed the change.
+
 ## P096 HTTP methods and Express Route import
 
 [Task](P096-http-methods/task.md), [review](P096-http-methods/review.md)

@@ -73,3 +73,7 @@ The unchanged [sirv target](sirv-target.md) now passes its first object-binding
 blocker and reaches the next actual boundary: reading `join` from the CLI's opaque
 `path` module. No package source is rewritten, dependency omitted or application
 function recognized by name. Broader import/factory/request analysis remains open.
+
+## Unmapped arguments in interpreted functions
+
+Each supported ordinary call gets a fresh object with its actual arguments and a separate length. Strict functions, default parameters and calls without overlapping actuals and formals can proceed without mapped aliases. Arrows capture the enclosing binding. The tests check both resolved and unresolved conditional writes.

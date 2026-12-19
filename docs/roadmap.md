@@ -1064,3 +1064,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P095](agent-tasks/P095-layer-events/task.md) The CLI preserves all 13 response histories. Continue into Express Route registration and method dispatch.
 
 [P096](agent-tasks/P096-http-methods/task.md) Express Route loads its verb methods. Continue through arguments collection and array-like slicing during registration.
+
+[P097](agent-tasks/P097-arguments/task.md) Express Route registration reaches Array.prototype.slice.call(arguments). Support ordinary array-like receivers next.

@@ -1,0 +1,55 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "830897eb72d9c668aab41c53a36745ded00001c6",
+  "verified": "3fe8441756a88196e535c3f58a0e69338175c35f",
+  "before": {
+    "src/Function/binding-patterns.ts": "1140ecd61fef470f3c586f69e4cd95bb03817fa47caebf8997d025ff23b329a7",
+    "src/Function/parameters.ts": "9d5faa1fe1a269b4cc0abb4d8d67a46fc0340463e6c363c6147ee92889c02f38",
+    "src/Object/prototype.ts": "affc3cdc10fd708737ac3cdde6dd8a3f0b6deb258e6ed354173c77f768afbf74",
+    "test/arguments-boundaries.spec.ts": "57ef396d31ed74390194e83121315a5ec503a20e36d84f7d97876eb86ee3c5a2",
+    "test/arrow-functions.spec.ts": "8b9e24f7e42e5bc0265ee4d0d0f99a136d916993d73cae901e7e051a9d6d82b4",
+    "test/call-spread.spec.ts": "ccb59b831c4c91603e2740819d42874c39a8b3092b39993b0d983546be483dbd",
+    "test/debug-import.spec.ts": "038a8f75884d98cad9ca5eb0d814de48864438724156d5b09ba28a353c07ca53",
+    "test/default-parameters.spec.ts": "1bda8f26c4c41d6668c9b3e2c8add306b4d5f867ab81e25c24ffd97e1af5b59e",
+    "test/test262.spec.ts": "d9a68c705573c89e934c22614df123a046790bae7ac95a8af0d5e2d3397fc557",
+    "test/unmapped-arguments.spec.ts": "a3251c5ac817bc0e0a0b9eeac49e8ced78406026bbaf7841ca147035a7349f7b"
+  },
+  "after": {
+    "src/Function/binding-patterns.ts": "1140ecd61fef470f3c586f69e4cd95bb03817fa47caebf8997d025ff23b329a7",
+    "src/Function/parameters.ts": "9d5faa1fe1a269b4cc0abb4d8d67a46fc0340463e6c363c6147ee92889c02f38",
+    "src/Object/prototype.ts": "affc3cdc10fd708737ac3cdde6dd8a3f0b6deb258e6ed354173c77f768afbf74",
+    "test/arguments-boundaries.spec.ts": "57ef396d31ed74390194e83121315a5ec503a20e36d84f7d97876eb86ee3c5a2",
+    "test/arrow-functions.spec.ts": "8b9e24f7e42e5bc0265ee4d0d0f99a136d916993d73cae901e7e051a9d6d82b4",
+    "test/call-spread.spec.ts": "ccb59b831c4c91603e2740819d42874c39a8b3092b39993b0d983546be483dbd",
+    "test/debug-import.spec.ts": "038a8f75884d98cad9ca5eb0d814de48864438724156d5b09ba28a353c07ca53",
+    "test/default-parameters.spec.ts": "1bda8f26c4c41d6668c9b3e2c8add306b4d5f867ab81e25c24ffd97e1af5b59e",
+    "test/test262.spec.ts": "d9a68c705573c89e934c22614df123a046790bae7ac95a8af0d5e2d3397fc557",
+    "test/unmapped-arguments.spec.ts": "a3251c5ac817bc0e0a0b9eeac49e8ced78406026bbaf7841ca147035a7349f7b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check, typecheck clean",
+    "Test Suites: 13 passed, 13 total",
+    "Tests:       46 skipped, 4437 passed, 4483 total",
+    "Time:        86.613s, estimated 95s",
+    "18 independent controls. Eleven pinned Node and VM cases for defaults, eval and closure capture, shadowing, argument count and strict snapshots. Seven conditional probes for guards on callee lookup, presence and assignment, enumeration, defineProperty, spread and destructuring, each with a completed sibling.",
+    "Reproduced survey and native evidence byte-for-byte, 399 rows across 262 files and 60 native variants from 34 whole files activated. All archived hashes verified against Test262 cache and yarn.lock SHA512."
+  ],
+  "artifacts": {
+    "review-native.json": "1c5b735515d41913ef277f135c44845243a0e6d48275421fc533ec3c0a909f28",
+    "review-candidates.json": "2e5191903dddf5ba158d2fbde6c878fc8435ce9b79ec684c045dd991b4d17e03",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-target.log": "ecd5ae3c298b75501b37c49b829630b77d7c01165b069ed17c9f3cb07e9362a3",
+    "review-after": "bcd59f4d2378e1a92c02818f858534107af44a69893164d395d3dadb3d4ddd53",
+    "review-probes.txt": "0d2c6fd45d8c5e08658054e79d202459697c554fdc307e1824b3c75e3cd566fd",
+    "review-types.pass": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+    "review-before": "bcd59f4d2378e1a92c02818f858534107af44a69893164d395d3dadb3d4ddd53",
+    "review-record.py": "c26fe49cfa24eee8852ffeac3d7f991901bd176464a2d73e09a1f74001218b6b",
+    "review-extra.log": "2e9c0575a778753466c17f916e93c16ee602c625df8c8dc876029cfa24c8cc8b"
+  },
+  "review": "Accepted. Parameter aliases excluded by mapped guard, copied argument slots retain object identity and independent scalar writes. The unchanged Express Route probe moves from arguments access to generic non-array slicing.",
+  "limitations": [
+    "Sloppy mapped parameters still stop on access. Rest/destructured formals, iterator protocols, deletion, enumeration, callee and descriptor handling remain limited. No conclusion on full Express registration or dispatch."
+  ]
+}
