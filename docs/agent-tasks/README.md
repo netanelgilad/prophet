@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P173 Error data descriptors and property key conversion
+
+[Task](P173-error-data/task.md), [review](P173-error-data/review.md)
+and [validation](P173-error-data/evidence.json). Codex exec_review implemented the descriptors and corrected two property-key assumptions identified by lookahead_review.
+Codex lookahead_review independently reviewed the change.
+
 ## P172 Legacy prototype getter
 
 [Task](P172-legacy-proto/task.md), [review](P172-legacy-proto/review.md)

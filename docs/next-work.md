@@ -1,8 +1,8 @@
-# Next work after P172
+# Next work after P173
 
 ## Current checkpoint
 
-Follow the constructor prototype chain in get-intrinsic.
+Verify message and name on the unsupported charset path.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

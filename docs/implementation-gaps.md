@@ -3431,3 +3431,9 @@ No stable gap closes.
 OBJ-001 and TEST-001 retain unsupported setters, unknown receiver chains and unimplemented metadata. See the [survey](agent-tasks/P172-legacy-proto/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P172-legacy-proto/test262-inventory.json).
 No stable gap closes.
+
+## P173 reconciliation — Error data descriptors and property key conversion
+
+OBJ-001 and TEST-001 retain opaque coercion, unsupported descriptors and remaining upstream files. See the [survey](agent-tasks/P173-error-data/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P173-error-data/test262-inventory.json).
+No stable gap closes.

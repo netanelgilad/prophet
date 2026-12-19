@@ -1228,3 +1228,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P171](agent-tasks/P171-error-prototypes/task.md) Check the inherited prototype getter used by dependencies.
 
 [P172](agent-tasks/P172-legacy-proto/task.md) Follow the constructor prototype chain in get-intrinsic.
+
+[P173](agent-tasks/P173-error-data/task.md) Verify message and name on the unsupported charset path.

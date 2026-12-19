@@ -270,3 +270,7 @@ A constructed Error can acquire a modeled prototype on one branch. Alias reads f
 ## Legacy prototype getter
 
 Prototype reads now include the legacy getter descriptor used by dunder-proto. Unknown links still limit the result.
+
+## Error data descriptors and property key conversion
+
+Native Error instances can carry configurable message and name data descriptors. Unsupported key conversion stops before an apparent fallback can mutate an error.

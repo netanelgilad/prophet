@@ -1,0 +1,340 @@
+{
+  "task": "P173",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "5866a8295229e45315704a6b968d5074783ee6ca",
+  "head": "b5f30fe5f4436c76fa94e9ec1b9097d129a315f6",
+  "verified": "b5f30fe5f4436c76fa94e9ec1b9097d129a315f6",
+  "before": {
+    "src/Object/defineProperty.ts": "2117fe04600d20c713c78df77d7a2c418002a9e9b413a87e33edd85be7995eb9",
+    "src/error/Error.ts": "f73827c82e552ec2645fa9facb8c81e6abea94307bb87ae09d2d777d244401eb",
+    "src/operators/hasProperty.ts": "8f787701045057e6ef676942487510ebb50def34dfd6ab099aa3f2d35ab42a88",
+    "test/error-data-definition.spec.ts": "67461f96106a8d9cef2e03c1c7d3735ef9516b4eddb6ae75a545b0662364e299"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "2117fe04600d20c713c78df77d7a2c418002a9e9b413a87e33edd85be7995eb9",
+    "src/error/Error.ts": "f73827c82e552ec2645fa9facb8c81e6abea94307bb87ae09d2d777d244401eb",
+    "src/operators/hasProperty.ts": "8f787701045057e6ef676942487510ebb50def34dfd6ab099aa3f2d35ab42a88",
+    "test/error-data-definition.spec.ts": "67461f96106a8d9cef2e03c1c7d3735ef9516b4eddb6ae75a545b0662364e299"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Base 5866a82 is e69c881 plus cherry-picked P172, byte-identical to a5ebe76. 17 red tests on both initial and rebased checkout. Final 258 passed across 16 local suites incl 21 new cases, typecheck 0. Git diff --check passed.",
+    "Pinned direct and symbolic conditional message flags, explicit undefined vs omission, descriptor inheritance, error prototype changes, own presence and initializer effects. P170 filtered slot persists after both definitions.",
+    "Complete locked Test262 built-ins/Object/defineProperty survey red and green, 1118 files, 1492 modes plus 371 metadata blocked, same 189 green and active files both times. 378/378 active modes and 20 selected Error/NativeError modes passed. 2224/2224 native definition modes.",
+    "Independent unchanged http-errors 2.0.1 create(400,\"x\") and create(500,\"x\") probe. Native returns true. Full VM success assertions fail before definitions, Object.setPrototypeOf requires a known Error prototype chain. Stage probes confirm that exact boundary and retained stack. 13 dependency source hashes match P170 six archive verification.",
+    "Four independent red cases on direct and inherited opaque keys and unknown toString/valueOf before shared key conversion guard. Found and fixed Error import order regression exposed by isolated symbol-operators import. Corrected 782 passed over 32 suites plus typecheck and 611 active modes across key-related Test262 directories. Full 1118-file survey repeated unchanged.",
+    "Standalone P173 stage reconfirmed. Separate integrated source a71c5ee includes the original function-prototype guard, byte-identical P173 files, and both unchanged http-errors 400/500 calls now succeed in pinned Node and Prophet. Exact name/status/expose/message/instanceof, host capture arities [1,2,2] and single pending filtered stack verified."
+  ],
+  "limitations": [
+    "On P173 standalone, real package needs util.inherits original instance prototype chain support. Combined source a71c5ee provides that support.",
+    "Only constructed native Error name/message writable configurable data definitions. Unsupported stack, coded host errors, accessor/opaque sources, readonly or nonconfigurable definitions, generic Error reflection/enumeration.",
+    "No full suite run. Express fixture untouched.",
+    "Shared property-key conversion now requires a concrete nonopaque prototype chain for object keys and classified callable or primitive fallback methods."
+  ],
+  "survey": {
+    "head": "b5f30fe5f4436c76fa94e9ec1b9097d129a315f6",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 1118,
+    "modes": 1492,
+    "green": 189,
+    "metadataBlocked": 371,
+    "active": 189,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 1118,
+    "modes": 2224,
+    "failed": []
+  },
+  "package": [
+    {
+      "status": "analysis-stop",
+      "diagnostic": "Object.setPrototypeOf requires a known Error prototype chain",
+      "sources": [
+        [
+          "entry.cjs",
+          "a6983d77ba4de906b651e0ceb72bf1519ba50e802bebdf8d2a42510cd0e4d86a"
+        ],
+        [
+          "node_modules/http-errors/package.json",
+          "d540721372bf8bf77b5fad31f6567a916e24d0aeeb78c81ba92b69feea9f1eef"
+        ],
+        [
+          "node_modules/http-errors/index.js",
+          "33bda88afcd1a83566eb4ebb305f852b701e19aad5e1d92cb3a11161d35c50f0"
+        ],
+        [
+          "node_modules/depd/package.json",
+          "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+        ],
+        [
+          "node_modules/depd/index.js",
+          "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91"
+        ],
+        [
+          "node_modules/setprototypeof/package.json",
+          "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+        ],
+        [
+          "node_modules/setprototypeof/index.js",
+          "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+        ],
+        [
+          "node_modules/statuses/package.json",
+          "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+        ],
+        [
+          "node_modules/statuses/index.js",
+          "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a"
+        ],
+        [
+          "node_modules/statuses/codes.json",
+          "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b"
+        ],
+        [
+          "node_modules/http-errors/node_modules/inherits/package.json",
+          "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80"
+        ],
+        [
+          "node_modules/http-errors/node_modules/inherits/inherits.js",
+          "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7"
+        ],
+        [
+          "node_modules/toidentifier/package.json",
+          "f34c59f784d43da6e633390d85d14ca60539b4676159444f313c62fcfc3b68dc"
+        ],
+        [
+          "node_modules/toidentifier/index.js",
+          "f9f26b0e90e2569b61d02ef2a92718624b8854592b1ede7f2c8879a69cfdba05"
+        ]
+      ],
+      "calls": [
+        1,
+        2
+      ],
+      "slots": 1
+    },
+    {
+      "status": "analysis-stop",
+      "diagnostic": "Object.setPrototypeOf requires a known Error prototype chain",
+      "sources": [
+        [
+          "entry.cjs",
+          "a02d47cad845a96a95da8eca9aaf2a84470d09fc482a9440cc4182c56242066d"
+        ],
+        [
+          "node_modules/http-errors/package.json",
+          "d540721372bf8bf77b5fad31f6567a916e24d0aeeb78c81ba92b69feea9f1eef"
+        ],
+        [
+          "node_modules/http-errors/index.js",
+          "33bda88afcd1a83566eb4ebb305f852b701e19aad5e1d92cb3a11161d35c50f0"
+        ],
+        [
+          "node_modules/depd/package.json",
+          "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+        ],
+        [
+          "node_modules/depd/index.js",
+          "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91"
+        ],
+        [
+          "node_modules/setprototypeof/package.json",
+          "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+        ],
+        [
+          "node_modules/setprototypeof/index.js",
+          "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+        ],
+        [
+          "node_modules/statuses/package.json",
+          "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+        ],
+        [
+          "node_modules/statuses/index.js",
+          "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a"
+        ],
+        [
+          "node_modules/statuses/codes.json",
+          "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b"
+        ],
+        [
+          "node_modules/http-errors/node_modules/inherits/package.json",
+          "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80"
+        ],
+        [
+          "node_modules/http-errors/node_modules/inherits/inherits.js",
+          "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7"
+        ],
+        [
+          "node_modules/toidentifier/package.json",
+          "f34c59f784d43da6e633390d85d14ca60539b4676159444f313c62fcfc3b68dc"
+        ],
+        [
+          "node_modules/toidentifier/index.js",
+          "f9f26b0e90e2569b61d02ef2a92718624b8854592b1ede7f2c8879a69cfdba05"
+        ]
+      ],
+      "calls": [
+        1,
+        2
+      ],
+      "slots": 1
+    }
+  ],
+  "archives": {
+    "http-errors-npm-2.0.1-6d19ab492e-155d1a100a.zip": "155d1a100a06e4964597013109590b97540a177b69c3600bbc93efc746465a99a2b718f43cdf76b3791af994bbe3a5711002046bf668cdc007ea44cea6df7ccd",
+    "depd-npm-2.0.0-b6c51a4b43-abbe19c768.zip": "abbe19c768c97ee2eed6282d8ce3031126662252c58d711f646921c9623f9052e3e1906443066beec1095832f534e57c523b7333f8e7e0d93051ab6baef5ab3a",
+    "setprototypeof-npm-1.2.0-0fedbdcd3a-be18cbbf70.zip": "be18cbbf70e7d8097c97f713a2e76edf84e87299b40d085c6bf8b65314e994cc15e2e317727342fa6996e38e1f52c59720b53fe621e2eb593a6847bf0356db89",
+    "statuses-npm-2.0.2-2d84c63b8c-6927feb50c.zip": "6927feb50c2a75b2a4caab2c565491f7a93ad3d8dbad7b1398d52359e9243a20e2ebe35e33726dee945125ef7a515e9097d8a1b910ba2bbd818265a2f6c39879",
+    "inherits-npm-2.0.4-c66b3957a0-4a48a73384.zip": "4a48a733847879d6cf6691860a6b1e3f0f4754176e4d71494c41f3475553768b10f84b5ce1d40fbd0e34e6bfbb864ee35858ad4dd2cf31e02fc4a154b724d7f1",
+    "toidentifier-npm-1.0.1-f759712599-952c29e2a8.zip": "952c29e2a85d7123239b5cfdd889a0dde47ab0497f0913d70588f19c53f7e0b5327c95f4651e413c74b785147f9637b17410ac8c846d5d4a20a5a33eb6dc3a45"
+  },
+  "integration": {
+    "source": "a71c5ee33a3effb1103fdcd0e29b7886a9502fab",
+    "probe": "http-errors-probe.txt",
+    "results": [
+      {
+        "status": "evaluated",
+        "sources": [
+          [
+            "entry.cjs",
+            "a6983d77ba4de906b651e0ceb72bf1519ba50e802bebdf8d2a42510cd0e4d86a"
+          ],
+          [
+            "node_modules/http-errors/package.json",
+            "d540721372bf8bf77b5fad31f6567a916e24d0aeeb78c81ba92b69feea9f1eef"
+          ],
+          [
+            "node_modules/http-errors/index.js",
+            "33bda88afcd1a83566eb4ebb305f852b701e19aad5e1d92cb3a11161d35c50f0"
+          ],
+          [
+            "node_modules/depd/package.json",
+            "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+          ],
+          [
+            "node_modules/depd/index.js",
+            "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91"
+          ],
+          [
+            "node_modules/setprototypeof/package.json",
+            "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+          ],
+          [
+            "node_modules/setprototypeof/index.js",
+            "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+          ],
+          [
+            "node_modules/statuses/package.json",
+            "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+          ],
+          [
+            "node_modules/statuses/index.js",
+            "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a"
+          ],
+          [
+            "node_modules/statuses/codes.json",
+            "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b"
+          ],
+          [
+            "node_modules/http-errors/node_modules/inherits/package.json",
+            "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80"
+          ],
+          [
+            "node_modules/http-errors/node_modules/inherits/inherits.js",
+            "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7"
+          ],
+          [
+            "node_modules/toidentifier/package.json",
+            "f34c59f784d43da6e633390d85d14ca60539b4676159444f313c62fcfc3b68dc"
+          ],
+          [
+            "node_modules/toidentifier/index.js",
+            "f9f26b0e90e2569b61d02ef2a92718624b8854592b1ede7f2c8879a69cfdba05"
+          ]
+        ],
+        "calls": [
+          1,
+          2,
+          2
+        ],
+        "slots": 1
+      },
+      {
+        "status": "evaluated",
+        "sources": [
+          [
+            "entry.cjs",
+            "a02d47cad845a96a95da8eca9aaf2a84470d09fc482a9440cc4182c56242066d"
+          ],
+          [
+            "node_modules/http-errors/package.json",
+            "d540721372bf8bf77b5fad31f6567a916e24d0aeeb78c81ba92b69feea9f1eef"
+          ],
+          [
+            "node_modules/http-errors/index.js",
+            "33bda88afcd1a83566eb4ebb305f852b701e19aad5e1d92cb3a11161d35c50f0"
+          ],
+          [
+            "node_modules/depd/package.json",
+            "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+          ],
+          [
+            "node_modules/depd/index.js",
+            "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91"
+          ],
+          [
+            "node_modules/setprototypeof/package.json",
+            "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+          ],
+          [
+            "node_modules/setprototypeof/index.js",
+            "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+          ],
+          [
+            "node_modules/statuses/package.json",
+            "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+          ],
+          [
+            "node_modules/statuses/index.js",
+            "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a"
+          ],
+          [
+            "node_modules/statuses/codes.json",
+            "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b"
+          ],
+          [
+            "node_modules/http-errors/node_modules/inherits/package.json",
+            "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80"
+          ],
+          [
+            "node_modules/http-errors/node_modules/inherits/inherits.js",
+            "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7"
+          ],
+          [
+            "node_modules/toidentifier/package.json",
+            "f34c59f784d43da6e633390d85d14ca60539b4676159444f313c62fcfc3b68dc"
+          ],
+          [
+            "node_modules/toidentifier/index.js",
+            "f9f26b0e90e2569b61d02ef2a92718624b8854592b1ede7f2c8879a69cfdba05"
+          ]
+        ],
+        "calls": [
+          1,
+          2,
+          2
+        ],
+        "slots": 1
+      }
+    ]
+  }
+}

@@ -280,3 +280,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P171 Conditional Error prototype changes](../agent-tasks/P171-error-prototypes/task.md) — Brand each constructed object before merging symbolic message paths.
 
 - [P172 Legacy prototype getter](../agent-tasks/P172-legacy-proto/task.md) — An inherited getter receives the lookup receiver even when the getter came from a different object.
+
+- [P173 Error data descriptors and property key conversion](../agent-tasks/P173-error-data/task.md) — A fallback conversion method cannot be selected while an earlier method may still be callable.

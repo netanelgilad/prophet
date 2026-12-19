@@ -653,3 +653,5 @@ records nine variants that differ from pinned Node.
 [P171 survey](../../docs/agent-tasks/P171-error-prototypes/candidates.json) — 112 of 373 complete files pass. The active corpus grows by 2 files and 4 variants.
 
 [P172 survey](../../docs/agent-tasks/P172-legacy-proto/candidates.json) — 2 of 15 complete files pass. The active corpus grows by 2 files and 4 variants.
+
+[P173 survey](../../docs/agent-tasks/P173-error-data/candidates.json) — 189 of 1118 complete files pass. The active corpus grows by 0 files and 0 variants.
