@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P180 Shared typed array constructors
+
+[Task](P180-typed-array-constructors/task.md), [review](P180-typed-array-constructors/review.md)
+and [validation](P180-typed-array-constructors/evidence.json). Codex root generalized the Uint8Array model to twelve distinct constructors.
+Codex exec_review independently reviewed the change.
+
 ## P179 Atomics namespace identity
 
 [Task](P179-atomics-identity/task.md), [review](P179-atomics-identity/review.md)

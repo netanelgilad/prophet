@@ -294,3 +294,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P178 Conditional array iterator identity](../agent-tasks/P178-array-iterator/task.md) — A symbol description is insufficient evidence of key identity. Prototype checks must use the current branch.
 
 - [P179 Atomics namespace identity](../agent-tasks/P179-atomics-identity/task.md) — Recognizing a namespace does not establish what operations on it will do.
+
+- [P180 Shared typed array constructors](../agent-tasks/P180-typed-array-constructors/task.md) — Twelve distinct constructors can share one inherited factory without conflating their identities.

@@ -1,8 +1,8 @@
-# Next work after P179
+# Next work after P180
 
 ## Current checkpoint
 
-Verify typed array globals on the same import path.
+Follow the DataView read during intrinsic setup.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

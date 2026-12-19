@@ -3473,3 +3473,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain Atomics methods, shared memory, symbol protocols including instanceof and the remaining files. See the [survey](agent-tasks/P179-atomics-identity/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P179-atomics-identity/test262-inventory.json).
 No stable gap closes.
+
+## P180 reconciliation — Shared typed array constructors
+
+LIB-001, OBJ-001 and TEST-001 retain actual allocation, typed data, from calls, descriptor reads and the inactive upstream cases. See the [survey](agent-tasks/P180-typed-array-constructors/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P180-typed-array-constructors/test262-inventory.json).
+No stable gap closes.

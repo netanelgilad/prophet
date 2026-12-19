@@ -1242,3 +1242,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P178](agent-tasks/P178-array-iterator/task.md) Verify the next global namespace read.
 
 [P179](agent-tasks/P179-atomics-identity/task.md) Verify typed array globals on the same import path.
+
+[P180](agent-tasks/P180-typed-array-constructors/task.md) Follow the DataView read during intrinsic setup.

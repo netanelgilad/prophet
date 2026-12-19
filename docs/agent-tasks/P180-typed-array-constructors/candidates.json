@@ -1,0 +1,953 @@
+[
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/BYTES_PER_ELEMENT.js",
+    "sha256": "21df97f3a6ee1518bfc492ad2335403f2e66fca0a84195a2745809ca6314c3a2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/constructor.js",
+    "sha256": "f4707fd6269ff31399809ac854805a409e394743a09b6a48aa93427ba35e0963",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/length.js",
+    "sha256": "ab17f95a819f08f594e1bb14e95465d3a9fbe99f0f1e0d5a71140ee7679a9cd7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/name.js",
+    "sha256": "f53ab68789582c4c0ee7b2c8f35907666794e3623e66813f41ca88a5f70c40e1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prop-desc.js",
+    "sha256": "65db392de89e971ce4d6af9d91ae66f023a766575f7f6bc3d5387fc5b753f3ae",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/proto.js",
+    "sha256": "9d7fff58cd63cfab928a27581536a1d57723a4fbee3929e688f32ae8e8d1d3ed",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prototype.js",
+    "sha256": "ae8f98fdc0e208dcd08f674e7518f5a1c6eea8576df5574f7f7a1911999ed1ef",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "310a65f8e14952e805b91adc98213dbc5d111691b4c21720b120503824b55af3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prototype/constructor.js",
+    "sha256": "4310f9c7fa807505b8ea5a901146b4e3cb359520031953b0372a8f3312f89255",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prototype/not-typedarray-object.js",
+    "sha256": "9b0e9a70186d217e377662a44fdd0b373fc5fadf6a4b735fc0a6226e7e01f37a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigInt64Array/prototype/proto.js",
+    "sha256": "71ff081f3507998fbeb9ee8608a4c230ad75ec220f98b1addd1d44fc89fd1293",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/BYTES_PER_ELEMENT.js",
+    "sha256": "2b6d0b4ec43cf862efd6780464c717cb49758ed423baaa36b6902a57c85e609a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/constructor.js",
+    "sha256": "17b67e79e34972d81d9fcacbfb18bd43ed6722c46e16b01ba4d9d6bacb023035",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/length.js",
+    "sha256": "9b63b77abd0b0ac88d9a4e8c5f495da0c174a551d59e1d7bd3e5a73b0f16a9d2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/name.js",
+    "sha256": "ebeb0c09fc468b6178931461fc8c564db0f6c71cb1a13743e8837cf83a7044cb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prop-desc.js",
+    "sha256": "02e252742e501747e700b7f672489d330cd26c4a8277b34727c9da85137b9008",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/proto.js",
+    "sha256": "bb449b9844533dea76dbad8c8c4447c047f4981b89811b284eeb2ff287f341c2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prototype.js",
+    "sha256": "9a442b574debd743b1480f34b67fea60799688211d016b49ad1c006e7c0b8a7d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "a0106df554239d5d01e313f7a61c749e5cd35b29ae51af0c97f370c13bd4c5d7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prototype/constructor.js",
+    "sha256": "4bc7e7d31c0c702e71a7fc5e90763c3cc14b1a64acd01e2684fe09c8dab98ded",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prototype/not-typedarray-object.js",
+    "sha256": "497fb4fa6f51dadcf6eea9fa369e041c9a950b3a102c3f3774960ea18f990ef8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/BigUint64Array/prototype/proto.js",
+    "sha256": "d9e1df7aa09353bf0a9fb85650f6255909cdd63b169d7135dd15dd45853bcbcc",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/BYTES_PER_ELEMENT.js",
+    "sha256": "ec78a75f78d2952e26af450083d1c493d6b2ab3455b31df5dca9fcfc29e8c089",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/constructor.js",
+    "sha256": "6abe94fd71f1a482ad59c0f7bdb9f8d937eb5db30958c4807c4fd804ebee7e26",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/length.js",
+    "sha256": "ed67e8afdffec094af7b4b214f6ca80c4c14aaf1a8fcf63dc3e02ea832f3a621",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/name.js",
+    "sha256": "2d88218044d489a24c10416d642723d85ba3abe2bfedf84228b0af7b3a0f98e2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/proto.js",
+    "sha256": "fdf5fbf3271c26014bc093b01f94379f4ef4deb4b96a18da070b33646818649b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/prototype.js",
+    "sha256": "6da1192ee871c5d5c5cb6d885f65ae9d16956ef1265e85c83e7fc27d470d34fe",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "2773940728f436daaecd790d38a61a4b7f055821b7bdcef2a9dd34016952da74",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/prototype/constructor.js",
+    "sha256": "76dd3e2092dfc1c0537d29ef3162a84ee73a7ed6c8a20604efc0bf1958837f1e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/prototype/not-typedarray-object.js",
+    "sha256": "0c4d174817f5cf6ee02b34a444a456b6c9ef48c92700a47a7531e9a93a99f444",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float32Array/prototype/proto.js",
+    "sha256": "2e434a6acf4137cbf75fa16f2a551d6efa12eef5a640da0a9c05d55e26433ff2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/BYTES_PER_ELEMENT.js",
+    "sha256": "50e535cfb9a4409bc2fda6c5f366b4099bfc77082013b8e12da2a5ab1b45d695",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/constructor.js",
+    "sha256": "fb9d729a1af9ce894c8f57fbb9fa77a2b878f3da5d928cd2f8b608068f39cf25",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/length.js",
+    "sha256": "b93f47abbd5bd89afad524f4c6f606116dd5565d129cb86a50a563f567c0c52f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/name.js",
+    "sha256": "40779660e20d44a1feb543481c8812ea352981f6586ff5dd65df7d62c2f94723",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/proto.js",
+    "sha256": "d330c984576b4906286a3d17f19fa7c812f082aa3b8126faada11d055e6f6695",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/prototype.js",
+    "sha256": "5ac861422d2b3abd7a89d380fea0d7b815af1fd8cfa1b116f107b85ba67bd1f9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "1ebf4affe41b1ece176fc9c7ead1925b6af7e8077e530340dade6f59338267d6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/prototype/constructor.js",
+    "sha256": "5955f2799dc2cd15a0ed6e27a58d1c7a0c5dd83e395ab414ca3e50383191cdfd",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/prototype/not-typedarray-object.js",
+    "sha256": "0c4d174817f5cf6ee02b34a444a456b6c9ef48c92700a47a7531e9a93a99f444",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Float64Array/prototype/proto.js",
+    "sha256": "054f6f373c04da8c9491f96916d7dbfcc2de6093257fe007e31839a6aaf0802d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/BYTES_PER_ELEMENT.js",
+    "sha256": "93a75e728b9e7a556cb77d8c715a1215c090a42ff4c6d7be5bb72d3f7bfedaf5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/constructor.js",
+    "sha256": "6e2c952d6c006f443bbe421ea46d823f22ed4b1c68ab8543a934670b59c2a5bf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/length.js",
+    "sha256": "1fe1f75f66b1969c174f301f20625c05be4a56ef9ef4feb056cd6eb4d3353d9b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/name.js",
+    "sha256": "36f8801e3e6e91c1b02f3a1aed2f790d74563d08869e5b75db66a3bef798c62e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/proto.js",
+    "sha256": "bd6e6c0e845aaf303817f5ba8127e088216a75021d57a9444a4586fa69359661",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/prototype.js",
+    "sha256": "1cff8fd73c752154c4459c7c082af335677af87152fe70ce862f703f3874c415",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "f445ad1fe2aa6fd2f8b31b992a5d1636f4635b69dc5d8f8a99e50d09a28e844a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/prototype/constructor.js",
+    "sha256": "e34b181fcaa479c52518b80f84bc01ba07f22bf3f86e7e2b9ede771a9aaacad4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/prototype/not-typedarray-object.js",
+    "sha256": "8e64781e4a831f6ac55e9504f2aed0a7a29c85ca075e4231227bf8dc37c8f9b7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int16Array/prototype/proto.js",
+    "sha256": "2e0765276456dc50ea5356e8269121484da5b13696942fefd23b2306f97243a8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/BYTES_PER_ELEMENT.js",
+    "sha256": "19f619ce7876b17a02384ae296d6e2cd0be5d8602a2d0c8133317e611ee5a1f6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/constructor.js",
+    "sha256": "c28bb4faba781327a330248cf07d354f6daabf3d1c8cd4ec0d2e47619adc8d2e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/length.js",
+    "sha256": "cef638cd85abbf96d8e7df45802a3bf16dcfe824f48b970de1d7f3cf05d2c429",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/name.js",
+    "sha256": "342b4ea7b42995ddeedc88432a79657c2129a3e6774acffde879aac7c0c01853",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/proto.js",
+    "sha256": "29abfe52fb865b6028e27328daac76e8e6b83ef42b47c4eb1a60ef579a08e346",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/prototype.js",
+    "sha256": "cd79ac0f2027cfac15c2fc86e5472a897876e2df4e22fa6b3f6210a5d49f5775",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "b33959bf1e37e93da1afbaa275888ee06f99ed6ed3d43e2da0202acba3dc0dea",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/prototype/constructor.js",
+    "sha256": "243d19f25f8c44a10488f4f24ed581345a2742b36774d8207c23866009bdbf10",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/prototype/not-typedarray-object.js",
+    "sha256": "c93e4bd3bb19af240dcd8e4c13b8462586db07d29c7b9d75b266f0276edc77e0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int32Array/prototype/proto.js",
+    "sha256": "19a347ab19e71470cffcd0609a536e99e1d4e2a119af07995f7c77ee692e27a7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/BYTES_PER_ELEMENT.js",
+    "sha256": "8048548e4baf703221e090a0502b7f6dac465d8ddd66095aadc7d63964ef7f3c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/constructor.js",
+    "sha256": "3b4fa169f0a85f180fa76cd57b384a8f1d033425b5c58e915b8c5ddf95f4a317",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/length.js",
+    "sha256": "dce04dfd1106b1bf6d10bc8e2f893a7042b6adee4e646d6714746aced93cac0b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/name.js",
+    "sha256": "0ce33613272c6844bf2b7ca2b03e9e68b91102d1db840b5503314d5a1e1d4a98",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/proto.js",
+    "sha256": "1b2277a68f17f1f4e2b58018d87967a7023af5afadcd02822d875b01ee208fce",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/prototype.js",
+    "sha256": "3a24dddb3cb695b76f9d369cd0809c931568b41bc7a010127ae05f97c6cf46a7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "4f0ef5f2615fb9851d8c1e4617979a83c1de7d7db7905d308f8c284e4233a1a0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/prototype/constructor.js",
+    "sha256": "7980c6876ea72939c0a6d31bdf86f342617028d62c11525a8afe95f1c4dc2139",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/prototype/not-typedarray-object.js",
+    "sha256": "7f02dd919529cbf8c99ed4eb781f98ef53110e52e32decd6364efe451dae7a42",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Int8Array/prototype/proto.js",
+    "sha256": "f650bb01581fbdc686fe50e1ccba90ee0b5622ca6601379c95d85a41e9975e8f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/BYTES_PER_ELEMENT.js",
+    "sha256": "c6a581e11ffa8400384ad456d48937edfaf7726adc21a310361bb742b538468a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/constructor.js",
+    "sha256": "9575465ff9e1cd5eec6effc848d25b1aafd1ad729bba375a6e3ade939a1a9f9b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/length.js",
+    "sha256": "ff64edac7e5065344c9da22851f8de33ef9ef3d97576b13c2125713253e77577",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/name.js",
+    "sha256": "dfa43f048ee47228b071cbd1fcd2e86b874338ed297153d1f440960138b0da0f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/proto.js",
+    "sha256": "80cca206166deb6be037474901ba4b64034641a3b1dcbc6dd53eafa475ff4136",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/prototype.js",
+    "sha256": "f3d5f367fa9e9b2902485ecea7ec1e22eebb8109c99b0097eed771687e3d8c79",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "b8f27a0f1409f8223aa4a7cf856bd60c449afd3ca1164e8ed843c99010083427",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/prototype/constructor.js",
+    "sha256": "cefd541ad72fd962049dd6d45ed119e18de9b54698dad001ea9f493e15a93eb5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/prototype/not-typedarray-object.js",
+    "sha256": "fb2e48fd9c6c59e782244a3bea6a3f8ae9608cb8582551f36261abec1a80534c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint16Array/prototype/proto.js",
+    "sha256": "f6ebd4f45e6e74920d8f21d45904c93dfe1c2d45483d7f504c21197c1183fb70",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/BYTES_PER_ELEMENT.js",
+    "sha256": "026a5c92071738ca125cdc27a832ac9852097cc51547cd22f59617df088861fa",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/constructor.js",
+    "sha256": "fcd762b81cc321d8a2c90c999f467fa6f5c3856be893ea191b752cae212b5b88",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/length.js",
+    "sha256": "86de7d2ce5ff26ea68f367842b4fd6ac668a5e45a72ac1f045e592dafa66486a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/name.js",
+    "sha256": "390ee556a56e55468b502b45a250fa52e15410fbbe857428adc3c1a39512c784",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/proto.js",
+    "sha256": "ef4a68d939eba0eecaaa6ee1f271e3f29e73446735b0aa3cde345456a220eacb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/prototype.js",
+    "sha256": "51b2ef837d99aa3da60f056b6f478e66442f6fc52104f13cc512b3834becf5d1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "be12efa3779583f6310aacaca3bf233fb5f7b04514981743a8f434aae86e4d50",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/prototype/constructor.js",
+    "sha256": "75b8fa52a50d8ce686833050357607f46c61e9583c01e4248b4740253996426e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/prototype/not-typedarray-object.js",
+    "sha256": "ef9309877d5088e9ea729764919357914920c016fe2cf1145a3503ef2bb4be1e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint32Array/prototype/proto.js",
+    "sha256": "7275666bc42b419f7c29bcd486afbe38715cbef54b67fc233b26a92f2ae75596",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/BYTES_PER_ELEMENT.js",
+    "sha256": "e1455ce529248278f2ec5ceae0c04c5c8999233f50248c57fb391f4d43d37fab",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/constructor.js",
+    "sha256": "791c90fa104d51dd5130daeca482b9e15804a4de9b0fe800d30451097abc9adb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/length.js",
+    "sha256": "9101ba26cbfb463f9a9e0088cca84ac4aae89cbbab0f3dd839d4a03bf9f03674",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/name.js",
+    "sha256": "ce1095d3202eee94c3ea44c1ab129ef78b57b8b97de50e9433cf330ca5160d54",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/proto.js",
+    "sha256": "51f14c3d492fa9022ab033fb844a9168e845b47e4fc731a837de18669a78fe57",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/prototype.js",
+    "sha256": "9f77094f1b9bffafdf64737d6bbef4f37f00b9e3fe6eb5e3000ffb491b4b4657",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "54556d1662ac9524d2fbc0cb5ffa6e22f8e27a7498a5cbbdf98be15c2e78a49f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/prototype/constructor.js",
+    "sha256": "05d6aaf987aad6be17084a95f519346fc8cd7fdc870ca1462d686c95286a89d2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/prototype/not-typedarray-object.js",
+    "sha256": "0f7ec11d377aa4c02f4dcd1fc6dd1db03acf82f4ffc807b49c87a27c77dd9cc4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8Array/prototype/proto.js",
+    "sha256": "ddeaade5cfb51a342c6cb6eb40ea9de5a75bce3bee5d54d8b1c262b11342ef7a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/BYTES_PER_ELEMENT.js",
+    "sha256": "15626103225fd439ceb2798c07e74d5abf1b370596b05342e74b622a8a7cf59e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/constructor.js",
+    "sha256": "b75c56aa9980eab3e612317724d555084a6652fc9c8e4f95de8fe56a42e8a96d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/length.js",
+    "sha256": "3977eea214e4ed71db1eb166a428273712a510bf6c6b6a733ec3a44678ca1ae8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/name.js",
+    "sha256": "f1778d90c21053d73a9cf8dbf5055c2dd3913f0880dc783d96f815a30f56030e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/proto.js",
+    "sha256": "37dfb0d52b1d02fa18c2580ae47fb912b7f55d6ea887b90954c76f120de63929",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/prototype.js",
+    "sha256": "81e5feef3d0cb895970a3a687e33de019ef894330f9ab009cd3f915a923e2485",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/prototype/BYTES_PER_ELEMENT.js",
+    "sha256": "4b5342b7ff726de63d2e65ad6622c1973d19880b0c071531496b091a3f2a4fe1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/prototype/constructor.js",
+    "sha256": "5d275df7d726df2026e21583822bb45e7bec61d89cc1c2d994d44dfb2b921845",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/prototype/not-typedarray-object.js",
+    "sha256": "070bca3450c197a53adccff7cab08885053472ce6fe2769a2b9ecefe43231375",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/TypedArrayConstructors/Uint8ClampedArray/prototype/proto.js",
+    "sha256": "7bec6d757b9d4d299f99755630c1d2a3f74790d94396efc88c70a50fd13609c9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  }
+]

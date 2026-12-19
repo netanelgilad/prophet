@@ -298,3 +298,7 @@ The array values method and the built-in iterator key share a reference. The mod
 ## Atomics namespace identity
 
 The guarded Atomics namespace moves get-intrinsic to the BigInt64Array global. No memory operation is performed.
+
+## Shared typed array constructors
+
+The constructor names and arities match pinned Node. Each typed array constructor has a distinct identity and a shared internal parent. Attempts to allocate storage remain explicit boundaries.

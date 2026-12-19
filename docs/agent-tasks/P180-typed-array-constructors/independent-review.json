@@ -1,0 +1,73 @@
+{
+  "task": "P180",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "f559e3fd9edfc6cc8c3e452c8242dea399d5909d",
+  "head": "1369da62ef4cd9975295a05acafc63ab9ca59a24",
+  "verified": "1369da62ef4cd9975295a05acafc63ab9ca59a24",
+  "before": {
+    "src/array/uint8-array.ts": "c7a9a704db0ed2319efc42b780342de3fb34426cc89c20fb47780c9fbe35d889",
+    "src/execution-context/ESInitialGlobal.ts": "2c5df16130659e777adea7565c6827ca3d34a0b8051872dd22b1fa66350e20b5",
+    "test/test262.spec.ts": "8089c51d712457ba2bbd1f1475eec19956fde130b8747c5a67002d17773fae82",
+    "test/typed-array-constructors.spec.ts": "b5e33aa500933e7874a55ae2260d4cbb28176114b8d42eca2526b19dc2a625ff"
+  },
+  "after": {
+    "src/array/uint8-array.ts": "c7a9a704db0ed2319efc42b780342de3fb34426cc89c20fb47780c9fbe35d889",
+    "src/execution-context/ESInitialGlobal.ts": "2c5df16130659e777adea7565c6827ca3d34a0b8051872dd22b1fa66350e20b5",
+    "test/test262.spec.ts": "8089c51d712457ba2bbd1f1475eec19956fde130b8747c5a67002d17773fae82",
+    "test/typed-array-constructors.spec.ts": "b5e33aa500933e7874a55ae2260d4cbb28176114b8d42eca2526b19dc2a625ff"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "6 focused suites 135/135 passed. 18 independent controls passed for guarded writes, inherited reads and writes, descriptors, construction, sibling success, computed names, lexical shadow and Node call effects.",
+    "Fresh before/after locked survey 112 files, 44 modes, 10 newly passing whole files, no regressions. Selected 11 constructor.js cases passed 22/22 modes. Native 224/224.",
+    "Unchanged get-intrinsic files and dependencies verified against prior fixture, native true, Prophet stops on DataView at index.js:76."
+  ],
+  "findings": [],
+  "red": {
+    "head": "f559e3fd9edfc6cc8c3e452c8242dea399d5909d",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 112,
+    "modes": 44,
+    "green": 1,
+    "metadataBlocked": 90,
+    "active": 1,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/TypedArrayConstructors/BigInt64Array/constructor.js",
+    "built-ins/TypedArrayConstructors/BigUint64Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Float32Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Float64Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Int16Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Int32Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Int8Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Uint16Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Uint32Array/constructor.js",
+    "built-ins/TypedArrayConstructors/Uint8ClampedArray/constructor.js"
+  ],
+  "survey": {
+    "head": "1369da62ef4cd9975295a05acafc63ab9ca59a24",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 112,
+    "modes": 44,
+    "green": 11,
+    "metadataBlocked": 90,
+    "active": 11,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 112,
+    "modes": 224,
+    "failed": []
+  },
+  "limitations": [
+    "Constructor identity, inherited from reference and plain-call errors only. Allocation, instance prototypes, descriptors, factory execution and mutation remain guarded.",
+    "90 files blocked by runner metadata. No Float16Array directory in lock. No claim of complete import or conformance."
+  ]
+}
