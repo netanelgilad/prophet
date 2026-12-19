@@ -5,6 +5,8 @@ import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, relative, resolve } from "path";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { Any } from "../src/types";
+import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
 import { resolveBoolean } from "../src/symbolic";
 import { decodeGraph } from "./decode-cli-graph";
@@ -64,7 +66,8 @@ function native(env:Record<string,string>={}) {
           return d.configurable && d.enumerable && typeof d.get==="function" && !d.set;
         });
         const loaded=names.filter(name=>require.cache[require.resolve("body-parser/lib/types/"+name)]);
-        const same=value===body ? "body" : names.every(name=>value[name]===body[name]);
+        const same=value===body ? "body" : loaded.length===1 ? value===body[loaded[0]]
+          : loaded.length===names.length && names.every(name=>value[name]===body[name]);
         process.stdout.write(JSON.stringify({type:typeof value,arity:value.length,
           bodyType:typeof body,names,descriptors,loaded,same}));
       }
@@ -78,82 +81,140 @@ function analyze(env:object={}) {
   return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:0,environment},directory);
 }
 
-for(const name of ["body-parser","express"])test(name+" first stops at the lazy json getter on callable exports",()=>{
-  const full=name==="express";
-  writeFileSync(join(directory,entry),'module.exports=require("'+name+'");');
-  expect(native()).toEqual({type:"function",arity:full?0:1,bodyType:"function",names:parsers,
-    descriptors:true,loaded:full?parsers:[],same:full?true:"body"});
+const bodySources=["node_modules/body-parser/package.json","node_modules/body-parser/index.js",
+  "node_modules/depd/package.json","node_modules/depd/index.js"];
+const startup=["process.cwd","Error.captureStackTrace","process.env.get","process.env.get","Error.captureStackTrace"];
+const powBoundary="Unmodeled host property 'pow': Math API";
 
+function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
+  expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
+  for(const path of expected)expect(sources.get(join(directory,path))!.sha256).toBe(files.get(path));
+}
+
+function callsIn(ctx:TExecutionContext) {
+  const paths=effectPaths(ctx.value.effects,ctx.value.knowledge);
+  expect(paths).toHaveLength(1);
+  return paths[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+}
+
+function checkBody(value:Any|undefined,ctx:TExecutionContext) {
+  expect(value).toMatchObject({type:"function"});
+  const stored=ctx.value.heap!.get(value!)!;
+  expect(stored.properties.length).toMatchObject({value:1});
+  expect(Array.from(stored.attributes!.keys())).toEqual(parsers);
+  const getters=parsers.map(name=>{
+    expect(stored.attributes!.get(name)).toMatchObject({enumerable:{value:true},configurable:{value:true}});
+    const slot=stored.properties[name] as {type:string;get:Any};
+    expect(slot).toMatchObject({type:"function-getter",get:{type:"function"}});
+    return slot.get;
+  });
+  expect(new Set(getters).size).toBe(4);
+}
+
+function checkLazyStop(value:Any|undefined,parser:string) {
+  if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
+  expect(value.kind).toBe("unsupported");
+  expect(value.message).toBe(powBoundary);
+  // CommonJS wrapping adds one line to the original bytes/index.js:33.
+  expect(value.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/bytes/index.js"),
+    node:{type:"CallExpression",loc:{start:{line:34}},arguments:[{value:1024},{value:4}]}});
+  const frames=value.frames.map(f=>f.sourceFile);
+  for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
+    expect(frames).toContain(join(directory,path));
+  }
+}
+
+function transport(diagnostic?:string) {
+  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","100000","--max-events","0","--",entry],
+    {cwd:directory,encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(cli.error).toBeUndefined();
+  expect(cli.status).toBe(diagnostic?2:0);
+  expect(cli.stderr).toBe(diagnostic?"prophet: "+diagnostic+"\n":"");
+  const graph=JSON.parse(cli.stdout);
+  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
+  return decodeGraph(graph);
+}
+
+test("body-parser exports four lazy getters without loading a parser",()=>{
+  writeFileSync(join(directory,entry),'module.exports=require("body-parser");');
+  expect(native()).toEqual({type:"function",arity:1,bodyType:"function",names:parsers,
+    descriptors:true,loaded:[],same:"body"});
+  const result=analyze();
+  expect(result.status).toBe("evaluated");
+  expect(result.diagnostic).toBeUndefined();
+  const cli=transport();
+  for(const {completion,current} of [result,cli]) {
+    checkBody(completion,current);
+    const calls=callsIn(current);
+    expect(calls.map(c=>c.operation)).toEqual(startup);
+    for(const call of calls.slice(1))expect(call.origin.sourceFile).toBe(join(directory,"node_modules/depd/index.js"));
+    expect(calls[2].args[0]).toMatchObject({value:"NO_DEPRECATION"});
+    expect(calls[3].args[0]).toMatchObject({value:"TRACE_DEPRECATION"});
+  }
+  checkSources(result.input.sources,bodySources);
+  checkSources(cli.program.sources,bodySources);
+},30000);
+
+for(const parser of parsers)test("reading body-parser."+parser+" loads only its selected parser before bytes",()=>{
+  writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
+  expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  const done=result.completion;
-  if(!isExecutionBoundary(done))throw Error("Expected an explicit import boundary");
-  expect(done.kind).toBe("unsupported");
-  expect(done.message).toBe("Object.defineProperty requires an ordinary data target");
-  // Source frames include the loader's extra CommonJS wrapper line.
-  const frames=done.frames.filter(frame=>frame.node.type==="CallExpression");
-  expect(frames.map(f=>[relative(directory,f.sourceFile!),f.node.loc!.start.line-1])).toEqual([
-    ["node_modules/body-parser/index.js",45],
-    ...(full?[["node_modules/express/lib/express.js",15],["node_modules/express/index.js",11]]:[]),
-    [entry,1]
-  ]);
-  expect(frames[0].node).toMatchObject({arguments:[{name:"exports"},{value:"json"},{type:"ObjectExpression"}]});
-  const sources=Array.from(result.input.sources.keys()).map(file=>relative(directory,file));
-  expect(sources).toEqual([entry,...(full?["node_modules/express/package.json","node_modules/express/index.js",
-    "node_modules/express/lib/express.js"]:[]),"node_modules/body-parser/package.json","node_modules/body-parser/index.js",
-    "node_modules/depd/package.json","node_modules/depd/index.js"]);
-  for(const path of sources.slice(1))expect(result.input.sources.get(join(directory,path))!.sha256).toBe(files.get(path));
+  checkLazyStop(result.completion,parser);
+  checkSources(result.input.sources,[...bodySources,"node_modules/body-parser/lib/types/"+parser+".js",
+    "node_modules/bytes/package.json","node_modules/bytes/index.js"]);
+  expect(callsIn(result.current).map(c=>c.operation)).toEqual(startup);
+});
 
-  const paths=effectPaths(result.current.value.effects);
-  expect(paths).toHaveLength(1);
-  const calls=paths[0].events.filter(e=>e.kind==="call").map(e=>e.call);
-  expect(calls.map(call=>call.operation)).toEqual(["process.cwd","Error.captureStackTrace",
-    "process.env.get","process.env.get","Error.captureStackTrace"]);
-  for(const call of calls.slice(1))expect(call.origin.sourceFile).toBe(join(directory,"node_modules/depd/index.js"));
-  expect(calls[2].args[0]).toMatchObject({value:"NO_DEPRECATION"});
-  expect(calls[3].args[0]).toMatchObject({value:"TRACE_DEPRECATION"});
-
-  if(full) {
-    const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-      [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","100000","--max-events","0","--",entry],
-      {cwd:directory,encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
-    expect(cli.error).toBeUndefined();
-    expect(cli.status).toBe(2);
-    expect(cli.stderr).toContain(done.message);
-    const graph=JSON.parse(cli.stdout);
-    expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
-    const transported=decodeGraph(graph);
-    expect(transported.completion).toMatchObject({type:"ExecutionBoundary",kind:done.kind,message:done.message});
-    expect(transported.completion.frames[0]).toMatchObject({
-      sourceFile:frames[0].sourceFile,node:{type:"CallExpression",loc:{start:{line:46}}}
-    });
-    const recorded=effectPaths(transported.current.value.effects);
-    expect(recorded).toHaveLength(1);
-    expect(recorded[0].events.filter(e=>e.kind==="call").map(e=>e.call.operation)).toEqual(calls.map(c=>c.operation));
+test("conditional lazy access preserves the callable sibling in the CLI graph",()=>{
+  writeFileSync(join(directory,entry),`
+    const body=require("body-parser");
+    module.exports=process.env.LOAD==="yes"?body.json:body;
+  `);
+  expect(native({LOAD:"no"})).toMatchObject({same:"body",loaded:[]});
+  expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
+  const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.status).toBe("analysis-stop");
+  for(const {completion} of [result,transport(powBoundary)]) {
+    if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
+    expect(completion.state).toBe("partial");
+    expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
+    for(const branch of [completion.consequent,completion.alternate]) {
+      const [done,ctx]=branch;
+      const active=resolveBoolean(completion.condition,ctx.value.knowledge);
+      expect(active).toBe(branch===completion.consequent);
+      const calls=callsIn(ctx);
+      expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get"]);
+      expect(calls[startup.length].args[0]).toMatchObject({value:"LOAD"});
+      if(active)checkLazyStop(done,"json");
+      else checkBody(done,ctx);
+    }
   }
 },30000);
 
-test("conditional Express import retains the skipped sibling without depd effects",()=>{
-  writeFileSync(join(directory,entry),'module.exports=process.env.LOAD==="yes"?require("express"):false;');
-  expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
-  expect(native({LOAD:"yes"})).toMatchObject({type:"function",loaded:parsers});
-  const {completion}=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
-  if(!isForkedCompletion(completion))throw Error("Expected an import frontier and a skipped path");
-  for(const [done,ctx] of [completion.consequent,completion.alternate]) {
-    const active=resolveBoolean(completion.condition,ctx.value.knowledge);
-    expect(active).toBeDefined();
-    const paths=effectPaths(ctx.value.effects,ctx.value.knowledge);
-    expect(paths).toHaveLength(1);
-    const calls=paths[0].events.filter(e=>e.kind==="call").map(e=>e.call);
-    expect(calls[0].operation).toBe("process.env.get");
-    expect(calls[0].args[0]).toMatchObject({value:"LOAD"});
-    if(active) {
-      expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
-        message:"Object.defineProperty requires an ordinary data target"});
-      expect(calls.filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(2);
-    } else {
-      expect(done).toMatchObject({value:false});
-      expect(calls).toHaveLength(1);
-    }
+test("Express passes body-parser and reaches the on-finished async_hooks import",()=>{
+  writeFileSync(join(directory,entry),'module.exports=require("express");');
+  expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
+    descriptors:true,loaded:parsers,same:true});
+  const result=analyze();
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toBe("CommonJS builtin loading is not yet supported: no model registered for 'async_hooks'");
+  // This legacy loader failure has only a checkpoint, no typed completion.
+  expect(result.completion).toBeUndefined();
+  const cli=transport(result.diagnostic);
+  expect(cli.completion).toBeUndefined();
+  const reached=["express/package.json","express/index.js","express/lib/express.js",
+    "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
+    "merge-descriptors/package.json","merge-descriptors/index.js","express/lib/application.js",
+    "finalhandler/package.json","finalhandler/index.js","debug/package.json","debug/src/index.js",
+    "debug/src/node.js","debug/src/debug.js","debug/node_modules/ms/package.json","debug/node_modules/ms/index.js",
+    "encodeurl/package.json","encodeurl/index.js","escape-html/package.json","escape-html/index.js",
+    "on-finished/package.json","on-finished/index.js"].map(file=>"node_modules/"+file);
+  checkSources(result.input.sources,reached);
+  checkSources(cli.program.sources,reached);
+  for(const ctx of [result.current,cli.current]) {
+    expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,"process.env.keys","process.env.get",
+      "process.env.get","process.env.delete","tty.isatty"]);
   }
-});
+},30000);
