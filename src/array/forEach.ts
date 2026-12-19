@@ -31,13 +31,13 @@ import { ArrayValue } from './Array';
 // stops. forEach performs no direct writes either, so callback writes are
 // checked by the shared write operations when they execute, not up front.
 //
-// Host visit work is capped before the loop: at most 1024 captured indices
+// Host visit work is capped before the loop: at most 4096 captured indices
 // run per path. Appends beyond the captured length are never visited,
 // so callback-added growth cannot extend host work. Exceeding the cap is a
 // typed unsupported analysis boundary, never a language throw, and preserves
 // all input state. The cap bounds per-path host work, not total symbolic
 // fork growth or allocation failure.
-const maximumForEachElements = 1024;
+const maximumForEachElements = 4096;
 
 export function forEach(receiver: Any, args: Any[], context: TExecutionContext): BranchResult {
   return withValue(receiver, context, (value, branch) => {

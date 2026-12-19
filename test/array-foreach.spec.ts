@@ -416,9 +416,9 @@ test('direct implementation calls apply the same boundary capture as the evaluat
   const dense = (count: number) =>
     ESArray(Array.from({ length: count }, (_, index) => ESNumber(index)));
   const [overValue, after] = captureExecutionBoundary(nodeInitialExecutionContext, () =>
-    forEach(dense(1025), [callback], nodeInitialExecutionContext));
+    forEach(dense(4097), [callback], nodeInitialExecutionContext));
   expect(overValue).toMatchObject({ type: 'ExecutionBoundary', kind: 'unsupported' });
-  expect(getArrayElements(dense(1025), after)).toHaveLength(1025);
+  expect(getArrayElements(dense(4097), after)).toHaveLength(4097);
 });
 
 test('cumulative visits respect the documented element limit without invoking extra callbacks', () => {
@@ -431,10 +431,18 @@ test('cumulative visits respect the documented element limit without invoking ex
   expect(under.value.scope.result).toBe(Undefined);
   expect(under.value.scope.proof).toMatchObject({ value: true });
   expect(getArrayElements(under.value.scope.out as TArray<Any>, under)).toHaveLength(1024);
-  const justOver = dense(1025);
-  const over = run('array.forEach((value) => value);', { array: justOver });
+  const [done, large] = run(`
+    let visits=0, last=-1;
+    array.forEach((value,index)=>{ visits++; last=index; });
+    const proof=visits===4096 && last===4095;
+  `, {array:dense(4096)});
+  expect(done===Undefined).toBe(true);
+  expect(large.value.scope.proof).toMatchObject({value:true});
+  const justOver = dense(4097);
+  const over = run('let calls=0;array.forEach(() => {calls++;});', { array: justOver });
+  expect(over[1].value.scope.calls).toMatchObject({value:0});
   expect(isExecutionBoundary(over[0])).toBe(true);
-  expect(getArrayElements(justOver, over[1])).toHaveLength(1025);
+  expect(getArrayElements(justOver, over[1])).toHaveLength(4097);
 });
 
 test('maximum array length stops explicitly instead of iterating outside the VM budget', () => {
