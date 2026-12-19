@@ -182,3 +182,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P122 Two-request conditions through Express Router](../agent-tasks/P122-ordered-router/task.md) — Only identical persistent entries are shared across a join. Changed entries still need guarded presence, descriptor, prototype and value merging.
 
 - [P123 Pinned Express import graph](../agent-tasks/P123-express-import/task.md) — A dependency graph records what can be resolved. Only the captured execution identifies which sources were actually read.
+
+- [P124 Lazy named getters on interpreted functions](../agent-tasks/P124-getter/task.md) — An internal getter slot must remain inert during graph capture. Invoke it only on the selected property read, preserving the receiver.

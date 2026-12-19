@@ -1,8 +1,8 @@
-# Next work after P123
+# Next work after P124
 
 ## Current checkpoint
 
-Verify the generated callable export supports named lazy getters before advancing the Express import.
+Verify body-parser creates all four getter slots without reading any parser implementation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

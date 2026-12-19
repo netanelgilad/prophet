@@ -1,0 +1,51 @@
+{
+  "task": "P124 callable getter descriptors",
+  "verdict": "pass",
+  "reviewer": "/root/uppercase_review",
+  "base": "d0b08aa3852a28447f06bda78f2c9fb61d245e4e",
+  "verified": "83c09be2ada8791c5d4d52740a14a7dedd9c4169",
+  "head": "83c09be2ada8791c5d4d52740a14a7dedd9c4169",
+  "node": "v24.21.0",
+  "before": {
+    "src/ASTResolvers.ts": "04c511562bb1cebb1d78cfc2b4340bcfba11bb5ca4a4cf45cd7e2337ee020e9e",
+    "src/Object/defineProperty.ts": "ee8b786c82ae19799e0a0cb0c4ec1b929685413b6352efcff0be8607d85534fb",
+    "src/node-builtin-modules/vm.ts": "8663885631a08fb40d8a512fed663259531afeecaa6aaa1aa0530edf2c91148a",
+    "test/function-getter.spec.ts": "edcab3f36a97e239082e8f16f84defb3190b305f6874a23ce15a4cf90a401231",
+    "test/test262.spec.ts": "9eec9a48b356be83e25ea8ad9f75ed28a397f0a2664510f15709ce6504b48162"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "04c511562bb1cebb1d78cfc2b4340bcfba11bb5ca4a4cf45cd7e2337ee020e9e",
+    "src/Object/defineProperty.ts": "ee8b786c82ae19799e0a0cb0c4ec1b929685413b6352efcff0be8607d85534fb",
+    "src/node-builtin-modules/vm.ts": "8663885631a08fb40d8a512fed663259531afeecaa6aaa1aa0530edf2c91148a",
+    "test/function-getter.spec.ts": "edcab3f36a97e239082e8f16f84defb3190b305f6874a23ce15a4cf90a401231",
+    "test/test262.spec.ts": "9eec9a48b356be83e25ea8ad9f75ed28a397f0a2664510f15709ce6504b48162"
+  },
+  "baseHashes": {
+    "src/ASTResolvers.ts": "4c6113cd8a5c2601b26590a033f4d4579b9ccc8bb79d6fac93f016eb793c36da",
+    "src/Object/defineProperty.ts": "22726846dc5e4ee68ccbc823a46d3a54ab4941258be0d642ec766672060391c7",
+    "src/node-builtin-modules/vm.ts": "4d99b87775ca28d91cf4eff3c3f7e644ca2f6a77fcd5cbf770b9c9a1e472e120",
+    "test/function-getter.spec.ts": null,
+    "test/test262.spec.ts": "02d2cdcb853efd13a48321a9b8b7a6630e35f757d16625fced74de586300f412"
+  },
+  "checks": [
+    "Frozen archive SHA256 before/after and git blobs match, git diff --check clean, typecheck clean",
+    "Locked archive SHA512 and each test/harness SHA256 verified. Pinned native 1118 files and 2224 variants matched. 165 active whole files (330 variants) inherited on baseline and all passing. No new upstream gain claimed.",
+    "Independent Node comparisons for inherited presence and receiver, __proto__ and stack keys, computed descriptor access order and invalid getter exception, finite recursive getter, compound assignment. Conditional inherited shadow also passed."
+  ],
+  "focused": "7 passed, 7 total\nTests:       141 passed, 141 total",
+  "findings": [
+    "Both round-one blockers resolved in independent controls."
+  ],
+  "limitations": [
+    "Functions only; restricted keys, incomplete descriptors and setters remain unsupported. P123 express-import checkpoint intentionally pending P125 update. No full suite."
+  ],
+  "artifacts": {
+    "review-active.log": "af3b64bce70e8b5ca573e0cdcd8773b6eeb8ab6905782a8667c65d2af0567eed",
+    "review-probes.log": "4c4fc5579e937efe519a449dd97dba24fc92ce21e4d2b6e75d6c08306d6879fc",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "db5fdf3656a2ec7c20d6f1672d2438aec5905adc866171492a7b214bef7cc345",
+    "review-native.log": "c702dd918c124d845d010ad47bd7e48591ec97f1bccf6853a22dabc106928f7c",
+    "review-probes.txt": "1129c3590b54cda0e4bf40235b4f18fc0d44916e4c18619f3ffc7f7f5e5ff998",
+    "review-round1.json": "a7a829d7213c0d59f4b3cc8138f2394669a34ba34f996d373b9811531a379fbe"
+  }
+}

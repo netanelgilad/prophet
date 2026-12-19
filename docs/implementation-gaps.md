@@ -3137,3 +3137,9 @@ No stable gap closes.
 REPORT-001 and OBJ-001 retain full Express initialization, function property definitions and lazy exports. The initial checkpoint is superseded by subsequent parser checks.
 TEST-001 retains [46 historical skips](agent-tasks/P123-express-import/test262-inventory.json).
 No stable gap closes.
+
+## P124 reconciliation — Lazy named getters on interpreted functions
+
+OBJ-001 and LANG-006 retain setters, redefinition, nonordinary and indexed targets, reserved or conversion names, callable data definitions, deletion and descriptor inspection. Getter recursion stops after 16 active calls. LEGACY-001 retains function and conditional vm sandbox limits. See the [survey](agent-tasks/P124-getter/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P124-getter/test262-inventory.json).
+No stable gap closes.

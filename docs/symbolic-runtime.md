@@ -382,3 +382,7 @@ For large array writes the heap can retain a property table with an explicit len
 ## Joint Boolean proofs across conditional prototype links
 
 A bounded truth table can collapse a pure Boolean identity when all rows agree. It uses up to four independent inputs, 64 evaluations and depth 12, sharing already evaluated nodes by identity. Mixed rows, extra inputs or non-Boolean operations yield no extra inference. The underlying observation can remain unknown even when an assertion relating it to its inputs is proved.
+
+## Lazy named getters on interpreted functions
+
+Getter-only named properties on ordinary interpreted constructor functions retain the getter function in a heap slot. Read-only attributes suppress assignment in sloppy code and cause a TypeError in strict code. The original receiver travels with prototype lookup. The internal slot is distinct from a guest property containing a function. The model defers setters, indexed names, conversion hooks and other exotic paths.

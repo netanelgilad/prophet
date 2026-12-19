@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P124 Lazy named getters on interpreted functions
+
+[Task](P124-getter/task.md), [review](P124-getter/review.md)
+and [validation](P124-getter/evidence.json). Root implemented getter storage and invocation and corrected two guard gaps after review. Codex exec_review surveyed the pinned corpus and native variants.
+/root/uppercase_review independently reviewed the change.
+
 ## P123 Pinned Express import graph
 
 [Task](P123-express-import/task.md), [review](P123-express-import/review.md)
