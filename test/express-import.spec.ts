@@ -92,7 +92,7 @@ const deprecationChecks=["Error.captureStackTrace","process.env.get","process.en
 const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
 // One abstract base class and the 41 concrete status constructors.
 const errorStartup=[...deprecationChecks,...Array(42).fill("util.inherits")];
-const versionsBoundary="Unmodeled host property 'versions': Node process warning API";
+const extnameBoundary="Unmodeled host property 'extname': Node POSIX path API";
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -122,11 +122,11 @@ function checkBody(value:Any|undefined,ctx:TExecutionContext) {
 function checkLazyStop(value:Any|undefined,parser:string) {
   if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
   expect(value.kind).toBe("unsupported");
-  expect(value.message).toBe(versionsBoundary);
-  // The CommonJS wrapper shifts the versions lookup one line.
+  expect(value.message).toBe(extnameBoundary);
+  // The CommonJS wrapper shifts the extname lookup one line.
   expect(value.frames[0]).toMatchObject({
-    sourceFile:join(directory,"node_modules/iconv-lite/lib/index.js"),
-    node:{type:"MemberExpression",loc:{start:{line:139}},property:{name:"versions"}}});
+    sourceFile:join(directory,"node_modules/type-is/node_modules/mime-types/index.js"),
+    node:{type:"MemberExpression",loc:{start:{line:17}},property:{name:"extname"}}});
   const frames=value.frames.map(f=>f.sourceFile);
   for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
     expect(frames).toContain(join(directory,path));
@@ -165,7 +165,7 @@ test("body-parser exports four lazy getters without loading a parser",()=>{
   checkSources(cli.program.sources,bodySources);
 },30000);
 
-for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches iconv-lite",()=>{
+for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches mime-types",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
   expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true,hierarchy:true,classes:41});
   const result=analyze();
@@ -181,7 +181,12 @@ for(const parser of parsers)test("reading body-parser."+parser+" loads only the 
     ...(parser==="raw"?[]:["content-type/package.json","content-type/index.js"]),
     ...(readsFirst?read.concat(errors):errors.concat(read)), "destroy/package.json","destroy/index.js",
     "raw-body/package.json","raw-body/index.js","iconv-lite/package.json","iconv-lite/lib/index.js",
-    "safer-buffer/package.json","safer-buffer/safer.js","iconv-lite/lib/bom-handling.js"];
+    "safer-buffer/package.json","safer-buffer/safer.js","iconv-lite/lib/bom-handling.js",
+    "iconv-lite/lib/streams.js","iconv-lite/lib/extend-node.js","unpipe/package.json","unpipe/index.js",
+    "on-finished/package.json","on-finished/index.js","ee-first/package.json","ee-first/index.js",
+    "type-is/package.json","type-is/index.js","media-typer/package.json","media-typer/index.js",
+    "type-is/node_modules/mime-types/package.json","type-is/node_modules/mime-types/index.js",
+    "mime-db/package.json","mime-db/index.js","mime-db/db.json"];
   checkSources(result.input.sources,[...bodySources,...sources.map(file=>"node_modules/"+file)]);
   expect(callsIn(result.current).map(c=>c.operation)).toEqual([...startup,
     ...(readsFirst?debugStartup.concat(errorStartup):errorStartup.concat(debugStartup)),
@@ -197,7 +202,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  for(const {completion} of [result,transport(versionsBoundary)]) {
+  for(const {completion} of [result,transport(extnameBoundary)]) {
     if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
     expect(completion.state).toBe("partial");
     expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
@@ -214,16 +219,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },30000);
 
-test("Express loads the Router before the query parser checks Symbol.iterator",()=>{
+test("Express loads the Router before an object literal prototype setter",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'iterator': Symbol API");
+  expect(result.diagnostic).toBe("Object literal prototype setters are not yet supported");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
+    if(!isExecutionBoundary(done))throw Error("Expected the object literal boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/object-inspect/index.js"),
+      node:{type:"ObjectExpression",loc:{start:{line:73}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -240,7 +248,7 @@ test("Express loads the Router before the query parser checks Symbol.iterator",(
     "express/lib/middleware/init.js","express/lib/middleware/query.js","express/node_modules/qs/package.json",
     "express/node_modules/qs/lib/index.js","express/node_modules/qs/lib/stringify.js","side-channel/package.json",
     "side-channel/index.js","es-errors/package.json","es-errors/type.js","object-inspect/package.json",
-    "object-inspect/index.js"].map(file=>"node_modules/"+file);
+    "object-inspect/index.js","object-inspect/util.inspect.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -249,14 +257,14 @@ test("Express loads the Router before the query parser checks Symbol.iterator",(
   }
 },30000);
 
-test("a skipped Express import completes alongside an unmodeled builtin",()=>{
+test("a skipped Express import completes alongside an unsupported prototype setter",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'iterator': Symbol API";
+  const diagnostic="Object literal prototype setters are not yet supported";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");

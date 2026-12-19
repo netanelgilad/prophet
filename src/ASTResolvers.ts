@@ -710,8 +710,9 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
         name = objectLiteralKey(key[0], key[1]);
         after = key[1];
       } else name = staticPropertyName(entry.key, after);
-      assert(entry.computed || entry.method || entry.shorthand || name !== "__proto__",
-        "Object literal prototype setters are not yet supported");
+      if (!entry.computed && !entry.method && !entry.shorthand && name === "__proto__") {
+        throw new UnsupportedAnalysisError("Object literal prototype setters are not yet supported");
+      }
       const value = evaluatePropertyValue(entry, name, after);
       if (needsContinuation(value[0])) return bindNormal(value, (item, afterValue) =>
         build(next, writeProperty(target, name, item, afterValue)));

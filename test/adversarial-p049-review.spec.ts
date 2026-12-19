@@ -104,8 +104,8 @@ test('independent undefined comparison review: defined sibling keeps its distinc
  const proof=flag?compared===false:compared===true;`);
 });
 test('independent undefined comparison review: object coercion is not silently elided',()=>{
- expect(()=>run(`const object={valueOf:function(){throw 9;}};const result=undefined<object;`))
- .toThrow('Symbolic relational coercion for these operands is not yet supported');
+ expect(run(`const object={valueOf:function(){throw 9;}};const result=undefined<object;`)[0])
+ .toMatchObject({kind:'unsupported',message:'Symbolic relational coercion for these operands is not yet supported'});
 });
 
 import {compareNumbers,choiceOf,resolveBoolean,assume} from '../src/symbolic';

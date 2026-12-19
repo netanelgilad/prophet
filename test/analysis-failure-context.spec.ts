@@ -35,16 +35,12 @@ test("an unsupported statement retains earlier console effects in its boundary",
 test("a noncallable invocation retains argument effects completed before the analysis failure", () => {
   const console = createConsoleModel();
   const initial = setVariablesInScope(nodeInitialExecutionContext, { console: console.module });
-  const failure = failureOf(() => evaluateCode(`
+  const [failure, checkpoint] = evaluateCode(`
     const notCallable = 1;
     notCallable(console.log("argument"));
-  `, initial));
-
-  // The VM still reports this legacy boundary as an analysis error. Retaining
-  // its context must not invent a program-visible TypeError completion.
-  expect(failure.message).toBe("Value is not callable");
-  const checkpoint = analysisFailureContext(failure)!;
-  expect(checkpoint).toBeDefined();
+  `, initial);
+  expect(failure).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:"Value is not callable"});
+  expect(checkpoint.value.uncaught).toBeUndefined();
   expect(console.inspectOutput(checkpoint)[0].chunks.map(chunk => chunk.value)).toEqual(["argument\n"]);
 });
 

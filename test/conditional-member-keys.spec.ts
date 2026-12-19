@@ -1,5 +1,5 @@
 import {execFileSync} from 'child_process';
-import {evaluateCode,nodeInitialExecutionContext,hasExecutionBoundary} from '../src';
+import {evaluateCode,nodeInitialExecutionContext,isForkedCompletion,hasExecutionBoundary} from '../src';
 import {setVariablesInScope} from '../src/execution-context/ExecutionContext';
 import {ESBoolean} from '../src/boolean/ESBoolean';
 import {Any,ESNumber,Undefined} from '../src/types';
@@ -94,7 +94,10 @@ test('cyclic choices fail boundedly before user continuation',()=>{
 });
 test('unsupported key and length leaves cannot be silently discarded',()=>{
  expect(()=>run('const a=[1,2];a[flag?0:true]=9;')).toThrow('Computed property access requires a concrete number or string');
- expect(()=>run('const a=[1,2];a.length=flag?0:-1;')).toThrow('Array length requires a concrete valid length');
+ const [done]=run('const a=[1,2];a.length=flag?0:-1;const size=a.length;');
+ if(!isForkedCompletion(done))throw Error("Expected both length paths");
+ expect(done.consequent[1].value.scope.size).toMatchObject({value:0});
+ expect(done.alternate[0]).toMatchObject({kind:"unsupported",message:"Array length requires a concrete valid length"});
 });
 test('unknown and segmented arrays retain their missing-position boundary',()=>{
  expect(()=>run('const result=input[0];',{input:ESArray()})).toThrow('Indexed reads require known element positions');

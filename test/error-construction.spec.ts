@@ -72,7 +72,9 @@ test("failed ordinary conversion is an interpreted TypeError", () => {
 });
 
 test("unmodeled object-literal prototype setters cannot fabricate successful conversion", () => {
-  expect(() => run('const result = Error({ __proto__: null });')).toThrow(/prototype setters.*not yet supported/);
+  const [done] = evaluateCode('const result = Error({ __proto__: null });',nodeInitialExecutionContext);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+    message:"Object literal prototype setters are not yet supported"});
   expect(run('const result = Error({ ["__proto__"]: null }).message;').result)
     .toMatchObject({ value: "[object Object]" });
 });
