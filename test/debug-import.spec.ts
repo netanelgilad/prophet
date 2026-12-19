@@ -762,10 +762,11 @@ test("Express Router reaches depd stack capture through its original dependencie
   expect(native(source)).toBe(true);
   const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Value is not callable");
+  expect(result.diagnostic).toMatch(/Error.captureStackTrace/);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(result.current.value.sourceFile).toBe(join(directory,"node_modules/depd/index.js"));
 
-  // The legacy non-callable diagnostic is nonspecific. Confirm the exact
+  // Confirm the exact
   // call site separately, without modifying any package or simulating a stack.
   const probe=`
     const marker={};
@@ -884,4 +885,46 @@ test("explicit HEAD dispatch overrides GET fallback and forwards an unhandled ne
     const facts=assume([],flag,head);
     expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
   }
+});
+
+test("Node stack hooks are writable and isolated across launches",()=>{
+  const source=`
+    const capture=Error.captureStackTrace, prepare=Error.prepareStackTrace;
+    const correct=Error.stackTraceLimit===10 && capture.name==="captureStackTrace" &&
+      capture.length===2 && TypeError.captureStackTrace===capture &&
+      prepare.name==="ErrorPrepareStackTrace" && prepare.length===2;
+    Error.stackTraceLimit=1;
+    Error.prepareStackTrace=()=>7;
+    Error.captureStackTrace=()=>9;
+    module.exports=correct && Error.captureStackTrace()===9 &&
+      Error.prepareStackTrace()===7 && Error.stackTraceLimit===1;
+  `;
+  expect(native(source)).toBe(true);
+  for(let i=0;i<2;i++)expect(analyze(source).completion).toMatchObject({value:true});
+});
+
+for(const input of ["","false","42","null","'abc'"])test("stack capture rejects primitive "+input,()=>{
+  const source=`
+    try { Error.captureStackTrace(${input}); }
+    catch(error) { module.exports=error instanceof TypeError && error.message==="invalid_argument"; }
+  `;
+  expect(native(source)).toBe(true);
+  expect(analyze(source).completion).toMatchObject({value:true});
+});
+
+test("an unsupported stack capture leaves the primitive rejection branch intact",()=>{
+  const source=`
+    const target=process.env.CAPTURE==="yes"?{}:null;
+    try { Error.captureStackTrace(target); module.exports="captured"; }
+    catch(error) { module.exports=error.name; }
+  `;
+  expect(native(source,{CAPTURE:"yes"})).toBe("captured");
+  expect(native(source,{CAPTURE:"no"})).toBe("TypeError");
+  const result=analyze(source,{env:{CAPTURE:{select:{condition:{ref:"flag"},then:"yes",else:"no"}}}},
+    {flag:{symbolic:"boolean"}});
+  expect(result.diagnostic).toMatch(/Error.captureStackTrace/);
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done))throw Error("expected separate stack outcomes");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.alternate[0]).toMatchObject({value:"TypeError"});
 });

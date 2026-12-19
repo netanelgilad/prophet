@@ -13,6 +13,7 @@ import { createJobQueue } from "../jobs";
 import { Math as ESMath } from "../math/Math";
 import { createConsoleModel } from "../node/console";
 import { symbolicTCPBind } from "../node/bind";
+import { installErrorStackHooks } from "../node/error-stack";
 import { createNetModel } from "../node/net";
 import { createEventEmitterModel } from "../node/events";
 import { createHTTPModel } from "../node/http";
@@ -105,9 +106,9 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   Object.assign(global, { hostSlots: Object.freeze({ "node.nextTick": nextTick.state,
     "node.fs": filesystem.state, "node.url.deprecation": url.state, externalEvents: externalEvents.state,
     ...(environment === undefined ? {} : { "node.environment": environment.state }) }) });
-  const initial = ExecutionContext({ global, thisValue: global,
+  const initial = installErrorStackHooks(ExecutionContext({ global, thisValue: global,
     ...(processModel.initialHeap && { heap: processModel.initialHeap }),
-    evaluationBudget: { remaining: options.maxSteps } });
+    evaluationBudget: { remaining: options.maxSteps } }));
   try {
     if (!filename.endsWith(".cjs") && !filename.endsWith(".js")) {
       throw new Error("CLI entry formats other than .cjs and .js are not yet supported");
