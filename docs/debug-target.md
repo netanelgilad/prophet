@@ -190,3 +190,7 @@ Object.getOwnPropertySymbols returns a fresh empty list only for proven string-o
 ## Pinned Node version in the launch state
 
 The pinned CLI supplies process.versions.node as 24.21.0. Undeclared version data and incomplete metadata remain guarded. No version is inferred from the machine running the analysis.
+
+## Node Transform identity and prototype
+
+The stream and node:stream exports share a Transform function and its prototype. The model guards calls, construction and unknown properties. No stream event is inferred.

@@ -1,0 +1,44 @@
+{
+  "task": "P151",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "dcef6ff6b36c5ae56b820310cd3e2f649b8bed5d",
+  "base": "44e62348006a9c0a5464c114a48264b8e1c58c6e",
+  "before": {
+    "src/node/opaque.ts": "18f5e9224bb79387126b4a51859e41fac0cddded50155dbcbf1af340d5a11df7",
+    "test/node-process-versions.spec.ts": "0f9ae0c08c3d34f827a871522707960525d3559069ab4c8c2a3b598de105fdf7",
+    "test/node-stream-transform.spec.ts": "bb85363d258799702fb9972d13d8e51c435174a2138ac8e1b1bb0b005e6c3098"
+  },
+  "after": {
+    "src/node/opaque.ts": "18f5e9224bb79387126b4a51859e41fac0cddded50155dbcbf1af340d5a11df7",
+    "test/node-process-versions.spec.ts": "0f9ae0c08c3d34f827a871522707960525d3559069ab4c8c2a3b598de105fdf7",
+    "test/node-stream-transform.spec.ts": "bb85363d258799702fb9972d13d8e51c435174a2138ac8e1b1bb0b005e6c3098"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "1072505716ac7c7e07b7c2658f20b99f6af22fac9e7ecb351764c94359ead8b8",
+    "independent-before.txt": "1072505716ac7c7e07b7c2658f20b99f6af22fac9e7ecb351764c94359ead8b8",
+    "independent-checks.json": "f1bc2015e530f60b18182604ae70a3e7b985a9cdf5747cc965966ae71a5a44e7",
+    "independent-extra.log": "dd0a577e0fe9e5a8c505c2562c0ff40686597d396313888d660ade1a5ee9b23f",
+    "independent-extra.ts": "77196bd32efa30ab1f70ce1773ea3d395ccd3259bd05a12bdaeee8ffe374f1d8",
+    "independent-files": "8765dd10e94764c00b182bdb41c615a88a4771cf78c7f32beff193059b7df1f4",
+    "independent-initial.log": "41b69a7f6ed77bc164102e0bb7f710cf23cd8eaae73032f794a34291400fd1cc",
+    "independent-initial.ts": "7104c25ee33ad8b73002d0614e17528fb5389257175388928a655c0fa3ba598c",
+    "independent-native.json": "314229240c20f1aeed97f41794e4152bc228481e96da811c917450781eb7cd37",
+    "independent-scratch-types.log": "22039afe4873770b5189f1f9d3fc63f2b81a12dd1bae154706d26c331c2e6ea8",
+    "independent-tests.log": "435db022db3eb7dd6927e25c10696704216742970ba28b6dd2089f15c29a1816",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "149 tests across four focused suites passed on git archive dcef6ff including CLI cycle and native process and stream checks.",
+    "Typecheck on clean frozen archive passed. Prior simultaneous scratch test introduced unused-import diagnostics on scratch file only.",
+    "14 additional guard and branch controls passed, including util.inherits call and Function.prototype.apply, and two unrelated gap controls. Initial run expected no util.inherits trace and generic reflection support. Corrected independent oracle for the host effect and verified gaps also on plain objects.",
+    "Verified lock archive checksums and seven installed files against P150 manifest. Pinned Node confirms stream aliases, prototype cycle and both iconv-lite encoder and decoder prototype parents. Prophet stops on streams.js:37 Object.create call before invoking Transform."
+  ],
+  "findings": [],
+  "limitations": [
+    "Transform provides function identity and guarded prototype only. Duplex ancestry, construction, stream operations and descriptor behavior remain unmodeled.",
+    "Generic Object.getPrototypeOf and Object.prototype.propertyIsEnumerable are absent for plain objects too. Their diagnostics precede Transform-specific guards."
+  ]
+}

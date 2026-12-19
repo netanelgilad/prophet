@@ -1,8 +1,8 @@
-# Next work after P150
+# Next work after P151
 
 ## Current checkpoint
 
-Trace the next import in the stream setup.
+Support descriptor maps for ordinary prototype creation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

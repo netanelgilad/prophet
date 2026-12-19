@@ -1,0 +1,40 @@
+{
+  "worker": "Codex lookahead_review",
+  "task": "P151",
+  "base": "44e62348006a9c0a5464c114a48264b8e1c58c6e",
+  "spec": "5877e5c41e58897a999e643ad69caf7972934593",
+  "implementation": "dcef6ff6b36c5ae56b820310cd3e2f649b8bed5d",
+  "head": "dcef6ff6b36c5ae56b820310cd3e2f649b8bed5d",
+  "verified": "dcef6ff6b36c5ae56b820310cd3e2f649b8bed5d",
+  "before": {
+    "src/node/opaque.ts": "449159daf695b5d41785ba64c20ff3d743a58efe98079919293feea6a5d118e5",
+    "test/node-process-versions.spec.ts": "2593ad3fb9ec01a05e13ac34480a0961ca9b51f485017f404c15b34be854bc33",
+    "test/node-stream-transform.spec.ts": null
+  },
+  "after": {
+    "src/node/opaque.ts": "18f5e9224bb79387126b4a51859e41fac0cddded50155dbcbf1af340d5a11df7",
+    "test/node-process-versions.spec.ts": "0f9ae0c08c3d34f827a871522707960525d3559069ab4c8c2a3b598de105fdf7",
+    "test/node-stream-transform.spec.ts": "bb85363d258799702fb9972d13d8e51c435174a2138ac8e1b1bb0b005e6c3098"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "26 spec failures at baseline, then 44 tests across both changed specs green. Focused 264 tests across 8 suites and noEmit passed.",
+    "stream alias stability, CLI constructor/prototype cycle graph, mutation and metadata boundaries, preserved argument effects, no returned value or instance on unsupported operation, guarded siblings.",
+    "Pinned Node v24.21.0 imports iconv-lite 0.4.24 with streams. Both exported class prototypes inherit from stream.Transform.prototype. Yarn archive SHA512 and installed files verified including safer-buffer 2.1.2.",
+    "Unmodified iconv-lite now reaches Object.create at lib/streams.js:37 (wrapped line 38). Real bin/prophet.js probes for all four body-parser lazy imports stop there, entry env closed empty with pipe outputs, 689-file pinned dependency tree, max-steps 100000, max-events 0."
+  ],
+  "limitations": [
+    "Opaque stream.Transform callable and prototype references only. Invocation attempts trace and stop. No allocation, stream execution, Duplex ancestry, descriptors or mutation. Object.create on this partial prototype and descriptor maps not modeled.",
+    "Host API outside Test262. No full suite, docs, Express fixture edits or push."
+  ],
+  "artifacts": {
+    "red.log": "2fd91bcd1ab02a6bb952d706651db4fed46d75aaf054a54051c9a1a9f24cedb3",
+    "first.log": "f43eeefdf7a86332459d28dbf2eae8a1a07c36e9c868fffba436a7bd9bdde62b",
+    "focused.log": "4b432fd6a2d6194c70dfe386f11a227bcfa8e0cdbbccf1cbeed77d803c9fc3a5",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive.json": "4bd81a85e825a6e85e281612021ff1e667f64f9342eeee648b7aa0299168fa5b",
+    "native.json": "4b8b28cc37d3ec26dcfde36f15fda6466639d628cb98a695fe046c80883cf000",
+    "parser.json": "ccbb1944da9b63e725514be13db5b8acdbc4d1c5a3695f2a12783c70bf8c73ed"
+  }
+}

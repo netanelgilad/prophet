@@ -3299,3 +3299,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain additional version keys, mutation, enumeration and contexts without launch facts.
 TEST-001 retains [46 historical skips](agent-tasks/P150-node-versions/test262-inventory.json).
 No stable gap closes.
+
+## P151 reconciliation — Node Transform identity and prototype
+
+LIB-001 and OBJ-001 retain construction, invocation, stream events and unknown inheritance.
+TEST-001 retains [46 historical skips](agent-tasks/P151-transform-prototype/test262-inventory.json).
+No stable gap closes.

@@ -236,3 +236,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P149 Own symbols on complete string-only values](../agent-tasks/P149-own-symbols/task.md) — A list of known string properties alone cannot exclude symbol properties.
 
 - [P150 Pinned Node version in the launch state](../agent-tasks/P150-node-versions/task.md) — Runtime version is part of the input state.
+
+- [P151 Node Transform identity and prototype](../agent-tasks/P151-transform-prototype/task.md) — A callable export lets the interpreter follow setup without running a stream.

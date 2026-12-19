@@ -1183,3 +1183,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P149](agent-tasks/P149-own-symbols/task.md) Use registered symbols for concrete identity checks.
 
 [P150](agent-tasks/P150-node-versions/task.md) Trace the next import in the stream setup.
+
+[P151](agent-tasks/P151-transform-prototype/task.md) Support descriptor maps for ordinary prototype creation.

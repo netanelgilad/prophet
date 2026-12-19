@@ -1,0 +1,10 @@
+{
+  "node": "v24.21.0",
+  "alias": true,
+  "ctor": true,
+  "type": "function",
+  "prototype": "object",
+  "iconv": true,
+  "encoder": true,
+  "decoder": true
+}

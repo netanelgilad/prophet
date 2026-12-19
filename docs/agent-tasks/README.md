@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P151 Node Transform identity and prototype
+
+[Task](P151-transform-prototype/task.md), [review](P151-transform-prototype/review.md)
+and [validation](P151-transform-prototype/evidence.json). Codex lookahead_review modeled the stream export and protected its opaque prototype.
+Codex uppercase_review independently reviewed the change.
+
 ## P150 Pinned Node version in the launch state
 
 [Task](P150-node-versions/task.md), [review](P150-node-versions/review.md)
