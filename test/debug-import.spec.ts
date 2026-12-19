@@ -717,7 +717,7 @@ test("Express Route installs methods from the pinned HTTP catalog",()=>{
   expect(result.completion).toMatchObject({value:true});
 });
 
-test("Express Route reaches handler argument collection during registration",()=>{
+test("Express Route reaches array-like slicing of handler arguments",()=>{
   installExpressRoute();
   const source=`
     const Route=require("express/lib/router/route");
@@ -731,5 +731,5 @@ test("Express Route reaches handler argument collection during registration",()=
     METHOD:{select:{condition:{ref:"head"},then:"HEAD",else:"POST"}}
   },stdout:"pipe",stderr:"pipe"},{head:{symbolic:"boolean"}});
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/Implicit arguments objects/);
+  expect(result.diagnostic).toMatch(/generic non-array slice receivers/);
 });
