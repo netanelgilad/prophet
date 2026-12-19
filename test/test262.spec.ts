@@ -799,6 +799,12 @@ const activeCorpus = [
   "built-ins/Number/isNaN/nan.js",
   "built-ins/Number/isNaN/not-nan.js",
   // Coercing global isNaN.
+  "built-ins/isFinite/S15.1.2.5_A2.6.js",
+  "built-ins/isFinite/S15.1.2.5_A2.7.js",
+  "built-ins/isFinite/return-abrupt-from-tonumber-number-symbol.js",
+  "built-ins/isFinite/return-abrupt-from-tonumber-number.js",
+  "built-ins/isFinite/return-false-on-nan-or-infinities.js",
+  "built-ins/isFinite/return-true-for-valid-finite-numbers.js",
   "built-ins/isNaN/return-abrupt-from-tonumber-number-symbol.js",
   "built-ins/isNaN/S15.1.2.4_A2.6.js",
   "built-ins/isNaN/S15.1.2.4_A2.7.js",
