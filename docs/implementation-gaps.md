@@ -2991,3 +2991,9 @@ No stable gap closes.
 PATH-001/002 retain open strings, missing cwd, non-string resolver results, object diagnostics, descriptors and Win32. HOST-002 retains Error stack hooks. The pinned test-path-relative.js requires the Node common/assert harness and Win32 support.
 TEST-001 retains [46 historical skips](agent-tasks/P100-router/test262-inventory.json).
 No stable gap closes.
+
+## P101 reconciliation — Conditional Express Route dispatch
+
+HTTP-001/004 and HOST-002 retain actual URL dispatch, socket delivery, deferred next calls and the setImmediate threshold. Tests call Route.dispatch synchronously with supplied objects.
+TEST-001 retains [46 historical skips](agent-tasks/P101-dispatch/test262-inventory.json).
+No stable gap closes.

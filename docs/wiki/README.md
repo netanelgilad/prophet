@@ -132,3 +132,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P099 Proxy decisions in request 2.88.0](../agent-tasks/P099-request-proxy/task.md) — A configured proxy and a proxy actually selected on this path are different observations.
 
 - [P100 POSIX relative paths and Router dependencies](../agent-tasks/P100-router/task.md) — Look up resolve again for the second operand. Resolving the first one can change it.
+
+- [P101 Conditional Express Route dispatch](../agent-tasks/P101-dispatch/task.md) — Returning from next resumes the caller. Inspect effects on both sides of that call.

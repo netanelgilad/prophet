@@ -1,0 +1,25 @@
+{
+  "worker": "Codex exec_review",
+  "base": "e8aa0768333674c24066f1219c0b14c726d11bf9",
+  "head": "6c1638273aebe56ca31702e34a09204ebc6b598d",
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "test/debug-import.spec.ts": "9352d25e8d1cd7510fd296d94e3b65f1598943f46588ed770ed4275444b8ab12"
+  },
+  "scope": "Three symbolic fixture checks import unchanged Express Route. Direct dispatch on supplied requests and response objects, no server lifecycle. Source hashes checked by installExpressRoute.",
+  "checks": [
+    "Initial HEAD/POST and conditional throw controls passed before adding explicit HEAD. No VM changes needed.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts: 32 passed, 0 skipped",
+    "Six concrete native checks cover HEAD fallthrough, POST miss, normal and recovered error flows, explicit HEAD priority with unhandled error, GET success. Effect graph checks ordered per-handler environment reads on hit and absence on miss.",
+    "git diff --cached --check clean"
+  ],
+  "artifacts": {
+    "first.log": "d79d6e3a9e899850c70f020b0b20446de56ec097da0c9b74072a3512ef88ff71",
+    "focused.log": "84f5ef35574480141198355d0dc5e3b388b2de3a0d7e59870fa9d5ec878f553b"
+  },
+  "gaps": [
+    "Caller test only. No URL routing or real HTTP transport. Synchronous next and freeze below setImmediate yield threshold.",
+    "Base e8aa076 contains inherited test/test262.spec.ts conflict markers fixed separately in de6af60. Root handles replay, full checks and typecheck."
+  ]
+}

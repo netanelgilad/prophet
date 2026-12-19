@@ -1072,3 +1072,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P099](agent-tasks/P099-request-proxy/task.md) The unchanged request helper now distinguishes direct access and proxy selection. Continue through Express Router dependencies.
 
 [P100](agent-tasks/P100-router/task.md) The original Router import reaches depd stack capture. Preserve this host boundary through the CLI.
+
+[P101](agent-tasks/P101-dispatch/task.md) Express Route dispatch preserves normal and error continuations. Continue through the stack hook used by the Router factory dependency.

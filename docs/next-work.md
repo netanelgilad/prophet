@@ -1,8 +1,8 @@
-# Next work after P100
+# Next work after P101
 
 ## Current checkpoint
 
-The original Router import reaches depd stack capture. Preserve this host boundary through the CLI.
+Express Route dispatch preserves normal and error continuations. Continue through the stack hook used by the Router factory dependency.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

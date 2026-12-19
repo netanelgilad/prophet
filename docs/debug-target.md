@@ -102,3 +102,7 @@ The constructor sets ordinary properties on the compiled regular expression. The
 ## Two arrivals through Express Layer
 
 A caller creates one Layer for /health/:id and passes parsed requests from http.createServer through match and handle_request. Only hits read PUBLIC_LABEL and increment visits. A malformed ID yields invalid and a miss yields miss. Two hits yield hit1:a/b then hit2:a/b. The horizon includes zero, one and two arrivals. The zero-response history includes distinct idle and failed-bind paths. A call to end establishes neither delivery nor a finish event.
+
+## Conditional Express Route dispatch
+
+A HEAD request can reach GET handlers until an explicit HEAD handler takes priority. POST misses skip those reads. On a thrown branch a four-argument handler can recover and resume ordinary dispatch. An unhandled next(error) reaches the outer callback. These are direct calls on registered routes.

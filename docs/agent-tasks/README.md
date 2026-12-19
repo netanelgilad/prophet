@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P101 Conditional Express Route dispatch
+
+[Task](P101-dispatch/task.md), [review](P101-dispatch/review.md)
+and [validation](P101-dispatch/evidence.json). Codex exec_review implemented dispatch tests. Root replayed all 108 added lines over the reviewed Router probe.
+Codex lookahead_review independently reviewed the change.
+
 ## P100 POSIX relative paths and Router dependencies
 
 [Task](P100-router/task.md), [review](P100-router/review.md)
