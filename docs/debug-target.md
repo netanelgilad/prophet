@@ -274,3 +274,7 @@ Prototype reads now include the legacy getter descriptor used by dunder-proto. U
 ## Error data descriptors and property key conversion
 
 Native Error instances can carry configurable message and name data descriptors. Unsupported key conversion stops before an apparent fallback can mutate an error.
+
+## Typed array constructor links
+
+The constructor chain from Uint8Array through the shared typed array constructor to Function.prototype is observable. Typed storage and arbitrary methods remain outside this check.

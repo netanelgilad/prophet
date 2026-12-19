@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P174 Typed array constructor links
+
+[Task](P174-typed-array-links/task.md), [review](P174-typed-array-links/review.md)
+and [validation](P174-typed-array-links/evidence.json). Codex root implemented constructor identity links.
+Codex uppercase_review independently reviewed the change.
+
 ## P173 Error data descriptors and property key conversion
 
 [Task](P173-error-data/task.md), [review](P173-error-data/review.md)

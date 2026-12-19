@@ -282,3 +282,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P172 Legacy prototype getter](../agent-tasks/P172-legacy-proto/task.md) — An inherited getter receives the lookup receiver even when the getter came from a different object.
 
 - [P173 Error data descriptors and property key conversion](../agent-tasks/P173-error-data/task.md) — A fallback conversion method cannot be selected while an earlier method may still be callable.
+
+- [P174 Typed array constructor links](../agent-tasks/P174-typed-array-links/task.md) — A known constructor link can be inspected independently of storage semantics.

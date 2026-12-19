@@ -1,8 +1,8 @@
-# Next work after P173
+# Next work after P174
 
 ## Current checkpoint
 
-Verify message and name on the unsupported charset path.
+Continue the get-intrinsic global checks.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

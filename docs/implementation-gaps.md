@@ -3437,3 +3437,9 @@ No stable gap closes.
 OBJ-001 and TEST-001 retain opaque coercion, unsupported descriptors and remaining upstream files. See the [survey](agent-tasks/P173-error-data/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P173-error-data/test262-inventory.json).
 No stable gap closes.
+
+## P174 reconciliation — Typed array constructor links
+
+LIB-001, OBJ-001 and TEST-001 retain typed storage, construction, mutations and 21 harness-blocked files. See the [survey](agent-tasks/P174-typed-array-links/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P174-typed-array-links/test262-inventory.json).
+No stable gap closes.
