@@ -2955,3 +2955,9 @@ No stable gap closes.
 ## P094 native comparison portability
 
 TEST-001 and TEST-004 remain open. The [stdin change](agent-tasks/P094fix-stdin/task.md) preserves the complete selection and resolves the observed argument size failure locally. Child runtime, output and resource limits remain. The [46 historical skips](agent-tasks/P094fix-stdin/test262-inventory.json) are unchanged.
+
+## P095 reconciliation — Two arrivals through Express Layer
+
+HTTP-001/HOST-002 and SECURITY-001/002 retain arbitrary URLs, longer schedules, real socket outcomes, actual response delivery, full Express routing and automatic incident classification. No new language surface is claimed.
+TEST-001 retains [46 historical skips](agent-tasks/P095-layer-events/test262-inventory.json).
+No stable gap closes.

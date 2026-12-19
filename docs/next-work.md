@@ -1,8 +1,8 @@
-# Next work after P094
+# Next work after P095
 
 ## Current checkpoint
 
-The original Layer decodes valid IDs and annotates malformed inputs with status 400. Follow these paths through queued HTTP arrivals.
+The CLI preserves all 13 response histories. Continue into Express Route registration and method dispatch.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

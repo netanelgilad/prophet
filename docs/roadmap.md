@@ -1060,3 +1060,5 @@ compiler in Express, with unfinished paths beside successful calls.
 See the [real package checkpoint](real-world-target.md#real-package-checkpoint-at-p093) for entry points, observations and remaining limits.
 
 [P094](agent-tasks/P094-decode-component/task.md) The original Layer decodes valid IDs and annotates malformed inputs with status 400. Follow these paths through queued HTTP arrivals.
+
+[P095](agent-tasks/P095-layer-events/task.md) The CLI preserves all 13 response histories. Continue into Express Route registration and method dispatch.

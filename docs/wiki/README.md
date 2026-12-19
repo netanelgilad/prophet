@@ -120,3 +120,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P094 Decoding route parameters](../agent-tasks/P094-decode-component/task.md) — decodeURI preserves reserved escape spelling. decodeURIComponent decodes it and raises URIError on invalid UTF-8.
 
 - [RegExp test transport](../agent-tasks/P094fix-stdin/task.md) — A growing Test262 selection can exceed the platform limit for a single argument. Send variable-sized source through stdin and keep the command fixed.
+
+- [P095 Two arrivals through Express Layer](../agent-tasks/P095-layer-events/task.md) — Project symbolic return values with the path facts. A merged value can lack a concrete payload while its result on each path is exact.

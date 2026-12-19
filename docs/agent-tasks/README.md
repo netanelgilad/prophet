@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P095 Two arrivals through Express Layer
+
+[Task](P095-layer-events/task.md), [review](P095-layer-events/review.md)
+and [validation](P095-layer-events/evidence.json). Root implemented the native and CLI comparisons and shared the graph decoder between integration specs.
+Codex lookahead_review independently reviewed the change.
+
 ## P094 follow-up for native RegExp validation
 
 [Linux failure, correction and independent checks](P094fix-stdin/task.md).
