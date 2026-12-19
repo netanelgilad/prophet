@@ -3161,3 +3161,9 @@ No stable gap closes.
 LIB-001 and SYM-004 retain unclassified objects, depth and pair limits of 16 and five metadata failures in the survey. See the [survey](agent-tasks/P127-pow/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P127-pow/test262-inventory.json).
 No stable gap closes.
+
+## P128 reconciliation — Opaque module identity and unknown globals
+
+LIB-001 and REPORT-001 retain hook behavior and unresolved global reads.
+TEST-001 retains [46 historical skips](agent-tasks/P128-opaque-host/test262-inventory.json).
+No stable gap closes.

@@ -1,8 +1,8 @@
-# Next work after P127
+# Next work after P128
 
 ## Current checkpoint
 
-Preserve the identity of async_hooks on load.
+Distinguish setImmediate detection from scheduling.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

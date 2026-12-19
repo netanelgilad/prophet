@@ -190,3 +190,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P126 Unsupported CommonJS builtins](../agent-tasks/P126-builtin-boundary/task.md) — A recognized builtin can still lack a runtime model.
 
 - [P127 Exponentiation in bytes](../agent-tasks/P127-pow/task.md) — Conversion order matters even when an exponent determines the result.
+
+- [P128 Opaque module identity and unknown globals](../agent-tasks/P128-opaque-host/task.md) — Importing a module does not establish the behavior of its members.

@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P128 Opaque module identity and unknown globals
+
+[Task](P128-opaque-host/task.md), [review](P128-opaque-host/review.md)
+and [validation](P128-opaque-host/evidence.json). Codex root added the async_hooks identity and typed global boundaries.
+Codex exec_review independently reviewed the change.
+
 ## P127 Exponentiation in bytes
 
 [Task](P127-pow/task.md), [review](P127-pow/review.md)

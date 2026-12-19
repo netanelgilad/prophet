@@ -394,3 +394,7 @@ A recognized builtin without a registered model stops its path as unsupported. I
 ## Exponentiation in bytes
 
 Math.pow supports classified operands with ordered coercion and bounded branching. Math.E and Math.PI reads support numeric initialization. This advances bytes without replacing its code.
+
+## Opaque module identity and unknown globals
+
+The CommonJS async_hooks object has stable identity. Its operations remain unsupported. Unresolved global probes in the CLI preserve a typed boundary and sibling results.

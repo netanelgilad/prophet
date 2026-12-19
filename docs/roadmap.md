@@ -1134,3 +1134,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P126](agent-tasks/P126-builtin-boundary/task.md) Model numeric initialization in bytes.
 
 [P127](agent-tasks/P127-pow/task.md) Preserve the identity of async_hooks on load.
+
+[P128](agent-tasks/P128-opaque-host/task.md) Distinguish setImmediate detection from scheduling.

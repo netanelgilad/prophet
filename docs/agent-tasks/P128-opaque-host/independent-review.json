@@ -1,0 +1,38 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "224b57735c8fd72e793b1f35725f1792f14b466e",
+  "base": "52d3a6fa73d4bb30736698fcf3da333f949f6bc2",
+  "before": {
+    "src/cli/runtime.ts": "167d596ade73ed2a5f0dd6d6fceb7ad24ff924dc02c90cf27e2f700cc8208373",
+    "test/cli-imports.spec.ts": "00e75ef0a3e2b43f8f49350289967a1a813c261461a17c54ab0840204f321603",
+    "test/cli-runtime.spec.ts": "c5e4d15808e7a5929e42e508854f648b8d0012f57cf3e4e268b82a02b4f699ed",
+    "test/express-import.spec.ts": "3ca53a04a2fbe592091952fc520419a202528e9edd201f2670985fbfa0dbba74",
+    "test/node-opaque-builtins.spec.ts": "a51476e35ac00d796b6ab1f615c237c266eda2b9e65cc31c65a447ceaa6c2a9c"
+  },
+  "after": {
+    "src/cli/runtime.ts": "167d596ade73ed2a5f0dd6d6fceb7ad24ff924dc02c90cf27e2f700cc8208373",
+    "test/cli-imports.spec.ts": "00e75ef0a3e2b43f8f49350289967a1a813c261461a17c54ab0840204f321603",
+    "test/cli-runtime.spec.ts": "c5e4d15808e7a5929e42e508854f648b8d0012f57cf3e4e268b82a02b4f699ed",
+    "test/express-import.spec.ts": "3ca53a04a2fbe592091952fc520419a202528e9edd201f2670985fbfa0dbba74",
+    "test/node-opaque-builtins.spec.ts": "a51476e35ac00d796b6ab1f615c237c266eda2b9e65cc31c65a447ceaa6c2a9c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "dc9bbf5a9b962153383670e6d4b44d28085879d7351a34911e759128e3f5f4ad",
+    "review-runtime.log": "aced91e8ef5567547d8ed7a52fc2cdbcf155606d24cb91699d0275ea7114eedd",
+    "review-related.log": "67aa68ad1dc58643cc9910fe8dac410bf1fbff95485b998f9ee51f23e88052e7",
+    "recheck-focused.log": "0fb814fc35a42af0fa780fce7819cb9fbea98184793d441cb1822590b1556668",
+    "recheck-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recheck-before.txt": "1336c09771e7fbd6e4ddb3c11575e7275312d1ffa7d6a1e17504aebf19810d8c",
+    "recheck-after.txt": "1336c09771e7fbd6e4ddb3c11575e7275312d1ffa7d6a1e17504aebf19810d8c"
+  },
+  "checks": [
+    "First revision 20b2a0c: 92 affected tests green, additional 153/154 broader CLI tests green with stale typeof fetch expectation. Corrected 224b577 changes only that test.",
+    "Aggregate frozen diff, tsc --noEmit and 183 executions in 6 suites green (incl repeated cli-imports fixtures plus 10 new controls). Confirmed direct globals, presence, writes, lexical shadow, async_hooks aliases, opaque reads and writes, node:tls caught neither by guest catch nor executed on skipped sibling.",
+    "Express native load and CLI current boundary at on-finished/index.js:32 after ee-first. Both graph and runFile guard skipped dependency without depd effects. Missing async_hooks on unconfigured generic loaders still correctly stops."
+  ],
+  "limitations": [
+    "Opaque module identity only. No async resource methods or global scheduling. Conditional import remains a partial analysis. No full suite."
+  ]
+}
