@@ -3419,3 +3419,9 @@ No stable gap closes.
 OBJ-001 and LIB-001 retain opaque stack values, unsupported targets, inherited writes and formatting.
 TEST-001 retains [46 historical skips](agent-tasks/P170-error-stack/test262-inventory.json).
 No stable gap closes.
+
+## P171 reconciliation — Conditional Error prototype changes
+
+OBJ-001, SYM-004 and TEST-001 retain incomplete host chains, coded Node errors and the prototype walk budget. See the [survey](agent-tasks/P171-error-prototypes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P171-error-prototypes/test262-inventory.json).
+No stable gap closes.

@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P171 Conditional Error prototype changes
+
+[Task](P171-error-prototypes/task.md), [review](P171-error-prototypes/review.md)
+and [validation](P171-error-prototypes/evidence.json). Codex root implemented prototype tracking and corrected coded error and joined constructor cases.
+Codex lookahead_review independently reviewed the change.
+
 ## P170 Lazy Error stack capture
 
 [Task](P170-error-stack/task.md), [review](P170-error-stack/review.md)

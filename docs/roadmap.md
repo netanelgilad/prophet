@@ -1224,3 +1224,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P169](agent-tasks/P169-reflect-apply/task.md) Track the prototype reads in the unchanged binding helpers.
 
 [P170](agent-tasks/P170-error-stack/task.md) Carry native Error identity through prototype changes.
+
+[P171](agent-tasks/P171-error-prototypes/task.md) Check the inherited prototype getter used by dependencies.

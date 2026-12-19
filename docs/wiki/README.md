@@ -276,3 +276,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P169 Reflect.apply argument collection](../agent-tasks/P169-reflect-apply/task.md) — A callable target must be checked before observing argument getters.
 
 - [P170 Lazy Error stack capture](../agent-tasks/P170-error-stack/task.md) — Recording stack creation does not establish the formatted stack text.
+
+- [P171 Conditional Error prototype changes](../agent-tasks/P171-error-prototypes/task.md) — Brand each constructed object before merging symbolic message paths.

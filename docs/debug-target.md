@@ -262,3 +262,7 @@ Reflect.apply checks the callable and object arguments before collecting indexed
 ## Lazy Error stack capture
 
 Modeled native errors retain pending stack capture state. Observing unsupported stack content stops execution. The host extension is checked against pinned Node.
+
+## Conditional Error prototype changes
+
+A constructed Error can acquire a modeled prototype on one branch. Alias reads follow that branch and cycle failure preserves the previous link. Coded host errors retain uncertain links.

@@ -1,0 +1,50 @@
+{
+  "task": "P171",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes requested",
+  "verified": "d609049ec50f4a2f240d15ca4793b1ffd5db6be5",
+  "base": "40b8e19d3742a639a2ec404cae001ca5635d8622",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "279a98b0c1ae89aa8d7650cb376e1936a2fbf5b70f35d9e7604507c45f6be630",
+    "src/Object/getPrototypeOf.ts": "b3517a307fc772707afd1b1467817413862f42f316c51f50ffa67487881847ac",
+    "src/Object/setPrototypeOf.ts": "54cdb6aafdb2edef7adbc585ce30532aa7826b4aae7229bfa5c960a930e8fa28",
+    "src/error/Error.ts": "f6fe855666fb0270dc88dec92bfd22e214eb45a0db1a8495deda526c7bc1c483",
+    "src/execution-context/Heap.ts": "437bc5cbd6dc1a032a7c3ffdd09e8dabee775deadb5b51fd398a50f5bd182de1",
+    "test/object-set-prototype-of.spec.ts": "cb5bce4c9d2ad95426cca972c2a42e68887a6f76a2ea45841680c40f83e4ba8c",
+    "test/test262.spec.ts": "cd20df14208a6aa933aa3cc8ecc70ad18f75450d3f2a979012ee7fc6a24f8600"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "279a98b0c1ae89aa8d7650cb376e1936a2fbf5b70f35d9e7604507c45f6be630",
+    "src/Object/getPrototypeOf.ts": "b3517a307fc772707afd1b1467817413862f42f316c51f50ffa67487881847ac",
+    "src/Object/setPrototypeOf.ts": "54cdb6aafdb2edef7adbc585ce30532aa7826b4aae7229bfa5c960a930e8fa28",
+    "src/error/Error.ts": "f6fe855666fb0270dc88dec92bfd22e214eb45a0db1a8495deda526c7bc1c483",
+    "src/execution-context/Heap.ts": "437bc5cbd6dc1a032a7c3ffdd09e8dabee775deadb5b51fd398a50f5bd182de1",
+    "test/object-set-prototype-of.spec.ts": "cb5bce4c9d2ad95426cca972c2a42e68887a6f76a2ea45841680c40f83e4ba8c",
+    "test/test262.spec.ts": "cd20df14208a6aa933aa3cc8ecc70ad18f75450d3f2a979012ee7fc6a24f8600"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Typecheck and diff --check clean. 367 of 368 focused probes passed. Both first-round issues resolved with P170 base and constructed-only Error brand. 224 active variants passed on frozen aggregate. 373 file survey, 112 green activated, no inactive greens."
+  ],
+  "limitations": [
+    "This is a coverage regression, no false proof from this probe. No full suite or push."
+  ],
+  "artifacts": [
+    "review-extra.ts",
+    "review-focused.log",
+    "review-types.exit",
+    "review-active.log",
+    "review-summary.json",
+    "review-native/native-summary.json",
+    "recheck-focused.log",
+    "conditional-extra.txt",
+    "recheck-choice.log",
+    "recheck-summary.json",
+    "recheck-active.log",
+    "recheck-types.exit"
+  ],
+  "blockers": [
+    "Conditional message inputs produce legitimate fresh Errors but their identities are not marked before a join. All three probes in recheck-choice.log result in unsupported getPrototypeOf on both sides of an unresolved guard."
+  ]
+}

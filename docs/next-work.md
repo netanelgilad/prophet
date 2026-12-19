@@ -1,8 +1,8 @@
-# Next work after P170
+# Next work after P171
 
 ## Current checkpoint
 
-Carry native Error identity through prototype changes.
+Check the inherited prototype getter used by dependencies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
