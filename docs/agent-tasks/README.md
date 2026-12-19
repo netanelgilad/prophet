@@ -5,6 +5,10 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P095 through P106 direct dispatch integration
+
+[Linux test transport, import order and integration checks](P106release-order/task.md).
+
 ## P106 Application properties on parsed requests
 
 [Task](P106-request-fields/task.md), [review](P106-request-fields/review.md)

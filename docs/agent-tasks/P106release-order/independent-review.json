@@ -1,0 +1,44 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "c82ba298af470a7f56a058feced4e97879e65e54",
+  "head": "11fddc912e9d5e5ec5ca2071bda14cf3d48a379a",
+  "verified": "11fddc912e9d5e5ec5ca2071bda14cf3d48a379a",
+  "before": {
+    "src/ASTResolvers.ts": "d282809f79a6c860711c8c4b188f1d502e0f74ba1475354a417e47e229553c52",
+    "src/Object/prototype.ts": "87bc147c9ddd1683c731a586fbe6e7fd664fbb65bbeba239a5d99fe283241d7e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "d282809f79a6c860711c8c4b188f1d502e0f74ba1475354a417e47e229553c52",
+    "src/Object/prototype.ts": "87bc147c9ddd1683c731a586fbe6e7fd664fbb65bbeba239a5d99fe283241d7e"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "comparison": {
+    "originalP106": "42b1dd817dcad95b04bf07a169ff7e7840b0f38d",
+    "nonDocumentationChanges": {
+      "src/ASTResolvers.ts": "d282809f79a6c860711c8c4b188f1d502e0f74ba1475354a417e47e229553c52",
+      "src/Object/prototype.ts": "87bc147c9ddd1683c731a586fbe6e7fd664fbb65bbeba239a5d99fe283241d7e",
+      "test/branch-state.spec.ts": "7ed6afa304bd2f2a40184b7678b20a79638c72e030439c9c8f1d8069a2aebe5d",
+      "test/p007-independent-review.spec.ts": "35224eb0a92e8a1b58318ac0c57aee855b77066e4f871d0b379de5dc14c5d0bd"
+    },
+    "documentationOnly": 157
+  },
+  "artifacts": {
+    "review.log": "1afad330a61b25b53683c47294379d699664586de6a368cf6b6c6924cecb75ad",
+    "review-entry.log": "e9ac2527ebdcab2e61dd3467bad52732cf1870274dbddf81f7e44e29e4d35496",
+    "review.sh": "6300baa8d0a44f7ca8f125f8959ae228979c67e34229367bf45674aa1946b277",
+    "review-order.cjs": "57becd7fabf16fbc48d18fc58a7300246199e9f595ee632df243dfecf74ca902",
+    "review-order.log": "7b33b43329915abe77b7b124e13c52eb48de600a3d9abf7e7cddb07093e28fba"
+  },
+  "checks": [
+    "git diff --check clean. Two source files differ from c82ba29 only in stack accessor import order after string intrinsic initialization. Sorted lines identical.",
+    "Diff from P106 42b1dd8 has only those two runtime changes plus the P007 JSON input delivery by stdin and P098 joined array positive/unknown checks outside docs JSON and Markdown.",
+    "Fresh pinned Node processes using project Babel settings load each of ASTResolvers, Object/prototype, error/stack-accessor then public entry. ASTResolvers first failed with undefined string initialization on c82ba29 and loads on 11fddc9. Other two entry orders loaded on both.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/bitwise-not.spec.ts isolated: 185 passed.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/branch-state.spec.ts test/array-slice.spec.ts test/p007-independent-review.spec.ts test/prototype-state.spec.ts \u2014 145 passed across five suites including actual CLI zero-frame stack and direct Route dispatch checks."
+  ],
+  "limitations": [
+    "Focused direct-entry regression review, no claim for arbitrary import order. VM module cycles remain. No full suite by reviewer."
+  ],
+  "issues": []
+}

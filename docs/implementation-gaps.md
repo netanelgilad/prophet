@@ -3027,3 +3027,7 @@ No stable gap closes.
 HTTP-004/006 and HOST-002 retain nonstandard request classes, private or non-alphanumeric keys, native stream operations, reflection and transport. Ordinary names use a pinned default request surface and require a letter followed by ASCII letters or digits. Revalidate the reserved names for runtime changes.
 TEST-001 retains [46 historical skips](agent-tasks/P106-request-fields/test262-inventory.json).
 No stable gap closes.
+
+## P106 integration
+
+TEST-001 retains the [46 historical skips](agent-tasks/P106release-order/test262-inventory.json). Moving the two imports restores direct resolver initialization. The existing module initialization cycles remain an implementation risk. No guest semantics or limits changed in the correction.
