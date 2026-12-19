@@ -1,8 +1,8 @@
-# Next work after P131
+# Next work after P132
 
 ## Current checkpoint
 
-Implement util.inherits for the parser path and inspect own descriptors before modeling the collection prototypes reached by object-inspect.
+Check descriptor reads for ordinary properties and named getters.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

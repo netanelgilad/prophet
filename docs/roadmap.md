@@ -1144,3 +1144,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P130](agent-tasks/P130-number-call/task.md) Recheck the locked Express root and each delayed parser read.
 
 [P131](agent-tasks/P131-express-frontier/task.md) Implement util.inherits for the parser path and inspect own descriptors before modeling the collection prototypes reached by object-inspect.
+
+[P132](agent-tasks/P132-inherits/task.md) Check descriptor reads for ordinary properties and named getters.

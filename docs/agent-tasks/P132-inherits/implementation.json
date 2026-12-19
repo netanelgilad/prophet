@@ -1,0 +1,57 @@
+{
+  "task": "P132",
+  "worker": "/root/uppercase_review",
+  "base": "10eda2c2be4dbc4705b7f92e3991aca6506c2ae0",
+  "head": "503965d574acd6df1951556e77490faaffb46f7d",
+  "before": {
+    "src/execution-context/Heap.ts": "1fa07d9f0dc6b8ce60bc96e44c7e724dcf76342ba7455f11b08f0502f7031180",
+    "src/execution-context/branches.ts": "6fe821c9a8291b81b8d9332e77dd6c32b3e943af6e2db959eeadb5d9fbd6aa39",
+    "src/node/arguments.ts": "ef8effcc46de116a8690cc1ab12e2c97f5354476565a2673a83ac9801b593b25",
+    "src/node/util-inherits.ts": null,
+    "src/node/util.ts": "19f6cc7e492d8ca45081d63328171323f631fa73d2ea0b4b15eaed7ca34f0c5d",
+    "test/node-util-inherits.spec.ts": null
+  },
+  "after": {
+    "src/execution-context/Heap.ts": "11d653a6990b96039a35660b007c66a82041ed4ea0982e1e62a1f20af8ee5f67",
+    "src/execution-context/branches.ts": "d248809bdd0c68c8937d7c80b74f92beb8b45485dbe29db4704b2b471de20d8b",
+    "src/node/arguments.ts": "7572d42b220a619aa9953d3fdddecc9a8fd84b16d0c65a2b641a3390ee699549",
+    "src/node/util-inherits.ts": "7258e5c3f1b8769702dde7d62a48e57225f789f8f2bf4dee5a7f338badfbe949",
+    "src/node/util.ts": "90f5541c419acececa15b5d888195d4660553b94d22909e0f29e33c53a556435",
+    "test/node-util-inherits.spec.ts": "7df1bf9d2c3e33fdf5687fc4ca8441c4266295b2d4f15adde97c57ab92529c21"
+  },
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "package": {
+    "archive": ".yarn/cache/inherits-npm-2.0.4-c66b3957a0-4a48a73384.zip",
+    "verifiedSHA512": "4a48a733847879d6cf6691860a6b1e3f0f4754176e4d71494c41f3475553768b10f84b5ce1d40fbd0e34e6bfbb864ee35858ad4dd2cf31e02fc4a154b724d7f1",
+    "lockfileSHA256": "f1f8d8ccbc626a7517f865847eeb852a71cfe03cdd7bf2bc85d74cf49b7a2994",
+    "nestedInstalledSHA256": {
+      "node_modules/http-errors/node_modules/inherits/package.json": "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80",
+      "node_modules/http-errors/node_modules/inherits/inherits.js": "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7",
+      "node_modules/http-errors/node_modules/inherits/inherits_browser.js": "ad322a7b1dec60f3d2ebda2091816469efb55b567d241cf3cf0fa4c5a4afe500"
+    }
+  },
+  "checks": [
+    "Initial red via Yarn Jest --runInBand test/node-util-inherits.spec.ts: 8/11 failed on base. First 11 then passed. Follow-on controls exposed guarded enumeration as legacy Error and revealed missing embedding guards. Opaque initial ctor validation red before moving first guard.",
+    "Jest --runInBand 196/196 passed across 11 suites including 17 new host tests. See focused.log for all spec names. Yarn typecheck passed and git diff --cached --check clean.",
+    "Pinned Node concrete fixture oracle validates unchanged nested inherits@2.0.4 and Error ancestry via a synthetic CommonJS consumer under http-errors, dispatch on preexisting instances, failures, conditional parent and conditional cycle under both concrete values. This is not a full http-errors import.",
+    "Read-only body-parser.json probe reaches String.prototype.charAt instead of expected inherits read. Stale Express expectations owned by root and not changed here.",
+    "Shared Heap writeFunctionPrototype and mergeContexts existing persistent internal links also apply to original prototype objects. Comments only in those files. Prototype readers including inherited data, in, generic slice, instanceof, ordinary assignment use context. Existing Object.setPrototypeOf and own enumeration boundaries remain."
+  ],
+  "limitations": [
+    "Host operation outside Test262. No specialist model for any npm package. Full integration, docs, audit and push reserved to root.",
+    "Admits interpreted constructors on original prototype objects and intrinsic Error parent only. Nullish arguments and undefined admitted parent.prototype have Node ERR_INVALID_ARG_TYPE. Exotic/mutated prototypes, other native constructors and unmodeled descriptors guarded.",
+    "Cycle check bounded to 128 prototype links. Custom super_ descriptors outside writable configurable data guarded. util.inherits construction, additional metadata, descriptor inspection unsupported. Existing unmodeled own prototype enumeration still throws legacy analysis Error."
+  ],
+  "logs": {
+    "controls.log": "2047d302ed764207563e64dbf42259105a32aa1b89868dcd3a222847b833db06",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controls-red.log": "7dc29b0788277c1b9d0d8a0591b9be43f94b153bc6b02d446a70e2be9afcfa4c",
+    "red.log": "f3a2f25e79e260192c6b2e16b27a77b1fc438f872b510bb4aa2896b23f08e03b",
+    "green.log": "fec7b4e63375dd3dfc544f80e76dde19fec8bbce153fc93bf3773382b842ffbf",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opaque-red.log": "d788696aae7eefa592e2907595a741feab89503fc4a788a3ab5b19dc1b57da89",
+    "frontier.log": "a24c26caaac7fb5826bb403baa98c4174c6bc23acf50b2cb9ef044cf3ab1668c",
+    "focused.log": "bd3361e5239198cedb02d57892dcf47ba0e239b15269fd60a3492653d755fc0c"
+  }
+}

@@ -198,3 +198,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P130 Number conversion and statuses](../agent-tasks/P130-number-call/task.md) — A complete mapping check distinguishes successful initialization from merely obtaining an export.
 
 - [P131 Express and lazy parser imports](../agent-tasks/P131-express-frontier/task.md) — Each delayed parser needs a separate observation after import.
+
+- [P132 Prototype linking through util.inherits](../agent-tasks/P132-inherits/task.md) — Reusing the original prototype object lets old instances observe later links.

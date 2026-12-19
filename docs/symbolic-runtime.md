@@ -406,3 +406,7 @@ The CLI recognizes setImmediate as callable. A call records an attempted operati
 ## Number conversion and statuses
 
 Calling Number on supported primitive inputs performs numeric conversion. This covers the conversion during statuses initialization. General object conversion and wrapper construction remain separate work.
+
+## Prototype linking through util.inherits
+
+The util.inherits model links interpreted constructor prototypes and supports Error as parent. Existing instances follow the updated link. An attempted cycle and invalid nullish inputs have separate error paths. Replaced prototypes and unclassified native parents remain outside the supported domain.

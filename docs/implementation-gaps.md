@@ -3185,3 +3185,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain util.inherits and Map feature probes. Router success alone leaves the Express entry incomplete.
 TEST-001 retains [46 historical skips](agent-tasks/P131-express-frontier/test262-inventory.json).
 No stable gap closes.
+
+## P132 reconciliation — Prototype linking through util.inherits
+
+OBJ-001 and LIB-001 retain non-original prototype objects, additional native parents, custom super_ descriptors and legacy enumeration failures. Traversal stops after 128 links.
+TEST-001 retains [46 historical skips](agent-tasks/P132-inherits/test262-inventory.json).
+No stable gap closes.

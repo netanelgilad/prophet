@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P132 Prototype linking through util.inherits
+
+[Task](P132-inherits/task.md), [review](P132-inherits/review.md)
+and [validation](P132-inherits/evidence.json). Codex uppercase_review modeled the Node helper and tested the unchanged nested inherits package.
+Codex exec_review independently reviewed the change.
+
 ## P131 Express and lazy parser imports
 
 [Task](P131-express-frontier/task.md), [review](P131-express-frontier/review.md)
