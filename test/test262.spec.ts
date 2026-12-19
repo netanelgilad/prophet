@@ -1380,6 +1380,13 @@ const activeCorpus = [
   "built-ins/Object/defineProperty/15.2.3.6-4-416.js",
 
   "built-ins/TypedArrayConstructors/Uint8Array/constructor.js",
+  // P153 propertyIsEnumerable complete cases.
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A12.js",
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A13.js",
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A1_T1.js",
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A2_T2.js",
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A6.js",
+  "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A7.js",
   // P142 complete Boolean.prototype.valueOf cases.
   "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T4.js",
   "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T5.js",
