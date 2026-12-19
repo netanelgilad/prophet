@@ -193,13 +193,13 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },30000);
 
-test("Express passes body-parser and reaches the on-finished async_hooks import",()=>{
+test("Express loads async_hooks and ee-first before checking for setImmediate",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("CommonJS builtin loading is not yet supported: no model registered for 'async_hooks'");
+  expect(result.diagnostic).toBe("Unmodeled host property presence 'setImmediate'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
@@ -210,7 +210,7 @@ test("Express passes body-parser and reaches the on-finished async_hooks import"
     "finalhandler/package.json","finalhandler/index.js","debug/package.json","debug/src/index.js",
     "debug/src/node.js","debug/src/debug.js","debug/node_modules/ms/package.json","debug/node_modules/ms/index.js",
     "encodeurl/package.json","encodeurl/index.js","escape-html/package.json","escape-html/index.js",
-    "on-finished/package.json","on-finished/index.js"].map(file=>"node_modules/"+file);
+    "on-finished/package.json","on-finished/index.js","ee-first/package.json","ee-first/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -226,7 +226,7 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="CommonJS builtin loading is not yet supported: no model registered for 'async_hooks'";
+  const diagnostic="Unmodeled host property presence 'setImmediate'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");

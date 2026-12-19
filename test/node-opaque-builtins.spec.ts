@@ -8,10 +8,10 @@ import { assertPinnedNode, nodeModuleObservation, withModuleGraphFixture } from 
 
 beforeAll(assertPinnedNode);
 
-// These five public Node modules have object exports. This list is not a claim
+// These public Node modules have object exports. This list is not a claim
 // that every builtin exports an object, or that any of their APIs are modeled.
 const modules = [
-  ["https", "createServer"], ["fs", "readFileSync"],
+  ["async_hooks","AsyncResource"], ["https", "createServer"], ["fs", "readFileSync"],
   ["url", "parse"], ["path", "join"], ["querystring", "parse"]
 ];
 

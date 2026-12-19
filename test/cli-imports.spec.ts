@@ -147,7 +147,7 @@ test("a reached unmodeled builtin in a dependency stops outside application catc
     "dependency.cjs": `console.log("dependency"); require("tls"); console.log("unreachable");`
   });
   expect(result.status).toBe("analysis-stop");
-  expect(result.completion).toBeUndefined();
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("tls")});
   expect(result.diagnostic).toMatch(/tls/);
   expect(outputs(result.current)).toEqual([["entry\n", "dependency\n"]]);
 });
@@ -280,4 +280,38 @@ test("unused querystring imports preserve the pinned object export and canonical
   expect(result.status).toBe('evaluated');
   expect(result.completion).toMatchObject({ value: true });
   expect(outputs(result.current)[0].join('')).toBe(nativeOutput());
+});
+
+test("the CLI shares async_hooks aliases without assuming any hook behavior",()=>{
+  const result=run({"entry.cjs":`
+    const hooks=require("async_hooks");
+    module.exports=typeof hooks==="object" && hooks!==null && hooks===require("node:async_hooks");
+    console.log(module.exports?"same":"wrong");
+  `});
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
+});
+
+test("reading AsyncResource stops just the branch that inspects it",()=>{
+  const result=run({"entry.cjs":`
+    const hooks=require("node:async_hooks");
+    module.exports=Math.random()<0.5?hooks.AsyncResource:42;
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected a partial import");
+  expect(result.completion.consequent[0]).toMatchObject({
+    type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("AsyncResource")
+  });
+  expect(result.completion.alternate[0]).toMatchObject({value:42});
+});
+
+test("unknown global presence is an analysis stop on only the reached path",()=>{
+  const result=run({"entry.cjs":`
+    module.exports=Math.random()<0.5?typeof aMissingHostAPI:"skipped";
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected both global lookup paths");
+  expect(result.completion.consequent[0]).toMatchObject({
+    type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("aMissingHostAPI")
+  });
+  expect(result.completion.alternate[0]).toMatchObject({value:"skipped"});
 });
