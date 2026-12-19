@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P091 Stateful regular expression execution
+
+[Task](P091-exec/task.md), [review](P091-exec/review.md)
+and [validation](P091-exec/evidence.json). Root implemented the intrinsic and corrected two issues identified by Codex p075_reduce.
+Codex exec_review independently reviewed the change.
+
 ## P090 Unicode uppercase and debug options
 
 [Task](P090-uppercase/task.md), [review](P090-uppercase/review.md)

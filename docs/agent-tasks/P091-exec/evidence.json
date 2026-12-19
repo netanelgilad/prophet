@@ -1,0 +1,122 @@
+{
+  "implementation": "033db9a66e73b995e2640b14518c3c1a0efff063",
+  "base": "6e07abf076feca860fe4078be8df7dac2ec1f544",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/regexp/RegExp.ts": "0f1552fcfacb9c54484285ec31f0f1db89a32b42f153a848f57bf8e1b0588847",
+    "src/regexp/constructor.ts": "c684682b52ef1225c45fbcd22299ea8f8864ccb6b7650fb999fcf1f2ddf68d46",
+    "src/regexp/exec.ts": "23032acf9a5377b1a2b5852e59720fb88aec7ee7266b61dd8e06f37d0bc8bb5c",
+    "src/regexp/intrinsic.ts": "a815c788c0ebfb48b92a1c0fd6527af454b704878e2d6d0f40baf2ba4c45df77",
+    "src/regexp/protocol.ts": "766de172ecf72dca84c9c2c21cc96237b1bbf752e39f4910b94a6368d69078ce",
+    "src/string/replace.ts": "362686b780725695606a83d72619dab9eb9615413d22c11ba419c22adc63f2ac",
+    "src/string/split.ts": "1c9bc96a37c1b4fddfa716bb9c1c3036911a7ee9772348ea1ff0d865ff5f4b28",
+    "test/debug-import.spec.ts": "92af8c49c15bd6b18f1055ac5d0be559c607041c46b985224589c794a5081f4f",
+    "test/regexp-exec.spec.ts": "370dd3a3d5cb7327e33811fbd04b12b26cf2551106b9cf9d4005d717e2cfc036",
+    "test/regexp-ignorecase.spec.ts": "98c60a1a987f763dbacb8dbb13660a65dd597cc01f305f99615f7ada8d3a1607",
+    "test/regexp-literals.spec.ts": "3562354b5b9271c14face8c21fa3410a56db280f1d23d1522b17dcd841b70b86",
+    "test/regexp-test.spec.ts": "bf4dca0adec667164dccaad457bab22c47d44480025f4734b640e03867ad147c",
+    "test/test262.spec.ts": "701d540113ab11db381c3486356cbc34f32d71a5619fd483ca0cb37d949e7d46"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "head": "033db9a66e73b995e2640b14518c3c1a0efff063",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/root-full.log",
+      "sha256": "450e136fe67868014bcc008b49db3682b012ff9dce9a9fb053f71bb426e2cca6"
+    },
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "head": "033db9a66e73b995e2640b14518c3c1a0efff063",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1124,
+      "sha256": "93931eef0a01eea38b291438323965363613b3c568f1d8eb92f65f386738ed40",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "7bf38edf79ca7933bd0475cebb5a0d7cecb547c8be8e59a1094892b3bee23016",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "67747e631ec5f7fa940e12bcb73875108fa4cfdc51f40091f525119b427db411",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 5966,
+      "sha256": "83aa0555614e48d380b86e13de4e94eb44436de569dfa2a5e3faef216358bf89",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p091/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 279 passed, 279 total",
+    "Tests:       46 skipped, 10001 passed, 10047 total",
+    "Time:        377.245s"
+  ]
+}

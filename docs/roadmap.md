@@ -1050,3 +1050,5 @@ compiler in Express, with unfinished paths beside successful calls.
 [P089](agent-tasks/P089-while/task.md) The Express compiler reaches RegExp.exec in a while guard. Continue through stateful matching and debug option normalization.
 
 [P090](agent-tasks/P090-uppercase/task.md) The original debug option callback completes on both values of DEBUG_SHOW_HIDDEN. Continue through the Express compiler’s stateful matching.
+
+[P091](agent-tasks/P091-exec/task.md) The path compiler reaches its negative assertion. Extend the ordered matcher and keep unsupported syntax explicit.

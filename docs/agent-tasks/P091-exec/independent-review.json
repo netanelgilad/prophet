@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "a56e7143fe8524e34417f9b51f92e962aad615c5",
+  "verified": "a123163b9117defe22d83c1dbc8f89369df9f0dd",
+  "before": {
+    "src/regexp/RegExp.ts": "0f1552fcfacb9c54484285ec31f0f1db89a32b42f153a848f57bf8e1b0588847",
+    "src/regexp/constructor.ts": "c684682b52ef1225c45fbcd22299ea8f8864ccb6b7650fb999fcf1f2ddf68d46",
+    "src/regexp/exec.ts": "23032acf9a5377b1a2b5852e59720fb88aec7ee7266b61dd8e06f37d0bc8bb5c",
+    "src/regexp/intrinsic.ts": "a815c788c0ebfb48b92a1c0fd6527af454b704878e2d6d0f40baf2ba4c45df77",
+    "src/regexp/protocol.ts": "766de172ecf72dca84c9c2c21cc96237b1bbf752e39f4910b94a6368d69078ce",
+    "src/string/replace.ts": "362686b780725695606a83d72619dab9eb9615413d22c11ba419c22adc63f2ac",
+    "src/string/split.ts": "1c9bc96a37c1b4fddfa716bb9c1c3036911a7ee9772348ea1ff0d865ff5f4b28",
+    "test/debug-import.spec.ts": "92af8c49c15bd6b18f1055ac5d0be559c607041c46b985224589c794a5081f4f",
+    "test/regexp-exec.spec.ts": "370dd3a3d5cb7327e33811fbd04b12b26cf2551106b9cf9d4005d717e2cfc036",
+    "test/regexp-ignorecase.spec.ts": "98c60a1a987f763dbacb8dbb13660a65dd597cc01f305f99615f7ada8d3a1607",
+    "test/regexp-literals.spec.ts": "3562354b5b9271c14face8c21fa3410a56db280f1d23d1522b17dcd841b70b86",
+    "test/regexp-test.spec.ts": "bf4dca0adec667164dccaad457bab22c47d44480025f4734b640e03867ad147c",
+    "test/test262.spec.ts": "701d540113ab11db381c3486356cbc34f32d71a5619fd483ca0cb37d949e7d46"
+  },
+  "after": {
+    "src/regexp/RegExp.ts": "0f1552fcfacb9c54484285ec31f0f1db89a32b42f153a848f57bf8e1b0588847",
+    "src/regexp/constructor.ts": "c684682b52ef1225c45fbcd22299ea8f8864ccb6b7650fb999fcf1f2ddf68d46",
+    "src/regexp/exec.ts": "23032acf9a5377b1a2b5852e59720fb88aec7ee7266b61dd8e06f37d0bc8bb5c",
+    "src/regexp/intrinsic.ts": "a815c788c0ebfb48b92a1c0fd6527af454b704878e2d6d0f40baf2ba4c45df77",
+    "src/regexp/protocol.ts": "766de172ecf72dca84c9c2c21cc96237b1bbf752e39f4910b94a6368d69078ce",
+    "src/string/replace.ts": "362686b780725695606a83d72619dab9eb9615413d22c11ba419c22adc63f2ac",
+    "src/string/split.ts": "1c9bc96a37c1b4fddfa716bb9c1c3036911a7ee9772348ea1ff0d865ff5f4b28",
+    "test/debug-import.spec.ts": "92af8c49c15bd6b18f1055ac5d0be559c607041c46b985224589c794a5081f4f",
+    "test/regexp-exec.spec.ts": "370dd3a3d5cb7327e33811fbd04b12b26cf2551106b9cf9d4005d717e2cfc036",
+    "test/regexp-ignorecase.spec.ts": "98c60a1a987f763dbacb8dbb13660a65dd597cc01f305f99615f7ada8d3a1607",
+    "test/regexp-literals.spec.ts": "3562354b5b9271c14face8c21fa3410a56db280f1d23d1522b17dcd841b70b86",
+    "test/regexp-test.spec.ts": "bf4dca0adec667164dccaad457bab22c47d44480025f4734b640e03867ad147c",
+    "test/test262.spec.ts": "701d540113ab11db381c3486356cbc34f32d71a5619fd483ca0cb37d949e7d46"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "survey": {
+    "surveyedFiles": 118,
+    "surveyRows": 232,
+    "redPassing": 8,
+    "greenPassing": 70,
+    "activeVariants": 140,
+    "newFiles": 68,
+    "newVariants": 136,
+    "nativeFailures": 0
+  },
+  "archive": "Verified installed survey sources against Test262 archive bytes and archive SHA512 against yarn.lock.",
+  "validation": [
+    "git diff --check clean",
+    "typecheck exit 0",
+    "12 suites including focused Test262 survey and active corpus, 3972 passed, 46 historical skips",
+    "6 independent probes passed, including 4480 repeated exec and test pairs, input and ambiguous matcher budgets preserving lastIndex, and 3 unclassified fallback conversions including constructor with successful sibling retained."
+  ],
+  "artifacts": {
+    "candidates.json": "77f506a0795b08fad7ac847d48a5e3a10e5a2901b19c05ae8ce7a2d55c969819",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red.log": "8dc982621d3e0cc17d483ecab8b7f0a330f91fc9b54f693a69f85ee704e18aeb",
+    "survey.txt": "c93576cfb03a963031b78c9d32f05f6b362fbb48d6b2fabcd45eef4ec7960003",
+    "red-candidates.json": "ac50e296b8dcc9935ae81f1eb3f61663d0cd4e29ae848ea70e5373b2944f3a53",
+    "probes.log": "a3c33727957264af24b7a3adff836196dea26a7924ae543aee2833fac4e14138",
+    "native.json": "74b8b4a0e7365ecfd5a50145cd39978c2270211f6924720b95c47a97000b6643",
+    "target.log": "b40989f4759398eb7b0b481135d067ffadeb66c8f79f70ce5b110e174518f4b7",
+    "before": "72dfe8fe2ee133aa6ad38d57983733024bdff3eac31f6c29f617d76660c3ca8d",
+    "after": "72dfe8fe2ee133aa6ad38d57983733024bdff3eac31f6c29f617d76660c3ca8d",
+    "native.cjs": "aa30e25149f1242465ec759736a4a9bec7677c32e472f0f3d39503cda464cfbb",
+    "types.pass": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+    "probes.txt": "4facef3d82bd65e65102f66a1d9522cefa4aff2d85366655a861a38950279d7c"
+  },
+  "review": "Accepted. Fresh review after expired evidence. All 13 hashes stable. Ordered captures and stateful dispatch verified. Unchanged Layer probe reaches unsupported lookaround.",
+  "limitations": [
+    "Finite samples only. Open strings and stateful open indices, Unicode flags, custom dispatch and lookaround remain unsupported here. Resource caps may interrupt matching. Survey excludes incomplete files."
+  ]
+}

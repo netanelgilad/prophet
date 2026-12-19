@@ -2927,3 +2927,9 @@ and [all 46 historical skips](agent-tasks/P089-while/test262-inventory.json). No
 STRING-003/SYM-004 retain locale-sensitive rules, exotic coercion and open strings. Limit input to 65,536 UTF-16 units and output to 196,608 units. TEST-004 retains 13 incomplete files. See the [survey](agent-tasks/P090-uppercase/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P090-uppercase/test262-inventory.json).
 No stable gap closes.
+
+## P091 reconciliation — Stateful regular expression execution
+
+REGEXP-001/SYM-004 retain unsupported flags beyond g, i and y, unclassified inputs, open stateful indices, custom dispatch and unsupported matcher syntax. Existing work and capture caps apply. TEST-004 retains 48 incomplete files. See the [survey](agent-tasks/P091-exec/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P091-exec/test262-inventory.json).
+No stable gap closes.

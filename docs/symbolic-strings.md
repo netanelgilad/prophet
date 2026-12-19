@@ -396,3 +396,7 @@ one UTF-16 unit in the supported modes. See the [review](agent-tasks/P088-replac
 ## Unicode uppercase and debug options
 
 The generator now accepts a third output path for the uppercase table. The same pinned Unicode 17 sources supply 1,580 mappings. Tests compare every code point and isolated surrogates with Node 24.21.0. The debug callback turns DEBUG_SHOW_HIDDEN into showHidden. Its enabled and off values remain correlated with the symbolic environment.
+
+## Stateful regular expression execution
+
+The ordered path returns fresh arrays with UTF-16 index, input, numbered captures and an undefined groups property. Global and sticky matching convert the current index and persist the next position. Plain matching still performs index conversion for its effects. A failed input conversion can leave another branch executable.

@@ -1,8 +1,8 @@
-# Next work after P090
+# Next work after P091
 
 ## Current checkpoint
 
-The original debug option callback completes on both values of DEBUG_SHOW_HIDDEN. Continue through the Express compiler’s stateful matching.
+The path compiler reaches its negative assertion. Extend the ordered matcher and keep unsupported syntax explicit.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

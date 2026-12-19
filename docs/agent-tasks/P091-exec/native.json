@@ -1,0 +1,1182 @@
+[
+  {
+    "file": "built-ins/RegExp/prototype/exec/15.10.6.2-9-e-1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/15.10.6.2-9-e-1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A11.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A11.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A12.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A12.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T11.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T11.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T12.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T12.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T13.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T13.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T14.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T14.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T15.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T15.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T16.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T16.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T17.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T17.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T18.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T18.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T19.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T19.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T20.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T20.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T21.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T21.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A1_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A2_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A3_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T11.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T11.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T12.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T12.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A4_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A5_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/S15.10.6.2_A9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/failure-g-lastindex-reset.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/failure-g-lastindex-reset.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/failure-lastindex-access.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/failure-lastindex-access.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/name.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/name.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/success-g-lastindex-no-access.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/success-g-lastindex-no-access.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/success-lastindex-access.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/success-lastindex-access.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-captured-value.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-captured-value.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-lastindex-adv.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-lastindex-adv.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-lastindex-value.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/u-lastindex-value.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-lastindex-no-write.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-lastindex-no-write.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-return.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-fail-return.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-init-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-init-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-set-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/exec/y-set-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A11.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A11.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T11.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T11.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T12.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T12.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T13.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T13.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T14.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T14.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T15.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T15.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T16.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T16.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T17.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T17.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T18.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T18.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T19.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T19.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T20.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T20.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T21.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T21.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T22.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T22.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A1_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T10.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T10.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T3.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T3.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T5.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T5.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A2_T9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A6.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A6.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A7.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A7.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A8.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A8.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A9.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/S15.10.6.3_A9.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/name.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/name.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-lastindex-no-write.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-lastindex-no-write.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-return.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-fail-return.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-init-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-init-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-set-lastindex.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/test/y-set-lastindex.js",
+    "variant": "strict",
+    "error": ""
+  }
+]
