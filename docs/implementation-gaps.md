@@ -3047,3 +3047,9 @@ No stable gap closes.
 HOST-002 and CJS-006 retain the rest of the loader tail and all metadata on opaque sites. Seven slots are a pinned runtime assumption on fresh nested .js and .cjs loads. Entry, reentered wrapper, asynchronous ancestry and arbitrary loaders do not receive this allowance.
 TEST-001 retains [46 historical skips](agent-tasks/P108-loader-tail/test262-inventory.json).
 No stable gap closes.
+
+## P109 reconciliation — Null and ordinary prototypes in Object.create
+
+OBJ-001 and OBJ-002 retain descriptor maps including empty objects, nonordinary prototypes, metadata inspection and general property enumeration. Primitive descriptor arguments cover only the explicitly tested cases. See the [survey](agent-tasks/P109-object-create/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P109-object-create/test262-inventory.json).
+No stable gap closes.

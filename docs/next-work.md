@@ -1,8 +1,8 @@
-# Next work after P108
+# Next work after P109
 
 ## Current checkpoint
 
-The unchanged Router reaches Object.create(null) in depd after looking up the Express caller. Implement null and ordinary prototype creation next.
+The warning dictionary in depd can now be created. Verify legacy Url construction before advancing the Router import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

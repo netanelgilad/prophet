@@ -1,0 +1,60 @@
+{
+  "task": "P109 Object.create",
+  "worker": "Codex exec_review",
+  "base": "7d8c6724ec42d8fe6084e0dc62af968aebe0fdfd",
+  "head": "916ae1706a72a0fad4415d5244ec5a8f1a48b365",
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "dc4f8f271594abeae6a15f82101cc5f5ed900d65f776538ae1c93e4f92f4ce79",
+    "test/for-in.spec.ts": "035d991677fb69dfc25cda99fa8b184283a457c68158300220f5741f95242917",
+    "test/object-create.spec.ts": null,
+    "test/test262.spec.ts": "ee208baa7ef8e89679dd810a2e69d8d2c762e809bc9f9edb400d124e37ea8112"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "397d56198c1086375e8225ec0f23a5b26ccf52bdb7b01bc371dc5d143a269795",
+    "test/for-in.spec.ts": "2644de11514c4bc4d49f7a57ee96dabe1835b0251b74e1e43e244073854049d7",
+    "test/object-create.spec.ts": "0690c42ca94f8c315b39d029605a7ce56546d5dc8c339c68e2b973cf103cd807",
+    "test/test262.spec.ts": "9a81569ee0c072eb369f22f774368611989c0f6472b2e6854daefe8a594844dc"
+  },
+  "files": {
+    "src/Object/ObjectConstructor.ts": "397d56198c1086375e8225ec0f23a5b26ccf52bdb7b01bc371dc5d143a269795",
+    "test/for-in.spec.ts": "2644de11514c4bc4d49f7a57ee96dabe1835b0251b74e1e43e244073854049d7",
+    "test/object-create.spec.ts": "0690c42ca94f8c315b39d029605a7ce56546d5dc8c339c68e2b973cf103cd807",
+    "test/test262.spec.ts": "9a81569ee0c072eb369f22f774368611989c0f6472b2e6854daefe8a594844dc"
+  },
+  "scope": "Fresh ordinary object allocation with explicit null and ordinary internal prototype links. Invalid arguments, metadata, symbolic alternatives, inherited enumeration and writes, persistent heap boundaries.",
+  "checks": [
+    "Spec-first 14 failed 16 passed preimplementation, including the new for-in case.",
+    "Yarn typecheck passed, git diff --cached --check clean. 144/144 in 7 focused suites. 22/22 filtered Object.create Test262 modes. Native comparisons in new specs include invalid argument order, metadata, null dictionary collisions, inherited and shadowed writes, for-in and symbolic paths.",
+    "Expanded run 4531 passed, 46 existing skips, 1 inherited failure in intrinsic-construction inactive frontier. Verified all six passing spread names against 006de5c; parent already owns integration. All active Test262 and debug-import cases passed without filters."
+  ],
+  "artifacts": {
+    "archive.json": "5d1a7c22e2f800b062a40cc42dcbd749718373013bfb1a5f470b90c90138a54f",
+    "active.json": "5ca2bc24086e8800ffbc34b8e28779347e69517feed23bebbdcecbee22123730",
+    "candidates.json": "f884f6fcfae978723c8441ef5de1de50fa96ffbd7d825cc9ce957874738c9f82",
+    "red-candidates.json": "bb664136476d1e11ccdcdae47ff432c6a8c3ffeb739a08ca2f39eb72c5d21075",
+    "native.json": "7403a4fe38750e732dfdb3ac7581118bcdd18f520236c5066b1ddc5d0cf0a3f0",
+    "native.cjs": "63311a11bd55c3cbacc3077eba81fe17a501029081cd5e780c6e6c763deac0b2",
+    "survey.txt": "3785e58b1447446823403633cd1f3fa6d9e2869ad8d5cf659f38ff4fb3804bd1",
+    "red.log": "16fadbbb0d9de9a2a508c75c51b5cafb66e4c41bc89674c96c974648b765a285",
+    "red-survey.log": "e1518cc673e4bbe2136e4c57a4df84de006a97b6d0a148c56af93b34add72f2b",
+    "first.log": "5b694a471217086a16d208e6decacf6357940450af4faf70c482a5df0555b154",
+    "expanded.log": "9ea21fc2c8e03dcfd97e9c573f9b4e918de37e7b2145cd53bde64eadce5573e8",
+    "inherited.json": "a619a2e218a224f8333c045667013ab90e33a0197a02136273f9d22d6a10330a",
+    "green.log": "0218a66945cafd696e5dfa5639ddb92dfae4774990fd5384321e92a1b0685dd6",
+    "active.log": "21e97428cd755b45df5a6b7bd54ccf2392c53d0fab52cfbc2026dc9267ce8fd7",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gaps": [
+    "Object-valued descriptor maps, open strings and unclassified descriptor values stop. Known primitive second arguments model keyless boxing, null and nonempty-string TypeErrors.",
+    "Partial/exotic prototypes including arrays and callable values stop. Unsupported intrinsic metadata and writes, primitive wrapper creation and exact TypeError message remain unknown. Parent owns docs, full gates and push."
+  ],
+  "upstream": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "files": 315,
+    "scope": "built-ins/Object/create/**.js checked against lockfile ZIP and installed bytes. Individual SHA256 recorded in archive.json.",
+    "survey": "279 files with 558 VM modes and 36 propertyHelper.js metadata barriers. Baseline 0. Final 11 full files, 22 modes pass, all activated. 304 files deferred. Native independent vm.Script with actual harness in fresh contexts 630/630 passed."
+  }
+}

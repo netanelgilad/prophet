@@ -118,3 +118,7 @@ One parsed HEAD or POST arrival invokes the unchanged registered route on an ord
 ## Opaque loader frames for nested CommonJS modules
 
 The modeled loader can supply up to seven additional opaque site identities after a verified fresh nested CommonJS wrapper. The empirical lower bound is specific to the [pinned Node probes](agent-tasks/P108-loader-tail/native.json). A request for more sites or for metadata on a loader site remains unfinished. The Express dependency selects the third captured site, a real interpreted wrapper. The later NO_DEPRECATION and TRACE_DEPRECATION reads are attributed to depd.
+
+## Null and ordinary prototypes in Object.create
+
+Object.create(null) supports the warning dictionary used by depd. Ordinary prototype links preserve shared inherited data. Descriptor maps and nonordinary prototypes still stop analysis.

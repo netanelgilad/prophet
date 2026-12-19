@@ -152,3 +152,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P107 Bounded synchronous stack capture](../agent-tasks/P107-call-sites/task.md) — Capture the locations immediately. Materialize CallSite objects at formatting time so a retry can reuse the positions with new identities.
 
 - [P108 Opaque loader frames for nested CommonJS modules](../agent-tasks/P108-loader-tail/task.md) — The function identity of a module wrapper can outlive the loader invocation. Track its first activation separately.
+
+- [P109 Null and ordinary prototypes in Object.create](../agent-tasks/P109-object-create/task.md) — A null-prototype dictionary should start without inherited names and remain independently writable.

@@ -1088,3 +1088,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P107](agent-tasks/P107-call-sites/task.md) The CLI now formats verified synchronous frames. Determine how many additional opaque sites a fresh CommonJS require contributes.
 
 [P108](agent-tasks/P108-loader-tail/task.md) The unchanged Router reaches Object.create(null) in depd after looking up the Express caller. Implement null and ordinary prototype creation next.
+
+[P109](agent-tasks/P109-object-create/task.md) The warning dictionary in depd can now be created. Verify legacy Url construction before advancing the Router import.
