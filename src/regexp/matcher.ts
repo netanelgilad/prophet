@@ -142,7 +142,7 @@ class Parser {
         ? [[48, 57], [65, 90], [95, 95], [97, 122]] : whitespace;
       return { ranges, invert: c !== kind };
     }
-    if ("^$\\.*+?()[]{}|/-".includes(c)) return this.character(c.charCodeAt(0));
+    if ("^$\\.*+?()[]{}|/- ".includes(c)) return this.character(c.charCodeAt(0));
     const control: { [name: string]: number } = { f: 12, n: 10, r: 13, t: 9, v: 11 };
     if (Object.prototype.hasOwnProperty.call(control, c)) return this.character(control[c]);
     if (c === "b" && inClass) return this.character(8);

@@ -66,3 +66,11 @@ test("recursive conversion stops with a budget and releases later calls",()=>{
   expect(done.consequent[0]).toMatchObject({kind:"budget"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+test("escaped spaces denote literal spaces, including inside a legacy class",()=>{
+  expect(compareModule(String.raw`
+    const text="x y z";
+    module.exports=text.match(/\ /g).length===2&&text.match(/[\ ]/).index===1&&
+      /\ /.test(" ")&&!/\ /.test("\t")&&"a- b".match(/[-\ ]+/)[0]==="- ";
+  `).loaded).toMatchObject({value:true});
+});
