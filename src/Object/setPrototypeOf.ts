@@ -1,0 +1,63 @@
+import { isObjectValue, withValue } from "../conversion/toString";
+import { createError } from "../error/Error";
+import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { BranchResult } from "../execution-context/branches";
+import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { isESObject } from "../Object";
+import { ESString } from "../string/String";
+import { Any, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
+import { getObjectPrototype, prototypeOf } from "./prototype";
+
+// Only these links are complete ordinary prototype models. In particular,
+// do not walk the apparent own properties of a host object or a proxy.
+export function ordinaryPrototype(value: Any) {
+  return value === getObjectPrototype() || (isESObject(value) &&
+    value.ownPropertyModel === "enumerable-data" && !value.unknownProperties &&
+    !value.propertyAccess && !value.hostSlots && !value.unmodeledPrototype &&
+    !value.unmodeledOwnPropertyInspection && !value.unmodeledPropertyReads &&
+    !value.unmodeledPropertyWrites && !value.wellKnownSymbols);
+}
+
+function typeError(context: TExecutionContext): BranchResult {
+  return [ThrownValue(createError("TypeError", ESString())), context];
+}
+
+function primitive(value: Any) {
+  return isESNumber(value) || isESBoolean(value) || isESString(value);
+}
+
+// https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.setprototypeof
+// Validate the prototype even when the target is a non-null primitive.
+export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchResult {
+  return withValue(args[0] || Undefined, context, (target, branch) => {
+    if (isUndefined(target) || isESNull(target)) return typeError(branch);
+    return withValue(args[1] || Undefined, branch, (proto, ready) => {
+      if (isUndefined(proto) || primitive(proto)) return typeError(ready);
+      if (!isESNull(proto) && !isObjectValue(proto)) {
+        throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a classified prototype");
+      }
+      if (primitive(target)) return [target, ready];
+      if (!ordinaryPrototype(target)) {
+        throw new UnsupportedAnalysisError("Object.setPrototypeOf requires an ordinary target");
+      }
+      return withValue(prototypeOf(target), ready, (current, selected) => {
+        if (current === proto || (isESNull(current) && isESNull(proto))) return [target, selected];
+        if (target === getObjectPrototype()) return typeError(selected);
+        // OrdinarySetPrototypeOf cannot introduce a cycle. Inspect only
+        // internal links and never read a user field named "prototype".
+        const seen = new Set<Any>();
+        for (let link = proto; !isESNull(link); link = prototypeOf(link)) {
+          if (seen.size >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
+          if (link === target) return typeError(selected);
+          if (!ordinaryPrototype(link) || seen.has(link)) {
+            throw new UnsupportedAnalysisError("Object.setPrototypeOf cannot classify the proposed prototype chain");
+          }
+          seen.add(link);
+        }
+        // Prototype identity is shared between persistent contexts today.
+        // Mutating it in place would rewrite aliases on unrelated paths.
+        throw new UnsupportedAnalysisError("Object.setPrototypeOf requires persistent prototype reassignment");
+      });
+    });
+  });
+}

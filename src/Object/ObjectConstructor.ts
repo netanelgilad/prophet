@@ -4,8 +4,8 @@ import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
 import { tuple } from "@deaven/tuple";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { ESObject, isESObject } from "../Object";
-import { getObjectPrototype } from "./prototype";
+import { ESObject } from "../Object";
+import { ordinaryPrototype, setPrototypeOf } from "./setPrototypeOf";
 import { withEnumerableOwnProperties } from "./enumeration";
 import { createError } from "../error/Error";
 import { ESString } from "../string/String";
@@ -69,10 +69,7 @@ const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_
     if (isUndefined(proto) || isESBoolean(proto) || isESNumber(proto) || isESString(proto)) {
       return [ThrownValue(createError("TypeError", ESString())), branch];
     }
-    if (!isESNull(proto) && proto !== getObjectPrototype() &&
-        (!isESObject(proto) || proto.ownPropertyModel !== "enumerable-data" || proto.unknownProperties ||
-         proto.propertyAccess || proto.hostSlots || proto.unmodeledPrototype || proto.unmodeledOwnPropertyInspection ||
-         proto.unmodeledPropertyReads || proto.unmodeledPropertyWrites || proto.wellKnownSymbols)) {
+    if (!isESNull(proto) && !ordinaryPrototype(proto)) {
       throw new UnsupportedAnalysisError("Object.create requires a null or ordinary prototype");
     }
     return withValue(args[1] || Undefined, branch, (properties, ready) => {
@@ -98,4 +95,18 @@ Object.assign(objectCreate, {
   unmodeledPropertyReads: ["caller", "arguments"],
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
-Object.assign(ObjectConstructor.properties, { create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty });
+
+const objectSetPrototypeOf = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return setPrototypeOf(args, context);
+}));
+Object.assign(objectSetPrototypeOf.properties, { name: ESString("setPrototypeOf"), length: ESNumber(2) });
+Object.assign(objectSetPrototypeOf, {
+  unknownProperties: "Object.setPrototypeOf metadata",
+  modeledInheritedProperties: ["call", "constructor", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.setPrototypeOf descriptors",
+  unmodeledPropertyReads: ["caller", "arguments"],
+  unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
+});
+Object.assign(ObjectConstructor.properties, {
+  create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty, setPrototypeOf: objectSetPrototypeOf
+});

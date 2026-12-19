@@ -1134,6 +1134,8 @@ const activeCorpus = [
   "built-ins/Object/create/15.2.3.5-2-2.js",
   "built-ins/Object/create/15.2.3.5-4-2.js",
   "built-ins/Object/create/15.2.3.5-4-3.js",
+  "built-ins/Object/setPrototypeOf/o-not-obj-coercible.js",
+  "built-ins/Object/setPrototypeOf/set-failure-cycle.js",
   // P070 complete Object.defineProperty cases.
   "built-ins/Object/defineProperty/15.2.3.6-0-1.js",
   "built-ins/Object/defineProperty/15.2.3.6-0-2.js",
