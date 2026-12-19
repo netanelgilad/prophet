@@ -266,9 +266,10 @@ for (const body of ['url.parse({});', 'url.parse(function() {});']) {
   });
 }
 
-test("legacy URL coded error formatting remains an engine failure", () => {
-  expect(() => load('try { url.parse(null); } catch (error) { error.toString(); }'))
-    .toThrow(/Unmodeled (?:host )?property/);
+test("legacy URL coded error formatting stops at the unsupported toString read", () => {
+  expect(load('try { url.parse(null); } catch (error) { error.toString(); }').value).toMatchObject({
+    type: "ExecutionBoundary", kind: "unsupported", message: "Unmodeled property read 'toString'"
+  });
 });
 
 test("Url initializes twelve fresh writable null fields in order, without parsing or warning", () => {

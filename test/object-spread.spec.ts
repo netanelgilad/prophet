@@ -355,7 +355,7 @@ test("accessor source creation stays an explicit gap until getter and descriptor
     nodeInitialExecutionContext)).toThrow(/accessor/i);
 });
 
-for (const source of ["[1, 2]", "function() {}", "new Error('failure')", "Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
+for (const source of ["[1, 2]", "function() {}", "Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
   test(`unmodeled descriptor layouts cannot be guessed from a VM property dictionary: ${source}`, () => {
     expect(() => evaluateCode(`const copy = { ...(${source}) };`, nodeInitialExecutionContext))
       .toThrow(/enumerat|spread|propert/i);
@@ -364,8 +364,8 @@ for (const source of ["[1, 2]", "function() {}", "new Error('failure')", "Object
   });
 }
 
-test("String prototype descriptor inspection retains a typed boundary and its normal sibling", () => {
-  for (const operation of ['const copy = { ...String.prototype };', 'Object.keys(String.prototype);']) {
+test.each(["String.prototype", "new Error('failure')"])("%s descriptor inspection retains a typed boundary and its normal sibling", source => {
+  for (const operation of [`const copy = { ...(${source}) };`, `Object.keys(${source});`]) {
     const [completion] = evaluateCode(`let trace = "";
       if (selected) {trace = "prefix"; ${operation} trace = "wrong";} else trace = "sibling";`,
       setVariablesInScope(nodeInitialExecutionContext, { selected: ESBoolean() }));
