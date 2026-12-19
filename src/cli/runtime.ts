@@ -17,7 +17,7 @@ import { installErrorStackHooks } from "../node/error-stack";
 import { createNetModel } from "../node/net";
 import { createEventEmitterModel } from "../node/events";
 import { createHTTPModel } from "../node/http";
-import { createOpaqueBuiltinModule } from "../node/opaque";
+import { createOpaqueBuiltinModule, createOpaqueHostFunction } from "../node/opaque";
 import { createUtilModule } from "../node/util";
 import { createTTYModule } from "../node/tty";
 import { createPosixPathModel } from "../node/path";
@@ -100,7 +100,8 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   const http = createHTTPModel(events, { bind: symbolicTCPBind, nextTick, externalEvents,
     requestInput: environment && environment.requestInput });
   const global = Object.assign(ESObject({
-    ...ESInitialGlobal.properties, Math: ESMath, console: consoleModel.module, process: processModel.process
+    ...ESInitialGlobal.properties, Math: ESMath, console: consoleModel.module, process: processModel.process,
+    setImmediate: createOpaqueHostFunction("setImmediate")
   }, "unmodeled"), { unknownProperties: "Node globals not captured by the automatic starting environment" });
   markUnsupportedBoundaryObject(global);
   Object.assign(global.properties, { global, globalThis: global });

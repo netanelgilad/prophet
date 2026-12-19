@@ -315,3 +315,31 @@ test("unknown global presence is an analysis stop on only the reached path",()=>
   });
   expect(result.completion.alternate[0]).toMatchObject({value:"skipped"});
 });
+
+test("the immediate callback API is a shared lazy callable across global aliases",()=>{
+  const result=run({"entry.cjs":`
+    const saved=setImmediate;
+    module.exports=typeof saved==="function" && globalThis.setImmediate===saved &&
+      require("./nested")===saved;
+    console.log(module.exports?"same":"wrong");
+  `, "nested.js":"module.exports=global.setImmediate;"});
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
+});
+
+test("attempting immediate scheduling keeps the callback unevaluated and the skipped sibling",()=>{
+  const result=run({"entry.cjs":`
+    function callback(){console.log("callback");}
+    if(Math.random()<0.5) {
+      try{setImmediate(callback,42);}catch(e){console.log("caught");}
+    } else module.exports="skipped";
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected a scheduling boundary");
+  const [done,ctx]=result.completion.consequent;
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+    message:expect.stringContaining("setImmediate")});
+  const calls=effectPaths(ctx.value.effects,ctx.value.knowledge)[0].events.filter(e=>e.kind==="call").map(e=>e.call);
+  expect(calls.map(c=>c.operation)).toEqual(["setImmediate"]);
+  expect(calls[0].args).toMatchObject([{type:"function"},{value:42}]);
+  expect(result.completion.alternate[0]).toMatchObject({value:"skipped"});
+});
