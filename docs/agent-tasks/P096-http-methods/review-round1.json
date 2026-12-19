@@ -1,0 +1,46 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "8181f0fd0e336057c51ea0c360dea290c64e5191",
+  "verified": "9b8d9610848b0791cac0ab562c2573e6bba37118",
+  "before": {
+    "src/node/http.ts": "80b51eda582986060330613dae77f31899b4c21bc4da6bf5cb787ca59135f398",
+    "test/debug-import.spec.ts": "6d07676c8022f22c80cf38c2bdb89734da49074b958a52380fc5c8c0c666da4b",
+    "test/node-http-methods.spec.ts": "619e99a213c57558d5ac321b33bcea12103de3c8db6d78cb568fbb31d7e0bd50"
+  },
+  "after": {
+    "src/node/http.ts": "80b51eda582986060330613dae77f31899b4c21bc4da6bf5cb787ca59135f398",
+    "test/debug-import.spec.ts": "6d07676c8022f22c80cf38c2bdb89734da49074b958a52380fc5c8c0c666da4b",
+    "test/node-http-methods.spec.ts": "619e99a213c57558d5ac321b33bcea12103de3c8db6d78cb568fbb31d7e0bd50"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check, typecheck clean",
+    "16 suites 274 passed, 0 skipped, including copy of debug-import plus 5 additional probes",
+    "All 35 native method spellings installed, module alias mutation/replacement, custom pre-import list, post-import cache identity and in/array behavior matched pinned Node. HEAD and POST native checks verified and VM stops at handler argument collection.",
+    "All 25 array-flatten, methods and Express installed files match packaged bytes and SHA256. Package archive SHA512 matches lockfile."
+  ],
+  "upstream": {
+    "source": "https://github.com/nodejs/node/tree/v24.21.0/test/parallel",
+    "files": {
+      "test-http-server-method.query.js": "cf319ac2b5879fe2a0ec49350432886d4cb6074631f0114fc33d1772a358514c",
+      "test-http-methods.js": "8f002f7fd5486e2923715290ac40578fd5320eb677aeec121d47350551fa8cbd",
+      "test-http-request-methods.js": "63a9c37b51f6430c4c8cb8699282be5505b62217e7a08c3648539367f25ebcd8"
+    },
+    "status": "Verified sorted literal list from test-http-methods.js matches pinned Node exactly. Complete upstream file needs ../common, assert.deepStrictEqual and sort. Request methods and QUERY tests require real server and transport fixtures, no activation claimed."
+  },
+  "artifacts": {
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-node.json": "ff5e3aeb06274061b00278970e6d7985991b09d0d4aa50a3224ffb4c578ddc25",
+    "review-target.log": "1b2d6273c9df43b241e55489a69595216eb969d353e377c8c3986e424833468e",
+    "review-after": "b582a6f2a281ab09ea2de56f2979e927ae051a3e78d958e25ff830ea64fba2ba",
+    "review-probes.txt": "393d24593845179b51d79146432f357d05b66ec404389642c686f68b8ea41fdb",
+    "review-types.pass": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+    "review-before": "b582a6f2a281ab09ea2de56f2979e927ae051a3e78d958e25ff830ea64fba2ba",
+    "review-upstream.txt": "2fd3d6b740836e81e40a821d8f13a0a89334c4fe9a4fff80875812625727ce19"
+  },
+  "review": "Accepted. Catalog created per HTTP model, aliases and mutable state agree with Node. Route registration explicitly unfinished.",
+  "limitations": [
+    "Version-specific catalog. Full module descriptor behavior, registration/dispatch, method validation, client and parser support not established."
+  ]
+}

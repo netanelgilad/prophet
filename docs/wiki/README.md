@@ -122,3 +122,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [RegExp test transport](../agent-tasks/P094fix-stdin/task.md) — A growing Test262 selection can exceed the platform limit for a single argument. Send variable-sized source through stdin and keep the command fixed.
 
 - [P095 Two arrivals through Express Layer](../agent-tasks/P095-layer-events/task.md) — Project symbolic return values with the path facts. A merged value can lack a concrete payload while its result on each path is exact.
+
+- [P096 HTTP methods and Express Route import](../agent-tasks/P096-http-methods/task.md) — Construct shared mutable built-in data per launch. Changing an alias in one execution must leave another execution intact.

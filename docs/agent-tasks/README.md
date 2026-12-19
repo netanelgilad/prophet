@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P096 HTTP methods and Express Route import
+
+[Task](P096-http-methods/task.md), [review](P096-http-methods/review.md)
+and [validation](P096-http-methods/evidence.json). Root implemented the catalog, package comparison and registration probe.
+Codex exec_review independently reviewed the change.
+
 ## P095 Two arrivals through Express Layer
 
 [Task](P095-layer-events/task.md), [review](P095-layer-events/review.md)

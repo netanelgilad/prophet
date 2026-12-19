@@ -1,8 +1,8 @@
-# Next work after P095
+# Next work after P096
 
 ## Current checkpoint
 
-The CLI preserves all 13 response histories. Continue into Express Route registration and method dispatch.
+Express Route loads its verb methods. Continue through arguments collection and array-like slicing during registration.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

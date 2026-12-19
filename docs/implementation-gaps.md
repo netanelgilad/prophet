@@ -2961,3 +2961,9 @@ TEST-001 and TEST-004 remain open. The [stdin change](agent-tasks/P094fix-stdin/
 HTTP-001/HOST-002 and SECURITY-001/002 retain arbitrary URLs, longer schedules, real socket outcomes, actual response delivery, full Express routing and automatic incident classification. No new language surface is claimed.
 TEST-001 retains [46 historical skips](agent-tasks/P095-layer-events/test262-inventory.json).
 No stable gap closes.
+
+## P096 reconciliation — HTTP methods and Express Route import
+
+HTTP-001/HOST-002 retain full module descriptors, parser behavior, clients and server acceptance of individual methods. LANG-001/009 retain implicit arguments and non-array slicing at this checkpoint. No Test262 expansion is attributed to the host catalog.
+TEST-001 retains [46 historical skips](agent-tasks/P096-http-methods/test262-inventory.json).
+No stable gap closes.

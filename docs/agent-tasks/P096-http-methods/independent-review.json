@@ -1,0 +1,52 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "0c6a380e9fda38aa8223bf797b483b174987f247",
+  "verified": "830897eb72d9c668aab41c53a36745ded00001c6",
+  "before": {
+    "src/node/http.ts": "80b51eda582986060330613dae77f31899b4c21bc4da6bf5cb787ca59135f398",
+    "test/debug-import.spec.ts": "d334e8d4dffd190a072151ed92dfe657312dd5f89c08c3c7ce9e3a9c80d2fad9",
+    "test/node-http-methods.spec.ts": "619e99a213c57558d5ac321b33bcea12103de3c8db6d78cb568fbb31d7e0bd50"
+  },
+  "after": {
+    "src/node/http.ts": "80b51eda582986060330613dae77f31899b4c21bc4da6bf5cb787ca59135f398",
+    "test/debug-import.spec.ts": "d334e8d4dffd190a072151ed92dfe657312dd5f89c08c3c7ce9e3a9c80d2fad9",
+    "test/node-http-methods.spec.ts": "619e99a213c57558d5ac321b33bcea12103de3c8db6d78cb568fbb31d7e0bd50"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Round 1 results retained in review-round1.json. New typecheck, diff --check and 31 tests in debug-import and node-http-methods passed. Rechecked archive bytes. P096 patch-id ff58eb47c139cc4630922c7f04e99425121ca7f7 unchanged. Shared test now verifies ordered native calls before set equality.",
+    "Round 1: git diff --check, typecheck clean",
+    "Round 1: 16 suites 274 passed, 0 skipped, including copy of debug-import plus 5 additional probes",
+    "Round 1: All 35 native method spellings installed, module alias mutation/replacement, custom pre-import list, post-import cache identity and in/array behavior matched pinned Node. HEAD and POST native checks verified and VM stops at handler argument collection.",
+    "Round 1: All 25 array-flatten, methods and Express installed files match packaged bytes and SHA256. Package archive SHA512 matches lockfile."
+  ],
+  "upstream": {
+    "source": "https://github.com/nodejs/node/tree/v24.21.0/test/parallel",
+    "files": {
+      "test-http-server-method.query.js": "cf319ac2b5879fe2a0ec49350432886d4cb6074631f0114fc33d1772a358514c",
+      "test-http-methods.js": "8f002f7fd5486e2923715290ac40578fd5320eb677aeec121d47350551fa8cbd",
+      "test-http-request-methods.js": "63a9c37b51f6430c4c8cb8699282be5505b62217e7a08c3648539367f25ebcd8"
+    },
+    "status": "Verified sorted literal list from test-http-methods.js matches pinned Node exactly. Complete upstream file needs ../common, assert.deepStrictEqual and sort. Request methods and QUERY tests require real server and transport fixtures, no activation claimed."
+  },
+  "artifacts": {
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-node.json": "ff5e3aeb06274061b00278970e6d7985991b09d0d4aa50a3224ffb4c578ddc25",
+    "review-target.log": "1b2d6273c9df43b241e55489a69595216eb969d353e377c8c3986e424833468e",
+    "review-after": "b582a6f2a281ab09ea2de56f2979e927ae051a3e78d958e25ff830ea64fba2ba",
+    "review-probes.txt": "393d24593845179b51d79146432f357d05b66ec404389642c686f68b8ea41fdb",
+    "review-types.pass": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+    "review-before": "b582a6f2a281ab09ea2de56f2979e927ae051a3e78d958e25ff830ea64fba2ba",
+    "review-upstream.txt": "2fd3d6b740836e81e40a821d8f13a0a89334c4fe9a4fff80875812625727ce19",
+    "review-round1.json": "989b3a3a7fa096d2b68cd03ef283dd17ea6833b0ea6c51e2a4f4ba4d424ab686",
+    "replay.log": "4eff4308e041448b8ab90e511f9eee947c50b82ae1f823931a357aa7db9fa123",
+    "replay-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replay-before": "11c14f12f26333198c420a5ad619de665b85a37543a26628728af6c9a66a0c4b",
+    "replay-after": "11c14f12f26333198c420a5ad619de665b85a37543a26628728af6c9a66a0c4b"
+  },
+  "review": "Accepted. Catalog created per HTTP model, aliases and mutable state agree with Node. Route registration explicitly unfinished.",
+  "limitations": [
+    "Version-specific catalog. Full module descriptor behavior, registration/dispatch, method validation, client and parser support not established."
+  ]
+}

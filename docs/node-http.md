@@ -551,3 +551,7 @@ combination, default transport headers and open symbolic header text remain
 HTTP-008 work. Symbolic method/URL facts do not establish any unstated headers.
 The shared runtime's event horizon and explicit stream delivery remain visible;
 these additions do not turn preserved listeners into analyzed future execution.
+
+## HTTP methods and Express Route import
+
+The http and node:http aliases share the same writable METHODS array within a launch. The pinned list includes QUERY. Catalog compatibility is checked against Node and the public test-http-methods.js source. Parser and server acceptance tests remain separate candidates, including test-http-request-methods.js and test-http-server-method.query.js.
