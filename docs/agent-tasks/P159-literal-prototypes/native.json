@@ -1,0 +1,74 @@
+[
+  {
+    "file": "annexB/language/expressions/object/__proto__-duplicate-computed.js",
+    "sha256": "f2f9feacb8da4832f8e88ed334f30d8daaf0c84bfe946314d17183fb0e2a3d9d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/language/expressions/object/__proto__-duplicate.js",
+    "sha256": "a8b222172ed348f9c984d97c43f3d8ccb03ed310641d380856bc02132490c7ae",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/language/expressions/object/__proto__-fn-name.js",
+    "sha256": "788cf95b5d0f6683ccc81f189383222cc7af36fad7935a2c7fc3193ab4a9732c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/language/expressions/object/__proto__-value-non-object.js",
+    "sha256": "f5536fe50b1f08ae216b252f7a814642d58d667a0b9dc5000de0838022db22b6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/language/expressions/object/__proto__-value-null.js",
+    "sha256": "d06dc7d9ccd6c7556878e70f7641d8d0e0887e29db255548ce11561b334024a6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/language/expressions/object/__proto__-value-obj.js",
+    "sha256": "898c4399a5be273f7ccc0f3e762a202bda37119f462570611d98325b820b7158",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/object/__proto__-permitted-dup.js",
+    "sha256": "ca74834607f3d7d5049b59ad53668b0aa2692399b696a66c1d0b4dc1801ee6ca",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/object/computed-__proto__.js",
+    "sha256": "66b0c751f0467a030c2c721c6a1193c9b46ea98fb9b175895f0669ada40f0e75",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

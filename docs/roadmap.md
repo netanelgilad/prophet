@@ -1200,3 +1200,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P157](agent-tasks/P157-guarded-imports/task.md) Implement prototype setters and path.extname, then rerun both package paths with declared alternatives.
 
 [P158](agent-tasks/P158-posix-extname/task.md) Remove recursive key collection on large JSON dictionaries.
+
+[P159](agent-tasks/P159-literal-prototypes/task.md) Model Number.isNaN for feature probes and rerun object-inspect.

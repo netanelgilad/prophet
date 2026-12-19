@@ -1,0 +1,55 @@
+{
+  "task": "P159",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "a06f694aac0b453b0970a05809338b33999f09ae",
+  "base": "485cda0930b7ddd70fc4aa24a96f2e278958f884",
+  "before": {
+    "src/ASTResolvers.ts": "136b1cd9c8151d46bcd3803dd7fa340197c0993ac1f8fa607e704f9377f5bbe5",
+    "test/analysis-failure-context.spec.ts": "dcc894d3c5fbf9aff0b9c26c63e600028fba7c8d66720514435df53147f99d96",
+    "test/error-construction.spec.ts": "a4782a243516c1c92e07aab65c64f477ef180a574cef1b8ee817baccaacd30b2",
+    "test/literal-prototype.spec.ts": "2a643b92b9237346a83c7a585f823da4311c09e507285b778317185e5639d7d1",
+    "test/test262.spec.ts": "fcde3b4ca8ffad41187d024349ac9aaea21669eefe96caca50d3f036f2e3e11a"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "136b1cd9c8151d46bcd3803dd7fa340197c0993ac1f8fa607e704f9377f5bbe5",
+    "test/analysis-failure-context.spec.ts": "dcc894d3c5fbf9aff0b9c26c63e600028fba7c8d66720514435df53147f99d96",
+    "test/error-construction.spec.ts": "a4782a243516c1c92e07aab65c64f477ef180a574cef1b8ee817baccaacd30b2",
+    "test/literal-prototype.spec.ts": "2a643b92b9237346a83c7a585f823da4311c09e507285b778317185e5639d7d1",
+    "test/test262.spec.ts": "fcde3b4ca8ffad41187d024349ac9aaea21669eefe96caca50d3f036f2e3e11a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-active.log": "6723be7fa3798c59a08c26f64c348c2a038984cd0ba1a23915304ed90946a423",
+    "independent-after.txt": "f66876a4f192c570619567c184810e909501f9469543f1168f3455cf266c6db7",
+    "independent-before.txt": "f66876a4f192c570619567c184810e909501f9469543f1168f3455cf266c6db7",
+    "independent-checks.json": "11ac4bb14e1cbd451b3da7764200fafa262d3d9d27fbd15d3eeb1506ce1acd25",
+    "independent-extra.log": "6891faf5cc7c8407a7e562ac33433c646984836c70af5260e64288595fbd8252",
+    "independent-extra.ts": "b28fde7d6c15f0b4bc5621f2d79a82d5bc930c8047a7300965a76871b1bc1054",
+    "independent-files": "bd05f88f3144fae24baf9c04f2b753ade7dafa7ac765d1b005d1478d8a8b5a08",
+    "independent-native-summary.json": "cbe4e187e559199ebb10aac6fd11d4d8600d7ce301282cc39c903add5fdac563",
+    "independent-native.cjs": "80a423bbee56cddd0058d512763d7cc365f76f732de6e8172b9773d6bb0b5665",
+    "independent-native.json": "8b47e13f7cc5d632e489ed913160a547ed8ef803d61c5d8b8699cb44399dcaca",
+    "independent-survey-candidates.json": "e79de93352811093cb73a359d90c4e23533843904e2f6b7cde98b1b2b830de33",
+    "independent-survey-head": "92ebd937eaba8f10ea3d4978e38f55c79f4ad55b0e855a3911812e213e18f567",
+    "independent-survey-path": "de9533416d98765f3a8dd924eb23dea74b21d88309da699079b40f3f8e11ef8d",
+    "independent-survey-pending.txt": "5ac9ad9c54ac7b6cf46d910474d924402ca960d907d96fe4e07bda2ecba4104c",
+    "independent-survey-summary.json": "c9d4f1537ddfdcda9faf47a9bb6fddf862e1103a2e3d930964a56c601ca2fc10",
+    "independent-survey-survey.jsonl": "bddacce41645739c0bce18b086110bea4dc6849fc9269570299d919451ae9bcd",
+    "independent-survey-survey.log": "c33fbc4ece8cd97125b8afae57d95f917dd554a046f9472bbe3508d4ab0b731c",
+    "independent-survey.log": "c9d4f1537ddfdcda9faf47a9bb6fddf862e1103a2e3d930964a56c601ca2fc10",
+    "independent-tests.log": "f257ec108ee0eac4261131f68f7adfec5ed62de12468f2ff18a2cf886adb4334",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Frozen git archive a06f694 over 485cda0, typecheck and 149 focused tests in 10 suites passed. git diff --check clean.",
+    "Nine additional review probes passed, including eight differential cases with Node for both flag values. Checked primitive versus ordinary conditional parents, deletion revealing inherited values, receiver identity, escaped keys, computed and spread __proto__ data, repeated RHS effects, and opaque ancestor guard with surviving sibling.",
+    "Verified lock ZIP and harness hashes through independent repeat of both literal __proto__ Test262 directories. Four of eight files green, all eight active variants passed. Repeated reference run on Node 24.21.0 passes 16 variants across eight files."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Callable, array, exotic and unclassified prototype values remain guarded. Opaque or unresolved chains and finite-choice budgets limit supported parent selection.",
+    "Four surveyed files still red. This is a focused review with no full suite."
+  ]
+}

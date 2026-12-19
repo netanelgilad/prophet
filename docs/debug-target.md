@@ -222,3 +222,7 @@ The Express entry reads object-inspect/util.inspect.js and stops at a prototype 
 ## POSIX path extension lookup
 
 POSIX path.extname handles declared path choices, dot segments and invalid arguments. The pinned upstream file also requires Win32 and test harness modules beyond this model.
+
+## Object literal prototype setters
+
+The literal prototype setter supports null, ordinary parents and ignored supported primitive values with isolated paths. Computed definitions remain own data. The new feature does not imply general post-creation prototype mutation.

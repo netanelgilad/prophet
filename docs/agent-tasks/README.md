@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P159 Object literal prototype setters
+
+[Task](P159-literal-prototypes/task.md), [review](P159-literal-prototypes/review.md)
+and [validation](P159-literal-prototypes/evidence.json). Codex lookahead_review implemented branch-local prototype creation and migrated initializer checks.
+Codex uppercase_review independently reviewed the change.
+
 ## P158 POSIX path extension lookup
 
 [Task](P158-posix-extname/task.md), [review](P158-posix-extname/review.md)

@@ -3347,3 +3347,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain Win32, unknown path contents and additional upstream harness support.
 TEST-001 retains [46 historical skips](agent-tasks/P158-posix-extname/test262-inventory.json).
 No stable gap closes.
+
+## P159 reconciliation — Object literal prototype setters
+
+OBJ-001, LANG-003 and TEST-001 retain function, array and opaque prototype inputs, accessors and unsupported creation paths. See the [survey](agent-tasks/P159-literal-prototypes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P159-literal-prototypes/test262-inventory.json).
+No stable gap closes.

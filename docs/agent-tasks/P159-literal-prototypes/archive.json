@@ -1,0 +1,20 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "annexB/language/expressions/object/__proto__-duplicate-computed.js": "f2f9feacb8da4832f8e88ed334f30d8daaf0c84bfe946314d17183fb0e2a3d9d",
+    "annexB/language/expressions/object/__proto__-duplicate.js": "a8b222172ed348f9c984d97c43f3d8ccb03ed310641d380856bc02132490c7ae",
+    "annexB/language/expressions/object/__proto__-fn-name.js": "788cf95b5d0f6683ccc81f189383222cc7af36fad7935a2c7fc3193ab4a9732c",
+    "annexB/language/expressions/object/__proto__-value-non-object.js": "f5536fe50b1f08ae216b252f7a814642d58d667a0b9dc5000de0838022db22b6",
+    "annexB/language/expressions/object/__proto__-value-null.js": "d06dc7d9ccd6c7556878e70f7641d8d0e0887e29db255548ce11561b334024a6",
+    "annexB/language/expressions/object/__proto__-value-obj.js": "898c4399a5be273f7ccc0f3e762a202bda37119f462570611d98325b820b7158",
+    "language/expressions/object/__proto__-permitted-dup.js": "ca74834607f3d7d5049b59ad53668b0aa2692399b696a66c1d0b4dc1801ee6ca",
+    "language/expressions/object/computed-__proto__.js": "66b0c751f0467a030c2c721c6a1193c9b46ea98fb9b175895f0669ada40f0e75"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "compareArray.js": "a83b0e9cec2afa8571c5b6260403cf1c81761111e8004e5a15a45c28c8a32dcd",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5"
+  }
+}
