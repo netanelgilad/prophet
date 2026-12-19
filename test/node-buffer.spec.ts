@@ -1,12 +1,12 @@
 import { createBufferModule } from "../src/node/buffer-module";
 import { execFileSync } from "child_process";
 import { join } from "path";
-import { createBufferValue, createCommonJSLoader, createFileSystemModel, fileSystemDirectory, fileSystemFile,
+import { evaluateCode, createBufferValue, createCommonJSLoader, createFileSystemModel, fileSystemDirectory, fileSystemFile,
   isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { readMember } from "../src/ASTResolvers";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { effectPaths } from "../src/effects";
-import { ExecutionContext } from "../src/execution-context/ExecutionContext";
+import { setVariablesInScope, ExecutionContext } from "../src/execution-context/ExecutionContext";
 import { getProperties } from "../src/execution-context/Heap";
 import { ESObject, isESObject } from "../src/Object";
 import { resolveBoolean, selectValue } from "../src/symbolic";
@@ -322,4 +322,12 @@ for(const body of [
   'bytes.toString("hex");', 'bytes.toString("utf8", 0, 1);', 'bytes.toString.call({});',
 ])test("partial Buffer method preserves a typed boundary for "+body,()=>{
   expect(load(body,{bytes:createBufferValue([65])}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+test("unclassified input cannot prove a negative Buffer brand",()=>{
+  const [done]=evaluateCode("const result=(flag?unknown:0) instanceof Buffer;",
+    setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),unknown:{},Buffer:createBufferModule().Buffer}));
+  if(!isForkedCompletion(done))throw Error("Expected a guarded brand check");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.alternate[1].value.scope.result).toMatchObject({value:false});
 });
