@@ -426,3 +426,7 @@ Source function name and length descriptors expose configurable, non-enumerable 
 ## Map and Set prototype inspection
 
 Map and Set have stable constructor, prototype, forEach and size getter identities. A fresh descriptor can expose the getter. Invalid receivers can throw TypeError. Valid construction, storage and iteration remain unsupported.
+
+## Filesystem stream constructor identity
+
+The filesystem module exposes a stable ReadStream function reference. The reference does not create a stream. Calling or constructing it and testing unclassified receiver brands remain unresolved. Both embeddings and the CLI use the same filesystem boundary.

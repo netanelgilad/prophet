@@ -1,0 +1,46 @@
+{
+  "task": "P138",
+  "worker": "Codex exec_review",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p138-readstream/prophet",
+  "base": "d1752432e3626737c8b94244b4c86201283d53b2",
+  "head": "dc6573e2feef5437e5c0b9a38eefb0232fcb1406",
+  "before": {
+    "src/cli/runtime.ts": "8e9452cb24e46a085c12d2e1176acf4aaa47dc828e4fab3e6b1af115887fb19e",
+    "src/node/filesystem.ts": "50af257bc58c5fcce1fc38c0303302da49cabf4a8df335fa4b35aaed13b21305",
+    "test/node-filesystem.spec.ts": "d03efd78d804b245327839c0258fb237692a8145fce1fe3c3e61ea1dfff04776",
+    "test/node-fs-readstream-reference.spec.ts": null
+  },
+  "after": {
+    "src/cli/runtime.ts": "07af87dc72d4f8c3fd55f5ab08a2c6125655fa1e1f44dc0918408bcaa7919463",
+    "src/node/filesystem.ts": "2b1441e49b55be20ed1df7f1320eee272462fc64864e84bd1a06182cd94f89ce",
+    "test/node-filesystem.spec.ts": "cfe74feade486aa85d0dda6a57092453a7c280bbb2a43fb31ef29cee3a318fff",
+    "test/node-fs-readstream-reference.spec.ts": "5d7dc1b01c3ca48b26f4309d02cf802c6a127c039e75acce43678f12b4b3f388"
+  },
+  "files": {
+    "src/cli/runtime.ts": "07af87dc72d4f8c3fd55f5ab08a2c6125655fa1e1f44dc0918408bcaa7919463",
+    "src/node/filesystem.ts": "2b1441e49b55be20ed1df7f1320eee272462fc64864e84bd1a06182cd94f89ce",
+    "test/node-filesystem.spec.ts": "cfe74feade486aa85d0dda6a57092453a7c280bbb2a43fb31ef29cee3a318fff",
+    "test/node-fs-readstream-reference.spec.ts": "5d7dc1b01c3ca48b26f4309d02cf802c6a127c039e75acce43678f12b4b3f388"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "16 initial red controls before implementation. 16 green and one stale openSync rejection after opting filesystem model into typed support, adapted to require no subsequent read effects. 18 new checks including factory brand and descriptor exclusion.",
+    "332/332 passed in 12 suites including CLI, filesystem, instanceof, opaque and CommonJS integration. Typecheck and git diff --cached --check clean.",
+    "Node 24.21.0 confirms accessor, alias, function and identity. Complete destroy 1.2.0 installed tree matches locked ZIP. Unmodified import with events/fs registered passes index.js:16 to missing stream at line 17. Pinned Node native loads destroy."
+  ],
+  "limitations": [
+    "Opaque callable identity only; unsupported call emits operation attempt and no return. Construction, name, length, prototype, brand, descriptors, replacement, deletion and FileReadStream alias unsupported. No relation asserted between ReadStream and createReadStream modeled instances.",
+    "body-parser/lib/read.js:15 requires destroy before raw-body on the next line. No full parser claim. Embedding intentionally excludes stream and zlib. Filesystem property guards now typed in the embedding itself; CLI previously opted in separately.",
+    "Host API outside Test262. No Express edits, full suite, docs or push."
+  ],
+  "artifacts": {
+    "red.log": "329cb41ce9f1163a32da60eb947520d572e3eb9b107bb79286a9de22dfde9523",
+    "first.log": "c5c4c041d61431acb080d6cfadd0c9a6fa6353b80b0ceaf2ff497f2c3bc3b106",
+    "second.log": "7fb90fc526e37bd47235c5acb6cf21dc15c7d4362170f423a1cd3fc70627b7b0",
+    "focused.log": "cbd7111d9b02b3ea1084ceaebe2599f9d895334fc8df796590bfbffbe8428190",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive.json": "5216fe389dac911e2401d63132f80fb1c84d6e29240c9d5a525625ba04e98269",
+    "native.json": "bac71776e566834b81c74f9533af709fb3c133a5b04295237ad372aaf6dc3b60"
+  }
+}

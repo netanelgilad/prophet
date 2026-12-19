@@ -210,3 +210,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P136 Map and Set prototype inspection](../agent-tasks/P136-collection-probes/task.md) — A size getter can be observed without materializing an instance. Borrowing it still requires the right receiver.
 
 - [P137 Delayed parser imports through HTTP errors](../agent-tasks/P137-parser-classes/task.md) — Parser selection changes import order even when each path stops at the same operation.
+
+- [P138 Filesystem stream constructor identity](../agent-tasks/P138-readstream/task.md) — Reading a constructor proves neither an open file nor the presence of an initialized instance.

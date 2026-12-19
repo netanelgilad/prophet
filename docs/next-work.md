@@ -1,8 +1,8 @@
-# Next work after P137
+# Next work after P138
 
 ## Current checkpoint
 
-Retain the identity of fs.ReadStream without executing a filesystem operation.
+Inspect the remaining collection checks in object-inspect.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

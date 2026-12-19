@@ -1,0 +1,36 @@
+{
+  "task": "P138",
+  "status": "approved",
+  "reviewer": "Codex lookahead_review",
+  "verified": "dc6573e2feef5437e5c0b9a38eefb0232fcb1406",
+  "base": "d1752432e3626737c8b94244b4c86201283d53b2",
+  "before": {
+    "src/cli/runtime.ts": "07af87dc72d4f8c3fd55f5ab08a2c6125655fa1e1f44dc0918408bcaa7919463",
+    "src/node/filesystem.ts": "2b1441e49b55be20ed1df7f1320eee272462fc64864e84bd1a06182cd94f89ce",
+    "test/node-filesystem.spec.ts": "cfe74feade486aa85d0dda6a57092453a7c280bbb2a43fb31ef29cee3a318fff",
+    "test/node-fs-readstream-reference.spec.ts": "5d7dc1b01c3ca48b26f4309d02cf802c6a127c039e75acce43678f12b4b3f388"
+  },
+  "after": {
+    "src/cli/runtime.ts": "07af87dc72d4f8c3fd55f5ab08a2c6125655fa1e1f44dc0918408bcaa7919463",
+    "src/node/filesystem.ts": "2b1441e49b55be20ed1df7f1320eee272462fc64864e84bd1a06182cd94f89ce",
+    "test/node-filesystem.spec.ts": "cfe74feade486aa85d0dda6a57092453a7c280bbb2a43fb31ef29cee3a318fff",
+    "test/node-fs-readstream-reference.spec.ts": "5d7dc1b01c3ca48b26f4309d02cf802c6a127c039e75acce43678f12b4b3f388"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [],
+  "checks": [
+    "NoEmit typecheck, 103 tests across cli-runtime, cli-filesystem, node-filesystem, node-fs-readstream and node-fs-readstream-reference",
+    "27 supplementary tests across existing stream suites and 16 independent alias/mutation probes. Corrected scratch expected trace to include console.log wrapper.",
+    "Actual CLI transport status 0 (alias), status 2 for ReadStream/openSync writes and unknown fs property, all graph envelopes correct. Unchanged destroy passes ReadStream to unmodeled stream."
+  ],
+  "limitations": [
+    "Opaque reference only. Constructor, invocation, metadata, branding, replacement remain unsupported. Express fixture migrates separately."
+  ],
+  "artifacts": [
+    "review-types-dc6573e.log",
+    "review-focused.log",
+    "review-extra2.log",
+    "review-transport.log"
+  ]
+}

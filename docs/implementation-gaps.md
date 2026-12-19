@@ -3221,3 +3221,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain stream access in destroy and later parser execution. The class counts alone do not establish behavior for all errors.
 TEST-001 retains [46 historical skips](agent-tasks/P137-parser-classes/test262-inventory.json).
 No stable gap closes.
+
+## P138 reconciliation — Filesystem stream constructor identity
+
+LIB-001 and REPORT-001 retain construction, calls, brand checks, arbitrary members and filesystem stream effects. Other unavailable filesystem members continue to stop their path.
+TEST-001 retains [46 historical skips](agent-tasks/P138-readstream/test262-inventory.json).
+No stable gap closes.

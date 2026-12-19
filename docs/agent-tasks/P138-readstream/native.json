@@ -1,0 +1,12 @@
+{
+  "node": "v24.21.0",
+  "type": "function",
+  "stable": true,
+  "alias": true,
+  "distinct": true,
+  "get": "function",
+  "set": "function",
+  "enumerable": true,
+  "configurable": true,
+  "legacyAlias": true
+}

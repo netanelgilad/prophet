@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P138 Filesystem stream constructor identity
+
+[Task](P138-readstream/task.md), [review](P138-readstream/review.md)
+and [validation](P138-readstream/evidence.json). Codex exec_review modeled fs.ReadStream as an opaque host function and moved the typed module guard into the filesystem model.
+Codex lookahead_review independently reviewed the change.
+
 ## P137 Delayed parser imports through HTTP errors
 
 [Task](P137-parser-classes/task.md), [review](P137-parser-classes/review.md)
