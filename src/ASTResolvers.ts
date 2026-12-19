@@ -37,7 +37,7 @@ import { assignJoinedArray } from "./array/joined-write";
 import { ordinarySpreadElements } from "./array/spread";
 import { choiceOf } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
-import { getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
+import { maxArrayVectorLength, getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
   writeProperty, isArrayIndex } from "./execution-context/Heap";
 import { getSymbolicArrayShape, readSymbolicIndex,
   assertSymbolicIndexedLookup, symbolicIndexPresence, assignSymbolicArray } from "./array/symbolic";
@@ -577,9 +577,7 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     // contains only as many own keys as the program actually stored.
     const requested = name !== "length" ? Number(name) + 1 :
       isESNumber(assigned) && typeof assigned.value === "number" ? assigned.value : 0;
-    const maxVectorLength = 65536;
-    const sparseGrowth = requested > 4096 && requested > current.length + 1024;
-    if (current.length > maxVectorLength || requested > maxVectorLength || sparseGrowth) {
+    if (current.length > maxArrayVectorLength || requested > maxArrayVectorLength) {
       return assignJoinedArray(array as ArrayValue, name, assigned, context);
     }
     const elements = current.slice();

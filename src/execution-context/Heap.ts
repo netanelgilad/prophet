@@ -110,6 +110,8 @@ export function writeFunctionPrototype(
   return writeEntry(target, { ...prior, properties: getProperties(target, context), functionPrototype: parent }, context);
 }
 
+export const maxArrayVectorLength = 65536;
+
 export function writeArrayElements(
   value: TArray<any>,
   elements: Any[],
@@ -124,7 +126,26 @@ export function writeArrayElements(
   const prior = context.value.heap && context.value.heap.get(value);
   const presence: { [name: string]: TESBoolean } = { ...(prior && prior.presence) };
   Object.keys(presence).forEach(name => { if (isArrayIndex(name) || name === "length") delete presence[name]; });
-  return writeEntry(value, { properties, presence, elements: elements.slice() }, context);
+  // A common index layout does not imply a common order of named keys.
+  // Replace only the sorted index prefix on each existing order branch.
+  let keyOrder: PropertyKeys | undefined;
+  if (prior && prior.keyOrder && prior.keyOrder.kind === "choice") {
+    const indices = Object.keys(elements);
+    let work = 0;
+    const replaceIndices = (order: PropertyKeys, depth: number): PropertyKeys => {
+      work += order.kind === "keys" ? 1 + order.keys.length + indices.length : 1;
+      if (depth > 32 || work > maxArrayVectorLength) {
+        throw new UnsupportedAnalysisError("Array vector key order exceeds the supported work limit");
+      }
+      if (order.kind === "choice") return {
+        ...order, consequent: replaceIndices(order.consequent, depth + 1),
+        alternate: replaceIndices(order.alternate, depth + 1)
+      };
+      return { kind: "keys", keys: indices.concat(order.keys.filter(key => !isArrayIndex(key))) };
+    };
+    keyOrder = replaceIndices(prior.keyOrder, 0);
+  }
+  return writeEntry(value, { properties, presence, keyOrder, elements: elements.slice() }, context);
 }
 
 // Drop the own value, descriptor, presence and key-order entry together.
@@ -244,7 +265,22 @@ export function writeJoinedArrayProperty(
     ...current, consequent: updateOrder(current.consequent), alternate: updateOrder(current.alternate)
   } : { kind: 'keys', keys: current.keys.filter(retained) };
   const keyOrder = truncates ? updateOrder(order) : appendPropertyKey(order, name);
-  return writeEntry(value, { properties, presence, keyOrder }, context);
+  // A length write can remove the last uncertain slot or bring an extreme
+  // sparse array back into vector range. Copy stored positions only. A
+  // conditional value is fine, but a conditional hole needs the table.
+  let elements: Any[] | undefined;
+  if (truncates && newLength <= maxArrayVectorLength) {
+    const indices = Object.keys(properties).filter(isArrayIndex);
+    const present: string[] = [];
+    for (const key of indices) {
+      const exists = presence[key] ? resolveBoolean(presence[key], context.value.knowledge) : true;
+      if (exists === undefined) return writeEntry(value, { properties, presence, keyOrder }, context);
+      if (exists) present.push(key);
+    }
+    elements = new Array<Any>(newLength);
+    for (const key of present) elements[Number(key)] = properties[key];
+  }
+  return writeEntry(value, { properties, presence, keyOrder, elements }, context);
 }
 
 export function writeSymbolicArraySnapshot(
