@@ -1028,7 +1028,7 @@ for (const [body, reason] of [
   ["function Child(){}Child.prototype=target;Error.captureStackTrace(target);new Child().stack;", "inherited"],
   ["function Child(){}Child.prototype=target;Error.captureStackTrace(target);new Child().stack=1;", "inherited"],
   ["Error.captureStackTrace(target);Object.defineProperty(target,'stack',{value:2});", "redefinition"],
-  ["Error.stackTraceLimit=1;Error.captureStackTrace(target);", "Error.captureStackTrace"]
+  ["Error.stackTraceLimit=2;Error.captureStackTrace(target);", "Error.captureStackTrace"]
 ])test("zero-frame capture stops explicitly for "+body,()=>{
   const result=analyze(captureZero+body);
   expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
@@ -1037,7 +1037,7 @@ for (const [body, reason] of [
 
 test("zero-frame capture retains the known sibling of an unsupported limit",()=>{
   const source=captureZero+`
-    Error.stackTraceLimit=process.env.SELECT==="yes"?1:0;
+    Error.stackTraceLimit=process.env.SELECT==="yes"?2:0;
     Error.prepareStackTrace=()=>42;
     Error.captureStackTrace(target);
     module.exports=target.stack;
@@ -1270,3 +1270,195 @@ test("one parsed HTTP arrival dispatches through Express Route with HEAD fallbac
     expect(histories).toEqual(new Set(["waiting","bind error",...methods]));
   }
 },40000);
+
+const captureOne = "Error.stackTraceLimit=1;const t={};Error.captureStackTrace(t);Error.prepareStackTrace=(_,s)=>s;";
+
+test("bounded stack capture snapshots native source positions before returning to a different caller", () => {
+  const source = `Error.stackTraceLimit=3;
+    function getStack(object) { Error.captureStackTrace(object); }
+    function outer(object) { getStack(object); }
+    function factory() { return outer; }
+    const t={}; factory()(t);
+    Error.stackTraceLimit=1;
+    let count=0;
+    Error.prepareStackTrace=function(o,s) { count++; return s; };
+    function later() { return t.stack; }
+    const s=later();
+    function describe(site) {
+      return site.getFileName()+":"+site.getLineNumber()+":"+site.getColumnNumber()+":"+site.isEval();
+    }
+    module.exports=s.length+":"+describe(s[0])+":"+describe(s[1])+":"+describe(s[2])+":"+
+      (s[2].getFunctionName()===null && s===t.stack && count===1);
+  `;
+  const file=join(directory,"entry.cjs");
+  const expected=native(source);
+  expect(expected).toBe("3:"+file+":2:39:false:"+file+":3:30:false:"+file+":5:26:false:true");
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:expected});
+});
+
+test("escaped CommonJS calls return file-specific sites with shared methods", () => {
+  writeFileSync(join(directory,"child.cjs"),"module.exports=function take(t){ Error.captureStackTrace(t); };");
+  const source=`const take=require('./child.cjs');
+    const t={}; Error.stackTraceLimit=2; take(t);
+    Error.prepareStackTrace=(_,s)=>s;
+    const a=t.stack[0],b=t.stack[1],file=a.getFileName;
+    module.exports=a!==b && file===b.getFileName && file.call(b)===__filename &&
+      a.getFileName()===__dirname+"/child.cjs" && a.getLineNumber()===1 && b.getLineNumber()===2 &&
+      a.getLineNumber.call(b)===2 && b.getFunctionName()===null &&
+      ("getFileName" in a) && !a.hasOwnProperty("getFileName") && Object.keys(a).length===0 &&
+      file.name==="getFileName" && file.length===0;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("a throwing formatter retries with fresh sites using the original snapshot", () => {
+  const source=captureOne+`
+    let failed;
+    Error.prepareStackTrace=(_,s)=>{ failed=s; throw 1; };
+    try { t.stack; } catch (e) {}
+    const other={}; Error.captureStackTrace(other);
+    Error.prepareStackTrace=(_,s)=>s;
+    const a=t.stack,b=other.stack;
+    module.exports=a!==failed && a[0]!==failed[0] && a[0]!==b[0] &&
+      a[0].getLineNumber===b[0].getLineNumber && a[0].getLineNumber===failed[0].getLineNumber &&
+      a[0].getLineNumber()===1 && b[0].getLineNumber()===5 && t.stack===a;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("positive conditional stack limits keep their own capture-time site lists", () => {
+  const source=`const t={};
+    Error.stackTraceLimit=process.env.SELECT==="yes"?1:2;
+    function f(){ Error.captureStackTrace(t); }
+    f();
+    Error.prepareStackTrace=(_,s)=>s;
+    module.exports=""+t.stack.length+":"+t.stack[t.stack.length-1].getLineNumber();`;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("flag");
+  for(const selected of [true,false]){
+    const expected=native(source,{SELECT:selected?"yes":"no"});
+    expect(expected).toBe(selected?"1:3":"2:4");
+    const facts=assume([],flag,selected);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
+  }
+});
+
+test("an unknown loader tail stops only the requesting sibling", () => {
+  const source=`const t={}; Error.stackTraceLimit=process.env.SELECT==="yes"?2:1;
+    Error.captureStackTrace(t);
+    Error.prepareStackTrace=(_,s)=>s[0].getLineNumber();
+    module.exports=t.stack;`;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done)) throw Error("expected conditional limit");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.alternate[0]).toMatchObject({value:native(source,{SELECT:"no"})});
+});
+
+for(const body of [
+  "const fn=s.getFileName;fn();",
+  "s.getFileName.call({});",
+  "s.getFileName=3;",
+  "s.getFileName.extra;",
+  "s.getFileName.name='forged';",
+  "s.getThis();",
+  "s.isNative();"
+]) test("CallSite metadata and receiver boundary for "+body, () => {
+  const result=analyze(captureOne+"const s=t.stack[0];"+body);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+for(const body of [
+  "function f(){Error.captureStackTrace(t);} f(); t.stack[0].getFunctionName();",
+  "Error.stackTraceLimit=2;function f(){Error.captureStackTrace(t);} f.call(null);",
+  "Error.captureStackTrace(t,Error.captureStackTrace);",
+  "Error['captureStackTrace'](t);",
+  "Error.captureStackTrace.call(Error,t);",
+  "Error.stackTraceLimit=33;Error.captureStackTrace(t);",
+  "Error.stackTraceLimit=0.5;Error.captureStackTrace(t);",
+  "Error.stackTraceLimit=-1;Error.captureStackTrace(t);"
+])test("bounded stack leaves uncertain frame information unsupported for "+body,()=>{
+  const result=analyze("Error.stackTraceLimit=1;const t={};Error.prepareStackTrace=(_,s)=>s;"+body);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+test("bounded stack accepts a full 32-site prefix, including a recursive caller",()=>{
+  const source=`Error.stackTraceLimit=32;
+    Error.prepareStackTrace=(_,s)=>s;
+    const t={};
+    function visit(n){
+      if(n) return visit(n-1);
+      Error.captureStackTrace(t);
+    }
+    visit(30);
+    const s=t.stack;
+    module.exports=s.length===32 && s[0].getLineNumber()===6 &&
+      s[1].getLineNumber()===5 && s[30].getLineNumber()===5 &&
+      s[31].getLineNumber()===8 && s[31].getFunctionName()===null;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("bounded stack graph keeps original frame coordinates through lazy formatting and assignment",()=>{
+  const source=captureOne+`
+    const frames=t.stack;
+    t.stack=17;
+    module.exports=frames[0];`;
+  writeFileSync(join(directory,"entry.cjs"),source);
+  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--",join(directory,"entry.cjs")],
+    {encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(cli.stderr).toBe("");
+  expect(cli.status).toBe(0);
+  const {current,completion}=decodeGraph(JSON.parse(cli.stdout));
+  const captured=effectPaths(current.value.effects)[0].events.find(e=>
+    e.kind==="return" && e.call.operation==="Error.captureStackTrace")!;
+  const target=captured.call.args[0];
+  const deferred=captured.heap!.get(target)!.properties.stack as any;
+  expect(deferred).toEqual({type:"stack-accessor",frameCount:1,sites:[{
+    file:join(directory,"entry.cjs"),line:1,column:captureOne.indexOf("captureStackTrace")+1,wrapper:true
+  }]});
+  expect(completion.hostSlots["node.callSite"]).toBe(deferred.sites[0]);
+  const assigned=current.value.heap.get(target).properties.stack;
+  expect(assigned.sites).toBe(deferred.sites);
+  expect(assigned.cached).toMatchObject({value:17});
+});
+
+test("bounded stack preserves a supported method receiver beside an unknown one",()=>{
+  const source=captureOne+`
+    const site=t.stack[0];
+    const receiver=process.env.SELECT==="yes"?{}:site;
+    module.exports=site.getLineNumber.call(receiver);`;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done)) throw Error("expected split receiver");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.alternate[0]).toMatchObject({value:native(source,{SELECT:"no"})});
+});
+
+test("bounded stack methods stay read-only through a derived receiver",()=>{
+  const source='"use strict";'+captureOne+`
+    const site=t.stack[0];
+    function Child(){}
+    Child.prototype=site;
+    const child=new Child();
+    try { child.getFileName=3; } catch(e) {
+      module.exports=e instanceof TypeError && child.getFileName===site.getFileName;
+    }`;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});

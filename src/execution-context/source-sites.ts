@@ -3,8 +3,8 @@ import { Any } from "../types";
 import { InterpretedActivation, TExecutionContext } from "./ExecutionContext";
 
 type Position = { file: string; line: number; column: number };
-type Site = Position & { wrapper: boolean };
-type Prefix = { sites: Site[]; tail: "commonjs" | "unknown" | "limit" };
+export type SourceSite = Position & { wrapper: boolean };
+type Prefix = { sites: SourceSite[]; tail: "commonjs" | "unknown" | "limit" };
 
 // AST identity, rather than the current filename alone, excludes eval and
 // Function bodies compiled while a module is executing.
@@ -81,7 +81,7 @@ export function withHostSite<T>(context: TExecutionContext, target: Any, started
 // module wrapper leaves a loader tail of unknown length and content.
 export function synchronousSites(context: TExecutionContext, limit: number): Prefix {
   if (!Number.isSafeInteger(limit) || limit < 0 || limit > 32) throw new RangeError("Invalid source site limit");
-  const sites: Site[] = [];
+  const sites: SourceSite[] = [];
   let position = live.get(context);
   let activation = context.value.activation;
   while (sites.length < limit) {

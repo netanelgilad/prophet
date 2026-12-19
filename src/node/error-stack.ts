@@ -1,3 +1,5 @@
+import { installCallSitePrototype } from "../error/call-site";
+import { SourceSite, synchronousSites } from "../execution-context/source-sites";
 import { readMember } from "../ASTResolvers";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { stackAccessor } from "../error/stack-accessor";
@@ -18,7 +20,7 @@ import { createOpaqueHostFunction } from "./opaque";
 
 // A joined property table includes keys absent on some paths. Reject
 // nonempty targets only on the branches where an own key is present.
-function installEmptyStack(target: TESObject, current: TExecutionContext): BranchResult {
+function installStack(target: TESObject, sites: SourceSite[], current: TExecutionContext): BranchResult {
   const keys = Object.keys(getProperties(target, current));
   const reject = (): never => {
     throw new UnsupportedAnalysisError("Error.captureStackTrace requires an empty ordinary target without inherited stack");
@@ -36,7 +38,7 @@ function installEmptyStack(target: TESObject, current: TExecutionContext): Branc
     return evaluateBranches(ownPropertyPresence(getObjectPrototype(), "stack", branch), branch, reject,
       // The writable bit admits the setter. The slot itself records
       // accessor semantics, including across assignment and caching.
-      absent => [Undefined, defineDataProperty(target, "stack", stackAccessor(), {
+      absent => [Undefined, defineDataProperty(target, "stack", stackAccessor(sites), {
         writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(true)
       }, absent)]);
   };
@@ -58,12 +60,17 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
         if (type && ["undefined", "null", "number", "string", "boolean"].includes(type)) {
           return [ThrownValue(createError("TypeError", ESString("invalid_argument"))), branch];
         }
-        // No call sites can escape a zero-frame capture. Other limits
-        // still require actual Node/V8 frame provenance and filtering.
+        // The host hook is live only on the original dispatch context.
+        // Snapshot the requested prefix now, before the formatter can run.
         return bindNormal(readMember(error, "stackTraceLimit", branch), (limit, after) =>
           withValue(limit, after, (count, ready) => {
-            if (!isESNumber(count) || count.value !== 0) {
-              throw new UnsupportedAnalysisError("Error.captureStackTrace requires call site support outside zero-frame captures");
+            if (!isESNumber(count) || typeof count.value !== "number" || !Number.isSafeInteger(count.value) ||
+                count.value < 0 || count.value > 32) {
+              throw new UnsupportedAnalysisError("Error.captureStackTrace requires an integer limit from 0 to 32");
+            }
+            const prefix = synchronousSites(current, count.value);
+            if (prefix.sites.length !== count.value) {
+              throw new UnsupportedAnalysisError("Error.captureStackTrace exceeds known synchronous source sites: " + prefix.tail);
             }
             if (call.args.length !== 1 || !isESObject(target) || target.ownPropertyModel !== "enumerable-data" ||
                 target.prototype || target.propertyAccess || target.unknownProperties || target.unmodeledPrototype ||
@@ -71,7 +78,7 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
                 target.unmodeledPropertyWrites || target.unmodeledOwnPropertyInspection) {
               throw new UnsupportedAnalysisError("Error.captureStackTrace requires an ordinary target and no constructor filter");
             }
-            return installEmptyStack(target, ready);
+            return installStack(target, prefix.sites, ready);
           }));
       }))), {
     properties: {name: ESString("captureStackTrace"), length: ESNumber(2)},
@@ -80,7 +87,7 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
     unmodeledPropertyWrites: ["call", "name", "length"],
     unmodeledOwnPropertyInspection: "Error.captureStackTrace descriptors"
   }));
-  const limited = writeProperty(error, "stackTraceLimit", ESNumber(10), context);
+  const limited = writeProperty(error, "stackTraceLimit", ESNumber(10), installCallSitePrototype(context));
   const prepared = writeProperty(error, "prepareStackTrace", prepare, limited);
   return writeProperty(error, "captureStackTrace", capture, prepared);
 }

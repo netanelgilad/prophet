@@ -4,7 +4,7 @@ import { ESObject, TESObject } from "../Object";
 import { ESBuiltinFunction } from "../Function/Function";
 import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESNull, isUndefined } from "../types";
 import { ESString, TESString } from "../string/String";
-import { isStackAccessor, stackAccessor } from "../error/stack-accessor";
+import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
@@ -148,7 +148,7 @@ export function withDataWrite(
           if (!isStackAccessor(slot)) return write(ready);
           if (holder !== receiver) throw new UnsupportedAnalysisError("Unsupported inherited stack accessor write");
           if (ready.value.formattingStack === holder) throw new UnsupportedAnalysisError("Stack assignment while formatting");
-          return [assigned, writeProperty(holder, name, stackAccessor(assigned), ready)];
+          return [assigned, writeProperty(holder, name, { ...slot, cached: assigned }, ready)];
         });
       },
         denied => denied.value.strict ? [ThrownValue(createError("TypeError", ESString())), denied] : [assigned, denied]),
