@@ -1,3 +1,4 @@
+import { runFile } from "../src/cli/runtime";
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
@@ -65,7 +66,7 @@ for (const expression of [
   } else expect(events).toHaveLength(0);
 });
 
-test("unchanged destroy 1.2.0 reads fs.ReadStream before requiring stream", () => {
+test("unchanged destroy 1.2.0 imports in the CLI and stops when the embedding omits stream", () => {
   const sources: Record<string,string> = { "entry.cjs": 'module.exports=typeof require("destroy")==="function";' };
   for (const [path, hash] of [
     ["node_modules/destroy/package.json", "f865b50652dc062f43142e01f55db2760cc10d255bd05afd232e738999c58188"],
@@ -78,6 +79,11 @@ test("unchanged destroy 1.2.0 reads fs.ReadStream before requiring stream", () =
   withModuleGraphFixture(sources, (files, directory) => {
     const entry=join(directory, "entry.cjs");
     expect(nodeModuleObservation(entry)).toEqual({ kind:"return", value:{ type:"boolean", value:true } });
+    const cli=runFile({script:"entry.cjs", args:[], maxSteps:100000, runtime:"node@24.21.0"},directory);
+    expect(cli.status).toBe("evaluated");
+    expect(cli.completion).toMatchObject({value:true});
+    expect(Array.from(cli.input.sources.keys())).toEqual(Object.keys(files));
+    expect(effectPaths(cli.current.value.effects)[0].events).toEqual([]);
     const fs=createFileSystemModel({ root:fileSystemDirectory({}) });
     const loader=createCommonJSLoader(files, { builtins:{fs:fs.module, events:createEventEmitterModel().module} });
     const [done, after]=loader.load(entry, nodeInitialExecutionContext);

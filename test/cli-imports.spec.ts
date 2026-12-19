@@ -343,3 +343,46 @@ test("attempting immediate scheduling keeps the callback unevaluated and the ski
   expect(calls[0].args).toMatchObject([{type:"function"},{value:42}]);
   expect(result.completion.alternate[0]).toMatchObject({value:"skipped"});
 });
+
+test("the CLI shares stream and zlib exports across modules and canonical aliases", () => {
+  const result = run({
+    "entry.cjs": `
+      const S=require("stream"), Z=require("node:zlib"), other=require("./alias");
+      module.exports=typeof S==="function" && S===other.S && S===S.Stream && "Stream" in S &&
+        typeof Z==="object" && Z!==null && Z===other.Z && Z!==S;
+      console.log(module.exports ? "ok" : "wrong");
+    `,
+    "alias.js": 'module.exports={S:require("node:stream"), Z:require("zlib")};'
+  });
+  expect(nativeOutput()).toBe("ok\n");
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({ value: true });
+  expect(outputs(result.current)).toEqual([["ok\n"]]);
+});
+
+for (const expression of [
+  "S(arg())", "S.Stream.call(null,arg())", "new S(arg())", "S.prototype", "S.name",
+  "({}) instanceof S", "S instanceof Function", "S.Readable", "'Writable' in S",
+  "S.Stream=arg()", "delete S.Stream", "S.call=arg()", "S.other=arg()", "Object.keys(S)",
+  "Object.defineProperty(S,'Stream',{value:1})", "Object.getOwnPropertyDescriptor(S,'Stream')",
+  "Z.createGzip", "'Gzip' in Z", "Z.Gzip=arg()", "delete Z.Gzip", "Object.keys(Z)"
+]) test("unmodeled stream or zlib use stops only its branch: " + expression, () => {
+  const result = run({ "entry.cjs": `
+    const S=require("node:stream"), Z=require("zlib");
+    let mark=0;
+    function arg(){ mark++; return 42; }
+    if(Math.random()<0.5){ try{${expression};}catch(e){mark=9;}mark=10; }
+    else module.exports=S.Stream===S && Z===require("node:zlib");
+  ` });
+  if (!isForkedCompletion(result.completion)) throw Error("Expected a partial import: " + result.diagnostic);
+  const [stop, ctx] = result.completion.consequent;
+  expect(stop).toMatchObject({ type:"ExecutionBoundary", kind:"unsupported" });
+  expect(ctx.value.scope.mark).toMatchObject({ value: expression.includes("arg()") ? 1 : 0 });
+  expect(result.completion.alternate[0]).toMatchObject({ value:true });
+  const events = effectPaths(ctx.value.effects, ctx.value.knowledge)[0].events
+    .filter(event => event.call.operation !== "Math.random");
+  if (expression === "S(arg())" || expression === "S.Stream.call(null,arg())") {
+    expect(events.map(event => [event.kind,event.call.operation])).toEqual([["call","stream.Stream"]]);
+    expect(events[0].call.args[0]).toMatchObject({ value:42 });
+  } else expect(events).toHaveLength(0);
+});
