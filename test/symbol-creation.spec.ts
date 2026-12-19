@@ -40,6 +40,10 @@ for(const [title,source] of [
     try{Symbol({toString(){return Symbol();}});}catch(e){if(e instanceof TypeError)n++;}
     module.exports=n===4;
   `],
+  ["object yielding undefined is converted rather than omitted", `
+    const value={toString(){return undefined;}};
+    module.exports=String(Symbol(value))==="Symbol(undefined)" && String(Symbol())==="Symbol()";
+  `],
   ["constructor alias", `
     const make=Symbol.prototype.constructor;
     module.exports=make===Symbol && String(make.call(null,"a"))==="Symbol(a)" &&
@@ -91,6 +95,19 @@ test("an open description retains a complete concrete alternative",()=>{
   if(!isForkedCompletion(done))throw Error("Expected an open description boundary");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("nested symbolic descriptions stop at the choice limit with the shallow sibling intact",()=>{
+  let x:Any=ESString("x");
+  for(let i=0;i<20;i++) x={...ESString(),expression:{
+    kind:"select",condition:ESBoolean(),consequent:x,alternate:ESString("a")
+  }};
+  const [done]=run('const a=Symbol(x);const proof=String(a)==="Symbol(a)";',{x});
+  if(!isForkedCompletion(done))throw Error("Expected a bounded description");
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  let current=done.consequent[0];
+  while(isForkedCompletion(current))current=current.consequent[0];
+  expect(current).toMatchObject({kind:"budget"});
 });
 
 test("recursive Symbol conversion is bounded before host overflow",()=>{
