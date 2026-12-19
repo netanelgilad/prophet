@@ -9,13 +9,15 @@ import { getObjectPrototype } from "../Object/prototype";
 import { resolveBoolean } from "../symbolic";
 import { withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
-import { createError, getErrorConstructor } from "../error/Error";
+import { isOpaqueReference } from "../execution-context/opaque-reference";
+import { functionDefinition } from "../Function/definition";
+import { createError, getErrorConstructor, isNativeError } from "../error/Error";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { ExecutionBudgetError, captureExecutionBoundary, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { defineDataProperty, getProperties, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
+import { dataAttributes, defineDataProperty, getProperties, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { ESString } from "../string/String";
-import { ESNumber, isESNumber, ThrownValue, Undefined } from "../types";
+import { Any, ESNumber, isESNumber, ThrownValue, Undefined } from "../types";
 import { createOpaqueHostFunction } from "./opaque";
 
 // A joined property table includes keys absent on some paths. Reject
@@ -45,6 +47,45 @@ function installStack(target: TESObject, sites: CapturedSite[], current: TExecut
   return check(0, current, 0);
 }
 
+// A constructor filter can remove an unknown number of frames. Record
+// the pending capture itself, without treating the limit as a frame count.
+// Native Error objects already guard stack access, assignment and reflection.
+const filteredSlots = new WeakMap<Any, TESObject>();
+function installFilteredStack(target: TESObject, filter: Any, limit: number, current: TExecutionContext): BranchResult {
+  if (target.ownPropertyModel !== "unmodeled" || target.unmodeledPrototype ||
+      isOpaqueReference(target) || target.propertyAccess || target.unknownProperties || target.hostSlots ||
+      target.wellKnownSymbols || target.unmodeledOwnPropertyInspection ||
+      !target.unmodeledPropertyReads || !target.unmodeledPropertyReads.includes("stack") ||
+      !target.unmodeledPropertyWrites || !target.unmodeledPropertyWrites.includes("stack") ||
+      current.value.formattingStack === target) {
+    throw new UnsupportedAnalysisError("Error.captureStackTrace requires a native Error with a guarded stack");
+  }
+  return withValue(filter, current, (constructorOpt, branch) => {
+    if (!functionDefinition(constructorOpt) || isOpaqueReference(constructorOpt) ||
+        (constructorOpt as { nonConstructible?: boolean }).nonConstructible) {
+      throw new UnsupportedAnalysisError("Error.captureStackTrace requires an interpreted constructor filter");
+    }
+    // Recapture replaces the previous lazy slot on this path only, without
+    // consulting Error.prepareStackTrace or invoking the filter.
+    const pending = Object.freeze({ type: "filtered-stack-accessor", constructorOpt, limit });
+    filteredSlots.set(pending, target);
+    return evaluateBranches(ownPropertyPresence(target, "stack", branch), branch, present =>
+      withValue(getProperties(target, present).stack, present, (prior, ready) => {
+        const attributes = dataAttributes(target, ready);
+        const descriptor = attributes && attributes.get("stack");
+        if (filteredSlots.get(prior) !== target || !descriptor ||
+            resolveBoolean(descriptor.configurable, ready.value.knowledge) !== true ||
+            resolveBoolean(descriptor.enumerable, ready.value.knowledge) !== false ||
+            resolveBoolean(descriptor.writable, ready.value.knowledge) !== true) {
+          throw new UnsupportedAnalysisError("Error.captureStackTrace cannot replace a custom stack");
+        }
+        return [Undefined, writeProperty(target, "stack", pending, ready)];
+      }), absent => [Undefined, defineDataProperty(target, "stack", pending, {
+        writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(true)
+      }, absent)]);
+  });
+}
+
 // Node launch defaults belong to this heap. Error and its subclass constructors
 // are shared intrinsics, so writing directly to their properties leaks launches.
 export function installErrorStackHooks(context: TExecutionContext): TExecutionContext {
@@ -67,6 +108,9 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
             if (!isESNumber(count) || typeof count.value !== "number" || !Number.isSafeInteger(count.value) ||
                 count.value < 0 || count.value > 32) {
               throw new UnsupportedAnalysisError("Error.captureStackTrace requires an integer limit from 0 to 32");
+            }
+            if (call.args.length === 2 && isESObject(target) && isNativeError(target)) {
+              return installFilteredStack(target, call.args[1], count.value, ready);
             }
             const prefix = synchronousSites(current, count.value);
             // Pinned Node exposes at least seven additional frames for a

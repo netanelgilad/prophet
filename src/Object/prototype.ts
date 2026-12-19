@@ -12,7 +12,7 @@ import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { HeapEntry, getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
-import { createError } from "../error/Error";
+import { createError, isNativeError } from "../error/Error";
 import { tuple } from "@deaven/tuple";
 import { getFunctionPrototype } from "../Function/prototype";
 import { assumeInContext, BranchResult, evaluateBranches } from "../execution-context/branches";
@@ -172,7 +172,8 @@ export function withDataWrite(
       const seen = new Set<Any>();
       let tail: Any | undefined = holder;
       while (tail && !isESNull(tail) && !seen.has(tail)) {
-        if (seen.size >= 128 || choiceOf(tail) || opaquePrototypeWrites(tail)) {
+        if (seen.size >= 128 || choiceOf(tail) || opaquePrototypeWrites(tail) ||
+            name === "stack" && isNativeError(tail)) {
           throw new ExecutionBudgetError("Cannot rule out inherited write guards beyond 128 objects");
         }
         seen.add(tail);
@@ -180,6 +181,11 @@ export function withDataWrite(
         tail = (entry && entry.functionPrototype) || (tail as WithProperties).prototype;
       }
       return write(current);
+    }
+    // In pinned Node the inherited Error stack setter can update the
+    // original Error rather than creating a property on the receiver.
+    if (holder !== receiver && name === "stack" && isNativeError(holder)) {
+      throw new UnsupportedAnalysisError("Unsupported inherited Error stack assignment");
     }
     const shadows = opaquePrototypeWrites(holder);
     if (shadows) {
