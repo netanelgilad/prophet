@@ -1,3 +1,4 @@
+import { registerModuleSites } from "../execution-context/source-sites";
 import { dirname, isAbsolute, normalize } from "path";
 import { ESTree } from "cherow";
 import { createFunction, ESFunction } from "../Function/Function";
@@ -11,11 +12,14 @@ import { BranchResult } from "../execution-context/branches";
 import { evaluateThrowableIterator, mapCompletions } from "../evaluate";
 import { parseECMACompliant } from "../parseECMACompliant";
 
-function parseWrapper(source: string): ESTree.FunctionExpression {
+function moduleBody(source: string) {
   // A hashbang is valid only at the original start of source. In particular,
   // BOM + hashbang is invalid in the pinned Node runtime. Keep line terminators
   // so directives/comments retain layout after removing the hashbang itself.
-  const body = source.replace(/^#![^\r\n\u2028\u2029]*/, "").replace(/^\uFEFF/, "");
+  return source.replace(/^#![^\r\n\u2028\u2029]*/, "").replace(/^\uFEFF/, "");
+}
+
+function parseWrapper(body: string): ESTree.FunctionExpression {
   const program = parseECMACompliant(
     `(function(exports, require, module, __filename, __dirname) {\n${body}\n})`
   );
@@ -59,9 +63,10 @@ export function executeCommonJS(
   module: WithProperties, require: FunctionBinding, detectModuleSyntax = false
 ): BranchResult {
   if (!isAbsolute(filename)) throw new Error("CommonJS execution requires an absolute filename");
+  const body = moduleBody(source);
   let wrapper: ESTree.FunctionExpression;
   try {
-    wrapper = parseWrapper(source);
+    wrapper = parseWrapper(body);
   } catch (error) {
     if (error.name !== "SyntaxError") throw error;
     if (detectModuleSyntax) {
@@ -84,6 +89,7 @@ export function executeCommonJS(
   const prepared = ExecutionContext({ ...caller.value, environments });
   const creation = ExecutionContext({ ...prepared.value, environment, strict: false, sourceFile: path });
   const fn = createFunction(wrapper.body.body, wrapper.params, creation);
+  registerModuleSites(wrapper, fn, path, body, source.startsWith("\uFEFF"));
   const result = evaluateThrowableIterator(fn.function.implementation(exported, args,
     ExecutionContext({ ...prepared.value, thisValue: exported })));
   return mapCompletions(result, (completion, after) => [

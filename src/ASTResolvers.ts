@@ -1,3 +1,4 @@
+import { startSourceCall } from "./execution-context/source-sites";
 import { hasOrdinaryName } from "./Object/ordinary-names";
 /// <reference types="node" />
 
@@ -382,7 +383,7 @@ function needsContinuation(value: Any): boolean {
 export const CallExpressionResolver: ASTResolver<ESTree.CallExpression> = (ast, context) => {
   const call = (callee: Any, afterCallee: TExecutionContext, receiver?: Any) =>
     withArguments(ast.arguments, afterCallee, (args, afterArgs) => invoke(callee, args, afterArgs, receiver,
-      ast.callee.type === "Identifier" && ast.callee.name === "eval"));
+      ast.callee.type === "Identifier" && ast.callee.name === "eval", ast));
   if (ast.callee.type === "MemberExpression") {
     return withMemberReference(ast.callee, context, (receiver, name, afterReference) =>
       bindNormal(readMember(receiver, name, afterReference), (callee, afterRead) => call(callee, afterRead, receiver)));
@@ -390,15 +391,16 @@ export const CallExpressionResolver: ASTResolver<ESTree.CallExpression> = (ast, 
   return bindNormal(evaluate(ast.callee, context), (callee, after) => call(callee, after));
 };
 
-export function invoke(callee: Any, args: Any[], context: TExecutionContext, receiver?: Any, directEval = false): BranchResult {
+export function invoke(callee: Any, args: Any[], context: TExecutionContext, receiver?: Any, directEval = false,
+  call?: ESTree.CallExpression): BranchResult {
   const receiverChoice = receiver && choiceOf(receiver);
   if (receiverChoice) return evaluateBranches(receiverChoice.condition, context,
-    branch => invoke(callee, args, branch, receiverChoice.consequent, directEval),
-    branch => invoke(callee, args, branch, receiverChoice.alternate, directEval));
+    branch => invoke(callee, args, branch, receiverChoice.consequent, directEval, call),
+    branch => invoke(callee, args, branch, receiverChoice.alternate, directEval, call));
   const choice = choiceOf(callee);
   if (choice) return evaluateBranches(choice.condition, context,
-    branch => invoke(choice.consequent, args, branch, receiver, directEval),
-    branch => invoke(choice.alternate, args, branch, receiver, directEval));
+    branch => invoke(choice.consequent, args, branch, receiver, directEval, call),
+    branch => invoke(choice.alternate, args, branch, receiver, directEval, call));
   const binding = unsafeCast<FunctionBinding>(callee);
   assert(binding.function, "Value is not callable");
   if (context.value.interceptCall) {
@@ -409,8 +411,10 @@ export function invoke(callee: Any, args: Any[], context: TExecutionContext, rec
     if (summarized) return summarized;
   }
   const self = receiver === undefined ? Undefined : receiver;
+  const dispatch = setCurrentThisValue(context, self);
+  startSourceCall(dispatch, callee, call);
   const result = callee === evalFn ? evaluateEval(args, context, directEval) :
-    evaluateThrowableIterator(binding.function.implementation(self, args, setCurrentThisValue(context, self)));
+    evaluateThrowableIterator(binding.function.implementation(self, args, dispatch));
   return mapCompletions(result, (value, after) => tuple(value, setCurrentThisValue(after, context.value.thisValue)));
 }
 

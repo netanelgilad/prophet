@@ -1,3 +1,4 @@
+import { enterSourceFunction } from "../execution-context/source-sites";
 // Intrinsic constructors can be initialized while evaluate imports this module
 // recursively. Load the leaf object factory before the evaluator dependency.
 import { ESObject } from "../Object";
@@ -104,6 +105,7 @@ export function createFunction(
       // interception hook must not manufacture publicly executed frames.
       activation: execContext.value.interceptCall ? execContext.value.activation :
         Object.freeze({ target: result, sourceFile, parent: execContext.value.activation }) });
+    if (!execContext.value.interceptCall) enterSourceFunction(execContext, activation.value.activation!);
     return withAnalysisFailureContext(activation, () => {
       let thisValue = kind.arrow ? lexicalThis : self;
       if (!kind.arrow && !strict) {

@@ -1,3 +1,4 @@
+import { withHostSite } from "../execution-context/source-sites";
 import { ESString } from "../string/String";
 import { Any } from "../types";
 import { ESBuiltinFunction } from "../Function/Function";
@@ -89,7 +90,8 @@ function startOperation(operation: string, target: Any, receiver: Any, args: Any
 function traceOperation(operation: string, target: Any, receiver: Any, args: Any[],
   context: TExecutionContext, model: HostModel): BranchResult {
   const {call, snapshot, started} = startOperation(operation, target, receiver, args, context);
-  return withAnalysisFailureContext(started, () => mapCompletions(model(call, started), (completion, after) => {
+  return withAnalysisFailureContext(started, () => mapCompletions(
+    withHostSite(context, target, started, () => model(call, started)), (completion, after) => {
     if (isReturnValue(completion)) throw new Error("Host models must return a value, not a ReturnValue completion");
     return [completion, appendEffect({ ...snapshot(after),
       kind: isThrownValue(completion) ? "throw" : "return",
