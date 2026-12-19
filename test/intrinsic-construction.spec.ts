@@ -114,7 +114,9 @@ for(const target of ['null','(()=>0)'])test('nonconstructor error diagnostics st
 });
 
 test('remaining complete new-expression candidates retain explicit shared frontiers',()=>{
- const active=['spread-obj-skip-non-enumerable.js','spread-mult-obj-null.js','spread-mult-obj-undefined.js','spread-obj-mult-spread.js','spread-obj-null.js','spread-obj-overrides-prev-properties.js','spread-obj-undefined.js','spread-err-mult-err-obj-unresolvable.js','spread-err-mult-err-unresolvable.js','spread-err-sngl-err-obj-unresolvable.js','spread-err-sngl-err-unresolvable.js','S11.2.2_A3_T1.js','S11.2.2_A3_T2.js','S11.2.2_A3_T3.js','S11.2.2_A3_T4.js','S11.2.2_A3_T5.js','S11.2.2_A4_T4.js','S11.2.2_A4_T5.js','S11.2.2_A2.js'];
+ const active=[
+  'spread-mult-empty.js','spread-mult-expr.js','spread-mult-literal.js','spread-sngl-empty.js','spread-sngl-expr.js','spread-sngl-literal.js',
+  'spread-obj-skip-non-enumerable.js','spread-mult-obj-null.js','spread-mult-obj-undefined.js','spread-obj-mult-spread.js','spread-obj-null.js','spread-obj-overrides-prev-properties.js','spread-obj-undefined.js','spread-err-mult-err-obj-unresolvable.js','spread-err-mult-err-unresolvable.js','spread-err-sngl-err-obj-unresolvable.js','spread-err-sngl-err-unresolvable.js','S11.2.2_A3_T1.js','S11.2.2_A3_T2.js','S11.2.2_A3_T3.js','S11.2.2_A3_T4.js','S11.2.2_A3_T5.js','S11.2.2_A4_T4.js','S11.2.2_A4_T5.js','S11.2.2_A2.js'];
  const files=readdirSync(join(test262Root,'test/language/expressions/new')).filter(name=>name.endsWith('.js')&&!active.includes(name)).sort();
  const results:Array<{file:string;variant:string;error:string}>=[];
  for(const name of files){const file=loadTest262('language/expressions/new/'+name);

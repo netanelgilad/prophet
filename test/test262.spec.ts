@@ -908,6 +908,12 @@ const activeCorpus = [
   "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-8.js",
   "built-ins/Array/prototype/reduce/15.4.4.21-9-c-ii-9.js",
   "language/expressions/call/spread-obj-skip-non-enumerable.js",
+  "language/expressions/new/spread-mult-empty.js",
+  "language/expressions/new/spread-mult-expr.js",
+  "language/expressions/new/spread-mult-literal.js",
+  "language/expressions/new/spread-sngl-empty.js",
+  "language/expressions/new/spread-sngl-expr.js",
+  "language/expressions/new/spread-sngl-literal.js",
   "language/expressions/new/spread-obj-skip-non-enumerable.js",
   // P071 complete switch dispatch, completion, scope and declaration cases.
   "language/statements/switch/S12.11_A1_T1.js",
