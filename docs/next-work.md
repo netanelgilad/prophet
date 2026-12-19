@@ -1,8 +1,8 @@
-# Next work after P159
+# Next work after P160
 
 ## Current checkpoint
 
-Model Number.isNaN for feature probes and rerun object-inspect.
+Bound callback work separately while processing large MIME dictionaries.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

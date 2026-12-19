@@ -3353,3 +3353,9 @@ No stable gap closes.
 OBJ-001, LANG-003 and TEST-001 retain function, array and opaque prototype inputs, accessors and unsupported creation paths. See the [survey](agent-tasks/P159-literal-prototypes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P159-literal-prototypes/test262-inventory.json).
 No stable gap closes.
+
+## P160 reconciliation — Iterative enumeration of large dictionaries
+
+OBJ-001, SYM-004 and TEST-001 retain a shared 128 unresolved-presence fork budget in addition to descriptor visibility checks. There are 38 inactive files in this survey. See the [survey](agent-tasks/P160-key-iteration/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P160-key-iteration/test262-inventory.json).
+No stable gap closes.

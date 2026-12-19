@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P160 Iterative enumeration of large dictionaries
+
+[Task](P160-key-iteration/task.md), [review](P160-key-iteration/review.md)
+and [validation](P160-key-iteration/evidence.json). Codex root removed recursive enumeration for known keys. Codex uppercase_review surveyed and activated the upstream files.
+Codex lookahead_review independently reviewed the change.
+
 ## P159 Object literal prototype setters
 
 [Task](P159-literal-prototypes/task.md), [review](P159-literal-prototypes/review.md)

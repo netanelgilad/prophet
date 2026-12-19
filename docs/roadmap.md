@@ -1202,3 +1202,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P158](agent-tasks/P158-posix-extname/task.md) Remove recursive key collection on large JSON dictionaries.
 
 [P159](agent-tasks/P159-literal-prototypes/task.md) Model Number.isNaN for feature probes and rerun object-inspect.
+
+[P160](agent-tasks/P160-key-iteration/task.md) Bound callback work separately while processing large MIME dictionaries.

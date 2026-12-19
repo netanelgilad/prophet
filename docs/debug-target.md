@@ -226,3 +226,7 @@ POSIX path.extname handles declared path choices, dot segments and invalid argum
 ## Object literal prototype setters
 
 The literal prototype setter supports null, ordinary parents and ignored supported primitive values with isolated paths. Computed definitions remain own data. The new feature does not imply general post-creation prototype mutation.
+
+## Iterative enumeration of large dictionaries
+
+Object.keys walks known keys in order without recursing per property. A shared 128-fork cap on unresolved presence leaves explicit budget outcomes. The pinned mime-db dictionary has 2,279 entries.

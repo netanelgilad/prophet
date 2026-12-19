@@ -254,3 +254,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P158 POSIX path extension lookup](../agent-tasks/P158-posix-extname/task.md) — The extension returned by path.parse can differ from extname for dot segments.
 
 - [P159 Object literal prototype setters](../agent-tasks/P159-literal-prototypes/task.md) — A new object may acquire a prototype during initialization without rewriting an existing alias on another path.
+
+- [P160 Iterative enumeration of large dictionaries](../agent-tasks/P160-key-iteration/task.md) — Concrete iteration can stay linear while unresolved presence requires separate branch-local lists.
