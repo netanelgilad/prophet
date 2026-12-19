@@ -3503,3 +3503,9 @@ No stable gap closes.
 LIB-001 and SYM-004 retain unmodeled coercion and a shared 16-call conversion bound. Each operation explores at most 256 choices with depth at most 16. TEST-001 tracks inactive files. See the [survey](agent-tasks/P184-global-isfinite/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P184-global-isfinite/test262-inventory.json).
 No stable gap closes.
+
+## P185 reconciliation — Bounded JSON parsing
+
+LIB-001, OBJ-001, SYM-004 and TEST-001 retain non-string inputs, open text, revivers, stringify, syntax error messages and inactive files. The global parser accepts at most 65536 UTF-16 units and 128 nested containers. Module loading keeps its previous independent limits. See the [survey](agent-tasks/P185-json-parse/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P185-json-parse/test262-inventory.json).
+No stable gap closes.

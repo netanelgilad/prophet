@@ -318,3 +318,7 @@ Both URI encoding functions use guest conversion and keep failure paths separate
 ## Global finite number predicate
 
 Global isFinite and isNaN use the same guest conversion discipline. The result of isFinite must also exclude both infinities.
+
+## Bounded JSON parsing
+
+JSON.parse builds fresh VM data for known strings. A syntax failure produces a guest error. Reviver execution, error formatting and serialization still require separate models.

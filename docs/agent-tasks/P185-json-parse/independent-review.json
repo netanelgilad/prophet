@@ -1,0 +1,138 @@
+{
+  "task": "P185",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "a31686b004737516403dd36a88b47e52e86ebfc2",
+  "head": "4ac82e5cfc714037c6fde00519380c4d2d26cecf",
+  "verified": "4ac82e5cfc714037c6fde00519380c4d2d26cecf",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "f57760f74526bec19570919bd252343a8a89dc585a5ef6803bbfda152df3825b",
+    "src/json/data.ts": "24c29ac73b0e0de4063b0b27b28a21066566acc4a02e49c4bc7120f36cffe843",
+    "src/json/namespace.ts": "69453fb7db9726a08c18913937c24fe326aa04d59024af382410e8d8ecce9e42",
+    "src/require/json.ts": "1321e43166068ac355e9663b24f72572d4e8330099bf59024cd9f6ea49e8967b",
+    "test/json-parse.spec.ts": "9c017dc33f6e8cee7dfd86df6f1164f78f38ea6152e9170b93685cca11cc1f18",
+    "test/test262.spec.ts": "50ebce9a322f009d43cd8de075a2eb9bae1ca6acebd67631a433095a02b1f991"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "f57760f74526bec19570919bd252343a8a89dc585a5ef6803bbfda152df3825b",
+    "src/json/data.ts": "24c29ac73b0e0de4063b0b27b28a21066566acc4a02e49c4bc7120f36cffe843",
+    "src/json/namespace.ts": "69453fb7db9726a08c18913937c24fe326aa04d59024af382410e8d8ecce9e42",
+    "src/require/json.ts": "1321e43166068ac355e9663b24f72572d4e8330099bf59024cd9f6ea49e8967b",
+    "test/json-parse.spec.ts": "9c017dc33f6e8cee7dfd86df6f1164f78f38ea6152e9170b93685cca11cc1f18",
+    "test/test262.spec.ts": "50ebce9a322f009d43cd8de075a2eb9bae1ca6acebd67631a433095a02b1f991"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "326/326 focused across 12 suites, 20/20 extra checks including conditional numeric, array and own __proto__ data, mutations, duplicates, mixed syntax or reviver alternatives, unsupported inputs and budgets. Lock-verified unmodified json-parse-better-errors@1.0.2 valid input exports true on both runFile and pinned Node.",
+    "Fresh before/after locked survey 64 files, 122 modes, 38 newly passing whole files, no regressions. Active 76/76 modes. Native 128/128.",
+    "Additional 12/12 integrated controls for metadata, namespace tags, correlated bad syntax, reviver selection, 128 containers and exact 65536-code-unit valid/invalid text. Original and integrated patches have stable patch ID 2907f0a23cb2b14b5a31779a4653bb9e3590e0d5. Real package observations identical."
+  ],
+  "findings": [],
+  "packageProbe": {
+    "observed": {
+      "type": "boolean",
+      "id": {},
+      "properties": {},
+      "value": true
+    },
+    "native": {
+      "kind": "return",
+      "value": {
+        "type": "boolean",
+        "value": true
+      }
+    },
+    "status": "evaluated",
+    "frame": false,
+    "packages": {
+      "json-parse-better-errors": "1.0.2"
+    },
+    "hashes": {
+      "node_modules/json-parse-better-errors/index.js": "89216d9ffcaf22326ee03bf4ace9e0dda0125e65f1563ad856627d239c8cdd9f",
+      "node_modules/json-parse-better-errors/package.json": "0cef31721374b7d90ae59b0ced7bd70d57a106edd002b2821741ddcd3ceea6f4"
+    },
+    "sources": [
+      "entry.cjs",
+      "node_modules/json-parse-better-errors/package.json",
+      "node_modules/json-parse-better-errors/index.js"
+    ]
+  },
+  "lockedPackage": {
+    "archive": "json-parse-better-errors-npm-1.0.2-7f37637d19-ff2b5ba2a7.zip",
+    "sha512": "ff2b5ba2a70e88fd97a3cb28c1840144c5ce8fae9cbeeddba15afa333a5c407cf0e42300cd0a2885dbb055227fe68d405070faad941beeffbfde9cf3b2c78c5d"
+  },
+  "red": {
+    "head": "a31686b004737516403dd36a88b47e52e86ebfc2",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 64,
+    "modes": 122,
+    "green": 0,
+    "metadataBlocked": 3,
+    "active": 0,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/JSON/15.12-0-1.js",
+    "built-ins/JSON/15.12-0-2.js",
+    "built-ins/JSON/15.12-0-3.js",
+    "built-ins/JSON/parse/15.12.1.1-0-1.js",
+    "built-ins/JSON/parse/15.12.1.1-0-2.js",
+    "built-ins/JSON/parse/15.12.1.1-0-3.js",
+    "built-ins/JSON/parse/15.12.1.1-0-4.js",
+    "built-ins/JSON/parse/15.12.1.1-0-5.js",
+    "built-ins/JSON/parse/15.12.1.1-0-6.js",
+    "built-ins/JSON/parse/15.12.1.1-0-8.js",
+    "built-ins/JSON/parse/15.12.1.1-0-9.js",
+    "built-ins/JSON/parse/15.12.1.1-g1-1.js",
+    "built-ins/JSON/parse/15.12.1.1-g1-2.js",
+    "built-ins/JSON/parse/15.12.1.1-g1-3.js",
+    "built-ins/JSON/parse/15.12.1.1-g1-4.js",
+    "built-ins/JSON/parse/15.12.1.1-g2-1.js",
+    "built-ins/JSON/parse/15.12.1.1-g2-2.js",
+    "built-ins/JSON/parse/15.12.1.1-g2-3.js",
+    "built-ins/JSON/parse/15.12.1.1-g2-4.js",
+    "built-ins/JSON/parse/15.12.1.1-g2-5.js",
+    "built-ins/JSON/parse/15.12.1.1-g4-1.js",
+    "built-ins/JSON/parse/15.12.1.1-g4-2.js",
+    "built-ins/JSON/parse/15.12.1.1-g4-3.js",
+    "built-ins/JSON/parse/15.12.1.1-g4-4.js",
+    "built-ins/JSON/parse/15.12.1.1-g5-1.js",
+    "built-ins/JSON/parse/15.12.1.1-g5-2.js",
+    "built-ins/JSON/parse/15.12.1.1-g5-3.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-1.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-2.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-3.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-4.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-5.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-6.js",
+    "built-ins/JSON/parse/15.12.1.1-g6-7.js",
+    "built-ins/JSON/parse/15.12.2-0-1.js",
+    "built-ins/JSON/parse/15.12.2-0-2.js",
+    "built-ins/JSON/parse/S15.12.2_A1.js",
+    "built-ins/JSON/parse/invalid-whitespace.js"
+  ],
+  "survey": {
+    "head": "4ac82e5cfc714037c6fde00519380c4d2d26cecf",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 64,
+    "modes": 122,
+    "green": 38,
+    "metadataBlocked": 3,
+    "active": 38,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 64,
+    "modes": 128,
+    "failed": []
+  },
+  "limitations": [
+    "Known text only with length and nesting budgets. No reviver execution, JSON.stringify or proof for the real package error formatting path.",
+    "3 files blocked by runner metadata. No claim of complete JSON coverage."
+  ]
+}

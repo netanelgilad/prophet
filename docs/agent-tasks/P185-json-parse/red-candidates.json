@@ -1,0 +1,758 @@
+[
+  {
+    "file": "built-ins/JSON/15.12-0-1.js",
+    "sha256": "82db5162e4bbdc73aa2fb23c4182aae629ec611bb727a21632d737ec1ea61f54",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/15.12-0-2.js",
+    "sha256": "16bf06df6dcef8c9df5f05aebcbbcf4e4116fbe192d5b095a40dda41a0b0fcc1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/15.12-0-3.js",
+    "sha256": "586f89ffa4447196b95549877a1d78a99bade3ed60ff997fb5cc3389d4d10d1c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/15.12-0-4.js",
+    "sha256": "d24141085365089ad18045418198ad19b238d80669d0fb284538da991c95ccd9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/Symbol.toStringTag.js",
+    "sha256": "65756656c85fbbf70874adc2a0de4c6b18bd0f8365f983234261bbb6459dfc3b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-1.js",
+    "sha256": "db4713276ffbff94b8d1dfab034da1e36c2f78de6517861df015cded3115b915",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-2.js",
+    "sha256": "0d9cac9c7243507d2fddc53185697c1b96151549d6c18b8305fc96a78521b387",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-3.js",
+    "sha256": "efd1f899fa91953f2eae3212cae40787ae076ccdb7499f6fb59b9360b6ce19de",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-4.js",
+    "sha256": "1ee706449cd122635bddb624093a2b8114d0799ad91f578a5b4b3bc12f4151c9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-5.js",
+    "sha256": "532114dc37868ee7a64ca756879bbf412078f452ca43349b510e8ec5a744be42",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-6.js",
+    "sha256": "6cff9e4a372953ace45845cead4674c65eeb860d973b0cff408a06f6ed1b21c9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-8.js",
+    "sha256": "f6e241b4178b87a3b33a3b45f48560415528031ddc194311d9eaf1bfacc45e75",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-0-9.js",
+    "sha256": "3f698c9045969a4247ea6b2975c00e6be3c52b03181baae1e2de6905d38c0b74",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g1-1.js",
+    "sha256": "413748fdc41f1d50598357a7078eba477c34846ac7966170a9766fccac73ced8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g1-2.js",
+    "sha256": "0c811f6f7857b6bfbf5d69a92e8a3cedf570fd6131b491e02d6e529b71549a6b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g1-3.js",
+    "sha256": "a230413718b0be0b56ee9e7f38819a29c2d62835c98cfb92eb7aeec0c14f369c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g1-4.js",
+    "sha256": "714fdf2715aaa1c396f64b86f539999f2af06b257deae8e40fa9684dac70a740",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g2-1.js",
+    "sha256": "a79bbadf783af08afcb7fd0b41e17cfd2f66ac112ad7818633dbe93cc30a73d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g2-2.js",
+    "sha256": "a350288e47d9515f6483105d9cb0b13359b914846ba12aedf0a267a93f8635a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g2-3.js",
+    "sha256": "d6f63ce5bb5fb51844c305ec88441da4630669362c6ef3112fcc87326609e794",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g2-4.js",
+    "sha256": "a861f88358642ec7f2d4fb7f33085f588e3685ced6d6af9e1435ec50509e6e69",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g2-5.js",
+    "sha256": "23996bb5c4925c0a6f195107a414fc62a81979db0b7b5964aa8411dfaa9a6dd7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g4-1.js",
+    "sha256": "8bca8f642f8ddc4bbf9b6ef6daa36b5408dd6217f935bb0e7cbc47636978f5cd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g4-2.js",
+    "sha256": "c741632d491dd4016827d6fc126e919ea54c93add4da138d24dcc1b480929a0f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g4-3.js",
+    "sha256": "b824c863324b8515b1509d7302f52496243d0b6554a81d068f46c42b007c1d80",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g4-4.js",
+    "sha256": "6b27d37e2d36e376ffe83623eebf0dcef350d1f9cba12a027ab3de2167881a0e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g5-1.js",
+    "sha256": "182f766fd54c7ea509ed71679f86725ca274803f4c87010f14150205d38dd037",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g5-2.js",
+    "sha256": "cfc63550a5c6a135d07e019f4d05801bfabcc694902b6ee4d8372182807ad483",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g5-3.js",
+    "sha256": "b3f5db35f2dec019195707abf4dea347c070b5a7dac538366d5f44d90d538032",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-1.js",
+    "sha256": "16d46c09d06af77dddb9f828638a41267947755a20cceac1907a7269192429be",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-2.js",
+    "sha256": "f636d58f61ec7c2dd47ced34f2bf20aa0391140dcfd7c21f1787571956c1e65a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-3.js",
+    "sha256": "cbf0b016938a9bfccbab08021ab13c02c805cb71bce353ce5932e76b74626f5d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-4.js",
+    "sha256": "345c4d254871c2a320d36b2d671ef10ed056202ba406f0ffcab9e0b164704225",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-5.js",
+    "sha256": "0d2f808fa54e0ff663852a05bb12b6103d9e62067b3c5b5b0914993d0987c59e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-6.js",
+    "sha256": "62ab6d4d5c483f25acff36ae5d387169c01be2c6354e9abdadaa6b01467cddd3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.1.1-g6-7.js",
+    "sha256": "e17a5d954919313e7d9779b1151798c9322886e860b279da83b35b2ef3016447",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-0-1.js",
+    "sha256": "1ef3322ab2d5d0807440e2cfc5ba7eabef8e882820936d23967669cc077baddd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-0-2.js",
+    "sha256": "55bae4c61ce7827909c5ea688164ef0dfe9e37811f0d46a551c24ff987490f68",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-0-3.js",
+    "sha256": "e940188bfa4c02bb5ce1c88a10e527bd9dd28bc416f8f836a81145e9ccefb44c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-1.js",
+    "sha256": "77b5eb59c8bdb2217ceb9965d8cafcd3ecede3b2304f61a3721b44824341c451",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-10.js",
+    "sha256": "ac0437c49bc36d59ec855c1f6e2d096575dab413b6fe5b8a97d02a3952d23f86",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-2.js",
+    "sha256": "bc909e3cfc831ef6f5db095c9d162d17afe7c9057080a036ca6bb99fb8338c48",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-3.js",
+    "sha256": "90a9ef5f7cb6f6755fd33835b9af927f5775623d51006078ea3158198e7bd190",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-4.js",
+    "sha256": "cdc5f917975a95add95ae44903a28d47d86a1a27247f1db406f69808c8a38494",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-5.js",
+    "sha256": "4d5adabdb8d531050322cc647b14f7ba19fd87ac90eddbc1b64974fd50da5c19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-6.js",
+    "sha256": "a7c46a69a60883bff563ffd9f5f417e9897f87e8ec5e0857da3de55fb40bfe0e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-7.js",
+    "sha256": "2abd93a4bb0d0c73a1bb7fa8de04ce108268d7541be66a38ad92224111aa6ce7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-8.js",
+    "sha256": "8b32cdb8128c95ef712922e6bcf86e816415c24c39256ecbdc8f4810c90ba48f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/15.12.2-2-9.js",
+    "sha256": "3549b2b1c7673ff732bc09b3bc8efb8ab50064e517fc269bddccb9e75c30bc53",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Own property enumeration is not yet supported for unmodeled descriptors or keys",
+      "strict Error: Own property enumeration is not yet supported for unmodeled descriptors or keys"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/S15.12.2_A1.js",
+    "sha256": "6b7736519f78078b35cf4946f43796b8cee008dfcf12e5df7720d5b5f665a886",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/invalid-whitespace.js",
+    "sha256": "1e599d14ee81c5c66534f483dd5be8b540ca675c2698efcb16480954078bd71e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/name.js",
+    "sha256": "d257489d33e1540ded9354f3ebbc7226e9189c4813456423f9391a14cba8791d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/revived-proxy-revoked.js",
+    "sha256": "c59eb1ae66d57d49adc2e4699aa7b09ef2730ee5e7758c81ce6c1a1d5da46c4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/revived-proxy.js",
+    "sha256": "37d1e2d30b71f64fc6ec531452ac22ccba26181ce2b8ddcb81cadfac086fdda5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-array-define-prop-err.js",
+    "sha256": "993a3f2f25e1358a2a9a6cbf849b88bd19f3705517994baed0b4dd04b1fcbd65",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-array-delete-err.js",
+    "sha256": "44c647c318e7df7f7df100ba581ae9e5c12520a7d95a3771469770fee0a649a8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-array-length-coerce-err.js",
+    "sha256": "0fd1e08fa69d88573b38f4850af494b1170e439f84b6ce6ebc72389a5054a41f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-array-length-get-err.js",
+    "sha256": "ed7b41fa7ed13a4d7ad562f75eca23612b1ffa7116a704df9124593dd4f9be0e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-call-err.js",
+    "sha256": "69d0f6744ecc29e3cf8dfab70082da85f6b76a5777ae45d3319823ec3baccaff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-get-name-err.js",
+    "sha256": "3877dfbb1377509d366745821944244ffe4c26590871fa351dd83c025d643a49",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-object-define-prop-err.js",
+    "sha256": "d099678230264754179917731997893a7628741ce067c17c356adda2f9c82469",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-object-delete-err.js",
+    "sha256": "0d0667531f40dc2d51c72b77263a8005a311fcd5abaca7f1125f2552ae2044a8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/parse/reviver-object-own-keys-err.js",
+    "sha256": "4dc5aec5e019b5d27be28c8a429ff9dfd5f045469165ce10745439741c27cc89",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/JSON/prop-desc.js",
+    "sha256": "14fd895dc17309b601de70f9b48044c740103ee0bc9cd6e6766af945a0e4a808",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  }
+]

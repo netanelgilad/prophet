@@ -304,3 +304,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P183 URI encoding and conversion](../agent-tasks/P183-uri-encoding/task.md) — An isolated surrogate raises URIError before subsequent code can observe a result.
 
 - [P184 Global finite number predicate](../agent-tasks/P184-global-isfinite/task.md) — A number known to differ from NaN can still be infinite.
+
+- [P185 Bounded JSON parsing](../agent-tasks/P185-json-parse/task.md) — An own __proto__ data key does not change the parsed object prototype. Only module loading strips a leading BOM.

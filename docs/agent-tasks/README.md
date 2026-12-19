@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P185 Bounded JSON parsing
+
+[Task](P185-json-parse/task.md), [review](P185-json-parse/review.md)
+and [validation](P185-json-parse/evidence.json). Codex root shared fresh JSON data construction between module loading and JSON.parse.
+Codex exec_review independently reviewed the change.
+
 ## P184 Global finite number predicate
 
 [Task](P184-global-isfinite/task.md), [review](P184-global-isfinite/review.md)
