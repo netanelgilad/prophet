@@ -208,3 +208,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P135 Function reflection and compatible name changes](../agent-tasks/P135-function-metadata/task.md) — A compatible descriptor can be proved on just one branch even when its flags are symbolic.
 
 - [P136 Map and Set prototype inspection](../agent-tasks/P136-collection-probes/task.md) — A size getter can be observed without materializing an instance. Borrowing it still requires the right receiver.
+
+- [P137 Delayed parser imports through HTTP errors](../agent-tasks/P137-parser-classes/task.md) — Parser selection changes import order even when each path stops at the same operation.

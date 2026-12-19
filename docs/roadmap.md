@@ -1154,3 +1154,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P135](agent-tasks/P135-function-metadata/task.md) Model the Map and Set probes demanded by object-inspect.
 
 [P136](agent-tasks/P136-collection-probes/task.md) Verify parser selection and HTTP class construction against Node.
+
+[P137](agent-tasks/P137-parser-classes/task.md) Retain the identity of fs.ReadStream without executing a filesystem operation.

@@ -3215,3 +3215,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain collection storage, construction, iteration, mutation, unknown receiver brands and other members. See the [survey](agent-tasks/P136-collection-probes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P136-collection-probes/test262-inventory.json).
 No stable gap closes.
+
+## P137 reconciliation — Delayed parser imports through HTTP errors
+
+LIB-001 and REPORT-001 retain stream access in destroy and later parser execution. The class counts alone do not establish behavior for all errors.
+TEST-001 retains [46 historical skips](agent-tasks/P137-parser-classes/test262-inventory.json).
+No stable gap closes.

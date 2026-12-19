@@ -1,8 +1,8 @@
-# Next work after P136
+# Next work after P137
 
 ## Current checkpoint
 
-Verify parser selection and HTTP class construction against Node.
+Retain the identity of fs.ReadStream without executing a filesystem operation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

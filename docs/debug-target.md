@@ -170,3 +170,7 @@ Unchanged body-parser now loads four lazy parser properties without requiring th
 ## Express and lazy parser imports
 
 The Express root reaches the Map probe in object-inspect through qs. Each lazy body-parser property now reaches util.inherits in the nested inherits package through http-errors. A skipped read retains the callable export. Neither path yet demonstrates request body parsing.
+
+## Delayed parser imports through HTTP errors
+
+The four lazy body-parser reads reach destroy after loading HTTP error constructors. The JSON and URL-encoded paths load the errors before the shared read helper. Raw and text load the helper first. URL-encoded performs an additional deprecation check. Skipping the JSON read avoids the corresponding loads.

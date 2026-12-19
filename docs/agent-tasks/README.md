@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P137 Delayed parser imports through HTTP errors
+
+[Task](P137-parser-classes/task.md), [review](P137-parser-classes/review.md)
+and [validation](P137-parser-classes/evidence.json). Codex root advanced parser import checks on the combined inheritance, character and reflection models.
+Codex lookahead_review independently reviewed the change.
+
 ## P136 Map and Set prototype inspection
 
 [Task](P136-collection-probes/task.md), [review](P136-collection-probes/review.md)
