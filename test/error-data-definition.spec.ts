@@ -5,7 +5,7 @@ import { runFile } from "../src/cli/runtime";
 import { createError } from "../src/error/Error";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { dataAttributes, getProperties } from "../src/execution-context/Heap";
-import { opaqueReference } from "../src/execution-context/opaque-reference";
+import { opaqueReference, registerOpaqueStrings } from "../src/execution-context/opaque-reference";
 import { ESObject } from "../src/Object";
 import { assume, resolveBoolean } from "../src/symbolic";
 import { Any, Undefined, WithProperties } from "../src/types";
@@ -169,3 +169,27 @@ test("the absent branch cannot inherit descriptor flags from an assigned name",(
   expect(done.consequent[1].value.scope.proof).toMatchObject({value:true});
   expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
 });
+
+for(const input of ["opaque","inherited","uncertainMethod","uncertainFallback"]) {
+  test("Error definition leaves the target untouched for a key with "+input,()=>{
+    const opaque=opaqueReference(ESObject());
+    registerOpaqueStrings(opaque,opaque.properties);
+    const inherited=Object.assign(ESObject(),{prototype:opaque});
+    const [done]=run(`
+      const e=Error("before");
+      let n=0;
+      opaque.toString=function(){n++;return "message";};
+      inherited.toString=opaque.toString;
+      const uncertainMethod={toString:unknown,valueOf(){n++;return "message";}};
+      const uncertainFallback={toString(){n++;return this;},valueOf:unknown};
+      define(e,flag?${input}:"message",{value:"after"});
+      const proof=e.message==="after" && n===0;
+    `,{opaque,inherited,flag:ESBoolean(),unknown:{}});
+    if(!isForkedCompletion(done))throw Error("Expected guarded key conversion");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    const stopped=done.consequent[1];
+    expect(stopped.value.scope.n).toMatchObject({value:input==="uncertainFallback"?1:0});
+    expect(getProperties(stopped.value.scope.e as WithProperties,stopped).message).toMatchObject({value:"before"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}

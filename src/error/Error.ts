@@ -1,5 +1,3 @@
-import { ESBoolean } from "../boolean/ESBoolean";
-import { defineDataProperty } from "../execution-context/Heap";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { ESObject, TESObject } from "../Object";
@@ -12,6 +10,8 @@ import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { strictEquality } from "../symbolic";
+import { ESBoolean } from "../boolean/ESBoolean";
+import { defineDataProperty } from "../execution-context/Heap";
 import { tuple } from "@deaven/tuple";
 
 export type ErrorName = "Error" | "EvalError" | "RangeError" | "ReferenceError" | "SyntaxError" | "TypeError" | "URIError";

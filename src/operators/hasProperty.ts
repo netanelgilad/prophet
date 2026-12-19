@@ -1,6 +1,6 @@
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { withPropertyObservation } from "../effects";
-import { readMember } from "../ASTResolvers";
+import { classifiedMethod } from "../conversion/classifiedNumber";
 import { ArrayValue } from "../array/Array";
 import { hasDefaultArrayPrototypeIndexedLookup } from "../array/prototype";
 import { ESBoolean } from "../boolean/ESBoolean";
@@ -13,7 +13,7 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { assertModeledOwnAbsence, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
 import { functionDefinition } from "../Function/definition";
 import { getFunctionPrototype } from "../Function/prototype";
-import { getObjectPrototype, prototypeOf } from "../Object/prototype";
+import { checkCreationChain, getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
@@ -37,13 +37,18 @@ export function propertyKey(value: Any, context: TExecutionContext, operation = 
     if ((key as {type:string}).type !== "object" || (key as {stringData?:boolean}).stringData) {
       throw new UnsupportedAnalysisError("Exotic " + operation + " key conversion is not yet supported");
     }
+    // A list of enumerable strings cannot rule out an opaque own or
+    // inherited @@toPrimitive hook. Check the chain before any key effects.
+    checkCreationChain(key, branch, false, "Property key");
     return bindNormal(readSymbolProtocol(key, toPrimitiveSymbol, branch, "Property key"), (hook, after) =>
       withValue(hook, after, (method, ready) => {
         if (!isESNull(method) && !isUndefined(method)) {
           throw new UnsupportedAnalysisError("Custom Symbol.toPrimitive property key conversion is not yet supported");
         }
-        return ordinaryStringHint(key, ready, (v, c) => stringKey(v, c, operation), 0, (target, name, current) =>
-          readMember(target, name, current, { operation: "Property key conversion" }));
+        return ordinaryStringHint(key, ready, (v, c) => stringKey(v, c, operation), 0,
+          classifiedMethod("Property key conversion", detail => {
+            throw new UnsupportedAnalysisError(operation + " property key: " + detail);
+          }));
       }));
   });
 }
