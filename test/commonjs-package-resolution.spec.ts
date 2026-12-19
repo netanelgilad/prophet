@@ -411,9 +411,9 @@ describe("builtin requests remain distinct from installed packages", () => {
         "entry.cjs": `module.exports = require(${JSON.stringify(request)});`,
         [`node_modules/${request}/index.js`]: 'module.exports = "shadow";'
       }, (files, directory) => {
-        expect(() => createCommonJSLoader(files).load(
-          join(directory, "entry.cjs"), nodeInitialExecutionContext
-        )).toThrow(/builtin.*(unsupported|not yet supported)|(unsupported|not yet supported).*builtin/i);
+        expect(createCommonJSLoader(files).load(join(directory,"entry.cjs"),nodeInitialExecutionContext)[0])
+          .toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+            message:expect.stringContaining("no model registered for '"+request+"'")});
       });
     });
   }

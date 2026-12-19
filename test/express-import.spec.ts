@@ -200,10 +200,10 @@ test("Express passes body-parser and reaches the on-finished async_hooks import"
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
   expect(result.diagnostic).toBe("CommonJS builtin loading is not yet supported: no model registered for 'async_hooks'");
-  // This legacy loader failure has only a checkpoint, no typed completion.
-  expect(result.completion).toBeUndefined();
   const cli=transport(result.diagnostic);
-  expect(cli.completion).toBeUndefined();
+  for(const done of [result.completion,cli.completion]){
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
+  }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
     "merge-descriptors/package.json","merge-descriptors/index.js","express/lib/application.js",
@@ -216,5 +216,29 @@ test("Express passes body-parser and reaches the on-finished async_hooks import"
   for(const ctx of [result.current,cli.current]) {
     expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,"process.env.keys","process.env.get",
       "process.env.get","process.env.delete","tty.isatty"]);
+  }
+},30000);
+
+test("a skipped Express import completes alongside an unmodeled builtin",()=>{
+  writeFileSync(join(directory,entry),
+    'module.exports=process.env.LOAD==="yes"?require("express"):false;');
+  expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
+  expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
+  const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.status).toBe("analysis-stop");
+  const diagnostic="CommonJS builtin loading is not yet supported: no model registered for 'async_hooks'";
+  for(const {completion} of [result,transport(diagnostic)]){
+    if(!isForkedCompletion(completion))throw Error("Expected both import paths");
+    expect(completion.state).toBe("partial");
+    expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
+    const [stop,active]=completion.consequent;
+    const [value,skipped]=completion.alternate;
+    expect(stop).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:diagnostic});
+    expect(value).toMatchObject({value:false});
+    expect(resolveBoolean(completion.condition,active.value.knowledge)).toBe(true);
+    expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
+    expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
+    expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(2);
   }
 },30000);

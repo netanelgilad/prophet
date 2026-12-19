@@ -344,8 +344,9 @@ describe("explicit source-graph loader boundaries", () => {
         "folder/index.cjs": "module.exports = 4;"
       }, (files, directory) => {
         const loader = createCommonJSLoader(files);
-        expect(() => loader.load(join(directory, "entry.cjs"), nodeInitialExecutionContext))
-          .toThrow(/unsupported|not yet supported|exact.*\.cjs/i);
+        expect(loader.load(join(directory,"entry.cjs"),nodeInitialExecutionContext)[0]).toMatchObject({
+          type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("no model registered")
+        });
       });
     }
   });

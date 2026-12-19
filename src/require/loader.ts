@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { dirname } from "path";
 import { ESObject, TESObject } from "../Object";
 import { ESFunction } from "../Function/Function";
@@ -151,7 +152,7 @@ export function createCommonJSLoaderFromResolver(
       const builtin = parent === undefined ? undefined : canonicalBuiltinName(request);
       if (builtin !== undefined) {
         if (builtins.has(builtin)) return [builtins.get(builtin)!, context];
-        throw new Error(`CommonJS builtin loading is not yet supported: no model registered for '${request}'`);
+        throw new UnsupportedAnalysisError(`CommonJS builtin loading is not yet supported: no model registered for '${request}'`);
       }
       const path = resolver.resolve(request, parent);
       if (path === undefined) return [loaderError("Error", "MODULE_NOT_FOUND"), context];

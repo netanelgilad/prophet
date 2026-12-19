@@ -1,7 +1,8 @@
 import { join } from "path";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESObject } from "../src/Object";
-import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { getProperties } from "../src/execution-context/Heap";
 import { ESNumber, Any, isThrownValue } from "../src/types";
 import { assertPinnedNode, nodeModuleObservation, withModuleGraphFixture } from "./commonjs/oracle";
@@ -175,18 +176,44 @@ test("unregistered builtins remain analysis gaps and cannot fall back to native 
     `,
     "/app/node_modules/fs/index.js": 'module.exports = "package";'
   }, { builtins: { http: ESObject() } });
-  expect(() => loader.load("/app/entry.cjs", nodeInitialExecutionContext))
-    .toThrow(/CommonJS builtin loading is not yet supported/);
+  expect(loader.load("/app/entry.cjs", nodeInitialExecutionContext)[0]).toMatchObject({
+    type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("no model registered")
+  });
 });
 
 test("inherited registry properties do not silently register host modules", () => {
   const builtins = Object.create({ http: ESObject() });
   const loader = createCommonJSLoader({ "/app/entry.cjs": 'module.exports = require("http");' }, { builtins });
-  expect(() => loader.load("/app/entry.cjs", nodeInitialExecutionContext))
-    .toThrow(/CommonJS builtin loading is not yet supported/);
+  expect(loader.load("/app/entry.cjs", nodeInitialExecutionContext)[0]).toMatchObject({
+    type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("no model registered")
+  });
 });
 
 test("registering a builtin does not change the absolute-entry-path contract", () => {
   const loader = createCommonJSLoader({}, { builtins: { http: ESObject() } });
   expect(() => loader.load("http", nodeInitialExecutionContext)).toThrow(/absolute path/);
 });
+
+for(const name of ["async_hooks","node:async_hooks"]) {
+  test("missing "+name+" stays uncaught and preserves the branch that skips the dependency",()=>{
+    const source=`
+      if(flag) {
+        try {require("./consumer");}
+        catch(e){module.exports="caught";}
+      } else module.exports="skipped";
+    `;
+    const dependency='module.exports=typeof require("'+name+'").AsyncResource==="function";';
+    withModuleGraphFixture({"entry.cjs":source,"consumer.js":dependency},(files,directory)=>{
+      const path=join(directory,"consumer.js");
+      expect(nodeModuleObservation(path)).toEqual({kind:"return",value:{type:"boolean",value:true}});
+      const loader=createCommonJSLoader(files);
+      const [done]=loader.load(join(directory,"entry.cjs"),
+        ExecutionContext({...nodeInitialExecutionContext.value,global:ESObject({
+          ...nodeInitialExecutionContext.value.global.properties, flag:ESBoolean()})}));
+      if(!isForkedCompletion(done))throw Error("Missing conditional load");
+      expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+        message:expect.stringContaining("no model registered for '"+name+"'")});
+      expect(done.alternate[0]).toMatchObject({value:"skipped"});
+    });
+  });
+}
