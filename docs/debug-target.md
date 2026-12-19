@@ -166,3 +166,7 @@ The Express import fixture reconstructs the locked runtime dependencies and chec
 ## Body-parser import and parser demand
 
 Unchanged body-parser now loads four lazy parser properties without requiring the parser modules. Reading one loads the selected parser and then bytes. The conditional CLI probe retains the skipped export alongside the blocked path. The published Express entry imports a wider set of dependencies.
+
+## Express and lazy parser imports
+
+The Express root reaches the Map probe in object-inspect through qs. Each lazy body-parser property now reaches util.inherits in the nested inherits package through http-errors. A skipped read retains the callable export. Neither path yet demonstrates request body parsing.

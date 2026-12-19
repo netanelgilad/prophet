@@ -1140,3 +1140,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P129](agent-tasks/P129-immediate/task.md) Evaluate Number conversions during statuses initialization.
 
 [P130](agent-tasks/P130-number-call/task.md) Recheck the locked Express root and each delayed parser read.
+
+[P131](agent-tasks/P131-express-frontier/task.md) Implement util.inherits for the parser path and inspect own descriptors before modeling the collection prototypes reached by object-inspect.

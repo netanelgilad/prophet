@@ -1,8 +1,8 @@
-# Next work after P130
+# Next work after P131
 
 ## Current checkpoint
 
-Recheck the locked Express root and each delayed parser read.
+Implement util.inherits for the parser path and inspect own descriptors before modeling the collection prototypes reached by object-inspect.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

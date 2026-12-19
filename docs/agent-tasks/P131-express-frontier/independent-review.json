@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "10eda2c2be4dbc4705b7f92e3991aca6506c2ae0",
+  "base": "e7c17bc25c45edc6a9214e09974505caae0a82f3",
+  "before": {
+    "test/express-import.spec.ts": "fd33a67e3b618410247ec707ede1a8daf0abcff07c49df6bdddcb3bf45c9fa76"
+  },
+  "after": {
+    "test/express-import.spec.ts": "fd33a67e3b618410247ec707ede1a8daf0abcff07c49df6bdddcb3bf45c9fa76"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "02b80295f243868b36b5739fe72e6bd96f04ece0d07d6a308e92dd0b7d347aeb",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "bb38adeb3a84aabaf6ba02c584d02da4cf218dfdb8910f7743c3def049f6ab8d",
+    "review-extra.log": "7e1e358297002af52de59d5d26f86551f76bc67287fc34032d8e333b65ca4a2a",
+    "review-provenance.log": "7e84c1b06b0314d61dbaf501912942e89889c37d17750972e1183e613b58d4cd"
+  },
+  "checks": [
+    "Frozen archive, diff check and typecheck clean. 74 package trees / 689 files matched the locked ZIPs and P125 manifest.",
+    "Eight specs passed including actual CLI, pinned Node, ordered effects, symbolic guard polarity and skipped siblings.",
+    "Five extra imports compared Node require.cache prefix (excluding package manifests) to source capture, and CLI graph to VM for all parsers and Express. Confirmed exact env names, deprecation origins and first frames: object-inspect/index.js:1 typeof Map, nested inherits/inherits.js:4 util.inherits."
+  ],
+  "limitations": [
+    "Import frontiers only. Native completes both import families, Prophet cannot complete full Express or load the parser implementations. No app creation, middleware invocation or full suite."
+  ]
+}
