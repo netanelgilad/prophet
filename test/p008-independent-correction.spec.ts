@@ -29,7 +29,7 @@ function leaves(value:any,context?:any):any[] {
 
 test("native-discovered prototype own names guard every unmodeled read and own presence",()=>{
   const names:string[]=native('process.stdout.write(JSON.stringify(Object.getOwnPropertyNames(String.prototype).sort()));');
-  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","charCodeAt","includes","indexOf","lastIndexOf","normalize","replace","startsWith","substring","valueOf"];
+  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","toUpperCase","charCodeAt","includes","indexOf","lastIndexOf","normalize","replace","startsWith","substring","valueOf"];
   expect(names).toHaveLength(52);
   // P009 supersedes only lowercase's old deferred checkpoint. Keep the native
   // name discovery and every residual guard; assert its actual supported result.
@@ -38,6 +38,11 @@ test("native-discovered prototype own names guard every unmodeled read and own p
   const [completed,lowered]=run(lowercase);
   expect(completed).toBe(Undefined);
   expect(lowered.value.scope.answer).toMatchObject({value:true});
+  const uppercase='const answer=typeof String.prototype.toUpperCase === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"toUpperCase") && String.prototype.toUpperCase.call("Straße") === "STRASSE";';
+  expect(nativeAnswer(uppercase)).toBe(true);
+  const [upperDone,upperState]=run(uppercase);
+  expect(upperDone).toBe(Undefined);
+  expect(upperState.value.scope.answer).toMatchObject({value:true});
   const search='const answer=typeof String.prototype.lastIndexOf === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"lastIndexOf") && "ababa".lastIndexOf("aba") === 2;';
   expect(nativeAnswer(search)).toBe(true);const [searched,searchState]=run(search);expect(searched).toBe(Undefined);expect(searchState.value.scope.answer).toMatchObject({value:true});
   const normalized='const answer=typeof String.prototype.normalize === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"normalize") && "hello.txt".normalize() === "hello.txt";';
