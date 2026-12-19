@@ -2997,3 +2997,9 @@ No stable gap closes.
 HTTP-001/004 and HOST-002 retain actual URL dispatch, socket delivery, deferred next calls and the setImmediate threshold. Tests call Route.dispatch synchronously with supplied objects.
 TEST-001 retains [46 historical skips](agent-tasks/P101-dispatch/test262-inventory.json).
 No stable gap closes.
+
+## P102 reconciliation — Node stack hooks and capture boundaries
+
+HOST-002 retains lazy stack access, call sites, descriptors, formatter behavior, alternate launch flags and custom prepareStackTrace invocation during stack access. An attempted capture is not a completed stack write.
+TEST-001 retains [46 historical skips](agent-tasks/P102-stack-hooks/test262-inventory.json).
+No stable gap closes.

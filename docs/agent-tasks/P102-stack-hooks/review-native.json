@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "key": "captureStackTrace",
+      "name": "captureStackTrace",
+      "length": 2,
+      "writable": true,
+      "configurable": true,
+      "enumerable": false,
+      "inheritedByTypeError": true
+    },
+    {
+      "key": "prepareStackTrace",
+      "name": "ErrorPrepareStackTrace",
+      "length": 2,
+      "writable": true,
+      "configurable": true,
+      "enumerable": false,
+      "inheritedByTypeError": true
+    },
+    {
+      "key": "stackTraceLimit",
+      "value": 10,
+      "writable": true,
+      "configurable": true,
+      "enumerable": true,
+      "inheritedByTypeError": true
+    }
+  ],
+  "args": [
+    {
+      "i": 0,
+      "name": "TypeError",
+      "message": "invalid_argument"
+    },
+    {
+      "i": 1,
+      "name": "TypeError",
+      "message": "invalid_argument"
+    },
+    {
+      "i": 2,
+      "name": "TypeError",
+      "message": "invalid_argument"
+    },
+    {
+      "i": 3,
+      "name": "TypeError",
+      "message": "invalid_argument"
+    },
+    {
+      "i": 4,
+      "name": "TypeError",
+      "message": "invalid_argument"
+    },
+    {
+      "i": 5,
+      "enumerable": false,
+      "configurable": true,
+      "get": "function",
+      "set": "function"
+    },
+    {
+      "i": 6,
+      "enumerable": false,
+      "configurable": true,
+      "get": "function",
+      "set": "function"
+    },
+    {
+      "i": 7,
+      "enumerable": false,
+      "configurable": true,
+      "get": "function",
+      "set": "function"
+    }
+  ]
+}

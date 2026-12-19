@@ -134,3 +134,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P100 POSIX relative paths and Router dependencies](../agent-tasks/P100-router/task.md) — Look up resolve again for the second operand. Resolving the first one can change it.
 
 - [P101 Conditional Express Route dispatch](../agent-tasks/P101-dispatch/task.md) — Returning from next resumes the caller. Inspect effects on both sides of that call.
+
+- [P102 Node stack hooks and capture boundaries](../agent-tasks/P102-stack-hooks/task.md) — A missing host operation and a guest TypeError have different continuations. Only the latter can enter the guest catch block.

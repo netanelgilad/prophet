@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P102 Node stack hooks and capture boundaries
+
+[Task](P102-stack-hooks/task.md), [review](P102-stack-hooks/review.md)
+and [validation](P102-stack-hooks/evidence.json). Root modeled the launch hooks and updated the Router import and independent primitive controls.
+/root/uppercase_review independently reviewed the change.
+
 ## P101 Conditional Express Route dispatch
 
 [Task](P101-dispatch/task.md), [review](P101-dispatch/review.md)

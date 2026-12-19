@@ -1,8 +1,8 @@
-# Next work after P101
+# Next work after P102
 
 ## Current checkpoint
 
-Express Route dispatch preserves normal and error continuations. Continue through the stack hook used by the Router factory dependency.
+Router import preserves the unsupported stack capture in depd. Model lazy stack access and supported call sites before completing this import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

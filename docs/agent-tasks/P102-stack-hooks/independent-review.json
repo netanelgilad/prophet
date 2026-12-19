@@ -1,0 +1,46 @@
+{
+  "task": "P102 Node stack hooks",
+  "reviewer": "/root/uppercase_review",
+  "base": "fbf5f2a247921c3ea380283d49c1b7aa85590b20",
+  "head": "bcd28b92f00930e8e08182a0351bc2dd4ce0265a",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/cli/runtime.ts": "96c7c98d214fc8d5f7b8a1e284646cb8b54932c1a046564512d9e5e4a6dc9b29",
+    "src/node/error-stack.ts": "1560980630ebf7365fba608ec5bd1d6b1d9fb440cada2e5acb6bad288afc4aa7",
+    "test/debug-import.spec.ts": "3e6060da9d9db0a8b187c7493dc636a5320a4ab8bd9ea6aa14a8fe9a170a02e1"
+  },
+  "after": {
+    "src/cli/runtime.ts": "96c7c98d214fc8d5f7b8a1e284646cb8b54932c1a046564512d9e5e4a6dc9b29",
+    "src/node/error-stack.ts": "1560980630ebf7365fba608ec5bd1d6b1d9fb440cada2e5acb6bad288afc4aa7",
+    "test/debug-import.spec.ts": "3e6060da9d9db0a8b187c7493dc636a5320a4ab8bd9ea6aa14a8fe9a170a02e1"
+  },
+  "verdict": "pass",
+  "checks": [
+    "git diff --check fbf5f2a HEAD",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0",
+    "test/debug-import.spec.ts and test/cli.spec.ts 60 passed",
+    "test/{cli-runtime,cli-graph,errors,error-construction,opaque-host-functions,node-opaque-builtins}.spec.ts 140 passed",
+    "isolated git archive scratch review-probes.txt 13 passed, including 5 independent Node comparative probes",
+    "verified metadata and object stack accessor installation on Node v24.21.0 in review-native.json"
+  ],
+  "findings": [
+    "Heap installation per CLI run avoids writes to shared Error constructor tables and respects NativeError inheritance and shadowing.",
+    "Detached capture uses first argument and preserves second argument evaluation. Rejected primitives throw TypeError invalid_argument.",
+    "Forked primitive throw carries host call+throw and object capture branch retains attempted host call only. No fabricated normal result or catch.",
+    "Unchanged Express Router reaches unsupported capture in depd."
+  ],
+  "limitations": [
+    "No object target capture, real frames, lazy stack accessor, formatting or prepareStackTrace invocation. Descriptor semantics and arbitrary hook metadata remain incomplete.",
+    "CLI Node default launch only. No language Test262 changes, full suite or push."
+  ],
+  "evidence": {
+    "review-before.txt": "c40760a6bb0d43485a2e6ddb5f91b5bd49b27936e2894e84daaea3cc72de0b48",
+    "review-extra.log": "e91d9f790bff9d76db69c6c39b5388804bb95e7a3fb7a1f608949f883578d75a",
+    "review-native.json": "f537432097ad0f84a6849e7f197d3329cefec5d99e8e375d7c2529633fd80d20",
+    "review-probes.log": "87f4010353f8e9b9eb80c473d8cb5109f33b537686510fbee21d1d8f11d5e6c1",
+    "review-probes.txt": "6d39fcd47e78b98e28a65ec477191105def0b880947aaa22d2b2db711f984bfa",
+    "review-target.log": "5be0b9f15781af6bd3ff81fbc6c262fae247a5fee314ec0335d72785bef30628",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

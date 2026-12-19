@@ -106,3 +106,7 @@ A caller creates one Layer for /health/:id and passes parsed requests from http.
 ## Conditional Express Route dispatch
 
 A HEAD request can reach GET handlers until an explicit HEAD handler takes priority. POST misses skip those reads. On a thrown branch a four-argument handler can recover and resume ordinary dispatch. An unhandled next(error) reaches the outer callback. These are direct calls on registered routes.
+
+## Node stack hooks and capture boundaries
+
+The default CLI launch exposes the writable stack limit and hook identities on Error. Capture rejects primitive targets with the native TypeError. Object capture stops before inventing the accessor or invoking a formatter. A declared choice between these targets retains both outcomes.
