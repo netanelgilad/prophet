@@ -3323,3 +3323,9 @@ No stable gap closes.
 OBJ-001, LIB-001 and TEST-001 retain accessors, incomplete maps and stream behavior. Collection is bounded to eight keys, four nested maps and 512 collection steps. Ancestor inspection is bounded to 256 links. See the [survey](agent-tasks/P154-descriptor-maps/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P154-descriptor-maps/test262-inventory.json).
 No stable gap closes.
+
+## P155 reconciliation — Object and Reflect prototype reads
+
+OBJ-001, LIB-001 and TEST-001 retain unclassified prototype links, unsupported wrappers and 29 inactive files in this survey. See the [survey](agent-tasks/P155-prototype-reflection/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P155-prototype-reflection/test262-inventory.json).
+No stable gap closes.

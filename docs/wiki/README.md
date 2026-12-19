@@ -244,3 +244,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P153 Own enumerability after key conversion](../agent-tasks/P153-enumerability/task.md) — A key conversion can change the property being inspected.
 
 - [P154 Descriptor maps and stream inheritance](../agent-tasks/P154-descriptor-maps/task.md) — Even a registered string snapshot cannot certify a complete descriptor map or ancestor.
+
+- [P155 Object and Reflect prototype reads](../agent-tasks/P155-prototype-reflection/task.md) — An object property named prototype is separate from the internal prototype link.

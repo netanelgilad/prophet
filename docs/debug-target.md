@@ -206,3 +206,7 @@ Object.prototype.propertyIsEnumerable consults the own descriptor after key conv
 ## Descriptor maps and stream inheritance
 
 Object.create can collect supported ordinary data descriptors before defining properties. Transform.prototype permits verified stream method shadows. Opaque maps, field sources and incomplete ancestors stop analysis. Loading iconv-lite does not exercise its codecs.
+
+## Object and Reflect prototype reads
+
+Object.getPrototypeOf and Reflect.getPrototypeOf follow modeled internal prototype links. The readers distinguish nullish failures, supported primitives and guarded opaque objects.

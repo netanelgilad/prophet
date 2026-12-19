@@ -1,8 +1,8 @@
-# Next work after P154
+# Next work after P155
 
 ## Current checkpoint
 
-Apply reflection only to known prototype links.
+Check Node metadata accessed by object-inspect.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

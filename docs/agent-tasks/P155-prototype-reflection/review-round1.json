@@ -1,0 +1,42 @@
+{
+  "task": "P155",
+  "status": "pending activation",
+  "reviewer": "Codex exec_review",
+  "verified": "4c1acde8c81a4a4da0f769ebdf46993f4e91c6df",
+  "base": "4f44aeac7cfc9992fba1745ef348a408f6ab5d85",
+  "before": {
+    "src/Object/getPrototypeOf.ts": "bb7e30b655519de6efa4069957679cfb63fe953cd91fb4049eee94b6f6bb870c",
+    "src/execution-context/ESInitialGlobal.ts": "aaee3ea98dd6b3f0fc5dae12c13698d8f44df7664fcfe2b183a317cf7f583cc9",
+    "test/prototype-reflection.spec.ts": "3fe2e445f7d00a71a2f057ba7c600c8f10c4fc899db6355336289909687b4757",
+    "test/test262.spec.ts": "850f08e1879800ae78d5665909b89b13bfb4568aa2cb92e1a3031bafd97814a7"
+  },
+  "after": {
+    "src/Object/getPrototypeOf.ts": "bb7e30b655519de6efa4069957679cfb63fe953cd91fb4049eee94b6f6bb870c",
+    "src/execution-context/ESInitialGlobal.ts": "aaee3ea98dd6b3f0fc5dae12c13698d8f44df7664fcfe2b183a317cf7f583cc9",
+    "test/prototype-reflection.spec.ts": "3fe2e445f7d00a71a2f057ba7c600c8f10c4fc899db6355336289909687b4757",
+    "test/test262.spec.ts": "850f08e1879800ae78d5665909b89b13bfb4568aa2cb92e1a3031bafd97814a7"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-frozen-survey.log": "4f115a0769a2754260224beba7db79430b73ae63825a5dce2fec22da469dd6e8",
+    "review-after.txt": "36e8e704613f3ff3406c684bef6059fc108404ab7c5339a9b639e6ad6636ec07",
+    "review-frozen-candidates.json": "609170dd17c311f2471f3cc654201b6786f90bd3ff40d27372d30436cb400121",
+    "review-frozen-summary.json": "38481dae4d468b3b73527569cf3caa0041fb44e342c8b328001c1b7920ebd8b4",
+    "review-files.txt": "d9ba219835a585854234b2404433f4edc7a4bfd5234f2d1e572a508fa6c4c97c",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-frozen-pending.txt": "b97f4739f9a03e8ff03e7dd39c842c6421952f239d6d7362f2b840929144aee3",
+    "review-before.txt": "36e8e704613f3ff3406c684bef6059fc108404ab7c5339a9b639e6ad6636ec07",
+    "review-focused.log": "f2b29a96fe484cde856c32a6b33860ea77c7c1f5b1392786cef87921f6865807",
+    "review-controls.ts": "b425ec3ad01d253abf5985a0e75a04120f2498d9d4f5df66400b1834862d38dc",
+    "review-extra.log": "0f43808f4bf54733ca3d68f4933d394b91c0933bc15e682be0addeb0a96fcabb"
+  },
+  "checks": [
+    "46 focused tests across 5 suites, typecheck exit 0.",
+    "17 independent controls including 8 pinned Node comparisons. Verified live function parent changes, no getter/coercion effects, null links, Symbol/Boolean/RegExp and Math identity, primitive rejection and guarded unknowns, conditional prototype assignments.",
+    "Reran locked frozen 47-file survey on 4c1acde. 18 green, 17 active. Reflect/getPrototypeOf/skip-own-properties.js newly passes after Object.create improvements."
+  ],
+  "limitations": [
+    "Only modeled prototype links. Reflect APIs other than getPrototypeOf guarded. Prior ESInitialGlobal duplicate constructor initialization harmless."
+  ]
+}
