@@ -1204,3 +1204,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P159](agent-tasks/P159-literal-prototypes/task.md) Model Number.isNaN for feature probes and rerun object-inspect.
 
 [P160](agent-tasks/P160-key-iteration/task.md) Bound callback work separately while processing large MIME dictionaries.
+
+[P161](agent-tasks/P161-number-isnan/task.md) Reach the array length descriptor feature probe.

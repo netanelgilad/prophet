@@ -256,3 +256,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P159 Object literal prototype setters](../agent-tasks/P159-literal-prototypes/task.md) — A new object may acquire a prototype during initialization without rewriting an existing alias on another path.
 
 - [P160 Iterative enumeration of large dictionaries](../agent-tasks/P160-key-iteration/task.md) — Concrete iteration can stay linear while unresolved presence requires separate branch-local lists.
+
+- [P161 Noncoercing Number.isNaN](../agent-tasks/P161-number-isnan/task.md) — A predicate on the same symbolic number must remain consistent with later equality checks.

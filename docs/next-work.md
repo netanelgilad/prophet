@@ -1,8 +1,8 @@
-# Next work after P160
+# Next work after P161
 
 ## Current checkpoint
 
-Bound callback work separately while processing large MIME dictionaries.
+Reach the array length descriptor feature probe.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

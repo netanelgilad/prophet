@@ -3359,3 +3359,9 @@ No stable gap closes.
 OBJ-001, SYM-004 and TEST-001 retain a shared 128 unresolved-presence fork budget in addition to descriptor visibility checks. There are 38 inactive files in this survey. See the [survey](agent-tasks/P160-key-iteration/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P160-key-iteration/test262-inventory.json).
 No stable gap closes.
+
+## P161 reconciliation — Noncoercing Number.isNaN
+
+LIB-001, SYM-004 and TEST-001 retain nonmodeled primitive wrappers, unsupported harness paths and four unselected candidates. See the [survey](agent-tasks/P161-number-isnan/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P161-number-isnan/test262-inventory.json).
+No stable gap closes.

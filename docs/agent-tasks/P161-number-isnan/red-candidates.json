@@ -1,0 +1,62 @@
+[
+  {
+    "file": "built-ins/Number/isNaN/arg-is-not-number.js",
+    "sha256": "79910995507a084583aa791090fd5e581dc93a19f251a54980be747af312fbd1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'isNaN': Number constructor API",
+      "strict Error: Unmodeled host property 'isNaN': Number constructor API"
+    ]
+  },
+  {
+    "file": "built-ins/Number/isNaN/length.js",
+    "sha256": "dbebb51d2e620e540645b1cd5e36d80d9076eea90f1c68e8ab553afe4528e205",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Number/isNaN/name.js",
+    "sha256": "4b8189dc29d754a982471c90541c88f909b02fa92e5f2ff026b3e66dc87360a9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Number/isNaN/nan.js",
+    "sha256": "d513a909b333f40762bc08a9e2d1435d4ca097ed8b6da76497d0201a7264589e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'isNaN': Number constructor API",
+      "strict Error: Unmodeled host property 'isNaN': Number constructor API"
+    ]
+  },
+  {
+    "file": "built-ins/Number/isNaN/not-nan.js",
+    "sha256": "452626959962ed25b6fcc44d126110fdf8365b88834f9e24abca50cc36d98b23",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'isNaN': Number constructor API",
+      "strict Error: Unmodeled host property 'isNaN': Number constructor API"
+    ]
+  },
+  {
+    "file": "built-ins/Number/isNaN/prop-desc.js",
+    "sha256": "663dfc1c0cda52990b8bf7ecfbfb913a4b82e8b930aa2fbde9bf03d9d8bfbe06",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  }
+]

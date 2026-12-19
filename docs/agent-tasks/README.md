@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P161 Noncoercing Number.isNaN
+
+[Task](P161-number-isnan/task.md), [review](P161-number-isnan/review.md)
+and [validation](P161-number-isnan/evidence.json). Codex exec_review added the numeric predicate and verified unchanged math-intrinsics.
+Codex lookahead_review independently reviewed the change.
+
 ## P160 Iterative enumeration of large dictionaries
 
 [Task](P160-key-iteration/task.md), [review](P160-key-iteration/review.md)

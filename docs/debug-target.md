@@ -230,3 +230,7 @@ The literal prototype setter supports null, ordinary parents and ignored support
 ## Iterative enumeration of large dictionaries
 
 Object.keys walks known keys in order without recursing per property. A shared 128-fork cap on unresolved presence leaves explicit budget outcomes. The pinned mime-db dictionary has 2,279 entries.
+
+## Noncoercing Number.isNaN
+
+The unchanged math-intrinsics isNaN entry selects Number.isNaN. The predicate does not invoke user conversion hooks and preserves symbolic self-equality knowledge.

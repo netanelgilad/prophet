@@ -1,0 +1,17 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/Number/isNaN/arg-is-not-number.js": "79910995507a084583aa791090fd5e581dc93a19f251a54980be747af312fbd1",
+    "built-ins/Number/isNaN/length.js": "dbebb51d2e620e540645b1cd5e36d80d9076eea90f1c68e8ab553afe4528e205",
+    "built-ins/Number/isNaN/name.js": "4b8189dc29d754a982471c90541c88f909b02fa92e5f2ff026b3e66dc87360a9",
+    "built-ins/Number/isNaN/nan.js": "d513a909b333f40762bc08a9e2d1435d4ca097ed8b6da76497d0201a7264589e",
+    "built-ins/Number/isNaN/not-nan.js": "452626959962ed25b6fcc44d126110fdf8365b88834f9e24abca50cc36d98b23",
+    "built-ins/Number/isNaN/prop-desc.js": "663dfc1c0cda52990b8bf7ecfbfb913a4b82e8b930aa2fbde9bf03d9d8bfbe06"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5"
+  }
+}

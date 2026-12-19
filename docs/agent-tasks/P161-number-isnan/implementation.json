@@ -1,0 +1,91 @@
+{
+  "task": "P161",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "c2d53874d3d2888b7db34a81057ee4438b2f5ec8",
+  "head": "ffcc51331888c9dc533e81fa92d8b4ff0a8f52db",
+  "verified": "ffcc51331888c9dc533e81fa92d8b4ff0a8f52db",
+  "before": {
+    "src/number/Number.ts": "baa67550de7353a855d1a169f2081e90668b19230ba957c7a4cf567d1ab49594",
+    "src/number/isNaN.ts": "53fc17ff409db663ee2921c09a15fec2cc24ed8a003aeb08bd06ebafa78081e7",
+    "test/number-isnan.spec.ts": "0494abeb0b82b53174e8295452c4c921424936bb9370dad596b49f67388fe428",
+    "test/test262.spec.ts": "8db7841ae5cdd5720f867fd5d3983a9a27f287d91712cfbc34d6070b3b5efe26"
+  },
+  "after": {
+    "src/number/Number.ts": "baa67550de7353a855d1a169f2081e90668b19230ba957c7a4cf567d1ab49594",
+    "src/number/isNaN.ts": "53fc17ff409db663ee2921c09a15fec2cc24ed8a003aeb08bd06ebafa78081e7",
+    "test/number-isnan.spec.ts": "0494abeb0b82b53174e8295452c4c921424936bb9370dad596b49f67388fe428",
+    "test/test262.spec.ts": "8db7841ae5cdd5720f867fd5d3983a9a27f287d91712cfbc34d6070b3b5efe26"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "22 red cases before implementation (including 4 selected upstream modes), two extra red controls for depth and math-intrinsics, one later red for finite selection shortcut. Initial deep-tree failure diagnostic interrupted to avoid rendering the full nested completion. Rechecked with bounded Boolean assertion in red-finite2.log.",
+    "Final 174 tests passed across 9 suites including 22 new local checks, typecheck exit 0. Self-equality branch refinements, known finite/order and open domains, no coercion and guarded partial siblings.",
+    "Real math-intrinsics 1.1.0 isNaN.js selects this method in the VM and native Node. SHA512 matches yarn.lock, SHA256 package file hashes verified.",
+    "Six locked Test262 candidates independently hash-checked against pinned archive. Two complete files now active, 4/4 active modes passed, 12/12 native Node modes passed."
+  ],
+  "package": {
+    "archive": ".yarn/cache/math-intrinsics-npm-1.1.0-9204d80e7d-0e513b29d1.zip",
+    "sha512": "0e513b29d120f478c85a70f49da0b8b19bc638975eca466f2eeae0071f3ad00454c621bf66e16dd435896c208e719fc91ad79bbfba4e400fe0b372e7c1c9c9a2",
+    "files": {
+      "node_modules/math-intrinsics/package.json": "39d74aa5a354153130706286dd60a2d8409ce0c8f66546eff2edcac0afff17e1",
+      "node_modules/math-intrinsics/isNaN.js": "1aa84179527aef8df84457dd8d4e828d76d58fd9170e7a9893ee7e0e774534e8"
+    }
+  },
+  "survey": {
+    "head": "ffcc51331888c9dc533e81fa92d8b4ff0a8f52db",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 6,
+    "modes": 6,
+    "green": 2,
+    "metadataBlocked": 3,
+    "active": 2,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [
+      "built-ins/Number/isNaN/nan.js",
+      "built-ins/Number/isNaN/not-nan.js"
+    ],
+    "lostGreen": []
+  },
+  "limitations": [
+    "Number wrappers via new Number, fresh Symbol creation and propertyHelper.js remain unsupported. Three metadata cases and one non-number case still blocked.",
+    "Unclassified operands and unsupported method metadata remain guarded. For unresolved choices the traversal is bounded to depth 16 and 256 visited nodes. Finite facts or known non-numeric domains avoid splitting. No full suite, push or Express integration edit."
+  ],
+  "artifacts": {
+    "candidates.json": "5f15bb99c32f96e3948be84b92405231bff9ebda8ca865a7e0a307a3d2eaeeb3",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive.json": "d7f0615a2a6146bf9d4331d90c02f9690923966b36f8eddc466d87f5f5e2f1f3",
+    "summary.json": "51aad4c348928b6adf29acb3170d69fe389a92b724a0b9fa84a1a5b7003af354",
+    "survey.py": "d8228fde5d54470c0cfce37aac0db20148efa508aeba9288e50acd12fa326b5d",
+    "survey.jsonl": "e3c6d876068b3bff74195b672de9116e2f627e4a7bff22af1283142a92b652fc",
+    "red-head": "9f23abe371de7a48dea22300a560c12de6cf0d7a74bde76e94fdae77ab8bc744",
+    "first.log": "9e369c95f12a20f7df68c29aea298fb85284e823fce4be4b48281149b560160c",
+    "red.log": "cd5e461fd3b50a5d5eb5c6eae0824a8e667db4727c4e9a1e12693f4baceb2656",
+    "active.log": "02893784c3c86f5a4a0e18158d24c678acef18ec4b76bf7b9e0292ae715fe8e4",
+    "before.txt": "6e3a9ff91436a8114064f60dce79ca36ea5d5038915c4ba74a1d8f8bfa23ee8e",
+    "survey.txt": "93741c692e6beefaf1fec3a51d77cc11a172673beeadb52b3bb46eff5885cc03",
+    "path": "0261bbdaad84ca186d5f7655102c501d7df3f9cb0a0a28d185d583249b028933",
+    "red-finite2.log": "7dbc291f31a66bf08992405a39dc3f1da03d461b43fddcd1bf1bbffe44db4b49",
+    "red-summary.json": "41977439778e894bf333ee3b2492eae19d193d064f04c6c274556057416614de",
+    "red-candidates.json": "c71a402879ccf4878b268565f7305c376dfb08220d73fabca34347be9c24435e",
+    "package.json.hashes": "f95cbc4bdcbb08e7b096590bd28935f9d95c8209820788e19834116f7b99d379",
+    "after.txt": "6e3a9ff91436a8114064f60dce79ca36ea5d5038915c4ba74a1d8f8bfa23ee8e",
+    "red-survey.jsonl": "7d11296d24a0bf17ee48ffeb4e7200a59929e55d5c43f2c6543057825679a21f",
+    "native.json": "ff2ab4f0b66cf861a6b8a752d52d14f72d1df9f17cd1bfdcdce7b71551393424",
+    "head": "fac1bc4d4126731a434c490b20f21405da380732e0b9d797ecb72be5fdb5330f",
+    "red-pending.txt": "d97b3b75da459bf7a9c5178518ed83b989cde7ed9e554f3c3a861e477ac5b7b9",
+    "types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-summary.json": "ec32cc0d225191f640e62ef6c14c9616e52c447aacb97109fa17a2ff9913a35b",
+    "pending.txt": "d97b3b75da459bf7a9c5178518ed83b989cde7ed9e554f3c3a861e477ac5b7b9",
+    "survey.log": "a17d3f5a90c479ad42f7f83a4339d5ff2a0bb0e488b22cfa96187d4499ddc0f2",
+    "final.log": "0d39c839f44cb95a06c8f7ec8c01b2e5a83e2e3786cb3dac4e3e3753b744daac",
+    "red-extra.log": "af88a91b488659efda0853bbd5ee656eba01e0503a92d50b62e208b880371754",
+    "red-finite.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.cjs": "c1b365e2133d10e885c21651571e402ae86db60d897a557279ab36984f626001",
+    "focused.log": "a190b3d77079626650f580f443eba89b0e0c7889c501442d23b1982cae6ab08d",
+    "red-survey.log": "9f7c46192a5fcd447a2439ba001312722c6b041f9c6696b6d7dcd81b731bc0e8",
+    "red-path": "7b2a1a4c281dba4b7cdd1f069bf14be901b8080a43f89c700e2f28dd90e138c1"
+  }
+}
