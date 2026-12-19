@@ -386,3 +386,7 @@ A bounded truth table can collapse a pure Boolean identity when all rows agree. 
 ## Lazy named getters on interpreted functions
 
 Getter-only named properties on ordinary interpreted constructor functions retain the getter function in a heap slot. Read-only attributes suppress assignment in sloppy code and cause a TypeError in strict code. The original receiver travels with prototype lookup. The internal slot is distinct from a guest property containing a function. The model defers setters, indexed names, conversion hooks and other exotic paths.
+
+## Unsupported CommonJS builtins
+
+A recognized builtin without a registered model stops its path as unsupported. Independent branches remain available for inspection.

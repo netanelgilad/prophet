@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P126 Unsupported CommonJS builtins
+
+[Task](P126-builtin-boundary/task.md), [review](P126-builtin-boundary/review.md)
+and [validation](P126-builtin-boundary/evidence.json). Codex root updated the loader.
+/root/uppercase_review independently reviewed the change.
+
 ## P125 Body-parser import and parser demand
 
 [Task](P125-body-parser/task.md), [review](P125-body-parser/review.md)

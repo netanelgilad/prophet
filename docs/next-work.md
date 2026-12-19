@@ -1,8 +1,8 @@
-# Next work after P125
+# Next work after P126
 
 ## Current checkpoint
 
-Keep conditional dependency paths when an unmodeled builtin is encountered, then model the numeric operation reached by bytes.
+Model numeric initialization in bytes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

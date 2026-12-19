@@ -1,0 +1,44 @@
+{
+  "task": "P126 unsupported builtin branch preservation",
+  "verdict": "pass",
+  "reviewer": "/root/uppercase_review",
+  "base": "b6f561da762f761b3a86c9f181198e49ef35d63c",
+  "verified": "52d3a6fa73d4bb30736698fcf3da333f949f6bc2",
+  "head": "52d3a6fa73d4bb30736698fcf3da333f949f6bc2",
+  "node": "v24.21.0",
+  "before": {
+    "src/require/loader.ts": "812b460657f0160254ce679359a010111030dcda88497f44bf3f9a4b029a9da3",
+    "test/commonjs-builtins.spec.ts": "defa6932e07a0d2655fd8db0f5aeada49f56a82154ae44bacd022299d84aacb6",
+    "test/commonjs-loader-compat.spec.ts": "88a1f3daa98bfb09bc43a8940c43afd25fcdba7c981a80864a3a929f7e31b340",
+    "test/commonjs-package-resolution.spec.ts": "07bb6bd795868d059868b58a04bd30e8d95cb5bb5505a34f340eef81ea841a0c",
+    "test/express-import.spec.ts": "9f4635dace3077709929abe1026add6d3c5f22ebb768aec917bb5fcf66bfb1d4"
+  },
+  "after": {
+    "src/require/loader.ts": "812b460657f0160254ce679359a010111030dcda88497f44bf3f9a4b029a9da3",
+    "test/commonjs-builtins.spec.ts": "defa6932e07a0d2655fd8db0f5aeada49f56a82154ae44bacd022299d84aacb6",
+    "test/commonjs-loader-compat.spec.ts": "88a1f3daa98bfb09bc43a8940c43afd25fcdba7c981a80864a3a929f7e31b340",
+    "test/commonjs-package-resolution.spec.ts": "07bb6bd795868d059868b58a04bd30e8d95cb5bb5505a34f340eef81ea841a0c",
+    "test/express-import.spec.ts": "9f4635dace3077709929abe1026add6d3c5f22ebb768aec917bb5fcf66bfb1d4"
+  },
+  "baseHashes": {
+    "src/require/loader.ts": "d14228efc7af7aceaca75e1be08946170d3e3c6be033ae126197b33775f3ce7b",
+    "test/commonjs-builtins.spec.ts": "2ceabf6f8075816c7f0289faa525b92bff226757a5acf3ade2f1c00ff5f41cb1",
+    "test/commonjs-loader-compat.spec.ts": "c242e33509119a29b2f309f52faf60401dc050e442cb50de0166c4c836816b7a",
+    "test/commonjs-package-resolution.spec.ts": "8daf4be17ba3697be6ba287b7a0253cefea2f3bc3293a2342cb0328085486829",
+    "test/express-import.spec.ts": "85d9ef7cf7843721557c25d9febc73f93c1160e413f9cc4153256d01cd980b46"
+  },
+  "checks": [
+    "Frozen SHA256 before/after matches 5 git blobs. git diff --check, typecheck clean.",
+    "12 suites, 324 tests including full CommonJS and Express import fixture. Decoded bin/prophet.js graph partial completion shows opposite branch facts, LOAD-only skipped sibling and typed async_hooks boundary retaining depd effects, expected diagnostic and status 2.",
+    "Independent finite-choice request tests compare unregistered async_hooks against local source, registered path, and missing module with guest MODULE_NOT_FOUND. 3 passed. Checked branch facts, no shadow package load, no guest catch/finally on stopped path, no premature module.loaded, true loaded flag on completed branch, original snapshot unchanged."
+  ],
+  "limitations": [
+    "Unmodeled builtin remains unsupported. No completed full Express import or HTTP dispatch claim. Other legacy CommonJS diagnostics such as open string requests remain out of scope."
+  ],
+  "artifacts": {
+    "review-controls.txt": "97b997133812aff8fd98476d53ff99cc6fc82d8db5b99597fe3dbc9e8f44b43b",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focus.log": "4de6a9662d5e2bb896f3f5ee7743e32f3f34ba3fab006f70c737df938c0993f3",
+    "review-controls.log": "d6ff780f5f268f3652794002688cce8e4422638efd785cf849e00058d449681a"
+  }
+}
