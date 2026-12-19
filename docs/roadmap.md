@@ -1104,3 +1104,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P115](agent-tasks/P115-constructor-links/task.md) Router creation and registration through route(path).get(handler) work. Exercise the shorter registration path through apply and array allocation inside dispatch.
 
 [P116](agent-tasks/P116-apply/task.md) Verify router.get registration and exercise the array lengths used when Express saves request state.
+
+[P117](agent-tasks/P117-array-overloads/task.md) Compare the full Express Router factory and its handling of a parsed request with Node.

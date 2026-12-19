@@ -168,3 +168,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P115 Function prototype mutation and Router registration](../agent-tasks/P115-constructor-links/task.md) — Making a callable inherit methods from another function should leave new and the constructor prototype property independent.
 
 - [P116 Ordered Function.prototype.apply calls](../agent-tasks/P116-apply/task.md) — Installing apply changes feature detection in other host models. Verify any listener fast path still distinguishes a replaced method from the intrinsic.
+
+- [P117 Array constructor overloads](../agent-tasks/P117-array-overloads/task.md) — Array(3) contains three absent keys. Array("3") stores a single string. The distinction is observable before any assignment.

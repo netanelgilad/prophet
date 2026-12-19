@@ -1,0 +1,81 @@
+{
+  "task": "P117 Array call and construction overloads",
+  "worker": "/root/uppercase_review",
+  "head": "7e2e89fa9d3ebf6531191ca8f2996a9b96adae77",
+  "base": "9efc21153b14a8d8557c14e54ea3931549163f7c",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "test/array-concat.spec.ts": "a338ac3c9e9729cd56ba3291f071cfe2649aa71ad1739fd60cba82f8326c8b8e",
+    "test/array-constructor.spec.ts": null,
+    "test/array-foreach.spec.ts": "d96cb2d030d17bca475fc170cb6d2ff8b5ca8fa17fce85af6c749f14f856f0f3",
+    "test/array-push.spec.ts": "cd14df698d01751ada93092cddae1829b63ebedffa751615cd7f9da822f95b5e",
+    "test/test262.spec.ts": "f55e0be4b3dd147397e3fc61bb193e6a1c545d72b0d7f28881b83129caed5b9d"
+  },
+  "after": {
+    "src/array/prototype.ts": "ae9b82c79e282486c680fe56ad1987ea5e164b2df8f80551aa7d56c80778734c",
+    "test/array-concat.spec.ts": "42f8b3591552c737cf0e9bdc7e8813493ca9068452f5609587160544e8aef239",
+    "test/array-constructor.spec.ts": "957295a5ded0192e5f5e1ff587dc526aed934123c8f3c62992f2b2d2b8af8593",
+    "test/array-foreach.spec.ts": "ba6d59a59fcd3d66a24e977016ff8dd03f37b63ab152a174ace5a6db3eec8ea9",
+    "test/array-push.spec.ts": "5278318e4b999169dbfa359b2fa94b922e945a70f24695c325866cd6e7f06cef",
+    "test/test262.spec.ts": "bfef4c4a53be266b4bda8a272599069ba0a20bd9c55ce2be7a4bb0e94856fd6c"
+  },
+  "checks": [
+    "16 constructor spec failures on baseline, then 16 passed including 10 native comparisons",
+    "17 test/array-*.spec.ts suites 375 passed",
+    "test/test262.spec.ts -t built-ins/Array/ 1161 passed, 3198 excluded or skipped",
+    "typecheck passed",
+    "git diff --cached --check passed"
+  ],
+  "survey": {
+    "pin": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "scope": "All built-ins/Array/*.js directly plus length/ and prototype/constructor/ subtrees, unmodified bytes checked against Yarn archive",
+    "files": 71,
+    "variants": 138,
+    "metadataBlocked": 2,
+    "basePassingFiles": 13,
+    "basePassingVariants": 26,
+    "passingFiles": 26,
+    "passingVariants": 52,
+    "alreadyActive": 2,
+    "added": 24,
+    "newlyPassingFiles": 13,
+    "nativeAllActiveVariantsPassed": 52,
+    "method": "Temporary Jest spec with full runner. Initial extreme-write stalls terminated, final red from git archive of base and green from branch with 5-second per-process watchdog and checkpoint resume. Identical repeated metadata failures deduplicated in candidates outputs. Raw retained.",
+    "deadlineFiles": [
+      "built-ins/Array/S15.4.5.2_A1_T1.js",
+      "built-ins/Array/S15.4.5.2_A3_T3.js",
+      "built-ins/Array/S15.4_A1.1_T10.js",
+      "built-ins/Array/length/15.4.5.1-3.d-3.js",
+      "built-ins/Array/length/S15.4.5.2_A3_T4.js"
+    ]
+  },
+  "gaps": [
+    "Valid single numeric lengths >4096 stop at execution budget. Open numeric or unclassified lone argument unsupported. Multi-argument values retained directly. No subclass, species, descriptor or wrapper expansion.",
+    "Inherited assignments to huge sparse indices and lengths can stall via writeArrayElements forEach and slice. Five complete files deferred on both bases. Invalid length assignment remains separate from constructor RangeError."
+  ],
+  "artifacts": {
+    "activate.py": "f527dae76b7cfa90ab0a1ed57be4c9ba7e416cd5f69348c99fa2b337c98a55bc",
+    "added.log": "16d1c3b2ed765cef72c8d7641fe7d69d111e34104723d45148b80cbd222bb81b",
+    "archive.json": "24a5fba46e97c5add8fb07ec581ef72532fe8aa94656101f83efce767e73e412",
+    "archive.py": "8318cfcc67fe2eff80430be564fb83cd2a99d20c2e87a0208c78109d0d770794",
+    "array.log": "e5cf12381a4cc84ce5cb92b0fc45f627e14b8c77bac83220aef9c469120e8126",
+    "base.log": "51e51f4325d4ef77c2656c1bb57d727f46346aa52d46b6f39969dec68d5f342c",
+    "candidates-raw.json": "0b3286aefe626a526021e804c6d024d87f04b430e97b75caa3efabaeaac2e9fa",
+    "candidates.json": "59ef54eff1879fbc1b94b22252891c1ab03cf639fe770dba45a4a629bb92f68c",
+    "evidence.py": "2bc5206eea7070b6ae51afbfc5426fa9fb7f4bd6e31d340f572c61fcf08c5113",
+    "local-red.log": "dbcbe8bb8f22c665704e9e068b5079947c2f6cc76b11194d27af1b3ecc685842",
+    "local.log": "7010e530236b59dcb9d77d077e6e045b0af9ac495fb9d66a9ac79270cdd97437",
+    "native.cjs": "d60802f065b1b595e3b0e69528586c94e16bc4ab12617a0639ea242549b0c7c6",
+    "native.json": "033f9ca30824c56520b0f3189fd5f622e82ffabf9b1ddc2bf8bed37e064e7829",
+    "probe.log": "4abe852a1e4c227a4242e42b1db7384aed6a6ca8a8ad77ab128bcd1acb04a99b",
+    "probe.py": "c7d6067bba3afefc882069f04c6b9636ac70e6290e9c7d2aece56247adcbfaa3",
+    "red-candidates-raw.json": "53e3b0feae8731b1dd62281249d75810203e1e1179bdbd143c3eec5d169b7ee3",
+    "red-candidates.json": "18e22e1a2b1bdb0bbffdde2909ab368f836620bf92cefd288838abc4d9cee162",
+    "survey.txt": "25a53c523949ac0f5f967d27c0b9b7c45bdf1f80f93f18a9e07bd15206cd7525",
+    "test262.log": "d3c1e69e2bdf93e58f6f38bd6f343e384072db1b4ae5ad7244ec5d4d2985b4ee",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

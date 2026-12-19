@@ -1,8 +1,8 @@
-# Next work after P116
+# Next work after P117
 
 ## Current checkpoint
 
-Verify router.get registration and exercise the array lengths used when Express saves request state.
+Compare the full Express Router factory and its handling of a parsed request with Node.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

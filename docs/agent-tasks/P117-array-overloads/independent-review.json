@@ -1,0 +1,43 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "7059d0b9f34e24eb6a9c77f5f17114316c746db4",
+  "base": "34fb28c0b56d7766f3db5898caccced4af6c8776",
+  "before": {
+    "src/array/prototype.ts": "10582e088c749d1cf327d4331aa39b2929fa4a16f3226221ac7d646205376cc6",
+    "test/array-concat.spec.ts": "42f8b3591552c737cf0e9bdc7e8813493ca9068452f5609587160544e8aef239",
+    "test/array-constructor.spec.ts": "957295a5ded0192e5f5e1ff587dc526aed934123c8f3c62992f2b2d2b8af8593",
+    "test/array-foreach.spec.ts": "ba6d59a59fcd3d66a24e977016ff8dd03f37b63ab152a174ace5a6db3eec8ea9",
+    "test/array-push.spec.ts": "5278318e4b999169dbfa359b2fa94b922e945a70f24695c325866cd6e7f06cef",
+    "test/test262.spec.ts": "484cb2d0464ff7c8102443001ff9420d794a1f8b5630265fd998824ade06946f"
+  },
+  "after": {
+    "src/array/prototype.ts": "10582e088c749d1cf327d4331aa39b2929fa4a16f3226221ac7d646205376cc6",
+    "test/array-concat.spec.ts": "42f8b3591552c737cf0e9bdc7e8813493ca9068452f5609587160544e8aef239",
+    "test/array-constructor.spec.ts": "957295a5ded0192e5f5e1ff587dc526aed934123c8f3c62992f2b2d2b8af8593",
+    "test/array-foreach.spec.ts": "ba6d59a59fcd3d66a24e977016ff8dd03f37b63ab152a174ace5a6db3eec8ea9",
+    "test/array-push.spec.ts": "5278318e4b999169dbfa359b2fa94b922e945a70f24695c325866cd6e7f06cef",
+    "test/test262.spec.ts": "484cb2d0464ff7c8102443001ff9420d794a1f8b5630265fd998824ade06946f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "ffdca6cb414635641051be15b0a536275db6ccf02927e23105db3e0876797fb2",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "ac12b0a41ba86b3bcdf438082acf7507991028a2980da2603365f49724db3c64",
+    "review-extra.log": "1ece0c21d19fa6262f91f4581537776a79845ae7751211ef219b5d46ac703ba3",
+    "review-262.log": "d2f228fd56f6b3a865c46e80c8bd17bcefc3588d0d76b6936c57a202cb674bc9",
+    "review-native.json": "c4b06f0ea42799e20a190dea3b4ffd6a180a7a8c3a84ae01a1212397df7d4816",
+    "review-provenance.json": "f2ec05109237e3fa568e3cf497b2c8606be229a4115b1529972d4c3e9dacebf3",
+    "review-active.txt": "926832451b19694ed7acd2a6a870c3c29cd051f32cd963f2acb1c9dd4dedc859"
+  },
+  "checks": [
+    "Replay stable patch-id f83f5d2b6d6f5d0ab6a055b3f8baa473027abda6 matches 9efc211..7e2e89f. Diff check and frozen archive typecheck clean.",
+    "17 array suites 375 tests passed including open length, oversized budget, valid finite and RangeError sibling, identity, holes and explicit undefined.",
+    "6 additional native differential controls passed including aliased construction, apply, bound call, function entries, abrupt evaluation and sparse mutation.",
+    "24 added unmodified Test262 sources and installed harness verified against SHA512 yarn lock archive. All 48 modes passed on pinned Node in isolated contexts and Prophet, matching worker evidence."
+  ],
+  "limitations": [
+    "Excluded five known stalled sparse assignment files. Did not run full suite or resurvey inactive files.",
+    "Single numeric valid lengths over 4096 budget stop, open or unclassified single values unsupported. No extension to subclass, species, array length assignment or descriptors."
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "file": "built-ins/Array/15.4.5-1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/15.4.5-1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/15.4.5.1-5-1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/15.4.5.1-5-1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/15.4.5.1-5-2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/15.4.5.1-5-2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A1.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A1.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A1.3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A1.3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A2.1_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A2.1_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A2.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A2.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A3.1_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.1_A3.1_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A1.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A1.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A1.3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A1.3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A2.1_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A2.1_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A2.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.2.1_A2.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.3_A1.1_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.3_A1.1_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.1_A2.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.1_A2.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.1_A2.3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.1_A2.3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.2_A1_T2.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4.5.2_A1_T2.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4_A1.1_T4.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/S15.4_A1.1_T4.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/constructor.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/constructor.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A1.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A1.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A2.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A2.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A2.3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.2.2_A2.3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.4_A1.3_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.4_A1.3_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.5.1_A1.2_T1.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/length/S15.4.5.1_A1.2_T1.js",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/property-cast-number.js",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/Array/property-cast-number.js",
+    "variant": "strict",
+    "error": ""
+  }
+]

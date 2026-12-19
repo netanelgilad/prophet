@@ -142,3 +142,7 @@ Router({strict:true}) constructs a fresh function that inherits the Router metho
 ## Ordered Function.prototype.apply calls
 
 Function.prototype.apply reads supported array-like arguments in order and forwards to the ordinary call machinery. The implementation handles the sliced arguments in Router method registration. Unclassified receivers stop explicitly. The event listener fast path checks intrinsic identity.
+
+## Array constructor overloads
+
+A numeric argument allocates a bounded sparse array for the Express restore helper. Non-numeric single arguments and multiple arguments populate elements. Invalid numeric lengths throw on the affected path. Open numeric lengths and lengths beyond 4096 remain unfinished.

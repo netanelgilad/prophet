@@ -3095,3 +3095,9 @@ No stable gap closes.
 LANG-006 and LIB-001 retain partial function metadata, exotic arguments, open lengths and other unclassified values. The model bounds forwarding at 4096 arguments, 16 forked position continuations and 16 nested calls. See the [survey](agent-tasks/P116-apply/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P116-apply/test262-inventory.json).
 No stable gap closes.
+
+## P117 reconciliation — Array constructor overloads
+
+LIB-001 and OBJ-001 retain unsupported open lengths, numeric lengths above the 4096 position budget, extreme writes and partially modeled arrays. The initial survey deadlines are not semantic verdicts. See the [survey](agent-tasks/P117-array-overloads/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P117-array-overloads/test262-inventory.json).
+No stable gap closes.
