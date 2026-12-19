@@ -1152,6 +1152,12 @@ function resolveEquality(left: Any, right: Any, knowledge: Knowledge): boolean |
     const alternate = branch(false);
     return consequent === alternate ? consequent : undefined;
   }
+  if (a.type === "symbol" || b.type === "symbol") {
+    const other = a.type === "symbol" ? b.type : a.type;
+    if (other !== "symbol" && !["null", "undefined", "boolean", "string", "number", "array", "function", "object"].includes(other || "")) {
+      return undefined;
+    }
+  }
   if (a.type !== b.type) return false;
   if (isESNumber(left) && isESNumber(right)) {
     if (typeof left.value === "number" && typeof right.value === "number") return left.value === right.value;

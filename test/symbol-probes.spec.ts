@@ -45,3 +45,29 @@ for(const expr of ["Symbol.iterator=1","Symbol.toStringTag.description","Symbol.
     expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
     expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
   });
+
+for(const expr of [
+  "Object.prototype.hasOwnProperty.call({},s)",
+  "Object.prototype.hasOwnProperty.call(Symbol,s)",
+  "Object.prototype.hasOwnProperty.call({},{toString(){return s;}})",
+  "Object.prototype.hasOwnProperty.call(s,'x')","Object.prototype.valueOf.call(s)",
+  "[s].join()","Object(s)","String(fake)","!!fake","String(opaque)"
+])test("symbol conversion cannot discard a sibling "+expr,()=>{
+  const [done]=evaluateCode("const s=Symbol.iterator; if(flag){"+expr+";} const proof=true;",
+    setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),opaque:{},fake:{type:"symbol"}}));
+  if(!isForkedCompletion(done))throw Error("Expected an unresolved symbol conversion");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("an unclassified operand is not evidence of symbol inequality",()=>{
+  const [done,ctx]=evaluateCode("const a=Symbol.iterator===opaque,b=opaque===Symbol.iterator;",
+    setVariablesInScope(nodeInitialExecutionContext,{opaque:{}}));
+  expect(done).toBe(Undefined);
+  for(const key of ["a","b"])expect(resolveBoolean(ctx.value.scope[key] as TESBoolean)).toBeUndefined();
+});
+
+test("Object.prototype.toString describes a registered symbol",()=>{
+  expect(compareModule('module.exports=Object.prototype.toString.call(Symbol.iterator)==="[object Symbol]";')
+    .loaded).toMatchObject({value:true});
+});

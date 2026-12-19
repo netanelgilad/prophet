@@ -27,6 +27,7 @@ export const ObjectConstructor = ESFunction(function*(
     if (isObjectValue(value)) return tuple(value, context);
     // Returning a primitive would let new Object fall back to an ordinary
     // receiver, incorrectly claiming e.g. a string wrapper has no indexed keys.
+    if ((value as {type:string}).type === "symbol") throw new UnsupportedAnalysisError("Object symbol boxing");
     throw new Error("Object primitive wrapper construction is not yet supported");
   });
 });

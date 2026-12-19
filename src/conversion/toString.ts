@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { symbolDescription } from "../Object/symbol-value";
 import { Any, Type, isESString, isESNumber, isESBoolean, isUndefined, isESNull, ThrownValue } from "../types";
 import { ESString } from "../string/String";
@@ -41,7 +42,7 @@ export function toString(value: Any, context: TExecutionContext): BranchResult {
     }
     if (symbolDescription(input) !== undefined) return [ThrownValue(createError("TypeError", ESString())), branch];
     if (isObjectValue(input)) return ordinaryStringHint(input, branch, toString);
-    throw new Error("ToString is not yet modeled for this value kind");
+    throw new UnsupportedAnalysisError("ToString is not yet modeled for this value kind");
   });
 }
 

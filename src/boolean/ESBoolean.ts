@@ -1,5 +1,5 @@
 import { symbolDescription } from "../Object/symbol-value";
-import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import {
   TESBoolean,
   Any,
@@ -52,6 +52,7 @@ export function coerceToBoolean(val: Any, knowledge: Knowledge = []): TESBoolean
   }
 
   if (symbolDescription(val) !== undefined) return ESBoolean(true);
+  if ((val as {type:string}).type === "symbol") throw new UnsupportedAnalysisError("Unclassified symbol truthiness");
   if (isESNull(val) || isUndefined(val)) {
     return ESBoolean(false);
   }

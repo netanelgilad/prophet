@@ -1,3 +1,5 @@
+import { propertyKey } from "../operators/hasProperty";
+import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
 import { opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
@@ -8,7 +10,7 @@ import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, 
 import { ESString, TESString } from "../string/String";
 import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
-import { isObjectValue, toString, withValue } from "../conversion/toString";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
 import { createError } from "../error/Error";
 import { tuple } from "@deaven/tuple";
@@ -53,7 +55,9 @@ export function getObjectPrototype(): TESObject {
       // Object.prototype.toString reads Symbol.toStringTag even when borrowed.
       // Deriving a tag from a partial host model's broad VM type would invent
       // a concrete result, including through an ordinary object's prototype.
+      if (symbolDescription(value) !== undefined) return tuple(ESString("[object Symbol]"), branch);
       const type = (value as Type<string>).type;
+      if (type === "symbol") throw new UnsupportedAnalysisError("Unclassified symbol tag");
       const slot = boxedPrimitive(value);
       const tag = value === sloppyBoxPrototypes.boolean || (slot && isESBoolean(slot)) ? "Boolean" :
         (value as { argumentsData?: boolean }).argumentsData ? "Arguments" :
@@ -66,14 +70,16 @@ export function getObjectPrototype(): TESObject {
     });
   }), valueOf: ESBuiltinFunction(function*(self, _args, context) {
     if (isUndefined(self) || isESNull(self)) return tuple(ThrownValue(createError("TypeError", ESString("Cannot convert null or undefined to object"))), context);
+    if ((self as Type<string>).type === "symbol") throw new UnsupportedAnalysisError("Symbol boxing");
     if (!["object", "array", "function"].includes((self as Type<string>).type)) {
       throw new Error("Primitive wrapper objects are not yet supported");
     }
     return tuple(self, context);
   }), hasOwnProperty: ESBuiltinFunction(function*(self, args, context) {
-    return bindNormal(toString(args[0] || Undefined, context), (key, afterKey) =>
+    return bindNormal(propertyKey(args[0] || Undefined, context, "hasOwnProperty"), (key, afterKey) =>
       withValue(key, afterKey, (name, branch) => {
         if (isUndefined(self) || isESNull(self)) return [ThrownValue(createError("TypeError", ESString("Cannot convert null or undefined to object"))), branch];
+        if ((self as Type<string>).type === "symbol") throw new UnsupportedAnalysisError("Symbol boxing");
         if (!isObjectValue(self)) throw new Error("Primitive receiver boxing is not yet supported for hasOwnProperty");
         if (typeof (name as TESString).value !== "string") throw new Error("Property keys require a concrete string");
         const listed = opaqueStrings(self);

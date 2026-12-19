@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { tuple } from "@deaven/tuple";
 import { Any } from "../types";
 import { TArray } from "./Array";
@@ -51,6 +52,7 @@ function joinText(
 function primitiveText(value: Any): string | undefined {
   const primitive = value as { type?: string; value?: unknown };
   switch (primitive.type) {
+    case "symbol": throw new UnsupportedAnalysisError("Array.join symbol conversion");
     case "undefined": return "undefined";
     case "null": return "null";
     case "number":
