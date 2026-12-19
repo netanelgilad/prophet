@@ -1,0 +1,46 @@
+{
+  "task": "P162",
+  "status": "blocked",
+  "reviewer": "Codex uppercase_review",
+  "verified": "ae4f87be8ddfbd1ef64d94021186ea032ea9091e",
+  "base": "20de3d084ac3b8f551ecc30df15f488ae2718c71",
+  "before": {
+    "src/array/forEach.ts": "f6eb13148d18dd6b2e5b0100a69dc8ccbbcd535af421dd3505af3091f817a6cf",
+    "test/array-foreach.spec.ts": "7dd545faa5761bae7530d7dde276f2687b6fd19ab5514c586ae315148e87f2d0"
+  },
+  "after": {
+    "src/array/forEach.ts": "f6eb13148d18dd6b2e5b0100a69dc8ccbbcd535af421dd3505af3091f817a6cf",
+    "test/array-foreach.spec.ts": "7dd545faa5761bae7530d7dde276f2687b6fd19ab5514c586ae315148e87f2d0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-active.log": "866476e58c91b3145b76ddb67b5c119c0596a6b42386af8791d05726be150825",
+    "independent-after.txt": "69cedda2f85d8cad47de0c42e781c453b55ebbed98474e258ae3ff344a8e3034",
+    "independent-before.txt": "69cedda2f85d8cad47de0c42e781c453b55ebbed98474e258ae3ff344a8e3034",
+    "independent-checks.json": "c040d51d8516caf3f5649a34566297c03ffd535526cc1b0d2d745465a62715f6",
+    "independent-edge-delete.log": "79a16c068058d4df6d86f3d3cdb3c7593926df76a8846b927f88737197ecd275",
+    "independent-edge-delete.ts": "ecf4e20aa0b2c07c1de42975811e46266957eda1ff453ef32c32b34fc25778ce",
+    "independent-edge.log": "a7ceb2323c13d06c21b702ea4dcf6c069fb399e46f60c80e71341a8e1074b69e",
+    "independent-edge.ts": "ad3d007ef2811a8ec0998046bffe8fb38dc0ba8f682900d0ac27c2e0eb0138dd",
+    "independent-files": "f921f38456b8a622b7a62d2bd07f5cb71fd8ce053b360f2656f026217e7ee8b6",
+    "independent-forks.log": "dafdbdbeb105759912c2e00cb8243c76a0bc000e83952ad79b8d42deac7992cb",
+    "independent-forks.ts": "6144c362bf031302603ce9aa4b04b9ae8378f053b2f788b2f196da6ac9406c14",
+    "independent-stack.log": "e6afd1aadbf8de3dcc074dd26726a36f02b539ff3f5e81c4c9879cffc2abe4f9",
+    "independent-stack.ts": "1fea7eb338ca650e496edd229706afba7253fcd2c8ba68d65ef48323cf36318d",
+    "independent-tests.log": "615be074c5ddd1f31e5a2cb882329dcea109c0a0a8c29e7ad3488511adbeee4e",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Clean git archive ae4f87b, typecheck and 119 tests across four suites passed. All 14 selected forEach variants passed.",
+    "Surveyed all 184 forEach files against base and candidate. Both 44 green including 7 active and 37 inherited inactive. Three metadata blocked. No change to passing cases. Pinned Node 24.21.0 passed all 364 modes. Evidence in independent-survey.",
+    "Pinned comparisons for captured length with mutation and appends at 1025 and 4096 passed, and 4097 preserved invalid callback TypeError before the size guard.",
+    "Synthetic one partial and one normal callback branch each visit passes 1024 but exhausted the host stack at 2598 calls for size 4096. An earlier separate memory-capped stress test of guest callbacks throwing on independent unknown booleans failed in the capped process, not attributed to a specific array length."
+  ],
+  "blockers": [
+    "visitInOrder and continueVisits recurse per continuing callback split. A linear partial fork history for newly admitted 4096 entries throws host RangeError. See independent-stack.ts and independent-stack.log."
+  ],
+  "limitations": [
+    "Array member delete remains unsupported on any length. No full suite."
+  ]
+}

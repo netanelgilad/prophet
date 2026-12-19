@@ -1,8 +1,8 @@
-# Next work after P161
+# Next work after P162
 
 ## Current checkpoint
 
-Reach the array length descriptor feature probe.
+Compare the selected lazy exports on native Node and both CLI paths.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -258,3 +258,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P160 Iterative enumeration of large dictionaries](../agent-tasks/P160-key-iteration/task.md) — Concrete iteration can stay linear while unresolved presence requires separate branch-local lists.
 
 - [P161 Noncoercing Number.isNaN](../agent-tasks/P161-number-isnan/task.md) — A predicate on the same symbolic number must remain consistent with later equality checks.
+
+- [P162 Large forEach inputs and bounded callback continuations](../agent-tasks/P162-foreach-visits/task.md) — Raising a per-array iteration limit requires separately bounding the number of symbolic continuations.

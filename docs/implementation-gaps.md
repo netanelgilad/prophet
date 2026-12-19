@@ -3365,3 +3365,9 @@ No stable gap closes.
 LIB-001, SYM-004 and TEST-001 retain nonmodeled primitive wrappers, unsupported harness paths and four unselected candidates. See the [survey](agent-tasks/P161-number-isnan/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P161-number-isnan/test262-inventory.json).
 No stable gap closes.
+
+## P162 reconciliation — Large forEach inputs and bounded callback continuations
+
+ARRAY-001, SYM-004 and TEST-001 retain the per-path captured limit of 4,096 and the shared limit of 64 callback continuations after a split. Work within a callback or nested operation is a separate concern. Of 184 surveyed files, 44 complete files pass. See the [survey](agent-tasks/P162-foreach-visits/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P162-foreach-visits/test262-inventory.json).
+No stable gap closes.

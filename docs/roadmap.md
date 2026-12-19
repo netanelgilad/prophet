@@ -1206,3 +1206,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P160](agent-tasks/P160-key-iteration/task.md) Bound callback work separately while processing large MIME dictionaries.
 
 [P161](agent-tasks/P161-number-isnan/task.md) Reach the array length descriptor feature probe.
+
+[P162](agent-tasks/P162-foreach-visits/task.md) Compare the selected lazy exports on native Node and both CLI paths.

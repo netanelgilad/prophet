@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P162 Large forEach inputs and bounded callback continuations
+
+[Task](P162-foreach-visits/task.md), [review](P162-foreach-visits/review.md)
+and [validation](P162-foreach-visits/evidence.json). Codex root expanded the captured visit limit and addressed independent stress failures. Codex uppercase_review surveyed the locked files and supplied the additional candidates.
+Codex uppercase_review independently reviewed the change.
+
 ## P161 Noncoercing Number.isNaN
 
 [Task](P161-number-isnan/task.md), [review](P161-number-isnan/review.md)
