@@ -57,7 +57,8 @@ function native(env:Record<string,string>={}) {
     ["--no-global-search-paths","-e",`
       const value=require("./entry.cjs");
       const cached=require.cache[require.resolve("body-parser")];
-      if(!cached)process.stdout.write(JSON.stringify({value,cached:false}));
+      if(cached && typeof value==="boolean")process.stdout.write(JSON.stringify({value,cached:true}));
+      else if(!cached)process.stdout.write(JSON.stringify({value,cached:false}));
       else {
         const errors=require.cache[require.resolve("http-errors")];
         const classes=errors && Object.keys(errors.exports).filter(k=>/^[45][0-9][0-9]$/.test(k));
@@ -295,3 +296,22 @@ test("safer-buffer copies the safe factories and shares the native prototype",()
   for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
   checkSources(result.input.sources,["node_modules/safer-buffer/package.json","node_modules/safer-buffer/safer.js"]);
 },30000);
+
+test("unchanged JSON middleware skips already processed and empty requests",()=>{
+  writeFileSync(join(directory,entry),`
+    const json=require('body-parser').json;
+    let rejected=false;
+    try{json({verify:42});}catch(e){rejected=e instanceof TypeError;}
+    const parse=json();
+    let calls=0;
+    const already=process.env.DONE==="yes";
+    const req={_body:already,headers:{}};
+    const result=parse(req,{},function(error){if(error===undefined)calls++;});
+    module.exports=rejected && calls===1 && result===undefined && req._body===already &&
+      (already ? req.body===undefined : typeof req.body==="object" && Object.keys(req.body).length===0);
+  `);
+  for(const DONE of ["yes","no"])expect(native({DONE})).toEqual({value:true,cached:true});
+  const result=analyze({DONE:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
+},90000);
