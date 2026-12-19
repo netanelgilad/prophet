@@ -27,7 +27,7 @@ function typeError(context: TExecutionContext): BranchResult {
   return [ThrownValue(createError("TypeError", ESString())), context];
 }
 
-// Neither collection prototype has [[MapData]] or [[SetData]]. A plain
+// These prototypes lack the instance slots their methods require. A plain
 // guest object cannot acquire those slots by copying or borrowing methods.
 // An arbitrary embedding value, however, proves nothing about its slots.
 function checkReceiver(receiver: Any, context: TExecutionContext): BranchResult {
@@ -48,9 +48,9 @@ function metadata(fn: WithProperties, name: string, length: number) {
   }));
 }
 
-export function createCollectionConstructor(name: "Map" | "Set") {
+export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "WeakSet" | "WeakRef") {
   const ctor = ESFunction(function*(_self, _args, context) {
-    // Both constructors require new. Valid construction needs actual slots.
+    // All require new. Valid construction needs actual slots.
     return typeError(context);
   });
   Object.assign(ctor, { unmodeledConstruct: name + " construction" });
@@ -59,17 +59,23 @@ export function createCollectionConstructor(name: "Map" | "Set") {
     return checkReceiver(self, context);
   }), key, length);
   intrinsics.add(prototype);
-  sizeGetters.set(prototype, method("get size", 0));
-  Object.assign(prototype.properties, { forEach: method("forEach", 1) });
+  if (name === "Map" || name === "Set") {
+    sizeGetters.set(prototype, method("get size", 0));
+    Object.assign(prototype.properties, { forEach: method("forEach", 1) });
+  } else if (name === "WeakRef") {
+    Object.assign(prototype.properties, { deref: method("deref", 0) });
+  } else {
+    Object.assign(prototype.properties, { has: method("has", 1) });
+  }
   markUnsupportedBoundaryObject(Object.assign(prototype, {
     unknownProperties: name + ".prototype API",
     unmodeledOwnPropertyInspection: name + ".prototype descriptors",
     propertyAccess: {
       read(key: string, context: TExecutionContext) {
-        return key === "size" ? typeError(context) : undefined;
+        return key === "size" && sizeGetters.has(prototype) ? typeError(context) : undefined;
       },
       write() { throw new UnsupportedAnalysisError(name + ".prototype mutation"); }
     }
   }));
-  return metadata(ctor, name, 0);
+  return metadata(ctor, name, name === "WeakRef" ? 1 : 0);
 }
