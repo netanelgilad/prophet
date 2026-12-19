@@ -1,3 +1,4 @@
+import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
 import { FunctionConstructor, ESBuiltinFunction } from "../Function/Function";
@@ -46,6 +47,7 @@ export const ESInitialGlobal = ESObject({
   eval: evalFn,
   String: StringConstructor,
   Number: NumberConstructor,
+  BigInt: createBigIntConstructor(),
   Boolean: ESBooleanConstructor,
   Object: ObjectConstructor,
   Array: getArrayConstructor(),
