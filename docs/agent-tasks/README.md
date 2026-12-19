@@ -9,6 +9,8 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
+
 ## P131 Express and lazy parser imports
 
 [Task](P131-express-frontier/task.md), [review](P131-express-frontier/review.md)

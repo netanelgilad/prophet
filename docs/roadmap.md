@@ -26,11 +26,13 @@ Automatic witness generation is another consumer of execution results.
 
 ## Current package milestone
 
-Start with the [two-event Express Router check](real-world-target.md#express-router-over-two-events).
-Next evaluate the full package entry and retain both completed and unfinished
-branches when an optional dependency loads. Compare the exact dependency
-sources, order of reads and effects, and the selected branch with pinned Node.
-Continue advancing generic runtime operations one reached blocker at a time.
+The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
+now isolates the exact request order that reads an environment value.
+The [full entry and delayed parser probes](real-world-target.md#express-imports)
+next require collection prototype inspection and util.inherits. Continue
+comparing completed and unfinished branches against pinned dependency bytes
+and observed Node import order. A full application still needs factory setup,
+middleware registration and modeled delivery through the resulting listener.
 
 ## Earlier checkpoint — 2026-10-21
 

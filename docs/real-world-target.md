@@ -487,3 +487,13 @@ separately from the native request emits. This establishes a condition on a
 specific read within the declared horizon. The fixture uses parsed events,
 does not establish wire delivery and does not cover the full Express entry.
 No policy decision follows from the read alone.
+
+## Express imports
+
+The [import spec](../test/express-import.spec.ts) pins Express 4.22.1 and its
+installed graph across 74 package copies, 689 files and 131 edges. At P131,
+loading the root reaches the Map check in object-inspect through qs. Loading
+body-parser alone succeeds. Reading any of its four lazy exports reaches
+util.inherits via http-errors. The skipped alternative retains the export
+and avoids the parser load. Both stops are incomplete evaluations.
+These probes measure import progress separately from the Router histories.
