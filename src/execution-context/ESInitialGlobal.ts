@@ -22,7 +22,7 @@ import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
 import { getArrayConstructor } from "../array/prototype";
 import { createAtomics } from "../array/atomics";
-import { createArrayBufferConstructor } from "../array/array-buffer";
+import { createGuardedConstructor } from "../Function/guarded-constructor";
 import { createTypedArrayConstructors } from "../array/uint8-array";
 import { getRegExpConstructor } from "../regexp/constructor";
 
@@ -65,7 +65,10 @@ export const ESInitialGlobal = ESObject({
   WeakSet: createCollectionConstructor("WeakSet"),
   WeakRef: createCollectionConstructor("WeakRef"),
   Symbol: symbols.ctor,
-  ArrayBuffer: createArrayBufferConstructor(),
+  ArrayBuffer: createGuardedConstructor("ArrayBuffer"),
+  DataView: createGuardedConstructor("DataView"),
+  SharedArrayBuffer: createGuardedConstructor("SharedArrayBuffer"),
+  FinalizationRegistry: createGuardedConstructor("FinalizationRegistry"),
   Atomics: createAtomics(),
   ...createTypedArrayConstructors(),
   RegExp: getRegExpConstructor(),
