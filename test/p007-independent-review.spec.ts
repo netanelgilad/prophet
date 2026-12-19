@@ -16,10 +16,11 @@ import { test262Root } from "./test262/runner";
 // Independent review of source82356b6. Native controls run only in a separate,
 // version-checked process. No worker result data is imported as expectations.
 function native(body: string, input: any = null): any {
+  // The complete RegExp selection exceeds Linux's per-argument size limit.
   const child = spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     ["-e", 'if (process.version !== "v24.21.0") throw Error(process.version);' +
-      'const input = JSON.parse(process.argv[1]);' + body, JSON.stringify(input)],
-    { cwd: join(__dirname, ".."),
+      'const input = JSON.parse(require("fs").readFileSync(0, "utf8"));' + body],
+    { cwd: join(__dirname, ".."), input: JSON.stringify(input),
       encoding: "utf8", timeout: 15000, maxBuffer: 16 * 1024 * 1024,
       env: { ...process.env, NODE_OPTIONS: "", NODE_PATH: "" } });
   expect(child.error).toBeUndefined();
