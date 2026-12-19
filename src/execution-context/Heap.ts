@@ -101,8 +101,8 @@ function writeEntry(
   return ExecutionContext({ ...context.value, heap });
 }
 
-// The caller has selected two ordinary interpreted functions and checked
-// the proposed link for cycles on this path. Keep both identities intact.
+// For interpreted functions or their original instance prototypes. The
+// caller checks admission and cycles on this path before setting the link.
 export function writeFunctionPrototype(
   target: WithProperties, parent: Any, context: TExecutionContext
 ): TExecutionContext {

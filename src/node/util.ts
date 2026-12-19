@@ -1,3 +1,4 @@
+import { createInherits } from "./util-inherits";
 import { createOpaqueBuiltinModule, createOpaqueHostFunction } from "./opaque";
 import { ESString } from "../string/String";
 import { ESNumber } from "../types";
@@ -11,6 +12,7 @@ export function createUtilModule() {
   Object.assign(inspect.properties, { name: ESString("inspect"), length: ESNumber(2) });
   inspect.unmodeledPropertyWrites = ["call", "length", "name"];
   util.properties.inspect = inspect;
-  util.unmodeledPropertyWrites = ["inspect"];
+  util.properties.inherits = createInherits();
+  util.unmodeledPropertyWrites = ["inspect", "inherits"];
   return util;
 }

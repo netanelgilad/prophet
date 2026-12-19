@@ -83,7 +83,7 @@ export function mergeContexts(
     const yesEntry = consequent.value.heap && consequent.value.heap.get(value);
     const noEntry = alternate.value.heap && alternate.value.heap.get(value);
     if ((yesEntry && yesEntry.functionPrototype) || (noEntry && noEntry.functionPrototype)) {
-      // A branch without an override still inherits Function.prototype.
+      // An untouched branch retains its original internal prototype.
       entry.functionPrototype = select(prototypeOf(object, consequent), prototypeOf(object, alternate));
     }
     const presence: { [name: string]: TESBoolean } = Object.create(null);

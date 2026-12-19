@@ -5,7 +5,7 @@ import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { ESString, TESString } from "../string/String";
 import { Any, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue } from "../types";
 
-function invalidType(message: TESString, context: TExecutionContext): BranchResult {
+export function invalidType(message: TESString, context: TExecutionContext): BranchResult {
   const error = createError("TypeError", message);
   error.properties.code = ESString("ERR_INVALID_ARG_TYPE");
   Object.assign(error, {
