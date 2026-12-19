@@ -777,3 +777,111 @@ test("Express Router reaches depd stack capture through its original dependencie
   expect(reached.diagnostic).toBeUndefined();
   expect(reached.completion).toMatchObject({value:true});
 });
+
+test("Express Route.dispatch falls back from HEAD to GET and skips GET handlers for POST",()=>{
+  installExpressRoute();
+  const source=`
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    let trace="";
+    route.get(function first(req,res,next){
+      trace+=process.env.FIRST;
+      next();
+      trace+=":return";
+    },function second(req,res,next){
+      trace+=process.env.SECOND;
+      next();
+    });
+    const req={method:process.env.METHOD};
+    route.dispatch(req,{},function done(error){
+      trace+=error?":error":":done";
+    });
+    module.exports=req.route===route && trace;
+  `;
+  const env={FIRST:"first",SECOND:":second"};
+  const result=analyze(source,{envComplete:true,env:{...env,
+    METHOD:{select:{condition:{ref:"head"},then:"HEAD",else:"POST"}}
+  },stdout:"pipe",stderr:"pipe"},{head:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("head");
+  const paths=effectPaths(result.current.value.effects);
+  expect(paths).toHaveLength(2);
+  for(const head of [false,true]) {
+    const observed=native(source,{...env,METHOD:head?"HEAD":"POST"});
+    expect(observed).toBe(head?"first:second:done:return":":done");
+    const matching=paths.filter(path=>resolveBoolean(flag,path.knowledge)===head);
+    expect(matching).toHaveLength(1);
+    const path=matching[0];
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),path.knowledge),path.knowledge)).toBe(true);
+    const reads=path.events.filter(e=>e.kind==="call" && e.call.operation==="process.env.get" &&
+      e.call.origin.sourceFile===join(directory,"entry.cjs"));
+    expect(reads.map(e=>(e.call.args[0] as TESString).value)).toEqual(head?["METHOD","FIRST","SECOND"]:["METHOD"]);
+  }
+});
+
+test("Express Route.dispatch forwards thrown errors and resumes ordinary handlers after recovery",()=>{
+  installExpressRoute();
+  const source=`
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    let trace="";
+    route.get(function first(req,res,next){
+      trace+="first";
+      if(process.env.FAIL==="yes") throw new Error("selected");
+      next();
+    },function ordinary(req,res,next){
+      trace+=":ordinary";
+      next();
+    },function recover(error,req,res,next){
+      trace+=":recover:"+error.message;
+      next();
+    },function last(req,res,next){
+      trace+=":last";
+      next();
+    });
+    route.dispatch({method:"GET"},{},function done(error){
+      trace+=error?":unexpected":":done";
+    });
+    module.exports=trace;
+  `;
+  const result=analyze(source,{envComplete:true,env:{
+    FAIL:{select:{condition:{ref:"fail"},then:"yes",else:"no"}}
+  },stdout:"pipe",stderr:"pipe"},{fail:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("fail");
+  for(const fail of [false,true]) {
+    const observed=native(source,{FAIL:fail?"yes":"no"});
+    expect(observed).toBe(fail?"first:recover:selected:last:done":"first:ordinary:last:done");
+    const facts=assume([],flag,fail);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
+  }
+});
+
+test("explicit HEAD dispatch overrides GET fallback and forwards an unhandled next error",()=>{
+  installExpressRoute();
+  const source=`
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    let trace="";
+    route.get(function list(req,res,next){trace+="get";next();});
+    route.head(function headers(req,res,next){
+      trace+="head";
+      next(new Error("headers"));
+    },function skipped(req,res,next){trace+=":unexpected";next();});
+    route.dispatch({method:process.env.METHOD},{},function done(error){
+      trace+=error?":done:"+error.message:":done";
+    });
+    module.exports=trace;
+  `;
+  const result=analyze(source,{envComplete:true,env:{
+    METHOD:{select:{condition:{ref:"head"},then:"HEAD",else:"GET"}}
+  },stdout:"pipe",stderr:"pipe"},{head:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("head");
+  for(const head of [false,true]) {
+    const observed=native(source,{METHOD:head?"HEAD":"GET"});
+    expect(observed).toBe(head?"head:done:headers":"get:done");
+    const facts=assume([],flag,head);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(observed),facts),facts)).toBe(true);
+  }
+});
