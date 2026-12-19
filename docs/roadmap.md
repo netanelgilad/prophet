@@ -29,9 +29,10 @@ Automatic witness generation is another consumer of execution results.
 The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
 now isolates the exact request order that reads an environment value.
 The [full entry and delayed parser probes](real-world-target.md#express-imports)
-now include successful unchanged destroy and safer-buffer imports. Verify
-the remaining symbol queries in object-inspect and the version-dependent
-path in iconv-lite. Continue through application setup and request delivery
+reach a prototype setter in object-inspect and path.extname in mime-types.
+Unchanged destroy, safer-buffer and iconv-lite imports complete. Model
+literal prototype links and POSIX extension lookup next. Repeat the import
+and skip checks before advancing to application setup and request delivery
 with each unmodified dependency. Measure import, invocation and completed
 effects separately and retain each unresolved alternative.
 

@@ -517,3 +517,13 @@ Symbol.iterator in object-inspect, but the earlier getOwnPropertySymbols
 lookup still requires separate validation. A skipped dependency remains a
 completed alternative. Loading the wrapper does not exercise allocation or
 prove that any caller uses its factories safely.
+
+At P157, the Express path reaches the prototype setter in object-inspect
+after reading the Node custom inspection symbol. Each parser now loads
+iconv-lite including its stream setup, then reaches path.extname after
+reading mime-db through type-is. The [review](agent-tasks/P157-guarded-imports/independent-review.json)
+checks guarded imports of object-inspect and type-is in isolation as well.
+The CLI retains a successful skipped branch beside each incomplete import.
+Earlier initializer effects remain on the branch that evaluated them.
+These checks cover package setup. Codec execution and request parsing
+remain separate work.
