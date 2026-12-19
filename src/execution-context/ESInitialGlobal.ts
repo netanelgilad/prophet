@@ -16,6 +16,7 @@ import { parseIntGlobal } from "../number/parse-int";
 import { createGlobalIsNaN } from "../number/global-isnan";
 import { decodeURIComponentGlobal, decodeURIGlobal } from "../string/decode-uri";
 import { getErrorConstructor } from "../error/Error";
+import { createAggregateErrorConstructor } from "../error/AggregateError";
 import { getObjectPrototype } from "../Object/prototype";
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
@@ -65,6 +66,7 @@ export const ESInitialGlobal = ESObject({
   Uint8Array: createUint8ArrayConstructor(),
   RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
+  AggregateError: createAggregateErrorConstructor(),
   EvalError: getErrorConstructor("EvalError"),
   RangeError: getErrorConstructor("RangeError"),
   ReferenceError: getErrorConstructor("ReferenceError"),

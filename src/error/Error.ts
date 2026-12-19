@@ -113,7 +113,7 @@ export function getErrorConstructor(name: ErrorName) {
   Object.assign(constructor.properties, { name: ESString(name), length: ESNumber(1) });
   // Descriptor mutation needs a separate model; do not treat the non-writable
   // intrinsic prototype property as an ordinary mutable data property.
-  Object.assign(constructor, { unmodeledPropertyWrites: ["prototype", "name", "length"] });
+  Object.assign(constructor, { modeledPrototype: true, unmodeledPropertyWrites: ["prototype", "name", "length"] });
   Object.assign(constructor.properties.prototype.properties, { constructor });
   return constructor;
 }
