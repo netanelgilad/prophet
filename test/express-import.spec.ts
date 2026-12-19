@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and reaches the gopd array length probe",()=>{
+test("Express loads the Router and follows get-intrinsic to Reflect.apply",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Object.getOwnPropertyDescriptor requires a modeled own descriptor");
+  expect(result.diagnostic).toBe("Unmodeled host property 'apply': Reflect API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the descriptor boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/gopd/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:9}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the Reflect.apply boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/call-bind-apply-helpers/reflectApply.js"),
+      node:{type:"MemberExpression",loc:{start:{line:5}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -249,7 +249,17 @@ test("Express loads the Router and reaches the gopd array length probe",()=>{
     "math-intrinsics/abs.js","math-intrinsics/floor.js","math-intrinsics/max.js",
     "math-intrinsics/min.js","math-intrinsics/pow.js","math-intrinsics/round.js",
     "math-intrinsics/sign.js","math-intrinsics/isNaN.js","gopd/package.json",
-    "gopd/index.js","gopd/gOPD.js"].map(file=>"node_modules/"+file);
+    "gopd/index.js","gopd/gOPD.js",
+    "es-define-property/package.json","es-define-property/index.js",
+    "has-symbols/package.json","has-symbols/index.js",
+    "has-symbols/shams.js","get-proto/package.json",
+    "get-proto/index.js","get-proto/Reflect.getPrototypeOf.js",
+    "get-proto/Object.getPrototypeOf.js","dunder-proto/package.json",
+    "dunder-proto/get.js","call-bind-apply-helpers/package.json",
+    "call-bind-apply-helpers/index.js","function-bind/package.json",
+    "function-bind/index.js","function-bind/implementation.js",
+    "call-bind-apply-helpers/functionCall.js","call-bind-apply-helpers/actualApply.js",
+    "call-bind-apply-helpers/functionApply.js","call-bind-apply-helpers/reflectApply.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -258,14 +268,14 @@ test("Express loads the Router and reaches the gopd array length probe",()=>{
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported array length descriptor",()=>{
+test("a skipped Express import completes alongside an unsupported Reflect.apply read",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Object.getOwnPropertyDescriptor requires a modeled own descriptor";
+  const diagnostic="Unmodeled host property 'apply': Reflect API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
