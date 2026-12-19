@@ -1,0 +1,68 @@
+import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { ESBoolean } from "../src/boolean/ESBoolean";
+import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { ESObject } from "../src/Object";
+import { matchSymbol } from "../src/Object/wellKnownSymbols";
+import { createRegExpLiteral } from "../src/regexp/RegExp";
+import { ESString } from "../src/string/String";
+import { resolveBoolean } from "../src/symbolic";
+import { TESBoolean, Undefined } from "../src/types";
+import { assertPinnedNode, compareModule } from "./commonjs/oracle";
+
+beforeAll(assertPinnedNode);
+for (const source of [
+  'const m=String.prototype.match;const r=m.call("function $read() {}",/^function\\s*([\\w$]+)/);module.exports=m.length===1&&m.name==="match"&&r[1]==="$read"&&r.index===0;',
+  'const r="ba".match(/(a)(b)?/);module.exports=r[0]==="a"&&r.length===3&&r[2]===undefined&&r.index===1&&r.input==="ba"&&"groups" in r;',
+  'const re=/a/;let hits=0;const i={valueOf(){hits++;return 7;}};re.lastIndex=i;module.exports="a".match(re)[0]==="a"&&hits===1&&re.lastIndex===i;',
+  'const re=/a/y;re.lastIndex=1;module.exports="ba".match(re).index===1&&re.lastIndex===2&&"ba".match(re)===null&&re.lastIndex===0;',
+  'const re=/(a)/ig;re.lastIndex={valueOf(){throw 1;}};const r="Abba".match(re);module.exports=r.join()==="A,a"&&!("index" in r)&&re.lastIndex===0;',
+  'const re=/a/gy;module.exports="aaba".match(re).length===2&&re.lastIndex===0&&"ba".match(re)===null;',
+  'module.exports="😀".match(/(?:)/g).length===3&&"".match(/(?:)/g).length===1;',
+  'module.exports="abc".match()[0]===""&&"xxnull".match(null).index===2&&String.prototype.match.call(123,"2")[0]==="2";',
+  'let order="";const x={toString(){order+="s";return "abc";}},y={toString(){order+="p";return "b";}};module.exports=String.prototype.match.call(x,y).index===1&&order==="sp";',
+  'let n=0;try{"abc".match("[");}catch(e){if(e instanceof SyntaxError)n++;}try{String.prototype.match.call(null,/a/);}catch(e){if(e instanceof TypeError)n++;}module.exports=n===2;'
+]) test("pinned match: " + source.slice(0,55), () => {
+  expect(compareModule(source).loaded).toMatchObject({ value:true });
+});
+
+const run = (source:string) => evaluateCode(source, setVariablesInScope(nodeInitialExecutionContext, {
+  flag: ESBoolean(), open: ESString(), opaque: {}
+}));
+
+test("symbolic text and lastIndex retain the same choice and unresolved result",()=>{
+  const [done, after]=run('const r=/a/y;r.lastIndex=flag?1:0;const hit=(flag?"ba":"b").match(r)!==null;const proof=flag?hit&&r.lastIndex===2:!hit&&r.lastIndex===0;');
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+  expect(resolveBoolean(after.value.scope.hit as TESBoolean)).toBeUndefined();
+});
+
+for(const operation of ['open.match(r)', '"a".match(open)', '"a".match(opaque)', '"a".match(/a/u)', '"aa".match(/(a)\\1/)', '"a".match(/a{150}/)']) {
+  test("match guard retains sibling for "+operation,()=>{
+    const [done]=run('const r=/a/g;r.lastIndex=9;if(flag){'+operation+';}const proof=r.lastIndex===9;');
+    if(!isForkedCompletion(done))throw Error("Expected guarded match");
+    expect(done.consequent[0]).toMatchObject({kind:operation.includes("150")?"budget":"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}
+
+test("an explicit non-callable match hook rejects before receiver conversion",()=>{
+  const search=ESObject();
+  search.wellKnownSymbols=new Map([[matchSymbol,ESBoolean(false)]]);
+  const [done, after]=evaluateCode('let hit=0;try{String.prototype.match.call({toString(){hit=9;}},search);}catch(e){if(e instanceof TypeError)hit++;}',setVariablesInScope(nodeInitialExecutionContext,{search}));
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.hit).toMatchObject({value:1});
+});
+
+test("overridden exec never falls back to the intrinsic",()=>{
+  const search=createRegExpLiteral("a","");
+  search.properties.exec=ESBoolean(false);
+  const [done]=evaluateCode('"a".match(search);',setVariablesInScope(nodeInitialExecutionContext,{search}));
+  expect(done).toMatchObject({kind:"unsupported"});
+});
+
+test("recursive conversion stops with a budget and releases later calls",()=>{
+  const [done]=run('const x={toString(){return String.prototype.match.call(x,"a");}};if(flag)String.prototype.match.call(x,"a");const proof="a".match("a")[0]==="a";');
+  if(!isForkedCompletion(done))throw Error("Expected guarded recursion");
+  expect(done.consequent[0]).toMatchObject({kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});

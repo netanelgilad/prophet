@@ -107,11 +107,11 @@ for(const explicit of [false,true])for(const prototypeThrows of [false,true])tes
  const context=normal(`let caught='';try{new target(like${explicit?",'i'":''});}catch(e){caught=e;}`,{target,like,box});
  expect(getProperties(box,context).trace).toMatchObject({value:expected.trace});expect(context.value.scope.caught).toMatchObject({value:expected.caught});
 });
-test('review actual intrinsic match capability is callable and its unsupported execution is not a fake Boolean',()=>{
+test('review actual intrinsic match capability returns a capture array',()=>{
  expect(native(`process.stdout.write(JSON.stringify(typeof RegExp.prototype[Symbol.match]));`)).toBe('function');
  const context=normal(`const value=new RegExp('a');`),value=context.value.scope.value;
  const [hook,after]=readWellKnownSymbol(value,matchSymbol,context);expect((hook as FunctionBinding).function).toBeDefined();
- const [completion]=evaluateCode(`hook.call(value,'a');`,setVariablesInScope(after,{hook}));expect(completion).toMatchObject({type:'ExecutionBoundary',kind:'unsupported'});
+ const [completion, next]=evaluateCode(`const result=hook.call(value,'a'); const proof=result[0]==='a'&&result.index===0;`,setVariablesInScope(after,{hook}));expect(completion).toBe(Undefined);expect(next.value.scope.proof).toMatchObject({value:true});
 });
 for(const method of ['startsWith','includes'])test('review '+method+' observes own match override and current partial prototype before brand fallback',()=>{
  const input=createRegExpLiteral('a','');input.wellKnownSymbols=new Map<object,Any>([[matchSymbol,ESBoolean(false)],[toPrimitiveSymbol,Undefined]]);
