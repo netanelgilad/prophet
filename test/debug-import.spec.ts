@@ -8,10 +8,9 @@ import { tmpdir } from "os";
 import { assertPinnedNode } from "./commonjs/oracle";
 import { runFile } from "../src/cli/runtime";
 import { getProperties } from "../src/execution-context/Heap";
-import { WithProperties } from "../src/types";
 import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
 import { ESString, TESString } from "../src/string/String";
-import { TESBoolean } from "../src/types";
+import { TESBoolean, WithProperties } from "../src/types";
 import { assume, resolveBoolean, strictEquality } from "../src/symbolic";
 
 let directory: string;
@@ -591,19 +590,27 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
   const source=`
     const Layer=require("express/lib/router/layer");
     let visits=0;
-    const item=new Layer("/health",{},function check(req,res,next){
+    const item=new Layer("/health/:id",{},function check(req,res,next){
       visits++;
-      res.end(process.env.PUBLIC_LABEL+visits);
+      res.end(process.env.PUBLIC_LABEL+visits+":"+item.params.id);
     });
     const server=require("http").createServer(function serve(req,res){
-      if(item.match(req.url))item.handle_request(req,res,function next(){res.end("error");});
+      let matched;
+      try { matched=item.match(req.url); }
+      catch(error) {
+        if(error instanceof URIError && error.status===400) return res.end("invalid");
+        throw error;
+      }
+      if(matched)item.handle_request(req,res,function next(){res.end("error");});
       else res.end("miss");
     });
   `;
   const env={PUBLIC_LABEL:"hit"};
+  const hit="/HEALTH/a%2Fb", miss="/other", invalid="/health/%C0%AF";
+  const choices=[hit,miss,invalid];
   const fixture=join(directory,"env.json");
   writeFileSync(fixture,JSON.stringify({version:1,process:{envComplete:true,env,stdout:"pipe",stderr:"pipe"},
-    http:{requests:{method:"GET",url:{select:{condition:{symbolic:"boolean"},then:"/HEALTH",else:"/other"}}}}}));
+    http:{requests:{method:"GET",url:{select:{condition:{symbolic:"boolean"},then:hit,else:{select:{condition:{symbolic:"boolean"},then:miss,else:invalid}}}}}}}));
   writeFileSync(join(directory,"entry.cjs"),source+'server.listen(8080);');
   const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:2,environment:fixture},directory);
   expect(result.diagnostic).toBeUndefined();
@@ -618,15 +625,20 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
   expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
   function observedHistories(current:typeof result.current) {
     const histories=new Set<string>();
+    const startups=new Set<string>();
     for(const path of effectPaths(current.value.effects)) {
       const calls=path.events.filter(e=>e.kind==="call").map(e=>e.call);
       const sequence:string[]=[], bodies:string[]=[], urls:string[]=[];
+      const listening=calls.some(c=>c.operation==="http.server.listening");
+      const failed=calls.some(c=>c.operation==="http.server.error");
+      expect(listening).toBe(!failed);
       let visits=0;
       for(const call of calls) {
         if(call.operation==="http.server.request") {
+          expect(listening).toBe(true);
           sequence.push("request");
           const input=getProperties(call.args[1] as WithProperties,current).url;
-          const url=["/HEALTH","/other"].filter(name=>
+          const url=choices.filter(name=>
             resolveBoolean(strictEquality(input,ESString(name),path.knowledge),path.knowledge)===true);
           expect(url).toHaveLength(1);
           urls.push(url[0]);
@@ -637,19 +649,22 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
         }
         if(call.operation==="http.response.end") {
           sequence.push("end");
-          const expectedBody=urls[bodies.length]==="/HEALTH"?"hit"+(++visits):"miss";
+          const url=urls[bodies.length];
+          const expectedBody=url===hit?"hit"+(++visits)+":a/b":url===miss?"miss":"invalid";
           expect(resolveBoolean(strictEquality(call.args[0],ESString(expectedBody),path.knowledge),path.knowledge)).toBe(true);
           bodies.push(expectedBody);
         }
       }
       expect(sequence).toEqual(bodies.reduce<string[]>((events,body)=>events.concat(
-        body==="miss"?["request","end"]:["request","read","end"]),[]));
+        body.startsWith("hit")?["request","read","end"]:["request","end"]),[]));
+      if(!urls.length) startups.add(failed?"bind error":"waiting");
       histories.add(bodies.join(","));
     }
+    expect(startups).toEqual(new Set(["waiting","bind error"]));
     return histories;
   }
   const expected=new Set<string>([""]);
-  for(const first of ["/HEALTH","/other"]) for(const second of ["/HEALTH","/other"]) {
+  for(const first of choices) for(const second of choices) {
     // No bind or transport. Emit parsed requests on the native server and
     // compare the guest's end calls, never delivery to a client.
     const observed=native(source+`
@@ -662,7 +677,7 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
     expected.add(observed[0]);
     expected.add(observed.join(","));
   }
-  expect(expected.size).toBe(7);
+  expect(expected.size).toBe(13);
   expect(observedHistories(result.current)).toEqual(expected);
   expect(observedHistories(decodeGraph(graph).current)).toEqual(expected);
 },40000);
