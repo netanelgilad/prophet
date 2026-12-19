@@ -1,8 +1,8 @@
-# Next work after P145
+# Next work after P146
 
 ## Current checkpoint
 
-Verify shared Buffer prototype identity against filesystem results.
+Compare Uint8Array.from with the distinct Buffer factory.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

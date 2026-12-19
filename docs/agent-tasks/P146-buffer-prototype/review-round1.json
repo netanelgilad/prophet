@@ -1,0 +1,41 @@
+{
+  "task": "P146",
+  "status": "changes-requested",
+  "reviewer": "Codex lookahead_review",
+  "verified": "cc49d31c7baac655ed3d8f74441bb21abb906ccd",
+  "base": "9f36b182b196b2da1e1109277fe35153d750d865",
+  "before": {
+    "src/Object/wellKnownSymbols.ts": "3116dd2e796df9c693214ed327d92ab521d0a67402c704d8243772ca02579ff5",
+    "src/node/buffer-module.ts": "dc7f21b52bd84998dd965e02fd19c43dfb99015cf2a2066dd6b0a19e01eeb24a",
+    "src/node/buffer.ts": "0f2c40abcb59320134b9931a5c964085863485f9dd9a2ade8e4174860cc15280",
+    "test/cli-imports.spec.ts": "91bc444566b7342e86c4d2bc68d1f3e8d332b45bd4f40fe86932161391b2ef9a",
+    "test/instanceof.spec.ts": "0ec72333124a6ddb99bd233528291e3fe963321675f6846025ada10b45ec650e",
+    "test/node-buffer.spec.ts": "fd1b4cc12b5a67d0eea18f2def50671b2978829ad3b21639ccea53768766387d"
+  },
+  "after": {
+    "src/Object/wellKnownSymbols.ts": "3116dd2e796df9c693214ed327d92ab521d0a67402c704d8243772ca02579ff5",
+    "src/node/buffer-module.ts": "dc7f21b52bd84998dd965e02fd19c43dfb99015cf2a2066dd6b0a19e01eeb24a",
+    "src/node/buffer.ts": "0f2c40abcb59320134b9931a5c964085863485f9dd9a2ade8e4174860cc15280",
+    "test/cli-imports.spec.ts": "91bc444566b7342e86c4d2bc68d1f3e8d332b45bd4f40fe86932161391b2ef9a",
+    "test/instanceof.spec.ts": "0ec72333124a6ddb99bd233528291e3fe963321675f6846025ada10b45ec650e",
+    "test/node-buffer.spec.ts": "fd1b4cc12b5a67d0eea18f2def50671b2978829ad3b21639ccea53768766387d"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [
+    "Buffer.prototype.toString.call=1 bypasses write guard and subsequent m.call(bytes) leaks host assertion on conditional mutation.",
+    "F.prototype=Buffer.prototype.toString;const x=new F();x.length=1; x.length===1 proved true by Prophet. Pinned Node returns length 3 and false. Conditional probe also loses boundary."
+  ],
+  "checks": [
+    "NoEmit and 354 tests across 9 suites passed. Includes P144 Object.prototype typed rejection, borrowed Buffer method and filesystem instance prototype checks.",
+    "19 of 22 scratch probes passed. Conditional borrowed methods, method alias identity, Buffer.prototype non-instance, ordinary non-instances, explicit symbol precedence over inherited, mutation and descriptor probes."
+  ],
+  "limitations": [
+    "No allocation, pooling, alternate decoding or ranges. No full suite."
+  ],
+  "artifacts": [
+    "review-types-cc49d31.log",
+    "review-focused.log",
+    "review-extra2.log"
+  ]
+}

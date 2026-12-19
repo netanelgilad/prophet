@@ -454,3 +454,7 @@ The CLI models the default Node 24.21.0 buffer export identities and enumerable 
 ## BigInt intrinsic checks
 
 The BigInt callable and prototype are available for inspection. Modeled invalid operations throw guest errors where established. Calls requiring an actual BigInt result and arithmetic remain unsupported.
+
+## Shared Buffer prototype and inherited instance checks
+
+Modeled file reads share the exposed Buffer.prototype and its UTF-8 toString method. The ordinary inherited hasInstance hook checks the actual prototype chain. Partial decoder operations keep an explicit stop. No byte allocation behavior follows from the constructor reference.

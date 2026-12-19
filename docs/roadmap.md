@@ -1174,3 +1174,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P144](agent-tasks/P144-buffer-exports/task.md) Recognize the BigInt feature checks during query initialization.
 
 [P145](agent-tasks/P145-bigint-probes/task.md) Verify shared Buffer prototype identity against filesystem results.
+
+[P146](agent-tasks/P146-buffer-prototype/task.md) Compare Uint8Array.from with the distinct Buffer factory.

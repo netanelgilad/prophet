@@ -3269,3 +3269,9 @@ No stable gap closes.
 LIB-001 and SYM-004 retain successful conversion, arithmetic, BigInt values and unclassified receiver operations. Sixty-one files remain inactive. See the [survey](agent-tasks/P145-bigint-probes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P145-bigint-probes/test262-inventory.json).
 No stable gap closes.
+
+## P146 reconciliation — Shared Buffer prototype and inherited instance checks
+
+OBJ-001 and LIB-001 retain unsupported encodings, ranges, mutation, allocation and unknown receiver brands. Only known inherited symbol methods are admitted. The complete public Symbol API remains open.
+TEST-001 retains [46 historical skips](agent-tasks/P146-buffer-prototype/test262-inventory.json).
+No stable gap closes.

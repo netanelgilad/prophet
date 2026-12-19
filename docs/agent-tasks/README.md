@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P146 Shared Buffer prototype and inherited instance checks
+
+[Task](P146-buffer-prototype/task.md), [review](P146-buffer-prototype/review.md)
+and [validation](P146-buffer-prototype/evidence.json). Codex root enabled the shared prototype and corrected inherited writes, unclassified instance checks and a stale Object assignment expectation.
+Codex lookahead_review independently reviewed the change.
+
 ## P145 BigInt intrinsic checks
 
 [Task](P145-bigint-probes/task.md), [review](P145-bigint-probes/review.md)
