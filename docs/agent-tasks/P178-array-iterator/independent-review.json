@@ -1,0 +1,58 @@
+{
+  "task": "P178",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "b371ce7d411d88ea36ccacd68631e2f572632f40",
+  "head": "2c5ac842222b1d8d71c208cc391a07b360acc8d6",
+  "verified": "2c5ac842222b1d8d71c208cc391a07b360acc8d6",
+  "before": {
+    "src/ASTResolvers.ts": "03e3e6ae3ca5a3e41be24e069d5c36aa6baba06c497790c1e81a3c9ab7919779",
+    "src/Object/symbol-probes.ts": "4bd37b9a3a4849e80527c7b8415394880bff88e2fecf29aac97fc4de41f6a42b",
+    "src/Object/symbol-value.ts": "f7e463d7801c087ab714fcc59456e476dc9472e62270d5f4ff3bfef478a9460e",
+    "src/array/iterator.ts": "239ac266498243ad1f3a0479da11f22d28fd7011b7c08c42351362dd56f2d7a8",
+    "src/array/prototype.ts": "b0a592698afb9d9e836d09bfff537f39775e91dd1c0ae8ae5e14a36aaddf55ce",
+    "src/array/spread.ts": "6dff44dde7e403adf4fe3800866097db2c15a1d4f6cd2f8a6feb9995b2d4b86f",
+    "test/array-iterator.spec.ts": "7d5b6149f9d3eb9b253a1936579ea31e0b5f01b59ee5837019e0444cb642c516",
+    "test/test262.spec.ts": "3083d4ca054cc6e09f001ad6e4561438fd4cdc3ab72d8ac6a148bf5800e7d65e"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "03e3e6ae3ca5a3e41be24e069d5c36aa6baba06c497790c1e81a3c9ab7919779",
+    "src/Object/symbol-probes.ts": "4bd37b9a3a4849e80527c7b8415394880bff88e2fecf29aac97fc4de41f6a42b",
+    "src/Object/symbol-value.ts": "f7e463d7801c087ab714fcc59456e476dc9472e62270d5f4ff3bfef478a9460e",
+    "src/array/iterator.ts": "239ac266498243ad1f3a0479da11f22d28fd7011b7c08c42351362dd56f2d7a8",
+    "src/array/prototype.ts": "b0a592698afb9d9e836d09bfff537f39775e91dd1c0ae8ae5e14a36aaddf55ce",
+    "src/array/spread.ts": "6dff44dde7e403adf4fe3800866097db2c15a1d4f6cd2f8a6feb9995b2d4b86f",
+    "test/array-iterator.spec.ts": "7d5b6149f9d3eb9b253a1936579ea31e0b5f01b59ee5837019e0444cb642c516",
+    "test/test262.spec.ts": "3083d4ca054cc6e09f001ad6e4561438fd4cdc3ab72d8ac6a148bf5800e7d65e"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "11 focused suites 410/410 passed, including all 28 extra and mixed controls from round one. Opaque, host and unknown receiver metadata, heap prototype displacement, direct prototype unresolved symbol state, conditional keys, mutation, sibling success and real Node alias comparisons covered.",
+    "Fresh locked survey 36 files, 46 modes, no inactive greens or active regressions. Selected returns-iterator.js passed both modes. Same locked manifest as independently replayed pinned native 64/64.",
+    "Unchanged get-intrinsic package probe repeated, byte identical result and provenance to review-package.json. Native true and Prophet explicitly stops at Atomics index.js:71."
+  ],
+  "findings": [],
+  "survey": {
+    "head": "2c5ac842222b1d8d71c208cc391a07b360acc8d6",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 36,
+    "modes": 46,
+    "green": 1,
+    "metadataBlocked": 9,
+    "active": 1,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 36,
+    "modes": 64,
+    "failed": []
+  },
+  "limitations": [
+    "Iterator identity and prototype chain only. Iterator stepping, arbitrary symbol keys, exotic receivers and selected otherwise legal method writes conservatively stop.",
+    "No complete get-intrinsic import or broad Test262 claim."
+  ]
+}

@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P178 Conditional array iterator identity
+
+[Task](P178-array-iterator/task.md), [review](P178-array-iterator/review.md)
+and [validation](P178-array-iterator/evidence.json). Codex root implemented computed iterator reads and calls. Review exposed opaque receivers and path-specific prototype changes that required additional guards.
+Codex exec_review independently reviewed the change.
+
 ## P177 ArrayBuffer constructor identity
 
 [Task](P177-array-buffer/task.md), [review](P177-array-buffer/review.md)

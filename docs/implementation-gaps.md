@@ -3461,3 +3461,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain allocation, backing storage and detached-buffer differences. See the [survey](agent-tasks/P177-array-buffer/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P177-array-buffer/test262-inventory.json).
 No stable gap closes.
+
+## P178 reconciliation — Conditional array iterator identity
+
+ARRAY-001, OBJ-001 and TEST-001 retain next, iterator state, generic receivers, symbol writes, custom chains and array method metadata. See the [survey](agent-tasks/P178-array-iterator/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P178-array-iterator/test262-inventory.json).
+No stable gap closes.

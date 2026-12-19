@@ -290,3 +290,7 @@ The unchanged get-intrinsic module can read the AggregateError constructor. The 
 ## ArrayBuffer constructor identity
 
 The guarded ArrayBuffer function exposes constructor and prototype identity. Allocation and storage effects remain unresolved.
+
+## Conditional array iterator identity
+
+The array values method and the built-in iterator key share a reference. The model knows fresh iterator identities and their prototype links. It cannot consume elements through next yet.

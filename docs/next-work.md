@@ -1,8 +1,8 @@
-# Next work after P177
+# Next work after P178
 
 ## Current checkpoint
 
-Follow the computed iterator access in get-intrinsic.
+Verify the next global namespace read.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

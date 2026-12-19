@@ -1238,3 +1238,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P176](agent-tasks/P176-aggregate-error/task.md) Follow ArrayBuffer identity during intrinsic discovery.
 
 [P177](agent-tasks/P177-array-buffer/task.md) Follow the computed iterator access in get-intrinsic.
+
+[P178](agent-tasks/P178-array-iterator/task.md) Verify the next global namespace read.

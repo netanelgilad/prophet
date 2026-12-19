@@ -290,3 +290,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P176 AggregateError identity and native error constructor links](../agent-tasks/P176-aggregate-error/task.md) — A presence check needs the correct constructor and parent identities even before a call is attempted.
 
 - [P177 ArrayBuffer constructor identity](../agent-tasks/P177-array-buffer/task.md) — Calling ArrayBuffer without new fails before the length argument can be coerced.
+
+- [P178 Conditional array iterator identity](../agent-tasks/P178-array-iterator/task.md) — A symbol description is insufficient evidence of key identity. Prototype checks must use the current branch.
