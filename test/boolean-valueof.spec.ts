@@ -50,3 +50,14 @@ test("an unknown receiver cannot erase the valid alternative",()=>{
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[1].value.scope.result).toMatchObject({value:true});
 });
+
+test("boxed receiver writes stay local while ordinary Boolean misses follow Object.prototype",()=>{
+  const source=`
+    function box(){this.mark=7;return this;}
+    const wrapper=box.apply(true);
+    const noLeak=true.mark===undefined && false.mark===undefined && wrapper.mark===7;
+    Object.prototype.inheritedTag=3;
+    module.exports=noLeak && true.inheritedTag===3 && wrapper.inheritedTag===3;
+  `;
+  expect(compareModule(source).loaded).toMatchObject({value:true});
+});

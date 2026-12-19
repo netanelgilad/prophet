@@ -1,3 +1,4 @@
+import { registerOrdinaryNames } from "../Object/ordinary-names";
 import { withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -10,6 +11,12 @@ import { ESBoolean, ESBooleanConstructor } from "./ESBoolean";
 
 export function installBooleanValueOf() {
   const prototype = ESBooleanConstructor.properties.prototype;
+  // Fresh wrappers and primitive reads share this prototype, but writes
+  // to a wrapper never add an own field to the underlying primitive.
+  const reserved = new Set(["constructor", "valueOf", "toString", "toLocaleString",
+    "hasOwnProperty", "propertyIsEnumerable", "isPrototypeOf", "__proto__",
+    "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"]);
+  registerOrdinaryNames(prototype, key => !reserved.has(key), false);
   const method = ESBuiltinFunction(function*(self, _args, context) {
     return withValue(self, context, (value, branch) => {
       if (isESBoolean(value)) return [value, branch];
