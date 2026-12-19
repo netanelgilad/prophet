@@ -1,0 +1,29 @@
+[
+  {
+    "file": "built-ins/Atomics/Symbol.toStringTag.js",
+    "sha256": "d53b885e053a94e536c711d1f9837a16510f431ba697f3af729c5a35533deb27",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Atomics/prop-desc.js",
+    "sha256": "616c01e5ca8229df92d058ed673b34ac69d89061eb792ba1e857750b6d5fbe7f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Atomics/proto.js",
+    "sha256": "eff670bb80ad37fdc0e1370fec5e3d641c29213bc865bf37762020edd9a5e262",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

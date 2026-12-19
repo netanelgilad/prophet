@@ -1,8 +1,8 @@
-# Next work after P178
+# Next work after P179
 
 ## Current checkpoint
 
-Verify the next global namespace read.
+Verify typed array globals on the same import path.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

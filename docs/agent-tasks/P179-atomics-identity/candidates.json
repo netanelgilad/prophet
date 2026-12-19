@@ -1,0 +1,1987 @@
+[
+  {
+    "file": "built-ins/Atomics/Symbol.toStringTag.js",
+    "sha256": "d53b885e053a94e536c711d1f9837a16510f431ba697f3af729c5a35533deb27",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/bad-range.js",
+    "sha256": "72e0f5b0a51a81d4fd06c1c525d8f24daa8334d8446d20543ede35b47e993603",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/bigint/bad-range.js",
+    "sha256": "dcdfccd117b16c109a53fd411240704f3ed871f1857bb6549a58157213481746",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/bigint/good-views.js",
+    "sha256": "9b60115258f12d0dbd215da591525a21d48b16f2abb16d7502222e99157cb48a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/bigint/nonshared-int-views.js",
+    "sha256": "716121beb89298d7b92c3d31e3b81cc51130aeebf3ed5bc907bec28511eb06e0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/descriptor.js",
+    "sha256": "a9637d9d55b5a180126401e2603f6fc58adae2b05ff168edd4bb1ccb35058f3c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/expected-return-value.js",
+    "sha256": "fb21337d33b3a613ed4f3d04ab43c36fb0098e53fe04d4027ffbb839dc9fa676",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/good-views.js",
+    "sha256": "479699f8d1418f0ab56b21e639e85437a19cdc4a5486b3c642c2c483490d5475",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/length.js",
+    "sha256": "0022c2ae2cea812973ae9377ade714baf21428517444d697f01e03e34c16f4c1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/name.js",
+    "sha256": "8e4a1b2f46ba338deacd9eb5c4a8a6559187400d8269a9035b4a6407d48f3687",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/non-views.js",
+    "sha256": "1847c07175cb7924345041d0e8e0f5eec557ad6ee7d8639fb47883696ec14549",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/nonshared-int-views.js",
+    "sha256": "8a582b8bb3c4be533bde35348f99e1e3497f53a94cea6a78e3bd1467cc50f32f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/add/shared-nonint-views.js",
+    "sha256": "10ccdb4eb0edf8852e8334c035a9e8a47e2996059b88068fc2f5b666839f4ec6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/bad-range.js",
+    "sha256": "5a0eebc086042c6a60cd45d9faf427a4125e6343ba988fadb6f9049dda509b90",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/bigint/bad-range.js",
+    "sha256": "8b89d51bc6c9b5e198f3bf1105c97cd31b0322e2940176c74a70c4d8d1843b6d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/bigint/good-views.js",
+    "sha256": "e0d0b2200b4dc56ab2271a77942d6a518e5500e2c061e6b8e10ae6f2a66eb8ea",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/bigint/nonshared-int-views.js",
+    "sha256": "b964eb8c29bc9a5eaa84bf5837555d13ccf94121534b7c028a6b2b400aeb97cd",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/descriptor.js",
+    "sha256": "e9ab2a3d6119c8b075cf7b866c8211238f3f1d845674dab5835b332d23ddd0e9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/expected-return-value.js",
+    "sha256": "4b30d7ee9f5c89efc1b638b7e781bffb405c6a523a3ec599ffe43df1e604069f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/good-views.js",
+    "sha256": "a5e1172b8334953d834c99a428faa5d6b0603b1e2d07900c34af95d596e96b6a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/length.js",
+    "sha256": "ca88380edbf257591b464d2d7b0a27366320d62681f2b2595a25a8a872660058",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/name.js",
+    "sha256": "d09b58bae193e20017a1fb6b45fc0b27f44c1e6b2b08d33430dd4914df637c29",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/non-views.js",
+    "sha256": "257f85098ff5e85275084006cd6917d17451b6533f93bbf82ddc1fc6fe6d064d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/nonshared-int-views.js",
+    "sha256": "6505d6d55438709ad634802d5995fbe70ba8dc0a8f06d1dfc7e8cf28871f7b37",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/and/shared-nonint-views.js",
+    "sha256": "3b513deac7d89d3202deac817571afa672f780df8ea0d79a33b7088badddb411",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/bad-range.js",
+    "sha256": "5a15977d8d7c05f7285fe7aba0e43baa2efe48c55fe1aa3e090577fc572d9d2d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/bigint/bad-range.js",
+    "sha256": "3062a39f8d49d937dc616b66e09c09dcb0d04180b391bca70ec1c53eaeb37cb4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/bigint/good-views.js",
+    "sha256": "a0402f5a0ab4140eb0fa87c83bae167af04784fec17a56bf4fc18204a1ec533d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/bigint/nonshared-int-views.js",
+    "sha256": "782cfcef1c8f8a7fe24ec64481a1a40f93d878261ad29179684bd832be405dd2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/descriptor.js",
+    "sha256": "e9a423f0dc011e517b82a8440fe64b5860eb81e44d5ff1724582156afa09334e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/expected-return-value.js",
+    "sha256": "c637231a0ccaadd2038e824c59ccc57413ec2e6535aab18d8be5c2b4d4fad6c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/good-views.js",
+    "sha256": "f9e095dd6cdbbc0df89dcedf6b77ddc73c7c0ea84ae6be739318bffb22ced1e5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/length.js",
+    "sha256": "c727990b3e45a5ced787869a7c9a10969684a1209e1a4058dedc1c72802c6055",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/name.js",
+    "sha256": "e06330bab93a2f83c1b30070dd2927aa93255bc445f1564c3f6390a785e299ff",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/non-views.js",
+    "sha256": "9a9ae2d338b2281fdcdd767e3c37f2b1ce919ba1bf39a6f99602f0b587851c7f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/nonshared-int-views.js",
+    "sha256": "c16c152012c4a212336bc72fdc8716051af04a9d4d407452e9958306c53955af",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/compareExchange/shared-nonint-views.js",
+    "sha256": "1788c95203aeb795d847347c6fff9c7eaea7e80b12cc011308a8a3d0e08d0da4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/bad-range.js",
+    "sha256": "f02c24a840c68af9fd00dcfe35f14707c89efdcc5425751d15cf4e84e5187ea8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/bigint/bad-range.js",
+    "sha256": "f851cda6aa9e671b850d67385e5e83718c6c1ed1eeac17593166f51c71132819",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/bigint/good-views.js",
+    "sha256": "aa1fca7493429a17c5bf0b2bd5625cc775ac9642f265c8f1f559b4471210c761",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/bigint/nonshared-int-views.js",
+    "sha256": "3b2dbc63abd5a321a49aa02961d0f0ee3fc5cb34d9b50609eb42fd2cb598c727",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/descriptor.js",
+    "sha256": "f530cc805d8a1a05ce6425186917ed126b06ae75abe5726ca11b5e3f85fd3d09",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/expected-return-value.js",
+    "sha256": "b4c0f6f0163b313a6d550275b9fb4ed591c13b6c4d7664d4afdcde24740535bd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/good-views.js",
+    "sha256": "3f1b699e799bd17cbe4cf1ec3868f07e15ad5f164a4a057e62e6aafb63df4641",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/length.js",
+    "sha256": "909805960cdc0d6ccc61c6f7738f6c6116a8031a3444e960b42a093a47258acf",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/name.js",
+    "sha256": "8e7f8998f34c2b32f5887c23b7edb6587bc994603319bb8510814ec7282af2f0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/non-views.js",
+    "sha256": "1871c70143fb9f4e599451433f9bd9fe80929b4b87efd07f97eabe7cbdbad948",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/nonshared-int-views.js",
+    "sha256": "3db7b4d8de8e1833f36b3cc2ac785cd60ac5f3a7e6f2a0a1d35eeb44e141ba83",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/exchange/shared-nonint-views.js",
+    "sha256": "d4ac46aded30f2a81926e44b0e9477a729697d3394662ed739f2713d708db649",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/bigint/expected-return-value.js",
+    "sha256": "7cfb383c165961a46fb8750cee5aa84e9365243b636ac5e074c8020e3080a44c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/corner-cases.js",
+    "sha256": "a1a5dde385bdcf6bb4f56e557ff57ec5cff9752b5800e6f4bb92fce3e0ec5335",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/descriptor.js",
+    "sha256": "d50d412b434e5431b669d84cb8d1562e775e9d9fedf2bef219d9a62a17ddff9a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/expected-return-value.js",
+    "sha256": "0da6d637f9c44ca0ae3449a5659c4f210efa98100dd937f9887b472203bc81fa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/length.js",
+    "sha256": "ee3f4d7d2269687e76fc2eb99ec7d46596437de3169d2e9898901eb1bc9a9310",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/isLockFree/name.js",
+    "sha256": "0bb2b7ec849d8394b667bf24e5070634c5b39cbd298201b810c77b823bd22f7d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/bad-range.js",
+    "sha256": "4fca8c78ce6635327cfa55f4e6f68d236e86102eeb988c2acd4566603128f694",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/bigint/bad-range.js",
+    "sha256": "a8247ae552f5e712349cdd7aee5da26c707fe5893d8d554b9ee796a471d86d7b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/bigint/good-views.js",
+    "sha256": "8774327576e7021f3d1da117543610d20391ab2daf13da4070cad0d33793281a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/bigint/nonshared-int-views.js",
+    "sha256": "fd4873defcb713d4eb76ff7ad51cbb9c3f7f6143dc4e31d7561babc84333f7a0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/descriptor.js",
+    "sha256": "31f000a74eda2190b62987313347cdab00027ae2ca02e957576f7ac4770e4a39",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/expected-return-value.js",
+    "sha256": "37d4d754c84dd44a55edc94b31f8641835e31ab97f07ecb6ded8ec6e31bb3ccd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/good-views.js",
+    "sha256": "35a2a0a2cf75b745830ff95f9b878007e669ba42632640f1b76dbd238718d71a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/length.js",
+    "sha256": "5406546aabdedd43bf14a74bfc75e77904f117f0ad0cca9e351c48fa7e802b0c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/name.js",
+    "sha256": "f9b50fbf2205634369f4bb3178ae3780966d94eac0d5349ac37dfd5bd40fb674",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/non-views.js",
+    "sha256": "cb18d0f1c9961007045a97c9455b89f1b4e969898a3c098c537e5c96043aa4ad",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/nonshared-int-views.js",
+    "sha256": "50a7c68d11d0a0125d18b04bc8d7dd1bc549a5be2d4f8586895fdeb360304f57",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/load/shared-nonint-views.js",
+    "sha256": "feac09b6662cd495dfe34b6efcb72aa3c4365bcf9ff9c065d377b30fcad0e461",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bad-range.js",
+    "sha256": "b8f5c541f1d23eba5e3f3eb3e004b25a784c130878f6fd2b7aa8d253df911f2d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bigint/bad-range.js",
+    "sha256": "e6c685b5027ca4f0f28825cc05132d51deebb8ab5d6d0222885157d426086c3e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bigint/non-bigint64-typedarray-throws.js",
+    "sha256": "eb1c5a78a11b854e5d70e881d92d5e328d336f8a941e1b778b7d820dc849c8ec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bigint/non-shared-bufferdata-throws.js",
+    "sha256": "d0ed480163cc92b9b53ce8937b34f7c1c03a0bd24af810a7cc57c9105640b19c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bigint/notify-all-on-loc.js",
+    "sha256": "442a9e3af420e81107defd515e5bfe539a7a5a133e61797fad9a640e93439b3d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/bigint/null-bufferdata-throws.js",
+    "sha256": "ea284fa81f6edf7c1ed805f628f9ee792e6d733c00be90983d6ae0f5bfe5d82e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: detachArrayBuffer.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-boundary-cases.js",
+    "sha256": "db0c3356b86983c5f0d999ac2c9a721674fb1d2c9edc9b874eb2da5ead10a345",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-defaults-to-infinity-missing.js",
+    "sha256": "5bc3aee123dafa5dd70ff92a8c73385880a26118e5d110f79d809707225f6a6b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-defaults-to-infinity-undefined.js",
+    "sha256": "57afbd3a2f85800ee919c038809d605511102f6ee99504f5b833f97cf75c7efb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-from-nans.js",
+    "sha256": "1d80fbde7fe1846642353f07e3f105756e9008e0e0806d4d756545401015bab7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: nans.js, atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-symbol-throws.js",
+    "sha256": "08d423cafe61bc74d954a5ed22f94b81e1043deb8a28fd630e3c3945c2221be5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/count-tointeger-throws-then-wake-throws.js",
+    "sha256": "6b94d650226eed26626759f25685fbd7c66bef0577d0179633af34ac9e3e0865",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/descriptor.js",
+    "sha256": "20ee4bbfdc7d7f60757e502a025a437a4197d2d007fd1f76d1304460479b6a21",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/length.js",
+    "sha256": "8a052ab6ffff15de879f51e0056437b3b966ab5a11d4e4f03b7ffaf10716570a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/name.js",
+    "sha256": "a29d18d5c1bf8e36afc8a3d9aff3869a214e470982abf05e0bb073499d2c67f7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/negative-count.js",
+    "sha256": "fe734b6972c67082995e6140e781449198828b79d0ddb24a51a204b5afd6390e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/negative-index-throws.js",
+    "sha256": "5765afef973523935f346eac63f5583448fb5489c933e094ca506d6cf76947ec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/non-int32-typedarray-throws.js",
+    "sha256": "9c8f9d029167e8048af5960cfbfefaea4ba4a93b3a59100a1e2f1f33f4a588ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/non-shared-bufferdata-throws.js",
+    "sha256": "0e6ef352a23bbea134c075113b60e43d098b078617d729449257fdceca81f8d9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/non-shared-bufferdatate-non-shared-int-views.js",
+    "sha256": "2c285c57ea170de9dcbbe37268bda80e471d2a69af0bf0eb91309f4846600976",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/non-shared-int-views.js",
+    "sha256": "0c0da551db51902dbcde1f778fb439f201e8e57aa49819700b804020ca602762",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/non-views.js",
+    "sha256": "1acc91de52cce0e01409794a7a9f749a204f8866c841ee00ed0368f0f5366177",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/not-a-typedarray-throws.js",
+    "sha256": "94927b42994ae6cff1563a59a2129e08c0f7fc47b5ad5ffd0980660c549a1d61",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/not-an-object-throws.js",
+    "sha256": "79106a2c511eb534e03c50b8e6f7f9481d8d42ade66103c802f5977848a795e3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-all-on-loc.js",
+    "sha256": "f2f60a1f70c6f6c47d28ad602418889b81586b4d4c1f06e8c09e063c4e510844",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-all.js",
+    "sha256": "0a68a903a51def1d8869c2c93fb7e3640bf6389f148482e5a4cb8bc42e7926d9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-in-order-one-time.js",
+    "sha256": "9cdc624fc8932d14b137b5daf34bf27efedce16fb53a0f4ef94fcdd0f26af989",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-in-order.js",
+    "sha256": "9cdc624fc8932d14b137b5daf34bf27efedce16fb53a0f4ef94fcdd0f26af989",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-nan.js",
+    "sha256": "9d022e8e59572cbcd5dc672b3249b9c67407e9007c7e56f4156b4aea2e4857c5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-one.js",
+    "sha256": "3364d4844004ba73efe5036da4fd0cafa1bab5218885946e5b704bd06082dd61",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-renotify-noop.js",
+    "sha256": "e69b68f7240ff876c28b5ed4130a54830eaf6e02e665db6c87e0b7c1a1cbafdb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-two.js",
+    "sha256": "03309fe924420caf6fc40817dce1095895470233268502687a2168a27769d9ab",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-with-no-agents-waiting.js",
+    "sha256": "c4f49f9a52daab30e695cea6d8fe400a7ebd38dc41daef6843b763d1006ba718",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-with-no-matching-agents-waiting.js",
+    "sha256": "85e1c3a5897d64f38b6f271b714cb025ed237267d47ebf9ab332a19b03e1a382",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/notify-zero.js",
+    "sha256": "57018cbe3c726eeecbbce24f9b40a3ab5f845372030731b0255adbbbda27c80f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/null-bufferdata-throws.js",
+    "sha256": "07173d5f56840d1530fb13c36aac74661e834cf5104f10a7d64742f567b0d2a6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: detachArrayBuffer.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/out-of-range-index-throws.js",
+    "sha256": "3c390392ff800a31700569bf4c34089b9d93bec6f9de500295b56a1d2818a360",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/shared-nonint-views.js",
+    "sha256": "082d6cd4c08e8df49f04efcf1500fc2a6a2e8f1dcdb8af5451d50d90314396c0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/symbol-for-index-throws.js",
+    "sha256": "f052efb374426a985d0359e1f55fff18d162729e023ca2aa47a266625d2a2870",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/notify/undefined-index-defaults-to-zero.js",
+    "sha256": "9235c0501b3f81cb4b7079ee73e52de6f39f987467d90b79b9c47bb44baf6550",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/bad-range.js",
+    "sha256": "9719f34254a50f0f8da93f4671db4d50a2f1d692206659d62f7590e30be0d221",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/bigint/bad-range.js",
+    "sha256": "a04cb2b6c6ebff105431618ec48f3de55ee996099a293e1e1bd9f95352acbc70",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/bigint/good-views.js",
+    "sha256": "6f90cc9128b41010ed0c6e410a97d397ab9b1b0f746a91fb0720da2de74570cf",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/bigint/nonshared-int-views.js",
+    "sha256": "0e417bbe374e43f0bf42ad01fc9c3f1e9ae3fdb2ffa25a838bfd25bd9e37f18a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/descriptor.js",
+    "sha256": "19fa2e39fd670737f522a3785e2c56f4b8989771d1bedbae1454fc79c834780e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/expected-return-value.js",
+    "sha256": "caf34a15b754131ffe530912a07acac6b03bdd4ffbd51541b186d53fd47a7b96",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/good-views.js",
+    "sha256": "f9f0c6b746b37f89c7c0798c27f79f6d2a2c6baea98bf36b2b865d259c712a7e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/length.js",
+    "sha256": "c9e15f3d19db9e04dae7590159214d452a8220ddf09badf784c3f958a362f3c2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/name.js",
+    "sha256": "ee3603c2f67ece2707c77db4824f78fd4dc8ac794aa948ab5a73c50c0a9a8486",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/non-views.js",
+    "sha256": "30845116e0efe317bf0d82be676e44d799aafae8f7a6bf1b94710ac07068c149",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/nonshared-int-views.js",
+    "sha256": "8f8a481d054336056d9045eb5b1f62ec245a9e56b881a040db37ae92fa9d6275",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/or/shared-nonint-views.js",
+    "sha256": "0928e3e1dc440a4fcee303548cbc9f703f0ac941cf0718682f8307cea9d6f853",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/prop-desc.js",
+    "sha256": "616c01e5ca8229df92d058ed673b34ac69d89061eb792ba1e857750b6d5fbe7f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/proto.js",
+    "sha256": "eff670bb80ad37fdc0e1370fec5e3d641c29213bc865bf37762020edd9a5e262",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Atomics/store/bad-range.js",
+    "sha256": "6fad2e344cee63b9835564f1dfad11083842b08e93f939f202aa4e6df37c0532",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/bigint/bad-range.js",
+    "sha256": "fe82ffcf7e20a5631b942bd2b63fa68c0ddec9ad5a7fbdf352c364483c3cdd04",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/bigint/good-views.js",
+    "sha256": "986fe6b46ebd4cfec8a178e29b15378b9ccc26d094d53e06a52c3f049a8ebe3d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/bigint/nonshared-int-views.js",
+    "sha256": "d1d5db37002fcc43acc5d8629668aba034396a54586192bfc2b72a344b3b5929",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/descriptor.js",
+    "sha256": "198fc52540a2da3435243a427385cd2da1dfebeb7a0394249217d23d6ac5d503",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/expected-return-value.js",
+    "sha256": "af9b54f3765cd978fe33cf7af7974f98a786c6f7bb57c40cbdeecf673644b4f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/good-views.js",
+    "sha256": "991e92466b27e846651b48eefcebdb4c5f33067d6e1dd1c6c02ff4c840844437",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/length.js",
+    "sha256": "22e65ba9e2504364316acc7a1b4e6fa1414fb18ada07ccd0c7520ce96cfe9d24",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/name.js",
+    "sha256": "413f0dbc6e227ce8481227ac7371046bae43fa0bd71607e363c1cc912dacf3e9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/non-views.js",
+    "sha256": "bc993fb5564c568ca71a849d2b1dce068228648cf036837438bc849bb45a0fa7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/nonshared-int-views.js",
+    "sha256": "4ec7d5cd1fb7b36c2950ce37a2e916efaff176831808d35fe1cda892e506c663",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/store/shared-nonint-views.js",
+    "sha256": "5ae92631be32fc3fe72627766f438f1998f18edfc8f73bb8cb07d377bee74ff9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/bad-range.js",
+    "sha256": "043ac72114cb490c7288b1f1609eeba040f47f3176004e04fee6d0ac1499104c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/bigint/bad-range.js",
+    "sha256": "53c2f5e0be0bc3c415b41e0f1ce86fb659a5a3c1826d2810bf2d9b703071d88a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/bigint/good-views.js",
+    "sha256": "f9475f6b4e6328a26548f4d8546c3b78de47b3a29cd14045cf6d508fc0dadc3f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/bigint/nonshared-int-views.js",
+    "sha256": "443e4c5c9f43e34c279f6fee56ef7585d1ce3ff6c0c17b4d2200aa1fd8dceb95",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/descriptor.js",
+    "sha256": "58ef144be1d165b43f4a97af5ab02802ea465cf4606b43d121907f483167e888",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/expected-return-value.js",
+    "sha256": "012afad82d50f1debadd2ec73ce839ccc9da8648635ed1de83617b719ec10ba0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/good-views.js",
+    "sha256": "462656b60e8ed534db6541b7fc3e89d92a63386ab5307e3a22b638501b410ea3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/length.js",
+    "sha256": "c59bfbe5ab4887be7136fdd53e8d49375a9be59e633e4ca72f5d5edc1df17340",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/name.js",
+    "sha256": "a7f746c0eb8e6138fd48e53793674dc7f6a016808d71174cc4db87938f984c3e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/non-views.js",
+    "sha256": "93ee4a9bbb265f3b75b123ecacdf5b0f45938d92b9dd58306b85044e20087edf",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/nonshared-int-views.js",
+    "sha256": "3d4d70cd43c7d43954bfeb88af7598c24088a95f4aa09acfe476e00fee2f0fca",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/sub/shared-nonint-views.js",
+    "sha256": "5bd68325bfce5c4233b09a7f13f3092f6701d635a14a222a80400cfaefc23c90",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bad-range.js",
+    "sha256": "5b4853c1bbeeea626f288cc431ee7cd02d66be5de636d15156974adffb67f148",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/bad-range.js",
+    "sha256": "12e4cc00171314ae4acd1eb5467fd68d674fa1772409e7f1e3ba97bf8e353c17",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/cannot-suspend-throws.js",
+    "sha256": "5df44e01bcef5a055db213ce5430c6d951fe53294fcc61093b3a11412df0ea4c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsFalse (built-ins/Atomics/wait/bigint/cannot-suspend-throws.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/false-for-timeout-agent.js",
+    "sha256": "30818849f231757c0fce413f31fa235c63236f9268eab982ce58078d427fade1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/false-for-timeout.js",
+    "sha256": "0bf627f3b7354bbb37d02abc8c3ca4774873fe3cf87472849920c3572a434b39",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/bigint/false-for-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/nan-for-timeout.js",
+    "sha256": "7109bf013ce44e8e36d88ce1eda639b0f844fee89c04f31cf8356475b6b89021",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/negative-index-throws.js",
+    "sha256": "68373bded73e040a3c21954d6f0a4f7092930d2fac9e571a18bac9085e5d5ce1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/negative-timeout-agent.js",
+    "sha256": "304b2a414ad77d2a4e3615b2bdd17b99c59194030a29baae7e2b2041dc25573f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/negative-timeout.js",
+    "sha256": "bf49f8eb232a16c35d2f4f1b1942e71658ded2de87eb086648c9a5bd089d3d6c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/bigint/negative-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-no-operation.js",
+    "sha256": "9627dd446e26663ce7fbd2b140ac553372498a0b519e69a62040cae714a1759a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-add.js",
+    "sha256": "1a661c6660fbb3a33fbc097ff1af549ec5995e69758871b4851f88d36531a676",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-and.js",
+    "sha256": "8e097032ed544fcbf3c0290d4324dfbb3fa782c8669b3299b74b580b4af9223c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-compareExchange.js",
+    "sha256": "0900f28d7cedcd006904fea08be5953415c83af9ea579ac1c31b12efb7ae612a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-exchange.js",
+    "sha256": "27e9693ceb73db3d177d57899cf5240251af31617cb31d7ca8c21aa3848130f3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-or.js",
+    "sha256": "b31f24fa0de4383b7a85d504629a181cba7d8400707664fc084c90c7ca29d57c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-store.js",
+    "sha256": "ace9fe8ca799b7c9898a263f10df37beaf2ca97cc1aaaed5382aaeedce275989",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-sub.js",
+    "sha256": "5a1a1b1eff5407f32f2195f4f5a45f610c51dfae67d7e4fcf5230d600957c546",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/no-spurious-wakeup-on-xor.js",
+    "sha256": "c4c1bf8012da172bdc5114e995869a5a82a2b01d88fd6a53a39d7fffc5445e3e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/non-bigint64-typedarray-throws.js",
+    "sha256": "7ca2dff4beb20d14786b89089531d54323bc280f34907745c95ec1965e00e90a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/non-shared-bufferdata-throws.js",
+    "sha256": "9d06fa9b3c1cbd43cf24a0ef1978d009345f01dba70d703848526695a98dfe7f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/null-bufferdata-throws.js",
+    "sha256": "7b882d27139f575897678aae7f224bfc21feb8ef6ad3f344820adc1eeb8546b3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: detachArrayBuffer.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/out-of-range-index-throws.js",
+    "sha256": "f48bbaf3b239fd97e435064797c6956b9fcec106836c8e5abf84fa114b3ac4a9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/value-not-equal.js",
+    "sha256": "6ac2ae7a18c6081df18371c6dab12bb82430f37e92ec6a6c3ff9ff5ce59df700",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/waiterlist-block-indexedposition-wake.js",
+    "sha256": "b02f89aa4a6fc7cc8e6f63c7761b95a2cfe08bd2bdb2483e6f9c4c0462975e95",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/waiterlist-order-of-operations-is-fifo.js",
+    "sha256": "bfa8cc8764efee31ea7bda7f25755853e5fbf3b109ddc72650e65c53058b3f88",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/bigint/was-woken-before-timeout.js",
+    "sha256": "f7af53430000b4c57d0e50314cf9f1a5c68f3f9f40f9d0da26fdeb40651cd11e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/cannot-suspend-throws.js",
+    "sha256": "e8fe0bac2a1a6ff8cc97cf9a693890350a6b87153c857aa68f9b500a06499fb2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsFalse (built-ins/Atomics/wait/cannot-suspend-throws.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/descriptor.js",
+    "sha256": "44bd952228509551a86d8a97e4c48c13bf9f4fc2a65d66dacbeba5fe4855ecef",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/false-for-timeout-agent.js",
+    "sha256": "1f155c405b5b137c902e5e385a5a39a858444ad63941bdde5ca6762844e978a2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/false-for-timeout.js",
+    "sha256": "f5bcd038c2afb761d1647ba9b11221aa0b20cef45b6e2b9079f9f1c1e55b3c66",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/false-for-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/good-views.js",
+    "sha256": "7ab45f324e0f668a9d9f3df03c866b0ac32276eb1dfb649d1e5783a88f70bb21",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/length.js",
+    "sha256": "67516b4e64c4c9b77592e0fdb1600e4d37966468b524a0176b8acec65a8b0550",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/name.js",
+    "sha256": "e52afab8e77878b303520a829812f53711f6efeab9abb22916d92458ceae3899",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/nan-for-timeout.js",
+    "sha256": "efaa0c6981a9a485a0dd40b145fd071f3667d4d7bef28a5c844a22f9bcd1c1d2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/negative-index-throws.js",
+    "sha256": "c0fe9f9f2eb439c4bb9f5b90bec67039b8a64f547f8fd700e7f24721f1f02cca",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/negative-timeout-agent.js",
+    "sha256": "584cca001bb487c9d7bcf8605a5fd9b63c68977e48da66b0c81ae39a880956a2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/negative-timeout.js",
+    "sha256": "8e54e4d26098da74a16f0a87ebe0166da7c5f139088600cbcfefe843b55a2bfb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/negative-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-no-operation.js",
+    "sha256": "5f6653380e106528f77ab3ff5b780df12fdee876575397ca8fd9a63c9460a54d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-add.js",
+    "sha256": "672834f107ba1c574a19323aca5284b45dbf6db0384892e9388629127ca7015c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-and.js",
+    "sha256": "f4b63fb173a054c591a38d36bdf2d74181c1596571b3f2857d501b4c3cda1469",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-compareExchange.js",
+    "sha256": "51129ba0e54af3cea300b23b85a631f2186dab1e264b7b05edb214e1d4048eb4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-exchange.js",
+    "sha256": "03068ee53c5a70deb59271de3311190e9524c0dffa1a081a17593103a1e1c9c9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-or.js",
+    "sha256": "6e15a69b550977979fe2bed9a60d667a0e194f2a7ade50bc92f1e82c2fe3a086",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-store.js",
+    "sha256": "f018200f54d42e169cda405f92f99f017abae44bb2aae18319633d857d3d7171",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-sub.js",
+    "sha256": "3f77bf071ef009ebb098d3a43e2670b847bea3954177df1751252dcd07f1c5e5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/no-spurious-wakeup-on-xor.js",
+    "sha256": "be9af683186fd217591b733ca6cb685db3b091b28331cdfd609d0cb756fb9e04",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/non-int32-typedarray-throws.js",
+    "sha256": "ebb7a9bcfb3d05415c619d3d625cb0127a98ed8e7e8611da1654e462174097c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/non-shared-bufferdata-throws.js",
+    "sha256": "d854c3c8d16a36032cdcf25e86fe7fbf2b1832f9e9553982c3f8aeb848f62d44",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/not-a-typedarray-throws.js",
+    "sha256": "98e93085bd9bd22a7fb164d25630f4d619515bd514c3ead52e0227d0876c5f46",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/not-an-object-throws.js",
+    "sha256": "d0e566097ffa1193c77527973437b5c7353b4a7bd7bc894ec07cd547b5035914",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/null-bufferdata-throws.js",
+    "sha256": "f4b36db1de9b35d2181eb1bf989b5371f36c21d04451712f0defa755fc195bfd",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: detachArrayBuffer.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/null-for-timeout-agent.js",
+    "sha256": "407d2a0a8bf72382dfeb22b711cce26ea562a8b2da1c79e941c50315e78f7a30",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/null-for-timeout.js",
+    "sha256": "74cd4a05501ced70d81d297bdb726732e554738a45f60c3ae079173c3bd1375b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/null-for-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/object-for-timeout-agent.js",
+    "sha256": "c7ecd98803298b5fbc82f6f68d16bce6f3246800a9ef79b526ae55be06d41d0f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/object-for-timeout.js",
+    "sha256": "4ef8c7465039e35c4e0397bb35b68db69f7a360a96f5599d009b23b0819b1256",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/object-for-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/out-of-range-index-throws.js",
+    "sha256": "de400fe2130597bc1892d6b253c30605a31dcbee3436b260bc4d3441f6f943b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/poisoned-object-for-timeout-throws-agent.js",
+    "sha256": "2780f367fba1a8090ac059185fc8dd3d7f92da10dea9261ff9eb00845ef3c266",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/poisoned-object-for-timeout-throws.js",
+    "sha256": "fb0699a03f3c769cb093655e5042d5c0463ff71cc69b50acb8b46f50f86ec6e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-index-throws-agent.js",
+    "sha256": "b255a1f336e1fa3de54eff1a885a5b8c52d1d307ca2d21e73e5a8c5cbb472c1f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-index-throws.js",
+    "sha256": "f3574a3ea220e9440d5ee33ca1b547babac21d81ca9385c27e6066619792bdee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-timeout-throws-agent.js",
+    "sha256": "6d37e6f2f0db2518c31b41e08aa2479e07d425ed1510a5170a30277b8698c172",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-timeout-throws.js",
+    "sha256": "88f6f29649c89989cac1aa3a3564ffa5bfbc114797a669d6babc5eb9cb35a8b3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-value-throws-agent.js",
+    "sha256": "7176e285cd33104da37b6cc70a2f5e83a9165da02092ad15062088ed7d83b5de",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/symbol-for-value-throws.js",
+    "sha256": "aeb1c2ffe36cd23e1447fde81a6487b48e9c298b40d7fc6a2b264cf9ce47bbc2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/true-for-timeout-agent.js",
+    "sha256": "742792a79f511dd8581771d134c8355bd39d7eb90b70884e6ef5e3a810680cec",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/true-for-timeout.js",
+    "sha256": "f3f60f9182f295f3dbb3faf4e77c1af6862b3910c444b42c6bfa7746fccbc3f8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: CanBlockIsTrue (built-ins/Atomics/wait/true-for-timeout.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/undefined-for-timeout.js",
+    "sha256": "0dd3f74bb8ae3b06012e1b1b047fcd1e499943e63829214da4c16fc49df5d589",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/undefined-index-defaults-to-zero.js",
+    "sha256": "c0b85d26b9e50ee0c309d55d90f4a30a06ebd7139a57197e55b7c0ecec9a95fb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/value-not-equal.js",
+    "sha256": "24a38831488f8794736387ab7cafc0528fc9fd9f2276b49a5e04d77f5ef0e4a7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/wait-index-value-not-equal.js",
+    "sha256": "0c2103b7079f54cfbe0c57ccbaef6644bab370409dad2f32e6b0c3e9577dfa08",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/waiterlist-block-indexedposition-wake.js",
+    "sha256": "87e398dbfc8e4022331380d67325a2da98dea734dfed11158ab0e34e0f417ab3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/waiterlist-order-of-operations-is-fifo.js",
+    "sha256": "6503e1b20e4c55d661c165020ee7b83a3cd35326fed0211358df41b67b2adda1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/wait/was-woken-before-timeout.js",
+    "sha256": "d97f474e3fe55e36d6475ef88653ce4e4b203e638d2f28f5547f9c2b30784d2a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: atomicsHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/bad-range.js",
+    "sha256": "f34573156500e9a5dec92792fa0d7c71463a9b503047926594efd8f9f04043a4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/bigint/bad-range.js",
+    "sha256": "b1efb6669bd06b2d420f502abdb7951fa1c8e26311a7cc4631642d7b2c78e2ff",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/bigint/good-views.js",
+    "sha256": "04a6f5a4a3b2193dfd7a0c79fdb6e177698ad8215cd2d4bfe4ba0e7afa2354f0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/bigint/nonshared-int-views.js",
+    "sha256": "55bbe17c9ae45d64ee0ae71dac5694c62f4946a19b69d67f4db678822d6f1591",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testBigIntTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/descriptor.js",
+    "sha256": "5b14bd4055b13863d2ebcde827c7fcfa6d814def977c637044d7a964f3f3db39",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/expected-return-value.js",
+    "sha256": "f633c20e647a93a462119a89371b3700832afca3d00ec1697dea74b79f9147f6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/good-views.js",
+    "sha256": "40ef98ff08de8b8aed686cafda7f3f787ef94460f6209e3ae1c1bf0bd7398609",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js, testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/length.js",
+    "sha256": "0f0f1ea5418da7b72d412cb0b833b7d92848bacdbcbf52f65a0915e8cda7bee6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/name.js",
+    "sha256": "f2bc917dbc3d7a5949c7f653c0ba8553c34c4ad51fef951515df62c6d0257d1d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/non-views.js",
+    "sha256": "0ee6041c41e96cd3e6c1c63569a69c1e19220207e278d24ee1aa0b3aa02e4659",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testAtomics.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/nonshared-int-views.js",
+    "sha256": "efbf1e9177a86ee838b8c5d7c1c9a1ae04f4ba2f43e8bb6052a5204288a5780a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  },
+  {
+    "file": "built-ins/Atomics/xor/shared-nonint-views.js",
+    "sha256": "7fafba29e1732edae0d8769c5d99f6068af9a343e8f608840762cab4bdcc83f2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: testTypedArray.js"
+    ]
+  }
+]

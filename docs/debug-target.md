@@ -294,3 +294,7 @@ The guarded ArrayBuffer function exposes constructor and prototype identity. All
 ## Conditional array iterator identity
 
 The array values method and the built-in iterator key share a reference. The model knows fresh iterator identities and their prototype links. It cannot consume elements through next yet.
+
+## Atomics namespace identity
+
+The guarded Atomics namespace moves get-intrinsic to the BigInt64Array global. No memory operation is performed.

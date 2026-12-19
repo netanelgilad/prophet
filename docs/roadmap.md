@@ -1240,3 +1240,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P177](agent-tasks/P177-array-buffer/task.md) Follow the computed iterator access in get-intrinsic.
 
 [P178](agent-tasks/P178-array-iterator/task.md) Verify the next global namespace read.
+
+[P179](agent-tasks/P179-atomics-identity/task.md) Verify typed array globals on the same import path.
