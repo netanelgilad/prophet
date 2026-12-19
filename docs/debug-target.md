@@ -266,3 +266,7 @@ Modeled native errors retain pending stack capture state. Observing unsupported 
 ## Conditional Error prototype changes
 
 A constructed Error can acquire a modeled prototype on one branch. Alias reads follow that branch and cycle failure preserves the previous link. Coded host errors retain uncertain links.
+
+## Legacy prototype getter
+
+Prototype reads now include the legacy getter descriptor used by dunder-proto. Unknown links still limit the result.

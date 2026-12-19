@@ -3425,3 +3425,9 @@ No stable gap closes.
 OBJ-001, SYM-004 and TEST-001 retain incomplete host chains, coded Node errors and the prototype walk budget. See the [survey](agent-tasks/P171-error-prototypes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P171-error-prototypes/test262-inventory.json).
 No stable gap closes.
+
+## P172 reconciliation — Legacy prototype getter
+
+OBJ-001 and TEST-001 retain unsupported setters, unknown receiver chains and unimplemented metadata. See the [survey](agent-tasks/P172-legacy-proto/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P172-legacy-proto/test262-inventory.json).
+No stable gap closes.

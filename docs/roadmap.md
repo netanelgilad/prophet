@@ -1226,3 +1226,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P170](agent-tasks/P170-error-stack/task.md) Carry native Error identity through prototype changes.
 
 [P171](agent-tasks/P171-error-prototypes/task.md) Check the inherited prototype getter used by dependencies.
+
+[P172](agent-tasks/P172-legacy-proto/task.md) Follow the constructor prototype chain in get-intrinsic.

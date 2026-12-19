@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P172 Legacy prototype getter
+
+[Task](P172-legacy-proto/task.md), [review](P172-legacy-proto/review.md)
+and [validation](P172-legacy-proto/evidence.json). Codex uppercase_review implemented the getter. Root retained the exact Error link guard during integration.
+Codex exec_review independently reviewed the change.
+
 ## P171 Conditional Error prototype changes
 
 [Task](P171-error-prototypes/task.md), [review](P171-error-prototypes/review.md)

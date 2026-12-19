@@ -1,0 +1,75 @@
+{
+  "task": "P172",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "e69c8818be568937b373d08cdceb8f2a2c06eedb",
+  "head": "a5ebe7666d1a060120b56d75647459e45867c370",
+  "verified": "a5ebe7666d1a060120b56d75647459e45867c370",
+  "before": {
+    "src/ASTResolvers.ts": "9869594795502b5a7476fb549de7e7ce6267735fc6f6ec8762100a16ca5f484a",
+    "src/Object/getOwnPropertyDescriptor.ts": "22048e97d17cd3ad0039f06685210cf84f5fd3aacc4dc89ff6a9fbe184b6bcfc",
+    "src/Object/getPrototypeOf.ts": "47217b44ad410894f0176aae837eccd6288db3b5de73d6c966b5152e4ce87f46",
+    "src/Object/prototype.ts": "b2e57b438fd3fa2ce00a047903b9013815a34d099133a87c13828b44c4032a90",
+    "src/array/prototype.ts": "b989ef5178bdc85a566691b3702f0ec2cc37fadd028dd42a34f61106764ff5d8",
+    "test/instanceof.spec.ts": "a0b76bc2a0d00d26317928d67f4e903feb919adefbd8e2ea25c75adc637a6932",
+    "test/legacy-proto.spec.ts": "05e9f8f779536bcb46d89051a030bf3698327361c4134833e3c120ecc4b35b29",
+    "test/test262.spec.ts": "faac567e3e8be92ce28a5258c9fe9f2129c7eba48ff8af60ecdcad69d05d0d03"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9869594795502b5a7476fb549de7e7ce6267735fc6f6ec8762100a16ca5f484a",
+    "src/Object/getOwnPropertyDescriptor.ts": "22048e97d17cd3ad0039f06685210cf84f5fd3aacc4dc89ff6a9fbe184b6bcfc",
+    "src/Object/getPrototypeOf.ts": "47217b44ad410894f0176aae837eccd6288db3b5de73d6c966b5152e4ce87f46",
+    "src/Object/prototype.ts": "b2e57b438fd3fa2ce00a047903b9013815a34d099133a87c13828b44c4032a90",
+    "src/array/prototype.ts": "b989ef5178bdc85a566691b3702f0ec2cc37fadd028dd42a34f61106764ff5d8",
+    "test/instanceof.spec.ts": "a0b76bc2a0d00d26317928d67f4e903feb919adefbd8e2ea25c75adc637a6932",
+    "test/legacy-proto.spec.ts": "05e9f8f779536bcb46d89051a030bf3698327361c4134833e3c120ecc4b35b29",
+    "test/test262.spec.ts": "faac567e3e8be92ce28a5258c9fe9f2129c7eba48ff8af60ecdcad69d05d0d03"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Frozen archive 157 tests across 7 suites, tsc --noEmit exit 0, diff check clean. Shared getPrototypeOf retained constructed Error brand, Error prototype links, strict unknown codes and Reflect distinction.",
+    "15/15 additional probes (review-extra.txt): native descriptor conversion ordering, ordinary and null-prototype shadows, bound and borrowed receivers, fresh Symbol prototype, setPrototypeOf on constructed Error targets, inherited metadata writes and setter boundaries.",
+    "All dunder-proto/get integration fixture hashes checked directly against Yarn lock archives. Unchanged detector compared to pinned Node in legacy-proto.spec.ts.",
+    "Repeated all 15 locked annexB legacy accessor files. 2 active complete files, four active mode passes, no inactive passes. Native 30/30."
+  ],
+  "findings": [],
+  "survey": {
+    "head": "a5ebe7666d1a060120b56d75647459e45867c370",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 15,
+    "modes": 24,
+    "green": 2,
+    "metadataBlocked": 3,
+    "active": 2,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 15,
+    "modes": 30,
+    "failed": []
+  },
+  "pinned": {
+    "call-bind-apply-helpers/actualApply.js": "1cbe921bb00b03294815ff0ece4212f276870466961773ce238802bc71474540",
+    "call-bind-apply-helpers/functionApply.js": "6170e997fbe03c6f8ff48946ada7d54c7aadc01531509af81f0edfdb7be00e27",
+    "call-bind-apply-helpers/functionCall.js": "22d50c812748973250e9aa1994882a880c6e3bfc90d45e41f609cab97beee3fe",
+    "call-bind-apply-helpers/index.js": "6a7ff51e964c2f1e24e3f3a90f41895bec230f07c3001eb29f45741ff99d7a83",
+    "call-bind-apply-helpers/package.json": "59639b628c6846f674857c6a613fd47e2e4d2a24036cdf0f7a62ac634f4c8a5f",
+    "call-bind-apply-helpers/reflectApply.js": "e3ee45fb4c54bdb5f76ad4ef42780da004412ddb6d668993de4b9014efe246ff",
+    "dunder-proto/get.js": "9671388b2fa2cbce2f4b8645cc1dedae2f182113a78c93dd142d987c2517dacf",
+    "dunder-proto/package.json": "24df71008e4225c858f389dd2728b76cf66b752256d42a38ed7930aacae7fe2b",
+    "es-errors/package.json": "1a0a0bcccc76b915cb64073317312840cf6363e9144b96f406d0059774dd5278",
+    "es-errors/type.js": "c71b2f41c15edb3824f50dd24df900495c8caaba5b6e9a80851b82bb2309827b",
+    "function-bind/implementation.js": "5c52eb40601e0716dafff9759cf28d8d4af3e2fc2e2c96384f43dbfd0f7370b5",
+    "function-bind/index.js": "12fa1b92429db25599f6fe118cbbb877f7f62b83cb9bfe2fc896b2d6a8110647",
+    "function-bind/package.json": "edb1c4faf4148e6e3d74ed8dbac1a1dc359a647ff4207aad4851396dc7a3559a",
+    "gopd/gOPD.js": "48a04dcb3fb5cccb6c8541a3a8227b8d9f881ea3ffef3177ac4bb0338556b839",
+    "gopd/index.js": "8f8092ee3aaa2932a71e9f264a9b273dc33f7c52f4cdb0815956fccf80230d8c",
+    "gopd/package.json": "33ace32dc861f6da9d1fd9d0a44c66e8c6ff3b13358d070683c1c2978ff5f19f"
+  },
+  "limitations": [
+    "Legacy setter, direct primitive lookup, opaque unclassified chains and metadata mutation remain guarded. No full suite run."
+  ]
+}

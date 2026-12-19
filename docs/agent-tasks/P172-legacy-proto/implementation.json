@@ -1,0 +1,113 @@
+{
+  "task": "P172",
+  "status": "implemented",
+  "implementer": "Codex uppercase_review",
+  "base": "d4a6673ba79b8596cae568213a748f280fbd203b",
+  "head": "50d2c115bed43d57a1328eecbac87e0c4b8c9221",
+  "verified": "50d2c115bed43d57a1328eecbac87e0c4b8c9221",
+  "before": {
+    "src/ASTResolvers.ts": "9869594795502b5a7476fb549de7e7ce6267735fc6f6ec8762100a16ca5f484a",
+    "src/Object/getOwnPropertyDescriptor.ts": "22048e97d17cd3ad0039f06685210cf84f5fd3aacc4dc89ff6a9fbe184b6bcfc",
+    "src/Object/getPrototypeOf.ts": "27752df55f0a5347d6fabdf6336b1fd1b9e932fe2d18d800a3290b7b95333d97",
+    "src/Object/prototype.ts": "65c69ccda5b6f1fc0d0d56a731022ac64e8acba7e915ad78b22496e723854f48",
+    "src/array/prototype.ts": "b989ef5178bdc85a566691b3702f0ec2cc37fadd028dd42a34f61106764ff5d8",
+    "test/instanceof.spec.ts": "a0b76bc2a0d00d26317928d67f4e903feb919adefbd8e2ea25c75adc637a6932",
+    "test/legacy-proto.spec.ts": "05e9f8f779536bcb46d89051a030bf3698327361c4134833e3c120ecc4b35b29",
+    "test/test262.spec.ts": "d10e9e04cf65911f7676f8d8e14d395209559f5826b0b65e9686f2abee30b905"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9869594795502b5a7476fb549de7e7ce6267735fc6f6ec8762100a16ca5f484a",
+    "src/Object/getOwnPropertyDescriptor.ts": "22048e97d17cd3ad0039f06685210cf84f5fd3aacc4dc89ff6a9fbe184b6bcfc",
+    "src/Object/getPrototypeOf.ts": "27752df55f0a5347d6fabdf6336b1fd1b9e932fe2d18d800a3290b7b95333d97",
+    "src/Object/prototype.ts": "65c69ccda5b6f1fc0d0d56a731022ac64e8acba7e915ad78b22496e723854f48",
+    "src/array/prototype.ts": "b989ef5178bdc85a566691b3702f0ec2cc37fadd028dd42a34f61106764ff5d8",
+    "test/instanceof.spec.ts": "a0b76bc2a0d00d26317928d67f4e903feb919adefbd8e2ea25c75adc637a6932",
+    "test/legacy-proto.spec.ts": "05e9f8f779536bcb46d89051a030bf3698327361c4134833e3c120ecc4b35b29",
+    "test/test262.spec.ts": "d10e9e04cf65911f7676f8d8e14d395209559f5826b0b65e9686f2abee30b905"
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "baseline": {
+      "head": "d4a6673ba79b8596cae568213a748f280fbd203b",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 15,
+      "modes": 24,
+      "green": 0,
+      "metadataBlocked": 3,
+      "active": 0,
+      "inactiveGreen": [],
+      "activeRed": []
+    },
+    "green": {
+      "head": "50d2c115bed43d57a1328eecbac87e0c4b8c9221",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 15,
+      "modes": 24,
+      "green": 2,
+      "metadataBlocked": 3,
+      "active": 2,
+      "inactiveGreen": [],
+      "activeRed": [],
+      "newGreen": [
+        "annexB/built-ins/Object/prototype/__proto__/get-ordinary-obj.js",
+        "annexB/built-ins/Object/prototype/__proto__/get-to-obj-abrupt.js"
+      ],
+      "lostGreen": []
+    },
+    "native": {
+      "node": "v24.21.0",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 15,
+      "modes": 30,
+      "failed": []
+    }
+  },
+  "checks": [
+    "17 red cases before implementation including ordinary inherited getter and inherited write guard migrations, revised ordinary link mutation assumption to supported interpreted functions after inspection. Numeric primitive direct lookup separately red before guard.",
+    "351 focused tests across 15 suites and 20 active Test262 variants passed. Typecheck passed, git diff --check clean.",
+    "Pinned Node comparisons cover descriptor identity, metadata and own presence, ordinary and array receivers, shadows, nullish TypeErrors and joined mutable interpreted function links.",
+    "15 package archives checked against yarn.lock and 71 package files verified byte for byte. Native get-intrinsic@1.3.1 returns %ThrowTypeError% from the descriptor. VM advanced from dunder-proto/get.js wrapper line 10 to get-proto/index.js wrapper line 13. Unchanged dunder-proto/get@1.0.1 import and bound getter invocation with array and null-prototype objects succeeded."
+  ],
+  "limitations": [
+    "Inherited assignment and detached setter invocation stay typed unsupported. Own data and null prototype writes remain ordinary. Partial and opaque receivers without known links, primitive direct wrapper lookup and intrinsic mutation remain guarded. Borrowing getter directly handles boxed primitive prototype identities in shared VM.",
+    "15 Test262 files surveyed. Three propertyHelper blocked, get-abrupt.js uses Proxy and nine further setter files remain incomplete. Two newly green files activated in both modes, all 30 variants passed pinned Node.",
+    "No Express changes, full suite, push or docs in this worker."
+  ],
+  "artifacts": {
+    "active.log": "97bc9b1a7c1665d96dc550cc5866ed6803f4f97f11ab7499e4bc79a1ab4b80e1",
+    "archive.json": "0f17615110f4be66c14eb6f64070b5e8b46843f714cb5ea41bc4e0b491f650b6",
+    "candidates.json": "9e810c5f990aa67211ab07236de41a6d5c1bfc36c39e8924ed0d2e24d9b81600",
+    "check.log": "2e1ab93ae8b61acd9aa2664247052025e5c9acea64549b14cfbb7ce501710150",
+    "check2.log": "19a780a2f7ed1a7cdc1e6fe7a5fa224fdbba65e26b2d72c4c1a9738e942b0e86",
+    "final-package.json": "52df11fb5f72f88819e175abbd0d9069b558403ee2d0392870f57544dbeca490",
+    "final-package.log": "0b4ba645ff1326206d95b0c2284b1a9d85387fc2d23a9040948aba3da0873711",
+    "focused.log": "efae5ee9d71984ee4fab14c9ed1bf1aebbf2e6d5cfc11acf4df3a6b06561a769",
+    "implement.py": "8f8930c94f656ca47a9d52af2446108609f5481825e8be1a1b00b81b0096118b",
+    "native-summary.json": "49f8ce1d14bf55146267db972f5bef47e0fff752f9e19fba159a79fe9deea7d4",
+    "native.cjs": "2ff794767fce21b9bf319cc66786f3caebd3fddb35aa0b411d266c869727dac1",
+    "native.json": "865efc5f02af62babd31b0297cfa51fecb44d4d50dbd971130a7fba77aa7c3a6",
+    "native.log": "1177750f09981e893d504f6eead7075a501364acb99a3b66cea30946acb47ffa",
+    "package-archives.json": "015cdcf74078daf6f07794320e5ca17e23477cf891809bb14bf747a93876df13",
+    "package-probe.ts": "dfd97df0b6e1dbece3034ea9dca470657e1588179304aeae26e73160b083d3a6",
+    "pre-candidates.json": "9e810c5f990aa67211ab07236de41a6d5c1bfc36c39e8924ed0d2e24d9b81600",
+    "pre-package.json": "52df11fb5f72f88819e175abbd0d9069b558403ee2d0392870f57544dbeca490",
+    "pre-package.log": "d14b16c7ae36c5e86eed12171e7b96632714fc44aa7a859c7a4f22843b4f6b61",
+    "pre-summary.json": "ca961905c1ea32fa02a70d5401995cc176a9221496a269d82b0c3c8f4d61f4e0",
+    "pre-summary.log": "ca961905c1ea32fa02a70d5401995cc176a9221496a269d82b0c3c8f4d61f4e0",
+    "pre-survey.log": "55ce6c5d4a930c5ee583a6583e6a6b9164115bab5cb323955f5c790d8118a227",
+    "red-candidates.json": "6f247d17b9772f525e4d857cf2d7169aa34762b493c00289676dc00c6d82ff5f",
+    "red-package.json": "daa4edc61a7d435bad17bc063ce45c7eab10fb108800dba3a42c4984167b14e4",
+    "red-package.log": "1fd5e96babb0009417b87d3e277393e1280372581ef4ffb36ef9f0f7031acc79",
+    "red-summary.json": "c4d99127c570cdcfd3917c764c590d3ed233de36f0ee947d45a25d3f2a9c86c3",
+    "red-summary.log": "c4d99127c570cdcfd3917c764c590d3ed233de36f0ee947d45a25d3f2a9c86c3",
+    "red-survey.log": "56d73a6d14cb902aaf9c6a771e79b8e9924d6600e52297e840a180757b982d2a",
+    "red.log": "672511ff050c3c2f4a0e834d3cd106f141cb4ee898b21faed2ea55ad467d374a",
+    "rhs.log": "c9bb991b8520dc2a915504a950f6751c591736adba970fd26487258a480ce6f3",
+    "summary.json": "6f55a9719f53faccfaa1824fccac0ba97582b518d35bd447fde43417e768f2d4",
+    "summary.log": "6f55a9719f53faccfaa1824fccac0ba97582b518d35bd447fde43417e768f2d4",
+    "survey.log": "e609ee055148846cfcf7a1171093e29b00f199e7e3229f8243691878603da2c5",
+    "survey.py": "16e5d05a09ef54a0506da0ef0f3d893134626c8f468e67278d7c107a1a7b43f5",
+    "type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

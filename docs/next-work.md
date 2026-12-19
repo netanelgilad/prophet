@@ -1,8 +1,8 @@
-# Next work after P171
+# Next work after P172
 
 ## Current checkpoint
 
-Check the inherited prototype getter used by dependencies.
+Follow the constructor prototype chain in get-intrinsic.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

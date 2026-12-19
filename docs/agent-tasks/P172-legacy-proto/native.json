@@ -1,0 +1,137 @@
+[
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/get-abrupt.js",
+    "sha256": "16c6438e2884feb5d00a97500c44458b5ac4922c922ae85613aa1951ac956246",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/get-fn-name.js",
+    "sha256": "64abbb345848f9b5c957849e13bc199aaa7d250e3ff2899f71eb113da34185ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/get-ordinary-obj.js",
+    "sha256": "9c6c4dddbd356392a5d111f560fd9332ab4ec61671b944a080b50b312ca91aae",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/get-to-obj-abrupt.js",
+    "sha256": "de6f49f1ecd05afce30678b5167f11e9e8f23d6bcff2bd1459470e6c35f42d98",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/prop-desc.js",
+    "sha256": "3af4b9f9a83cfdb7fc81da022406e72003107e5f919caac135d26e76c422a6df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-abrupt.js",
+    "sha256": "41f319682b0b0cbece19841427abef048215d058b00ee0b47809f146f83d7ba5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-cycle-shadowed.js",
+    "sha256": "0f6a5f09d004f26fcff8abcd723f33ae4af421af9474706bf1b3918adc00818c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-cycle.js",
+    "sha256": "01559db089b3094b9ec0eacbfdbcb21fd487224a85731cc46410ee730ce2c27e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-fn-name.js",
+    "sha256": "8307b806c65a38b893c7f5db1e0b1be9e091a3edff56301a0573f23e82a0ec3f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-immutable.js",
+    "sha256": "a208a6f4c7e23b4ed25c41f178b37575a5dabf0dd6fb4739195835d0132053d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-invalid-value.js",
+    "sha256": "d322be96896974f2544662f62c00915f7c761abedceff19a83a83fac42f459f4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-non-extensible.js",
+    "sha256": "f4685c69501bd7c7b88b7623a90c218f42deafd1c5b2fcc35d39a0bc1d0bfc51",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-non-obj-coercible.js",
+    "sha256": "dd43d7682f01eff8108b9ee0cbba3514a6959c7b3c1d13ca38019bb75c5cdc6b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-non-object.js",
+    "sha256": "568c9037c773cfeed02f325ecf7b55767f4d52da26482ff287c329deef626afb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "annexB/built-ins/Object/prototype/__proto__/set-ordinary-obj.js",
+    "sha256": "56b6ac38b6409d938ba34699eca1faaa28689db1d7e969ccb10a93155b1241a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]
