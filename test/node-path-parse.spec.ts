@@ -386,12 +386,9 @@ test("an open numeric input has a known TypeError but an unknown diagnostic stri
 
 for (const body of [
   'path.parse({});', 'path.parse([]);', 'path.parse(function() {});',
-  'path.parse({ toString: function() { throw "not string coercion"; } });',
-  'try { path.parse(null); } catch (error) { error.stack; }',
-  'try { path.parse(null); } catch (error) { error.toString(); }',
-  'try { path.parse(null); } catch (error) { error.constructor; }'
+  'path.parse({ toString: function() { throw "not string coercion"; } });'
 ]) {
-  test(`parse keeps unsupported diagnostics and reflection explicit: ${body}`, () => {
+  test(`parse rejects unsupported argument formatting: ${body}`, () => {
     // Verify the implemented parser before accepting a boundary rejection.
     expect(load('module.exports = path.parse("file.txt").ext;').value).toMatchObject({ value: ".txt" });
     expect(() => load(body)).toThrow(/[Pp]ath|Unmodeled (?:host )?property/);
@@ -411,3 +408,13 @@ for (const body of [
 ]) test(`parse metadata remains unfinished without a fabricated result: ${body}`, () => {
   expect(load(body).value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
 });
+
+for (const key of ["stack", "toString", "constructor"]) {
+  test(`parse error keeps unsupported ${key} reads explicit`, () => {
+    const access = key === "toString" ? "toString()" : key;
+    const body = `try { path.parse(null); } catch (error) { error.${access}; }`;
+    expect(load(body).value).toMatchObject({
+      type: "ExecutionBoundary", kind: "unsupported", message: `Unmodeled property read '${key}'`
+    });
+  });
+}

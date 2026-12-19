@@ -266,10 +266,17 @@ for (const [body, input] of [
 }
 
 for (const body of [
-  'path.normalize({});', 'path.join("valid", []);', 'path.normalize(function() {});',
-  'try { path.normalize(null); } catch (error) { error.toString(); }',
-  'try { path.normalize(null); } catch (error) { error.stack; }',
-  'try { path.normalize(null); } catch (error) { error.constructor; }'
+  'path.normalize({});', 'path.join("valid", []);', 'path.normalize(function() {});'
 ]) test(`legacy path diagnostic guard remains an engine failure: ${body}`, () => {
   expect(() => load(body)).toThrow(/[Pp]ath|Unmodeled (?:host )?property/);
 });
+
+for (const key of ["stack", "toString", "constructor"]) {
+  test(`normalize error keeps unsupported ${key} reads explicit`, () => {
+    const access = key === "toString" ? "toString()" : key;
+    const body = `try { path.normalize(null); } catch (error) { error.${access}; }`;
+    expect(load(body).value).toMatchObject({
+      type: "ExecutionBoundary", kind: "unsupported", message: `Unmodeled property read '${key}'`
+    });
+  });
+}
