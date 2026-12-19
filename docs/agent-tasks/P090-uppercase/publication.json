@@ -1,0 +1,10 @@
+{
+  "published": "6e07abf076feca860fe4078be8df7dac2ec1f544",
+  "source": "caaf07dbcbdff753bd4defbccd0a35b731022d50",
+  "ci": 50537962392,
+  "ciConclusion": "success",
+  "remoteReadback": "6e07abf076feca860fe4078be8df7dac2ec1f544",
+  "branch": "master",
+  "integration": "Authorized direct fast-forward after checking test and type-check on each candidate. GitHub reported the pull request bypass. No protection changes or force. The local master checkout with pending release work was left at 7546d96.",
+  "preservedOwnerFiles": 50
+}

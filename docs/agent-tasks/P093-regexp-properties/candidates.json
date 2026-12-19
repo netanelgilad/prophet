@@ -1,0 +1,4940 @@
+[
+  {
+    "file": "built-ins/RegExp/15.10.2.15-6-1.js",
+    "sha256": "371a6b078435472f3d4f3b2ffaa5ed277a067ff9028916bb448d1a019267b346",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.2.15-6-1.js",
+    "sha256": "371a6b078435472f3d4f3b2ffaa5ed277a067ff9028916bb448d1a019267b346",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.2.5-3-1.js",
+    "sha256": "30dc4a713761412451a00a090f47430c9c5cccde72514784bd4a8290e403e846",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.2.5-3-1.js",
+    "sha256": "30dc4a713761412451a00a090f47430c9c5cccde72514784bd4a8290e403e846",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-1.js",
+    "sha256": "d38ef39493ab50ef936dd66f801c6a4d6017f74458bb878bc25ae6a16874ef48",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-1.js",
+    "sha256": "d38ef39493ab50ef936dd66f801c6a4d6017f74458bb878bc25ae6a16874ef48",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-2.js",
+    "sha256": "23117a16aeb6059a9c1efbbd58b9e85ab573d291b5c1f00193d160d512f40cce",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-2.js",
+    "sha256": "23117a16aeb6059a9c1efbbd58b9e85ab573d291b5c1f00193d160d512f40cce",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-3.js",
+    "sha256": "1d48d0b7941510ed0da5df8cd48e4f099263a1d427f8a760c75c2d5e523cf1e8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-3.js",
+    "sha256": "1d48d0b7941510ed0da5df8cd48e4f099263a1d427f8a760c75c2d5e523cf1e8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-4.js",
+    "sha256": "27e47c38aaf5cc4154a7bccddf0cfdb37faa9057a6cb15bd10274d755516aa44",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/15.10.4.1-4.js",
+    "sha256": "27e47c38aaf5cc4154a7bccddf0cfdb37faa9057a6cb15bd10274d755516aa44",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T1.js",
+    "sha256": "e584c453d817ebeeaf3fda6e4b4c68a13f5079b20969273858921c6b1f072ef1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T1.js",
+    "sha256": "e584c453d817ebeeaf3fda6e4b4c68a13f5079b20969273858921c6b1f072ef1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T10.js",
+    "sha256": "81f5546d13f867f32285900c83481deddbb69fd4d42dcc5af825c7de6e7ba8fd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T10.js",
+    "sha256": "81f5546d13f867f32285900c83481deddbb69fd4d42dcc5af825c7de6e7ba8fd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T11.js",
+    "sha256": "ff733ca3f99d4629ef6764773181151a60d7c9893220bb09a3b2945e70b42a7f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T11.js",
+    "sha256": "ff733ca3f99d4629ef6764773181151a60d7c9893220bb09a3b2945e70b42a7f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T12.js",
+    "sha256": "25a32e0016e3276201b02477f3692792cffd1750469e545b89799dc10c6338d9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T12.js",
+    "sha256": "25a32e0016e3276201b02477f3692792cffd1750469e545b89799dc10c6338d9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T13.js",
+    "sha256": "fac09da0f6b49c826a30c3d12048cf44824aaba7ccb845145eca7e12dca13f9a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T13.js",
+    "sha256": "fac09da0f6b49c826a30c3d12048cf44824aaba7ccb845145eca7e12dca13f9a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T14.js",
+    "sha256": "766a4ed6d196ee28b5cf30966d627aad9434b9e6a3e7a978220d05d76e4ad79f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T14.js",
+    "sha256": "766a4ed6d196ee28b5cf30966d627aad9434b9e6a3e7a978220d05d76e4ad79f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T15.js",
+    "sha256": "47d580e0a046b124ee36675d8f14fc882ce3a6ee70089751635ad361b6cdd40d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T15.js",
+    "sha256": "47d580e0a046b124ee36675d8f14fc882ce3a6ee70089751635ad361b6cdd40d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T16.js",
+    "sha256": "0bffbb047de5158fe8245d02bbbc94c0e864ba656666e64377c344eb5fac217b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T16.js",
+    "sha256": "0bffbb047de5158fe8245d02bbbc94c0e864ba656666e64377c344eb5fac217b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T2.js",
+    "sha256": "c9108b1406a7fe49b94d896c3446f0ad8036479ea20c759f0a5600f0b0dd0ccf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T2.js",
+    "sha256": "c9108b1406a7fe49b94d896c3446f0ad8036479ea20c759f0a5600f0b0dd0ccf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T3.js",
+    "sha256": "97d2951cc48fef47c5d70e4f8e54f00930b2b0ce4831e3533f8cb3375bb76884",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T3.js",
+    "sha256": "97d2951cc48fef47c5d70e4f8e54f00930b2b0ce4831e3533f8cb3375bb76884",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T4.js",
+    "sha256": "97c03cc985023cff8caba200f96d693151052a00cb209eb3c65a1bfcf958db15",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T4.js",
+    "sha256": "97c03cc985023cff8caba200f96d693151052a00cb209eb3c65a1bfcf958db15",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T5.js",
+    "sha256": "8db8d3bfa8d21b8c7c6fc0aba20f642b586f95d08fd3723efe47506b781972d0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T5.js",
+    "sha256": "8db8d3bfa8d21b8c7c6fc0aba20f642b586f95d08fd3723efe47506b781972d0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T6.js",
+    "sha256": "544baa42561db63bd07025804c297e39a2240043917be77ce9d3d475b0d4173e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T6.js",
+    "sha256": "544baa42561db63bd07025804c297e39a2240043917be77ce9d3d475b0d4173e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T7.js",
+    "sha256": "5687c9a1f51e624180a0a8f35122f39e698fecb99bce7e97ab65351197019a2f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T7.js",
+    "sha256": "5687c9a1f51e624180a0a8f35122f39e698fecb99bce7e97ab65351197019a2f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T8.js",
+    "sha256": "73c1cccce7978465315d0c05469c24164b9f48c9dc7244c075f70a7b94f74a57",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T8.js",
+    "sha256": "73c1cccce7978465315d0c05469c24164b9f48c9dc7244c075f70a7b94f74a57",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T9.js",
+    "sha256": "522e5bb76e830a4aee7cce563a030986aff8c29b4e904511ebf55cf41f9a1aa4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.1_A1_T9.js",
+    "sha256": "522e5bb76e830a4aee7cce563a030986aff8c29b4e904511ebf55cf41f9a1aa4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.1_T1.js",
+    "sha256": "1320a737234e2ffa13ac68302f523a4560aa9cdef7b2cafc02c487b9d9c3663b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.1_T1.js",
+    "sha256": "1320a737234e2ffa13ac68302f523a4560aa9cdef7b2cafc02c487b9d9c3663b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.2_T1.js",
+    "sha256": "4cb1023a6b6938e0dfaf2b06c320e2474fd6e2e2fab5aa080d5c76e65a58a8a9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.2_T1.js",
+    "sha256": "4cb1023a6b6938e0dfaf2b06c320e2474fd6e2e2fab5aa080d5c76e65a58a8a9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.3_T1.js",
+    "sha256": "327a11e8253064a5c9aa727b608f9e5fea648a2eefed4a3fd3e62c59b203f1bc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.3_T1.js",
+    "sha256": "327a11e8253064a5c9aa727b608f9e5fea648a2eefed4a3fd3e62c59b203f1bc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.4_T1.js",
+    "sha256": "05e064df5820a6e5d02634f0f095bad7c365c9feda6b4eb789774f085098339a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.4_T1.js",
+    "sha256": "05e064df5820a6e5d02634f0f095bad7c365c9feda6b4eb789774f085098339a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.5_T1.js",
+    "sha256": "428b7987e248d1f34e3566c77668a42b2845a98cf14be9439a981186d29b5520",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A1.5_T1.js",
+    "sha256": "428b7987e248d1f34e3566c77668a42b2845a98cf14be9439a981186d29b5520",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A2.1_T1.js",
+    "sha256": "ce4518efed92766c9cb4e38952a08f7530b29a7687016650cb62542f7a308e6d",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A2.1_T1.js",
+    "sha256": "ce4518efed92766c9cb4e38952a08f7530b29a7687016650cb62542f7a308e6d",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A2.1_T2.js",
+    "sha256": "db0d287d5ec41a2513b664fb459f34c56e7884201294fc046411020989ade4e2",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A2.1_T2.js",
+    "sha256": "db0d287d5ec41a2513b664fb459f34c56e7884201294fc046411020989ade4e2",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A3.1_T1.js",
+    "sha256": "c8cd98ce729c9cd91ae3fcaadb4326e1650a1cd6ef64bed6b057869026fa6194",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A3.1_T1.js",
+    "sha256": "c8cd98ce729c9cd91ae3fcaadb4326e1650a1cd6ef64bed6b057869026fa6194",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A3.1_T2.js",
+    "sha256": "173eb604d399bbf612d9c1435dd48f67da09efad721f80dd718a991e85dd9786",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A3.1_T2.js",
+    "sha256": "173eb604d399bbf612d9c1435dd48f67da09efad721f80dd718a991e85dd9786",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T1.js",
+    "sha256": "33d0a72805b0dcd23a42c4049db20fbbc64fc5c503c689e4538080fc7d58a2b3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T1.js",
+    "sha256": "33d0a72805b0dcd23a42c4049db20fbbc64fc5c503c689e4538080fc7d58a2b3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T2.js",
+    "sha256": "4bf07e715a98e0506abedfc8a79ad641e125695fa5f8fae2afb9472842bfe6b0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T2.js",
+    "sha256": "4bf07e715a98e0506abedfc8a79ad641e125695fa5f8fae2afb9472842bfe6b0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T3.js",
+    "sha256": "f3b1453dbd26a99f9e52d45b5947962bfe84d9b30fc85e788c3d2141dde53b5d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A4.1_T3.js",
+    "sha256": "f3b1453dbd26a99f9e52d45b5947962bfe84d9b30fc85e788c3d2141dde53b5d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A5.1_T1.js",
+    "sha256": "bbb7073cc48f100e22c7a695daaa3f735829310aaeaf6b0c7c5f14420e3aa0a8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.10_A5.1_T1.js",
+    "sha256": "bbb7073cc48f100e22c7a695daaa3f735829310aaeaf6b0c7c5f14420e3aa0a8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T1.js",
+    "sha256": "14f22d4315ebdbd39c3c516054d1f4352c84df5ca07cd13c8f589d640624ea23",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T1.js",
+    "sha256": "14f22d4315ebdbd39c3c516054d1f4352c84df5ca07cd13c8f589d640624ea23",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T4.js",
+    "sha256": "c8bf38272f4ec04b85cac123c2f9a16596c42977763282e2b7c994f44f951f64",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T4.js",
+    "sha256": "c8bf38272f4ec04b85cac123c2f9a16596c42977763282e2b7c994f44f951f64",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T5.js",
+    "sha256": "d6ac48e81a5883dd813a58f1a40204550824fcfe611d44030b9cd90bde4a5ef3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T5.js",
+    "sha256": "d6ac48e81a5883dd813a58f1a40204550824fcfe611d44030b9cd90bde4a5ef3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T6.js",
+    "sha256": "02be6f7fe0524b6e7046dc97d1ef3bcea7a784ea39a0aefcfee8cbe89af633a7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T6.js",
+    "sha256": "02be6f7fe0524b6e7046dc97d1ef3bcea7a784ea39a0aefcfee8cbe89af633a7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T7.js",
+    "sha256": "312ba6cde9bd01490ff52d659c2db03506b2e89743e78e937c08f6f89c5e736a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T7.js",
+    "sha256": "312ba6cde9bd01490ff52d659c2db03506b2e89743e78e937c08f6f89c5e736a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T8.js",
+    "sha256": "cab5193c9d1a32c793441a1bfbd35a29716de08f9e1ea4b604a4bbd444b0895d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T8.js",
+    "sha256": "cab5193c9d1a32c793441a1bfbd35a29716de08f9e1ea4b604a4bbd444b0895d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T9.js",
+    "sha256": "9ada116d7a3044616e393184ca08bc7899ad3c3b2ad205d4c773dd4a67db984e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.11_A1_T9.js",
+    "sha256": "9ada116d7a3044616e393184ca08bc7899ad3c3b2ad205d4c773dd4a67db984e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.12_A3_T5.js",
+    "sha256": "6cda01d4e632ebcbce5c935930cf72dab2c725dc538c6e9228691991bb7a5b5a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.12_A3_T5.js",
+    "sha256": "6cda01d4e632ebcbce5c935930cf72dab2c725dc538c6e9228691991bb7a5b5a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.12_A4_T5.js",
+    "sha256": "1ae4fc034e75d58ab8a2395868b2022ecd72a049113d807891a183ccedbc05c1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.12_A4_T5.js",
+    "sha256": "1ae4fc034e75d58ab8a2395868b2022ecd72a049113d807891a183ccedbc05c1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T1.js",
+    "sha256": "5b5908295aa1ca5d658df3f06f61f88368b1486dcf5edc9d0df5ab55de838b89",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T1.js",
+    "sha256": "5b5908295aa1ca5d658df3f06f61f88368b1486dcf5edc9d0df5ab55de838b89",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T10.js",
+    "sha256": "4fea2bfe1905af86967342ee003352ab20e880b4f3607515e9669473ffc21bba",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T10.js",
+    "sha256": "4fea2bfe1905af86967342ee003352ab20e880b4f3607515e9669473ffc21bba",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T11.js",
+    "sha256": "9e7f64a971923e68098458b34ea5ead4be5f5f4cc31e6bccb1e5d4b49aff3c20",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T11.js",
+    "sha256": "9e7f64a971923e68098458b34ea5ead4be5f5f4cc31e6bccb1e5d4b49aff3c20",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T12.js",
+    "sha256": "dc340428d09988294d1b6b7fc0e66d71e99a378522911952775bf708bd8eccf9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T12.js",
+    "sha256": "dc340428d09988294d1b6b7fc0e66d71e99a378522911952775bf708bd8eccf9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T13.js",
+    "sha256": "515dc6bdcadca47e197253e67bb9f606200a55b7ee43975851634ef5aa1f6e0b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T13.js",
+    "sha256": "515dc6bdcadca47e197253e67bb9f606200a55b7ee43975851634ef5aa1f6e0b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T14.js",
+    "sha256": "1d42eb84ddc02611daeadf2c8167f2289a5b79ec844a0323b59fd1079088d2b1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T14.js",
+    "sha256": "1d42eb84ddc02611daeadf2c8167f2289a5b79ec844a0323b59fd1079088d2b1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T15.js",
+    "sha256": "ec1c000b00358d446418ff0bd7e4805a9373bfe2e142133c59832c5bfb79b40c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T15.js",
+    "sha256": "ec1c000b00358d446418ff0bd7e4805a9373bfe2e142133c59832c5bfb79b40c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T17.js",
+    "sha256": "6c58c99778a592b34951e6f23ffae46ee371153331ede565b4138b8def1f51e6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T17.js",
+    "sha256": "6c58c99778a592b34951e6f23ffae46ee371153331ede565b4138b8def1f51e6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T2.js",
+    "sha256": "5721238488a06272e17825a2c50db5c4f516e5d86137c0ecb619baf2c45af2d1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T2.js",
+    "sha256": "5721238488a06272e17825a2c50db5c4f516e5d86137c0ecb619baf2c45af2d1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T3.js",
+    "sha256": "441bc572ea6abd870f7cbcc2211b976e01e3b9894f32dc644a1fedc7c5a4a46f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T3.js",
+    "sha256": "441bc572ea6abd870f7cbcc2211b976e01e3b9894f32dc644a1fedc7c5a4a46f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T4.js",
+    "sha256": "7838f6c25c8f3b5265a6f5cb898f21b76421ed14330a15de2396f99a46dda096",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T4.js",
+    "sha256": "7838f6c25c8f3b5265a6f5cb898f21b76421ed14330a15de2396f99a46dda096",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T5.js",
+    "sha256": "27db010f195e34694e7819e1a9d10afa38d496030fdc2b4c58a92ae0b9a1bf80",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T5.js",
+    "sha256": "27db010f195e34694e7819e1a9d10afa38d496030fdc2b4c58a92ae0b9a1bf80",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T6.js",
+    "sha256": "57c79f28ae106e36559c7d1e6de96ce20948aafecc82804f64e387ceaaf01c52",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T6.js",
+    "sha256": "57c79f28ae106e36559c7d1e6de96ce20948aafecc82804f64e387ceaaf01c52",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T7.js",
+    "sha256": "664e7a92f0344daa668f91deec753578e5fe14b545e07980a2ed634edf3d04b1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T7.js",
+    "sha256": "664e7a92f0344daa668f91deec753578e5fe14b545e07980a2ed634edf3d04b1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T8.js",
+    "sha256": "87f01cfcee15d1ee5992e7c47de9e21007754b2aae3c893945e21d8b662f2937",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T8.js",
+    "sha256": "87f01cfcee15d1ee5992e7c47de9e21007754b2aae3c893945e21d8b662f2937",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T9.js",
+    "sha256": "180e4f4a41fb782d88025c07bdf922b7e9592c131de5e03cb8232a7282f05e24",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A1_T9.js",
+    "sha256": "180e4f4a41fb782d88025c07bdf922b7e9592c131de5e03cb8232a7282f05e24",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T1.js",
+    "sha256": "63cb958bafea55b28c86c4c59fedf034f0ad906568955db4d1f295a39b38cc2b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T1.js",
+    "sha256": "63cb958bafea55b28c86c4c59fedf034f0ad906568955db4d1f295a39b38cc2b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T2.js",
+    "sha256": "a4bc9693b1622c5b28c3c28b9056dc0852354ad8612636190e8ca61f8e384b37",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T2.js",
+    "sha256": "a4bc9693b1622c5b28c3c28b9056dc0852354ad8612636190e8ca61f8e384b37",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T3.js",
+    "sha256": "66aee35788c6ac87e6409ebf7a42564cad24697eedfecb666524cd007a20bb52",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T3.js",
+    "sha256": "66aee35788c6ac87e6409ebf7a42564cad24697eedfecb666524cd007a20bb52",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T4.js",
+    "sha256": "76a08127bc9595fe44ed2124e06da1611d722a885da0af5ebd1e76d2877044c9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T4.js",
+    "sha256": "76a08127bc9595fe44ed2124e06da1611d722a885da0af5ebd1e76d2877044c9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T5.js",
+    "sha256": "cea907b67eb6db714ca041dd1839d5bef6ef3b32fb84b673637e7339a0a9e8a4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T5.js",
+    "sha256": "cea907b67eb6db714ca041dd1839d5bef6ef3b32fb84b673637e7339a0a9e8a4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T6.js",
+    "sha256": "368543999688d4f291b5eadd6f9ca71dccf062653516d06e70c0f976e1525c43",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T6.js",
+    "sha256": "368543999688d4f291b5eadd6f9ca71dccf062653516d06e70c0f976e1525c43",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T7.js",
+    "sha256": "f3eca57e2dd830f96702354f883455337bc23a267a0b140336eb9bba3a7624f7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T7.js",
+    "sha256": "f3eca57e2dd830f96702354f883455337bc23a267a0b140336eb9bba3a7624f7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T8.js",
+    "sha256": "0d1bdbab0b303118be8b9108c4b943c9fa6631d2c6b103b3448f2ae966d04acd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A2_T8.js",
+    "sha256": "0d1bdbab0b303118be8b9108c4b943c9fa6631d2c6b103b3448f2ae966d04acd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T1.js",
+    "sha256": "892e812a89ae8c3504839bddbeb3756310bcd2e2707a5ec92fc7999d03821d6d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T1.js",
+    "sha256": "892e812a89ae8c3504839bddbeb3756310bcd2e2707a5ec92fc7999d03821d6d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T2.js",
+    "sha256": "e8a528a72571a12f411e93347a0f8e8f71dbdbe9b1b1e8140757a04502e6ab41",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T2.js",
+    "sha256": "e8a528a72571a12f411e93347a0f8e8f71dbdbe9b1b1e8140757a04502e6ab41",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T3.js",
+    "sha256": "01f49572c2b177e239cd96462765bfe7179165cbc91bd6e0ae86c8c5215a5b08",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T3.js",
+    "sha256": "01f49572c2b177e239cd96462765bfe7179165cbc91bd6e0ae86c8c5215a5b08",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T4.js",
+    "sha256": "c0de6d714bd85f22513f9ad44ea3910e9ddec974e7b936a72476752d6238a9d0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.13_A3_T4.js",
+    "sha256": "c0de6d714bd85f22513f9ad44ea3910e9ddec974e7b936a72476752d6238a9d0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T1.js",
+    "sha256": "ae4c19ab6059d9802fe1f6dadd7143f1cbd4eee926ae0c3ef9665115770fec89",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T1.js",
+    "sha256": "ae4c19ab6059d9802fe1f6dadd7143f1cbd4eee926ae0c3ef9665115770fec89",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T10.js",
+    "sha256": "2f68de573a8039899ddbd000db6c3f636d7e339c84c736a9932de042b324045f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T10.js",
+    "sha256": "2f68de573a8039899ddbd000db6c3f636d7e339c84c736a9932de042b324045f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T11.js",
+    "sha256": "cdd9ba896fe02b1cf2fb9c755719f3bca4776a642001d09d87401c9043b8b2de",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T11.js",
+    "sha256": "cdd9ba896fe02b1cf2fb9c755719f3bca4776a642001d09d87401c9043b8b2de",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T12.js",
+    "sha256": "d4805a02a5b9127eba6f114427e26668de81d2280f5d0b365c1cfff6b0faa506",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T12.js",
+    "sha256": "d4805a02a5b9127eba6f114427e26668de81d2280f5d0b365c1cfff6b0faa506",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T13.js",
+    "sha256": "7c092d1a870d9286867f1e7adb25522b4cc6dacb37af998f51adbc9bd018c3a3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T13.js",
+    "sha256": "7c092d1a870d9286867f1e7adb25522b4cc6dacb37af998f51adbc9bd018c3a3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T14.js",
+    "sha256": "ff586f5f28f4fc6dd4b8fc2b83d242857a4fb40e57992554733a9015b7a3901e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T14.js",
+    "sha256": "ff586f5f28f4fc6dd4b8fc2b83d242857a4fb40e57992554733a9015b7a3901e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T15.js",
+    "sha256": "44e7da41e2ee38ebbff177c083406e784b60ca6aa9ca546c60a058b80beaa8c5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T15.js",
+    "sha256": "44e7da41e2ee38ebbff177c083406e784b60ca6aa9ca546c60a058b80beaa8c5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T16.js",
+    "sha256": "04e30f635947c8f4778964ee0ba26ab466bb915a74333f443e8c0f2e3a536792",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T16.js",
+    "sha256": "04e30f635947c8f4778964ee0ba26ab466bb915a74333f443e8c0f2e3a536792",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T17.js",
+    "sha256": "761c0818e3a7857368b50474c466c730c31af952058cfac07c31a88549d6926e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T17.js",
+    "sha256": "761c0818e3a7857368b50474c466c730c31af952058cfac07c31a88549d6926e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T18.js",
+    "sha256": "237975672522c6fb8579fb4720d50aa7c46cc98ad34db56b867c092c4eb9ae4f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T18.js",
+    "sha256": "237975672522c6fb8579fb4720d50aa7c46cc98ad34db56b867c092c4eb9ae4f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T19.js",
+    "sha256": "b7a27453adfdbe0e2e8d2f72cf1fb1eaebf219260fd093def92d3eb9d079790d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T19.js",
+    "sha256": "b7a27453adfdbe0e2e8d2f72cf1fb1eaebf219260fd093def92d3eb9d079790d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T2.js",
+    "sha256": "fb2c19c68dd8f8727b0210db3b16dd5b08a13aa007ff5a2d709e16ffba5c0598",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T2.js",
+    "sha256": "fb2c19c68dd8f8727b0210db3b16dd5b08a13aa007ff5a2d709e16ffba5c0598",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T20.js",
+    "sha256": "ce5f773ec5232016f358db49e41257a47cc93933cac4f514ad8791671f732015",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T20.js",
+    "sha256": "ce5f773ec5232016f358db49e41257a47cc93933cac4f514ad8791671f732015",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T21.js",
+    "sha256": "56f151ac7afb677599ae864e10fe5078e5b41bf38ad2bee82d20a72557f10897",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T21.js",
+    "sha256": "56f151ac7afb677599ae864e10fe5078e5b41bf38ad2bee82d20a72557f10897",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T22.js",
+    "sha256": "e2ae7ed695a62fbf2a2684497a3f2cdcbdc81981269b5dd6cc15d1e69fc3bfcb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T22.js",
+    "sha256": "e2ae7ed695a62fbf2a2684497a3f2cdcbdc81981269b5dd6cc15d1e69fc3bfcb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T23.js",
+    "sha256": "1a3e185ccd6755318ef9be6d0f40509048f4e2077f2c262eed037a8f4a5f6290",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T23.js",
+    "sha256": "1a3e185ccd6755318ef9be6d0f40509048f4e2077f2c262eed037a8f4a5f6290",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T24.js",
+    "sha256": "9dc97f4801c638a494d73ab2be8ccb6ae2502f05afe5240663ab368c5c111378",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T24.js",
+    "sha256": "9dc97f4801c638a494d73ab2be8ccb6ae2502f05afe5240663ab368c5c111378",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T25.js",
+    "sha256": "d73eb47dff20f8f76491b89ca98e8c93996a7c1cb191e21d0c883dd4f8d99441",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T25.js",
+    "sha256": "d73eb47dff20f8f76491b89ca98e8c93996a7c1cb191e21d0c883dd4f8d99441",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T26.js",
+    "sha256": "ba74a1948dd35b861f894106bdb880c30e38c14a06d1191d5730d745124ec927",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T26.js",
+    "sha256": "ba74a1948dd35b861f894106bdb880c30e38c14a06d1191d5730d745124ec927",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T27.js",
+    "sha256": "75d00d8dedfaecc3f1ff2922ca3e8a32990242797e46cd5a686eae2f9094326c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T27.js",
+    "sha256": "75d00d8dedfaecc3f1ff2922ca3e8a32990242797e46cd5a686eae2f9094326c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T28.js",
+    "sha256": "f693282aa350d33b7f4ac4a3e5be330fe14e6a41afcebb8c5bc2ee10d835d558",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T28.js",
+    "sha256": "f693282aa350d33b7f4ac4a3e5be330fe14e6a41afcebb8c5bc2ee10d835d558",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T29.js",
+    "sha256": "1ed7328904e31d320a0b6a8737ec878e7f742b38d3953d943e666c6a0bab0c47",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T29.js",
+    "sha256": "1ed7328904e31d320a0b6a8737ec878e7f742b38d3953d943e666c6a0bab0c47",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T3.js",
+    "sha256": "c00131a943cbde969b7979154a90d37706ad7a7be80ff142cbc74df95eaf6884",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T3.js",
+    "sha256": "c00131a943cbde969b7979154a90d37706ad7a7be80ff142cbc74df95eaf6884",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T30.js",
+    "sha256": "6a68a7ebb4fbd5a7d867ba1ed62ed3783e4505f2b3c0a5c557aab33d2c973750",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T30.js",
+    "sha256": "6a68a7ebb4fbd5a7d867ba1ed62ed3783e4505f2b3c0a5c557aab33d2c973750",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T31.js",
+    "sha256": "362a528b2ff31df6e57a8125ed64a2d230cec0c738eeb280a4bed430aee1b442",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T31.js",
+    "sha256": "362a528b2ff31df6e57a8125ed64a2d230cec0c738eeb280a4bed430aee1b442",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T32.js",
+    "sha256": "6c2c85016c5c63c2d9c42679ed40c1ec0e8da6579393327d7d24584991f148ef",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T32.js",
+    "sha256": "6c2c85016c5c63c2d9c42679ed40c1ec0e8da6579393327d7d24584991f148ef",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T33.js",
+    "sha256": "a117bf1f016ce508f475a241f5a1aeb26a880f253d3e898beb65e40da4edb195",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T33.js",
+    "sha256": "a117bf1f016ce508f475a241f5a1aeb26a880f253d3e898beb65e40da4edb195",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T34.js",
+    "sha256": "cde850d523e37955d35bcc367e3cab4cd33b1645f643a15036530c4a911f99b0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T34.js",
+    "sha256": "cde850d523e37955d35bcc367e3cab4cd33b1645f643a15036530c4a911f99b0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T35.js",
+    "sha256": "875b74b7cb5c42ce9bf455300f171a0fb6fa93f4bc7f1cc96652e665920732b6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T35.js",
+    "sha256": "875b74b7cb5c42ce9bf455300f171a0fb6fa93f4bc7f1cc96652e665920732b6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T36.js",
+    "sha256": "a8105c33542afcc3334629861b53391a8572a2ab7942ae61c298f856f4ec1297",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T36.js",
+    "sha256": "a8105c33542afcc3334629861b53391a8572a2ab7942ae61c298f856f4ec1297",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T37.js",
+    "sha256": "fb47e9fb7312a2f2ebdfebf1577b05903572ca16c6b335dc0bc5b390fbeef60a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T37.js",
+    "sha256": "fb47e9fb7312a2f2ebdfebf1577b05903572ca16c6b335dc0bc5b390fbeef60a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T38.js",
+    "sha256": "8e9828d03320ed442738101e9b496979fcbb8d66d578c4d20f8f919d0ea7557b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T38.js",
+    "sha256": "8e9828d03320ed442738101e9b496979fcbb8d66d578c4d20f8f919d0ea7557b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T39.js",
+    "sha256": "751615262637fd48d2fd81af538f19c0f1c5a0fbfea5ec0880f477158fac8091",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T39.js",
+    "sha256": "751615262637fd48d2fd81af538f19c0f1c5a0fbfea5ec0880f477158fac8091",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T4.js",
+    "sha256": "16ede99bf462efdbe296af148cf61554ac5a38e58f40a49eca8748239acc59f6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T4.js",
+    "sha256": "16ede99bf462efdbe296af148cf61554ac5a38e58f40a49eca8748239acc59f6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T40.js",
+    "sha256": "0dde58bb206e2a9443afec756dd9024ac60d188e6e256a91a776344a79f4fcfd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T40.js",
+    "sha256": "0dde58bb206e2a9443afec756dd9024ac60d188e6e256a91a776344a79f4fcfd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T41.js",
+    "sha256": "df1ce4696953d0e89f687c40826c811f241ff44805d861ee099255f3dedb872b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T41.js",
+    "sha256": "df1ce4696953d0e89f687c40826c811f241ff44805d861ee099255f3dedb872b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T5.js",
+    "sha256": "3fa9b9251c822c2c9fa92f315e118dd164bb35367d59b5bedf6d4c86fe259c39",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T5.js",
+    "sha256": "3fa9b9251c822c2c9fa92f315e118dd164bb35367d59b5bedf6d4c86fe259c39",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T6.js",
+    "sha256": "d9a4db92b1664622b0b91d3cc71d0660c210936f9459b29a44e2b8d4e0586c48",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T6.js",
+    "sha256": "d9a4db92b1664622b0b91d3cc71d0660c210936f9459b29a44e2b8d4e0586c48",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T7.js",
+    "sha256": "3615cfdb7eea957fd708566d27367863a9e7f9241c4ed6d00645a473f74c0eb0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T7.js",
+    "sha256": "3615cfdb7eea957fd708566d27367863a9e7f9241c4ed6d00645a473f74c0eb0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T8.js",
+    "sha256": "8cb9fe897472a692398c452308a4f343547b0772b033b646b9708bf2750ad0c5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T8.js",
+    "sha256": "8cb9fe897472a692398c452308a4f343547b0772b033b646b9708bf2750ad0c5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T9.js",
+    "sha256": "ae7c0f39295d9b92b5207bf34a913a10b57097ea5a5006282f8f5ee2209bde3b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.15_A1_T9.js",
+    "sha256": "ae7c0f39295d9b92b5207bf34a913a10b57097ea5a5006282f8f5ee2209bde3b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T1.js",
+    "sha256": "e98118f4573d126eff8c872dea23ed4fdd59cb7c010e315cf43f10ba74b04d47",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T1.js",
+    "sha256": "e98118f4573d126eff8c872dea23ed4fdd59cb7c010e315cf43f10ba74b04d47",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T10.js",
+    "sha256": "255884a2bea5963c078d0f5506daad369a80ff18fcf3f0f79b7d46dce698c4a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T10.js",
+    "sha256": "255884a2bea5963c078d0f5506daad369a80ff18fcf3f0f79b7d46dce698c4a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T11.js",
+    "sha256": "86155d85b8f2d1602676d8de853cbaa9e2481525e01bbd20bcdb2ad33115cd30",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T11.js",
+    "sha256": "86155d85b8f2d1602676d8de853cbaa9e2481525e01bbd20bcdb2ad33115cd30",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T12.js",
+    "sha256": "33bf7a9a7d33dfce22da00e32c4b78ece2988eccbf06799a9ad29cf0266c46c9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T12.js",
+    "sha256": "33bf7a9a7d33dfce22da00e32c4b78ece2988eccbf06799a9ad29cf0266c46c9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T13.js",
+    "sha256": "058e1bfaba47f4a95c127b7b98689847a32f67d443ec690de770e1a9a6aee400",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T13.js",
+    "sha256": "058e1bfaba47f4a95c127b7b98689847a32f67d443ec690de770e1a9a6aee400",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T14.js",
+    "sha256": "4c00f1d8f254fd2a4d62f7553161532e519dfebdae72a0f0ac2394b95718b9d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T14.js",
+    "sha256": "4c00f1d8f254fd2a4d62f7553161532e519dfebdae72a0f0ac2394b95718b9d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T15.js",
+    "sha256": "c44e0b9e223cff5ad5197a5bc54c22eddfeae1bef1589df8dd20c5ab1f9da4a3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T15.js",
+    "sha256": "c44e0b9e223cff5ad5197a5bc54c22eddfeae1bef1589df8dd20c5ab1f9da4a3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T16.js",
+    "sha256": "d7ba9a6b8c7893370526cff1dca5c4c51e6e4b514109a9e63c2925d2c35576ff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T16.js",
+    "sha256": "d7ba9a6b8c7893370526cff1dca5c4c51e6e4b514109a9e63c2925d2c35576ff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T17.js",
+    "sha256": "24678472ee9bc76ebf0d3bb54667b67e9bf106570c3ba70858d7b969d398584c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T17.js",
+    "sha256": "24678472ee9bc76ebf0d3bb54667b67e9bf106570c3ba70858d7b969d398584c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T2.js",
+    "sha256": "75d75b18c538036a2a756e33320fbeb4f0cfc758c4e106ba722f43dfd4bca6f1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T2.js",
+    "sha256": "75d75b18c538036a2a756e33320fbeb4f0cfc758c4e106ba722f43dfd4bca6f1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T3.js",
+    "sha256": "a307aecdd7ef006a10d51edcbe907ead8345ce2ee0d0e235a2ae507bd57233d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T3.js",
+    "sha256": "a307aecdd7ef006a10d51edcbe907ead8345ce2ee0d0e235a2ae507bd57233d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T4.js",
+    "sha256": "ce04fcd8f1d445dda531b5211beec16b75c3800f8682598b566b5b4fd9597179",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T4.js",
+    "sha256": "ce04fcd8f1d445dda531b5211beec16b75c3800f8682598b566b5b4fd9597179",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T5.js",
+    "sha256": "0c207dc00ff5cabd74e4ab031188e502e5347c22452673b5812ba7106afd9633",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T5.js",
+    "sha256": "0c207dc00ff5cabd74e4ab031188e502e5347c22452673b5812ba7106afd9633",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T6.js",
+    "sha256": "4db56b6f919cac2374ec7b3f186af427725b15150977f158af4c82a2241eef6b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T6.js",
+    "sha256": "4db56b6f919cac2374ec7b3f186af427725b15150977f158af4c82a2241eef6b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T7.js",
+    "sha256": "574fbd2615d741ed2d5d20179c32ca902261c89eed5157940a924940e7d28702",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T7.js",
+    "sha256": "574fbd2615d741ed2d5d20179c32ca902261c89eed5157940a924940e7d28702",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T8.js",
+    "sha256": "e5b8b92b877e55cd1c69f59739f34c24a47e0c2a3978433550bf52c930e0cd40",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T8.js",
+    "sha256": "e5b8b92b877e55cd1c69f59739f34c24a47e0c2a3978433550bf52c930e0cd40",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T9.js",
+    "sha256": "1c7059d46b212b931e07987399549ba1b6d280dbfc2bbc90ffffe2e3ab37393e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.3_A1_T9.js",
+    "sha256": "1c7059d46b212b931e07987399549ba1b6d280dbfc2bbc90ffffe2e3ab37393e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T1.js",
+    "sha256": "02edf28ede47dd92b0b56038c97a9dc33322261c23da5af4966125ed15a797a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T1.js",
+    "sha256": "02edf28ede47dd92b0b56038c97a9dc33322261c23da5af4966125ed15a797a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T2.js",
+    "sha256": "20f267a7c6c737b828b445693681c758dd3e4f4c85fada08c40429f5f4f1e3ac",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T2.js",
+    "sha256": "20f267a7c6c737b828b445693681c758dd3e4f4c85fada08c40429f5f4f1e3ac",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T3.js",
+    "sha256": "b48150fcfa847be85237ee0a2d65952dbc9da59f1d4ade93879010ab69d3b07c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T3.js",
+    "sha256": "b48150fcfa847be85237ee0a2d65952dbc9da59f1d4ade93879010ab69d3b07c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T4.js",
+    "sha256": "40c94a63dae2881adc6156b4448dc8dbf972a6bb77b5f7d586d74bc03425aec8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T4.js",
+    "sha256": "40c94a63dae2881adc6156b4448dc8dbf972a6bb77b5f7d586d74bc03425aec8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T5.js",
+    "sha256": "5c8298037360c910e8f7996eaa19f9fe6e9c5454e44017b124c5aa8b0fc1460c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.5_A1_T5.js",
+    "sha256": "5c8298037360c910e8f7996eaa19f9fe6e9c5454e44017b124c5aa8b0fc1460c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T1.js",
+    "sha256": "1812ea6962e4c4f957fa2bd361d4c7e907fbb78becabc93865a9a96039201e40",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T1.js",
+    "sha256": "1812ea6962e4c4f957fa2bd361d4c7e907fbb78becabc93865a9a96039201e40",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T2.js",
+    "sha256": "0b1cca4b40faf37fb1472da42f03ca31785d3e3e8136629402e36635098ea992",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T2.js",
+    "sha256": "0b1cca4b40faf37fb1472da42f03ca31785d3e3e8136629402e36635098ea992",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T3.js",
+    "sha256": "bfd4a195c9f10fa3bc242c570119fb94396d56dfdf1e013ff68b7d352d3a3dfe",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T3.js",
+    "sha256": "bfd4a195c9f10fa3bc242c570119fb94396d56dfdf1e013ff68b7d352d3a3dfe",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T4.js",
+    "sha256": "80f1d677db71f555f1b54812e090405f0c1e1d33962c65e4932c83dba0819632",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T4.js",
+    "sha256": "80f1d677db71f555f1b54812e090405f0c1e1d33962c65e4932c83dba0819632",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T5.js",
+    "sha256": "637c22cb1b0f215d9befd923ae2d65c73c8960b7767ef003ea64c87b2e448786",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A1_T5.js",
+    "sha256": "637c22cb1b0f215d9befd923ae2d65c73c8960b7767ef003ea64c87b2e448786",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T1.js",
+    "sha256": "0fe07fb431be8bd264b41a929a0d981949a39d7c02769d013072c78c01ffaf32",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T1.js",
+    "sha256": "0fe07fb431be8bd264b41a929a0d981949a39d7c02769d013072c78c01ffaf32",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T10.js",
+    "sha256": "d96844aede55a29a93f273f8fa152548836d7bee8c268e0188b728918e8a7f07",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T10.js",
+    "sha256": "d96844aede55a29a93f273f8fa152548836d7bee8c268e0188b728918e8a7f07",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T2.js",
+    "sha256": "62566b6cfccb69f6494cb207f9b49b9935019b113ff3c1c4f64e2b814da7f25f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T2.js",
+    "sha256": "62566b6cfccb69f6494cb207f9b49b9935019b113ff3c1c4f64e2b814da7f25f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T3.js",
+    "sha256": "e60ae263b73b20ff33050520338d9c16fb60988eb44dd259ccbc43647fc0c20a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T3.js",
+    "sha256": "e60ae263b73b20ff33050520338d9c16fb60988eb44dd259ccbc43647fc0c20a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T4.js",
+    "sha256": "d05d5f20a11958cdd702d7cdadaa1af6784ec41e503a6618eefded8000c154f6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T4.js",
+    "sha256": "d05d5f20a11958cdd702d7cdadaa1af6784ec41e503a6618eefded8000c154f6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T5.js",
+    "sha256": "6e5dee930ee72b7ba4ee106ce8f5f82ac041571aa775663c509e8aca875fbb07",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T5.js",
+    "sha256": "6e5dee930ee72b7ba4ee106ce8f5f82ac041571aa775663c509e8aca875fbb07",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T6.js",
+    "sha256": "8d87ef6af1e09c3847a49d905dedb594c0d7db3ab7d55eb3dcb8b7e6b861697a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T6.js",
+    "sha256": "8d87ef6af1e09c3847a49d905dedb594c0d7db3ab7d55eb3dcb8b7e6b861697a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T7.js",
+    "sha256": "13fd197d9e7c1d3589e07228eb5e372d0eda559d5f3b2eb8138b42d9be4313b4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T7.js",
+    "sha256": "13fd197d9e7c1d3589e07228eb5e372d0eda559d5f3b2eb8138b42d9be4313b4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T8.js",
+    "sha256": "99470524dc84001fa86b606abf25113dbfe5808224efac7c97035e50d8b200dc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T8.js",
+    "sha256": "99470524dc84001fa86b606abf25113dbfe5808224efac7c97035e50d8b200dc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T9.js",
+    "sha256": "0ddf9af770fc56786025edf23926e8ca5cfe38859e922de3df309de4760b97bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A2_T9.js",
+    "sha256": "0ddf9af770fc56786025edf23926e8ca5cfe38859e922de3df309de4760b97bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T1.js",
+    "sha256": "08e57286d47a9a484c6e60b63216cefd2a16f3bb4d5d807c84ac6bf4c34e52ab",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T1.js",
+    "sha256": "08e57286d47a9a484c6e60b63216cefd2a16f3bb4d5d807c84ac6bf4c34e52ab",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T10.js",
+    "sha256": "e1118b3e97fc65102f83e553ad572d61b947e0935e4f00e8cbcd621c94e33644",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T10.js",
+    "sha256": "e1118b3e97fc65102f83e553ad572d61b947e0935e4f00e8cbcd621c94e33644",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T11.js",
+    "sha256": "1fda7375ca0941ebaf46e7af60d06cc9e934dadfdf154d2a632bbcbf596742e7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T11.js",
+    "sha256": "1fda7375ca0941ebaf46e7af60d06cc9e934dadfdf154d2a632bbcbf596742e7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T12.js",
+    "sha256": "3ebd99b629fa996f2533557f8c8d74fc9807345421fb7b62ea15c116ac0c0fbf",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T12.js",
+    "sha256": "3ebd99b629fa996f2533557f8c8d74fc9807345421fb7b62ea15c116ac0c0fbf",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T13.js",
+    "sha256": "01e362bbbf31e674b829e7c588f7482f256512a94e11a0e17ed341d705a30bcd",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T13.js",
+    "sha256": "01e362bbbf31e674b829e7c588f7482f256512a94e11a0e17ed341d705a30bcd",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T14.js",
+    "sha256": "e78a31104066d530913cfb5f042b192c00d8358c36f64c48b37b604d14fb57a7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T14.js",
+    "sha256": "e78a31104066d530913cfb5f042b192c00d8358c36f64c48b37b604d14fb57a7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T15.js",
+    "sha256": "39974319dab0a493bb647a657a058c23b3bf02370dd3d3401a727d593f8845d9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T15.js",
+    "sha256": "39974319dab0a493bb647a657a058c23b3bf02370dd3d3401a727d593f8845d9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T2.js",
+    "sha256": "6337f18f8e0ab0d749ecc0c57711d67e6456f56bb99e840d3467bfd76eaf4fb1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T2.js",
+    "sha256": "6337f18f8e0ab0d749ecc0c57711d67e6456f56bb99e840d3467bfd76eaf4fb1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T3.js",
+    "sha256": "cb38e69557eaed46b9db07f65851a047685f4a886038fd20c76e293f6cd5efb1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T3.js",
+    "sha256": "cb38e69557eaed46b9db07f65851a047685f4a886038fd20c76e293f6cd5efb1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T4.js",
+    "sha256": "d2e85bf1093d97284fe61e743f329e0dcaa9258b1bf80deabdb0000742ff8c07",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T4.js",
+    "sha256": "d2e85bf1093d97284fe61e743f329e0dcaa9258b1bf80deabdb0000742ff8c07",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T5.js",
+    "sha256": "e025ad003b9ef78148ab36cbcf23380cc7c0f2ab5e5093ce53ff2c161633df44",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T5.js",
+    "sha256": "e025ad003b9ef78148ab36cbcf23380cc7c0f2ab5e5093ce53ff2c161633df44",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T6.js",
+    "sha256": "85d88475bd49b47cbfe8c25e388086a8b26f04dbe1df02d1cf852c7dc8233e8d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T6.js",
+    "sha256": "85d88475bd49b47cbfe8c25e388086a8b26f04dbe1df02d1cf852c7dc8233e8d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T7.js",
+    "sha256": "ad4a14fa0d768e922a97d5e58c22cabc89b861ec6335a4d34448bb5f3c39a391",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T7.js",
+    "sha256": "ad4a14fa0d768e922a97d5e58c22cabc89b861ec6335a4d34448bb5f3c39a391",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T8.js",
+    "sha256": "2dde10e9554ecc1c33e9128c950ec0484d902452c9d1ac8399e13dec8a7a989f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T8.js",
+    "sha256": "2dde10e9554ecc1c33e9128c950ec0484d902452c9d1ac8399e13dec8a7a989f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T9.js",
+    "sha256": "e20648db97f19d850e7942832352e91dff7bebe6c21b0152b672341f603f84b1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A3_T9.js",
+    "sha256": "e20648db97f19d850e7942832352e91dff7bebe6c21b0152b672341f603f84b1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T1.js",
+    "sha256": "6d1319b600bbf6d73da28c59f46b9d6508f8a16d9bab8e8cf8764f4c83c298b6",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T1.js",
+    "sha256": "6d1319b600bbf6d73da28c59f46b9d6508f8a16d9bab8e8cf8764f4c83c298b6",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T2.js",
+    "sha256": "8f6be44c8af293945eca4b2bc138af48027ca9ca8d64e276128d6f54cfa91d96",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T2.js",
+    "sha256": "8f6be44c8af293945eca4b2bc138af48027ca9ca8d64e276128d6f54cfa91d96",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T3.js",
+    "sha256": "e200a976c10b5b9afeb536928d41105f4647da5dfef9685f9a5a2be0bc9b6af9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T3.js",
+    "sha256": "e200a976c10b5b9afeb536928d41105f4647da5dfef9685f9a5a2be0bc9b6af9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T4.js",
+    "sha256": "00c94d16c2cfd928ccd0379f884c44aadca77d14bf0eb601875027fc953b9db2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T4.js",
+    "sha256": "00c94d16c2cfd928ccd0379f884c44aadca77d14bf0eb601875027fc953b9db2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T5.js",
+    "sha256": "67b99f2a069b13d2358b02b1fed6bbe0f473d20623d7762d71f4637817e74e88",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T5.js",
+    "sha256": "67b99f2a069b13d2358b02b1fed6bbe0f473d20623d7762d71f4637817e74e88",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T6.js",
+    "sha256": "94690041292513eec3b99ec907fd7b7ae199905cfcae9f0751cd039cb788500a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T6.js",
+    "sha256": "94690041292513eec3b99ec907fd7b7ae199905cfcae9f0751cd039cb788500a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T7.js",
+    "sha256": "98f63a7a4ecdf067e6035e9b93746a85e831f2eb527ec21e515d202d8f2129df",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T7.js",
+    "sha256": "98f63a7a4ecdf067e6035e9b93746a85e831f2eb527ec21e515d202d8f2129df",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T8.js",
+    "sha256": "4dd5acd25f7f4b1b5ec0cf22cb5ff3416a76228e3c202a0b469769cb4191e1b5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A4_T8.js",
+    "sha256": "4dd5acd25f7f4b1b5ec0cf22cb5ff3416a76228e3c202a0b469769cb4191e1b5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A5_T1.js",
+    "sha256": "a138cb81b6eb749199294a95b39186f7ec70ec2da2e0189a2dd8b54370053978",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A5_T1.js",
+    "sha256": "a138cb81b6eb749199294a95b39186f7ec70ec2da2e0189a2dd8b54370053978",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A5_T2.js",
+    "sha256": "43e3d582ee31780a40983935bb031bec042c34a21c92d36d0e790fe31aa6ae72",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A5_T2.js",
+    "sha256": "43e3d582ee31780a40983935bb031bec042c34a21c92d36d0e790fe31aa6ae72",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T1.js",
+    "sha256": "2746be15ea48472698b31b8188f6f21ee086ecfc74485d96537b1dc76cc14b54",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T1.js",
+    "sha256": "2746be15ea48472698b31b8188f6f21ee086ecfc74485d96537b1dc76cc14b54",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T2.js",
+    "sha256": "471c50d1fa772b3e1f45784e10794ccce788fc149addca3752671632227d2566",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T2.js",
+    "sha256": "471c50d1fa772b3e1f45784e10794ccce788fc149addca3752671632227d2566",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T3.js",
+    "sha256": "dc08807c16ea999b4ccbf1f4d69f81d2bbe6a01c574e40d624a1ecda8fc2fc06",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T3.js",
+    "sha256": "dc08807c16ea999b4ccbf1f4d69f81d2bbe6a01c574e40d624a1ecda8fc2fc06",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T4.js",
+    "sha256": "45ea475fd28dddcc43e53b2a61e8a2f6a012fc1227532fad29c11baa22ce26db",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.6_A6_T4.js",
+    "sha256": "45ea475fd28dddcc43e53b2a61e8a2f6a012fc1227532fad29c11baa22ce26db",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T1.js",
+    "sha256": "ee29248ddf12f7259fc807e042ffdc4ef7e4e3553ea8329202689b6307f0d1bf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T1.js",
+    "sha256": "ee29248ddf12f7259fc807e042ffdc4ef7e4e3553ea8329202689b6307f0d1bf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T10.js",
+    "sha256": "e0a824b9cfbfc065ddb0561243716a933aae45caeea238ebb86d35674e468b30",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T10.js",
+    "sha256": "e0a824b9cfbfc065ddb0561243716a933aae45caeea238ebb86d35674e468b30",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T11.js",
+    "sha256": "1cef08f21b2afa5205d3fbca323e7d7b52da9467de529c5244a2eeec4ce40797",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T11.js",
+    "sha256": "1cef08f21b2afa5205d3fbca323e7d7b52da9467de529c5244a2eeec4ce40797",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T12.js",
+    "sha256": "6c93ea625d818d6dfe330c1063cb93a7717c8645afdbfa23cf2d60894e035853",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T12.js",
+    "sha256": "6c93ea625d818d6dfe330c1063cb93a7717c8645afdbfa23cf2d60894e035853",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T2.js",
+    "sha256": "aaefa7cc8fc3d79395f69e8599126a22ba6ffdb95b33148354f746ae3d0a4d9c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T2.js",
+    "sha256": "aaefa7cc8fc3d79395f69e8599126a22ba6ffdb95b33148354f746ae3d0a4d9c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T3.js",
+    "sha256": "92736bcc3d27ea2733c7f1a11fa369ebc294b01cd672cb43e783e1005bb88edb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T3.js",
+    "sha256": "92736bcc3d27ea2733c7f1a11fa369ebc294b01cd672cb43e783e1005bb88edb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T4.js",
+    "sha256": "38c811fc2ac1d4bce12299d69ca77b30fad6f694f0e2e437d8e169cbb7edf8f8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T4.js",
+    "sha256": "38c811fc2ac1d4bce12299d69ca77b30fad6f694f0e2e437d8e169cbb7edf8f8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T5.js",
+    "sha256": "34efa54e96eac4903def3f9b79c820eeb86678bd34d61ee08fca1f1f1f96c7ea",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T5.js",
+    "sha256": "34efa54e96eac4903def3f9b79c820eeb86678bd34d61ee08fca1f1f1f96c7ea",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T6.js",
+    "sha256": "834da30559d946e7c2b0ddeb8f8295e136f693565786d399ccf06ae6b39567c4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T6.js",
+    "sha256": "834da30559d946e7c2b0ddeb8f8295e136f693565786d399ccf06ae6b39567c4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T7.js",
+    "sha256": "fafcf610d3c31bb4c16afb773c8d42b14a13c18a77091613ec667ff12f6ce18e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T7.js",
+    "sha256": "fafcf610d3c31bb4c16afb773c8d42b14a13c18a77091613ec667ff12f6ce18e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T8.js",
+    "sha256": "c6684ecdad2000ff20889364af3146e9fb4b8f97ecd850ceb7e4aef0cebb3b4c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T8.js",
+    "sha256": "c6684ecdad2000ff20889364af3146e9fb4b8f97ecd850ceb7e4aef0cebb3b4c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T9.js",
+    "sha256": "68dd86ebe70b7067bc2410bcd44bb332b431a07e86a8f88b6a346232d68aa0e1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A1_T9.js",
+    "sha256": "68dd86ebe70b7067bc2410bcd44bb332b431a07e86a8f88b6a346232d68aa0e1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T1.js",
+    "sha256": "744cc06370136adb5c92bd0d277a563efdb312cb9e8d705d646c3d1e88716b86",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T1.js",
+    "sha256": "744cc06370136adb5c92bd0d277a563efdb312cb9e8d705d646c3d1e88716b86",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T2.js",
+    "sha256": "1271bc2b8a7edeea7a58c394fec1a294b794c0a8320ae22b3b5dc63f0b8ff525",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T2.js",
+    "sha256": "1271bc2b8a7edeea7a58c394fec1a294b794c0a8320ae22b3b5dc63f0b8ff525",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T3.js",
+    "sha256": "1568abed4bd0cff041ac4013c48b5db5e75ce3b69529a6b4581bcccc190fec17",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T3.js",
+    "sha256": "1568abed4bd0cff041ac4013c48b5db5e75ce3b69529a6b4581bcccc190fec17",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T4.js",
+    "sha256": "b4dab821f8c8fb892b49ae7c66908f8746f58e4b1e0af215d320f34282f3d5cc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A2_T4.js",
+    "sha256": "b4dab821f8c8fb892b49ae7c66908f8746f58e4b1e0af215d320f34282f3d5cc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T1.js",
+    "sha256": "ae5fd3c38963a300a678d39179dbef45678010e4f561d92c3faa1c5d21481cea",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T1.js",
+    "sha256": "ae5fd3c38963a300a678d39179dbef45678010e4f561d92c3faa1c5d21481cea",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T10.js",
+    "sha256": "aea759ebe6d3c3b90bee5404fa18df7b428ed1e36c385e4ef20723bd3805a6b5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T10.js",
+    "sha256": "aea759ebe6d3c3b90bee5404fa18df7b428ed1e36c385e4ef20723bd3805a6b5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T11.js",
+    "sha256": "c4178519aeee3a5223cb8ae755b1e4e9204e1b31e8c8fca10863e7d95536e0c4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T11.js",
+    "sha256": "c4178519aeee3a5223cb8ae755b1e4e9204e1b31e8c8fca10863e7d95536e0c4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T12.js",
+    "sha256": "ff63a7e2832681a5b747a6e6bcf32b65e15f56f87b5faf479838e9f093831686",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T12.js",
+    "sha256": "ff63a7e2832681a5b747a6e6bcf32b65e15f56f87b5faf479838e9f093831686",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T13.js",
+    "sha256": "40b3aa9402303b80eb5a05fc6cc2095300d15b4814082118857e2df7d8716ad4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T13.js",
+    "sha256": "40b3aa9402303b80eb5a05fc6cc2095300d15b4814082118857e2df7d8716ad4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T14.js",
+    "sha256": "d2be62fa3c1f7b72ae185294611bec741d2fabdb8d7bcdf616c5b30bd6a8de7d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T14.js",
+    "sha256": "d2be62fa3c1f7b72ae185294611bec741d2fabdb8d7bcdf616c5b30bd6a8de7d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T2.js",
+    "sha256": "27aab66436521c21a73c7868aafe41424462a845f17cfa2835e26f6a08e264b9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T2.js",
+    "sha256": "27aab66436521c21a73c7868aafe41424462a845f17cfa2835e26f6a08e264b9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T3.js",
+    "sha256": "b12ffb8e1ecc47fa519b03f27c3c35a2df51177e7fed048c5250a42658432954",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T3.js",
+    "sha256": "b12ffb8e1ecc47fa519b03f27c3c35a2df51177e7fed048c5250a42658432954",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T4.js",
+    "sha256": "86291e64c00f859baee5dc11acd87f2a821ee0bba3615011757e5a0e1bab0641",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T4.js",
+    "sha256": "86291e64c00f859baee5dc11acd87f2a821ee0bba3615011757e5a0e1bab0641",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T5.js",
+    "sha256": "5d13506f358faec459db280e20d19878898e685fdad7c71125cf9992ece67c6b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T5.js",
+    "sha256": "5d13506f358faec459db280e20d19878898e685fdad7c71125cf9992ece67c6b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T6.js",
+    "sha256": "a1748ce581abf25f2db0df859c4164e2ef20a461b16076b3aad448bfccb88ed4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T6.js",
+    "sha256": "a1748ce581abf25f2db0df859c4164e2ef20a461b16076b3aad448bfccb88ed4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T7.js",
+    "sha256": "2a03fb575beb7b7bc8cbc5245b972816cda913597e74fffbe184626a5c24f6ed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T7.js",
+    "sha256": "2a03fb575beb7b7bc8cbc5245b972816cda913597e74fffbe184626a5c24f6ed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T8.js",
+    "sha256": "810c61485e30f2b059b22ca3811a54f3c0377c98c36361a084e18d415f46f0cd",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T8.js",
+    "sha256": "810c61485e30f2b059b22ca3811a54f3c0377c98c36361a084e18d415f46f0cd",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T9.js",
+    "sha256": "4d708af684bb1fe8a7c4ea4fd1ae759633e69135f385a55052eb0dd536d3080e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A3_T9.js",
+    "sha256": "4d708af684bb1fe8a7c4ea4fd1ae759633e69135f385a55052eb0dd536d3080e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T1.js",
+    "sha256": "3bb64a480a68889ae723faf9f23dc72c8477723a9c0b74046e61eb2d071fca8a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T1.js",
+    "sha256": "3bb64a480a68889ae723faf9f23dc72c8477723a9c0b74046e61eb2d071fca8a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T10.js",
+    "sha256": "96c44fadd18a7b0ba68a870d57e50c698cd14562b0ef038e1c47ebe6c584bad0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T10.js",
+    "sha256": "96c44fadd18a7b0ba68a870d57e50c698cd14562b0ef038e1c47ebe6c584bad0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T11.js",
+    "sha256": "8f34d8b1bf6af03f5b7d907e69aa02ef25a28b1558b53d95c06e2d9f23fd72de",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T11.js",
+    "sha256": "8f34d8b1bf6af03f5b7d907e69aa02ef25a28b1558b53d95c06e2d9f23fd72de",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T12.js",
+    "sha256": "765edbf5bc474e87174bcd836f1dbba46ea20b5ae2a4121ebf9a3cffd68505cc",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T12.js",
+    "sha256": "765edbf5bc474e87174bcd836f1dbba46ea20b5ae2a4121ebf9a3cffd68505cc",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T13.js",
+    "sha256": "83377394084db0bf43b4794c653a1e292cbd0fdab67d4224f41302049d654ea7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T13.js",
+    "sha256": "83377394084db0bf43b4794c653a1e292cbd0fdab67d4224f41302049d654ea7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T14.js",
+    "sha256": "dc1cedd234047afa2f001bae6f6178714ba52cb477b5b18d739018fc9fd2d477",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T14.js",
+    "sha256": "dc1cedd234047afa2f001bae6f6178714ba52cb477b5b18d739018fc9fd2d477",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T15.js",
+    "sha256": "50b8a5d344b54da881ff3328a26cd257e1f96080370ff40dbf0680e61b1ba465",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T15.js",
+    "sha256": "50b8a5d344b54da881ff3328a26cd257e1f96080370ff40dbf0680e61b1ba465",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T16.js",
+    "sha256": "4c957f95ace30dd12c327d13bf25a9ca515ff994f36a22c0b403cd8c4ab213ad",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T16.js",
+    "sha256": "4c957f95ace30dd12c327d13bf25a9ca515ff994f36a22c0b403cd8c4ab213ad",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T17.js",
+    "sha256": "7fea813822acc0b01934d89be1150f1f6239ed37275dd1b4ee2cbc6d8f7977c0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T17.js",
+    "sha256": "7fea813822acc0b01934d89be1150f1f6239ed37275dd1b4ee2cbc6d8f7977c0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T18.js",
+    "sha256": "eac91f94678c3416f76f6984049cc8649fd2e4f30ed9a7f95e5995a93da8c2f5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T18.js",
+    "sha256": "eac91f94678c3416f76f6984049cc8649fd2e4f30ed9a7f95e5995a93da8c2f5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T19.js",
+    "sha256": "1b440174b15b713838565dea0f9de2b9f7bad01c8eef7164ae867acb2f9d8d42",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T19.js",
+    "sha256": "1b440174b15b713838565dea0f9de2b9f7bad01c8eef7164ae867acb2f9d8d42",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T2.js",
+    "sha256": "af65d475fc44782081be22d2ff03377b5a95b05d2e09b27fcd71824f92f64561",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T2.js",
+    "sha256": "af65d475fc44782081be22d2ff03377b5a95b05d2e09b27fcd71824f92f64561",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T20.js",
+    "sha256": "ab0bbf825573aebe3f6f241cb8d5c74744eb6e7fcdf8ffa8978c1860225f4254",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T20.js",
+    "sha256": "ab0bbf825573aebe3f6f241cb8d5c74744eb6e7fcdf8ffa8978c1860225f4254",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T21.js",
+    "sha256": "61acb22165b1315691b3d2fa86d75018aa7bcbf5a6629c41104454323a379857",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T21.js",
+    "sha256": "61acb22165b1315691b3d2fa86d75018aa7bcbf5a6629c41104454323a379857",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T3.js",
+    "sha256": "7839d80272a6896c0bb39336cca92a02c19e2dd9596d6459e633c61fad4776c8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T3.js",
+    "sha256": "7839d80272a6896c0bb39336cca92a02c19e2dd9596d6459e633c61fad4776c8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T4.js",
+    "sha256": "e1ffe77034073188f0ccbe4ff39b5ab2b6bd5eeb0e9c4d2441ef8a7dc5699648",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T4.js",
+    "sha256": "e1ffe77034073188f0ccbe4ff39b5ab2b6bd5eeb0e9c4d2441ef8a7dc5699648",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T5.js",
+    "sha256": "8960da72b4def5061d35eadb6719794993250f6c62d0381e776a6d0abefe45ad",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T5.js",
+    "sha256": "8960da72b4def5061d35eadb6719794993250f6c62d0381e776a6d0abefe45ad",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T6.js",
+    "sha256": "002273927de464d035f3ddd576f42a1efe9426db1ccffd5b5e6c1c6f25f7e41c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T6.js",
+    "sha256": "002273927de464d035f3ddd576f42a1efe9426db1ccffd5b5e6c1c6f25f7e41c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T7.js",
+    "sha256": "85fc3d28b2585777a4fa8a211537de9a65e8999feed88174adfbbf503f26413f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T7.js",
+    "sha256": "85fc3d28b2585777a4fa8a211537de9a65e8999feed88174adfbbf503f26413f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T8.js",
+    "sha256": "ebf8dbcd7302566481703c82d0f276d5ebf1828b8c255deb711127d62183a3ab",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T8.js",
+    "sha256": "ebf8dbcd7302566481703c82d0f276d5ebf1828b8c255deb711127d62183a3ab",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T9.js",
+    "sha256": "f76a3cbabc91d8d38f4eea90da6ebf2f2e8602d34605501e516bf8ae3525e8c4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A4_T9.js",
+    "sha256": "f76a3cbabc91d8d38f4eea90da6ebf2f2e8602d34605501e516bf8ae3525e8c4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T1.js",
+    "sha256": "ae924ca564766647ea0b43a2840935498b06f037ced43f861a82af8b7a5dac69",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T1.js",
+    "sha256": "ae924ca564766647ea0b43a2840935498b06f037ced43f861a82af8b7a5dac69",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T10.js",
+    "sha256": "4dcbf85ed472d182fb70a249cc2e4d0f43a0a4919eb87bb233859b24bd1e6bca",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T10.js",
+    "sha256": "4dcbf85ed472d182fb70a249cc2e4d0f43a0a4919eb87bb233859b24bd1e6bca",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T11.js",
+    "sha256": "e18c502bc2f769a28a7abe22a90026f96974dd0f2c5427447b9d70bb225eb915",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T11.js",
+    "sha256": "e18c502bc2f769a28a7abe22a90026f96974dd0f2c5427447b9d70bb225eb915",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T12.js",
+    "sha256": "1600e9e2c87aee9ddc6cd3b67b45290d3c9db78ad6b99c4da02316065acfed21",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T12.js",
+    "sha256": "1600e9e2c87aee9ddc6cd3b67b45290d3c9db78ad6b99c4da02316065acfed21",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T2.js",
+    "sha256": "41b1299bb1bb9183f65f5634d44aff2a513fdd20f1cb4708340b6f3fd83bd1ed",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T2.js",
+    "sha256": "41b1299bb1bb9183f65f5634d44aff2a513fdd20f1cb4708340b6f3fd83bd1ed",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T3.js",
+    "sha256": "ac88b1b093a4edd9d634959a12fefd2e576930a76866ccf7916b273489bbed80",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T3.js",
+    "sha256": "ac88b1b093a4edd9d634959a12fefd2e576930a76866ccf7916b273489bbed80",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T4.js",
+    "sha256": "2e2cdcc2212a6daf49095ab191d715f92f1e05bed7f8fb46fc8c6da7330bce10",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T4.js",
+    "sha256": "2e2cdcc2212a6daf49095ab191d715f92f1e05bed7f8fb46fc8c6da7330bce10",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T5.js",
+    "sha256": "07647906300c2ad632f77ecebd8de6b5ed0086d830506971395a8f143ec8368a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T5.js",
+    "sha256": "07647906300c2ad632f77ecebd8de6b5ed0086d830506971395a8f143ec8368a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T6.js",
+    "sha256": "12d357b8a5dfe9b67082bea5efad099f8154467ce4e865950f59f99ded99978e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T6.js",
+    "sha256": "12d357b8a5dfe9b67082bea5efad099f8154467ce4e865950f59f99ded99978e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T7.js",
+    "sha256": "189b40c20a59971afe049cb39b28f542e7c9acd7c4707656cfde5b104bda812d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T7.js",
+    "sha256": "189b40c20a59971afe049cb39b28f542e7c9acd7c4707656cfde5b104bda812d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T8.js",
+    "sha256": "210f23e641a7e947d11859fc476e30b412d0067f0672076744a489282db563df",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T8.js",
+    "sha256": "210f23e641a7e947d11859fc476e30b412d0067f0672076744a489282db563df",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T9.js",
+    "sha256": "387343f46b41262ea370f93113d778ae8ad2f94dc9ce97b47f5795f8f06b304a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A5_T9.js",
+    "sha256": "387343f46b41262ea370f93113d778ae8ad2f94dc9ce97b47f5795f8f06b304a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T1.js",
+    "sha256": "9907dd217e483f862599064b19abf366fc7d5eafe62ad0b0578978b425cdcfa3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T1.js",
+    "sha256": "9907dd217e483f862599064b19abf366fc7d5eafe62ad0b0578978b425cdcfa3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T2.js",
+    "sha256": "78117319003e2c3b33196af2fe654fed5196449f9814e7ce139e99bc9a8fb5b1",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T2.js",
+    "sha256": "78117319003e2c3b33196af2fe654fed5196449f9814e7ce139e99bc9a8fb5b1",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T3.js",
+    "sha256": "c5ce78ac482f1ca918fb72336e4178039b3ecdf4a131f16659a9dcf98d5858d3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T3.js",
+    "sha256": "c5ce78ac482f1ca918fb72336e4178039b3ecdf4a131f16659a9dcf98d5858d3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T4.js",
+    "sha256": "d0c8c11d23cbe0b9810f12b6672b06ede9e4de1e896654f3db73579e48342b94",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T4.js",
+    "sha256": "d0c8c11d23cbe0b9810f12b6672b06ede9e4de1e896654f3db73579e48342b94",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T5.js",
+    "sha256": "0ac2c20e4a3b6238286599a6d9ce22e6eea794723b0cc8e09df283145d78ec43",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T5.js",
+    "sha256": "0ac2c20e4a3b6238286599a6d9ce22e6eea794723b0cc8e09df283145d78ec43",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T6.js",
+    "sha256": "844188825e84892cc603a79e9bd84077ed81e969fcb2dbb0cbaa00f69313f1a6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.7_A6_T6.js",
+    "sha256": "844188825e84892cc603a79e9bd84077ed81e969fcb2dbb0cbaa00f69313f1a6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T1.js",
+    "sha256": "3c4fa81eba7ba0d73340c9813e9b5b63c1c1ed05984b7c6b64b984ee8c475924",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T1.js",
+    "sha256": "3c4fa81eba7ba0d73340c9813e9b5b63c1c1ed05984b7c6b64b984ee8c475924",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T2.js",
+    "sha256": "b405835f704535bc88386e5386fcfdde1c32ad597c8d7d83afba87967198292e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T2.js",
+    "sha256": "b405835f704535bc88386e5386fcfdde1c32ad597c8d7d83afba87967198292e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T3.js",
+    "sha256": "0fe369b59e638dc3f6aedec0b794909e7894d1a52206ff0e42c6ee07c75ebca0",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T3.js",
+    "sha256": "0fe369b59e638dc3f6aedec0b794909e7894d1a52206ff0e42c6ee07c75ebca0",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T4.js",
+    "sha256": "65cf80eb95188a0bd3d4af4c0a2e90f14152fade3dd48b90990f06968b6edb3e",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T4.js",
+    "sha256": "65cf80eb95188a0bd3d4af4c0a2e90f14152fade3dd48b90990f06968b6edb3e",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T5.js",
+    "sha256": "85609f138c487b947e5f0528873d337b2e9e9f3e5b507aea7795672108014081",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A1_T5.js",
+    "sha256": "85609f138c487b947e5f0528873d337b2e9e9f3e5b507aea7795672108014081",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T1.js",
+    "sha256": "64b8f73916ea04bf91dce4da364b1a40168d80d8e9d1b0f5371adcf1a5d23fd9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T1.js",
+    "sha256": "64b8f73916ea04bf91dce4da364b1a40168d80d8e9d1b0f5371adcf1a5d23fd9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T10.js",
+    "sha256": "a74da1f82881ffd03147609ae575894acc7242296e0fed4c6f64343916d0cdef",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T10.js",
+    "sha256": "a74da1f82881ffd03147609ae575894acc7242296e0fed4c6f64343916d0cdef",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T11.js",
+    "sha256": "7a9eea2ecebdc5bf400d71c9aa17382ae3a622de19fcee4aa315816980fcc344",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T11.js",
+    "sha256": "7a9eea2ecebdc5bf400d71c9aa17382ae3a622de19fcee4aa315816980fcc344",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T2.js",
+    "sha256": "f07d62c383934c51de8e253b5a4e0db5ea9c215a39e38e536a81165f7815b305",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T2.js",
+    "sha256": "f07d62c383934c51de8e253b5a4e0db5ea9c215a39e38e536a81165f7815b305",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T3.js",
+    "sha256": "9cfd0b30051b081051c8eb58e42a01a7a759fe6a4442ce22df95bdc2d7b2fb0b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T3.js",
+    "sha256": "9cfd0b30051b081051c8eb58e42a01a7a759fe6a4442ce22df95bdc2d7b2fb0b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T4.js",
+    "sha256": "92533b3e2870ff5fe3394c3a7aef55442dec22f4fc579d9a5975f201b90abac7",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T4.js",
+    "sha256": "92533b3e2870ff5fe3394c3a7aef55442dec22f4fc579d9a5975f201b90abac7",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T5.js",
+    "sha256": "f0f0c423e364877192c10f634340c0092886ff7e9a63dacf9ebb99ac15d59b13",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T5.js",
+    "sha256": "f0f0c423e364877192c10f634340c0092886ff7e9a63dacf9ebb99ac15d59b13",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T6.js",
+    "sha256": "a024e315778976d0b4015264a63a63067c0265c6d0ce1500267448d6b6638dde",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T6.js",
+    "sha256": "a024e315778976d0b4015264a63a63067c0265c6d0ce1500267448d6b6638dde",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T7.js",
+    "sha256": "c28e53d7235d319bfe70a43fe5ca01fb571706bea83c31fd1a2cb79910b36625",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T7.js",
+    "sha256": "c28e53d7235d319bfe70a43fe5ca01fb571706bea83c31fd1a2cb79910b36625",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T8.js",
+    "sha256": "533f1e186eaaa71effd81e8d9fc3ce0b200dd37dd877828a77db3909686aa44c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T8.js",
+    "sha256": "533f1e186eaaa71effd81e8d9fc3ce0b200dd37dd877828a77db3909686aa44c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T9.js",
+    "sha256": "9494af0b8c2831c64924f643c0bb1c1d0eb1e3c9c8f4111ce97e4b961b56606b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A2_T9.js",
+    "sha256": "9494af0b8c2831c64924f643c0bb1c1d0eb1e3c9c8f4111ce97e4b961b56606b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T1.js",
+    "sha256": "dd6e82b7ced7a1b9c635ead215d1ae4a9c3bf13bb859ed962edd3e5cc8ef51f4",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T1.js",
+    "sha256": "dd6e82b7ced7a1b9c635ead215d1ae4a9c3bf13bb859ed962edd3e5cc8ef51f4",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T10.js",
+    "sha256": "4788e25b91f604b08536587c4a71a851f54ae9a0d743c3c55c14040c1b42796b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T10.js",
+    "sha256": "4788e25b91f604b08536587c4a71a851f54ae9a0d743c3c55c14040c1b42796b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T11.js",
+    "sha256": "f0dcfbd58147d81449f53e68fca050ca9db6891b5e49f82e8a24461dd48f044c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T11.js",
+    "sha256": "f0dcfbd58147d81449f53e68fca050ca9db6891b5e49f82e8a24461dd48f044c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T12.js",
+    "sha256": "58aa6a526cd50b78b5c1ce41a5a35ebb0a33ff23738542ad9396a928d826b182",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T12.js",
+    "sha256": "58aa6a526cd50b78b5c1ce41a5a35ebb0a33ff23738542ad9396a928d826b182",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T13.js",
+    "sha256": "4468e3366b292f7ef806a320303cc9552b17816fe7042b2b72b8c7ffab5e4955",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T13.js",
+    "sha256": "4468e3366b292f7ef806a320303cc9552b17816fe7042b2b72b8c7ffab5e4955",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T14.js",
+    "sha256": "e1fe466be9e1e0f50530e5dfdd5a462c1470753e2446ab847b32ec3e52805944",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T14.js",
+    "sha256": "e1fe466be9e1e0f50530e5dfdd5a462c1470753e2446ab847b32ec3e52805944",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T15.js",
+    "sha256": "fa89f0b28b120bbe22a688e57e2b3950d6d096946d98cb5360efd1ff9488cad8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T15.js",
+    "sha256": "fa89f0b28b120bbe22a688e57e2b3950d6d096946d98cb5360efd1ff9488cad8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T16.js",
+    "sha256": "0520c261719b5cc9f907089a6e38a1fae6ebc185951c3a472552bebe39dfa08d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T16.js",
+    "sha256": "0520c261719b5cc9f907089a6e38a1fae6ebc185951c3a472552bebe39dfa08d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T17.js",
+    "sha256": "17a7d52dd3eb9537d38afd27d2dd16e71f7bac2a0e655906782a2441070b063b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T17.js",
+    "sha256": "17a7d52dd3eb9537d38afd27d2dd16e71f7bac2a0e655906782a2441070b063b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T18.js",
+    "sha256": "d441d2044e21e9f772a3e18f56637a81a3bab9f6d2bfce8727b9423a099d24d2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T18.js",
+    "sha256": "d441d2044e21e9f772a3e18f56637a81a3bab9f6d2bfce8727b9423a099d24d2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T19.js",
+    "sha256": "ff79b02644a050e3342767f7fcbcc5d450f5157bd9915e16ec1207bb2ab2679e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T19.js",
+    "sha256": "ff79b02644a050e3342767f7fcbcc5d450f5157bd9915e16ec1207bb2ab2679e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T2.js",
+    "sha256": "fce48bc561c11ac42364dd32dd0509b56e1d4ac50b9ac4175901b8491ef45e31",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T2.js",
+    "sha256": "fce48bc561c11ac42364dd32dd0509b56e1d4ac50b9ac4175901b8491ef45e31",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T20.js",
+    "sha256": "bb921ad560448d808402af0a427f839862d70fa0bbdebd2de6149ccbef815a9b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T20.js",
+    "sha256": "bb921ad560448d808402af0a427f839862d70fa0bbdebd2de6149ccbef815a9b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T21.js",
+    "sha256": "862cfbe47e18b3301f082c56e158a20042737a046ef878282c3e01726b249ba3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T21.js",
+    "sha256": "862cfbe47e18b3301f082c56e158a20042737a046ef878282c3e01726b249ba3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T22.js",
+    "sha256": "d78867d72e4e77fe01c8352d167f8734966504a42f723c4b01d6139925f10cb9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T22.js",
+    "sha256": "d78867d72e4e77fe01c8352d167f8734966504a42f723c4b01d6139925f10cb9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T23.js",
+    "sha256": "7e403d3ce02692f2083bfbe66886098fd5d60af72bfcc59e7e5b7fbad182e481",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T23.js",
+    "sha256": "7e403d3ce02692f2083bfbe66886098fd5d60af72bfcc59e7e5b7fbad182e481",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T24.js",
+    "sha256": "445e1871aa23ce47e4b147dc08a3b6eeadc18663fe9bd7fa924d94ad348e4161",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T24.js",
+    "sha256": "445e1871aa23ce47e4b147dc08a3b6eeadc18663fe9bd7fa924d94ad348e4161",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T25.js",
+    "sha256": "efa49bb525e941714fab38fedaae0e5d78a830866c8f19814e3d0e7667107658",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T25.js",
+    "sha256": "efa49bb525e941714fab38fedaae0e5d78a830866c8f19814e3d0e7667107658",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T26.js",
+    "sha256": "13b9ae9455eafddcb56d868b5c3f30eab132ab4167a77e2d10cbc0f77f1f47b6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T26.js",
+    "sha256": "13b9ae9455eafddcb56d868b5c3f30eab132ab4167a77e2d10cbc0f77f1f47b6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T27.js",
+    "sha256": "520fca4ef2c5da735f7c67a558370c4ba1545674921845039b1769b16b49aa0d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T27.js",
+    "sha256": "520fca4ef2c5da735f7c67a558370c4ba1545674921845039b1769b16b49aa0d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T28.js",
+    "sha256": "e06a79cf1d6b9b4908508c3c19c73eb96b2791e63040471a5ff8c2ade42609a7",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T28.js",
+    "sha256": "e06a79cf1d6b9b4908508c3c19c73eb96b2791e63040471a5ff8c2ade42609a7",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T29.js",
+    "sha256": "066221bef2b482b82a43e44654445355496d78dd3dd836df85f216c731c1e66b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T29.js",
+    "sha256": "066221bef2b482b82a43e44654445355496d78dd3dd836df85f216c731c1e66b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T3.js",
+    "sha256": "b13c1760f0906d8385a96226b225059caf296ff5ecafcbbd3d3e19ea8834adf5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T3.js",
+    "sha256": "b13c1760f0906d8385a96226b225059caf296ff5ecafcbbd3d3e19ea8834adf5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T30.js",
+    "sha256": "773e7e2f23527235fa24aecac6889bf1f27ee94e9a9d37e01611c5b16e4b5cb3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T30.js",
+    "sha256": "773e7e2f23527235fa24aecac6889bf1f27ee94e9a9d37e01611c5b16e4b5cb3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T31.js",
+    "sha256": "e6839982e8c38eb97de60e979a4505507e1789d8e2c228d057efdcfcade1b561",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T31.js",
+    "sha256": "e6839982e8c38eb97de60e979a4505507e1789d8e2c228d057efdcfcade1b561",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T32.js",
+    "sha256": "099f691115e4301078cff277e12b9a48888bb5c4b673506892ca5a2da713d7cf",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T32.js",
+    "sha256": "099f691115e4301078cff277e12b9a48888bb5c4b673506892ca5a2da713d7cf",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T33.js",
+    "sha256": "c324ff4c25856a53d6a0c0e37eca094ddc2aadcc947aacc497d2dcc4279f8613",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T33.js",
+    "sha256": "c324ff4c25856a53d6a0c0e37eca094ddc2aadcc947aacc497d2dcc4279f8613",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T4.js",
+    "sha256": "e6e2318125fce4cdb06bab946330b32781f52d3ab5dda77c1121d6c50c4555ff",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T4.js",
+    "sha256": "e6e2318125fce4cdb06bab946330b32781f52d3ab5dda77c1121d6c50c4555ff",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T5.js",
+    "sha256": "b43123513e7fa039052cb7bf121bebdc8acb679f58dc97fecd07236a214213b5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T5.js",
+    "sha256": "b43123513e7fa039052cb7bf121bebdc8acb679f58dc97fecd07236a214213b5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T6.js",
+    "sha256": "a222fd71f93901dd1daba368cd07b8cbdd72819a5ba19197c9a6f012ae449868",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T6.js",
+    "sha256": "a222fd71f93901dd1daba368cd07b8cbdd72819a5ba19197c9a6f012ae449868",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T7.js",
+    "sha256": "fd140c8f3ef86a54625d8e42ca114fc0e2ed1d97ffc57ef5f77d00bb75468e8a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T7.js",
+    "sha256": "fd140c8f3ef86a54625d8e42ca114fc0e2ed1d97ffc57ef5f77d00bb75468e8a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T8.js",
+    "sha256": "a507009e6da204fb5e5769587de170b55a5a1ff088d7cbe1e02fac086f365e4c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T8.js",
+    "sha256": "a507009e6da204fb5e5769587de170b55a5a1ff088d7cbe1e02fac086f365e4c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T9.js",
+    "sha256": "f56085aac9cd2af8632b8f29c4ace5de64b2c461b1a221c224210013e8608486",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A3_T9.js",
+    "sha256": "f56085aac9cd2af8632b8f29c4ace5de64b2c461b1a221c224210013e8608486",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T1.js",
+    "sha256": "792a8a68c1c2a24e63da83c58f6f36d02974f88ef83d9241df27a25bb01ff245",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T1.js",
+    "sha256": "792a8a68c1c2a24e63da83c58f6f36d02974f88ef83d9241df27a25bb01ff245",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T2.js",
+    "sha256": "cd0b066b957faf27cc3a1bb2b21fd73f90dd209138485e35003aa95842618a93",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T2.js",
+    "sha256": "cd0b066b957faf27cc3a1bb2b21fd73f90dd209138485e35003aa95842618a93",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T3.js",
+    "sha256": "b06fd20709b4f3e82ab8976d4485dbd43f3008bce38da9351539ba61f730dcd9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T3.js",
+    "sha256": "b06fd20709b4f3e82ab8976d4485dbd43f3008bce38da9351539ba61f730dcd9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T4.js",
+    "sha256": "1f06216afbccbc0eff5c444a1c459d976354100421341bf32bc458a56b32ed96",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T4.js",
+    "sha256": "1f06216afbccbc0eff5c444a1c459d976354100421341bf32bc458a56b32ed96",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T5.js",
+    "sha256": "677fc8def4b460015a5a3b3ff15cdf449bd67a9b0d4a4b504d5dc3545fb061e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T5.js",
+    "sha256": "677fc8def4b460015a5a3b3ff15cdf449bd67a9b0d4a4b504d5dc3545fb061e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T6.js",
+    "sha256": "6d0166e04e0dba8aa17f62fff533b47b42d28e8df94c1f5e22c62d99b3f24647",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T6.js",
+    "sha256": "6d0166e04e0dba8aa17f62fff533b47b42d28e8df94c1f5e22c62d99b3f24647",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T7.js",
+    "sha256": "1f8e1f9ce4389bd038ecf1cfd5795df22ffbcca6b7e15d201ae0e798a3647105",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T7.js",
+    "sha256": "1f8e1f9ce4389bd038ecf1cfd5795df22ffbcca6b7e15d201ae0e798a3647105",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T8.js",
+    "sha256": "515366f9918f85658c7e20c6e64a56cf219c1deeeb72e67e2bb9db34ecc8ddf2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T8.js",
+    "sha256": "515366f9918f85658c7e20c6e64a56cf219c1deeeb72e67e2bb9db34ecc8ddf2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T9.js",
+    "sha256": "f2599ad7ed541aeee2fb8a7cd065ba690d3cd55ce0b76a8f6c5f0b49d3105b03",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A4_T9.js",
+    "sha256": "f2599ad7ed541aeee2fb8a7cd065ba690d3cd55ce0b76a8f6c5f0b49d3105b03",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A5_T1.js",
+    "sha256": "799e0a59b426f8dd654d42ae95aa905dd925072b9461719e7725cf579881dda5",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A5_T1.js",
+    "sha256": "799e0a59b426f8dd654d42ae95aa905dd925072b9461719e7725cf579881dda5",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A5_T2.js",
+    "sha256": "87b5895d8252c476dfd23f9023a730955b18d3c70cf19e8eeb831274683416f9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.8_A5_T2.js",
+    "sha256": "87b5895d8252c476dfd23f9023a730955b18d3c70cf19e8eeb831274683416f9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T1.js",
+    "sha256": "8762ecfe8a0a9d576e9f55682be5c38ac5806a120186d5b4c759903aa126922c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T1.js",
+    "sha256": "8762ecfe8a0a9d576e9f55682be5c38ac5806a120186d5b4c759903aa126922c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T2.js",
+    "sha256": "740049881f7b3d8830235e420c1876d8da2773242ecc28ace4f5bd52a90710e5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T2.js",
+    "sha256": "740049881f7b3d8830235e420c1876d8da2773242ecc28ace4f5bd52a90710e5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T3.js",
+    "sha256": "6c709b2c218793f26ad1c78575375da140f0c5a4359f039136e30cd980c4753d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T3.js",
+    "sha256": "6c709b2c218793f26ad1c78575375da140f0c5a4359f039136e30cd980c4753d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T5.js",
+    "sha256": "a712fb260802ad606c0f71f152e60ebed98a232e7c77853262afeecea65dd1e0",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2.9_A1_T5.js",
+    "sha256": "a712fb260802ad606c0f71f152e60ebed98a232e7c77853262afeecea65dd1e0",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2_A1_T1.js",
+    "sha256": "e383864efb208aeb26be3580e8a13342d5029d37c5029339e471d47a94fec54c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.2_A1_T1.js",
+    "sha256": "e383864efb208aeb26be3580e8a13342d5029d37c5029339e471d47a94fec54c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T1.js",
+    "sha256": "bda76c3e9da5f7e3806ca91ee9b6514500b2348b9aac58e38d2869e93b3cbbec",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T1.js",
+    "sha256": "bda76c3e9da5f7e3806ca91ee9b6514500b2348b9aac58e38d2869e93b3cbbec",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T2.js",
+    "sha256": "53943981d0d74324c86d77ca62436848292574847b4f78215535096c4601dc18",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T2.js",
+    "sha256": "53943981d0d74324c86d77ca62436848292574847b4f78215535096c4601dc18",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T3.js",
+    "sha256": "790d68497d799e87249d8dfac8fdd85850a4d841ef232c83f7e574230b8fda2c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T3.js",
+    "sha256": "790d68497d799e87249d8dfac8fdd85850a4d841ef232c83f7e574230b8fda2c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T4.js",
+    "sha256": "b1e4ebdd2ee3b87af59c11a9507794a47d9a6090014dad0e394fce7f5a4ccca0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T4.js",
+    "sha256": "b1e4ebdd2ee3b87af59c11a9507794a47d9a6090014dad0e394fce7f5a4ccca0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T5.js",
+    "sha256": "7c5f851bfbe6016cde4d09ad9816638d2c27cadd4082440079abfe987446c0fb",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A1_T5.js",
+    "sha256": "7c5f851bfbe6016cde4d09ad9816638d2c27cadd4082440079abfe987446c0fb",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A2_T1.js",
+    "sha256": "4b5c3ba029ef6bd332180fc9ba14bd2058eef6c60e8818e1f1e0a8bb7d945405",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A2_T1.js",
+    "sha256": "4b5c3ba029ef6bd332180fc9ba14bd2058eef6c60e8818e1f1e0a8bb7d945405",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A2_T2.js",
+    "sha256": "58b771c79ceda5545c22b56c3c4fa0c8c54d83fc0f7dab980696ef1f933d6d9c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A2_T2.js",
+    "sha256": "58b771c79ceda5545c22b56c3c4fa0c8c54d83fc0f7dab980696ef1f933d6d9c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A3_T1.js",
+    "sha256": "e6376e72394f06f0418153cf5b4f2a3c822a6c868af1b4ca603eea9aea9e964d",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A3_T1.js",
+    "sha256": "e6376e72394f06f0418153cf5b4f2a3c822a6c868af1b4ca603eea9aea9e964d",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A3_T2.js",
+    "sha256": "84047fe1106b3c67d55ffa88d06eb148a699027ba82ebcffc87a14de25592521",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.3.1_A3_T2.js",
+    "sha256": "84047fe1106b3c67d55ffa88d06eb148a699027ba82ebcffc87a14de25592521",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T1.js",
+    "sha256": "44554efc4a5be7096b70658d1ea8290b16c4d66f74eaf5a2c2723bb7f1382719",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T1.js",
+    "sha256": "44554efc4a5be7096b70658d1ea8290b16c4d66f74eaf5a2c2723bb7f1382719",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T2.js",
+    "sha256": "4e52977810e3d5ece3b64069c767e2ff4919ce6b443d3c1030e31e380bd8b798",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T2.js",
+    "sha256": "4e52977810e3d5ece3b64069c767e2ff4919ce6b443d3c1030e31e380bd8b798",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T3.js",
+    "sha256": "7c825edec14b4ab441a002d27d005872cb077878f5bc5d0e9aa02147e2a607ef",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T3.js",
+    "sha256": "7c825edec14b4ab441a002d27d005872cb077878f5bc5d0e9aa02147e2a607ef",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T4.js",
+    "sha256": "6d1e00c508ccede14eeda06dc88358f272a9d0846af635e1a7fe5095df1ad254",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T4.js",
+    "sha256": "6d1e00c508ccede14eeda06dc88358f272a9d0846af635e1a7fe5095df1ad254",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T5.js",
+    "sha256": "223b4596bbd2662d4ebca777ff10d187508f8087578b2a82bcf434559d48aa98",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A1_T5.js",
+    "sha256": "223b4596bbd2662d4ebca777ff10d187508f8087578b2a82bcf434559d48aa98",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A2_T1.js",
+    "sha256": "c96dd35f2bd95519386a44ac2268ce3f3aebc251b36d509fd3f10769c2b9f234",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A2_T1.js",
+    "sha256": "c96dd35f2bd95519386a44ac2268ce3f3aebc251b36d509fd3f10769c2b9f234",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A2_T2.js",
+    "sha256": "237c0447d80ab023e930fe2a3ae7446623eaf2a7fbb7acea06edbbcd79fba390",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A2_T2.js",
+    "sha256": "237c0447d80ab023e930fe2a3ae7446623eaf2a7fbb7acea06edbbcd79fba390",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T1.js",
+    "sha256": "d6aa2f647ff0e4c21087c2226d90948a42c465526a1b1bc57b416b28e9ac8c9c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T1.js",
+    "sha256": "d6aa2f647ff0e4c21087c2226d90948a42c465526a1b1bc57b416b28e9ac8c9c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T2.js",
+    "sha256": "6539c10ad2ca5b61fbbfc8059e46d425c450e480d15de0d1db643628e81b4a00",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T2.js",
+    "sha256": "6539c10ad2ca5b61fbbfc8059e46d425c450e480d15de0d1db643628e81b4a00",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T3.js",
+    "sha256": "8856979e04b561b9ab5402e67a6f5fb9b9ef96aac16a7e22bf7d961f753fdc7a",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T3.js",
+    "sha256": "8856979e04b561b9ab5402e67a6f5fb9b9ef96aac16a7e22bf7d961f753fdc7a",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T4.js",
+    "sha256": "2a4283e59c90fa96f67e22e1e248dcff171b3b0a37cd574d6be5294f948fb7d2",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T4.js",
+    "sha256": "2a4283e59c90fa96f67e22e1e248dcff171b3b0a37cd574d6be5294f948fb7d2",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T5.js",
+    "sha256": "1b3c0666fac5e13ed0d293c918e026d87ff6c2568ab1237996c1b6236fde87e5",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A3_T5.js",
+    "sha256": "1b3c0666fac5e13ed0d293c918e026d87ff6c2568ab1237996c1b6236fde87e5",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T1.js",
+    "sha256": "799d75aa274ead9d10c04af6cec1fbcfca6558edc915c33941041cea30dee750",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T1.js",
+    "sha256": "799d75aa274ead9d10c04af6cec1fbcfca6558edc915c33941041cea30dee750",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T2.js",
+    "sha256": "ac8fda50860cfa42b272c2a58554d6b54c85747f69857aef612789bdd29e1e93",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T2.js",
+    "sha256": "ac8fda50860cfa42b272c2a58554d6b54c85747f69857aef612789bdd29e1e93",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T3.js",
+    "sha256": "9fa94a06db315024b07a73398d4ecc409acc9ccee95c077b2f804972afa9616c",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T3.js",
+    "sha256": "9fa94a06db315024b07a73398d4ecc409acc9ccee95c077b2f804972afa9616c",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T4.js",
+    "sha256": "40a654656f5b88de1fd425e2f7308a1ecb775a9a414ee7bf282af367a3854568",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T4.js",
+    "sha256": "40a654656f5b88de1fd425e2f7308a1ecb775a9a414ee7bf282af367a3854568",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T5.js",
+    "sha256": "031753a4fb07d8b24734268db0ac1f87b029e0a064bc9790f20ad8a35342e290",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A4_T5.js",
+    "sha256": "031753a4fb07d8b24734268db0ac1f87b029e0a064bc9790f20ad8a35342e290",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T1.js",
+    "sha256": "33439da1deac5fb79364403220e18af6536beee8ad5885480ae45a51d782d92b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T1.js",
+    "sha256": "33439da1deac5fb79364403220e18af6536beee8ad5885480ae45a51d782d92b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T3.js",
+    "sha256": "65cb942ee501732b9004658b4555276a8c096fabb325c79c98d6b986a056f9c0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T3.js",
+    "sha256": "65cb942ee501732b9004658b4555276a8c096fabb325c79c98d6b986a056f9c0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T4.js",
+    "sha256": "4afc89159207f6f5c94a0b12b21b4ebd4cacb351b8fcccf374ae04f50ddf3f90",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T4.js",
+    "sha256": "4afc89159207f6f5c94a0b12b21b4ebd4cacb351b8fcccf374ae04f50ddf3f90",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T6.js",
+    "sha256": "3cedb6a0fdec6732329d085d15b93d398fb634f7c4cd52ab46345fb2dba5b8e9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T6.js",
+    "sha256": "3cedb6a0fdec6732329d085d15b93d398fb634f7c4cd52ab46345fb2dba5b8e9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T7.js",
+    "sha256": "3ebcfd78bbe14044e2673324d718bda7b8b52c3ced490907cb210ff8d803963c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T7.js",
+    "sha256": "3ebcfd78bbe14044e2673324d718bda7b8b52c3ced490907cb210ff8d803963c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T8.js",
+    "sha256": "f994b6726747c84f198e70afc6058c8619a7d04e1a35e4858b5308de900c35b3",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T8.js",
+    "sha256": "f994b6726747c84f198e70afc6058c8619a7d04e1a35e4858b5308de900c35b3",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T9.js",
+    "sha256": "8b7befa56b5d867b00b7e075a8195c4bf027d01ac00a4b393588725b74f08ca9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A5_T9.js",
+    "sha256": "8b7befa56b5d867b00b7e075a8195c4bf027d01ac00a4b393588725b74f08ca9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A6_T1.js",
+    "sha256": "e7742122a292e92e5c76dfce29148c72ca6b706cab4617a16d8cb73edc4da309",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A6_T1.js",
+    "sha256": "e7742122a292e92e5c76dfce29148c72ca6b706cab4617a16d8cb73edc4da309",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A7_T1.js",
+    "sha256": "9854157c6db560db7c40930b6743f6cbf26aa55e62f9842379c50f8730aee87f",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A7_T1.js",
+    "sha256": "9854157c6db560db7c40930b6743f6cbf26aa55e62f9842379c50f8730aee87f",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A7_T2.js",
+    "sha256": "278edf2a76a239ef9e8ada4726ac963fb3eae7a145c0ffcfafbff06b86108790",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A7_T2.js",
+    "sha256": "278edf2a76a239ef9e8ada4726ac963fb3eae7a145c0ffcfafbff06b86108790",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T1.js",
+    "sha256": "652980ddfaaf7ed82fef80c809f528d8ffa618f25492c12e6dc08873d093e836",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T1.js",
+    "sha256": "652980ddfaaf7ed82fef80c809f528d8ffa618f25492c12e6dc08873d093e836",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T10.js",
+    "sha256": "641c465983d56ce248c05f3a2542338c594c2b4b442ec08727b30a5172bb661b",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T10.js",
+    "sha256": "641c465983d56ce248c05f3a2542338c594c2b4b442ec08727b30a5172bb661b",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T11.js",
+    "sha256": "70120554fd4cef4e813c8c8dfd18c84492040adea4fc8be2b0d675e1d74b52c8",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T11.js",
+    "sha256": "70120554fd4cef4e813c8c8dfd18c84492040adea4fc8be2b0d675e1d74b52c8",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T12.js",
+    "sha256": "2d83575675a9b4df3d0b2a3c2367ceed02dc2c75a4df611aac2c10c97071df32",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T12.js",
+    "sha256": "2d83575675a9b4df3d0b2a3c2367ceed02dc2c75a4df611aac2c10c97071df32",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T13.js",
+    "sha256": "43c030ea7bfbaf5be2005efcc419ceadd27b739d4fc47c0e537dac8060dab8a9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T13.js",
+    "sha256": "43c030ea7bfbaf5be2005efcc419ceadd27b739d4fc47c0e537dac8060dab8a9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T2.js",
+    "sha256": "13f00b96fe6a202c1803c287a183fc2dae512922f337bf6031c6dc50280761a9",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T2.js",
+    "sha256": "13f00b96fe6a202c1803c287a183fc2dae512922f337bf6031c6dc50280761a9",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T3.js",
+    "sha256": "decc91eaedcf6bd2bc09203842333111ca2c1096a4a5a441c039efd8f035d3af",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T3.js",
+    "sha256": "decc91eaedcf6bd2bc09203842333111ca2c1096a4a5a441c039efd8f035d3af",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T4.js",
+    "sha256": "8bb6018a23c5f5b2decdf9aefef4f92f839095625fd5c96a1c5eb06dab374175",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T4.js",
+    "sha256": "8bb6018a23c5f5b2decdf9aefef4f92f839095625fd5c96a1c5eb06dab374175",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T5.js",
+    "sha256": "c2f9bc575522581dc3e326934683977dbccb98551bb616889a87dec8bcb9949e",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T5.js",
+    "sha256": "c2f9bc575522581dc3e326934683977dbccb98551bb616889a87dec8bcb9949e",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T6.js",
+    "sha256": "466ed6265645655812eb054f1c00e933da2d9966b419e6fb6473b61393cf5dc9",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T6.js",
+    "sha256": "466ed6265645655812eb054f1c00e933da2d9966b419e6fb6473b61393cf5dc9",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T7.js",
+    "sha256": "93b277fbf7089b7b77a4eb9bf6449c70a042b73372877cfe52f677c3e470e33e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T7.js",
+    "sha256": "93b277fbf7089b7b77a4eb9bf6449c70a042b73372877cfe52f677c3e470e33e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T8.js",
+    "sha256": "c60753c3c4ee1418ff4d56fb80acca0222506f3d3a8b24feb7fd96fa3fa982e2",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T8.js",
+    "sha256": "c60753c3c4ee1418ff4d56fb80acca0222506f3d3a8b24feb7fd96fa3fa982e2",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T9.js",
+    "sha256": "ddaabed9001e2e72efafc1d7a95bd2a4a1c1c110f17156c6cc6a60bb0c321a40",
+    "variant": "sloppy",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A8_T9.js",
+    "sha256": "ddaabed9001e2e72efafc1d7a95bd2a4a1c1c110f17156c6cc6a60bb0c321a40",
+    "variant": "strict",
+    "error": "Error: Object primitive wrapper construction is not yet supported"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T1.js",
+    "sha256": "67d567faf7fbbedf14f6b79250ba28fda3699f7a3bfeec259ceda9090e736674",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T1.js",
+    "sha256": "67d567faf7fbbedf14f6b79250ba28fda3699f7a3bfeec259ceda9090e736674",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T2.js",
+    "sha256": "e0771eb6ea7c8af314d79c51dbc2cbe9e49336ffa1b088fe2262097243daa130",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T2.js",
+    "sha256": "e0771eb6ea7c8af314d79c51dbc2cbe9e49336ffa1b088fe2262097243daa130",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T3.js",
+    "sha256": "a78ba95dea759f3a357e26c1bb5f95d730c09a68ea751e4a9bf52f4862e394e0",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.4.1_A9_T3.js",
+    "sha256": "a78ba95dea759f3a357e26c1bb5f95d730c09a68ea751e4a9bf52f4862e394e0",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A1.js",
+    "sha256": "27f6ca6edfa32d9bd33a79d266c73612ff89a5e7ff621bf71eba9ee198308170",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A1.js",
+    "sha256": "27f6ca6edfa32d9bd33a79d266c73612ff89a5e7ff621bf71eba9ee198308170",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A2_T1.js",
+    "sha256": "a72672a95a94706238ecae0c27a3d2ec1b038b5d24becb262db7d04ab270a2e2",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A2_T1.js",
+    "sha256": "a72672a95a94706238ecae0c27a3d2ec1b038b5d24becb262db7d04ab270a2e2",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A2_T2.js",
+    "sha256": "33a343604969f110500f929797f8277da4c739d82503666697744dd3b544bdf1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.5_A2_T2.js",
+    "sha256": "33a343604969f110500f929797f8277da4c739d82503666697744dd3b544bdf1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A1_T1.js",
+    "sha256": "982974ac33e83d10e524cbedae6ab95bf8de5b8cabeea4ad17ce9296783e69e7",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A1_T1.js",
+    "sha256": "982974ac33e83d10e524cbedae6ab95bf8de5b8cabeea4ad17ce9296783e69e7",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A1_T2.js",
+    "sha256": "824eae6144306b4045ef7d08036b2ecfe4b87337dcd5d24d1870999807a67051",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A1_T2.js",
+    "sha256": "824eae6144306b4045ef7d08036b2ecfe4b87337dcd5d24d1870999807a67051",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A2_T1.js",
+    "sha256": "1d8ae81446fdd15c7a6fc335696984310ee91a9cb31ee297ddf02205517b4c16",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A2_T1.js",
+    "sha256": "1d8ae81446fdd15c7a6fc335696984310ee91a9cb31ee297ddf02205517b4c16",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A2_T2.js",
+    "sha256": "32b847e8a8f29b30839c2f03826a062963625d331a66d1440352ac7bb9bff891",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A2_T2.js",
+    "sha256": "32b847e8a8f29b30839c2f03826a062963625d331a66d1440352ac7bb9bff891",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A3_T1.js",
+    "sha256": "e152cc9d1e7363864daa964fc57cda6fe005e7470e27c9735b613f9bd6317f5b",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A3_T1.js",
+    "sha256": "e152cc9d1e7363864daa964fc57cda6fe005e7470e27c9735b613f9bd6317f5b",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A3_T2.js",
+    "sha256": "9085143378a9d40dd7d4926ab9ac2537c2a76add9e38bf143e09b19288ba8093",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/S15.10.7_A3_T2.js",
+    "sha256": "9085143378a9d40dd7d4926ab9ac2537c2a76add9e38bf143e09b19288ba8093",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/call_with_non_regexp_same_constructor.js",
+    "sha256": "4e9feb2b89b50a87c2388d31bf2aa71129b7875a6b5e6a970fc9860db43e90a6",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/call_with_non_regexp_same_constructor.js",
+    "sha256": "4e9feb2b89b50a87c2388d31bf2aa71129b7875a6b5e6a970fc9860db43e90a6",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/call_with_regexp_match_falsy.js",
+    "sha256": "20c37c1d30d79a9a02ba6106e27fb94bf2d007ac5399a1a8bc1d0c0367fe93e8",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/call_with_regexp_match_falsy.js",
+    "sha256": "20c37c1d30d79a9a02ba6106e27fb94bf2d007ac5399a1a8bc1d0c0367fe93e8",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/call_with_regexp_not_same_constructor.js",
+    "sha256": "9a1157eab2a9a66023d3e60c31a9e9ddeae433536c92099af8351c81ff5e6e4d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/call_with_regexp_not_same_constructor.js",
+    "sha256": "9a1157eab2a9a66023d3e60c31a9e9ddeae433536c92099af8351c81ff5e6e4d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/character-class-escape-non-whitespace-u180e.js",
+    "sha256": "49a556a2874889e32b286edee142b2924bfc87383b92aeec8a563b1acc56bc3d",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/character-class-escape-non-whitespace-u180e.js",
+    "sha256": "49a556a2874889e32b286edee142b2924bfc87383b92aeec8a563b1acc56bc3d",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/character-class-escape-non-whitespace.js",
+    "sha256": "1afceaefc8088925591df29d45730694af5de6d145bc6b1a555485999c9f6bb5",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/character-class-escape-non-whitespace.js",
+    "sha256": "1afceaefc8088925591df29d45730694af5de6d145bc6b1a555485999c9f6bb5",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/duplicate-flags.js",
+    "sha256": "15c440521c5216ed7a5e09328462b84b2ccd57b241c87b0c88c22835f67c5989",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/duplicate-flags.js",
+    "sha256": "15c440521c5216ed7a5e09328462b84b2ccd57b241c87b0c88c22835f67c5989",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-flag-override.js",
+    "sha256": "1562205fe520bc09734fe8f27ca0f812bce74d7a07bbbd4c688d25845c03f1ac",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-flag-override.js",
+    "sha256": "1562205fe520bc09734fe8f27ca0f812bce74d7a07bbbd4c688d25845c03f1ac",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-ctor-err.js",
+    "sha256": "a9f70149e876ae1b8e4400664139c9ab32921373a1a16e24a101781d056434d3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-ctor-err.js",
+    "sha256": "a9f70149e876ae1b8e4400664139c9ab32921373a1a16e24a101781d056434d3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-flags-err.js",
+    "sha256": "07a8bf162bf3225b700aa12bae8da6bafb86df484d0669186601521ef5c29017",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-flags-err.js",
+    "sha256": "07a8bf162bf3225b700aa12bae8da6bafb86df484d0669186601521ef5c29017",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-source-err.js",
+    "sha256": "95f1dd953ff63928d597324de0d0495ebd9c2531b64bcd231e6f5644de585ca1",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-get-source-err.js",
+    "sha256": "95f1dd953ff63928d597324de0d0495ebd9c2531b64bcd231e6f5644de585ca1",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-short-circuit.js",
+    "sha256": "bfa45cf7e6c30de49708652bc74b7103bc8e9cc7bbc2599d501cdc46e680edca",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like-short-circuit.js",
+    "sha256": "bfa45cf7e6c30de49708652bc74b7103bc8e9cc7bbc2599d501cdc46e680edca",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like.js",
+    "sha256": "26373f02b5c6eab6d4ea3bb437af3e49cfc131ca6ecea914b1cb67af3de08eb4",
+    "variant": "sloppy",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/from-regexp-like.js",
+    "sha256": "26373f02b5c6eab6d4ea3bb437af3e49cfc131ca6ecea914b1cb67af3de08eb4",
+    "variant": "strict",
+    "error": "Error: Unmodeled host property 'match': Symbol API"
+  },
+  {
+    "file": "built-ins/RegExp/lastIndex.js",
+    "sha256": "51f6066d60dee35ac2d69e440407fe06ab10a7c749ff4716dd85f495260a5be1",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/proto-from-ctor-realm.js",
+    "sha256": "b85fe487c1fe44178b6a5e9a14bd74522f84ada332ae8b395ce329b53e2ff1bf",
+    "variant": "sloppy",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/proto-from-ctor-realm.js",
+    "sha256": "b85fe487c1fe44178b6a5e9a14bd74522f84ada332ae8b395ce329b53e2ff1bf",
+    "variant": "strict",
+    "error": "Error: Unhandled throw in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/regexp-class-chars.js",
+    "sha256": "4eeb06eada181ce8ed6b1d88d756cd371ce7fae5a85c536de896436712d8118f",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/regexp-class-chars.js",
+    "sha256": "4eeb06eada181ce8ed6b1d88d756cd371ce7fae5a85c536de896436712d8118f",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/u180e.js",
+    "sha256": "098cea72ff3cb1dc2ed76652d34a6d3dde936242828954d17d792b52b10904d6",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/u180e.js",
+    "sha256": "098cea72ff3cb1dc2ed76652d34a6d3dde936242828954d17d792b52b10904d6",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_identity_escape.js",
+    "sha256": "1f368dd737453d39ddb7f988e927c4b347a5b22cfb4e56505cf032f516c955ee",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_identity_escape.js",
+    "sha256": "1f368dd737453d39ddb7f988e927c4b347a5b22cfb4e56505cf032f516c955ee",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_brackets.js",
+    "sha256": "91ade104046122c2ffc4e5ae0e7dde7868aa30b744de0fc6b85caa0019872548",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_brackets.js",
+    "sha256": "91ade104046122c2ffc4e5ae0e7dde7868aa30b744de0fc6b85caa0019872548",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_character_class_escape.js",
+    "sha256": "00afb0ef53d3695957272ae8650002efd522a96a03c1ad22142d0b92e1f5892c",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_character_class_escape.js",
+    "sha256": "00afb0ef53d3695957272ae8650002efd522a96a03c1ad22142d0b92e1f5892c",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape.js",
+    "sha256": "1e1b2118d47292673451d333fc8acc5dd75187726555169284577a3c749ab59e",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape.js",
+    "sha256": "1e1b2118d47292673451d333fc8acc5dd75187726555169284577a3c749ab59e",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_alpha.js",
+    "sha256": "60780f0b5dfc2793e46cbb818027e6e094e88252a734675a0c906fac56040cf2",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_alpha.js",
+    "sha256": "60780f0b5dfc2793e46cbb818027e6e094e88252a734675a0c906fac56040cf2",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_c.js",
+    "sha256": "9480bf38ae8b401ff0009af38a036534b448067cf255e08958de3dffdf1e3ff3",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_c.js",
+    "sha256": "9480bf38ae8b401ff0009af38a036534b448067cf255e08958de3dffdf1e3ff3",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_u.js",
+    "sha256": "4db625b16a3eec014b3af4409b80f3b7d9c8062758fac560a85db3a8e3715a4a",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_u.js",
+    "sha256": "4db625b16a3eec014b3af4409b80f3b7d9c8062758fac560a85db3a8e3715a4a",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_x.js",
+    "sha256": "37ce82044a39e0c49e6cfe251e2c89197ad414f51c0d8335f0d6ef2ae78e910e",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_identity_escape_x.js",
+    "sha256": "37ce82044a39e0c49e6cfe251e2c89197ad414f51c0d8335f0d6ef2ae78e910e",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_incomple_quantifier.js",
+    "sha256": "5183635e1573b7b09a8254a0ffbe85522cea68c0aafbb5567a3d4fcd455e78a8",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_incomple_quantifier.js",
+    "sha256": "5183635e1573b7b09a8254a0ffbe85522cea68c0aafbb5567a3d4fcd455e78a8",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_octal_escape.js",
+    "sha256": "a4248c6b79c62377f44d8151dc586f94a55262a84153d55c552c8f71db141970",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_octal_escape.js",
+    "sha256": "a4248c6b79c62377f44d8151dc586f94a55262a84153d55c552c8f71db141970",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_quantifiable_assertion.js",
+    "sha256": "600429753ad0fa76e3b5aacf52799aca769f489c9bd34e68ec82a4ccb6f52d9d",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_quantifiable_assertion.js",
+    "sha256": "600429753ad0fa76e3b5aacf52799aca769f489c9bd34e68ec82a4ccb6f52d9d",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_quantifier_without_atom.js",
+    "sha256": "af873abe0997e05591d5336d6b41e2d73bc55462cf13dd6e3ea2f285346ab556",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/unicode_restricted_quantifier_without_atom.js",
+    "sha256": "af873abe0997e05591d5336d6b41e2d73bc55462cf13dd6e3ea2f285346ab556",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/valid-flags-y.js",
+    "sha256": "ab67993e5e667417dfd557f8c556091233cf5f5f67ede1c0a1bc7093cad36e16",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/valid-flags-y.js",
+    "sha256": "ab67993e5e667417dfd557f8c556091233cf5f5f67ede1c0a1bc7093cad36e16",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/15.10.6.js",
+    "sha256": "ddf75d4297014c2e4c19cd7c9329874255e1098a106d0ee2b69d7ea967bcb716",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/15.10.6.js",
+    "sha256": "ddf75d4297014c2e4c19cd7c9329874255e1098a106d0ee2b69d7ea967bcb716",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A1.js",
+    "sha256": "9a44ccc49d3eaf605bcd079b9caaee3451f1cea15b845175ce51737aa6b238a3",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A1.js",
+    "sha256": "9a44ccc49d3eaf605bcd079b9caaee3451f1cea15b845175ce51737aa6b238a3",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A2.js",
+    "sha256": "621019c4d8ab10b6f8b4945193d118ff702668693ee7ada3416826c26c943f36",
+    "variant": "sloppy",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A2.js",
+    "sha256": "621019c4d8ab10b6f8b4945193d118ff702668693ee7ada3416826c26c943f36",
+    "variant": "strict",
+    "error": "Error: Unfinished execution in Test262 test"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A3.js",
+    "sha256": "4f5afba12625db09ae453229bdc8953ab206160a1140e228afa06daf3856edd4",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.5.1_A4.js",
+    "sha256": "2b968f8edbfcb0f59c8364f79664d6c2c1efb0ca32de72a00285163d78c0f7e4",
+    "variant": "metadata",
+    "error": "Error: Unsupported Test262 includes: propertyHelper.js"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6.1_A1_T1.js",
+    "sha256": "f173e9ab737ede60114ba0a032e752b8cfa52a4fa5c8ef13f0a620219bbf6143",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6.1_A1_T1.js",
+    "sha256": "f173e9ab737ede60114ba0a032e752b8cfa52a4fa5c8ef13f0a620219bbf6143",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6.1_A1_T2.js",
+    "sha256": "f40524546febb2beb4533ddd558d8d574d13ff675b81af580b354b48b9be9739",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6.1_A1_T2.js",
+    "sha256": "f40524546febb2beb4533ddd558d8d574d13ff675b81af580b354b48b9be9739",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6_A1_T1.js",
+    "sha256": "06a9d658244ea96e3ef937db4bd8adaadf4522d794459b4ab6e645fc7ba59263",
+    "variant": "sloppy",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6_A1_T1.js",
+    "sha256": "06a9d658244ea96e3ef937db4bd8adaadf4522d794459b4ab6e645fc7ba59263",
+    "variant": "strict",
+    "error": "Error: Value is not callable"
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6_A1_T2.js",
+    "sha256": "250e9a31858c25e0502f7fa74ee423a28ddac805f842d9b8a3c517e616f8ee19",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/S15.10.6_A1_T2.js",
+    "sha256": "250e9a31858c25e0502f7fa74ee423a28ddac805f842d9b8a3c517e616f8ee19",
+    "variant": "strict",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/no-regexp-matcher.js",
+    "sha256": "38f4a6385089a337218e8808399209bdcade0a33246b0226cd1a497394437880",
+    "variant": "sloppy",
+    "error": ""
+  },
+  {
+    "file": "built-ins/RegExp/prototype/no-regexp-matcher.js",
+    "sha256": "38f4a6385089a337218e8808399209bdcade0a33246b0226cd1a497394437880",
+    "variant": "strict",
+    "error": ""
+  }
+]

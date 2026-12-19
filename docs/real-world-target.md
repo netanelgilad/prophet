@@ -446,3 +446,18 @@ Its complete fixtures and pinned Node references are retained. The assembled CLI
 factory; default factory execution stops at a regular-expression literal. This
 is not completed startup/request analysis. Advance shared VM semantics from that actual
 blocker while preserving pico's existing proofs.
+
+## Real package checkpoint at P093
+
+A useful unit of progress is one entry point, its declared inputs, and an observable result that agrees with the reference runtime. Count an unfinished path separately, even when another input finishes. The rows exercise different domains and do not form a percentage of Node.js.
+
+| Entry point | What the checks establish | Limit of the evidence |
+| --- | --- | --- |
+| [pico-static-server](../test/pico-static-server-analysis.spec.ts) | Selected GET and HEAD paths distinguish a missing file from an escaping missing-index exception. | The request and filesystem domains are explicit. Changing the protocol to HTTPS reaches a host boundary. |
+| [sirv](../test/sirv-request.spec.ts) | The real request handler parses URLs and handles selected validator and range cases. | The embedding supplies parsed events and controls stream delivery. |
+| [node-notifier checkGrowl](../test/node-notifier-startup.spec.ts) | Selected IPv4 paths preserve deferred TCP submission and callback order. The default localhost path stops at DNS. | Pending reads and timers remain possible. The fixture exercises a helper. |
+| [Transitive update](transitive-update.md) | Changing a nested adapter introduces a conditional network attempt. The graph identifies its source and activation. | The adapter and parent are controlled fixtures that call unchanged package code. No install or admission decision runs. |
+| [debug](debug-target.md) | A version change adds environment enumeration even when the exported result agrees. | The checks declare environment, namespace and descriptor choices. |
+| [Express Layer](../test/debug-import.spec.ts) | Conditional literal paths select a handler or miss. Matching then missing clears the layer state. | Calls target the Layer helper directly. Encoded parameter handling still needs decodeURIComponent here. |
+
+For a new package, pin its bytes and runtime, choose one actual import or invocation, and record the first unsupported operation. Compare ordered effects, returns, exceptions and unresolved alternatives separately. The [test inventory](../test/test262/README.md) measures selected language cases. It cannot predict whether a package will finish.

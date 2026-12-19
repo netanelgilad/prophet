@@ -2939,3 +2939,9 @@ No stable gap closes.
 REGEXP-001/STRING-003 retain positive lookahead, lookbehind, backreferences and the separate Boolean matcher’s lookaround boundary. TEST-004 retains 146 incomplete files. See the [survey](agent-tasks/P092-lookahead/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P092-lookahead/test262-inventory.json).
 No stable gap closes.
+
+## P093 reconciliation — Ordinary RegExp properties and route matching
+
+REGEXP-001/OBJ-001/003 retain intrinsic accessors, protocol overrides, arbitrary prototype writes, descriptor inspection and enumeration. HTTP-001 retains the parameter path at the missing decodeURIComponent global. In this increment that diagnostic lacks a guest completion. See the [survey](agent-tasks/P093-regexp-properties/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P093-regexp-properties/test262-inventory.json).
+No stable gap closes.

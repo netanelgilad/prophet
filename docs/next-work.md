@@ -1,8 +1,8 @@
-# Next work after P092
+# Next work after P093
 
 ## Current checkpoint
 
-The original compiler distinguishes the item route from a miss. Continue with ordinary property assignments on the resulting RegExp.
+The Express layer selects a literal route and clears state after a miss. Continue through encoded parameters and malformed input.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

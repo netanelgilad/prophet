@@ -94,3 +94,7 @@ the layer for /items/:id reaches the path compiler's replacement pattern.
 ## Negative lookahead in ordered matching
 
 The unchanged compiler builds /items/:id. One symbolic request selects /ITEMS/42 or /elsewhere. The first produces the capture 42 and the second misses. Layer construction next reaches the assignment of fast_star on the returned RegExp.
+
+## Ordinary RegExp properties and route matching
+
+The constructor sets ordinary properties on the compiled regular expression. The layer now matches /HEALTH/ against /health, then clears path and parameters after a miss. A symbolic URL controls whether the original request helper invokes the handler.

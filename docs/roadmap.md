@@ -1054,3 +1054,7 @@ compiler in Express, with unfinished paths beside successful calls.
 [P091](agent-tasks/P091-exec/task.md) The path compiler reaches its negative assertion. Extend the ordered matcher and keep unsupported syntax explicit.
 
 [P092](agent-tasks/P092-lookahead/task.md) The original compiler distinguishes the item route from a miss. Continue with ordinary property assignments on the resulting RegExp.
+
+[P093](agent-tasks/P093-regexp-properties/task.md) The Express layer selects a literal route and clears state after a miss. Continue through encoded parameters and malformed input.
+
+See the [real package checkpoint](real-world-target.md#real-package-checkpoint-at-p093) for entry points, observations and remaining limits.

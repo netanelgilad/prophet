@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex exec_review",
+  "base": "7dd41882dd35e84d88215aeb7f3905781733bdcb",
+  "verified": "0e4328b4cef11c19b26a0384216675d2b2711c5e",
+  "before": {
+    "src/ASTResolvers.ts": "1c277b418b175b15a61edc9afaee44b957796e09a309cec730e2360fbcd3f215",
+    "src/Object/ordinary-names.ts": "861c67f3cb14d1bb2e91917724c10ddfd566a45baf1c5599d9c78b9097a53c66",
+    "src/Object/prototype.ts": "54b3b399d39130b306331f6451be4c90e90aa36c9a46152e5f305d80bba7d36d",
+    "src/operators/hasProperty.ts": "50392f1e99cc2d93c44a82ed9de7e22d60398d0303193eedc5acc4d39d189f7c",
+    "src/regexp/RegExp.ts": "5764dab5b6b9081bce4dea12dcfef060e046fda0b3f9e58c4d0e25a1774d95a8",
+    "src/string/replace.ts": "52c33811784a263c66c7ffa8944df414887584d531eb197ad3424ba9d611dd4f",
+    "src/string/split.ts": "66079c5a9fb23880dd08f926121647f964e450e1fbd6b4a0201b0686751be41b",
+    "test/debug-import.spec.ts": "8840c3c3448df178f82c545af87f0bca233c79c8e94ddae2f2c59150b59cc792",
+    "test/regexp-literals.spec.ts": "12d5b6bdfebd0bef375f655859058f0dd5effcdd47fef474fa9c2ef8c1d0ed75",
+    "test/regexp-properties.spec.ts": "0eb6e22fff742ebbbf68707d00c865cba38e9b6a0091643bd60027eb153002db",
+    "test/regexp-syntax.spec.ts": "8f6b8ae70a523ab070294a0639d8c6921d2e4542ba4a29d80dac2d0a9ed001f6",
+    "test/test262.spec.ts": "56b8d5477c6f6447d22b371e0d14014d9bfe5c701ac496dd7d49bc8390c3b380"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "1c277b418b175b15a61edc9afaee44b957796e09a309cec730e2360fbcd3f215",
+    "src/Object/ordinary-names.ts": "861c67f3cb14d1bb2e91917724c10ddfd566a45baf1c5599d9c78b9097a53c66",
+    "src/Object/prototype.ts": "54b3b399d39130b306331f6451be4c90e90aa36c9a46152e5f305d80bba7d36d",
+    "src/operators/hasProperty.ts": "50392f1e99cc2d93c44a82ed9de7e22d60398d0303193eedc5acc4d39d189f7c",
+    "src/regexp/RegExp.ts": "5764dab5b6b9081bce4dea12dcfef060e046fda0b3f9e58c4d0e25a1774d95a8",
+    "src/string/replace.ts": "52c33811784a263c66c7ffa8944df414887584d531eb197ad3424ba9d611dd4f",
+    "src/string/split.ts": "66079c5a9fb23880dd08f926121647f964e450e1fbd6b4a0201b0686751be41b",
+    "test/debug-import.spec.ts": "8840c3c3448df178f82c545af87f0bca233c79c8e94ddae2f2c59150b59cc792",
+    "test/regexp-literals.spec.ts": "12d5b6bdfebd0bef375f655859058f0dd5effcdd47fef474fa9c2ef8c1d0ed75",
+    "test/regexp-properties.spec.ts": "0eb6e22fff742ebbbf68707d00c865cba38e9b6a0091643bd60027eb153002db",
+    "test/regexp-syntax.spec.ts": "8f6b8ae70a523ab070294a0639d8c6921d2e4542ba4a29d80dac2d0a9ed001f6",
+    "test/test262.spec.ts": "56b8d5477c6f6447d22b371e0d14014d9bfe5c701ac496dd7d49bc8390c3b380"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "survey": {
+    "surveyedFiles": 413,
+    "surveyRows": 823,
+    "redPassing": 281,
+    "greenPassing": 287,
+    "activeVariants": 574,
+    "newFiles": 242,
+    "newVariants": 484,
+    "nativeFailures": 0
+  },
+  "archive": "Verified direct RegExp and RegExp/prototype survey source bytes against Test262 archive and SHA512 against yarn.lock.",
+  "validation": [
+    "git diff --check clean",
+    "typecheck exit 0",
+    "Test Suites: 14 passed, 14 total",
+    "Tests:       46 skipped, 4503 passed, 4549 total",
+    "Time:        33.071s",
+    "13 independent probes passed. Reserved names checked against native own keys. Constructor identity, aliasing, annotation mutation during replace, string key versus symbol protocol, own undefined and inherited conditional presence, intrinsic guard rejections. Native harness created separate realm via vm.runInNewContext."
+  ],
+  "artifacts": {
+    "candidates.json": "2cad5083584435e46d4e0f13d85983ebed5fd5066ee6942673de458dde315423",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red.log": "06a78d6c34a0b4d851de535e0b00a4623c7af3caebc6e01625419aff9a40a803",
+    "survey.txt": "5ff7f76360e6f0aeceff32a1ee098525c25f7c1d97c99450e504d56faef0dab7",
+    "red-candidates.json": "6484641f5a3e3f8798ecfb093053d6e956a8d8f704c1977193028dd983fa8813",
+    "probes.log": "a905f76ee88f3e7e74fa434c32880751df8c39d0fef77dc0d0b26f86b14afb57",
+    "native.json": "47c9e97fa678b50e4c49186fa83d4d7e6437de81f868f6b2e43caa1451f9bd91",
+    "target.log": "d1f5062610d00ff3153e786f1e05648479261b280795d73d0f872c5c8ff2aaa7",
+    "before": "ebe0d51e58463b36b53bb42b4434bd67a649a41bcc402960a83c2b0f11985247",
+    "after": "ebe0d51e58463b36b53bb42b4434bd67a649a41bcc402960a83c2b0f11985247",
+    "native.cjs": "00d5857e43bda6fcddae2dc060b53b6e2ae264c43fcc11b61dbac9c2709109b2",
+    "types.pass": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+    "probes.txt": "7cbf390b5a5ff450d310d3feeafacb77d9b957f282fa062d6e5c8108759bf6cb"
+  },
+  "review": "Accepted after fresh checks. All 12 hashes stable. The symbolic literal route selects its handler only for the matching path. Express Layer clears matched state after a miss. 6 newly passing complete files and earlier coverage activated.",
+  "limitations": [
+    "The parameter route reaches decodeURIComponent, which stops with a diagnostic without guest completion. Full Express and transport outside this probe. Reserved RegExp descriptor operations, arbitrary protocol mutations and enumeration stay guarded."
+  ]
+}

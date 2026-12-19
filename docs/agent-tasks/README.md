@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P093 Ordinary RegExp properties and route matching
+
+[Task](P093-regexp-properties/task.md), [review](P093-regexp-properties/review.md)
+and [validation](P093-regexp-properties/evidence.json). Root implemented ordinary property handling and migrated the stale constructor survey.
+Codex exec_review independently reviewed the change.
+
 ## P092 Negative lookahead in ordered matching
 
 [Task](P092-lookahead/task.md), [review](P092-lookahead/review.md)
@@ -19,11 +25,15 @@ Codex exec_review independently reviewed the change.
 
 ## P090 Unicode uppercase and debug options
 
+[Published with 6e07abf](P090-uppercase/publication.json).
+
 [Task](P090-uppercase/task.md), [review](P090-uppercase/review.md)
 and [validation](P090-uppercase/evidence.json). Codex p075_review implemented casing. Root added the package comparisons and corrected the prototype inventory.
 Codex uppercase_review independently reviewed the change.
 
 ## P089 bounded while loops
+
+[Published with 29d5cce](P089-while/publication.json).
 
 [Task](P089-while/task.md), [review](P089-while/review.md)
 and [validation](P089-while/evidence.json). Codex p074_filter implemented and corrected the loop driver. Root added the real path compiler probe.
