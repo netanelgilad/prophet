@@ -1,3 +1,5 @@
+import { ESBoolean } from "../boolean/ESBoolean";
+import { defineDataProperty } from "../execution-context/Heap";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { ESObject, TESObject } from "../Object";
@@ -84,15 +86,20 @@ export function getErrorConstructor(name: ErrorName) {
   if (existing) return existing;
   // Register each fresh instance before a message conversion can rejoin
   // different constructor results into a symbolic choice.
-  function construct(message?: Any) {
+  function construct(context: TExecutionContext, message?: Any): BranchResult {
     const instance = createError(name, message);
     constructedErrors.add(instance);
-    return instance;
+    if (message === undefined) return [instance, context];
+    // A constructor message differs from an ordinary assignment. Retain
+    // this descriptor even when only one branch later changes visibility.
+    return [instance, defineDataProperty(instance, "message", message, {
+      writable: ESBoolean(true), configurable: ESBoolean(true), enumerable: ESBoolean(false)
+    }, context)];
   }
   const constructor = ESFunction(function*(_self, args, context) {
     return bindNormal(withValue(args[0] || Undefined, context, (message, branch) =>
-      isUndefined(message) ? [construct(), branch] :
-        bindNormal(toString(message, branch), (text, after) => [construct(text), after])), (error, afterMessage) =>
+      isUndefined(message) ? construct(branch) :
+        bindNormal(toString(message, branch), (text, after) => construct(after, text))), (error, afterMessage) =>
       withValue(args[1] || Undefined, afterMessage, (options, after) => {
         if (isObjectValue(options)) throw new Error("Error cause options are not yet supported");
         return [error, after];

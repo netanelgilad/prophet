@@ -1,7 +1,7 @@
 import { readMember } from "../ASTResolvers";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { createError } from "../error/Error";
+import { createError, isConstructedError } from "../error/Error";
 import { bindNormal } from "../evaluate";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
@@ -11,11 +11,11 @@ import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype } from "./setPrototypeOf";
 import { withKeyOrder } from "./enumeration";
-import { DataAttributes, dataAttributes, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
+import { DataAttributes, dataAttributes, getProperties, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
 import { ESString } from "../string/String";
-import { Any, Undefined, ThrownValue, WithProperties, isESString, isESNull, isUndefined, isESNumber, isESBoolean } from "../types";
+import { Any, TESBoolean, Undefined, ThrownValue, WithProperties, isESString, isESNull, isUndefined, isESNumber, isESBoolean } from "../types";
 
 function unsupported(detail: string): never {
   throw new UnsupportedAnalysisError("Object.defineProperty " + detail);
@@ -29,6 +29,36 @@ function isPrimitive(value: Any) {
   return isESNull(value) || isUndefined(value) || isESBoolean(value) || isESNumber(value) || isESString(value);
 }
 
+// The only own slots admitted here are writable, configurable data.
+// Determine presence after descriptor conversion, which may mutate the
+// target. Omission keeps an existing field but defaults a new one to false.
+function defineErrorData(target: WithProperties, name: string, fields: Any[], hasValue: boolean,
+  context: TExecutionContext): BranchResult {
+  const apply = (present: boolean, branch: TExecutionContext): BranchResult => {
+    const table = dataAttributes(target, branch);
+    const prior = present && table && table.get(name);
+    const flag = (index: number, key: keyof DataAttributes): TESBoolean =>
+      isUndefined(fields[index]) ? (prior ? prior[key] : ESBoolean(present)) : fields[index] as TESBoolean;
+    const attributes = {
+      enumerable: flag(0, "enumerable"),
+      configurable: flag(1, "configurable"),
+      writable: flag(3, "writable")
+    };
+    const reject = () => unsupported("requires configurable writable Error data");
+    const install = (ready: TExecutionContext): BranchResult => {
+      const value = hasValue ? fields[2] : present ? getProperties(target, ready)[name] : Undefined;
+      return [target, defineDataProperty(target, name, value, attributes, ready)];
+    };
+    const validate = (ready: TExecutionContext) => evaluateBranches(attributes.configurable, ready,
+      selected => evaluateBranches(attributes.writable, selected, install, reject), reject);
+    if (!prior) return validate(branch);
+    return evaluateBranches(prior.configurable, branch,
+      allowed => evaluateBranches(prior.writable, allowed, validate, reject), reject);
+  };
+  return evaluateBranches(ownPropertyPresence(target, name, context), context,
+    present => apply(true, present), absent => apply(false, absent));
+}
+
 // ToPropertyDescriptor examines inherited fields too. Keep the specified
 // HasProperty/Get order and don't treat an explicit undefined accessor as absent.
 const fields = ["enumerable", "configurable", "value", "writable", "get", "set"];
@@ -37,9 +67,14 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
   defer?: (entry: Definition, context: TExecutionContext) => BranchResult): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
+  if (isConstructedError(target)) {
+    if (!ordinaryPrototype(source)) return unsupported("requires an ordinary Error descriptor source");
+    checkCreationChain(source, context, false, "Object.defineProperty");
+  }
   const collect = (index: number, values: Any[], current: TExecutionContext, data = false, accessor = false, hasValue = false): BranchResult => {
     if (index === fields.length) {
       if (accessor && data) return typeError(current);
+      if (isConstructedError(target)) return defineErrorData(target, name, values, hasValue, current);
       if (callable && name === "name") {
         // Source function names start configurable, non-enumerable and read-only.
         // Preserve that invariant on every supported redefinition. An omitted
@@ -138,7 +173,15 @@ function define(args: Any[], context: TExecutionContext): BranchResult {
             ["length","prototype","caller","arguments","valueOf","toString"].includes(name.value))) {
           return unsupported("reserved or indexed function key");
         }
-        if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
+        if (isConstructedError(target)) {
+          if ((name.value !== "message" && name.value !== "name") || isOpaqueReference(target) ||
+              model.ownPropertyModel !== "unmodeled" || model.unknownProperties || model.propertyAccess ||
+              model.unmodeledOwnPropertyInspection || model.unmodeledPrototype || model.hostSlots || model.wellKnownSymbols ||
+              model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name.value) ||
+              model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value)) {
+            return unsupported("requires a modeled Error data property");
+          }
+        } else if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
             target.propertyAccess || target.unmodeledOwnPropertyInspection || target.unmodeledPrototype ||
             target.unmodeledPropertyReads || target.unmodeledPropertyWrites || target.hostSlots ||
             target.wellKnownSymbols)) return unsupported("requires an ordinary data target");
