@@ -54,7 +54,7 @@ function bindSelected(self: Any, parent: Any, args: Any[], context: TExecutionCo
     unmodeledConstruct: "Bound function construction is not yet supported",
     properties: { length: ESNumber(boundLength), ...(knownName && { name: knownName }) },
     unknownProperties: "Bound function metadata",
-    modeledInheritedProperties: ["call", "bind"],
+    modeledInheritedProperties: ["apply", "call", "bind"],
     unmodeledPropertyReads: knownName ? ["caller", "arguments"] : ["name", "caller", "arguments"],
     unmodeledPropertyWrites: ["name", "length", "caller", "arguments", "bind"],
     unmodeledOwnPropertyInspection: "Bound function descriptors",
@@ -74,7 +74,7 @@ export const functionBind: FunctionBinding & { type: "function"; nonConstructibl
   nonConstructible: true,
   properties: { length: ESNumber(1) },
   unknownProperties: "Function.prototype.bind metadata",
-  modeledInheritedProperties: ["call"],
+  modeledInheritedProperties: ["apply", "call"],
   unmodeledPropertyWrites: ["length", "name"],
   unmodeledOwnPropertyInspection: "Function.prototype.bind descriptors",
   function: {

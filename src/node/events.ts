@@ -12,10 +12,9 @@ import { getArrayElements, getProperties, writeProperty } from "../execution-con
 import { isESFunction } from "../Function/Function";
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject, TESObject } from "../Object";
-import { hasProperty } from "../Object/prototype";
 import { ESString } from "../string/String";
 import { resolveBoolean, strictEquality } from "../symbolic";
-import { Any, ESNumber, isArray, isESString, isUndefined, TESBoolean, ThrownValue, Undefined } from "../types";
+import { Any, ESNumber, isArray, isESString, isUndefined, TESBoolean, ThrownValue, Undefined, WithProperties } from "../types";
 
 function unsupported(detail: string): never {
   throw new Error(`EventEmitter analysis is not yet supported: ${detail}`);
@@ -137,20 +136,6 @@ export function createEventEmitterModel() {
       const internalCounts = stateOf(target, branch).policy.internalListenerCounts;
       const internalCount = internalCounts && Object.prototype.hasOwnProperty.call(internalCounts, name)
         ? internalCounts[name] : 0;
-      if (snapshot.length + internalCount === 1) {
-        // Node uses handler.apply for its single-listener fast path, including
-        // the private wrapper used by once. The VM does not implement the
-        // intrinsic apply yet; any explicit replacement must remain a gap,
-        // never be silently bypassed by direct invocation.
-        const only = getProperties(snapshot[0], branch);
-        const functionObject = resolveBoolean(only.once as TESBoolean, branch.value.knowledge)
-          ? getFunctionPrototype() : only.listener;
-        if (resolveBoolean(hasProperty(functionObject, "apply", branch), branch.value.knowledge) !== false) {
-          return captureExecutionBoundary(branch, () => {
-            throw new UnsupportedAnalysisError("EventEmitter analysis is not yet supported: custom listener apply dispatch");
-          });
-        }
-      }
       const visit = (index: number, current: TExecutionContext): BranchResult => {
         if (index === snapshot.length) return [ESBoolean(true), current];
         const entry = snapshot[index];
@@ -166,6 +151,22 @@ export function createEventEmitterModel() {
             (_removed, after) => call(after));
           });
       };
+      if (snapshot.length + internalCount === 1) {
+        // Node dispatches via handler.apply for one listener. Only the
+        // intrinsic permits direct invocation. For once, the private wrapper
+        // inherits its own apply independently from the original listener.
+        const intrinsic: WithProperties = getFunctionPrototype();
+        const only = getProperties(snapshot[0], branch);
+        const functionObject = resolveBoolean(only.once as TESBoolean, branch.value.knowledge)
+          ? intrinsic : only.listener;
+        return captureExecutionBoundary(branch, () => bindNormal(readMember(functionObject, "apply", branch),
+          (method, after) => withValue(method, after, (selected, ready) => {
+            if (selected !== intrinsic.properties.apply) {
+              throw new UnsupportedAnalysisError("EventEmitter analysis is not yet supported: custom listener apply dispatch");
+            }
+            return visit(0, ready);
+          })));
+      }
       return visit(0, branch);
     });
   const checkPublicEvent = (target: Any, name: string, context: TExecutionContext) => {

@@ -607,3 +607,39 @@ test("listenerCount's optional matching-listener argument remains an explicit co
     module.exports = emitter.listenerCount("event", listener);
   `)).toThrow(/not yet supported|not supported/);
 });
+
+test("an explicit intrinsic listener.apply preserves ordinary single-listener dispatch",()=>{
+  compare(`
+    const EventEmitter=require("events");
+    const emitter=new EventEmitter();
+    let ok=false;
+    function listener(n){ok=this===emitter && n===3;}
+    listener.apply=Function.prototype.apply;
+    emitter.on("event",listener);
+    module.exports=emitter.emit("event",3) && ok;
+  `);
+});
+
+test("a conditional listener.apply override preserves its intrinsic dispatch sibling",()=>{
+  const model=createEventEmitterModel();
+  const filename="/app/events.cjs";
+  const initial=ExecutionContext({ ...nodeInitialExecutionContext.value,
+    global: ESObject({ ...nodeInitialExecutionContext.value.global.properties, flag:ESBoolean() }) });
+  const source=`
+    const EventEmitter=require("events");
+    const emitter=new EventEmitter();
+    let hit=0;
+    function listener(n){hit=n;}
+    if(flag)listener.apply=function(){hit=4;};
+    emitter.on("event",listener);
+    emitter.emit("event",3);
+    module.exports=hit;
+  `;
+  for(const flag of [true,false])withModuleFixture("const flag="+flag+";"+source,filename=>{
+    expect(nodeModuleObservation(filename)).toMatchObject({kind:"return",value:{value:flag?"4":"3"}});
+  });
+  const [done]=createCommonJSLoader({ [filename]:source },{builtins:{events:model.module}}).load(filename,initial);
+  if(!isForkedCompletion(done))throw Error("Expected a guarded stop");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported",message:expect.stringContaining("custom listener apply")});
+  expect(done.alternate[0]).toMatchObject({value:3});
+});

@@ -1,3 +1,4 @@
+import { createFunctionApply } from "./apply";
 import { ESBuiltinFunction } from "./Function";
 import { functionCall } from "./call";
 import { functionBind } from "./bind";
@@ -30,6 +31,7 @@ export function getFunctionPrototype() {
     // Symbol access/descriptor support must preserve those attributes later.
     Object.assign(functionPrototype, { wellKnownSymbols: new Map([[hasInstanceSymbol, hasInstance]]) });
     Object.assign(functionPrototype.properties, {
+      apply: createFunctionApply(),
       bind: functionBind,
       call: functionCall,
       toString: ESBuiltinFunction(function*() {

@@ -25,7 +25,7 @@ export const functionCall: FunctionBinding & { type: "function"; nonConstructibl
   nonConstructible: true,
   properties: { length: ESNumber(1) },
   unknownProperties: "Function.prototype.call metadata",
-  modeledInheritedProperties: ["call"],
+  modeledInheritedProperties: ["apply", "call"],
   unmodeledPropertyWrites: ["length", "call"],
   unmodeledOwnPropertyInspection: "Function.prototype.call descriptors",
   function: {

@@ -63,7 +63,7 @@ function method(name: string, length: number, implementation: Parameters<typeof 
   const fn = markUnsupportedBoundaryObject(ESBuiltinFunction(implementation));
   Object.assign(fn.properties, { name: ESString(name), length: ESNumber(length) });
   return Object.assign(fn, { unknownProperties: 'Array method metadata',
-    modeledInheritedProperties: ['call', 'constructor', 'prototype'],
+    modeledInheritedProperties: ['call', 'apply', 'constructor', 'prototype'],
     unmodeledOwnPropertyInspection: 'Array method descriptors',
     unmodeledPropertyWrites: ['name', 'length', 'caller', 'arguments'],
     unmodeledPropertyReads: ['caller', 'arguments'] });
