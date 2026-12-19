@@ -61,3 +61,13 @@ test("boxed receiver writes stay local while ordinary Boolean misses follow Obje
   `;
   expect(compareModule(source).loaded).toMatchObject({value:true});
 });
+
+test("Boolean tags follow private slots and do not transfer to inheritors",()=>{
+  expect(compareModule(`
+    const tag=Object.prototype.toString;
+    function box(){return this;}
+    function F(){} F.prototype=Boolean.prototype;
+    module.exports=tag.call(true)==="[object Boolean]" && tag.call(Boolean.prototype)==="[object Boolean]" &&
+      tag.call(box.call(false))==="[object Boolean]" && tag.call(new F())==="[object Object]";
+  `).loaded).toMatchObject({value:true});
+});

@@ -1,10 +1,10 @@
-import { sloppyBoxPrototypes } from "../Function/boxing";
+import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
 import { opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
 import { ESBuiltinFunction } from "../Function/Function";
-import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESNull, isUndefined } from "../types";
+import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESBoolean, isESNull, isUndefined } from "../types";
 import { ESString, TESString } from "../string/String";
 import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
@@ -29,7 +29,11 @@ function withModeledStringTag(
     // prototype chain cannot establish that the property is absent.
     if (seen.length >= 256) throw new ExecutionBudgetError("Object.prototype.toString symbol tag lookup exceeds 256 prototype objects");
     const unknown = (object as WithProperties).unknownProperties;
-    if (unknown) throw new UnsupportedAnalysisError(`Unmodeled host Symbol.toStringTag read: ${unknown}`);
+    // The Boolean intrinsic has no own @@toStringTag. Its remaining
+    // unmodeled string methods do not prevent a walk to Object.prototype.
+    if (unknown && (object !== sloppyBoxPrototypes.boolean || (object as WithProperties).wellKnownSymbols)) {
+      throw new UnsupportedAnalysisError(`Unmodeled host Symbol.toStringTag read: ${unknown}`);
+    }
     if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic prototype graphs are not yet supported");
     if ((object as WithProperties).unmodeledPrototype) throw new UnsupportedAnalysisError("Object.prototype.toString unmodeled symbol tag lookup prototype");
     return withValue(prototypeOf(object, branch), branch, (prototype, after) => {
@@ -50,7 +54,9 @@ export function getObjectPrototype(): TESObject {
       // Deriving a tag from a partial host model's broad VM type would invent
       // a concrete result, including through an ordinary object's prototype.
       const type = (value as Type<string>).type;
-      const tag = (value as { argumentsData?: boolean }).argumentsData ? "Arguments" :
+      const slot = boxedPrimitive(value);
+      const tag = value === sloppyBoxPrototypes.boolean || (slot && isESBoolean(slot)) ? "Boolean" :
+        (value as { argumentsData?: boolean }).argumentsData ? "Arguments" :
         (value as { errorData?: boolean }).errorData ? "Error" :
         (value as { stringData?: boolean }).stringData ? "String" :
         ({ object: "Object", array: "Array", function: "Function", string: "String",
