@@ -5,8 +5,11 @@ import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { isESObject } from "../Object";
 import { ESString } from "../string/String";
-import { Any, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
-import { getObjectPrototype, prototypeOf } from "./prototype";
+import { Any, WithProperties, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
+import { functionDefinition } from "../Function/definition";
+import { getFunctionPrototype } from "../Function/prototype";
+import { writeFunctionPrototype } from "../execution-context/Heap";
+import { getObjectPrototype, prototypeOf, withInternalPrototype } from "./prototype";
 
 // Only these links are complete ordinary prototype models. In particular,
 // do not walk the apparent own properties of a host object or a proxy.
@@ -26,6 +29,30 @@ function primitive(value: Any) {
   return isESNumber(value) || isESBoolean(value) || isESString(value);
 }
 
+// Restrict mutable links to ordinary interpreted constructors. In particular,
+// bound functions and host callbacks can have different internal methods.
+function interpretedConstructor(value: Any): value is Any & WithProperties {
+  return !!functionDefinition(value) && !(value as { nonConstructible?: boolean }).nonConstructible;
+}
+
+function setFunctionParent(target: Any & WithProperties, parent: Any, context: TExecutionContext): BranchResult {
+  const visit = (link: Any, branch: TExecutionContext, depth: number): BranchResult => {
+    if (link === target) return typeError(branch);
+    // The intrinsic tail is immutable within this model. No interpreted
+    // function can occur between Function.prototype and null.
+    if (link === getFunctionPrototype()) return [target, writeFunctionPrototype(target, parent, branch)];
+    if (depth >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
+    if (!interpretedConstructor(link)) {
+      throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a modeled function prototype chain");
+    }
+    return withInternalPrototype(link, branch, (next, selected) => visit(next, selected, depth + 1));
+  };
+  // Walk under each path condition before committing a link. A cycle on
+  // one path must leave both the previous chain and its sibling intact.
+  return withInternalPrototype(target, context, (current, selected) =>
+    current === parent ? [target, selected] : visit(parent, selected, 0));
+}
+
 // https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.setprototypeof
 // Validate the prototype even when the target is a non-null primitive.
 export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchResult {
@@ -37,16 +64,17 @@ export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchR
         throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a classified prototype");
       }
       if (primitive(target)) return [target, ready];
+      if (interpretedConstructor(target)) return setFunctionParent(target, proto, ready);
       if (!ordinaryPrototype(target)) {
         throw new UnsupportedAnalysisError("Object.setPrototypeOf requires an ordinary target");
       }
-      return withValue(prototypeOf(target), ready, (current, selected) => {
+      return withValue(prototypeOf(target, ready), ready, (current, selected) => {
         if (current === proto || (isESNull(current) && isESNull(proto))) return [target, selected];
         if (target === getObjectPrototype()) return typeError(selected);
         // OrdinarySetPrototypeOf cannot introduce a cycle. Inspect only
         // internal links and never read a user field named "prototype".
         const seen = new Set<Any>();
-        for (let link = proto; !isESNull(link); link = prototypeOf(link)) {
+        for (let link = proto; !isESNull(link); link = prototypeOf(link, selected)) {
           if (seen.size >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
           if (link === target) return typeError(selected);
           if (!ordinaryPrototype(link) || seen.has(link)) {
@@ -54,7 +82,7 @@ export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchR
           }
           seen.add(link);
         }
-        // Prototype identity is shared between persistent contexts today.
+        // Ordinary objects still share their initial prototype between contexts.
         // Mutating it in place would rewrite aliases on unrelated paths.
         throw new UnsupportedAnalysisError("Object.setPrototypeOf requires persistent prototype reassignment");
       });

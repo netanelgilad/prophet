@@ -787,13 +787,38 @@ test("Express Router imports with the native prototype helper and initializes de
   const factory=`
     const Router=require("express/lib/router");
     const router=Router({strict:true});
-    module.exports=router.strict && router.stack.length===0 && router.handle===Router.handle;
+    const other=Router();
+    function handler(req,res){}
+    const route=router.route("/items");
+    const same=route.get(handler)===route;
+    const layer=router.stack[0];
+    module.exports=router.strict && router.handle===Router.handle && same &&
+      router.stack.length===1 && other.stack.length===0 && layer.route.path==="/items" &&
+      layer.route.stack[0].handle===handler && layer.route._handles_method("HEAD") &&
+      !layer.route._handles_method("POST");
   `;
   expect(native(factory)).toBe(true);
   const created=analyze(factory,processInput);
-  expect(created.status).toBe("analysis-stop");
-  expect(created.diagnostic).toMatch(/Object\.setPrototypeOf requires an ordinary target/);
-  expect(created.current.value.sourceFile).toBe(join(directory,"node_modules/express/lib/router/index.js"));
+  expect(created.diagnostic).toBeUndefined();
+  expect(created.completion).toMatchObject({value:true});
+
+  const dispatch=`
+    const Router=require("express/lib/router");
+    const router=Router();
+    const req={method:"HEAD",url:"/items?limit=1"};
+    const res={};
+    let trace="";
+    router.route("/items").get(function(request,response){
+      if(request===req && response===res && request.route.path==="/items")trace+="hit";
+    });
+    router(req,res,function(){trace+="next";});
+    module.exports=trace==="hit" && req.originalUrl==="/items?limit=1";
+  `;
+  expect(native(dispatch)).toBe(true);
+  const delivered=analyze(dispatch,processInput);
+  expect(delivered.diagnostic).toMatch(/Array constructor overloads/);
+  expect(delivered.status).toBe("analysis-stop");
+  expect(delivered.current.value.sourceFile).toBe(join(directory,"node_modules/express/lib/router/index.js"));
 
   // A fresh module calls depd like the Router. Verify the selected caller
   // and the warning dictionary without overriding any builtin.
