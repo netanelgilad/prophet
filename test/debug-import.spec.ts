@@ -464,19 +464,30 @@ test("the imported Layer request helper forwards only the thrown branch to next"
   }
 });
 
-test("the original Layer constructor reaches parameter decoding after successful route matching",()=>{
+test("Express Layer decodes a route parameter or throws a 400 for malformed UTF-8",()=>{
   installExpressLayer();
   const source=`
     const Layer=require("express/lib/router/layer");
     const layer=new Layer("/items/:id",{},function handler(req,res,next){});
-    module.exports=layer.match("/items/42") && layer.params.id==="42";
+    try {
+      module.exports=layer.match(process.env.REQUEST_PATH)?layer.params.id:"miss";
+    } catch(error) {
+      module.exports=error instanceof URIError && error.status===400 && error.statusCode===400
+        ?error.message:"unexpected";
+    }
   `;
-  expect(native(source)).toBe(true);
-  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/decodeURIComponent/);
-  // The missing global currently gives a launch diagnostic without a guest completion.
-  expect(result.completion).toBeUndefined();
+  const good="/items/a%2Fb%20%C3%A9",bad="/items/%C0%AF";
+  const result=analyze(source,{envComplete:true,env:{
+    REQUEST_PATH:{select:{condition:{ref:"valid"},then:good,else:bad}}
+  },stdout:"pipe",stderr:"pipe"},{valid:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("valid");
+  for(const valid of [false,true]) {
+    const expected=native(source,{REQUEST_PATH:valid?good:bad});
+    expect(expected).toBe(valid?"a/b é":"Failed to decode param '%C0%AF'");
+    const facts=assume([],flag,valid);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
+  }
 });
 
 test("debug converts underscored options with its actual replacement callback",()=>{
