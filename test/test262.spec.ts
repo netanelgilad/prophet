@@ -726,6 +726,12 @@ const activeCorpus = [
   "built-ins/Set/constructor.js",
   "built-ins/Set/prototype/constructor/set-prototype-constructor-intrinsic.js",
   "built-ins/Set/set-undefined-newtarget.js",
+  // P139 WeakMap and WeakSet constructors and call restrictions.
+  "built-ins/WeakMap/constructor.js",
+  "built-ins/WeakMap/undefined-newtarget.js",
+  "built-ins/WeakSet/constructor.js",
+  "built-ins/WeakSet/prototype/constructor/weakset-prototype-constructor-intrinsic.js",
+  "built-ins/WeakSet/undefined-newtarget.js",
   // P130 Number calls and conversion.
   "built-ins/Number/S15.7.3_A1.js",
   "built-ins/Number/S15.7.3_A8.js",
