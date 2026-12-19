@@ -585,6 +585,18 @@ test("the original Layer only invokes a handler for the selected literal route",
   }
 });
 
+function cliHistory(fixture:string,maxEvents:number):ReturnType<typeof runFile>["current"] {
+  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--environment",fixture,"--max-events",String(maxEvents),"--",join(directory,"entry.cjs")],
+    {encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(cli.error).toBeUndefined();
+  expect(cli.status).toBe(0);
+  expect(cli.stderr).toBe("");
+  const graph=JSON.parse(cli.stdout);
+  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
+  return decodeGraph(graph).current;
+}
+
 test("two HTTP arrivals through Express Layer preserve per-request effects and earlier state",()=>{
   installExpressLayer();
   const source=`
@@ -615,14 +627,7 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
   const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:2,environment:fixture},directory);
   expect(result.diagnostic).toBeUndefined();
   expect(result.status).toBe("evaluated");
-  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-    [resolve("bin/prophet.js"),"--environment",fixture,"--max-events","2","--",join(directory,"entry.cjs")],
-    {encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
-  expect(cli.error).toBeUndefined();
-  expect(cli.status).toBe(0);
-  expect(cli.stderr).toBe("");
-  const graph=JSON.parse(cli.stdout);
-  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
+  const cliCurrent=cliHistory(fixture,2);
   function observedHistories(current:typeof result.current) {
     const histories=new Set<string>();
     const startups=new Set<string>();
@@ -682,7 +687,7 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
   }
   expect(expected.size).toBe(13);
   expect(observedHistories(result.current)).toEqual(expected);
-  expect(observedHistories(decodeGraph(graph).current)).toEqual(expected);
+  expect(observedHistories(cliCurrent)).toEqual(expected);
 },40000);
 
 function installExpressRoute() {
@@ -1186,3 +1191,87 @@ test("zero-frame capture isolates recursive formatting from a successful hook",(
   expect(done.alternate[0]).toMatchObject({value:7});
   expect(done.alternate[1].value.formattingStack).toBeUndefined();
 });
+
+test("one parsed HTTP arrival dispatches through Express Route with HEAD fallback or POST miss",()=>{
+  installExpressRoute();
+  const source=(request:string)=>`
+    const http=require("http");
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    route.get(function items(req,res,next){
+      res.end(req.route===route?process.env.PUBLIC_LABEL:"wrong route");
+    });
+    const server=http.createServer(function serve(req,res){
+      route.dispatch(${request},res,function done(error){
+        res.end(error?"error":"miss");
+      });
+    });
+  `;
+  const env={PUBLIC_LABEL:"items"};
+  const fixture=join(directory,"env.json"), entry=join(directory,"entry.cjs");
+  writeFileSync(fixture,JSON.stringify({version:1,process:{envComplete:true,env,stdout:"pipe",stderr:"pipe"},
+    http:{requests:{url:"/items",method:{select:{condition:{symbolic:"boolean"},then:"HEAD",else:"POST"}}}}}));
+  function run(request:string) {
+    writeFileSync(entry,source(request)+"server.listen(8080);");
+    return runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:1,environment:fixture},directory);
+  }
+  // Express writes req.route. That extension of IncomingMessage is still
+  // unknown, so the application passes an ordinary record to dispatch.
+  const direct=run("req");
+  expect(direct.status).toBe("analysis-stop");
+  expect(direct.diagnostic).toMatch(/Unmodeled host property 'route': Node HTTP incoming request API/);
+  const projected="{method:req.method,url:req.url}";
+  const methods=["HEAD","POST"];
+  const expected=new Map<string,string[]>();
+  for(const method of methods) {
+    // Native emit has no bind or transport. Compare calls to end, not bytes
+    // received by a client (in particular, HEAD suppresses the body).
+    const emit=`
+      const request=new http.IncomingMessage();
+      request.method="${method}";
+      request.url="/items";
+      const log=[];
+      process.env=new Proxy(process.env,{get(target,key){
+        if(key==="PUBLIC_LABEL")log.push("read");
+        return target[key];
+      }});
+      server.emit("request",request,{end(body){log.push(body);}});
+      module.exports=log;
+    `;
+    const observed=native(source(projected)+emit,env);
+    expect(observed).toEqual(method==="HEAD"?["read","items"]:["miss"]);
+    expect(native(source("req")+emit,env)).toEqual(observed);
+    expected.set(method,observed);
+  }
+  const result=run(projected);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.status).toBe("evaluated");
+  for(const current of [result.current,cliHistory(fixture,1)]) {
+    const histories=new Set<string>();
+    for(const path of effectPaths(current.value.effects)) {
+      const calls=path.events.filter(e=>e.kind==="call").map(e=>e.call);
+      const listening=calls.some(c=>c.operation==="http.server.listening");
+      expect(listening).toBe(!calls.some(c=>c.operation==="http.server.error"));
+      const events=calls.filter(c=>c.operation==="http.server.request"||c.operation==="http.response.end"||
+        c.operation==="process.env.get"&&(c.args[0] as TESString).value==="PUBLIC_LABEL");
+      if(!events.length) {
+        histories.add(listening?"waiting":"bind error");
+        continue;
+      }
+      expect(listening).toBe(true);
+      expect(events[0].operation).toBe("http.server.request");
+      expect(calls.findIndex(c=>c.operation==="http.server.listening")).toBeLessThan(calls.indexOf(events[0]));
+      const method=getProperties(events[0].args[1] as WithProperties,current).method;
+      const choices=methods.filter(m=>resolveBoolean(strictEquality(method,ESString(m),path.knowledge),path.knowledge)===true);
+      expect(choices).toHaveLength(1);
+      const observed=expected.get(choices[0])!;
+      expect(events.slice(1).map(c=>c.operation)).toEqual(observed.map(s=>s==="read"?"process.env.get":"http.response.end"));
+      for(const call of events.slice(1))expect(call.origin.sourceFile).toBe(entry);
+      const end=events[events.length-1];
+      expect(end.receiver).toBe(events[0].args[2]);
+      expect(resolveBoolean(strictEquality(end.args[0],ESString(observed[observed.length-1]),path.knowledge),path.knowledge)).toBe(true);
+      histories.add(choices[0]);
+    }
+    expect(histories).toEqual(new Set(["waiting","bind error",...methods]));
+  }
+},40000);
