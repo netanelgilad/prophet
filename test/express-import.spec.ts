@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and follows get-intrinsic to Reflect.apply",()=>{
+test("Express loads the Router and follows get-intrinsic to AggregateError",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'apply': Reflect API");
+  expect(result.diagnostic).toBe("Unmodeled host property presence 'AggregateError'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the Reflect.apply boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/call-bind-apply-helpers/reflectApply.js"),
-      node:{type:"MemberExpression",loc:{start:{line:5}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the AggregateError boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/get-intrinsic/index.js"),
+      node:{type:"UnaryExpression",loc:{start:{line:62}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -268,14 +268,14 @@ test("Express loads the Router and follows get-intrinsic to Reflect.apply",()=>{
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported Reflect.apply read",()=>{
+test("a skipped Express import completes alongside an unsupported AggregateError read",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'apply': Reflect API";
+  const diagnostic="Unmodeled host property presence 'AggregateError'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
