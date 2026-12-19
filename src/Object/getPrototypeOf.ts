@@ -1,3 +1,4 @@
+import { createReflectApply } from "../Function/apply";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -45,8 +46,8 @@ export function prototypeReader(box: boolean) {
 
 export function createReflect() {
   return opaqueReference(markUnsupportedBoundaryObject(Object.assign(
-    ESObject({ getPrototypeOf:prototypeReader(false) }, "unmodeled"), {
-      unknownProperties:"Reflect API", unmodeledPropertyWrites:["getPrototypeOf"],
+    ESObject({ apply:createReflectApply(), getPrototypeOf:prototypeReader(false) }, "unmodeled"), {
+      unknownProperties:"Reflect API", unmodeledPropertyWrites:["apply","getPrototypeOf"],
       unmodeledOwnPropertyInspection:"Reflect descriptors"
     })));
 }

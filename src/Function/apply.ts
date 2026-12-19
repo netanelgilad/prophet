@@ -1,3 +1,7 @@
+import { symbolDescription } from "../Object/symbol-value";
+import { checkCreationChain } from "../Object/prototype";
+import { ordinaryPrototype } from "../Object/setPrototypeOf";
+import { calleeAccessor } from "./arguments-callee";
 import { invoke, readMember } from "../ASTResolvers";
 import { ArrayValue } from "../array/Array";
 import { hasDefaultArrayPrototypeIndexedLookup } from "../array/prototype";
@@ -14,11 +18,7 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ESString } from "../string/String";
 import { Any, ESNumber, FunctionBinding, isArray, isESBoolean, isESNull, isESNumber, isESString, isThrownValue, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
 
-const operation = "Function.prototype.apply";
-
-function unsupported(detail: string): never {
-  throw new UnsupportedAnalysisError(operation + ": " + detail);
-}
+type Operation = "Function.prototype.apply" | "Reflect.apply";
 
 function typeError(context: TExecutionContext): BranchResult {
   return [ThrownValue(createError("TypeError", ESString())), context];
@@ -26,7 +26,7 @@ function typeError(context: TExecutionContext): BranchResult {
 
 // CreateListFromArrayLike uses Get for every index (including holes), never
 // @@iterator. Keep the prefix local to each normal continuation of a fork.
-function collect(target: Any, receiver: Any, list: Any, length: number, context: TExecutionContext,
+function collect(operation: Operation, target: Any, receiver: Any, list: Any, length: number, context: TExecutionContext,
   args: Any[] = [], forks = 0): BranchResult {
   let current = context;
   for (let i = args.length; i < length; ++i) {
@@ -35,7 +35,7 @@ function collect(target: Any, receiver: Any, list: Any, length: number, context:
     if (isExecutionBoundary(value) || isThrownValue(value)) return step;
     if (isForkedCompletion(value)) return bindNormal(step, (item, after) => {
       if (forks >= 16) throw new ExecutionBudgetError(operation + " exceeds 16 unresolved reads");
-      return collect(target, receiver, list, length, after, args.concat([item]), forks + 1);
+      return collect(operation, target, receiver, list, length, after, args.concat([item]), forks + 1);
     });
     args.push(value);
     current = step[1];
@@ -43,36 +43,47 @@ function collect(target: Any, receiver: Any, list: Any, length: number, context:
   return invoke(target, args, current, receiver);
 }
 
-function apply(self: Any, args: Any[], context: TExecutionContext): BranchResult {
+function apply(operation: Operation, self: Any, receiver: Any, arrayLike: Any, context: TExecutionContext): BranchResult {
+  function unsupported(detail: string): never {
+    throw new UnsupportedAnalysisError(operation + ": " + detail);
+  }
   return withValue(self, context, (target, branch) => {
     if (isUndefined(target) || isESNull(target) || isESBoolean(target) || isESString(target) ||
-        isESNumber(target) || isArray(target) || (target as {type?: string}).type === "object") return typeError(branch);
+        isESNumber(target) || symbolDescription(target) !== undefined || isArray(target) || (target as {type?: string}).type === "object") return typeError(branch);
     const binding = target as FunctionBinding;
     if ((target as {type?: string}).type !== "function" || !binding.function ||
         typeof binding.function.implementation !== "function") return unsupported("unclassified callable receiver");
-    const receiver = args[0] || Undefined;
-    return withValue(args[1] || Undefined, branch, (list, ready) => {
-      if (isUndefined(list) || isESNull(list)) return invoke(target, [], ready, receiver);
-      if (isESBoolean(list) || isESString(list) || isESNumber(list)) return typeError(ready);
+    return withValue(arrayLike, branch, (list, ready) => {
+      if (isUndefined(list) || isESNull(list)) {
+        return operation === "Reflect.apply" ? typeError(ready) : invoke(target, [], ready, receiver);
+      }
+      if (isESBoolean(list) || isESString(list) || isESNumber(list) || symbolDescription(list) !== undefined) return typeError(ready);
       if (!isObjectValue(list)) return unsupported("unknown argument list kind");
+      // Unmapped arguments carry an opaque poison accessor, unrelated to
+      // length and indexed reads. Other opaque links cannot prove absence.
+      if (!calleeAccessor(list)) checkCreationChain(list, ready, false, operation);
+      if ((list as {type?: string}).type === "object" &&
+          !(list as {argumentsData?: boolean}).argumentsData && !ordinaryPrototype(list)) {
+        return unsupported("partial argument list");
+      }
       // A partial intrinsic may omit its real length entirely. It cannot
       // safely use the ordinary missing-length default of zero.
-      if ((list as FunctionBinding).function &&
-          resolveBoolean(ownPropertyPresence(list as WithProperties, "length", ready), ready.value.knowledge) !== true) {
+      if ((list as {type?: string}).type === "function" &&
+          (!(list as FunctionBinding).function || resolveBoolean(ownPropertyPresence(list as WithProperties, "length", ready), ready.value.knowledge) !== true)) {
         return unsupported("missing callable argument list metadata");
       }
       if ((list as {stringData?:boolean}).stringData ||
           ((list as WithProperties).propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(list))) {
         return unsupported("exotic argument list");
       }
-      if (isArray(list) && (list as ArrayValue).shape.kind !== "elements") return unsupported("unknown array layout");
+      if (isArray(list) && (!(list as ArrayValue).shape || (list as ArrayValue).shape.kind !== "elements")) return unsupported("unknown array layout");
       return bindNormal(readMember(list, "length", ready, { operation }), (raw, read) =>
         bindNormal(classifiedNumber(raw, read, operation, unsupported), (length, converted) =>
           withValue(length, converted, (n, after) => {
             if (!isESNumber(n) || typeof n.value !== "number") return unsupported("unknown argument count");
             const count = Math.max(0, Math.trunc(n.value) || 0);
             if (count > 4096) throw new ExecutionBudgetError(operation + " exceeds 4096 arguments");
-            return collect(target, receiver, list, count, after);
+            return collect(operation, target, receiver, list, count, after);
           })));
     });
   });
@@ -82,21 +93,26 @@ function apply(self: Any, args: Any[], context: TExecutionContext): BranchResult
 // node. Bound only synchronous nesting and release the slot on every exit.
 let activeCalls = 0;
 
-export function createFunctionApply(): FunctionBinding & { type: "function"; nonConstructible: boolean } {
+export function createFunctionApply() { return createApply("Function.prototype.apply"); }
+export function createReflectApply() { return createApply("Reflect.apply"); }
+
+function createApply(operation: Operation): FunctionBinding & { type: "function"; nonConstructible: boolean } {
   return markUnsupportedBoundaryObject({
     type: "function",
     nonConstructible: true,
-    properties: { length: ESNumber(2), name: ESString("apply") },
-    unknownProperties: "Function.prototype.apply metadata",
+    properties: { length: ESNumber(operation === "Reflect.apply" ? 3 : 2), name: ESString("apply") },
+    unknownProperties: operation + " metadata",
     modeledInheritedProperties: ["call", "apply", "bind", "prototype", "constructor"],
-    unmodeledPropertyWrites: ["name", "length", "caller", "arguments"],
-    unmodeledOwnPropertyInspection: "Function.prototype.apply descriptors",
+    unmodeledPropertyWrites: ["name", "length", "caller", "arguments", "call", "apply", "prototype", "constructor", "bind"],
+    unmodeledOwnPropertyInspection: operation + " descriptors",
     function: {
       implementation: function*(self: Any, args, context) {
         if (activeCalls >= 16) throw new ExecutionBudgetError(operation + " exceeds 16 nested calls");
         activeCalls++;
         try {
-          return apply(self, args, context);
+          return operation === "Reflect.apply"
+            ? apply(operation, args[0] || Undefined, args[1] || Undefined, args[2] || Undefined, context)
+            : apply(operation, self, args[0] || Undefined, args[1] || Undefined, context);
         } finally {
           activeCalls--;
         }
