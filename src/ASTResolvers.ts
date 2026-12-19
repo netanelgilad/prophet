@@ -1,3 +1,4 @@
+import { symbolDescription } from "./Object/symbol-value";
 import { isOpaqueReference } from "./execution-context/opaque-reference";
 import { startSourceCall } from "./execution-context/source-sites";
 import { hasOrdinaryName } from "./Object/ordinary-names";
@@ -143,6 +144,7 @@ function templateText(raw: string, cooked: string): string {
 }
 
 export function propertyName(key: Any): string {
+  if (symbolDescription(key) !== undefined) throw new UnsupportedAnalysisError("Computed symbol keys are not yet supported");
   assert(
     (isESNumber(key) && typeof key.value === "number") ||
       (isESString(key) && typeof key.value === "string"),

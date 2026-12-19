@@ -1,0 +1,11 @@
+import { Any } from "../types";
+
+// A guest symbol is a VM identity, never a native Symbol in the CLI graph.
+// Only registered identities can be distinguished or rendered as symbols.
+const descriptions = new WeakMap<object,string>();
+export function registerSymbol(value: Any, description: string) {
+  descriptions.set(value, description);
+}
+export function symbolDescription(value: Any) {
+  return descriptions.get(value);
+}

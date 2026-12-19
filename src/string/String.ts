@@ -1,3 +1,4 @@
+import { symbolDescription } from "../Object/symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
 import { split } from "./split";
 import { substr } from "./substr";
@@ -17,7 +18,7 @@ import { ESBuiltinFunction, ESFunction } from "../Function/Function";
 import { tuple } from "@deaven/tuple";
 import { ESObject, TESObject } from "../Object";
 import { createError } from "../error/Error";
-import { toString } from "../conversion/toString";
+import { toString, withValue } from "../conversion/toString";
 import { concat } from "./concat";
 import { stringSlice } from "./slice";
 import { stringTrim } from "./trim";
@@ -215,7 +216,11 @@ export const StringConstructor = Object.assign(ESFunction(function*(
   args: Any[],
   execContext
 ) {
-  return args.length ? toString(args[0], execContext) : tuple(ESString(""), execContext);
+  if (!args.length) return tuple(ESString(""), execContext);
+  return withValue(args[0],execContext,(value,branch)=>{
+    const desc=symbolDescription(value);
+    return desc===undefined ? toString(value,branch) : [ESString("Symbol("+desc+")"),branch];
+  });
 }), { unmodeledConstruct: "String wrapper construction is not yet supported",
   unmodeledPropertyWrites: ["prototype"] });
 StringConstructor.properties.prototype = getStringPrototype();

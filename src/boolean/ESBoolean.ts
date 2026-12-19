@@ -1,3 +1,4 @@
+import { symbolDescription } from "../Object/symbol-value";
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import {
   TESBoolean,
@@ -50,6 +51,7 @@ export function coerceToBoolean(val: Any, knowledge: Knowledge = []): TESBoolean
       : { ...ESBoolean(), expression: { kind: "truthy", operand: val } };
   }
 
+  if (symbolDescription(val) !== undefined) return ESBoolean(true);
   if (isESNull(val) || isUndefined(val)) {
     return ESBoolean(false);
   }

@@ -1,3 +1,4 @@
+import { symbolDescription } from "../Object/symbol-value";
 import { booleanIdentity } from "./boolean-identity";
 import {
   Any, ESNumber, TESNumber, TESBoolean, ValueIdentifier, WithValue,
@@ -1180,6 +1181,7 @@ function resolveEquality(left: Any, right: Any, knowledge: Knowledge): boolean |
   if (isESString(left) && isESString(right)) {
     return typeof left.value === "string" && typeof right.value === "string" ? left.value === right.value : undefined;
   }
+  if (symbolDescription(left) !== undefined && symbolDescription(right) !== undefined) return false;
   if (a.type === "object" || a.type === "array" || a.type === "function") return false;
   return undefined;
 }

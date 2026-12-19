@@ -1,3 +1,4 @@
+import { symbolDescription } from "../Object/symbol-value";
 import { Any, Type, isESString, isESNumber, isESBoolean, isUndefined, isESNull, ThrownValue } from "../types";
 import { ESString } from "../string/String";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -38,6 +39,7 @@ export function toString(value: Any, context: TExecutionContext): BranchResult {
         after => [ESString("true"), after], after => [ESString("false"), after]) :
         [ESString(String(concrete)), branch];
     }
+    if (symbolDescription(input) !== undefined) return [ThrownValue(createError("TypeError", ESString())), branch];
     if (isObjectValue(input)) return ordinaryStringHint(input, branch, toString);
     throw new Error("ToString is not yet modeled for this value kind");
   });

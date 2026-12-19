@@ -1,8 +1,8 @@
-import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "./analysis-failure";
+import { createSymbolConstructor } from "../Object/symbol-probes";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
-import { FunctionConstructor, ESBuiltinFunction } from "../Function/Function";
+import { FunctionConstructor } from "../Function/Function";
 import { Math } from "../math/Math";
 import { evalFn } from "../eval/eval";
 import { StringConstructor } from "../string/String";
@@ -30,15 +30,6 @@ Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype", "name"
 Object.assign(ESBooleanConstructor, { unmodeledPropertyWrites: ["prototype"] });
 installBooleanValueOf();
 
-// Availability is known even though symbol creation/properties are not yet
-// implemented. Valid Symbol use must stop analysis, not fabricate an ordinary
-// missing-global ReferenceError that application code could catch as a result.
-const unavailableSymbol = Object.assign(ESBuiltinFunction(function*() {
-  throw new UnsupportedAnalysisError("Symbol creation is not yet supported");
-}), { unknownProperties: "Symbol API", unmodeledOwnPropertyInspection: "Symbol descriptors" });
-
-markUnsupportedBoundaryObject(unavailableSymbol);
-
 export const ESInitialGlobal = ESObject({
   undefined: Undefined,
   NaN: ESNumber(NaN),
@@ -60,7 +51,7 @@ export const ESInitialGlobal = ESObject({
   WeakMap: createCollectionConstructor("WeakMap"),
   WeakSet: createCollectionConstructor("WeakSet"),
   WeakRef: createCollectionConstructor("WeakRef"),
-  Symbol: unavailableSymbol,
+  Symbol: createSymbolConstructor(),
   Uint8Array: createUint8ArrayConstructor(),
   RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
