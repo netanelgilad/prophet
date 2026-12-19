@@ -651,8 +651,18 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       return { request, response, result };
   }
 
+  // Node 24.21.0 exposes a mutable array shared by the HTTP module
+  // aliases. Allocate it per model so another launch sees the original list.
+  const methods = ESArray([
+    "ACL", "BIND", "CHECKOUT", "CONNECT", "COPY", "DELETE", "GET", "HEAD",
+    "LINK", "LOCK", "M-SEARCH", "MERGE", "MKACTIVITY", "MKCALENDAR", "MKCOL",
+    "MOVE", "NOTIFY", "OPTIONS", "PATCH", "POST", "PROPFIND", "PROPPATCH",
+    "PURGE", "PUT", "QUERY", "REBIND", "REPORT", "SEARCH", "SOURCE",
+    "SUBSCRIBE", "TRACE", "UNBIND", "UNLINK", "UNLOCK", "UNSUBSCRIBE"
+  ].map(name => ESString(name)));
+
   return {
-    module: Object.assign(ESObject({ createServer, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" }),
+    module: Object.assign(ESObject({ createServer, METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" }),
     eventsModule: events.module,
     completeListen,
     deliverRequest,

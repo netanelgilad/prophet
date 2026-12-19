@@ -684,3 +684,52 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
   expect(observedHistories(result.current)).toEqual(expected);
   expect(observedHistories(decodeGraph(graph).current)).toEqual(expected);
 },40000);
+
+function installExpressRoute() {
+  installExpressLayer();
+  for(const name of ["array-flatten","methods"]) {
+    copySync(resolve("node_modules",name),join(directory,"node_modules",name));
+  }
+  const files:Record<string,string>={
+    "array-flatten/package.json":"5c5e0e10cfa23f163d1fe68aa57a881d09cac39d720e1361c697b86c4d33e0f5",
+    "array-flatten/array-flatten.js":"766ca145b6d25e3d60f352a716e8fa1876bcdf362c0767c360cf24f335bc281e",
+    "methods/package.json":"1aea21641646c87a589208a9363141cd2acd503db45c635f8217613c45837c09",
+    "methods/index.js":"670576bfe96eb9e4fecd1e8c19f491a68b9bfd7da0e7564cd0a3c2ebd3839180",
+    "express/lib/router/route.js":"86db123570815a63dc23aa88d73e1b3dce908692ac2e3cf20fa350d69de63337"
+  };
+  for(const file of Object.keys(files)) {
+    expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(files[file]);
+  }
+}
+
+test("Express Route installs methods from the pinned HTTP catalog",()=>{
+  installExpressRoute();
+  const source=`
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    module.exports=typeof route.get==="function" && typeof route.query==="function" &&
+      typeof route["m-search"]==="function" && route.unknown===undefined &&
+      require("http").METHODS===require("node:http").METHODS;
+  `;
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+test("Express Route reaches handler argument collection during registration",()=>{
+  installExpressRoute();
+  const source=`
+    const Route=require("express/lib/router/route");
+    const route=new Route("/items");
+    route.get(function list(){});
+    module.exports=route._handles_method(process.env.METHOD);
+  `;
+  expect(native(source,{METHOD:"HEAD"})).toBe(true);
+  expect(native(source,{METHOD:"POST"})).toBe(false);
+  const result=analyze(source,{envComplete:true,env:{
+    METHOD:{select:{condition:{ref:"head"},then:"HEAD",else:"POST"}}
+  },stdout:"pipe",stderr:"pipe"},{head:{symbolic:"boolean"}});
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toMatch(/Implicit arguments objects/);
+});
