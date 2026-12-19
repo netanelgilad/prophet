@@ -21,3 +21,15 @@ export function registerOpaqueStrings(value: object, properties: object): void {
 export function opaqueStrings(value: object): ReadonlyArray<string> | undefined {
   return strings.get(value);
 }
+
+// Identity admission for Object.create does not imply complete prototype
+// knowledge. A listed key can become an own data property on a fresh child
+// (absent through the chain, or the first inherited descriptor is writable).
+const prototypes = new WeakMap<object, ReadonlySet<string>>();
+export function registerOpaquePrototype(value: object, shadowable: ReadonlyArray<string>): void {
+  if (!isOpaqueReference(value)) throw new Error("Expected an opaque reference");
+  prototypes.set(value, new Set(shadowable));
+}
+export function opaquePrototypeWrites(value: object): ReadonlySet<string> | undefined {
+  return prototypes.get(value);
+}

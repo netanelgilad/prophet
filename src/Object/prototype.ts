@@ -1,7 +1,7 @@
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
-import { opaqueStrings } from "../execution-context/opaque-reference";
+import { opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -11,7 +11,7 @@ import { ESString, TESString } from "../string/String";
 import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
+import { HeapEntry, getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
 import { createError } from "../error/Error";
 import { tuple } from "@deaven/tuple";
 import { getFunctionPrototype } from "../Function/prototype";
@@ -145,16 +145,31 @@ export function withDataWrite(
 ): BranchResult {
   const visit = (holder: WithProperties, current: TExecutionContext, depth: number): BranchResult => {
     if (depth >= 128) {
-      // Only heap overrides can restrict an ordinary assignment. At the
-      // traversal limit, prove global absence for this exact key before
-      // falling back to the ordinary write, even for cyclic embedding data.
+      // The existing deep-write shortcut needs two proofs: no heap
+      // descriptor for this key, and no opaque inherited-write rules
+      // beyond the recursive walk. Inspect only concrete links here.
       const heap = current.value.heap;
       if (heap) for (const entry of heap.values()) {
         if (entry.attributes && entry.attributes.has(name)) {
           throw new ExecutionBudgetError("Assignment descriptor lookup exceeds 128 objects");
         }
       }
+      const seen = new Set<Any>();
+      let tail: Any | undefined = holder;
+      while (tail && !isESNull(tail) && !seen.has(tail)) {
+        if (seen.size >= 128 || choiceOf(tail) || opaquePrototypeWrites(tail)) {
+          throw new ExecutionBudgetError("Cannot rule out inherited write guards beyond 128 objects");
+        }
+        seen.add(tail);
+        const entry: HeapEntry | undefined = heap && heap.get(tail);
+        tail = (entry && entry.functionPrototype) || (tail as WithProperties).prototype;
+      }
       return write(current);
+    }
+    const shadows = opaquePrototypeWrites(holder);
+    if (shadows) {
+      if (holder !== receiver && shadows.has(name)) return write(current);
+      throw new UnsupportedAnalysisError("Unmodeled prototype write '" + name + "'");
     }
     const attributes = dataAttributes(holder, current);
     const descriptor = attributes && attributes.get(name);

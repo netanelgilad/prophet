@@ -42,7 +42,8 @@ for (const expression of [
   "p.pipe", "'write' in p", "({}) instanceof T", "p instanceof S",
   "S.Transform=arg()", "delete S.Transform", "T.prototype=arg()", "T.call=arg()", "p.constructor=arg()",
   "p._transform=arg()", "delete p.constructor", "Object.keys(p)", "Object.getOwnPropertyDescriptor(T,'prototype')",
-  "Object.create(p)", "Object.setPrototypeOf({},p)", "F.prototype=p;new F()", "F.prototype=T;new F()"
+  "Object.create(p).writable=arg()", "Object.create(p).unknown=arg()",
+  "Object.create(Object.create(p)).destroyed=arg()", "Object.create(p).pipe", "Object.create(p) instanceof Object", "Object.setPrototypeOf({},p)", "F.prototype=p;new F()", "F.prototype=T;new F()"
 ]) test("the skipped Transform path retains its identity and effects for "+expression,()=>{
   withModuleGraphFixture({
     "entry.cjs":`
@@ -66,5 +67,35 @@ for (const expression of [
       expect(events.map(event=>[event.kind,event.call.operation])).toEqual([["call","stream.Transform"]]);
       expect(events[0].call.args[0]).toMatchObject({value:42});
     }else expect(events).toHaveLength(0);
+  });
+});
+
+test("Transform children retain the link and allow verified writable shadows",()=>{
+  withModuleGraphFixture({"entry.cjs":`
+    "use strict";
+    const p=require("stream").Transform.prototype;
+    function C(){}
+    C.prototype=Object.create(p,{constructor:{value:C}});
+    const o=C.prototype, g=Object.create(o);
+    o._transform=1; o._flush=2; g.collect=3;
+    let caught=false;
+    try{g.constructor=123;}catch(e){caught=e instanceof TypeError;}
+    module.exports=caught && g.constructor===C && g._transform===1 && g._flush===2 &&
+      g.collect===3 && Object.keys(o).join(",")==="_transform,_flush" && p.constructor!==C;
+  `}, (_,directory)=>{
+    expect(nodeModuleObservation(join(directory,"entry.cjs"))).toEqual({kind:"return",value:{type:"boolean",value:true}});
+    const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000},directory);
+    expect(result.completion).toMatchObject({value:true});
+  });
+});
+
+test("a deep child cannot skip an opaque inherited setter",()=>{
+  withModuleGraphFixture({"entry.cjs":`
+    let obj=require("stream").Transform.prototype;
+    for(let i=0;i<130;i++)obj=Object.create(obj);
+    obj.writable=1;
+  `},(_,directory)=>{
+    const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000},directory);
+    expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
   });
 });

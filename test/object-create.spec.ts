@@ -20,6 +20,37 @@ function native(source: string, flag = false) {
 }
 
 for (const [title, source] of [
+  ["descriptor flags, inherited fields, own visibility and key order", `
+    const map=Object.create({z:{value:99}});
+    map.k=Object.create({value:4,writable:true,enumerable:true});
+    map[2]={value:2,enumerable:true,configurable:true};
+    map.constructor={value:7};
+    Object.defineProperty(map,"bad",{value:42});
+    const obj=Object.create({k:100},map);
+    obj.constructor=0; obj.k=obj.k+1;
+    const proof=Object.keys(obj).join(",")==="2,k" && obj.k===5 && obj.constructor===7 &&
+      !("z" in obj) && !("bad" in obj) && delete obj[2] && !(2 in obj);
+  `],
+  ["descriptor conversion snapshots keys but reads later values and visibility after getters", `
+    const map={};
+    let log="";
+    function first(){}
+    Object.defineProperty(first,"value",{get:function(){
+      log+="a"; delete map.b; map.c={value:7}; map.newKey={value:0};return 1;
+    }});
+    function last(){}
+    Object.defineProperty(last,"value",{get:function(){log+="d";return 2;}});
+    map.a=first; map.b=3; map.c=4; map.d=last;
+    const obj=Object.create(null,map);
+    const proof=log==="ad" && obj.a===1 && obj.b===undefined && obj.c===7 && obj.d===2 && !("newKey" in obj);
+  `],
+  ["invalid descriptor stops collection at the first abrupt completion", `
+    let caught=false, reads=0;
+    function descriptor(){}
+    Object.defineProperty(descriptor,"value",{get:function(){reads++;return 1;}});
+    try{Object.create(null,{a:descriptor,b:0,c:descriptor});}catch(e){caught=e instanceof TypeError;}
+    const proof=reads===1 && caught;
+  `],
   ["null prototype dictionary and dangerous spellings", `
     const d=Object.create(null), other=Object.create(null);
     const clean=!("constructor" in d) && d.toString===undefined && d.hasOwnProperty===undefined;
@@ -91,6 +122,13 @@ test("created objects retain the chosen link without mutating earlier heaps", ()
 });
 
 for(const source of [
+  `const child=Object.create(null,flag?{x:{value:1}}:undefined);
+   const inherited="x" in child;
+   const proof=flag?inherited && child.x===1:!inherited && child.x===undefined;`,
+  `const obj=Object.create({}, {x:{value:1,writable:flag,enumerable:flag}});
+   obj.x=2;
+   const inherited=obj.x===2;
+   const proof=flag?inherited && Object.keys(obj).length===1:!inherited && Object.keys(obj).length===0;`,
   `const parent={key:1}, child=Object.create(flag ? parent : null);
    const inherited="key" in child; parent.key=4;
    const proof=flag ? inherited && child.key===4 : !inherited && child.key===undefined;`,
@@ -106,7 +144,7 @@ for(const source of [
   expect(after.value.scope.proof).toMatchObject({value:true});
 });
 
-for(const args of ["null,flag?{x:{value:1}}:undefined","flag?opaque:null","flag?[]:null","flag?Object.create.caller:null"]) {
+for(const args of ["null,flag?{x:{get:function(){}}}:undefined","null,flag?opaque:undefined","null,flag?[]:undefined","flag?opaque:null","flag?[]:null","flag?Object.create.caller:null"]) {
   test("Object.create stops only the unsupported alternative "+args,()=>{
     const [done]=run("const child=Object.create("+args+");const proof=!(child instanceof Object);",
       {flag:ESBoolean(),opaque:ESObject(undefined,"unmodeled")});
@@ -115,3 +153,47 @@ for(const args of ["null,flag?{x:{value:1}}:undefined","flag?opaque:null","flag?
     expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
   });
 }
+
+test("descriptor map bounds are explicit and recover after recursive field getters",()=>{
+  const keys=Array.from({length:8},(_,i)=>"k"+i+":{value:"+i+",writable:true,enumerable:true,configurable:true}").join(",");
+  const [wide]=run("Object.create(null,{"+keys+",extra:{}})");
+  expect(wide).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  const [recursive]=run(`
+    function desc(){}
+    Object.defineProperty(desc,"value",{get:function(){return Object.create({}, {a:desc});}});
+    Object.create({}, {a:desc});
+  `);
+  expect(recursive).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  const [done,after]=run("const proof=Object.create(null,{"+keys+"}).k7===7;");
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("an abrupt later descriptor leaves no earlier target property in the persistent heap",()=>{
+  const [done,after]=run(`
+    let caught=false;
+    try{Object.create({}, {delayed:{value:1},invalid:null});}catch(e){caught=e instanceof TypeError;}
+  `);
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.caught).toMatchObject({value:true});
+  for(const entry of (after.value.heap || new Map()).values()){
+    expect(entry.attributes && entry.attributes.has("delayed")).toBeFalsy();
+  }
+});
+
+test("descriptor collection bounds independent conditional attribute combinations",()=>{
+  const inputs: Record<string,Any>={};
+  const keys=Array.from({length:5},(_,i)=>{
+    inputs["a"+i]=ESBoolean();
+    inputs["b"+i]=ESBoolean();
+    return "k"+i+":{value:1,enumerable:a"+i+"?1:0,writable:b"+i+"?1:0}";
+  }).join(",");
+  const [done]=run("Object.create(null,{"+keys+"});",inputs);
+  expect(isForkedCompletion(done)).toBe(true);
+  if(isForkedCompletion(done)){
+    expect(done.state).toBe("partial");
+    let stopped=done.alternate[0];
+    while(isForkedCompletion(stopped))stopped=stopped.alternate[0];
+    expect(stopped).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  }
+});

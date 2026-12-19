@@ -7,7 +7,9 @@ import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-con
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { functionDefinition } from "../Function/definition";
-import { writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
+import { ordinaryPrototype } from "./setPrototypeOf";
+import { withKeyOrder } from "./enumeration";
+import { DataAttributes, dataAttributes, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
 import { ESString } from "../string/String";
@@ -28,7 +30,9 @@ function isPrimitive(value: Any) {
 // ToPropertyDescriptor examines inherited fields too. Keep the specified
 // HasProperty/Get order and don't treat an explicit undefined accessor as absent.
 const fields = ["enumerable", "configurable", "value", "writable", "get", "set"];
-function descriptor(target: WithProperties, name: string, source: Any, context: TExecutionContext, callable: boolean): BranchResult {
+type Definition = { name: string; value: Any; attributes: DataAttributes };
+function descriptor(target: WithProperties, name: string, source: Any, context: TExecutionContext, callable: boolean,
+  defer?: (entry: Definition, context: TExecutionContext) => BranchResult): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
   const collect = (index: number, values: Any[], current: TExecutionContext, data = false, accessor = false, hasValue = false): BranchResult => {
@@ -62,13 +66,15 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
       // Store the getter itself in an internal slot. Absence of a setter
       // uses the same assignment rules as a read-only data property.
       const stored = accessor ? { type: "function-getter", get: values[4] } : values[2];
+      const attributes = {
+        enumerable: coerceToBoolean(values[0], current.value.knowledge),
+        configurable: coerceToBoolean(values[1], current.value.knowledge),
+        writable: accessor ? ESBoolean(false) : coerceToBoolean(values[3], current.value.knowledge)
+      };
+      if (defer) return defer({ name, value: stored, attributes }, current);
       return evaluateBranches(ownPropertyPresence(target, name, current), current,
         () => unsupported("redefinition of an existing property"),
-        ready => [target, defineDataProperty(target, name, stored, {
-          enumerable: coerceToBoolean(values[0], ready.value.knowledge),
-          configurable: coerceToBoolean(values[1], ready.value.knowledge),
-          writable: accessor ? ESBoolean(false) : coerceToBoolean(values[3], ready.value.knowledge)
-        }, ready)]);
+        ready => [target, defineDataProperty(target, name, stored, attributes, ready)]);
     }
     const key = fields[index];
     return bindNormal(inOperator(ESString(key), source, current), (exists, after) =>
@@ -138,4 +144,52 @@ function define(args: Any[], context: TExecutionContext): BranchResult {
         return withValue(args[2] || Undefined, after, (source, ready) => descriptor(target as WithProperties, field, source, ready, callable));
       }));
   });
+}
+
+// ObjectDefineProperties on Object.create's fresh target. Snapshot keys
+// once, then re-check each own descriptor before Get. A field getter may
+// delete or replace a later entry. Apply only after all conversions return.
+let activeMaps = 0;
+export function defineCreatedProperties(target: WithProperties, map: Any, context: TExecutionContext): BranchResult {
+  if (!isESObject(map) || map.ownPropertyModel !== "enumerable-data" || !ordinaryPrototype(map)) {
+    throw new UnsupportedAnalysisError("Object.create requires an ordinary data descriptor map");
+  }
+  if (activeMaps >= 4) throw new ExecutionBudgetError("Object.create exceeds 4 nested descriptor maps");
+  activeMaps++;
+  // Reaching the same key on many independent symbolic paths must also
+  // be bounded. Charge before continuing, including each application.
+  let remaining = 512;
+  try {
+    return withKeyOrder(getPropertyKeys(map, context), context, (keys, initial) => {
+      if (keys.length > 8) throw new ExecutionBudgetError("Object.create exceeds 8 descriptor keys");
+      const collect = (index: number, entries: Definition[], current: TExecutionContext): BranchResult => {
+        if (--remaining < 0) throw new ExecutionBudgetError("Object.create exceeds 512 descriptor collection steps");
+        if (index === keys.length) {
+          for (const entry of entries) {
+            current = defineDataProperty(target, entry.name, entry.value, entry.attributes, current);
+          }
+          return [target, current];
+        }
+        const name = keys[index];
+        const skip = (branch: TExecutionContext) => collect(index + 1, entries, branch);
+        const read = (branch: TExecutionContext) =>
+          bindNormal(readMember(map, name, branch, { operation: "Object.create" }), (value, after) =>
+            withValue(value, after, (source, ready) => {
+              if (!isPrimitive(source) && !ordinaryPrototype(source) && !functionDefinition(source)) {
+                throw new UnsupportedAnalysisError("Object.create requires a modeled descriptor source");
+              }
+              return descriptor(target, name, source, ready, false,
+                (entry, next) => collect(index + 1, entries.concat(entry), next));
+            }));
+        return evaluateBranches(ownPropertyPresence(map, name, current), current, present => {
+          const attributes = dataAttributes(map, present);
+          const flags = attributes && attributes.get(name);
+          return flags ? evaluateBranches(flags.enumerable, present, read, skip) : read(present);
+        }, skip);
+      };
+      return collect(0, [], initial);
+    });
+  } finally {
+    activeMaps--;
+  }
 }

@@ -1,7 +1,7 @@
 import { markPartialIntrinsic } from "../execution-context/Heap";
-import { isOpaqueReference, opaqueStrings } from "../execution-context/opaque-reference";
+import { isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
 import { getOwnPropertyDescriptor } from "./getOwnPropertyDescriptor";
-import { defineProperty } from "./defineProperty";
+import { defineCreatedProperties, defineProperty } from "./defineProperty";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
@@ -110,7 +110,7 @@ const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_
     if (isUndefined(proto) || isESBoolean(proto) || isESNumber(proto) || isESString(proto)) {
       return [ThrownValue(createError("TypeError", ESString())), branch];
     }
-    if (!isESNull(proto) && !ordinaryPrototype(proto)) {
+    if (!isESNull(proto) && !ordinaryPrototype(proto) && !opaquePrototypeWrites(proto)) {
       throw new UnsupportedAnalysisError("Object.create requires a null or ordinary prototype");
     }
     return withValue(args[1] || Undefined, branch, (properties, ready) => {
@@ -119,12 +119,13 @@ const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_
       if (isESNull(properties) || (isESString(properties) && typeof properties.value === "string" && properties.value.length)) {
         return [ThrownValue(createError("TypeError", ESString())), ready];
       }
+      const target = Object.assign(ESObject(), { prototype: proto });
       // Boxed numbers, booleans and empty strings have no enumerable keys.
       if (!isUndefined(properties) && !isESBoolean(properties) && !isESNumber(properties) &&
           !(isESString(properties) && properties.value === "")) {
-        throw new UnsupportedAnalysisError("Object.create descriptor map requires ObjectDefineProperties");
+        return defineCreatedProperties(target, properties, ready);
       }
-      return [Object.assign(ESObject(), { prototype: proto }), ready];
+      return [target, ready];
     });
   });
 }));

@@ -1,4 +1,4 @@
-import { opaqueReference } from "../execution-context/opaque-reference";
+import { opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { createHostFunction } from "../effects";
 import { captureExecutionBoundary, UnsupportedAnalysisError, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -49,6 +49,9 @@ export function createStreamModule() {
       unmodeledOwnPropertyInspection: "stream.Transform prototype descriptors",
       unmodeledPropertyWrites: ["constructor"]
     })));
+  // On Node 24.21.0 _transform is writable. _flush and collect are
+  // absent throughout the chain. No such assumption for stream state.
+  registerOpaquePrototype(prototype, ["_transform", "_flush", "collect"]);
   Object.assign(transform.properties, { prototype });
   transform.unmodeledPropertyWrites.push("prototype");
   Object.assign(stream.properties, { Stream: stream, Transform: transform });

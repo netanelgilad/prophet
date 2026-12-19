@@ -2,7 +2,7 @@ import { spawnSync } from "child_process";
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { join, resolve } from "path";
-import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { effectPaths, isForkedCompletion } from "../src";
 import { runFile } from "../src/cli/runtime";
 import { dataAttributes, getProperties } from "../src/execution-context/Heap";
 import { createProcessModel } from "../src/node/process";
@@ -134,7 +134,12 @@ for (const expression of [
 
 test("unchanged iconv-lite 0.4.24 selects stream support via the Node release", () => {
   const sources: Record<string, string> = {
-    "entry.cjs": 'module.exports=require("iconv-lite").supportsStreams===true;'
+    "entry.cjs": `
+      const i=require("iconv-lite");
+      module.exports=i.supportsStreams===true && i.supportsNodeEncodingsExtension===false &&
+        i._collect===i.IconvLiteDecoderStream.prototype.collect &&
+        i.IconvLiteEncoderStream.prototype.constructor===i.IconvLiteEncoderStream;
+    `
   };
   for (const [file, sha] of [
     ["safer-buffer/package.json", "4247a3a63c45a6a7ced1557fe4dd9d2a163af4915d594b95e5867b69a53edb52"],
@@ -153,17 +158,11 @@ test("unchanged iconv-lite 0.4.24 selects stream support via the Node release", 
   withModuleGraphFixture(sources, (_, directory) => {
     native(directory);
     const result = run(directory);
-    expect(result.diagnostic).toBe("Object.create requires a null or ordinary prototype");
-    if (!isExecutionBoundary(result.completion)) throw Error("Expected a guarded prototype use");
-    expect(result.completion.kind).toBe("unsupported");
-    // The CommonJS wrapper shifts the call on streams.js:37 one line.
-    expect(result.completion.frames[0]).toMatchObject({
-      sourceFile: join(directory, "node_modules/iconv-lite/lib/streams.js"),
-      node: { type:"CallExpression", loc:{start:{line:38}}, callee:{property:{name:"create"}} }
-    });
+    expect(result.diagnostic).toBeUndefined();
+    expect(result.completion).toMatchObject({value:true});
     expect(effectPaths(result.current.value.effects)[0].events.some(
       event => event.call.operation === "stream.Transform")).toBe(false);
     expect(result.input.sources.has(join(directory, "node_modules/iconv-lite/lib/streams.js"))).toBe(true);
-    expect(result.input.sources.has(join(directory, "node_modules/iconv-lite/lib/extend-node.js"))).toBe(false);
+    expect(result.input.sources.has(join(directory, "node_modules/iconv-lite/lib/extend-node.js"))).toBe(true);
   });
 });
