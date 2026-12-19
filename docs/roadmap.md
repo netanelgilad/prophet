@@ -1170,3 +1170,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P142](agent-tasks/P142-boolean-value/task.md) Evaluate the match operation borrowed from the String prototype.
 
 [P143](agent-tasks/P143-string-match/task.md) Observe Node buffer string exports without exposing a partial list as full symbol-aware enumeration.
+
+[P144](agent-tasks/P144-buffer-exports/task.md) Recognize the BigInt feature checks during query initialization.

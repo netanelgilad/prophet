@@ -446,3 +446,7 @@ Boolean.prototype.valueOf preserves the underlying primitive, including unresolv
 ## Bounded String match dispatch
 
 String.prototype.match uses the ordered VM matcher. The supported global subset uses g, i and y with bounded UTF-16 advancement. A guarded cursor mutation stops before the write after observable input conversion. Captures, failure and cursor reset remain distinct outcomes.
+
+## Node buffer string exports
+
+The CLI models the default Node 24.21.0 buffer export identities and enumerable string names in native order. Object.keys and for-in may use these snapshots. Spread cannot use them because Buffer has an enumerable symbol. Writes to the snapshot and unsupported allocation or encoding calls stop their paths.

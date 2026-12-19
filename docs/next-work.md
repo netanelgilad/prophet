@@ -1,8 +1,8 @@
-# Next work after P143
+# Next work after P144
 
 ## Current checkpoint
 
-Observe Node buffer string exports without exposing a partial list as full symbol-aware enumeration.
+Recognize the BigInt feature checks during query initialization.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

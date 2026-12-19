@@ -222,3 +222,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P142 Boolean prototype value extraction](../agent-tasks/P142-boolean-value/task.md) — A boxed Boolean owns a private primitive value. Its truthiness alone cannot identify that value.
 
 - [P143 Bounded String match dispatch](../agent-tasks/P143-string-match/task.md) — A global search needs one budget across repeated matches, including zero-length progress.
+
+- [P144 Node buffer string exports](../agent-tasks/P144-buffer-exports/task.md) — An exact string list leaves symbol-aware copying unresolved.

@@ -3257,3 +3257,9 @@ No stable gap closes.
 LIB-001 and SYM-004 retain unsupported RegExp layouts and flags, public symbol hooks, legacy ASCII case folding and the shared matcher budgets. Constructor prototypes with unavailable function write permissions now stop. See the [survey](agent-tasks/P143-string-match/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P143-string-match/test262-inventory.json).
 No stable gap closes.
+
+## P144 reconciliation — Node buffer string exports
+
+LIB-001 and OBJ-001 retain allocation, arbitrary descriptors, prototype mutation, symbol copying and incomplete Object.getPrototypeOf and Symbol.species checks. Object.assign now stops explicitly. The Object prototype write assertion is reconciled with the typed guard in P146.
+TEST-001 retains [46 historical skips](agent-tasks/P144-buffer-exports/test262-inventory.json).
+No stable gap closes.

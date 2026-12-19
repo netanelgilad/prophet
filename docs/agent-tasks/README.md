@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P144 Node buffer string exports
+
+[Task](P144-buffer-exports/task.md), [review](P144-buffer-exports/review.md)
+and [validation](P144-buffer-exports/evidence.json). Codex root implemented immutable host string-key snapshots. Codex exec_review identified the enumerable symbol that prevents general copying.
+Codex exec_review independently reviewed the change.
+
 ## P143 Bounded String match dispatch
 
 [Task](P143-string-match/task.md), [review](P143-string-match/review.md)
