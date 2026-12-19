@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P170 Lazy Error stack capture
+
+[Task](P170-error-stack/task.md), [review](P170-error-stack/review.md)
+and [validation](P170-error-stack/evidence.json). Codex exec_review implemented native Error branding and stack capture.
+Codex uppercase_review independently reviewed the change.
+
 ## P169 Reflect.apply argument collection
 
 [Task](P169-reflect-apply/task.md), [review](P169-reflect-apply/review.md)

@@ -274,3 +274,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P168 Conditional JSON middleware and Express imports](../agent-tasks/P168-middleware-skips/task.md) — Invoking a factory and calling the returned middleware are two different observations. Both require direct evidence.
 
 - [P169 Reflect.apply argument collection](../agent-tasks/P169-reflect-apply/task.md) — A callable target must be checked before observing argument getters.
+
+- [P170 Lazy Error stack capture](../agent-tasks/P170-error-stack/task.md) — Recording stack creation does not establish the formatted stack text.

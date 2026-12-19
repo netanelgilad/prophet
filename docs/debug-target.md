@@ -258,3 +258,7 @@ The pinned JSON factory rejects a non-callable verify option and returns middlew
 ## Reflect.apply argument collection
 
 Reflect.apply checks the callable and object arguments before collecting indexed reads in order. The length must support modeled coercion. Unresolved conversions remain explicit.
+
+## Lazy Error stack capture
+
+Modeled native errors retain pending stack capture state. Observing unsupported stack content stops execution. The host extension is checked against pinned Node.

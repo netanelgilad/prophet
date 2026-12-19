@@ -1,8 +1,8 @@
-# Next work after P169
+# Next work after P170
 
 ## Current checkpoint
 
-Track the prototype reads in the unchanged binding helpers.
+Carry native Error identity through prototype changes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

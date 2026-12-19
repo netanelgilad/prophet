@@ -1,0 +1,109 @@
+{
+  "task": "P170",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "866bababce8c87ec197907d8eba91591d101bfd4",
+  "head": "be4d672da766944d6e10c0ddd8cb204ca395fef5",
+  "verified": "be4d672da766944d6e10c0ddd8cb204ca395fef5",
+  "before": {
+    "src/Object/prototype.ts": "d5ff88ef06bdae2b7564d70615c278524814599757dc5657a41a10321b29eca6",
+    "src/error/Error.ts": "2fbb6ff6921563cd2ed7b6f2335691e0614cc71e6f587593b5b554945cb5858a",
+    "src/node/error-stack.ts": "064998f6737dd3a402a332df29cfcbdc14d286d42d91811212e9848d718ff7a4",
+    "test/error-construction.spec.ts": "f6245e722ee66e0c92ff4c300f3895651dee267f460ff4b402b4c246db76ef7c",
+    "test/filtered-error-stack.spec.ts": "af48872034d0d709da39a031eb9518f3498be37721f8cd563f5d57d125925922"
+  },
+  "after": {
+    "src/Object/prototype.ts": "d5ff88ef06bdae2b7564d70615c278524814599757dc5657a41a10321b29eca6",
+    "src/error/Error.ts": "2fbb6ff6921563cd2ed7b6f2335691e0614cc71e6f587593b5b554945cb5858a",
+    "src/node/error-stack.ts": "064998f6737dd3a402a332df29cfcbdc14d286d42d91811212e9848d718ff7a4",
+    "test/error-construction.spec.ts": "f6245e722ee66e0c92ff4c300f3895651dee267f460ff4b402b4c246db76ef7c",
+    "test/filtered-error-stack.spec.ts": "af48872034d0d709da39a031eb9518f3498be37721f8cd563f5d57d125925922"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Initial 14 filtered stack reds, one unclassified stack guard red and individual inherited-write and custom storage reds, then two additional metadata red checks. Final 107 passed across 9 suites incl 30 filtered stack specs, 45 focused debug-import and 2 focused CLI tests. Typecheck exited 0, git diff --check passed.",
+    "Pinned Node Error, TypeError and RangeError capture and recapture, lazy hook and inherited setter. Branch-state and graph roundtrip preserve filter references, limit and host call order, no invented call sites or frame count. Unknown sibling and custom target guards.",
+    "Frozen archive temporary Jest probe http-errors-probe.txt exercises unchanged http-errors 2.0.1 create(400,\"x\"), native success and VM reaches Object.setPrototypeOf boundary after both ordinary and filtered captures. Verified all 13 visited dependency files against six Yarn archives and yarn.lock."
+  ],
+  "package": {
+    "status": "analysis-stop",
+    "diagnostic": "Object.setPrototypeOf requires an ordinary target",
+    "sources": [
+      [
+        "entry.cjs",
+        "74f7b4e1e089f7b8d181c0c8acd7404c2e39fc3ec31da8783f9f590a78f1691f"
+      ],
+      [
+        "node_modules/http-errors/package.json",
+        "d540721372bf8bf77b5fad31f6567a916e24d0aeeb78c81ba92b69feea9f1eef"
+      ],
+      [
+        "node_modules/http-errors/index.js",
+        "33bda88afcd1a83566eb4ebb305f852b701e19aad5e1d92cb3a11161d35c50f0"
+      ],
+      [
+        "node_modules/depd/package.json",
+        "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+      ],
+      [
+        "node_modules/depd/index.js",
+        "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91"
+      ],
+      [
+        "node_modules/setprototypeof/package.json",
+        "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+      ],
+      [
+        "node_modules/setprototypeof/index.js",
+        "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f"
+      ],
+      [
+        "node_modules/statuses/package.json",
+        "dc2508da5568ba768d94b73126cd20a5df934bc0c651ad681022236484ca156c"
+      ],
+      [
+        "node_modules/statuses/index.js",
+        "96a0698e899f5889cf254d1f2e351f3253a37921c7f87269b0e87a497dec666a"
+      ],
+      [
+        "node_modules/statuses/codes.json",
+        "d2daa083f11600277bd2bf9823bb48ede916a5b0924d2991d6bc4ce331d5604b"
+      ],
+      [
+        "node_modules/http-errors/node_modules/inherits/package.json",
+        "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80"
+      ],
+      [
+        "node_modules/http-errors/node_modules/inherits/inherits.js",
+        "bb380f32bef5feb18678f0f45f88073fed5d7a0069a309132cb2080cd553d5c7"
+      ],
+      [
+        "node_modules/toidentifier/package.json",
+        "f34c59f784d43da6e633390d85d14ca60539b4676159444f313c62fcfc3b68dc"
+      ],
+      [
+        "node_modules/toidentifier/index.js",
+        "f9f26b0e90e2569b61d02ef2a92718624b8854592b1ede7f2c8879a69cfdba05"
+      ]
+    ],
+    "calls": [
+      1,
+      2
+    ],
+    "slots": 1
+  },
+  "archives": {
+    "http-errors-npm-2.0.1-6d19ab492e-155d1a100a.zip": "155d1a100a06e4964597013109590b97540a177b69c3600bbc93efc746465a99a2b718f43cdf76b3791af994bbe3a5711002046bf668cdc007ea44cea6df7ccd",
+    "depd-npm-2.0.0-b6c51a4b43-abbe19c768.zip": "abbe19c768c97ee2eed6282d8ce3031126662252c58d711f646921c9623f9052e3e1906443066beec1095832f534e57c523b7333f8e7e0d93051ab6baef5ab3a",
+    "setprototypeof-npm-1.2.0-0fedbdcd3a-be18cbbf70.zip": "be18cbbf70e7d8097c97f713a2e76edf84e87299b40d085c6bf8b65314e994cc15e2e317727342fa6996e38e1f52c59720b53fe621e2eb593a6847bf0356db89",
+    "statuses-npm-2.0.2-2d84c63b8c-6927feb50c.zip": "6927feb50c2a75b2a4caab2c565491f7a93ad3d8dbad7b1398d52359e9243a20e2ebe35e33726dee945125ef7a515e9097d8a1b910ba2bbd818265a2f6c39879",
+    "inherits-npm-2.0.4-c66b3957a0-4a48a73384.zip": "4a48a733847879d6cf6691860a6b1e3f0f4754176e4d71494c41f3475553768b10f84b5ce1d40fbd0e34e6bfbb864ee35858ad4dd2cf31e02fc4a154b724d7f1",
+    "toidentifier-npm-1.0.1-f759712599-952c29e2a8.zip": "952c29e2a85d7123239b5cfdd889a0dde47ab0497f0913d70588f19c53f7e0b5327c95f4651e413c74b785147f9637b17410ac8c846d5d4a20a5a33eb6dc3a45"
+  },
+  "limitations": [
+    "Node-specific host hook, outside Test262. Exactly two arguments on registered native Errors, interpreted constructible filter, known integer limit 0..32. Construction metadata and stack guards required.",
+    "Pending filtered capture has no frame-count or site claim. Formatting, stack access, inherited writes, enumeration and descriptor operations remain explicit boundaries. Prototype changes and message property definitions lie outside this increment. Existing one-argument path retained.",
+    "No full suite run, no Express fixture edits."
+  ]
+}

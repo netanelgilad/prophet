@@ -1222,3 +1222,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P168](agent-tasks/P168-middleware-skips/task.md) Follow Reflect.apply and exercise a matching unsupported charset through the same middleware.
 
 [P169](agent-tasks/P169-reflect-apply/task.md) Track the prototype reads in the unchanged binding helpers.
+
+[P170](agent-tasks/P170-error-stack/task.md) Carry native Error identity through prototype changes.

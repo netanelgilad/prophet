@@ -3413,3 +3413,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain bounded argument counts, opaque conversions and remaining upstream files. See the [survey](agent-tasks/P169-reflect-apply/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P169-reflect-apply/test262-inventory.json).
 No stable gap closes.
+
+## P170 reconciliation — Lazy Error stack capture
+
+OBJ-001 and LIB-001 retain opaque stack values, unsupported targets, inherited writes and formatting.
+TEST-001 retains [46 historical skips](agent-tasks/P170-error-stack/test262-inventory.json).
+No stable gap closes.

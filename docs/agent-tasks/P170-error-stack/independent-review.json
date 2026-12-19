@@ -1,0 +1,35 @@
+{
+  "task": "P170",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "866bababce8c87ec197907d8eba91591d101bfd4",
+  "head": "be4d672da766944d6e10c0ddd8cb204ca395fef5",
+  "verified": "be4d672da766944d6e10c0ddd8cb204ca395fef5",
+  "before": {
+    "src/Object/prototype.ts": "d5ff88ef06bdae2b7564d70615c278524814599757dc5657a41a10321b29eca6",
+    "src/error/Error.ts": "2fbb6ff6921563cd2ed7b6f2335691e0614cc71e6f587593b5b554945cb5858a",
+    "src/node/error-stack.ts": "064998f6737dd3a402a332df29cfcbdc14d286d42d91811212e9848d718ff7a4",
+    "test/error-construction.spec.ts": "f6245e722ee66e0c92ff4c300f3895651dee267f460ff4b402b4c246db76ef7c",
+    "test/filtered-error-stack.spec.ts": "af48872034d0d709da39a031eb9518f3498be37721f8cd563f5d57d125925922"
+  },
+  "after": {
+    "src/Object/prototype.ts": "d5ff88ef06bdae2b7564d70615c278524814599757dc5657a41a10321b29eca6",
+    "src/error/Error.ts": "2fbb6ff6921563cd2ed7b6f2335691e0614cc71e6f587593b5b554945cb5858a",
+    "src/node/error-stack.ts": "064998f6737dd3a402a332df29cfcbdc14d286d42d91811212e9848d718ff7a4",
+    "test/error-construction.spec.ts": "f6245e722ee66e0c92ff4c300f3895651dee267f460ff4b402b4c246db76ef7c",
+    "test/filtered-error-stack.spec.ts": "af48872034d0d709da39a031eb9518f3498be37721f8cd563f5d57d125925922"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive, 183 tests across 12 suites including filtered stack, Error construction, source sites, prototype state, CLI graph, independent unchanged http-errors probe. tsc --noEmit exit 0 before temporary supplemental probes. git diff --check clean.",
+    "Pinned Node comparisons for alias capture, zero limit, strict lazy capture, inherited assignments and shadowed stack. Independently verified six locked archives and 13 source hashes. Unchanged http-errors 2.0.1 reached Object.setPrototypeOf guard after two captures (arity 1 then 2), with a single filtered pending slot.",
+    "16 additional reachable probes passed including membership, destructuring, propertyIsEnumerable, inherited writes/compound assignments, bound filter rejection and shadowed own descriptor.",
+    "Reviewed identity-only native Error brand, filter identity, pending token keyed by target, recapture checks, graph linkage and guarded observations. No supported path exposed a pending value as an ordinary stack."
+  ],
+  "limitations": [
+    "First extra sweep 14/16. This base lacks Reflect.apply and the update expression resolver supports only identifiers. Replaced those unrelated probes by detached capture and inherited compound assignment to exercise filtered semantics. See independent-extra.* and independent-reachable.*.",
+    "Does not materialize or format filtered frames, model inherited Error stack writes, support arbitrary target/filter shapes, or analyze unbounded call stacks. CommonJS package still stops at prototype reassignment."
+  ],
+  "findings": []
+}
