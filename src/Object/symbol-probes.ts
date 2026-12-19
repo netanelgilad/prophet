@@ -8,7 +8,7 @@ import { ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, T
 import { ordinaryPrototype } from "./setPrototypeOf";
 import { registerSymbol, symbolDescription } from "./symbol-value";
 
-export function createSymbolConstructor() {
+export function createSymbolRealm() {
   const prototype=markUnsupportedBoundaryObject(Object.assign(ESObject(undefined,"unmodeled"),{
     unknownProperties:"Symbol prototype API", unmodeledOwnPropertyInspection:"Symbol prototype descriptors",
     unmodeledPropertyWrites:["constructor","toString"]
@@ -46,5 +46,5 @@ export function createSymbolConstructor() {
   }));
   Object.assign(ctor.properties,{prototype,iterator:make("Symbol.iterator"),toStringTag:make("Symbol.toStringTag")});
   Object.assign(prototype.properties,{constructor:ctor,toString:method});
-  return ctor;
+  return { ctor, make };
 }

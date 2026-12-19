@@ -1673,3 +1673,23 @@ test("only GET then POST reads a label through the same Express Router",()=>{
   }
   expect(actual).toEqual(expected);
 },40000);
+
+test("util.inspect.custom preserves the Node symbol identity and shared Symbol prototype",()=>{
+  const source=`
+    const key=require("util").inspect.custom;
+    module.exports=typeof key==="symbol" && key===require("node:util").inspect.custom &&
+      key!==Symbol.iterator && key!==Symbol.toStringTag &&
+      key.toString===Symbol.prototype.toString && key.toString()==="Symbol(nodejs.util.inspect.custom)";
+  `;
+  expect(native(source)).toBe(true);
+  expect(native('module.exports=require("util").inspect.custom===Symbol.for("nodejs.util.inspect.custom")')).toBe(true);
+  expect(analyze(source).completion).toMatchObject({value:true});
+});
+
+for(const extra of ["inspect.custom=1","inspect.custom.description",
+  "inspect.custom.toString=1","({})[inspect.custom]","inspect({})"]){
+  test("custom inspection stays bounded for "+extra,()=>{
+    const result=analyze('const inspect=require("util").inspect;'+extra);
+    expect(result.status).toBe("analysis-stop");
+  });
+}

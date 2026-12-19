@@ -1,6 +1,6 @@
 import { createPropertyIsEnumerable } from "../Object/propertyIsEnumerable";
 import { createReflect, prototypeReader } from "../Object/getPrototypeOf";
-import { createSymbolConstructor } from "../Object/symbol-probes";
+import { createSymbolRealm } from "../Object/symbol-probes";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
@@ -34,6 +34,9 @@ Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype", "name"
 Object.assign(ESBooleanConstructor, { unmodeledPropertyWrites: ["prototype"] });
 installBooleanValueOf();
 
+const symbols = createSymbolRealm();
+export const createSymbolPrimitive = symbols.make;
+
 export const ESInitialGlobal = ESObject({
   undefined: Undefined,
   NaN: ESNumber(NaN),
@@ -56,7 +59,7 @@ export const ESInitialGlobal = ESObject({
   WeakMap: createCollectionConstructor("WeakMap"),
   WeakSet: createCollectionConstructor("WeakSet"),
   WeakRef: createCollectionConstructor("WeakRef"),
-  Symbol: createSymbolConstructor(),
+  Symbol: symbols.ctor,
   Uint8Array: createUint8ArrayConstructor(),
   RegExp: getRegExpConstructor(),
   Error: getErrorConstructor("Error"),
