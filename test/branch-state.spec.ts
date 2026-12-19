@@ -103,7 +103,17 @@ describe("symbolic branches and persistent state", () => {
     expectTrue(after, "proof");
     expect(getArrayElements(items, before)).toHaveLength(3);
     expect(getArrayElements(items, after)).toBeUndefined();
-    expect(() => run(`items.slice(0);`, after)).toThrow("known element positions");
+    const sliced = run(`
+      const copy = items.slice(0);
+      const first = copy[0] === 1;
+      const exact = guard ? copy.length === 1 && !(1 in copy)
+                          : copy.length === 2 && copy[1] === 2;
+      const hasSecond = 1 in copy;
+      copy[0] = 7;
+      const independent = items[0] === 1 && copy[0] === 7;
+    `, after);
+    expectTrue(sliced, "first", "exact", "independent");
+    expect(sliced.value.scope.hasSecond).toMatchObject({ type: "boolean", value: undefined });
   });
 
   test("the same guard makes mixed-type selections and typeof answers precise", () => {
