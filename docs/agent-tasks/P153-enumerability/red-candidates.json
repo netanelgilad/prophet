@@ -1,0 +1,183 @@
+[
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A10.js",
+    "sha256": "6c994145de810937b8600073def88f8e875ce2e8cd7fda0783c116fe1d34d5ba",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A11.js",
+    "sha256": "be00a00b162dc7dc3503b2317e93ff7555b54609869df20638588b87d30d7bab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A12.js",
+    "sha256": "d8d9ff9e62d1e8c0409e1bfb9b06149b001ef21bca0b6ce21e97261b4befef73",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A13.js",
+    "sha256": "311ab5787adc63dece66ed8f721e3f451d37079740347260b69f0c1ef41cae29",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A1_T1.js",
+    "sha256": "7431e6af4340ac245b94fa18c20c4ddacedfecfb395d756577b1e88c11aaae39",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #1: propertyIsEnumerable method is defined",
+      "strict Error: #1: propertyIsEnumerable method is defined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A2_T1.js",
+    "sha256": "24f0680bd3fad48a6825b29daf438c28d08094745fbf19af9cd0e0cc2ba15f2b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #1: hasOwnProperty method is defined",
+      "strict Error: #1: hasOwnProperty method is defined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A2_T2.js",
+    "sha256": "ab857723a91012aa0a066eee9782a329bd07b8ac533bf64c28319c14d43eec9f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #1: propertyIsEnumerable method is defined",
+      "strict Error: #1: propertyIsEnumerable method is defined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A6.js",
+    "sha256": "6236d252a89d6f26e35467d3af99b893c418c406225087b03de262e6a808373f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A7.js",
+    "sha256": "917e033b1fa16401d6542b2560ab481fc07e671cb9f53984dd1c84355acfa5c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A8.js",
+    "sha256": "52416aa3b38925f064d0b372b20e490b5924fdbdc68379f158b16b4f011ee15d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/S15.2.4.7_A9.js",
+    "sha256": "c1a92882eb97775968a2a3505b1a1fa1b644fa5ef1cec629efef89fbba9d4db0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/name.js",
+    "sha256": "5555856a77a195f3941df887792ea8cff7ff43b93026853b3bd4e3fa418cef77",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/symbol_own_property.js",
+    "sha256": "428fdb1ec16d0eabb6eeaff97d4d904e367be67aa83840fe37716f365fcf685f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/symbol_property_toPrimitive.js",
+    "sha256": "85044f66345fac38494b840db967908cee773e55897594d36699bf1ca4d99942",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/symbol_property_toString.js",
+    "sha256": "5941b028249c91b435734dd009ff7263ae8879ae85991b2b56f86e51e84e7552",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Object/prototype/propertyIsEnumerable/symbol_property_valueOf.js",
+    "sha256": "c25bf674d48c792d9226788185e9b832176f0bffc1252a6833095a6d5ddf463a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  }
+]

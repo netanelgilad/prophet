@@ -1,8 +1,8 @@
-# Next work after P152
+# Next work after P153
 
 ## Current checkpoint
 
-Share the same primitive identity model with host metadata.
+Follow descriptor-based creation in iconv-lite.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

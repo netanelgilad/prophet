@@ -1187,3 +1187,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P151](agent-tasks/P151-transform-prototype/task.md) Support descriptor maps for ordinary prototype creation.
 
 [P152](agent-tasks/P152-symbol-identity/task.md) Share the same primitive identity model with host metadata.
+
+[P153](agent-tasks/P153-enumerability/task.md) Follow descriptor-based creation in iconv-lite.

@@ -240,3 +240,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P151 Node Transform identity and prototype](../agent-tasks/P151-transform-prototype/task.md) — A callable export lets the interpreter follow setup without running a stream.
 
 - [P152 Symbol identity, conversion and guarded numeric paths](../agent-tasks/P152-symbol-identity/task.md) — A TypeError proof needs both a known symbol and a classified operation. Partial writes must be checked first.
+
+- [P153 Own enumerability after key conversion](../agent-tasks/P153-enumerability/task.md) — A key conversion can change the property being inspected.

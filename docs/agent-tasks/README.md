@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P153 Own enumerability after key conversion
+
+[Task](P153-enumerability/task.md), [review](P153-enumerability/review.md)
+and [validation](P153-enumerability/evidence.json). Codex root implemented borrowed propertyIsEnumerable with descriptor lookup.
+Codex exec_review independently reviewed the change.
+
 ## P152 Symbol identity, conversion and guarded numeric paths
 
 [Task](P152-symbol-identity/task.md), [review](P152-symbol-identity/review.md)

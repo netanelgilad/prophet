@@ -198,3 +198,7 @@ The stream and node:stream exports share a Transform function and its prototype.
 ## Symbol identity, conversion and guarded numeric paths
 
 Symbol.iterator and Symbol.toStringTag have stable VM identities, truth, explicit text and primitive conversion failures. The model guards unclassified operands and separates supported failures from unsupported sibling work. No symbolic property store or registry is inferred.
+
+## Own enumerability after key conversion
+
+Object.prototype.propertyIsEnumerable consults the own descriptor after key conversion. A readable inherited value alone cannot imply enumerability.
