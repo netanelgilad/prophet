@@ -87,7 +87,7 @@ export const ESBooleanConstructor = Object.assign(ESFunction(function*(
 }), { unmodeledConstruct: "Boolean wrapper construction is not yet supported" });
 
 // Preserve the constructor alias without pretending this ordinary placeholder
-// has the Boolean prototype's internal [[BooleanData]] slot and methods.
+// models every Boolean method. valueOf recognizes the intrinsic by identity.
 Object.assign(ESBooleanConstructor.properties.prototype, { unknownProperties: "Boolean prototype API" });
 markUnsupportedBoundaryObject(ESBooleanConstructor.properties.prototype);
 

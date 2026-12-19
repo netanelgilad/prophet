@@ -50,7 +50,7 @@ test("reads missing on the wrapper reach the guarded intrinsic prototype", () =>
   // prototypes; a miss on the fresh wrapper surfaces the prototype's guarded
   // API message. Number retains its legacy assertion. Boolean preserves a typed stop.
   expect(() => run('function f() { return this.valueOf; } f.call(0);')).toThrow(/Number prototype API/);
-  expect(run('function f() { return this.valueOf; } f.call(true);').value).toMatchObject({
+  expect(run('function f() { return this.toLocaleString; } f.call(true);').value).toMatchObject({
     type:"ExecutionBoundary", kind:"unsupported", message:expect.stringContaining("Boolean prototype API")
   });
 });

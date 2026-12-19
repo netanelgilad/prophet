@@ -1,3 +1,4 @@
+import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
 import { FunctionConstructor, ESBuiltinFunction } from "../Function/Function";
 import { Math } from "../math/Math";
@@ -24,6 +25,7 @@ Object.assign(ObjectConstructor, { unmodeledPropertyWrites: ["prototype"] });
 Object.assign(FunctionConstructor, { unmodeledPropertyWrites: ["prototype"] });
 Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype", "name", "length"] });
 Object.assign(ESBooleanConstructor, { unmodeledPropertyWrites: ["prototype"] });
+installBooleanValueOf();
 
 // Availability is known even though symbol creation/properties are not yet
 // implemented. Valid Symbol use must stop analysis, not fabricate an ordinary

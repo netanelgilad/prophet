@@ -1,3 +1,4 @@
+import { sloppyBoxPrototypes } from "../Function/boxing";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -94,6 +95,7 @@ export function prototypeOf(value: Any, context: TExecutionContext): Any {
   const explicit = (value as WithProperties).prototype;
   if (explicit) return explicit;
   const type = (value as Type<string>).type;
+  if (type === "boolean" && sloppyBoxPrototypes.boolean) return sloppyBoxPrototypes.boolean;
   return type === "function" ? getFunctionPrototype() : type === "object" ? getObjectPrototype() : ESNull;
 }
 
