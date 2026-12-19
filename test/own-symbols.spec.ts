@@ -1,4 +1,7 @@
 import {evaluateCode,isForkedCompletion,nodeInitialExecutionContext} from "../src";
+import {getObjectPrototype} from "../src/Object/prototype";
+import {Undefined} from "../src/types";
+import {opaqueReference} from "../src/execution-context/opaque-reference";
 import {ESBoolean} from "../src/boolean/ESBoolean";
 import {setVariablesInScope} from "../src/execution-context/ExecutionContext";
 import {ESObject} from "../src/Object";
@@ -26,7 +29,7 @@ for(const source of [
 });
 
 for(const [label,input] of Object.entries({
-  opaque:{},buffer:createBufferModule().Buffer,
+  opaque:{},partial:opaqueReference(ESObject()),buffer:createBufferModule().Buffer,
   internal:Object.assign(ESObject(),{wellKnownSymbols:new Map([[matchSymbol,ESBoolean(false)]])})
 }))test("unknown symbols cannot be proved absent on "+label,()=>{
   const [done]=evaluateCode("const proof=Object.getOwnPropertySymbols(flag?input:{}).length===0;",
@@ -34,4 +37,20 @@ for(const [label,input] of Object.entries({
   if(!isForkedCompletion(done))throw Error("Expected unsupported target");
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("an intrinsic with a symbol slot does not change string-only descendants",()=>{
+  const prototype=getObjectPrototype();
+  const prior=prototype.wellKnownSymbols;
+  try {
+    prototype.wellKnownSymbols=new Map([[matchSymbol,Undefined]]);
+    const [done]=evaluateCode("const proof=Object.getOwnPropertySymbols(flag?Object.prototype:{}).length===0;",
+      setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done))throw Error("Expected a guarded intrinsic");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  } finally {
+    if(prior)prototype.wellKnownSymbols=prior;
+    else delete prototype.wellKnownSymbols;
+  }
 });

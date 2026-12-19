@@ -1,5 +1,5 @@
 import { markPartialIntrinsic } from "../execution-context/Heap";
-import { opaqueStrings } from "../execution-context/opaque-reference";
+import { isOpaqueReference, opaqueStrings } from "../execution-context/opaque-reference";
 import { getOwnPropertyDescriptor } from "./getOwnPropertyDescriptor";
 import { defineProperty } from "./defineProperty";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -7,7 +7,7 @@ import { ESFunction, ESBuiltinFunction } from "../Function/Function";
 import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
 import { tuple } from "@deaven/tuple";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { ESObject } from "../Object";
+import { ESObject, isESObject } from "../Object";
 import { ordinaryPrototype, setPrototypeOf } from "./setPrototypeOf";
 import { withEnumerableOwnProperties } from "./enumeration";
 import { createError } from "../error/Error";
@@ -39,7 +39,9 @@ const objectSymbols = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(
     if (isUndefined(value) || isESNull(value)) {
       return [ThrownValue(createError("TypeError", ESString())), branch];
     }
-    if (!isESNumber(value) && !isESBoolean(value) && !isESString(value) && !ordinaryPrototype(value)) {
+    const stringKeysOnly = isESObject(value) && !isOpaqueReference(value) &&
+      value.ownPropertyModel === "enumerable-data" && ordinaryPrototype(value);
+    if (!isESNumber(value) && !isESBoolean(value) && !isESString(value) && !stringKeysOnly) {
       throw new UnsupportedAnalysisError("Object.getOwnPropertySymbols requires known own symbol keys");
     }
     return [ESArray<Any>([]), branch];
