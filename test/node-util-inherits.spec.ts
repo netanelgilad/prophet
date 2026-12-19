@@ -182,3 +182,32 @@ test("an unclassified first input cannot prove which argument validation failed"
   const [done] = load("try{inherits(target,null);}catch(e){module.exports=e.message;}", { target: {} });
   expect(done).toMatchObject({ kind: "unsupported" });
 });
+
+test("Error instances can adopt the original interpreted prototype after util.inherits",()=>{
+  compare(`
+    function HttpError(){}
+    function ClientError(){}
+    inherits(HttpError,Error);
+    inherits(ClientError,HttpError);
+    ClientError.prototype.status=415;
+    const err=new Error("bad"), alias=err;
+    const parent=ClientError.prototype;
+    parent.constructor=null;
+    Object.setPrototypeOf(err,parent);
+    module.exports=Object.getPrototypeOf(alias)===parent && alias.status===415 &&
+      err instanceof ClientError && err instanceof HttpError && err instanceof Error &&
+      err.message==="bad";
+  `);
+});
+
+test("a conditional Error reparenting preserves the original error branch",()=>{
+  const source=`
+    function A(){}
+    inherits(A,Error);
+    const err=new Error("message");
+    if(flag)Object.setPrototypeOf(err,A.prototype);
+    module.exports=err instanceof Error && (flag ? err instanceof A : !(err instanceof A));
+  `;
+  for(const flag of [true,false])compare("const flag="+flag+";"+source);
+  expect(load(source,{flag:ESBoolean()})[0]).toMatchObject({value:true});
+});

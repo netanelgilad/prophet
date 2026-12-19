@@ -55,6 +55,18 @@ function setFunctionParent(target: Any & WithProperties, parent: Any, context: T
 }
 
 // https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.setprototypeof
+// The interpreter allocates this pair before any guest writes. Replacing
+// either public property in the heap cannot forge an original identity.
+function originalInstancePrototype(link: Any): boolean {
+  if (!isESObject(link) || link.ownPropertyModel !== "unmodeled" ||
+      link.propertyAccess || link.hostSlots || link.unknownProperties || link.unmodeledPrototype ||
+      link.unmodeledOwnPropertyInspection || link.unmodeledPropertyReads ||
+      link.unmodeledPropertyWrites || link.wellKnownSymbols ||
+      !Object.prototype.hasOwnProperty.call(link.properties, "constructor")) return false;
+  const ctor = link.properties["constructor"];
+  return interpretedConstructor(ctor) && ctor.properties.prototype === link;
+}
+
 // Error subtypes in user code can replace an instance's internal link.
 // Keep its native brand, properties and stack state on the original identity.
 function setErrorParent(target: WithProperties, parent: Any, context: TExecutionContext): BranchResult {
@@ -62,7 +74,8 @@ function setErrorParent(target: WithProperties, parent: Any, context: TExecution
     if (link === target) return typeError(branch);
     if (isESNull(link)) return [target, writeFunctionPrototype(target, parent, branch)];
     if (depth >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
-    if (isOpaqueReference(link) || !(ordinaryPrototype(link) || isConstructedError(link) || isErrorPrototype(link))) {
+    if (isOpaqueReference(link) || !(ordinaryPrototype(link) || originalInstancePrototype(link) ||
+        isConstructedError(link) || isErrorPrototype(link))) {
       throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a known Error prototype chain");
     }
     return withInternalPrototype(link, branch, (next, selected) => visit(next, selected, depth + 1));
