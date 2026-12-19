@@ -247,7 +247,7 @@ export function readMember(object: Any, name: string, context: TExecutionContext
 // StringGetOwnProperty exposes individual UTF-16 code units. A miss
 // still falls through to the current prototype. Traverse legacy chunks
 // only as far as needed to identify the requested unit.
-function stringUnit(text: TESString, index: number): TESString | undefined {
+export function stringUnit(text: TESString, index: number): TESString | undefined {
   const pending = [text];
   let remaining = 4096;
   while (pending.length) {

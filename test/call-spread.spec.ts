@@ -187,7 +187,7 @@ test('spread above the element budget stops instead of unbounded host work', () 
 
 test('spread argument boundary and throw outcomes are preserved', () => {
   // A boundary inside the spread operand stops the call after earlier effects.
-  const result = run('let mark = 0; function side(){ mark = 1; return "x".charAt; } function f(a){} f(...side());');
+  const result = run('let mark = 0; function side(){ mark = 1; return "x".anchor; } function f(a){} f(...side());');
   expect(result[0]).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
   expect(result[1].value.scope.mark).toMatchObject({ value: 1 });
   // A guest throw inside the spread operand propagates unchanged.

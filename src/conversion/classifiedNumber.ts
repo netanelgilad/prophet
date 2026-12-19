@@ -25,19 +25,23 @@ export function classifiedNumber(value: Any, context: TExecutionContext,
         return ordinaryNumberHint(v, ready, (result, after) => {
           if (!primitive(result)) return boundary("unclassified numeric primitive");
           return toNumber(result, after);
-        }, 0, (object, key, current) =>
-          bindNormal(readMember(object, key, current, { operation }), (method, afterRead) =>
-            withValue(method, afterRead, (candidate, selected) => {
-              // An opaque conversion member may be callable. Skipping it
-              // would fabricate a successful fallback and erase effects.
-              if (!primitive(candidate) && !isObjectValue(candidate)) return boundary("unclassified " + key);
-              const binding = candidate as FunctionBinding;
-              if ((candidate as {type:string}).type === "function" &&
-                  (!binding.function || typeof binding.function.implementation !== "function")) {
-                return boundary("unmodeled " + key);
-              }
-              return [candidate, selected];
-            })));
+        }, 0, classifiedMethod(operation, boundary));
       }));
   });
+}
+
+// Both primitive hints need the same classified lookup. An opaque method
+// could be callable, so silently falling back would discard possible effects.
+export function classifiedMethod(operation: string, boundary: (detail: string) => never) {
+  return (object: Any, key: string, current: TExecutionContext): BranchResult =>
+    bindNormal(readMember(object, key, current, { operation }), (method, afterRead) =>
+      withValue(method, afterRead, (candidate, selected) => {
+        if (!primitive(candidate) && !isObjectValue(candidate)) return boundary("unclassified " + key);
+        const binding = candidate as FunctionBinding;
+        if ((candidate as {type:string}).type === "function" &&
+            (!binding.function || typeof binding.function.implementation !== "function")) {
+          return boundary("unmodeled " + key);
+        }
+        return [candidate, selected];
+      }));
 }

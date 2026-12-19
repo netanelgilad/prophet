@@ -24,6 +24,7 @@ import { stringTrim } from "./trim";
 import { stringToLowerCase } from "./toLowerCase";
 import { stringToUpperCase } from "./toUpperCase";
 import { stringLastIndexOf } from "./lastIndexOf";
+import { stringCharAt } from "./charAt";
 import { stringCharCodeAt } from "./charCodeAt";
 import { stringIncludes } from "./includes";
 import { stringStartsWith } from "./startsWith";
@@ -49,7 +50,7 @@ var stringPrototype: TESObject | undefined;
 // (including Annex B aliases/HTML helpers). Primitive split/substr keep their
 // legacy own implementations; borrowing those methods from the prototype is not
 // modeled. Other absent string-keyed names still use ordinary prototype lookup.
-const deferredPrototypeNames = ["anchor", "at", "big", "blink", "bold", "charAt",
+const deferredPrototypeNames = ["anchor", "at", "big", "blink", "bold",
   "codePointAt", "endsWith", "fontcolor", "fontsize", "fixed",
   "isWellFormed", "italics", "link",
   "localeCompare", "match", "matchAll", "padEnd", "padStart",
@@ -87,6 +88,14 @@ export function getStringPrototype(): TESObject {
       modeledInheritedProperties: ["call", "prototype"],
       unmodeledPropertyReads: ["caller", "arguments"],
       unmodeledPropertyWrites: ["length", "name"]
+    });
+    prototype.properties.charAt = markUnsupportedBoundaryObject({
+      ...ESBuiltinFunction(stringCharAt),
+      properties: { length: ESNumber(1), name: ESString("charAt") },
+      unknownProperties: "String.charAt metadata",
+      modeledInheritedProperties: ["call", "apply", "prototype"],
+      unmodeledPropertyReads: ["caller", "arguments"],
+      unmodeledPropertyWrites: ["length", "name", "caller", "arguments"]
     });
     prototype.properties.charCodeAt = markUnsupportedBoundaryObject({
       ...ESBuiltinFunction(stringCharCodeAt),

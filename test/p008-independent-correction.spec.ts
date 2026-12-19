@@ -29,7 +29,7 @@ function leaves(value:any,context?:any):any[] {
 
 test("native-discovered prototype own names guard every unmodeled read and own presence",()=>{
   const names:string[]=native('process.stdout.write(JSON.stringify(Object.getOwnPropertyNames(String.prototype).sort()));');
-  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","toUpperCase","charCodeAt","includes","indexOf","lastIndexOf","normalize","replace","startsWith","substring","valueOf"];
+  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","toUpperCase","charAt","charCodeAt","includes","indexOf","lastIndexOf","normalize","replace","startsWith","substring","valueOf"];
   expect(names).toHaveLength(52);
   // P009 supersedes only lowercase's old deferred checkpoint. Keep the native
   // name discovery and every residual guard; assert its actual supported result.
@@ -51,6 +51,8 @@ test("native-discovered prototype own names guard every unmodeled read and own p
   expect(nativeAnswer(replaced)).toBe(true);const [replacedDone,replacedState]=run(replaced);expect(replacedDone).toBe(Undefined);expect(replacedState.value.scope.answer).toMatchObject({value:true});
   const indexed='const answer=typeof String.prototype.indexOf === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"indexOf") && "/hello.txt".indexOf("#",1) === -1 && "abcabc".indexOf("bc",3) === 4;';
   expect(nativeAnswer(indexed)).toBe(true);const [indexedDone,indexedState]=run(indexed);expect(indexedDone).toBe(Undefined);expect(indexedState.value.scope.answer).toMatchObject({value:true});
+  const unit='const answer=typeof String.prototype.charAt === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"charAt") && "/hello.txt".charAt(9) === "t" && "".charAt(0) === "";';
+  expect(nativeAnswer(unit)).toBe(true);const [unitDone,unitState]=run(unit);expect(unitDone).toBe(Undefined);expect(unitState.value.scope.answer).toMatchObject({value:true});
   const coded='const missing="".charCodeAt(0);const answer=typeof String.prototype.charCodeAt === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"charCodeAt") && "/hello.txt".charCodeAt(9) === 116 && missing!==missing;';
   expect(nativeAnswer(coded)).toBe(true);const [codedDone,codedState]=run(coded);expect(codedDone).toBe(Undefined);expect(codedState.value.scope.answer).toMatchObject({value:true});
   const slice='const answer=typeof String.prototype.substring === "function" && Object.prototype.hasOwnProperty.call(String.prototype,"substring") && "abcdef".substring(4,2) === "cd";';

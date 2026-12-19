@@ -266,14 +266,14 @@ test("available own-inspection syntax stops at the typed String metadata boundar
 
 // A native enumeration checks that the declared standard string-keyed surface
 // is complete for the pinned runtime, independently of the implementation list.
-const deferredStringNames = ["anchor", "at", "big", "blink", "bold", "charAt",
+const deferredStringNames = ["anchor", "at", "big", "blink", "bold",
   "codePointAt", "endsWith", "fontcolor", "fontsize", "fixed",
   "isWellFormed", "italics", "link", "localeCompare", "match", "matchAll",
   "padEnd", "padStart", "repeat", "replaceAll", "search", "small",
   "split", "strike", "sub", "substr", "sup", "toWellFormed",
   "trimStart", "trimLeft", "trimEnd", "trimRight", "toLocaleLowerCase", "toLocaleUpperCase"];
 test("native pinned String prototype own-name inventory", () => {
-  const names = deferredStringNames.concat(["length", "constructor", "concat", "slice", "toString", "trim", "toLowerCase", "toUpperCase", "charCodeAt", "includes", "indexOf", "lastIndexOf", "normalize", "replace", "startsWith", "substring", "valueOf"]).sort();
+  const names = deferredStringNames.concat(["length", "constructor", "concat", "slice", "toString", "trim", "toLowerCase", "toUpperCase", "charAt", "charCodeAt", "includes", "indexOf", "lastIndexOf", "normalize", "replace", "startsWith", "substring", "valueOf"]).sort();
   withModuleFixture(`module.exports = Object.getOwnPropertyNames(String.prototype).sort().join("|") === ${JSON.stringify(names.join("|"))};`, file => {
     expect(nodeModuleObservation(file)).toEqual({kind: "return", value: {type: "boolean", value: true}});
   });

@@ -112,7 +112,7 @@ test("large receivers complete: one unit is read, no scan budget applies",()=>{
   expect(done).toBe(Undefined);expect(after.value.scope.answer).toMatchObject({value:98});
 });
 
-for(const expression of ['String.prototype.charCodeAt.bind','String.prototype.charCodeAt.caller','String.prototype.charCodeAt.arguments','String.prototype.charCodeAt.name="x"','String.prototype.charCodeAt.length=2','Object.keys(String.prototype.charCodeAt)','({...String.prototype.charCodeAt})','"x".charAt','"x".codePointAt']) test(`residual metadata/deferred ${expression}`,()=>{
+for(const expression of ['String.prototype.charCodeAt.bind','String.prototype.charCodeAt.caller','String.prototype.charCodeAt.arguments','String.prototype.charCodeAt.name="x"','String.prototype.charCodeAt.length=2','Object.keys(String.prototype.charCodeAt)','({...String.prototype.charCodeAt})','"x".anchor','"x".codePointAt']) test(`residual metadata/deferred ${expression}`,()=>{
   const [done]=run(`const any=(${expression});`);
   expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
