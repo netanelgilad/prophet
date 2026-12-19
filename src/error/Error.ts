@@ -31,6 +31,11 @@ export function createError(name: ErrorName, message?: Any): TESObject {
   return markUnsupportedBoundaryObject(error);
 }
 
+export function isErrorPrototype(value: Any): boolean {
+  for (const prototype of prototypes.values()) if (prototype === value) return true;
+  return false;
+}
+
 function getErrorPrototype(name: ErrorName): TESObject {
   const existing = prototypes.get(name);
   if (existing) return existing;

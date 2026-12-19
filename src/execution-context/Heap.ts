@@ -101,7 +101,7 @@ function writeEntry(
   return ExecutionContext({ ...context.value, heap });
 }
 
-// For interpreted functions or their original instance prototypes. The
+// For interpreted functions, their instance prototypes and native Errors. The
 // caller checks admission and cycles on this path before setting the link.
 export function writeFunctionPrototype(
   target: WithProperties, parent: Any, context: TExecutionContext

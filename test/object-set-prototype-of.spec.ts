@@ -1,3 +1,4 @@
+import { opaqueReference } from "../src/execution-context/opaque-reference";
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -148,4 +149,70 @@ test("an unsupported function prototype change never returns a false success",()
   `;
   const [done]=run(source);
   expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+for(const source of [
+  `function HttpError(){}
+    HttpError.prototype=Object.create(Error.prototype);
+    HttpError.prototype.status=415;
+    const err=new Error("bad"), alias=err;
+    const returned=Object.setPrototypeOf(err,HttpError.prototype);
+    err.detail=true;
+    module.exports=returned===err && alias.status===415 && err.message==="bad" &&
+      alias.detail && err instanceof HttpError && err instanceof Error &&
+      Object.getPrototypeOf(err)===HttpError.prototype && err.toString()==="Error: bad";`,
+  `const err=new TypeError("bad");
+    const prior=Object.getPrototypeOf(err);
+    Object.setPrototypeOf(err,null);
+    const detached=!(err instanceof Error) && err.message==="bad" &&
+      Reflect.getPrototypeOf(err)===null && !("name" in err);
+    Object.setPrototypeOf(err,prior);
+    module.exports=detached && err instanceof TypeError && err.name==="TypeError";`,
+  `const err=new Error("bad"),child=Object.create(err);
+    let caught=0;
+    try{Object.setPrototypeOf(err,err);}catch(e){if(e instanceof TypeError)caught++;}
+    try{Object.setPrototypeOf(err,child);}catch(e){if(e instanceof TypeError)caught++;}
+    module.exports=caught===2 && Object.getPrototypeOf(err)===Error.prototype;`
+])test("native Error prototype links retain identity "+source.slice(0,32),()=>{
+  expect(compareModule(source).loaded).toMatchObject({value:true});
+});
+
+test("an Error link is path-local and survives later alias writes",()=>{
+  const source=`
+    const e=new Error("x"),alias=e,parent={status:404};
+    if(flag)Object.setPrototypeOf(alias,parent);
+    e.code=2;
+    const proof=alias.code===2 && e.message==="x" &&
+      (flag ? alias.status===404 && Object.getPrototypeOf(e)===parent && !(e instanceof Error)
+       : e.status===undefined && Reflect.getPrototypeOf(e)===Error.prototype && e instanceof Error);
+  `;
+  for(const flag of [true,false])expect(compareModule("const flag="+flag+";"+source+"module.exports=proof;").loaded)
+    .toMatchObject({value:true});
+  const [done,ctx]=run(source,{flag:ESBoolean()});
+  expect(done===Undefined).toBe(true);
+  expect(ctx.value.scope.proof).toMatchObject({value:true});
+});
+
+test("an opaque parent cannot be used to prove properties on an Error",()=>{
+  const [done]=run(`
+    const e=new Error("x");
+    if(flag)Object.setPrototypeOf(e,parent);
+    const proof=Object.getPrototypeOf(e)===Error.prototype;
+  `,{parent:opaqueReference(ESObject()),flag:ESBoolean()});
+  if(!isForkedCompletion(done))throw Error("Expected an opaque parent boundary");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("a conditional native Error cycle preserves the old link only on failure",()=>{
+  const [done,ctx]=run(`
+    const a=new Error("a"),b=new Error("b");
+    if(flag)Object.setPrototypeOf(a,b);
+    let caught=false;
+    try{Object.setPrototypeOf(b,a);}catch(e){caught=e instanceof TypeError;}
+    const proof=flag ? caught && Object.getPrototypeOf(b)===Error.prototype :
+      !caught && Object.getPrototypeOf(b)===a;
+  `,{flag:ESBoolean()});
+  expect(done===Undefined).toBe(true);
+  expect(ctx.value.scope.proof).toMatchObject({value:true});
 });
