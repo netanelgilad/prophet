@@ -242,3 +242,7 @@ Each unchanged body-parser getter resolves to its named one-argument function af
 ## Throwing callee accessor on unmapped arguments
 
 The strict callee read throws a guest TypeError. Reading its descriptor exposes the shared getter and setter without invoking them. The pinned get-intrinsic entry reaches has-symbols. Sloppy writes remain explicit boundaries with earlier effects preserved.
+
+## Fresh guest Symbol identities and description conversion
+
+Symbol calls allocate new VM identities. Equal descriptions do not imply equal symbols. The model retains the prototype and guarded conversion failures, and rejects construction. The unchanged has-symbols entry selects its native feature path.

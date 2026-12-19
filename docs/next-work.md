@@ -1,8 +1,8 @@
-# Next work after P165
+# Next work after P166
 
 ## Current checkpoint
 
-Follow has-symbols through actual Symbol creation.
+Recheck global numeric conversion and activation after adding Symbols.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

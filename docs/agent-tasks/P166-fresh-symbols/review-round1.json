@@ -1,0 +1,59 @@
+{
+  "task": "P166",
+  "status": "changes requested",
+  "reviewer": "Codex uppercase_review",
+  "verified": "388dbdf96d7c7d7b279ab618fbd7fc9af7c1228a",
+  "base": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "before": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/symbol-probes.ts": "c1dd41074a1c03d57e55d2c4f4f4df6a67d423737da395aa5d4948545fa03b8f",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "d8cbd99079a8338188c8020af8e5770dae9d58b62cbfd3cc1c6a9765d73768a4",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "after": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/symbol-probes.ts": "c1dd41074a1c03d57e55d2c4f4f4df6a67d423737da395aa5d4948545fa03b8f",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "d8cbd99079a8338188c8020af8e5770dae9d58b62cbfd3cc1c6a9765d73768a4",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "da4ef07e57bf4400089a06ebda8a17e2f276913844cdbac6594c343f6561e626",
+    "independent-before.txt": "da4ef07e57bf4400089a06ebda8a17e2f276913844cdbac6594c343f6561e626",
+    "independent-checks.json": "8d31cafa195086a229aa8346712d9e93916530c53e85dfccdb5ff201ef92602a",
+    "independent-extra.log": "423bba65b6650c20b72f4cd9c000863fa20b3d2bac462be0688497bd668f2272",
+    "independent-extra.ts": "d51a7a23117f658534d10ab7dce90f9ed44230ce1ed4ab8458465859618f78cf",
+    "independent-files": "332b1ee83ed7f4dc373ed94bc9350a0f2aa69375bee6a2a6813b300250eadb88",
+    "independent-native-summary.json": "39ccb3b9b0d683e1e3ab952181e37cdb4650c613cd897506d7c6abf7629828d7",
+    "independent-native.cjs": "9aa1fc8b6557fa7760f75a77398f9c8b4bbcb85a60b4e82b9a43421c8b6ed01e",
+    "independent-native.json": "841b61c5c08efd74d9c53820e489ed32ceda35c33570db17718af8e3508932ad",
+    "independent-survey-candidates.json": "81ce0ff8cec76b0a7dc98e6002c17aae500b81b8d5e728b29f343a6503a1fa6e",
+    "independent-survey-head": "f64f45637aa2591d058b502f602e9b8a6246b3bb31f1306310e908d7370d70b1",
+    "independent-survey-path": "2e6ce07635ff559dcc62932a19515be36c46fe3fed4e5de24b27ff6f027be9d7",
+    "independent-survey-pending.txt": "6a56f985ecb7f74e42d40c5ede702d12ced33af641be8217316e7658c41c8e2c",
+    "independent-survey-summary.json": "5debe51c30768f5000cced2627e037ef263141e80f0fed9d97eb3873d14d0496",
+    "independent-survey-survey.jsonl": "554da38e74a8954e699c4e7129fd91631575e20af19779f29c19044bc70ece03",
+    "independent-survey-survey.log": "7bf9e205ffaaebc4e02e0f2f76eed98efb034164308cd6654a835e8a54697417",
+    "independent-survey.log": "5debe51c30768f5000cced2627e037ef263141e80f0fed9d97eb3873d14d0496",
+    "independent-tests.log": "534054314cef37c5622d19b4dc2c87cbb3957bca1f5c377a2265c11ebef0fa32",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Frozen archive 388dbdf, typecheck and 226 tests across seven focused suites passed. Unchanged has-symbols 1.1.0 matches Node true at its iterator shortcut.",
+    "Additional checks 10 passed including fresh identities, repeated calls, ordinary conversion order, method throwing, primitive instanceof and forged Symbol controls. Two opaque ancestor checks failed.",
+    "Independent repeat of Symbol Test262 83 files, six active whole green. Native 162 modes passed."
+  ],
+  "blockers": [
+    "Symbol(inherited) with prototype opaqueReference(ESObject()) assumes @@toPrimitive absent. An own toString performs guest effects despite unclassified inherited conversion. Direct opaque input correctly stops. See independent-extra.ts and independent-extra.log."
+  ],
+  "limitations": [
+    "Array indexOf with Symbols remains explicitly unsupported. No full suite."
+  ]
+}

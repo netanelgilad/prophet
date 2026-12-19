@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P166 Fresh guest Symbol identities and description conversion
+
+[Task](P166-fresh-symbols/task.md), [review](P166-fresh-symbols/review.md)
+and [validation](P166-fresh-symbols/evidence.json). Codex exec_review implemented guest Symbol creation and corrected an inherited opaque conversion assumption identified by Codex uppercase_review.
+Codex lookahead_review independently reviewed the change.
+
 ## P165 Throwing callee accessor on unmapped arguments
 
 [Task](P165-arguments-callee/task.md), [review](P165-arguments-callee/review.md)

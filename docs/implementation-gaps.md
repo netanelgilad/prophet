@@ -3389,3 +3389,9 @@ No stable gap closes.
 LANG-003, OBJ-001 and TEST-001 retain mapped arguments, unsupported descriptors and the native name discrepancy. Sloppy assignment to unmapped callee stops after the right-hand effects because Node ignores the write despite exposing the throwing setter. See the [survey](agent-tasks/P165-arguments-callee/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P165-arguments-callee/test262-inventory.json).
 No stable gap closes.
+
+## P166 reconciliation — Fresh guest Symbol identities and description conversion
+
+LIB-001, OBJ-001 and TEST-001 retain registry operations, boxing, arbitrary symbol keys and unsupported description conversion. Description choice traversal and reentry are bounded. See the [survey](agent-tasks/P166-fresh-symbols/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P166-fresh-symbols/test262-inventory.json).
+No stable gap closes.

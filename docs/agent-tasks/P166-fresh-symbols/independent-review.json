@@ -1,0 +1,49 @@
+{
+  "task": "P166",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "verified": "b9232aa6dac29dc2389d445536fbc335acd82fb8",
+  "base": "583c6191bd22363bca8e930392b72188ab3ffd8d",
+  "before": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/prototype.ts": "2bae2c0226b523dcc9097841d8f5f76fded0aaf70501b9fbeeb161063871537d",
+    "src/Object/symbol-probes.ts": "e4a56f0b69f9754fd27f3b6ade3fcc87fd7d8234961295571a63b5c2132db352",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "ec2dc776f454d8497a2df42128225d139a6fa91c23c1842b74b6e84628405e2a",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "after": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/prototype.ts": "2bae2c0226b523dcc9097841d8f5f76fded0aaf70501b9fbeeb161063871537d",
+    "src/Object/symbol-probes.ts": "e4a56f0b69f9754fd27f3b6ade3fcc87fd7d8234961295571a63b5c2132db352",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "ec2dc776f454d8497a2df42128225d139a6fa91c23c1842b74b6e84628405e2a",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Identical eight files on 61e642b and replay b9232aa. git diff --check and typecheck passed for both. Frozen 61e642b ran 363 focused checks, 12 active Symbol variants. Replayed b9232aa ran 161 focused checks including arguments.callee and the same independent probes.",
+    "16 extra cases including earlier reviewer controls, two-hop opaque prototype backed by registered string keys, no own toString side effect on stopped branch, preserved successful sibling and normal inherited conversions with receiver. Three new pinned Native comparisons.",
+    "Repeated 61e642b survey 83 locked files with 92 VM modes and 35 metadata blocked, six complete passing files all active, all 162 native modes passed."
+  ],
+  "limitations": [
+    "Fresh symbol creation with concrete primitive and ordinary object descriptions. Unknown descriptions, custom primitive hooks, opaque chains and Symbol array indexOf outside admitted coverage. No full suite or push."
+  ],
+  "artifacts": [
+    "review-round1.json",
+    "final-extra.ts",
+    "final-focused.log",
+    "final-types.exit",
+    "final-active.log",
+    "merged-focused.log",
+    "merged-types.exit",
+    "final-repeat-summary.json",
+    "final-native/native-summary.json"
+  ],
+  "blockers": []
+}

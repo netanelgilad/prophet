@@ -1,0 +1,74 @@
+{
+  "task": "P166",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "07952ba722e3832915b5a15ad3102fb3b0874b0b",
+  "head": "61e642b5c6ab41eba3acf3401f5f328a5b244e91",
+  "verified": "61e642b5c6ab41eba3acf3401f5f328a5b244e91",
+  "before": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/prototype.ts": "2bae2c0226b523dcc9097841d8f5f76fded0aaf70501b9fbeeb161063871537d",
+    "src/Object/symbol-probes.ts": "e4a56f0b69f9754fd27f3b6ade3fcc87fd7d8234961295571a63b5c2132db352",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "ec2dc776f454d8497a2df42128225d139a6fa91c23c1842b74b6e84628405e2a",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "after": {
+    "src/Function/instanceof.ts": "c4e902baf8e6ccfbeec4a00b75196fdbaa3e405ebbc9876728b171f6da8aec62",
+    "src/Object/prototype.ts": "2bae2c0226b523dcc9097841d8f5f76fded0aaf70501b9fbeeb161063871537d",
+    "src/Object/symbol-probes.ts": "e4a56f0b69f9754fd27f3b6ade3fcc87fd7d8234961295571a63b5c2132db352",
+    "test/instanceof.spec.ts": "3625c6c11ff29b17db175a98a20064db911c2f65fbb6d485946bf557a66fbe11",
+    "test/symbol-creation.spec.ts": "ec2dc776f454d8497a2df42128225d139a6fa91c23c1842b74b6e84628405e2a",
+    "test/symbol-probes.spec.ts": "10562e9297a91c01eab0c63b06c2cfbdaef71d3d114f0cf84466d38a49f85d1e",
+    "test/test262.spec.ts": "9b048057023c221836a7f12fe0b1faf01d91898f3ed761fb65f4485b9a2e1813",
+    "test/test262/runner.ts": "4d2ae5c46f740857288b4ab500cc91517e5ee72eabccd86ead0b4283b368b2b0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "26 red tests before implementation (4 selected Test262 modes), then 238 tests passed across 8 local suites, typecheck exit 0. Guest new TypeError preserved without converting the description. Fresh identity, converted strings and alias reads, guarded choice and budget limits, instance checks.",
+    "Unchanged has-symbols 1.1.0 entry and shams.js probe match pinned Node result. Installed files verified against Yarn lock and archive.",
+    "All 83 files from locked Test262 built-ins/Symbol surveyed pre/post, 92 runner modes plus 35 metadata-blocked files. 1 to 6 complete green files, no inactive green or lost passes. All 12 selected modes passed. 162 native modes passed using a fresh vm context for $262.createRealm().",
+    "Opaque inherited Symbol description reproduced red on 388dbdf. Shared checkCreationChain now rejects opaque ancestry before conversion. Final 269 tests over 9 suites plus active 12/12 Test262 variants and typecheck passed on corrected SHA. Reran surveys before and after against rebased aggregate."
+  ],
+  "limitations": [
+    "Symbol.prototype.description, boxing, general Symbol property keys, registry and opaque/custom conversion remain boundaries. Open descriptions stop, conversion limited to 16 reentries, direct choices 16 deep and 256 visits.",
+    "Focused suites only. Express integration and full gates owned by root."
+  ],
+  "survey": {
+    "head": "61e642b5c6ab41eba3acf3401f5f328a5b244e91",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 83,
+    "modes": 92,
+    "green": 6,
+    "metadataBlocked": 35,
+    "active": 6,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [
+      "built-ins/Symbol/desc-to-string-symbol.js",
+      "built-ins/Symbol/desc-to-string.js",
+      "built-ins/Symbol/prototype/intrinsic.js",
+      "built-ins/Symbol/prototype/toString/undefined.js",
+      "built-ins/Symbol/uniqueness.js"
+    ],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 83,
+    "modes": 162,
+    "failed": []
+  },
+  "package": {
+    "sha512": "b2316c7302a0e8ba3aaba215f834e96c22c86f192e7310bdf689dd0e6999510c89b00fbc5742571507cebf25764d68c988b3a0da217369a73596191ac0ce694b",
+    "files": {
+      "node_modules/has-symbols/package.json": "5190268c0e3308d7446d1f7c036238f329f786938453e6017cb90980b3612e7a",
+      "node_modules/has-symbols/shams.js": "41277ab2db4a31094dc6f4ca2c3cbbe5576da5e5bddac4bda6c1f0d9c0e0c417",
+      "node_modules/has-symbols/index.js": "fd9bef8dd0d913bc8beac3156a0019d1a83a6e091498d1af1cbdbd536776e189"
+    }
+  }
+}

@@ -266,3 +266,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P164 Snapshots of ordinary and symbolic array lengths](../agent-tasks/P164-array-length/task.md) — Validity of the initial array cannot establish validity of the current heap vector.
 
 - [P165 Throwing callee accessor on unmapped arguments](../agent-tasks/P165-arguments-callee/task.md) — A descriptor observation and a direct assignment require separate runtime comparisons.
+
+- [P166 Fresh guest Symbol identities and description conversion](../agent-tasks/P166-fresh-symbols/task.md) — Even an ordinary receiver may inherit an unobservable primitive conversion hook.
