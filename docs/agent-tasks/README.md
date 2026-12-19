@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P140 Conditional Express and stream imports
+
+[Task](P140-conditional-imports/task.md), [review](P140-conditional-imports/review.md)
+and [validation](P140-conditional-imports/evidence.json). Codex root converted the Boolean prototype fallback to a classified stop and updated the package checks.
+Codex uppercase_review independently reviewed the change.
+
 ## P139 Weak collection and WeakRef probes
 
 [Task](P139-weak-probes/task.md), [review](P139-weak-probes/review.md)

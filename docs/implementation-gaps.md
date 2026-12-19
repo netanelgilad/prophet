@@ -3233,3 +3233,9 @@ No stable gap closes.
 LIB-001 and TEST-001 retain weak collection construction and storage, reachability, the absent WeakRef corpus and six divergent native variants. No divergent case is active. See the [survey](agent-tasks/P139-weak-probes/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P139-weak-probes/test262-inventory.json).
 No stable gap closes.
+
+## P140 reconciliation — Conditional Express and stream imports
+
+REPORT-001 and LIB-001 retain stream loading and the missing Boolean method at this checkpoint. LANG-003 tracks remaining legacy assertions including Number.
+TEST-001 retains [46 historical skips](agent-tasks/P140-conditional-imports/test262-inventory.json).
+No stable gap closes.

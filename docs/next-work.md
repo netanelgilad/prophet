@@ -1,8 +1,8 @@
-# Next work after P139
+# Next work after P140
 
 ## Current checkpoint
 
-Preserve the sibling path when later prototype inspection hits an unavailable method.
+Load stream and zlib by identity, then expose Boolean.prototype.valueOf and continue testing unmodified imports.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1160,3 +1160,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P138](agent-tasks/P138-readstream/task.md) Inspect the remaining collection checks in object-inspect.
 
 [P139](agent-tasks/P139-weak-probes/task.md) Preserve the sibling path when later prototype inspection hits an unavailable method.
+
+[P140](agent-tasks/P140-conditional-imports/task.md) Load stream and zlib by identity, then expose Boolean.prototype.valueOf and continue testing unmodified imports.

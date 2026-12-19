@@ -1,0 +1,42 @@
+{
+  "task": "P140",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "65cae07fb476d03c56bdd8f270de8bb7a813bb6f",
+  "base": "50f1abb3dfa8b2be194346fc4a102ff9a1f8e3f6",
+  "before": {
+    "src/boolean/ESBoolean.ts": "8a3e797e18ec9e3ae2d15eb0fd2b3c809002e739e2bc928d5a37eee086bd3102",
+    "test/express-import.spec.ts": "47a178ca9deaf04a4204e3dc1e6d9032e26ac3a679a6e23d402fa916e943738f",
+    "test/legacy-intrinsic-boundaries.spec.ts": "56b24c75f19d87e80cd095c873cbca97ac99686098290fbc2fc2345fe868f111",
+    "test/sloppy-receiver-boxing.spec.ts": "eaa3a71d1eddf4c7b339854b2c357be7aa60a78b1083788c81f36c0687a2e50e"
+  },
+  "after": {
+    "src/boolean/ESBoolean.ts": "8a3e797e18ec9e3ae2d15eb0fd2b3c809002e739e2bc928d5a37eee086bd3102",
+    "test/express-import.spec.ts": "47a178ca9deaf04a4204e3dc1e6d9032e26ac3a679a6e23d402fa916e943738f",
+    "test/legacy-intrinsic-boundaries.spec.ts": "56b24c75f19d87e80cd095c873cbca97ac99686098290fbc2fc2345fe868f111",
+    "test/sloppy-receiver-boxing.spec.ts": "eaa3a71d1eddf4c7b339854b2c357be7aa60a78b1083788c81f36c0687a2e50e"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "70379e8fdc7427962cb816652e31e6d49fc59c9f99fae957d4e41f55a33a73d6",
+    "independent-before.txt": "70379e8fdc7427962cb816652e31e6d49fc59c9f99fae957d4e41f55a33a73d6",
+    "independent-checks.json": "8498c275758201d5466dbfceb81ed58cd15a9dc7c7d3ebdf83e6c2e3ead54953",
+    "independent-extra.log": "53ead886fa95cc7a55abf041686764838dd04b064c01990670aeba5e8d2410fe",
+    "independent-extra.ts": "8469c3b3a79b39e68711aa52247a3b631de3904660ede8e50de0cadab929a13b",
+    "independent-files": "6a4ab5d7b919756d81cafd94c75e1840e46fd322dd5b95115941af4b1e984785",
+    "independent-focused.log": "44184701dd744c2dc753694c9b532022419a88eeef6d1e5cd21b8a90a4c003b8",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Verified all four diff paths against frozen archive before and after, git diff --check, tsc --noEmit and 191 tests across 9 focused suites.",
+    "8 independent checks in scratch, including native and VM and decoded CLI validation of all 41 numeric http-errors classes, names, status, statusCode, expose and identity links to HttpError and Error. This verifies the classes independently of util.inherits counts.",
+    "Observed active Express branch stop at Boolean.prototype.valueOf and retained skipped sibling, both VM and actual CLI. All four lazy body-parser paths reach destroy requiring stream. Checked lazy JSON stop beside unchanged callable body with getter identities.",
+    "Verified guard on unknown Boolean prototype reads, assignment, descriptor, enumeration, sloppy receiver, non-catchability and supported sibling. Constructor identity retained, legacy new Boolean guard unchanged."
+  ],
+  "findings": [],
+  "limitations": [
+    "No new Boolean valueOf behavior. Only propagation of the typed prototype stop changes here. Legacy Boolean wrapper construction and Number prototype reads still fail outside the typed boundary.",
+    "CLI import evidence covers the selected startup paths with a closed environment, no server creation or dispatch. Stream import frontier will be superseded by P141."
+  ]
+}

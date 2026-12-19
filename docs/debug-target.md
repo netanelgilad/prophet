@@ -174,3 +174,7 @@ The Express root reaches the Map probe in object-inspect through qs. Each lazy b
 ## Delayed parser imports through HTTP errors
 
 The four lazy body-parser reads reach destroy after loading HTTP error constructors. The JSON and URL-encoded paths load the errors before the shared read helper. Raw and text load the helper first. URL-encoded performs an additional deprecation check. Skipping the JSON read avoids the corresponding loads.
+
+## Conditional Express and stream imports
+
+At P140 Express reaches Boolean.prototype.valueOf in object-inspect after checking Map, Set and weak collection prototypes. Each lazy parser reaches the stream import in destroy. The CLI graph keeps the false branch when Express is skipped and retains the original body-parser function when its parser read is skipped.
