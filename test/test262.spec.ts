@@ -1508,6 +1508,7 @@ const activeCorpus = [
   "built-ins/Object/defineProperty/15.2.3.6-4-414.js",
   "built-ins/Object/defineProperty/15.2.3.6-4-416.js",
 
+  "built-ins/Atomics/proto.js",
   "built-ins/ArrayBuffer/undefined-newtarget-throws.js",
   "built-ins/TypedArrayConstructors/Uint8Array/constructor.js",
   // P153 propertyIsEnumerable complete cases.
