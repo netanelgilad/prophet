@@ -13,6 +13,8 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
+
 ## P148 Unchanged safer-buffer import and conditional parser dependencies
 
 [Task](P148-safer-buffer/task.md), [review](P148-safer-buffer/review.md)

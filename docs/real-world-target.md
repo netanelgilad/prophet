@@ -507,3 +507,13 @@ import. Express itself progresses through Map, Set, WeakMap, WeakSet and
 WeakRef probes and reaches Boolean.prototype.valueOf in object-inspect.
 The skipped alternatives remain complete. No collection storage, request
 body decoding or full Express startup follows from these probes.
+
+At P148, unchanged destroy and safer-buffer import successfully. [The CLI
+check](../test/express-import.spec.ts) shows that safer-buffer retains the
+original Buffer prototype, constants and safe factories while excluding
+allocUnsafe, allocUnsafeSlow and SlowBuffer. The four parser paths reach
+process.versions inside iconv-lite. The Express entry encounters
+Symbol.iterator in object-inspect, but the earlier getOwnPropertySymbols
+lookup still requires separate validation. A skipped dependency remains a
+completed alternative. Loading the wrapper does not exercise allocation or
+prove that any caller uses its factories safely.

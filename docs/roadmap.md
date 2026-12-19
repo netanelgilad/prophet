@@ -29,12 +29,11 @@ Automatic witness generation is another consumer of execution results.
 The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
 now isolates the exact request order that reads an environment value.
 The [full entry and delayed parser probes](real-world-target.md#express-imports)
-now cover HTTP error class creation and collection feature checks. Next,
-preserve stream and zlib import identities, then advance the primitive
-methods inspected during query middleware initialization. Keep conditional
-skips, actual source hashes and observed effects in each integration check.
-Application factory setup, middleware registration and request delivery
-through the full package remain ahead.
+now include successful unchanged destroy and safer-buffer imports. Verify
+the remaining symbol queries in object-inspect and the version-dependent
+path in iconv-lite. Continue through application setup and request delivery
+with each unmodified dependency. Measure import, invocation and completed
+effects separately and retain each unresolved alternative.
 
 ## Earlier checkpoint — 2026-10-21
 
