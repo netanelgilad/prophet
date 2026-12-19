@@ -146,3 +146,25 @@ describe("symbolic branches and persistent state", () => {
     expectTrue(context, "beforeProof", "afterProof", "savedProof");
   });
 });
+
+test("a join reuses the same immutable heap entry only when both branches retained it",()=>{
+  const before=run(`
+    const flag=Math.random()<0.5;
+    const a=[]; a.push(1);
+    const other={}; other.n=1;
+  `);
+  const {a,other}=before.value.scope;
+  const kept=before.value.heap!.get(a)!;
+  expect(kept).toBeDefined();
+  const after=run(`
+    if(flag)other.n=2;
+    const correlated=flag?other.n===2:other.n===1;
+  `,before);
+  expectTrue(after,"correlated");
+  expect(after.value.heap!.get(a)).toBe(kept);
+  expect(after.value.heap!.get(other)).not.toBe(before.value.heap!.get(other));
+  const changed=run("a.push(2);const appended=a.length===2;",after);
+  expectTrue(changed,"appended");
+  expect(changed.value.heap!.get(a)).not.toBe(kept);
+  expect(kept.elements).toHaveLength(1);
+});

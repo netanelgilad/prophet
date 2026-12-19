@@ -66,6 +66,13 @@ export function mergeContexts(
   if (consequent.value.heap) consequent.value.heap.forEach((_, value) => changed.add(value));
   if (alternate.value.heap) alternate.value.heap.forEach((_, value) => changed.add(value));
   changed.forEach(value => {
+    // Persistent writes replace an entry. A shared entry already describes
+    // both paths, including its ordering, presence and prototype choices.
+    const shared = consequent.value.heap && consequent.value.heap.get(value);
+    if (shared && alternate.value.heap && alternate.value.heap.get(value) === shared) {
+      heap.set(value, shared);
+      return;
+    }
     const object = value as WithProperties;
     const entry: HeapEntry = {
       properties: mergeProperties(
