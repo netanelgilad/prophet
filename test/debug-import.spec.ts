@@ -717,7 +717,7 @@ test("Express Route installs methods from the pinned HTTP catalog",()=>{
   expect(result.completion).toMatchObject({value:true});
 });
 
-test("Express Route reaches array-like slicing of handler arguments",()=>{
+test("Express Route registers a handler and distinguishes methods",()=>{
   installExpressRoute();
   const source=`
     const Route=require("express/lib/router/route");
@@ -730,6 +730,9 @@ test("Express Route reaches array-like slicing of handler arguments",()=>{
   const result=analyze(source,{envComplete:true,env:{
     METHOD:{select:{condition:{ref:"head"},then:"HEAD",else:"POST"}}
   },stdout:"pipe",stderr:"pipe"},{head:{symbolic:"boolean"}});
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toMatch(/generic non-array slice receivers/);
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("head");
+  for(const head of [false,true]) {
+    expect(resolveBoolean(result.completion as TESBoolean,assume([],flag,head))).toBe(head);
+  }
 });

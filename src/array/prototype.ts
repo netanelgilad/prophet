@@ -19,7 +19,7 @@ import { filter } from './filter';
 import { map } from './map';
 import { reverse } from './reverse';
 import { join } from './join';
-import { slice } from './slice';
+import { sliceArrayLike } from './slice';
 
 let prototype: ArrayValue | undefined;
 let constructor: FunctionBinding | undefined;
@@ -90,8 +90,7 @@ export function getArrayPrototype(): ArrayValue {
       return yield* join(self as TArray<Any>, args, context);
     }),
     slice: method('slice', 2, function*(self, args, context) {
-      if (!isArray(self)) return arrayBoundary('generic non-array slice receivers');
-      return yield* slice(self as TArray<Any>, args, context);
+      return sliceArrayLike(self, args, context);
     }),
     concat: method('concat', 1, function*(self, args, context) { return concat(self, args, context); }),
     forEach: method('forEach', 1, function*(self, args, context) { return forEach(self, args, context); }),

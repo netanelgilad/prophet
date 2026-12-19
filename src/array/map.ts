@@ -51,7 +51,7 @@ export function map(receiver: Any, args: Any[], context: TExecutionContext): Bra
   });
 }
 
-export function assertDefaultSpecies(array: ArrayValue, context: TExecutionContext, method: 'map' | 'filter'): void {
+export function assertDefaultSpecies(array: ArrayValue, context: TExecutionContext, method: 'map' | 'filter' | 'slice'): void {
   const arrayPrototype = getArrayPrototype(), constructor = getArrayConstructor();
   const inheritedConstructor: Any = getProperties(arrayPrototype, context).constructor;
   if ((array !== arrayPrototype && (array.prototype !== arrayPrototype || array.propertyAccess || array.unknownProperties ||

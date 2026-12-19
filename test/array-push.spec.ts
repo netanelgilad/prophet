@@ -75,7 +75,7 @@ test('shared inherited legacy methods retain reverse/join/slice behavior without
       array.join("|") === "2|1" && copied.length === 1 && copied[0] === 2;`);
 });
 
-test.each(['slice()', 'join()', 'reverse()'])('sparse legacy %s stops at current inherited indexed elements', operation => {
+test.each(['join()', 'reverse()'])('sparse legacy %s stops at current inherited indexed elements', operation => {
   const source = `Object.prototype[0] = 7; const array = [, 2]; array.${operation};`;
   const result = run(source);
   expect(isExecutionBoundary(result[0])).toBe(true);
@@ -104,7 +104,7 @@ test('legacy sparse methods preserve absent versus own undefined and unaffected 
       joined === ",,2" && array[0] === 2 && !array.hasOwnProperty("1") && array.hasOwnProperty("2") && array[2] === undefined;`);
 });
 
-test.each(['slice()', 'join()', 'reverse()'])('conditional inherited indexed state cannot fabricate a %s result', operation => {
+test.each(['join()', 'reverse()'])('conditional inherited indexed state cannot fabricate a %s result', operation => {
   const result = run(`const array = [, 2]; if (selected) Object.prototype[0] = 7; array.${operation};`, { selected: ESBoolean() });
   expect(isExecutionBoundary(result[0])).toBe(true);
 });

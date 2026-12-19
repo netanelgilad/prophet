@@ -15,7 +15,7 @@ import { ArrayValue } from "./Array";
 import { arrayBoundary, hasDefaultArrayPrototypeIndexedLookup } from "./prototype";
 
 interface IndexedVisitor {
-  method: "indexOf" | "some" | "every" | "filter" | "reduce";
+  method: "indexOf" | "some" | "every" | "filter" | "reduce" | "slice";
   test(element: Any, index: number, context: TExecutionContext): BranchResult;
 }
 
