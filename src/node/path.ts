@@ -9,7 +9,7 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult } from "../execution-context/branches";
 import { ESObject, TESObject } from "../Object";
 import { ESString } from "../string/String";
-import { Any, ESNumber, isESString, ThrownValue, Undefined } from "../types";
+import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 import { withStringArgument } from "./arguments";
 
 function unsupported(detail: string): never {
@@ -53,20 +53,23 @@ function relativePath(from: string, to: string): string {
   return parents + to.slice(boundary);
 }
 
-// Lexical decomposition, independent of normalize and the mutable path module.
-// Return a fresh ordinary VM object so aliases and later field writes use the
-// same persistent heap as objects produced by interpreted JavaScript.
-function parsePath(path: string) {
-  const root = path[0] === "/" ? "/" : "";
+// Both parse and extname inspect the last nonempty POSIX component without
+// resolving dot segments or consulting mutable path and String methods.
+function pathTail(path: string) {
   let end = path.length;
   while (end > 0 && path[end - 1] === "/") end--;
   const separator = end > 0 ? path.lastIndexOf("/", end - 1) : -1;
   const base = path.slice(separator + 1, end);
   const dot = base.lastIndexOf(".");
-  // Pinned Node excludes a two-dot component from extension recognition,
-  // except immediately after a single root slash. Thus /.. has ext ".",
-  // whereas .., //.. and a/.. have ext "". Preserve that observable behavior.
-  const ext = dot > 0 && (base !== ".." || separator === 0) ? base.slice(dot) : "";
+  return { separator, base, extension: dot > 0 && base !== ".." ? base.slice(dot) : "" };
+}
+
+function parsePath(path: string) {
+  const root = path[0] === "/" ? "/" : "";
+  const { separator, base, extension } = pathTail(path);
+  // Only parse treats the second dot immediately after a single root slash
+  // as an extension. extname("/..") is empty on the same pinned release.
+  const ext = base === ".." && separator === 0 ? "." : extension;
   return ESObject({
     root: ESString(root),
     dir: ESString(separator > 0 ? path.slice(0, separator) : root),
@@ -98,7 +101,7 @@ function operation(name: string, length: number, model: HostModel) {
 }
 
 /**
- * Node v24.21.0 POSIX join/normalize/parse/resolve/relative. An embedding can register the same module
+ * Node v24.21.0 POSIX join/normalize/parse/extname/resolve/relative. An embedding can register the same module
  * as path/posix and, in an explicitly POSIX environment, path. Open string
  * reasoning, other APIs, Win32 and complete descriptors remain separate gaps.
  * Assumes the intrinsic Array.prototype.push is unchanged: pinned join uses it
@@ -118,6 +121,19 @@ export function createPosixPathModel(options: { process?: TESObject } = {}) {
     withPath(call.args[0] || Undefined, context, (path, branch) => [ESString(normalizePath(path)), branch]));
   module.properties.parse = operation("parse", 1, (call, context) =>
     withPath(call.args[0] || Undefined, context, (path, branch) => [parsePath(path), branch]));
+  const extname = operation("extname", 1, (call, context) =>
+    withValue(call.args[0] || Undefined, context, (value, branch) => {
+      // Formatting a rejected object can run guest code. Keep unsupported
+      // diagnostics local to this alternative, before assuming a guest throw.
+      if (!isESString(value) && !isUndefined(value) && !isESNull(value) && !isESNumber(value) && !isESBoolean(value)) {
+        return unsupported("extname argument diagnostics for this value kind");
+      }
+      return withPath(value, branch, (path, ready) => [ESString(pathTail(path).extension), ready]);
+    }));
+  // The inherited call alias is readable, but defining a shadow requires
+  // metadata we do not model on this host function.
+  extname.unmodeledPropertyWrites.push("call");
+  module.properties.extname = extname;
   module.properties.resolve = operation("resolve", 0, (call, context) => {
     const cwd = (current: TExecutionContext,
       next: (path: string, after: TExecutionContext) => BranchResult): BranchResult => {
