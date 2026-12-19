@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P100 POSIX relative paths and Router dependencies
+
+[Task](P100-router/task.md), [review](P100-router/review.md)
+and [validation](P100-router/evidence.json). Codex lookahead_review implemented relative paths and extended the Router fixture from the initial import probe by Root.
+Codex exec_review independently reviewed the change.
+
 ## P099 Proxy decisions in request 2.88.0
 
 [Task](P099-request-proxy/task.md), [review](P099-request-proxy/review.md)

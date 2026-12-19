@@ -246,3 +246,7 @@ fragment:
   process.cwd. Local zero-length assertions do not replace those dependencies.
 - [`test-esm-path-posix.mjs`](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/es-module/test-esm-path-posix.mjs)
   additionally needs ESM and the common/assert harness.
+
+## POSIX relative paths and Router dependencies
+
+The POSIX relative method validates both arguments before comparing them. Equal inputs need no cwd. Other inputs resolve in order against the captured module and compare whole path components. The result describes lexical relationships only. The upstream candidate is [test-path-relative.js](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-path-relative.js).

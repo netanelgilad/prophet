@@ -2985,3 +2985,9 @@ No stable gap closes.
 HOST-002, SECURITY-001 and SECURITY-002 retain full request import, network effects, install scripts, enforcement and classification. This fixture observes only proxy selection for declared inputs.
 TEST-001 retains [46 historical skips](agent-tasks/P099-request-proxy/test262-inventory.json).
 No stable gap closes.
+
+## P100 reconciliation — POSIX relative paths and Router dependencies
+
+PATH-001/002 retain open strings, missing cwd, non-string resolver results, object diagnostics, descriptors and Win32. HOST-002 retains Error stack hooks. The pinned test-path-relative.js requires the Node common/assert harness and Win32 support.
+TEST-001 retains [46 historical skips](agent-tasks/P100-router/test262-inventory.json).
+No stable gap closes.

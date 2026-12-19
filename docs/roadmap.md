@@ -1070,3 +1070,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P098](agent-tasks/P098-array-slice/task.md) A registered GET handler answers the Express method predicate for HEAD and declines POST. Exercise invocation and next calls.
 
 [P099](agent-tasks/P099-request-proxy/task.md) The unchanged request helper now distinguishes direct access and proxy selection. Continue through Express Router dependencies.
+
+[P100](agent-tasks/P100-router/task.md) The original Router import reaches depd stack capture. Preserve this host boundary through the CLI.

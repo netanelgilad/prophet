@@ -1,8 +1,8 @@
-# Next work after P099
+# Next work after P100
 
 ## Current checkpoint
 
-The unchanged request helper now distinguishes direct access and proxy selection. Continue through Express Router dependencies.
+The original Router import reaches depd stack capture. Preserve this host boundary through the CLI.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
