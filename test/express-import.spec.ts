@@ -84,7 +84,9 @@ function analyze(env:object={}) {
 const bodySources=["node_modules/body-parser/package.json","node_modules/body-parser/index.js",
   "node_modules/depd/package.json","node_modules/depd/index.js"];
 const startup=["process.cwd","Error.captureStackTrace","process.env.get","process.env.get","Error.captureStackTrace"];
-const powBoundary="Unmodeled host property 'pow': Math API";
+const deprecationChecks=["Error.captureStackTrace","process.env.get","process.env.get"];
+const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
+const inheritsBoundary="Unmodeled host property 'inherits': Unimplemented Node util API";
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -114,10 +116,11 @@ function checkBody(value:Any|undefined,ctx:TExecutionContext) {
 function checkLazyStop(value:Any|undefined,parser:string) {
   if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
   expect(value.kind).toBe("unsupported");
-  expect(value.message).toBe(powBoundary);
-  // CommonJS wrapping adds one line to the original bytes/index.js:33.
-  expect(value.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/bytes/index.js"),
-    node:{type:"CallExpression",loc:{start:{line:34}},arguments:[{value:1024},{value:4}]}});
+  expect(value.message).toBe(inheritsBoundary);
+  // The CommonJS wrapper shifts the typeof util.inherits check one line.
+  expect(value.frames[0]).toMatchObject({
+    sourceFile:join(directory,"node_modules/http-errors/node_modules/inherits/inherits.js"),
+    node:{type:"MemberExpression",loc:{start:{line:5}},property:{name:"inherits"}}});
   const frames=value.frames.map(f=>f.sourceFile);
   for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
     expect(frames).toContain(join(directory,path));
@@ -156,15 +159,23 @@ test("body-parser exports four lazy getters without loading a parser",()=>{
   checkSources(cli.program.sources,bodySources);
 },30000);
 
-for(const parser of parsers)test("reading body-parser."+parser+" loads only its selected parser before bytes",()=>{
+for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches inherits",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
   expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
   checkLazyStop(result.completion,parser);
-  checkSources(result.input.sources,[...bodySources,"node_modules/body-parser/lib/types/"+parser+".js",
-    "node_modules/bytes/package.json","node_modules/bytes/index.js"]);
-  expect(callsIn(result.current).map(c=>c.operation)).toEqual(startup);
+  const reads=parser==="raw"||parser==="text";
+  const sources=["body-parser/lib/types/"+parser+".js","bytes/package.json","bytes/index.js",
+    ...(parser==="raw"?[]:["content-type/package.json","content-type/index.js"]),
+    ...(reads?["debug/package.json","debug/src/index.js","debug/src/node.js","debug/src/debug.js",
+      "debug/node_modules/ms/package.json","debug/node_modules/ms/index.js","body-parser/lib/read.js"]:[]),
+    "http-errors/package.json","http-errors/index.js","setprototypeof/package.json","setprototypeof/index.js",
+    "statuses/package.json","statuses/index.js","statuses/codes.json",
+    "http-errors/node_modules/inherits/package.json","http-errors/node_modules/inherits/inherits.js"];
+  checkSources(result.input.sources,[...bodySources,...sources.map(file=>"node_modules/"+file)]);
+  expect(callsIn(result.current).map(c=>c.operation)).toEqual([...startup,
+    ...(reads?debugStartup:[]),...deprecationChecks]);
 });
 
 test("conditional lazy access preserves the callable sibling in the CLI graph",()=>{
@@ -176,7 +187,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  for(const {completion} of [result,transport(powBoundary)]) {
+  for(const {completion} of [result,transport(inheritsBoundary)]) {
     if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
     expect(completion.state).toBe("partial");
     expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
@@ -185,7 +196,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
       const active=resolveBoolean(completion.condition,ctx.value.knowledge);
       expect(active).toBe(branch===completion.consequent);
       const calls=callsIn(ctx);
-      expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get"]);
+      expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get",...(active?deprecationChecks:[])]);
       expect(calls[startup.length].args[0]).toMatchObject({value:"LOAD"});
       if(active)checkLazyStop(done,"json");
       else checkBody(done,ctx);
@@ -193,13 +204,13 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },30000);
 
-test("Express loads async_hooks and ee-first before checking for setImmediate",()=>{
+test("Express loads the Router before the query parser checks Map",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property presence 'setImmediate'");
+  expect(result.diagnostic).toBe("Unmodeled host property presence 'Map'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
@@ -210,12 +221,21 @@ test("Express loads async_hooks and ee-first before checking for setImmediate",(
     "finalhandler/package.json","finalhandler/index.js","debug/package.json","debug/src/index.js",
     "debug/src/node.js","debug/src/debug.js","debug/node_modules/ms/package.json","debug/node_modules/ms/index.js",
     "encodeurl/package.json","encodeurl/index.js","escape-html/package.json","escape-html/index.js",
-    "on-finished/package.json","on-finished/index.js","ee-first/package.json","ee-first/index.js"].map(file=>"node_modules/"+file);
+    "on-finished/package.json","on-finished/index.js","ee-first/package.json","ee-first/index.js",
+    "parseurl/package.json","parseurl/index.js","statuses/package.json","statuses/index.js","statuses/codes.json",
+    "unpipe/package.json","unpipe/index.js","express/lib/router/index.js","express/lib/router/route.js",
+    "array-flatten/package.json","array-flatten/array-flatten.js","express/lib/router/layer.js",
+    "path-to-regexp/package.json","path-to-regexp/index.js","methods/package.json","methods/index.js",
+    "utils-merge/package.json","utils-merge/index.js","setprototypeof/package.json","setprototypeof/index.js",
+    "express/lib/middleware/init.js","express/lib/middleware/query.js","express/node_modules/qs/package.json",
+    "express/node_modules/qs/lib/index.js","express/node_modules/qs/lib/stringify.js","side-channel/package.json",
+    "side-channel/index.js","es-errors/package.json","es-errors/type.js","object-inspect/package.json",
+    "object-inspect/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
-    expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,"process.env.keys","process.env.get",
-      "process.env.get","process.env.delete","tty.isatty"]);
+    expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,...debugStartup,
+      "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks]);
   }
 },30000);
 
@@ -226,7 +246,7 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property presence 'setImmediate'";
+  const diagnostic="Unmodeled host property presence 'Map'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -239,6 +259,6 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
     expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
     expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(2);
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(3);
   }
 },30000);
