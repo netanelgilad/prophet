@@ -3449,3 +3449,9 @@ No stable gap closes.
 LIB-001, OBJ-001, REPORT-001 and TEST-001 retain the AggregateError boundary, incomplete input chains, body delivery and remaining upstream cases. This is a direct invocation with supplied headers. See the [survey](agent-tasks/P175-json-charset/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P175-json-charset/test262-inventory.json).
 No stable gap closes.
+
+## P176 reconciliation — AggregateError identity and native error constructor links
+
+LIB-001, OBJ-001 and TEST-001 retain AggregateError calls, construction and the remaining error cases. See the [survey](agent-tasks/P176-aggregate-error/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P176-aggregate-error/test262-inventory.json).
+No stable gap closes.

@@ -282,3 +282,7 @@ The constructor chain from Uint8Array through the shared typed array constructor
 ## Conditional JSON charset rejection
 
 On a declared one-byte length and ISO-8859-1 charset the JSON middleware passes a 415 error to next only for the matching MIME case. Both branches return undefined and call next once. No body bytes are supplied.
+
+## AggregateError identity and native error constructor links
+
+The unchanged get-intrinsic module can read the AggregateError constructor. The call and construct paths remain unmodeled.

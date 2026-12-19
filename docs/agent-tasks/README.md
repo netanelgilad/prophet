@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P176 AggregateError identity and native error constructor links
+
+[Task](P176-aggregate-error/task.md), [review](P176-aggregate-error/review.md)
+and [validation](P176-aggregate-error/evidence.json). Codex exec_review implemented the guarded constructor and extended the native error prototype survey.
+Codex lookahead_review independently reviewed the change.
+
 ## P175 Conditional JSON charset rejection
 
 [Task](P175-json-charset/task.md), [review](P175-json-charset/review.md)

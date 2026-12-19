@@ -1,8 +1,8 @@
-# Next work after P175
+# Next work after P176
 
 ## Current checkpoint
 
-Follow the AggregateError check and then the subsequent global probes. Exercise actual stream paths separately.
+Follow ArrayBuffer identity during intrinsic discovery.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
