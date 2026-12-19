@@ -1,3 +1,4 @@
+import { isStackAccessor, stackAccessor } from "../error/stack-accessor";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -6,7 +7,7 @@ import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, 
 import { ESString, TESString } from "../string/String";
 import { bindNormal } from "../evaluate";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
-import { dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
+import { getProperties, writeProperty, dataAttributes, ownPropertyPresence, assertModeledOwnAbsence } from "../execution-context/Heap";
 import { createError } from "../error/Error";
 import { tuple } from "@deaven/tuple";
 import { getFunctionPrototype } from "../Function/prototype";
@@ -141,7 +142,15 @@ export function withDataWrite(
     const prototype = holder.prototype;
     if (!descriptor && (!prototype || isESNull(prototype))) return write(current);
     return evaluateBranches(ownPropertyPresence(holder, name, current), current,
-      own => !descriptor ? write(own) : evaluateBranches(descriptor.writable, own, write,
+      own => !descriptor ? write(own) : evaluateBranches(descriptor.writable, own, allowed => {
+        if (name !== "stack") return write(allowed);
+        return withValue(getProperties(holder, allowed)[name], allowed, (slot, ready) => {
+          if (!isStackAccessor(slot)) return write(ready);
+          if (holder !== receiver) throw new UnsupportedAnalysisError("Unsupported inherited stack accessor write");
+          if (ready.value.formattingStack === holder) throw new UnsupportedAnalysisError("Stack assignment while formatting");
+          return [assigned, writeProperty(holder, name, stackAccessor(assigned), ready)];
+        });
+      },
         denied => denied.value.strict ? [ThrownValue(createError("TypeError", ESString())), denied] : [assigned, denied]),
       absent => !prototype ? write(absent) : withValue(prototype, absent, (next, after) =>
         isESNull(next) ? write(after) : visit(next as WithProperties, after, depth + 1)));

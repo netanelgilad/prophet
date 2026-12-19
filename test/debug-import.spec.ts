@@ -928,3 +928,182 @@ test("an unsupported stack capture leaves the primitive rejection branch intact"
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[0]).toMatchObject({value:"TypeError"});
 });
+
+const captureZero='Error.stackTraceLimit=0;const target={};';
+for (const [title, body] of [
+  ["uses the current hook once and caches its returned object", `
+    let count=0;
+    Error.prepareStackTrace=function(){throw "too early";};
+    const result=Error.captureStackTrace(target);
+    const alias=target;
+    Error.stackTraceLimit=10;
+    Error.prepareStackTrace=function(object,frames){
+      count++;
+      return {ok:this===Error && object===target && Array.isArray(frames) && frames.length===0};
+    };
+    const hidden=target.hasOwnProperty("stack") && "stack" in target &&
+      Object.keys(target).length===0 && !("stack" in {...target}) && count===0;
+    const first=alias.stack;
+    Error.prepareStackTrace=function(){throw "late";};
+    module.exports=result===undefined && hidden && first.ok && target.stack===first && count===1;
+  `],
+  ["retries after a hook throws", `
+    let count=0,caught=false;
+    Error.captureStackTrace(target);
+    Error.prepareStackTrace=function(){count++;if(count===1)throw "first";return 7;};
+    try {target.stack;} catch(e){caught=e==="first";}
+    module.exports=caught && target.stack===7 && target.stack===7 && count===2;
+  `],
+  ["caches undefined separately from a deferred read", `
+    let count=0;
+    Error.captureStackTrace(target);
+    Error.prepareStackTrace=function(){count++;};
+    module.exports=target.stack===undefined && target.stack===undefined && count===1;
+  `],
+  ["preserves non-enumerability when assigned and allows deletion", `
+    Error.captureStackTrace(target);
+    Error.prepareStackTrace=function(){throw "unexpected";};
+    target.stack=undefined;
+    const hidden=Object.keys(target).length===0 && target.stack===undefined;
+    target.stack=9;
+    module.exports=hidden && target.stack===9 && delete target.stack && !("stack" in target);
+  `],
+  ["keeps distinct captured targets and frame arrays", `
+    const other={};
+    Error.captureStackTrace(target);
+    Error.captureStackTrace(other);
+    Error.prepareStackTrace=function(object,frames){return frames;};
+    const a=target.stack,b=other.stack;
+    a.push(3);
+    module.exports=a!==b && target.stack[0]===3 && other.stack.length===0;
+  `]
+])test("zero-frame capture "+title,()=>{
+  const source=captureZero+body;
+  expect(native(source)).toBe(true);
+  const result=analyze(source);
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.completion).toMatchObject({value:true});
+});
+
+const stackChoice={env:{SELECT:{select:{condition:{ref:"flag"},then:"yes",else:"no"}}}};
+for(const operation of ["target.stack=9;", "target.stack;", "Error.captureStackTrace(target);"]) {
+  test("zero-frame capture preserves conditional storage for "+operation,()=>{
+    const source=captureZero+`
+      let calls=0;
+      const selected=process.env.SELECT==="yes";
+      Error.prepareStackTrace=function(){calls++;return 4;};
+      ${operation.startsWith("Error")?"":"Error.captureStackTrace(target);"}
+      if(selected){${operation}}
+      Error.prepareStackTrace=function(){calls++;return 5;};
+      module.exports=""+target.stack+":"+calls;
+    `;
+    const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+    expect(result.diagnostic).toBeUndefined();
+    const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("flag");
+    const outputs=new Set();
+    for(const selected of [true,false]){
+      const expected=native(source,{SELECT:selected?"yes":"no"});
+      outputs.add(expected);
+      expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),[]),[])).toBeUndefined();
+      const facts=assume([],flag,selected);
+      expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
+    }
+    expect(outputs.size).toBe(2);
+  });
+}
+
+for (const [body, reason] of [
+  ["Error.captureStackTrace(target);target.stack;", "Error.prepareStackTrace"],
+  ["Error.prepareStackTrace=null;Error.captureStackTrace(target);target.stack;", "prepareStackTrace"],
+  ["Error.captureStackTrace(target);Error.prepareStackTrace=()=>target.stack;target.stack;", "recursive"],
+  ["Error.captureStackTrace(target);Error.prepareStackTrace=()=>{target.stack=2;};target.stack;", "formatting"],
+  ["Error.captureStackTrace(target);Error.prepareStackTrace=()=>{delete target.stack;};target.stack;", "formatting"],
+  ["target.stack=0;Error.captureStackTrace(target);", "Error.captureStackTrace"],
+  ["function Child(){}Child.prototype=target;Error.captureStackTrace(new Child());", "Error.captureStackTrace"],
+  ["function Child(){}Child.prototype=target;Error.captureStackTrace(target);new Child().stack;", "inherited"],
+  ["function Child(){}Child.prototype=target;Error.captureStackTrace(target);new Child().stack=1;", "inherited"],
+  ["Error.captureStackTrace(target);Object.defineProperty(target,'stack',{value:2});", "redefinition"],
+  ["Error.stackTraceLimit=1;Error.captureStackTrace(target);", "Error.captureStackTrace"]
+])test("zero-frame capture stops explicitly for "+body,()=>{
+  const result=analyze(captureZero+body);
+  expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(result.diagnostic).toContain(reason);
+});
+
+test("zero-frame capture retains the known sibling of an unsupported limit",()=>{
+  const source=captureZero+`
+    Error.stackTraceLimit=process.env.SELECT==="yes"?1:0;
+    Error.prepareStackTrace=()=>42;
+    Error.captureStackTrace(target);
+    module.exports=target.stack;
+  `;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done))throw Error("expected guarded unsupported limit");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.alternate[0]).toMatchObject({value:42});
+});
+
+test("zero-frame capture crosses the CLI as a deferred slot and a cached identity",()=>{
+  const source=captureZero+`
+    Error.captureStackTrace(target);
+    Error.prepareStackTrace=(object,frames)=>frames;
+    module.exports=target.stack;
+  `;
+  writeFileSync(join(directory,"entry.cjs"),source);
+  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--",join(directory,"entry.cjs")],
+    {encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(cli.stderr).toBe("");
+  expect(cli.status).toBe(0);
+  const {current,completion}=decodeGraph(JSON.parse(cli.stdout));
+  const captured=effectPaths(current.value.effects)[0].events.find(e=>
+    e.kind==="return" && e.call.operation==="Error.captureStackTrace")!;
+  const target=captured.call.args[0];
+  expect(captured.heap!.get(target)!.properties.stack).toEqual({type:"stack-accessor",frameCount:0});
+  expect(current.value.heap.get(target).properties.stack.cached).toBe(completion);
+  expect(completion).toMatchObject({type:"array",properties:{length:{value:0}}});
+});
+
+test("zero-frame capture retries only the throwing symbolic branch",()=>{
+  const source=captureZero+`
+    Error.captureStackTrace(target);
+    let calls=0;
+    const selected=process.env.SELECT==="yes";
+    Error.prepareStackTrace=function(){calls++;if(selected)throw "boom";return "ok";};
+    let first;
+    try {first=target.stack;} catch(e){first=e;}
+    Error.prepareStackTrace=function(){calls++;return "retry";};
+    module.exports=first+":"+target.stack+":"+calls;
+  `;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  expect(result.diagnostic).toBeUndefined();
+  const flag=(result.initial.value.global.hostSlots!["node.environment"] as any).values.get("flag");
+  for(const selected of [true,false]){
+    const expected=native(source,{SELECT:selected?"yes":"no"});
+    expect(expected).toBe(selected?"boom:retry:2":"ok:ok:1");
+    const facts=assume([],flag,selected);
+    expect(resolveBoolean(strictEquality(result.completion!,ESString(expected),facts),facts)).toBe(true);
+  }
+});
+
+test("zero-frame capture isolates recursive formatting from a successful hook",()=>{
+  const source=captureZero+`
+    const other={};
+    Error.captureStackTrace(target);
+    Error.captureStackTrace(other);
+    Error.prepareStackTrace=function(){
+      if (process.env.SELECT==="yes") return other.stack;
+      return 7;
+    };
+    module.exports=target.stack;
+  `;
+  const result=analyze(source,stackChoice,{flag:{symbolic:"boolean"}});
+  const done=result.completion;
+  if(!done||!isForkedCompletion(done))throw Error("expected guarded recursive formatting");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+    message:expect.stringMatching(/recursive/)});
+  expect(done.consequent[1].value.formattingStack).toBeDefined();
+  expect(done.alternate[0]).toMatchObject({value:7});
+  expect(done.alternate[1].value.formattingStack).toBeUndefined();
+});

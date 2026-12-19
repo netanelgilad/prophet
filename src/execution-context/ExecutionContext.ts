@@ -62,6 +62,8 @@ export type TExecutionContext = {
     sourceFile?: string;
     activation?: InterpretedActivation;
     scheduledBy?: JobOrigin;
+    // Dynamic extent of an active lazy stack formatting callback.
+    formattingStack?: Any;
     // Temporary proof-session hooks, never installed for ordinary execution.
     interceptCall?: (
       callee: Any, args: Any[], context: TExecutionContext, receiver?: Any
@@ -103,6 +105,7 @@ export function ExecutionContext(value: any): TExecutionContext & { type: "Execu
   }
   const state = { stderr: "", ...value, environment, environments, scope };
   // No scheduling metadata is present outside FIFO delivery.
+  if (state.formattingStack === undefined) delete state.formattingStack;
   if (state.scheduledBy === undefined) delete state.scheduledBy;
   return { type: "ExecutionContext", value: state };
 }

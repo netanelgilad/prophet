@@ -34,6 +34,9 @@ export function mergeContexts(
   if (consequent.value.activation !== alternate.value.activation) {
     throw new Error("Cannot merge contexts with different interpreted activations");
   }
+  if (consequent.value.formattingStack !== alternate.value.formattingStack) {
+    throw new Error("Cannot merge contexts with different active stack formatters");
+  }
   if (consequent.value.scheduledBy !== alternate.value.scheduledBy) {
     throw new Error("Cannot merge contexts with different active job origins");
   }
@@ -153,6 +156,7 @@ export function mergeContexts(
     strict: consequent.value.strict,
     activation: consequent.value.activation,
     scheduledBy: consequent.value.scheduledBy,
+    formattingStack: consequent.value.formattingStack,
     sourceFile: consequent.value.sourceFile === alternate.value.sourceFile
       ? consequent.value.sourceFile : undefined,
     thisValue: select(consequent.value.thisValue, alternate.value.thisValue),

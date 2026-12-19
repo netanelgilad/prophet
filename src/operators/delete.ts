@@ -19,6 +19,9 @@ export function deleteMember(object: Any, key: string, context: TExecutionContex
     throw new UnsupportedAnalysisError("Member delete requires an ordinary data target");
   }
   return evaluateBranches(ownPropertyPresence(object, key, context), context, present => {
+    if (key === "stack" && present.value.formattingStack === object) {
+      throw new UnsupportedAnalysisError("Stack deletion while formatting");
+    }
     const attributes = dataAttributes(object, present);
     const descriptor = attributes && attributes.get(key);
     return evaluateBranches(descriptor ? descriptor.configurable : ESBoolean(true), present,

@@ -1,4 +1,5 @@
 import { startSourceCall } from "./execution-context/source-sites";
+import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import { hasOrdinaryName } from "./Object/ordinary-names";
 /// <reference types="node" />
 
@@ -225,11 +226,11 @@ export type ClassifiedMemberLookup = { operation: string; seen?: ReadonlyArray<A
 // Opt-in actual-lookup guards for protocols that must retain stopped siblings.
 // Existing callers keep their established property and prototype admission.
 export function readMember(object: Any, name: string, context: TExecutionContext,
-  lookup?: ClassifiedMemberLookup): BranchResult {
+  lookup?: ClassifiedMemberLookup, inherited = false): BranchResult {
   const choice = choiceOf(object);
   if (choice) return evaluateBranches(choice.condition, context,
-    branch => readMember(choice.consequent, name, branch, lookup),
-    branch => readMember(choice.alternate, name, branch, lookup));
+    branch => readMember(choice.consequent, name, branch, lookup, inherited),
+    branch => readMember(choice.alternate, name, branch, lookup, inherited));
   if (lookup) {
     const seen = lookup.seen || [];
     if (seen.length >= 256) throw new ExecutionBudgetError(lookup.operation + " lookup exceeds 256 prototype objects");
@@ -239,7 +240,7 @@ export function readMember(object: Any, name: string, context: TExecutionContext
     }
   }
   return withPropertyObservation(object, "get", name, context,
-    current => readSelectedMember(object, name, current, lookup));
+    current => readSelectedMember(object, name, current, lookup, inherited));
 }
 
 // StringGetOwnProperty exposes individual UTF-16 code units. A miss
@@ -267,7 +268,7 @@ function stringUnit(text: TESString, index: number): TESString | undefined {
 }
 
 function readSelectedMember(object: Any, name: string, context: TExecutionContext,
-  lookup?: ClassifiedMemberLookup): BranchResult {
+  lookup?: ClassifiedMemberLookup, inherited = false): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
   if (isESString(object) && isArrayIndex(name)) {
     const unit = stringUnit(object, Number(name));
@@ -293,6 +294,13 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
   if (!lookup) assertModeledProperty(object, name, properties);
   return evaluateBranches(ownPropertyPresence(object as WithProperties, name, context), context, branch => {
     const property = properties[name];
+    if (name === "stack" && (isStackAccessor(property) || choiceOf(property))) {
+      return withValue(property, branch, (slot, ready) => {
+        if (!isStackAccessor(slot)) return [slot, ready];
+        if (inherited) throw new UnsupportedAnalysisError("Unsupported inherited stack accessor read");
+        return readStackAccessor(object as WithProperties, slot, ready);
+      });
+    }
     // Legacy native methods use their method object as a stable identity.
     return isFunction(property) ? tuple({
       type: "function", id: property, properties: {}, function: property
@@ -326,8 +334,8 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
     const prototype = prototypeOf(object);
     if (lookup) return withValue(prototype, branch, (parent, after) =>
       isESNull(parent) ? tuple(Undefined, after) : readMember(parent, name, after,
-        { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) }));
-    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch);
+        { operation: lookup.operation, seen: (lookup.seen || []).concat([object]) }, true));
+    return isESNull(prototype) ? tuple(Undefined, branch) : readMember(prototype, name, branch, undefined, true);
   });
 }
 
