@@ -742,7 +742,7 @@ test("Express Route registers a handler and distinguishes methods",()=>{
   }
 });
 
-test("Express Router imports with the native prototype helper and initializes depd",()=>{
+function installExpressRouter() {
   installExpressRoute();
   for(const name of ["utils-merge","depd","parseurl","setprototypeof"]) {
     copySync(resolve("node_modules",name),join(directory,"node_modules",name));
@@ -763,6 +763,10 @@ test("Express Router imports with the native prototype helper and initializes de
   for(const file of Object.keys(checks)) {
     expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(checks[file]);
   }
+}
+
+test("Express Router imports with the native prototype helper and initializes depd",()=>{
+  installExpressRouter();
   const source=`
     const Router=require("express/lib/router");
     module.exports=typeof Router==="function" && typeof Router.handle==="function" &&
@@ -816,9 +820,8 @@ test("Express Router imports with the native prototype helper and initializes de
   `;
   expect(native(dispatch)).toBe(true);
   const delivered=analyze(dispatch,processInput);
-  expect(delivered.diagnostic).toMatch(/Array constructor overloads/);
-  expect(delivered.status).toBe("analysis-stop");
-  expect(delivered.current.value.sourceFile).toBe(join(directory,"node_modules/express/lib/router/index.js"));
+  expect(delivered.diagnostic).toBeUndefined();
+  expect(delivered.completion).toMatchObject({value:true});
 
   // A fresh module calls depd like the Router. Verify the selected caller
   // and the warning dictionary without overriding any builtin.
@@ -1243,9 +1246,22 @@ test("zero-frame capture isolates recursive formatting from a successful hook",(
   expect(done.alternate[1].value.formattingStack).toBeUndefined();
 });
 
-test("one parsed HTTP arrival dispatches through Express Route with HEAD fallback or POST miss",()=>{
-  installExpressRoute();
-  const source=(request:string)=>`
+for(const fullRouter of [false,true])test(fullRouter ?
+  "one parsed HTTP arrival selects a handler through Express Router" :
+  "one parsed HTTP arrival dispatches through Express Route with HEAD fallback or POST miss",()=>{
+  if(fullRouter)installExpressRouter();else installExpressRoute();
+  const source=(request:string)=>fullRouter?`
+    const http=require("http");
+    const Router=require("express/lib/router");
+    const router=Router();
+    router.get("/items",function items(req,res){
+      res.end(req.route.path==="/items"?process.env.PUBLIC_LABEL:"wrong route");
+    });
+    router.post("/items",function submit(req,res){res.end("posted");});
+    const server=http.createServer(function serve(req,res){
+      router(${request},res,function done(error){res.end(error?"error":"miss");});
+    });
+  `:`
     const http=require("http");
     const Route=require("express/lib/router/route");
     const route=new Route("/items");
@@ -1285,7 +1301,7 @@ test("one parsed HTTP arrival dispatches through Express Route with HEAD fallbac
       module.exports=log;
     `;
     const observed=native(source(projected)+emit,env);
-    expect(observed).toEqual(method==="HEAD"?["read","items"]:["miss"]);
+    expect(observed).toEqual(method==="HEAD"?["read","items"]:[fullRouter?"posted":"miss"]);
     expect(native(source("req")+emit,env)).toEqual(observed);
     expected.set(method,observed);
   }

@@ -18,6 +18,9 @@ export function assumeInContext(
   condition: TESBoolean,
   truth: boolean
 ): TExecutionContext {
+  // A concrete predicate without an expression cannot refine any other
+  // value. Retaining it on every property lookup burdens later joins.
+  if (!condition.expression && condition.value === truth) return context;
   return ExecutionContext({
     ...context.value,
     knowledge: assume(context.value.knowledge || [], condition, truth)
