@@ -1,8 +1,8 @@
-# Next work after P134
+# Next work after P135
 
 ## Current checkpoint
 
-Check the metadata changes used to name each generated HTTP error.
+Model the Map and Set probes demanded by object-inspect.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

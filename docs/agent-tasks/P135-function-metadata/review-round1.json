@@ -1,0 +1,43 @@
+{
+  "task": "P135",
+  "status": "changes-requested",
+  "reviewer": "Codex lookahead_review",
+  "verified": "d1752432e3626737c8b94244b4c86201283d53b2",
+  "base": "cfe89ed4beb9e7997d065b7068b24be619dc2c76",
+  "before": {
+    "src/Object/defineProperty.ts": "f2b27dc99d8a18952b78a8c08c9545946fe2e958935c78b2185c63834c06882d",
+    "src/Object/getOwnPropertyDescriptor.ts": "d2078b0e94e65e00bed08dd068dad857242348b60f6a1ef4e72eddf0cf9113cc",
+    "test/function-name.spec.ts": "522d140f45311e84c3c9f3bba00503c8469ecee681716bf1041c17b134fdcd06",
+    "test/test262.spec.ts": "e0889168f5f90f8a4ff64eb5657e92b6e8b19aa84aa901f8d57d42f4bceb79bb"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "f2b27dc99d8a18952b78a8c08c9545946fe2e958935c78b2185c63834c06882d",
+    "src/Object/getOwnPropertyDescriptor.ts": "d2078b0e94e65e00bed08dd068dad857242348b60f6a1ef4e72eddf0cf9113cc",
+    "test/function-name.spec.ts": "522d140f45311e84c3c9f3bba00503c8469ecee681716bf1041c17b134fdcd06",
+    "test/test262.spec.ts": "e0889168f5f90f8a4ff64eb5657e92b6e8b19aa84aa901f8d57d42f4bceb79bb"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [
+    "Unresolved ESBoolean enumerable, writable, configurable each collapse supported name redefinition sibling into unsupported."
+  ],
+  "survey": {
+    "head": "d1752432e3626737c8b94244b4c86201283d53b2",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 1425,
+    "modes": 2104,
+    "green": 266,
+    "metadataBlocked": 372,
+    "active": 266,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "activation": "25 files added incl 24 older passes and {'built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-187.js'}. All 532 selected variants pass. Native evidence 2838 variants, 1425 files, no failures.",
+  "checks": [
+    "Typecheck, 61 focused tests and define-property passed",
+    "Scratch controls confirmed ordinary metadata, inherited descriptors, nested key and attribute conversion, name snapshots, alias and condition, budget and sibling recovery."
+  ],
+  "limitations": [
+    "Arrow function name redefinition explicitly unsupported, ordinary target required. Express updated separately."
+  ]
+}

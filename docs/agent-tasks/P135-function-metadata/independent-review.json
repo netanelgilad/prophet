@@ -1,0 +1,49 @@
+{
+  "task": "P135",
+  "status": "approved",
+  "reviewer": "Codex lookahead_review",
+  "verified": "b0729d2d02475e3ba1149e3dbbb92be3bd79b958",
+  "base": "cfe89ed4beb9e7997d065b7068b24be619dc2c76",
+  "before": {
+    "src/Object/defineProperty.ts": "4d375dbe926af7a29216111a3e08c19c42273865fdce4e3162b6567d1b27cac1",
+    "src/Object/getOwnPropertyDescriptor.ts": "d2078b0e94e65e00bed08dd068dad857242348b60f6a1ef4e72eddf0cf9113cc",
+    "test/function-name.spec.ts": "bdcd08a6edce76e180bda61b8c5dc8f2165b05d65a0bc9b95df67a05ec0eb357",
+    "test/test262.spec.ts": "e0889168f5f90f8a4ff64eb5657e92b6e8b19aa84aa901f8d57d42f4bceb79bb"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "4d375dbe926af7a29216111a3e08c19c42273865fdce4e3162b6567d1b27cac1",
+    "src/Object/getOwnPropertyDescriptor.ts": "d2078b0e94e65e00bed08dd068dad857242348b60f6a1ef4e72eddf0cf9113cc",
+    "test/function-name.spec.ts": "bdcd08a6edce76e180bda61b8c5dc8f2165b05d65a0bc9b95df67a05ec0eb357",
+    "test/test262.spec.ts": "e0889168f5f90f8a4ff64eb5657e92b6e8b19aa84aa901f8d57d42f4bceb79bb"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [],
+  "survey": {
+    "head": "b0729d2d02475e3ba1149e3dbbb92be3bd79b958",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 1425,
+    "modes": 2104,
+    "green": 266,
+    "metadataBlocked": 372,
+    "active": 266,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "activation": "25 files added incl 24 older passes and {'built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-187.js'}. All 532 selected variants pass. Native evidence 2838 variants, 1425 files, no failures.",
+  "checks": [
+    "NoEmit typecheck, 93 focused tests including ten review probes",
+    "Scratch controls confirmed ordinary metadata, inherited descriptors, nested key and attribute conversion, name snapshots, alias and condition, budget and sibling recovery.",
+    "All three symbolic boolean flag controls now preserve valid branch and reject competing flag change after conversion."
+  ],
+  "limitations": [
+    "Arrow and non-constructible function name redefinition explicitly unsupported, ordinary target required. Express updated separately."
+  ],
+  "artifacts": [
+    "review-round1.json",
+    "review-focused-b0729d2.log",
+    "review-types-b0729d2.log",
+    "review-active-b0729d2.log",
+    "round2-candidates.json"
+  ]
+}

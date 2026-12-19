@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P135 Function reflection and compatible name changes
+
+[Task](P135-function-metadata/task.md), [review](P135-function-metadata/review.md)
+and [validation](P135-function-metadata/evidence.json). Codex root implemented name and length reflection and corrected overly conservative symbolic flag handling identified by lookahead_review.
+Codex lookahead_review independently reviewed the change.
+
 ## P134 UTF-16 character selection
 
 [Task](P134-char-at/task.md), [review](P134-char-at/review.md)

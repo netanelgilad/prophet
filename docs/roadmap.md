@@ -1150,3 +1150,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P133](agent-tasks/P133-descriptors/task.md) Follow status-code conversion through charAt.
 
 [P134](agent-tasks/P134-char-at/task.md) Check the metadata changes used to name each generated HTTP error.
+
+[P135](agent-tasks/P135-function-metadata/task.md) Model the Map and Set probes demanded by object-inspect.

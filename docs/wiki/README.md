@@ -204,3 +204,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P133 Own descriptor inspection](../agent-tasks/P133-descriptors/task.md) — A returned descriptor describes the property at read time. Later changes must leave that snapshot intact.
 
 - [P134 UTF-16 character selection](../agent-tasks/P134-char-at/task.md) — An empty result for an out-of-range position still requires the evaluation of the position.
+
+- [P135 Function reflection and compatible name changes](../agent-tasks/P135-function-metadata/task.md) — A compatible descriptor can be proved on just one branch even when its flags are symbolic.

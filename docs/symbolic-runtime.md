@@ -418,3 +418,7 @@ Object.getOwnPropertyDescriptor takes a fresh snapshot for supported data and fu
 ## UTF-16 character selection
 
 String.prototype.charAt performs ordered conversion and bounded UTF-16 selection. A known position outside the string yields the empty string. Unresolved segments can prevent an exact answer.
+
+## Function reflection and compatible name changes
+
+Source function name and length descriptors expose configurable, non-enumerable and non-writable data. Compatible name changes preserve these flags and function identity in the heap. A guarded flag change keeps each supported alternative after conversion. Direct assignments, arbitrary descriptor changes and general deletion remain separate.

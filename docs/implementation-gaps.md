@@ -3203,3 +3203,9 @@ No stable gap closes.
 LIB-001 and SYM-004 retain open positions, unknown segments, unclassified conversion hooks and exotic receivers. Limits are 16 nested calls and 4096 segment visits. Eleven complete cases remain inactive. See the [survey](agent-tasks/P134-char-at/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P134-char-at/test262-inventory.json).
 No stable gap closes.
+
+## P135 reconciliation — Function reflection and compatible name changes
+
+OBJ-001 and SYM-004 retain changed flags, non-string names, general function descriptors and unresolved metadata. Reentrant defineProperty calls stop at depth 16. 372 files need further harness support. See the [survey](agent-tasks/P135-function-metadata/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P135-function-metadata/test262-inventory.json).
+No stable gap closes.
