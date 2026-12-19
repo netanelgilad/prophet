@@ -720,6 +720,12 @@ const activeCorpus = [
   "built-ins/String/prototype/split/S15.5.4.14_A2_T7.js",
   "built-ins/String/prototype/split/S15.5.4.14_A2_T8.js",
   "built-ins/String/prototype/split/S15.5.4.14_A2_T9.js",
+  // P136 Map and Set constructors and call restrictions.
+  "built-ins/Map/constructor.js",
+  "built-ins/Map/undefined-newtarget.js",
+  "built-ins/Set/constructor.js",
+  "built-ins/Set/prototype/constructor/set-prototype-constructor-intrinsic.js",
+  "built-ins/Set/set-undefined-newtarget.js",
   // P130 Number calls and conversion.
   "built-ins/Number/S15.7.3_A1.js",
   "built-ins/Number/S15.7.3_A8.js",
