@@ -1,0 +1,29 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "af974d3e7d20499a14f4522c214b2125d4639fcd",
+  "base": "20b2a0c5c6f82dc9a713c060a46b5ed0a9915d4c",
+  "before": {
+    "src/cli/runtime.ts": "8e9452cb24e46a085c12d2e1176acf4aaa47dc828e4fab3e6b1af115887fb19e",
+    "test/cli-imports.spec.ts": "2a0d7418a94898d28246890b3bb855bea9276bc4c171cbfc6b99ad89a52af1f7"
+  },
+  "after": {
+    "src/cli/runtime.ts": "8e9452cb24e46a085c12d2e1176acf4aaa47dc828e4fab3e6b1af115887fb19e",
+    "test/cli-imports.spec.ts": "2a0d7418a94898d28246890b3bb855bea9276bc4c171cbfc6b99ad89a52af1f7"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "f1995e84feb20e8cc648de60f90589a38861fa0539d9227fbf47a1fec015b8fc",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "40ea7d97c48a1ff00fdf9434a95c8709d026dd82f50b7e086b8a0de776043245",
+    "review-extra.log": "7e5f4b4dbe79bbed098939907f840506abae9b7f6d5c2309c38b96fad0e57247"
+  },
+  "checks": [
+    "git diff --check, frozen hash maps and tsc --noEmit clean. 86 CLI import and opaque module tests passed.",
+    "11 independent controls passed including unsupported metadata reads, writes, bind and new, call and direct invocation boundaries, pinned Node shadowing and identity.",
+    "Actual CLI graph one setImmediate call, no fake result or callback effect. Operand effect and skipped sibling retained."
+  ],
+  "limitations": [
+    "Opaque identity only. No scheduling, metadata, resource or execution model. Express marker stale and independently being migrated by P131. Base predates P128 typeof fetch spec correction 224b577. No full suite."
+  ]
+}

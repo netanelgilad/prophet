@@ -192,3 +192,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P127 Exponentiation in bytes](../agent-tasks/P127-pow/task.md) — Conversion order matters even when an exponent determines the result.
 
 - [P128 Opaque module identity and unknown globals](../agent-tasks/P128-opaque-host/task.md) — Importing a module does not establish the behavior of its members.
+
+- [P129 Recognition of setImmediate](../agent-tasks/P129-immediate/task.md) — A callable host value and a completed host effect supply different evidence.

@@ -398,3 +398,7 @@ Math.pow supports classified operands with ordered coercion and bounded branchin
 ## Opaque module identity and unknown globals
 
 The CommonJS async_hooks object has stable identity. Its operations remain unsupported. Unresolved global probes in the CLI preserve a typed boundary and sibling results.
+
+## Recognition of setImmediate
+
+The CLI recognizes setImmediate as callable. A call records an attempted operation and ends that path as unsupported. No scheduling success or callback execution follows from the trace.

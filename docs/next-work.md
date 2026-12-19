@@ -1,8 +1,8 @@
-# Next work after P128
+# Next work after P129
 
 ## Current checkpoint
 
-Distinguish setImmediate detection from scheduling.
+Evaluate Number conversions during statuses initialization.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

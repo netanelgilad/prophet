@@ -3167,3 +3167,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain hook behavior and unresolved global reads.
 TEST-001 retains [46 historical skips](agent-tasks/P128-opaque-host/test262-inventory.json).
 No stable gap closes.
+
+## P129 reconciliation — Recognition of setImmediate
+
+LIB-001 and REPORT-001 retain immediate execution, timing and cancellation.
+TEST-001 retains [46 historical skips](agent-tasks/P129-immediate/test262-inventory.json).
+No stable gap closes.
