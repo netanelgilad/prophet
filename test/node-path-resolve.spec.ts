@@ -1,4 +1,4 @@
-import { createCommonJSLoader, createPosixPathModel, nodeInitialExecutionContext } from "../src";
+import { effectPaths, isForkedCompletion, createCommonJSLoader, createPosixPathModel, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ExecutionContext } from "../src/execution-context/ExecutionContext";
 import { getProperties } from "../src/execution-context/Heap";
@@ -193,4 +193,97 @@ test("symbolic fast-path cwd results retain one versus two calls on their origin
     const result = path.resolve("");
     module.exports = selected ? result === "//absolute//" && calls === 1 : result === "relative" && calls === 2;`, { selected });
   expect(resolveBoolean(result.value as ReturnType<typeof ESBoolean>, result.context.value.knowledge)).toBe(true);
+});
+
+for (const [from, to, expected] of [
+  ["/", "/a/b", "a/b"], ["/a/b", "/", "../.."], ["/a", "/a/b/c", "b/c"],
+  ["/a/b/c", "/a", "../.."], ["/a/b", "/a/bar", "../bar"], ["/a/bar", "/a/b", "../b"],
+  ["/abc/d", "/ab/e", "../../ab/e"], ["a/../x", "./x/", ""], ["", "../", ".."],
+  ["//a/b/./c", "/a//d/../e", "../../e"], ["/a/😀", "/a/\ud800\0\\", "../\ud800\0\\"]
+]) test("relative compares whole POSIX segments " + JSON.stringify([from, to]), () => {
+  compare(`module.exports = path.relative(${JSON.stringify(from)}, ${JSON.stringify(to)});`, expected);
+});
+
+for (const [args, detail] of [
+  ["", 'from" argument must be of type string. Received undefined'],
+  ["null, false", 'from" argument must be of type string. Received null'],
+  ['"a", 42', 'to" argument must be of type string. Received type number (42)']
+]) test("relative validates both arguments before resolving " + args, () => {
+  compare(`let message; path.resolve = function() { throw "unexpected"; };
+    try { path.relative(${args}); } catch (e) { message = e.name + ":" + e.code + ":" + e.message; }
+    module.exports = message;`, 'TypeError:ERR_INVALID_ARG_TYPE:The "' + detail);
+});
+
+test("relative validates before the identity shortcut and re-reads the captured module resolver", () => {
+  compare(`const relative = path.relative; path.posix = {}; let trace = "";
+    path.resolve = function(x) {
+      trace += this === path ? x : "wrong";
+      this.resolve = function(y) { trace += this === path ? y : "wrong"; return "/x/b"; };
+      return "/x/a";
+    };
+    module.exports = relative.name === "relative" && relative.length === 2 &&
+      relative("s","s") === "" && trace === "" &&
+      relative.call({}, "a", "b", 9) === "../b" && trace === "ab";`, true);
+});
+
+test("relative respects raw cwd and replacement resolve outputs without normalizing them again", () => {
+  compare(`process.cwd = function() { return "//raw/../cwd//"; };
+    module.exports = path.relative(".", "/raw/file");`, "../../../../../../raw/file");
+  compare(`path.resolve = function(s) { return s; };
+    module.exports = path.relative("a/b", "b/c");`, "../c");
+  compare(`let caught; path.resolve = null;
+    try { path.relative("a", "b"); } catch(e) { caught = e.name + ":" + e.message; }
+    module.exports = caught;`, "TypeError:posix.resolve is not a function");
+});
+
+test("relative correlates equal paths, ordered cwd calls, and a second-call throw", () => {
+  const result = load(`let calls = 0, answer;
+    process.cwd = function() { calls++; if (calls === 2) throw "stop"; return "/dir"; };
+    try { answer = path.relative("a", selected ? "a" : "b"); } catch (e) { answer = e; }
+    module.exports = { proof: selected ? answer === "" && calls === 0 : answer === "stop" && calls === 2,
+      unknown: answer === "" };`, { selected: ESBoolean() });
+  if (!isESObject(result.value)) throw new Error("Expected proof object");
+  const values = getProperties(result.value, result.context);
+  expect(resolveBoolean(values.proof as ReturnType<typeof ESBoolean>, result.context.value.knowledge)).toBe(true);
+  expect(resolveBoolean(values.unknown as ReturnType<typeof ESBoolean>, result.context.value.knowledge)).toBeUndefined();
+});
+
+test("relative preserves choices in the first resolver's return across the second call", () => {
+  const result = load(`let trace = "";
+    path.resolve = function(x) { trace += x; return x === "a" && selected ? "/other" : "/same"; };
+    const answer = path.relative("a", "b");
+    module.exports = trace === "ab" && (selected ? answer === "../same" : answer === "");`,
+    { selected: ESBoolean() });
+  expect(result.value).toMatchObject({ value: true });
+});
+
+test("relative does not guess unresolved paths or silently coerce a replaced resolver's outputs", () => {
+  expect(load('path.relative("a","b");', {}, false).value)
+    .toMatchObject({ type: "ExecutionBoundary", message: expect.stringMatching(/cwd environment/) });
+  expect(load('path.relative(unknown,"b");', { unknown: ESString() }).value)
+    .toMatchObject({ type: "ExecutionBoundary", message: expect.stringMatching(/open symbolic path/) });
+  expect(load('path.resolve=function(){return {};};path.relative("a","b");').value)
+    .toMatchObject({ type: "ExecutionBoundary", message: expect.stringMatching(/resolve result/) });
+  expect(load('module.exports=path.relative("a","a");', {}, false).value).toMatchObject({ value: "" });
+  expect(load('module.exports=path.relative("/a","/b");', {}, false).value).toMatchObject({ value: "../b" });
+});
+
+test("relative keeps nested resolver effects on the known sibling of an open path", () => {
+  const result = load('module.exports = path.relative(selected ? unknown : "/a", "/b");',
+    { selected: ESBoolean(), unknown: ESString() });
+  if (!isForkedCompletion(result.value)) throw Error("expected a stopped and a completed path");
+  const { consequent, alternate } = result.value;
+  expect(consequent[0]).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  expect(alternate[0]).toMatchObject({ value: "../b" });
+  const calls = (context: typeof result.context) =>
+    effectPaths(context.value.effects, context.value.knowledge)[0].events
+      .filter(event => event.kind === "call").map(event => event.call.operation);
+  expect(calls(consequent[1])).toEqual(["path.posix.relative"]);
+  expect(calls(alternate[1])).toEqual(["path.posix.relative", "path.posix.resolve", "path.posix.resolve"]);
+});
+
+test("a known invalid destination fails even with an open string source", () => {
+  const result = load('try { path.relative(unknown, null); } catch (e) { module.exports = e.code; }',
+    { unknown: ESString() });
+  expect(result.value).toMatchObject({ value: "ERR_INVALID_ARG_TYPE" });
 });

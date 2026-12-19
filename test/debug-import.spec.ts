@@ -736,3 +736,44 @@ test("Express Route registers a handler and distinguishes methods",()=>{
     expect(resolveBoolean(result.completion as TESBoolean,assume([],flag,head))).toBe(head);
   }
 });
+
+test("Express Router reaches depd stack capture through its original dependencies",()=>{
+  installExpressRoute();
+  for(const name of ["utils-merge","depd","parseurl","setprototypeof"]) {
+    copySync(resolve("node_modules",name),join(directory,"node_modules",name));
+  }
+  const checks:Record<string,string>={
+    "utils-merge/package.json": "6238e6d7e2fddd3e4826014b4e69cb20d332b472999728a7157db454c69121b8",
+    "utils-merge/index.js": "ec62860d6445addffd574f640451ea92e0558b6df793b2e0f1c7175fc2ff6366",
+    "depd/package.json": "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99",
+    "depd/index.js": "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91",
+    "depd/lib/browser/index.js": "10b4d4a4e9d14e9e6a5ab7ced64405ef90e6bec94d479a8e223cbba88828ad79",
+    "parseurl/package.json": "98c7b953c844cac7c0be2d5abc6559c6fd3a6075fd159b04c0f1bf46145bfed2",
+    "parseurl/index.js": "811223d4a19492ccc642384dc84f0af4ad935557dfe8f63750d7ffd673e40f17",
+    "setprototypeof/package.json": "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538",
+    "setprototypeof/index.js": "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f",
+    "setprototypeof/test/index.js": "44bed5fcccb6c8f6cd92ff4bc034005b9d46ba560c572979944772555d4f2585",
+    "express/lib/router/index.js": "19c5ca9b025396612dbe464d07fbe7104ff9170c4d6a1c7e5507df4dbbf4d5cb"
+  };
+  for(const file of Object.keys(checks)) {
+    expect(createHash("sha256").update(readFileSync(join(directory,"node_modules",file))).digest("hex")).toBe(checks[file]);
+  }
+  const source='module.exports=typeof require("express/lib/router")==="function";';
+  expect(native(source)).toBe(true);
+  const result=analyze(source,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toBe("Value is not callable");
+  expect(result.current.value.sourceFile).toBe(join(directory,"node_modules/depd/index.js"));
+
+  // The legacy non-callable diagnostic is nonspecific. Confirm the exact
+  // call site separately, without modifying any package or simulating a stack.
+  const probe=`
+    const marker={};
+    Error.captureStackTrace=function(){throw marker;};
+    try { require("express/lib/router"); } catch (error) { module.exports=error===marker; }
+  `;
+  expect(native(probe)).toBe(true);
+  const reached=analyze(probe,{envComplete:true,env:{},stdout:"pipe",stderr:"pipe"});
+  expect(reached.diagnostic).toBeUndefined();
+  expect(reached.completion).toMatchObject({value:true});
+});

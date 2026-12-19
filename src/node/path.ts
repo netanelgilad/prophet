@@ -36,6 +36,23 @@ function normalizePath(path: string): string {
   return (absolute ? "/" : "") + joined + (trailing ? "/" : "");
 }
 
+// Pinned POSIX relative compares resolved text starting just past the
+// assumed root. Do not normalize again: even a replacement resolve or a
+// raw cwd returned by the fast path participates in this comparison.
+function relativePath(from: string, to: string): string {
+  if (from === to) return "";
+  let common = 1;
+  while (common < from.length && common < to.length && from[common] === to[common]) common++;
+  if (common === from.length && common < to.length) {
+    if (to[common] === "/") return to.slice(common + 1);
+    if (common === 1) return to.slice(1);
+  }
+  const ancestor = common === to.length && common < from.length && (from[common] === "/" || common === 1);
+  const boundary = ancestor ? common : Math.max(0, from.lastIndexOf("/", common - 1));
+  const parents = from.length > boundary ? from.slice(boundary + 1).split("/").map(() => "..").join("/") : "";
+  return parents + to.slice(boundary);
+}
+
 // Lexical decomposition, independent of normalize and the mutable path module.
 // Return a fresh ordinary VM object so aliases and later field writes use the
 // same persistent heap as objects produced by interpreted JavaScript.
@@ -81,7 +98,7 @@ function operation(name: string, length: number, model: HostModel) {
 }
 
 /**
- * Node v24.21.0 POSIX join/normalize/parse/resolve. An embedding can register the same module
+ * Node v24.21.0 POSIX join/normalize/parse/resolve/relative. An embedding can register the same module
  * as path/posix and, in an explicitly POSIX environment, path. Open string
  * reasoning, other APIs, Win32 and complete descriptors remain separate gaps.
  * Assumes the intrinsic Array.prototype.push is unchanged: pinned join uses it
@@ -146,6 +163,28 @@ export function createPosixPathModel(options: { process?: TESObject } = {}) {
     if (call.args.length === 1) return withValue(call.args[0], context, (value, branch) =>
       isESString(value) && (value.value === "" || value.value === ".") ? fast(branch) : collect(0, "", branch));
     return collect(call.args.length - 1, "", context);
+  });
+  module.properties.relative = operation("relative", 2, (call, context) => {
+    // Both inputs are validated before the identity shortcut. Re-read the
+    // captured module's resolver on each call, including after guest mutation.
+    const resolveOne = (path: Any, current: TExecutionContext): BranchResult =>
+      bindNormal(readMember(module, "resolve", current), (method, afterRead) =>
+        withValue(method, afterRead, (callee, branch) => isESFunction(callee)
+          ? invoke(callee, [path], branch, module)
+          : [ThrownValue(createError("TypeError", ESString("posix.resolve is not a function"))), branch]));
+    return withStringArgument("from", call.args[0] || Undefined, context, (from, afterFrom) =>
+      withStringArgument("to", call.args[1] || Undefined, afterFrom, (to, afterTo) => {
+        if (typeof from.value !== "string" || typeof to.value !== "string") return unsupported("open symbolic path string");
+        if (from.value === to.value) return [ESString(""), afterTo];
+        return bindNormal(resolveOne(from, afterTo), (left, afterLeft) =>
+          bindNormal(resolveOne(to, afterLeft), (right, afterRight) =>
+            withValue(left, afterRight, (a, branch) => withValue(right, branch, (b, ready) => {
+              if (!isESString(a) || typeof a.value !== "string" || !isESString(b) || typeof b.value !== "string") {
+                return unsupported("relative requires concrete string resolve results");
+              }
+              return [ESString(relativePath(a.value, b.value)), ready];
+            }))));
+      }));
   });
   module.properties.join = operation("join", 0, (call, context) => {
     // All arguments are validated before reading normalize. Persistent branch
