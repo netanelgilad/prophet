@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P106 Application properties on parsed requests
+
+[Task](P106-request-fields/task.md), [review](P106-request-fields/review.md)
+and [validation](P106-request-fields/evidence.json). Root extended the shared request model and compared native delivery with direct Express dispatch.
+Codex lookahead_review independently reviewed the change.
+
 ## P105 Queued requests through Express Route
 
 [Task](P105-route-events/task.md), [review](P105-route-events/review.md)

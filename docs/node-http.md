@@ -555,3 +555,7 @@ these additions do not turn preserved listeners into analyzed future execution.
 ## HTTP methods and Express Route import
 
 The http and node:http aliases share the same writable METHODS array within a launch. The pinned list includes QUERY. Catalog compatibility is checked against Node and the public test-http-methods.js source. Parser and server acceptance tests remain separate candidates, including test-http-request-methods.js and test-http-server-method.query.js.
+
+## Application properties on parsed requests
+
+The [native request comparison](../test/node-http-server.spec.ts) checks the public property surface of a fresh default HTTP server request against the extension rule. The request can hold ordinary application data with ASCII alphanumeric names starting with a letter, excluding the pinned reserved names. Declared fields retain their existing models. Missing stream APIs produce a path-local unsupported result. In the [Express comparison](../test/debug-import.spec.ts), Route.dispatch writes its route onto the actual request and the handler reads the same identity. The comparison checks calls to end on one parsed arrival, without establishing wire output.

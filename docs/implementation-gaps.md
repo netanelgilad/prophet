@@ -3021,3 +3021,9 @@ No stable gap closes.
 HTTP-001/004/006 retain incoming request annotations, full router construction and transport. The reference emits parsed events and records end calls. HEAD response bytes are not established by this observation.
 TEST-001 retains [46 historical skips](agent-tasks/P105-route-events/test262-inventory.json).
 No stable gap closes.
+
+## P106 reconciliation — Application properties on parsed requests
+
+HTTP-004/006 and HOST-002 retain nonstandard request classes, private or non-alphanumeric keys, native stream operations, reflection and transport. Ordinary names use a pinned default request surface and require a letter followed by ASCII letters or digits. Revalidate the reserved names for runtime changes.
+TEST-001 retains [46 historical skips](agent-tasks/P106-request-fields/test262-inventory.json).
+No stable gap closes.

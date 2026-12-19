@@ -1,0 +1,94 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "7114b50da06c5f28eb932a102754ab891d8c6892",
+  "head": "42b1dd817dcad95b04bf07a169ff7e7840b0f38d",
+  "verified": "42b1dd817dcad95b04bf07a169ff7e7840b0f38d",
+  "before": {
+    "src/node/http.ts": "efec655b2bd6c5172b30925619a0b9d59f769cab92c7d5916c3765121c985554",
+    "src/node/request-properties.ts": "2ef4f72d1e67ec621f1e128d69d1dd6c693907b6f9384ddcb3cfdce33f9ed630",
+    "test/debug-import.spec.ts": "b281a1a1ab6c5b5b25c90885a29c8f3bec42466fad8d26d486992698bb8bb5eb",
+    "test/node-http-events.spec.ts": "8914475da239a87c31a636f20f85f4262af46eb1f6d07539684fba3288ac4b37",
+    "test/node-http-server.spec.ts": "e2b03c9b92eaeea0ffb748b8e18c0a3a98af9e1cf6725d37e505d9414281c106"
+  },
+  "after": {
+    "src/node/http.ts": "efec655b2bd6c5172b30925619a0b9d59f769cab92c7d5916c3765121c985554",
+    "src/node/request-properties.ts": "2ef4f72d1e67ec621f1e128d69d1dd6c693907b6f9384ddcb3cfdce33f9ed630",
+    "test/debug-import.spec.ts": "b281a1a1ab6c5b5b25c90885a29c8f3bec42466fad8d26d486992698bb8bb5eb",
+    "test/node-http-events.spec.ts": "8914475da239a87c31a636f20f85f4262af46eb1f6d07539684fba3288ac4b37",
+    "test/node-http-server.spec.ts": "e2b03c9b92eaeea0ffb748b8e18c0a3a98af9e1cf6725d37e505d9414281c106"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "packages": {
+    "express": {
+      "version": "4.22.1",
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "files": {
+        "lib/router/layer.js": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02",
+        "lib/router/route.js": "86db123570815a63dc23aa88d73e1b3dce908692ac2e3cf20fa350d69de63337",
+        "package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b"
+      }
+    },
+    "methods": {
+      "version": "1.1.2",
+      "sha512": "0917ff4041fa8e2f2fda5425a955fe16ca411591fbd123c0d722fcf02b73971ed6f764d85f0a6f547ce49ee0221ce2c19a5fa692157931cecb422984f1dcd13a",
+      "files": {
+        "index.js": "670576bfe96eb9e4fecd1e8c19f491a68b9bfd7da0e7564cd0a3c2ebd3839180",
+        "package.json": "1aea21641646c87a589208a9363141cd2acd503db45c635f8217613c45837c09"
+      }
+    },
+    "array-flatten": {
+      "version": "1.1.1",
+      "sha512": "a9925bf3512d9dce202112965de90c222cd59a4fbfce68a0951d25d965cf44642931f40aac72309c41f12df19afa010ecadceb07cfff9ccc1621e99d89ab5f3b",
+      "files": {
+        "array-flatten.js": "766ca145b6d25e3d60f352a716e8fa1876bcdf362c0767c360cf24f335bc281e",
+        "package.json": "5c5e0e10cfa23f163d1fe68aa57a881d09cac39d720e1361c697b86c4d33e0f5"
+      }
+    },
+    "path-to-regexp": {
+      "version": "0.1.13",
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "files": {
+        "index.js": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7",
+        "package.json": "643e7a3db344a1513c1c7797d2aff9c50fc52cab665233e11768cfbca9f8c0f9"
+      }
+    },
+    "debug": {
+      "version": "2.6.9",
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "files": {
+        "src/node.js": "a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0",
+        "src/debug.js": "d8d1c1d6c387ab67c3f28d78fd0b20b9becd69442db9d3efe110ca464b509c8a",
+        "src/index.js": "9a34fedeb2d269c46ed94e6f13039eb0d16d866dd460ec66fa3acd78122fa9fe",
+        "package.json": "6c3d2c892db282317913ce7c340dd2edccd326bcafd18b644b8738144967d6ee"
+      }
+    },
+    "ms": {
+      "version": "2.0.0",
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "files": {
+        "index.js": "4bd92209cb9dacf3e3773e725acb7aaec43ea9e78540324e4d0f73e5ce9adef7",
+        "package.json": "30fbfaa3840b2f63978ad4bcd7ed8dc24d277b818e4755fe93eda8cb1bc8b74c"
+      }
+    }
+  },
+  "artifacts": {
+    "review.log": "1f8737939492ffa5f4f1703d05552909440591652c7fa00b71ea7d0afc65dc16",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review.sh": "115efd4d9f7ae2cf646b409b346299b5562d7414a3fea8b86dc59556d3366bd8"
+  },
+  "checks": [
+    "git diff --check clean. Compared six package archives and source hashes against lockfile and P105 inputs.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/node-http-server.spec.ts test/node-http-events.spec.ts test/node-http-request-input.spec.ts test/cli-incoming-events.spec.ts test/pico-static-server-analysis.spec.ts test/sirv-request.spec.ts \u2014 154 passed across seven suites",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck: exit 0.",
+    "The predicate admits only ASCII letter-led alphanumeric application keys outside the reserved list. Pinned Node live loopback GET test enumerates own and inherited string keys through the complete prototype chain and excludes each from the predicate. The GET attach/skip native wire bodies and model with symbolic URL establish initial absence, in checks, conditional presence, object identity through alias and nested read.",
+    "Guarded request reads of socket, headersDistinct, _custom and inherited pipe write leave their sibling completed with distinct post-branch tags. Stream on registration stays unsupported. Existing method/url/headers/_parsedUrl storage remains special.",
+    "Route.dispatch now takes actual modeled req. Projected request preserved only for the native control, compared against direct native emit. Verified run(\"req\") rewrites the entry after native calls and before the real CLI subprocess. CLI decoded graph and runFile each assert waiting, bind failure, HEAD env read then response end(items), POST end(miss), request method guards, event order and receiver identity."
+  ],
+  "limitations": [
+    "Restricted application data field names only. No general descriptors, own reflection, host API additions, stream or prototype completeness. The public-key exclusion check concerns fresh pinned server request dispatch only.",
+    "Direct Route.dispatch with parsed /items input and at most one arrival is not full Express Router loading or URL matching. Native route comparison uses manual request emit and end recording, not HEAD body reception. Live loopback comparisons are for field behavior and key inventory only.",
+    "History categories are compared as sets. No duplicate path-count claim."
+  ],
+  "issues": []
+}

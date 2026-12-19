@@ -1,8 +1,8 @@
-# Next work after P105
+# Next work after P106
 
 ## Current checkpoint
 
-An application-supplied request projection reaches Route.dispatch. Support ordinary writes to the actual incoming request next.
+Express Route.dispatch now uses the delivered request directly. Full Router import still needs stack call sites in depd.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
