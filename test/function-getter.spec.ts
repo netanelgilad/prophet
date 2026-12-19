@@ -77,3 +77,26 @@ for(const descriptor of ['{set:function(){}}','{get:function(){return f.x;}}']){
     expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
   });
 }
+
+test("legacy vm sandbox copying cannot expose an internal getter slot",()=>{
+  const [done]=evaluateCode(`
+    const vm=require("vm");
+    function f(){}
+    Object.defineProperty(f,"item",{get:function(){return 1;},enumerable:true});
+    vm.runInContext("item",vm.createContext(f));
+  `,nodeInitialExecutionContext);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+});
+
+for(const key of ["0","valueOf","toString","name","caller","prototype","length","arguments"]) {
+  test("unmodeled function accessor key "+key+" stops before invocation",()=>{
+    const [done,ctx]=evaluateCode(`
+      function f(){}
+      let reads=0;
+      Object.defineProperty(f,"${key}",{get:function(){reads++;return 1;}});
+      f["${key}"];
+    `,nodeInitialExecutionContext);
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(ctx.value.scope.reads).toMatchObject({value:0});
+  });
+}

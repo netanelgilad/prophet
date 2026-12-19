@@ -1,5 +1,5 @@
 import { readMember } from "../ASTResolvers";
-import { coerceToBoolean } from "../boolean/ESBoolean";
+import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
@@ -7,7 +7,6 @@ import { UnsupportedAnalysisError } from "../execution-context/analysis-failure"
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { functionDefinition } from "../Function/definition";
-import { ESBoolean } from "../boolean/ESBoolean";
 import { isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
@@ -87,7 +86,7 @@ export function defineProperty(args: Any[], context: TExecutionContext): BranchR
         if (!isESString(name) || typeof name.value !== "string") return unsupported("open property key");
         const callable = !!functionDefinition(target) && !(target as {nonConstructible?:boolean}).nonConstructible;
         if (callable && (isArrayIndex(name.value) ||
-            ["name","length","prototype","caller","arguments"].includes(name.value))) {
+            ["name","length","prototype","caller","arguments","valueOf","toString"].includes(name.value))) {
           return unsupported("reserved or indexed function key");
         }
         if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
