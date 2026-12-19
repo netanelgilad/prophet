@@ -219,8 +219,8 @@ for (const body of [
   'url.parse("http://example.test/path");', 'url.parse("mailto:user@example.test");',
   'url.parse("//host/path", false, true);', 'url.parse("//user@host/path");',
   'url.parse("/path?x=1", true);',
-  'url.parse("/path").format();', 'url.parse("/path").parse("/other");', 'url.parse("/path").constructor;',
-  'url.Url;', 'url.URL;', 'url.parse.name = "changed";',
+  'url.parse("/path").format();', 'url.parse("/path").parse("/other");',
+  'url.URL;', 'url.parse.name = "changed";',
   'String.prototype.charCodeAt = function() { throw "changed"; }; url.parse("/path");',
   'String.prototype.slice = function() { throw "changed"; }; url.parse(" /path");',
 ]) {
@@ -266,3 +266,118 @@ for (const body of ['url.parse({});', 'url.parse(function() {});',
     expect(() => load(body)).toThrow(/URL|[Uu]rl|Unmodeled (?:host )?property/);
   });
 }
+
+test("Url initializes twelve fresh writable null fields in order, without parsing or warning", () => {
+  const { model, context } = compare(`
+    const C = url.Url;
+    let argument = 0;
+    const first = new C(argument++), next = new C();
+    first.pathname = "/changed";
+    module.exports = C === require("url").Url && C.name === "Url" && C.length === 0 &&
+      C.prototype.constructor === C && first.constructor === C && first instanceof C &&
+      first instanceof Object && !(C.prototype instanceof C) && next !== first && argument === 1 &&
+      first.pathname === "/changed" && Object.keys(next).join(",") === "${fields.join(",")}" &&
+      ${fields.map(f => "next." + f + " === null").join(" && ")};
+  `, true);
+  expect(model.warnings.inspectPending(context)[0].warnings).toHaveLength(0);
+});
+
+test("legacy parsing keeps the intrinsic constructor, shares its prototype and recognizes inherited instances", () => {
+  compare(`
+    const C = url.Url;
+    function Derived() {}
+    Derived.prototype = C.prototype;
+    const other = new Derived(), instance = new C();
+    url.Url = null;
+    const parsed = url.parse("/path");
+    module.exports = parsed.constructor === C && parsed instanceof C &&
+      parsed.parse === instance.parse && parsed.parse.name === "parse" && parsed.parse.length === 3 &&
+      url.parse(instance,true,true) === instance && url.parse(other,true,true) === other;
+  `, true);
+});
+
+test("emitWarning can replace the live Url parser before validation, with ignored callback return", () => {
+  compare(`
+    const process = require("process");
+    const C = url.Url, existing = new C();
+    let calls = 0, receiver, args;
+    process.emitWarning = function() {
+      C.prototype.parse = function(a,b,c) {
+        calls++;
+        receiver = this;
+        args = this.href === null && a === null && b === true && c === 2;
+        this.path = "/override";
+        return {};
+      };
+    };
+    const parsed = url.parse(null,true,2);
+    module.exports = parsed === receiver && parsed instanceof C && args && parsed.path === "/override" &&
+      url.parse(existing) === existing && calls === 1;
+  `, true);
+});
+
+test("Url parser override throws and noncallable failures propagate, then restoration succeeds", () => {
+  compare(`
+    const proto = url.Url.prototype, original = proto.parse;
+    let caught = false, invalid = false;
+    proto.parse = function() { this.href = "changed"; throw this; };
+    try { url.parse("/fail"); } catch(e) { caught = e instanceof url.Url && e.href === "changed"; }
+    proto.parse = 0;
+    try { url.parse("/fail"); } catch(e) { invalid = e instanceof TypeError && e.message === "urlObject.parse is not a function"; }
+    proto.parse = original;
+    module.exports = caught && invalid && url.parse("/ok").pathname === "/ok";
+  `, true);
+});
+
+test("a conditional Url parser replacement retains both the override and original branches", () => {
+  const body = `
+    let called = false;
+    if (flag) url.Url.prototype.parse = function() { called = true; this.path = "override"; };
+    const parsed = url.parse("/original");
+    module.exports = {proof: flag ? called && parsed.path === "override" : !called && parsed.path === "/original", open: called};
+  `;
+  for (const flag of [true,false]) withModuleFixture(source("const flag = "+flag+";"+body+"module.exports=module.exports.proof;"), filename => {
+    expect(nodeModuleObservation(filename)).toEqual({ kind: "return", value: encoded(true) });
+  });
+  const { value, context } = load(body, { flag: ESBoolean() });
+  if (!isESObject(value)) throw Error("Expected proof observations");
+  expect(getProperties(value, context).proof).toMatchObject({ value: true });
+  expect(getProperties(value, context).open).toMatchObject({ type: "boolean", value: undefined });
+});
+
+test("detached Url calls reject missing receivers without emitting warnings", () => {
+  const { model, context } = compare(`
+    const C = url.Url;
+    let failures = 0;
+    try { C(); } catch (e) { if (e instanceof TypeError) failures++; }
+    try { C.call(null); } catch (e) { if (e instanceof TypeError) failures++; }
+    module.exports = failures === 2;
+  `, true);
+  expect(model.warnings.inspectPending(context)[0].warnings).toHaveLength(0);
+});
+
+for (const body of [
+  'url.Url.prototype = {};',
+  'url.Url.prototype.format = function() { return "unmodeled"; };',
+  'url.Url.call({});',
+  'new url.Url().resolve("x");',
+  'url.Url.name = "changed";'
+]) test("legacy Url retains boundary for " + body, () => {
+  expect(load(body).value).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+});
+
+test("a replaced prototype parser cannot recurse through the module parser without a bound", () => {
+  expect(load('url.Url.prototype.parse = url.parse; url.parse("/");').value)
+    .toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+});
+
+test("callback dispatch sees three arguments, ignores a fourth and shares ordinary Url state", () => {
+  compare(`
+    url.Url.prototype.parse = function() {
+      "use strict";
+      this.query = arguments.length === 3 && arguments[0] === "/x" &&
+        arguments[1] === undefined && arguments[2] === undefined;
+    };
+    module.exports = url.parse("/x").query && url.parse("/x",undefined,undefined,4).query;
+  `, true);
+});

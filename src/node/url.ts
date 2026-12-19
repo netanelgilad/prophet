@@ -1,7 +1,7 @@
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { invoke, readMember } from "../ASTResolvers";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
-import { withValue } from "../conversion/toString";
+import { isObjectValue, withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
 import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
@@ -9,10 +9,13 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { getProperties, writeProperty } from "../execution-context/Heap";
 import { isESFunction } from "../Function/Function";
-import { ESObject } from "../Object";
+import { instanceOf } from "../Function/instanceof";
+import { ESObject, isESObject, TESObject } from "../Object";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { createOpaqueHostFunction } from "./opaque";
 import { ESString, getStringPrototype } from "../string/String";
 import { resolveBoolean, strictEquality } from "../symbolic";
-import { Any, ESNull, ESNumber, TESBoolean, ThrownValue, Undefined } from "../types";
+import { Any, ESNull, ESNumber, isESNull, isUndefined, TESBoolean, ThrownValue, Undefined } from "../types";
 import { withStringArgument } from "./arguments";
 import { createWarningModel } from "./warnings";
 
@@ -79,21 +82,70 @@ function parsePath(input: string, slashesDenoteHost: boolean) {
 /** A scoped legacy URL module sharing one process warning environment. */
 export function createLegacyURLModel(warnings = createWarningModel()) {
   const state = ESObject({ warned: ESBoolean(false) });
-  const instances = new WeakSet<object>();
-  const prototype = Object.assign(ESObject(), {
-    unknownProperties: "Node Url prototype API",
+  // A fresh model owns one intrinsic constructor, even if user code later
+  // replaces the module export. Direct, stateful prototype parsing is separate
+  // from the fresh-receiver path implemented by the module-level parser.
+  const originalParse = createOpaqueHostFunction("Url.prototype.parse");
+  Object.assign(originalParse.properties, { name: ESString("parse"), length: ESNumber(3) });
+  originalParse.unmodeledPropertyWrites = ["name", "length", "call"];
+  const prototype = markUnsupportedBoundaryObject(Object.assign(ESObject({ parse: originalParse }, "unmodeled"), {
+    unknownProperties: "Node Url prototype API", modeledPrototype: true,
+    modeledInheritedProperties: ["hasOwnProperty"],
     unmodeledOwnPropertyInspection: "Node Url prototype descriptors"
-  });
-  markUnsupportedBoundaryObject(prototype);
+  }));
+  function initialize(receiver: TESObject, current: TExecutionContext) {
+    for (const name of fieldNames) current = writeProperty(receiver, name, ESNull, current);
+    return current;
+  }
+  const Url = markUnsupportedBoundaryObject(Object.assign(createHostFunction("url.Url", (call, current) => {
+    const receiver = call.receiver;
+    if (isUndefined(receiver) || isESNull(receiver)) {
+      const target = isUndefined(receiver) ? "undefined" : "null";
+      return [ThrownValue(createError("TypeError", ESString("Cannot set properties of " + target + " (setting 'protocol')"))), current];
+    }
+    // Ordinary construction provides a fresh receiver. Do not initialize
+    // arbitrary caller-supplied objects without modeling their setters.
+    if (!isESObject(receiver) || receiver.prototype !== prototype || receiver.ownPropertyModel !== "enumerable-data" ||
+        receiver.propertyAccess || receiver.unknownProperties || Object.keys(getProperties(receiver, current)).length) {
+      return unsupported("Url initialization on a non-fresh receiver");
+    }
+    return [Undefined, initialize(receiver, current)];
+  }), {
+    nonConstructible: false, modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
+    unknownProperties: "Node Url constructor API", modeledInheritedProperties: ["call"],
+    unmodeledOwnPropertyInspection: "Node Url constructor descriptors",
+    unmodeledPropertyWrites: ["name", "length", "prototype", "call"]
+  }));
+  Object.assign(Url.properties, { name: ESString("Url"), length: ESNumber(0), prototype });
+  Object.assign(prototype.properties, { constructor: Url });
+
+  const parseFresh = (value: Any, args: ReadonlyArray<Any>, branch: TExecutionContext): BranchResult =>
+    bindNormal(readMember(prototype, "parse", branch), (method, after) =>
+      withValue(method, after, (selected, ready) => {
+        if (selected !== originalParse) {
+          if (!isESFunction(selected)) {
+            return [ThrownValue(createError("TypeError", ESString("urlObject.parse is not a function"))), ready];
+          }
+          // A direct cycle contains no guest statements to charge against
+          // the VM step budget. Never recurse on the interpreter's own stack.
+          if (selected === parse) return unsupported("recursive Url.prototype.parse alias");
+          const receiver = Object.assign(ESObject(), { prototype });
+          const initialized = initialize(receiver, ready);
+          return bindNormal(invoke(selected, [value, args[1] || Undefined, args[2] || Undefined], initialized, receiver),
+            (_ignored, done) => [receiver, done]);
+        }
+        return withStringArgument("url", value, ready, (input, afterString) =>
+          evaluateBranches(coerceToBoolean(args[1] || Undefined, afterString.value.knowledge), afterString,
+            () => unsupported("query-string object parsing"), afterQuery =>
+              evaluateBranches(coerceToBoolean(args[2] || Undefined, afterQuery.value.knowledge), afterQuery,
+                after => parseString(input.value, true, after), after => parseString(input.value, false, after))));
+      }));
   const parseInput = (args: ReadonlyArray<Any>, context: TExecutionContext): BranchResult =>
     withValue(args[0] || Undefined, context, (value, branch) => {
-      // Pinned url.parse returns an existing Url before consulting either flag.
-      if (instances.has(value)) return [value, branch];
-      return withStringArgument("url", value, branch, (input, afterString) =>
-        evaluateBranches(coerceToBoolean(args[1] || Undefined, afterString.value.knowledge), afterString,
-          () => unsupported("query-string object parsing"), afterQuery =>
-            evaluateBranches(coerceToBoolean(args[2] || Undefined, afterQuery.value.knowledge), afterQuery,
-              after => parseString(input.value, true, after), after => parseString(input.value, false, after))));
+      if (!isObjectValue(value)) return parseFresh(value, args, branch);
+      // Node accepts derived instances too, before reading the parser or flags.
+      return bindNormal(instanceOf(value, Url, branch), (match, after) =>
+        evaluateBranches(match as TESBoolean, after, yes => [value, yes], no => parseFresh(value, args, no)));
     });
   const parseString = (input: unknown, host: boolean, context: TExecutionContext): BranchResult => {
     if (typeof input !== "string") return unsupported("open symbolic URL string");
@@ -108,12 +160,10 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
         if (resolveBoolean(strictEquality(slice, getStringPrototype().properties.slice), afterRead.value.knowledge) !== true) {
           return unsupported("modified String.prototype.slice");
         }
-      const fields = parsePath(input, host);
-      const properties: { [name: string]: Any } = {};
-      fieldNames.forEach(name => { properties[name] = fields[name] === null ? ESNull : ESString(fields[name]!); });
-      const result = Object.assign(ESObject(properties), { prototype });
-      instances.add(result);
-      return [result, afterRead];
+        const fields = parsePath(input, host);
+        const properties: { [name: string]: Any } = {};
+        fieldNames.forEach(name => { properties[name] = fields[name] === null ? ESNull : ESString(fields[name]!); });
+        return [Object.assign(ESObject(properties), { prototype }), afterRead];
       });
     });
   };
@@ -141,7 +191,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
   });
   markUnsupportedBoundaryObject(parse);
   Object.assign(parse.properties, { name: ESString("urlParse"), length: ESNumber(3) });
-  const module = Object.assign(ESObject({ parse }), {
+  const module = Object.assign(ESObject({ parse, Url }), {
     unknownProperties: "Node URL module API", unmodeledOwnPropertyInspection: "Node URL module descriptors",
     hostSlots: Object.freeze({ "node.url.deprecation": state })
   });
