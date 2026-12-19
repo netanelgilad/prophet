@@ -438,3 +438,7 @@ WeakMap, WeakSet and WeakRef expose callable and prototype identities for has or
 ## Stream and compression imports
 
 The CLI shares stream with node:stream and preserves its Stream self-reference. The zlib module is a known noncallable object. Unchanged destroy can import both. This models neither the use of compressed data nor a stream lifecycle.
+
+## Boolean prototype value extraction
+
+Boolean.prototype.valueOf preserves the underlying primitive, including unresolved decisions on supported sloppy wrappers. The intrinsic prototype has value false. Invalid modeled receivers throw TypeError. Unknown host brands stop their own branch.

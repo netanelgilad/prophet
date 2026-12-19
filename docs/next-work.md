@@ -1,8 +1,8 @@
-# Next work after P141
+# Next work after P142
 
 ## Current checkpoint
 
-Unbox Boolean receivers during intrinsic inspection.
+Evaluate the match operation borrowed from the String prototype.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P142 Boolean prototype value extraction
+
+[Task](P142-boolean-value/task.md), [review](P142-boolean-value/review.md)
+and [validation](P142-boolean-value/evidence.json). Codex root modeled Boolean.prototype.valueOf and the primitive prototype link.
+Codex exec_review independently reviewed the change.
+
 ## P141 Stream and compression imports
 
 [Task](P141-stream-import/task.md), [review](P141-stream-import/review.md)

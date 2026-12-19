@@ -3245,3 +3245,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain stream implementation, compression, construction and unknown metadata. Opaque references cannot establish inherited write permissions.
 TEST-001 retains [46 historical skips](agent-tasks/P141-stream-import/test262-inventory.json).
 No stable gap closes.
+
+## P142 reconciliation — Boolean prototype value extraction
+
+LIB-001 and OBJ-001 retain new Boolean construction, arbitrary unclassified objects, custom computed key conversion and two files requiring propertyHelper. See the [survey](agent-tasks/P142-boolean-value/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P142-boolean-value/test262-inventory.json).
+No stable gap closes.

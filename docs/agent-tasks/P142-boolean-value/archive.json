@@ -1,0 +1,20 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A1_T1.js": "96678df0a1b585ed97bffbf419102d61b5892a3ccacc5dccea9bccdc22ff3148",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A1_T2.js": "f841b7603f319f7f2d3f6771371e3ab39615e5cf9454c9a27b28d8daeda741a2",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T1.js": "6d2f8a29b3b6619b0f9ef8de6a329d3f70258c23bcc47ee903b794c06a13cf28",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T2.js": "adb79394598a09cff9e67ce0008c8d280749290914470f999d3f5eed3343585c",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T3.js": "34940fc95fb166b0ecef0bd47ceb13d14fcb6273c31b5470df6330448d291a84",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T4.js": "895f7b3e020490bbbbdbcd10c64338c86e1ece96ff129f167f192a1335c1a9f4",
+    "built-ins/Boolean/prototype/valueOf/S15.6.4.3_A2_T5.js": "4f9e11ccc843a84845d66c9051972a32dae72e3882dc4d5451c207b26ee9ca28",
+    "built-ins/Boolean/prototype/valueOf/length.js": "f4586fe370cbe0eb388f03ae10f85fbcfc2f2b6cb37a2f8ec2a31a6d1ee53281",
+    "built-ins/Boolean/prototype/valueOf/name.js": "cf2632162b5c5a9f8ab9730acc53d630c53726652f55b728a03a715550479a13"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5"
+  }
+}

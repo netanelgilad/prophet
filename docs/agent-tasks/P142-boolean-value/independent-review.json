@@ -1,0 +1,50 @@
+{
+  "task": "P142",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "49c5da079d5a5a0aab4ff5fcfc6afda550a76b2e",
+  "base": "65cae07fb476d03c56bdd8f270de8bb7a813bb6f",
+  "before": {
+    "src/Object/prototype.ts": "0ea9ac1fe63cd86382ac03f8ebc6e20ff72f501c6dc41d209b81fe3f2a4efcd0",
+    "src/boolean/ESBoolean.ts": "b5982f8152470e48e55765141c9fc9f2f3dbdd8def5c980066fa8eed09b9f0fa",
+    "src/boolean/valueOf.ts": "c3efbedf225a526e0b4ef47f3d5cc870626b5272e7cc3338e9ef430c446335d9",
+    "src/execution-context/ESInitialGlobal.ts": "3ef8a257f3d8541cf6068c8b541f1ef51f4b94b42a922d5826112ba591b1c73a",
+    "test/boolean-valueof.spec.ts": "b1efc2800e201acdff627a508e48998b92ad400f76786748af0f7cbf009a3c75",
+    "test/sloppy-receiver-boxing.spec.ts": "dc54556cd804305da71ab8e0fc3d96d5660366942b744c664b09afe5686b6612",
+    "test/test262.spec.ts": "0279a236ce906634e125e37763103af8e0e223028fc99b5173a3b6b2f66957dd"
+  },
+  "after": {
+    "src/Object/prototype.ts": "0ea9ac1fe63cd86382ac03f8ebc6e20ff72f501c6dc41d209b81fe3f2a4efcd0",
+    "src/boolean/ESBoolean.ts": "b5982f8152470e48e55765141c9fc9f2f3dbdd8def5c980066fa8eed09b9f0fa",
+    "src/boolean/valueOf.ts": "c3efbedf225a526e0b4ef47f3d5cc870626b5272e7cc3338e9ef430c446335d9",
+    "src/execution-context/ESInitialGlobal.ts": "3ef8a257f3d8541cf6068c8b541f1ef51f4b94b42a922d5826112ba591b1c73a",
+    "test/boolean-valueof.spec.ts": "b1efc2800e201acdff627a508e48998b92ad400f76786748af0f7cbf009a3c75",
+    "test/sloppy-receiver-boxing.spec.ts": "dc54556cd804305da71ab8e0fc3d96d5660366942b744c664b09afe5686b6612",
+    "test/test262.spec.ts": "0279a236ce906634e125e37763103af8e0e223028fc99b5173a3b6b2f66957dd"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-before.txt": "6d22a0b6b9e14064682a5d5568b0f6a0f7413c6459d2b413a64eeabaf8eee7c0",
+    "review-after.txt": "6d22a0b6b9e14064682a5d5568b0f6a0f7413c6459d2b413a64eeabaf8eee7c0",
+    "review-controls.ts": "df51fed7aad9c1a74e3d9f4fb59d38bb6fdd09e71c1286cb2b1265a84fa4e8ee",
+    "review-exploratory.log": "c7aefb44e2e2e6a2877bb956c1bc658b1ce974cae5d68bd5fd3572b8b5505c78",
+    "review-exploratory.ts": "d618709ed840357415cab4f9f5bff54dfe1bba4a7ab31ce8c2024de1dd00eea3",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "b7ea7087059cc2462532e9a7c7d2c3934ab75e8ee440bbe975491a4de04a1b68",
+    "review-extra.log": "427e0918ca28d9c89cdb2e2a93d9d841ad5310142dc0f03c8f9c69b83c66e9e8",
+    "review-active.log": "3ab36a82b965755b42c0cedb942632480dd55833e58a228395d7e3f2820ee6c5",
+    "review-frozen-candidates.json": "557c9d737bf4bca04bdd1626b3f54a1028c5330b5e4334071f643e6a6d06205e",
+    "review-native.cjs": "73c76807c08efd4c509368a98a352c09e2b959c670abb95d5ad3e8b32037c42d",
+    "review-native.json": "e349c2b41eb3c278f85ccb23de26a252c918f86bde0674b39575de2aa05f0f6d"
+  },
+  "checks": [
+    "Frozen diff and seven hashes verified. Typecheck clean. 190 focused tests in 12 suites passed after freeing transient archive space.",
+    "21 extra controls passed. Checked primitive intrinsic lookup, symbolic identity, computed finite key alternatives and ordered key/argument evaluation, outer Number conversion, unclassified and partial slots with retained normal siblings, boxed string and number TypeError, Boolean global replacement and methods.",
+    "Reproduced pinned 9-file survey, 2 whole green, both active. 4 active modes and all 18 native variants passed."
+  ],
+  "limitations": [
+    "Exploratory direct object computed key true[k] with custom toString hits inherited concrete key assertion in ASTResolvers.propertyName, unchanged from base. Concrete and finite computed keys passed. new Boolean construction still unsupported. Seven inactive files.",
+    "No Express marker changes, full suite or push."
+  ]
+}

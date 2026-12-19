@@ -1166,3 +1166,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P140](agent-tasks/P140-conditional-imports/task.md) Load stream and zlib by identity, then expose Boolean.prototype.valueOf and continue testing unmodified imports.
 
 [P141](agent-tasks/P141-stream-import/task.md) Unbox Boolean receivers during intrinsic inspection.
+
+[P142](agent-tasks/P142-boolean-value/task.md) Evaluate the match operation borrowed from the String prototype.

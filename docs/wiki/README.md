@@ -218,3 +218,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P140 Conditional Express and stream imports](../agent-tasks/P140-conditional-imports/task.md) — A diagnostic alone cannot show that a skipped dependency still completed. Check the conditional graph as well.
 
 - [P141 Stream and compression imports](../agent-tasks/P141-stream-import/task.md) — Identity can be cyclic even when a call remains unresolved.
+
+- [P142 Boolean prototype value extraction](../agent-tasks/P142-boolean-value/task.md) — A boxed Boolean owns a private primitive value. Its truthiness alone cannot identify that value.
