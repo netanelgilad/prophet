@@ -1,0 +1,39 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "87d599e7c165cc9068d4addad8922ae15e11715d",
+  "base": "6b5418eca18a145e5fa3b581d4d2c82c0638f590",
+  "before": {
+    "src/math/Math.ts": "816883dc29662604e69c265f6208a56a34fccd113f9bcc0f2846b7ab4a1c0b39",
+    "src/math/pow.ts": "7bcb1ceb48e5a8ecc80979322fa7c989d2d0f3748301ae048b49fb79b07428bf",
+    "test/math-pow.spec.ts": "42c95ae1fc210144f2cd83720fbec1b9e22183f568eb0ac9d1bfa9676a0602f0",
+    "test/test262.spec.ts": "623eda1a0f538445998d8afc403d5c4c2b510bba32d69399831c20b21ee0c047"
+  },
+  "after": {
+    "src/math/Math.ts": "816883dc29662604e69c265f6208a56a34fccd113f9bcc0f2846b7ab4a1c0b39",
+    "src/math/pow.ts": "7bcb1ceb48e5a8ecc80979322fa7c989d2d0f3748301ae048b49fb79b07428bf",
+    "test/math-pow.spec.ts": "42c95ae1fc210144f2cd83720fbec1b9e22183f568eb0ac9d1bfa9676a0602f0",
+    "test/test262.spec.ts": "623eda1a0f538445998d8afc403d5c4c2b510bba32d69399831c20b21ee0c047"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "5cfd170bd5442b56e86eaaae1e11dbfda243be38995cab6f181846ea998a3cc4",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "cc42b5c48607968be11c0e7f83caf7276efc5fc18feea00f6bbab3f79bd05257",
+    "review-extra.log": "a20d5c7176c2ed69fa7fb481e9657e38024a975e1ea27ebce4223dddb1c23b69",
+    "review-active.log": "eb3a486efd12c50869ddad931150e61639be533340d821d7afbcad96f33850b1",
+    "review-candidates.json": "140f2295882a997c3ea02371e4474ce30d986cb4f68ad4c7d9b1dd1f42a28001",
+    "review-survey.log": "ad3afc5ff8f59dc56436eff81e431aa7b9f9b55bf318153511dec952d9796655",
+    "review-native.cjs": "c42bc6a28b03ba897aad998fdead5ae514a55ca6c88de5755fbbdda93ac624fa",
+    "review-native.json": "6a0fe1ed81bdad201c1371d35bd7484fb05da48447cf6594f52551458cb904c4",
+    "review-provenance.log": "038131416e8fb399f9a31dbbaabfcf4a48a5a2151a3fadbc48d8cdf3d51f8793"
+  },
+  "checks": [
+    "git diff --check, frozen hashes, tsc --noEmit clean. 165 math tests green including 424 native differential calls, conversion order, guarded failures, pair and recursion budgets, unchanged bytes import.",
+    "10 extra checks including exponent negative zero, negative Infinity, signed zero from bound calls, open exponent uncertainty and open-base equality, ordered conversions, overrides, protected writes and deletion.",
+    "31 files with harness matched Test262 archive and both bytes files matched 3.1.2 archive, both SHA512 verified against lock. 62 pinned native modes passed. Prophet survey identical with 52 activated modes green."
+  ],
+  "limitations": [
+    "Five propertyHelper.js descriptor files unsupported. Open powers preserve symbolic provenance with no general sign, range or finiteness guarantee. Conversion costs can precede the 16 numeric pair and synchronous recursion limits. No Express marker migration or full suite in scope."
+  ]
+}

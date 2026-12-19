@@ -1,8 +1,8 @@
-# Next work after P126
+# Next work after P127
 
 ## Current checkpoint
 
-Model numeric initialization in bytes.
+Preserve the identity of async_hooks on load.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

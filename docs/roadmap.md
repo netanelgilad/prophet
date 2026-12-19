@@ -1132,3 +1132,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P125](agent-tasks/P125-body-parser/task.md) Keep conditional dependency paths when an unmodeled builtin is encountered, then model the numeric operation reached by bytes.
 
 [P126](agent-tasks/P126-builtin-boundary/task.md) Model numeric initialization in bytes.
+
+[P127](agent-tasks/P127-pow/task.md) Preserve the identity of async_hooks on load.

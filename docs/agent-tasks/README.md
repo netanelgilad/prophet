@@ -9,6 +9,12 @@ Published [P092 through P106input](P106input-native/publication.json) together o
 
 Published [P107 through P113](P113-router-import/publication.json) together on master at `1e7e1d3` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50542984192).
 
+## P127 Exponentiation in bytes
+
+[Task](P127-pow/task.md), [review](P127-pow/review.md)
+and [validation](P127-pow/evidence.json). Codex lookahead_review implemented Math.pow and the required constants.
+Codex exec_review independently reviewed the change.
+
 ## P126 Unsupported CommonJS builtins
 
 [Task](P126-builtin-boundary/task.md), [review](P126-builtin-boundary/review.md)

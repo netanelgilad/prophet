@@ -3155,3 +3155,9 @@ No stable gap closes.
 REPORT-001 and LIB-001 retain unknown module behavior.
 TEST-001 retains [46 historical skips](agent-tasks/P126-builtin-boundary/test262-inventory.json).
 No stable gap closes.
+
+## P127 reconciliation — Exponentiation in bytes
+
+LIB-001 and SYM-004 retain unclassified objects, depth and pair limits of 16 and five metadata failures in the survey. See the [survey](agent-tasks/P127-pow/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P127-pow/test262-inventory.json).
+No stable gap closes.

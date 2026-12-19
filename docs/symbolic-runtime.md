@@ -390,3 +390,7 @@ Getter-only named properties on ordinary interpreted constructor functions retai
 ## Unsupported CommonJS builtins
 
 A recognized builtin without a registered model stops its path as unsupported. Independent branches remain available for inspection.
+
+## Exponentiation in bytes
+
+Math.pow supports classified operands with ordered coercion and bounded branching. Math.E and Math.PI reads support numeric initialization. This advances bytes without replacing its code.

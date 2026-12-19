@@ -1,0 +1,172 @@
+{
+  "task": "P127 Math.pow and required Math.PI/E reads",
+  "worker": "Codex lookahead_review",
+  "base": "6b5418eca18a145e5fa3b581d4d2c82c0638f590",
+  "head": "87d599e7c165cc9068d4addad8922ae15e11715d",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p127-pow/prophet",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "src/math/Math.ts": "816883dc29662604e69c265f6208a56a34fccd113f9bcc0f2846b7ab4a1c0b39",
+    "src/math/pow.ts": "7bcb1ceb48e5a8ecc80979322fa7c989d2d0f3748301ae048b49fb79b07428bf",
+    "test/math-pow.spec.ts": "42c95ae1fc210144f2cd83720fbec1b9e22183f568eb0ac9d1bfa9676a0602f0",
+    "test/test262.spec.ts": "623eda1a0f538445998d8afc403d5c4c2b510bba32d69399831c20b21ee0c047"
+  },
+  "before": {
+    "src/math/Math.ts": "46e185248be4c0e64ec6d0756c043ba6e215f998b468754c095478742c0499e9",
+    "src/math/pow.ts": null,
+    "test/math-pow.spec.ts": null,
+    "test/test262.spec.ts": "9eec9a48b356be83e25ea8ad9f75ed28a397f0a2664510f15709ce6504b48162"
+  },
+  "after": {
+    "src/math/Math.ts": "816883dc29662604e69c265f6208a56a34fccd113f9bcc0f2846b7ab4a1c0b39",
+    "src/math/pow.ts": "7bcb1ceb48e5a8ecc80979322fa7c989d2d0f3748301ae048b49fb79b07428bf",
+    "test/math-pow.spec.ts": "42c95ae1fc210144f2cd83720fbec1b9e22183f568eb0ac9d1bfa9676a0602f0",
+    "test/test262.spec.ts": "623eda1a0f538445998d8afc403d5c4c2b510bba32d69399831c20b21ee0c047"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-pow.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/red.log",
+      "sha256": "c42555080b3afae3f42fb89004f31a90b5a82dc54463723feffa9ca28902fd64",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       10 failed, 10 total",
+        "Time:        0.689s"
+      ]
+    },
+    "redSurvey": {
+      "command": "SURVEY=red- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p127-survey.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/red-survey.log",
+      "sha256": "8a4cbd4fcb5459643bc1f65fb60ef6e3b5ef2b06a7602baca90b83df693cf47d",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total",
+        "Time:        0.39s, estimated 1s"
+      ]
+    },
+    "redConstants": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-pow.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/red-constants.log",
+      "sha256": "267d32033b197868f6b6b09c2d8ff41d92a17e2bb75cc68bc756d04c1c6bb8c1",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 10 passed, 11 total",
+        "Time:        0.67s, estimated 1s"
+      ]
+    },
+    "greenSurvey": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-pow.spec.ts test/p127-survey.spec.ts test/bitwise-not.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/green-final.log",
+      "sha256": "cec71c54a1a3dfa65596d4e7b54059a8d89f6700d7ac86c17700de73a58a3d1e",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       199 passed, 199 total",
+        "Time:        4.049s"
+      ]
+    },
+    "focused": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/math-*.spec.ts test/cli-math.spec.ts test/intrinsic-construction.spec.ts test/intrinsic-construction-review.spec.ts test/function-apply.spec.ts test/bitwise-not.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/target.log",
+      "sha256": "9923023285daaa5c6e2d7ba96efb184619dbe13fb8a8180c017e6720f974069c",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       451 passed, 451 total",
+        "Time:        10.981s"
+      ]
+    },
+    "active": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/test262.spec.ts -t 'built-ins/Math/(pow|PI|E)/'",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/active.log",
+      "sha256": "3ef11d586519e017f6da7a674ca534fa1716832084fc12f003cf97821e18984e",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       4522 skipped, 52 passed, 4574 total",
+        "Time:        1.442s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p127/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "test262": {
+    "source": "built-ins/Math/{pow,PI,E} entire directories",
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "before": {
+      "files": 31,
+      "records": 57,
+      "metadata": 5,
+      "whole": 0,
+      "passing": [],
+      "variants": 0
+    },
+    "after": {
+      "files": 31,
+      "records": 57,
+      "metadata": 5,
+      "whole": 26,
+      "passing": [
+        "built-ins/Math/E/value.js",
+        "built-ins/Math/PI/value.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A1.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A10.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A11.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A12.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A13.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A14.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A15.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A16.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A17.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A18.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A19.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A2.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A20.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A21.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A22.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A23.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A3.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A4.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A5.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A6.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A7.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A8.js",
+        "built-ins/Math/pow/applying-the-exp-operator_A9.js",
+        "built-ins/Math/pow/int32_min-exponent.js"
+      ],
+      "variants": 52
+    },
+    "nativePassed": 62
+  },
+  "checks": [
+    "Initial 10 red Math.pow cases including bytes, followed by a red constant control when five pow cases exposed missing PI and E. All 13 local tests passed, including pinned Node matrix of 424 concrete inputs, expression metadata and overrides, signed zeros, fractional and infinite powers, conversion effects and throws, symbolic operand identity, unknown inequalities, unsupported siblings, guard limits and recovery.",
+    "Native and interpreted unchanged bytes 3.1.2 import through complete index.js and package.json. Locked archive SHA512 and file SHA256 verification. No middleware invocation or Express checkpoint edits.",
+    "All 24 non-descriptor Math.pow and 2 non-descriptor Math.E / Math.PI files activated whole, 52 passing variants. Temporary survey test removed before commit. 451 focused tests over 11 suites and typecheck green."
+  ],
+  "limitations": [
+    "Symbolic powers preserve binary Math.pow provenance without general sign, finiteness or range proofs. Exact folds only for known exponent 0, 1 or NaN. Exotic numeric conversions, custom primitive hook use, immutable constant writes and unsupported metadata remain explicit boundaries.",
+    "16 synchronous nested calls and 16 expanded numeric operand pairs before a typed budget stop. Larger symbolic cross-product experiment at initial limit 128 stopped manually after excessive runtime. High branch costs remain possible in general conversion logic.",
+    "Five blocked propertyHelper descriptor cases (three pow, E and PI). All 62 variants pass on pinned Node. No full suite or push."
+  ],
+  "artifacts": {
+    "archive.json": "ed540d5e29d3070f69b17fcf034374a2d777af01698ff2a40b2155c67d4b84f6",
+    "verify.py": "de7f00d3166124459452db2be268418c858e8a0a1b0f6238e50afeea7c439f83",
+    "bytes.json": "8b879f8074bdd7f9f06e16beebe25c4348d301f299176505eb945e2df05d45e6",
+    "survey.txt": "7affcbe5946d6c79c51773ad5fd94506a34095cc7367961a41ecfdb51b061bd2",
+    "red-candidates.json": "a80f5a1a1536c68ad1fc091f18d1c9d741f13b0c2b5bba52ddb3e811f85aa3f4",
+    "before-constants.json": "18c43f90a24ae05cd721d9dac2765a36716e4e581e2b3654a3ba27e1411e0ef2",
+    "candidates.json": "140f2295882a997c3ea02371e4474ce30d986cb4f68ad4c7d9b1dd1f42a28001",
+    "native.cjs": "cc50690bd55282dbc7da760df124559ea64813dac52874ad6e482f97156065ba",
+    "native.json": "a2e38fc35decff2ab48b3457bf2a4099fe874417fcf7c278c188c03c8f53b8e7"
+  }
+}
