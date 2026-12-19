@@ -1,3 +1,4 @@
+import { booleanIdentity } from "./boolean-identity";
 import {
   Any, ESNumber, TESNumber, TESBoolean, ValueIdentifier, WithValue,
   isESNumber, isESBoolean, isESString
@@ -1197,6 +1198,10 @@ export function strictEquality(left: Any, right: Any, knowledge: Knowledge = [])
       if (typeof left.value === "boolean") return left.value ? right : negate(right, knowledge);
     }
     result.expression = { kind: "strict-equal", left, right };
+    if (isESBoolean(left) && isESBoolean(right)) {
+      const identity = booleanIdentity(result);
+      if (identity !== undefined) return ESBoolean(identity);
+    }
   }
   return result;
 }
@@ -1246,7 +1251,8 @@ export function selectValue(condition: TESBoolean, consequent: Any, alternate: A
   }
   if (isESBoolean(consequent) && isESBoolean(alternate)) {
     const result = { ...ESBoolean(), expression };
-    const value = resolveBoolean(result, knowledge);
+    const direct = resolveBoolean(result, knowledge);
+    const value = direct === undefined ? booleanIdentity(result) : direct;
     return value === undefined ? result : ESBoolean(value);
   }
   if (isESString(consequent) && isESString(alternate)) return { ...ESString(), expression };
