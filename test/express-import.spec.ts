@@ -59,6 +59,10 @@ function native(env:Record<string,string>={}) {
       const cached=require.cache[require.resolve("body-parser")];
       if(!cached)process.stdout.write(JSON.stringify({value,cached:false}));
       else {
+        const errors=require.cache[require.resolve("http-errors")];
+        const classes=errors && Object.keys(errors.exports).filter(k=>/^[45][0-9][0-9]$/.test(k));
+        const hierarchy=errors && Object.getPrototypeOf(errors.exports.HttpError.prototype)===Error.prototype &&
+          classes.every(k=>Object.getPrototypeOf(errors.exports[k].prototype)===errors.exports.HttpError.prototype);
         const body=cached.exports;
         const names=Object.keys(body);
         const descriptors=names.every(name=>{
@@ -69,7 +73,7 @@ function native(env:Record<string,string>={}) {
         const same=value===body ? "body" : loaded.length===1 ? value===body[loaded[0]]
           : loaded.length===names.length && names.every(name=>value[name]===body[name]);
         process.stdout.write(JSON.stringify({type:typeof value,arity:value.length,
-          bodyType:typeof body,names,descriptors,loaded,same}));
+          bodyType:typeof body,names,descriptors,loaded,same,hierarchy,classes:classes && classes.length}));
       }
     `],{env,cwd:directory,encoding:"utf8",timeout:10000}));
 }
@@ -86,7 +90,9 @@ const bodySources=["node_modules/body-parser/package.json","node_modules/body-pa
 const startup=["process.cwd","Error.captureStackTrace","process.env.get","process.env.get","Error.captureStackTrace"];
 const deprecationChecks=["Error.captureStackTrace","process.env.get","process.env.get"];
 const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
-const inheritsBoundary="Unmodeled host property 'inherits': Unimplemented Node util API";
+// One abstract base class and the 41 concrete status constructors.
+const errorStartup=[...deprecationChecks,...Array(42).fill("util.inherits")];
+const streamBoundary="Unmodeled host property 'ReadStream': Node filesystem API";
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -116,11 +122,11 @@ function checkBody(value:Any|undefined,ctx:TExecutionContext) {
 function checkLazyStop(value:Any|undefined,parser:string) {
   if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
   expect(value.kind).toBe("unsupported");
-  expect(value.message).toBe(inheritsBoundary);
-  // The CommonJS wrapper shifts the typeof util.inherits check one line.
+  expect(value.message).toBe(streamBoundary);
+  // The CommonJS wrapper shifts the ReadStream lookup one line.
   expect(value.frames[0]).toMatchObject({
-    sourceFile:join(directory,"node_modules/http-errors/node_modules/inherits/inherits.js"),
-    node:{type:"MemberExpression",loc:{start:{line:5}},property:{name:"inherits"}}});
+    sourceFile:join(directory,"node_modules/destroy/index.js"),
+    node:{type:"MemberExpression",loc:{start:{line:17}},property:{name:"ReadStream"}}});
   const frames=value.frames.map(f=>f.sourceFile);
   for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
     expect(frames).toContain(join(directory,path));
@@ -159,23 +165,25 @@ test("body-parser exports four lazy getters without loading a parser",()=>{
   checkSources(cli.program.sources,bodySources);
 },30000);
 
-for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches inherits",()=>{
+for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches destroy",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
-  expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true});
+  expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
   checkLazyStop(result.completion,parser);
-  const reads=parser==="raw"||parser==="text";
+  const readsFirst=parser==="raw"||parser==="text";
+  const read=["debug/package.json","debug/src/index.js","debug/src/node.js","debug/src/debug.js",
+    "debug/node_modules/ms/package.json","debug/node_modules/ms/index.js","body-parser/lib/read.js"];
+  const errors=["http-errors/package.json","http-errors/index.js","setprototypeof/package.json","setprototypeof/index.js",
+    "statuses/package.json","statuses/index.js","statuses/codes.json","http-errors/node_modules/inherits/package.json",
+    "http-errors/node_modules/inherits/inherits.js","toidentifier/package.json","toidentifier/index.js"];
   const sources=["body-parser/lib/types/"+parser+".js","bytes/package.json","bytes/index.js",
     ...(parser==="raw"?[]:["content-type/package.json","content-type/index.js"]),
-    ...(reads?["debug/package.json","debug/src/index.js","debug/src/node.js","debug/src/debug.js",
-      "debug/node_modules/ms/package.json","debug/node_modules/ms/index.js","body-parser/lib/read.js"]:[]),
-    "http-errors/package.json","http-errors/index.js","setprototypeof/package.json","setprototypeof/index.js",
-    "statuses/package.json","statuses/index.js","statuses/codes.json",
-    "http-errors/node_modules/inherits/package.json","http-errors/node_modules/inherits/inherits.js"];
+    ...(readsFirst?read.concat(errors):errors.concat(read)), "destroy/package.json","destroy/index.js"];
   checkSources(result.input.sources,[...bodySources,...sources.map(file=>"node_modules/"+file)]);
   expect(callsIn(result.current).map(c=>c.operation)).toEqual([...startup,
-    ...(reads?debugStartup:[]),...deprecationChecks]);
+    ...(readsFirst?debugStartup.concat(errorStartup):errorStartup.concat(debugStartup)),
+    ...(parser==="urlencoded"?deprecationChecks:[])]);
 });
 
 test("conditional lazy access preserves the callable sibling in the CLI graph",()=>{
@@ -187,7 +195,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  for(const {completion} of [result,transport(inheritsBoundary)]) {
+  for(const {completion} of [result,transport(streamBoundary)]) {
     if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
     expect(completion.state).toBe("partial");
     expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
@@ -196,7 +204,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
       const active=resolveBoolean(completion.condition,ctx.value.knowledge);
       expect(active).toBe(branch===completion.consequent);
       const calls=callsIn(ctx);
-      expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get",...(active?deprecationChecks:[])]);
+      expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get",...(active?errorStartup.concat(debugStartup):[])]);
       expect(calls[startup.length].args[0]).toMatchObject({value:"LOAD"});
       if(active)checkLazyStop(done,"json");
       else checkBody(done,ctx);
@@ -207,7 +215,7 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
 test("Express loads the Router before the query parser checks Map",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
-    descriptors:true,loaded:parsers,same:true});
+    descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
   expect(result.diagnostic).toBe("Unmodeled host property presence 'Map'");
