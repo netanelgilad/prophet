@@ -3209,3 +3209,9 @@ No stable gap closes.
 OBJ-001 and SYM-004 retain changed flags, non-string names, general function descriptors and unresolved metadata. Reentrant defineProperty calls stop at depth 16. 372 files need further harness support. See the [survey](agent-tasks/P135-function-metadata/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P135-function-metadata/test262-inventory.json).
 No stable gap closes.
+
+## P136 reconciliation — Map and Set prototype inspection
+
+LIB-001 and OBJ-001 retain collection storage, construction, iteration, mutation, unknown receiver brands and other members. See the [survey](agent-tasks/P136-collection-probes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P136-collection-probes/test262-inventory.json).
+No stable gap closes.

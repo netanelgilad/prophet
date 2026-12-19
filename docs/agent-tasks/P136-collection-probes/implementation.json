@@ -1,0 +1,80 @@
+{
+  "task": "P136 Map and Set feature probes and size descriptors",
+  "worker": "/root/uppercase_review",
+  "head": "a370d74979d2d43c78eb085d48b3b929435bd800",
+  "implementation": "1cdeb0df7852a7b45033120cb02cce76e8ad43a8",
+  "base": "fb18dbd15244be40be0357e2723463d2ba76f7e7",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/Function/construct.ts": "9b8a85e46eca8d3891e6a859b7852cc94d042ca00aae84202ae1ceced9469ed2",
+    "src/Object/getOwnPropertyDescriptor.ts": "96e74d1bc1badd6999d043d66aa3ebcc61ba6303cb666778dd1d32c2fd6f585d",
+    "src/collection/intrinsics.ts": null,
+    "src/execution-context/ESInitialGlobal.ts": "ffde5cb0271435b0c0eb74c7d526b8b08d5530daa9bf2adb12edcb8fe121842b",
+    "test/collection-probes.spec.ts": null,
+    "test/test262.spec.ts": "f78899a779981f0ca6bae3ba60817e0757d63bb6dc1a3416274ae7f7f1c1d41c"
+  },
+  "after": {
+    "src/Function/construct.ts": "5acfcc77186abddabd5ea3c80cbf2057cc34968b3b9e167d7b9e088f2b78a273",
+    "src/Object/getOwnPropertyDescriptor.ts": "b352b9af100f67a6834d0e0f56117b4185025e03ef74d946c81b39bce226ebc9",
+    "src/collection/intrinsics.ts": "33644ee53c7663556e811463dd2f8c748d0517127e203f906d182672e66102a2",
+    "src/execution-context/ESInitialGlobal.ts": "eb53b282df0ceb393c65d74c5b2e9b36bf3a28416816cfb91ae05c27638be86f",
+    "test/collection-probes.spec.ts": "61031d88152542e80b5ff8be531b4c783750af550e2f786264cfc379886d66e4",
+    "test/test262.spec.ts": "ba5223ea5bc70f336729fbe84f67ce9feaf88de1aaef7fce06c6c9e5080a0fe5"
+  },
+  "checks": [
+    "Initial 27 failing probes before implementation, then all passed. Follow-up red for synthetic partial object before tightening receiver guard.",
+    "12 focused suites 334 passed including 31 collection tests, own descriptors, inherited mutation protection, construction and CLI runtime",
+    "Test262 built-ins/(Map|Set)/ filter 10 passed, 4878 excluded or skipped",
+    "typecheck and git diff --check clean"
+  ],
+  "package": {
+    "name": "object-inspect",
+    "version": "1.13.4",
+    "archive": "object-inspect-npm-1.13.4-4e741f9806-582810c6a8.zip",
+    "sha512": "582810c6a8d2ef988ea0a39e69e115a138dad8f42dd445383b394877e5816eb4268489f316a6f74ee9c4e0a984b3eab1028e3e79d62b1ed67c726661d55c7a8b",
+    "files": {
+      "node_modules/object-inspect/index.js": "9aad508be54fbe29d82145d54352e7a19c01e19b70e1202b0123449fe9afcde6",
+      "node_modules/object-inspect/package.json": "21c5c63f653705f44a60f5fe93752b231caf6ff07b01805740bd89b71b2d6d8a"
+    },
+    "observations": "Read-only Express import probe advances from missing Map global to missing WeakMap after object-inspect index.js lines 1-8. Existing test stale at Map failure, left for root. No whole-package import success claim."
+  },
+  "survey": {
+    "pin": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSHA512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "scope": "Complete built-ins/Map and Set subtrees, installed files and harness compared byte-for-byte with locked Yarn cache",
+    "files": 332,
+    "variants": 511,
+    "metadataBlocked": 74,
+    "baseline": 0,
+    "newlyPassing": 5,
+    "totalPassing": 5,
+    "activated": 5,
+    "nativePassed": 659,
+    "notes": "All native files and variants with fresh contexts and cross-realm helper, plus full red and green Prophet survey using temporary Jest spec in git archives. No partial activations."
+  },
+  "limitations": [
+    "Map and Set global function identity, name/length, prototype identity and constructor, size accessor reflection and forEach identity. Known invalid direct calls, prototype size reads, and selected invalid receivers throw guest TypeErrors with unknown messages.",
+    "Collection storage, construction, iteration, unmodeled fields, custom embedding slots, general descriptors, enumeration and mutation remain guarded. Exact identity check prevents using these partial intrinsics as ordinary instance prototypes. WeakMap/WeakSet/WeakRef and BigInt are separate global gaps.",
+    "No full suite, docs, Express spec changes or push."
+  ],
+  "artifacts": {
+    "active.log": "770787ad24b6e3d4df179d5751537fbfd181a9566aa0ff3a18483a9d5ac698e1",
+    "focused.log": "a6aa9741952c268407e329e791dba5b447c6406ff8305e8dd3eb27d391f479c2",
+    "red.log": "634886e78976f05990c4154b13ac397a249997f938bc5e487dcc8f45e3fd9df0",
+    "control-red.log": "55a32991c9898314a6e0ef9090cd296c2d2753e0997118eec501e6ff4b3f3f6c",
+    "green.log": "9357e2fadc330d8c2835264a5ecbb410cd76e5fa6488a6dfa40cf89f52437a7c",
+    "frontier-final.log": "a17ad0e52811ab135bd26251d4bf8924bada932a3087b526dac7666a589eb3b6",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "survey.py": "6f9f6a9baf5ff3f78585e4cade293581e242ded33aa608a00f7936458f5a3da4",
+    "survey.txt": "931561429ed2c63c44a8e938134ca24088bba9f2c9e89afb2147bdd630568932",
+    "archive.json": "a4094a31345f51c69f3f749444fc28d7c12e7cba7c2d16286ba0433e26dabffd",
+    "red-summary.json": "d72d26ef9d8b22c812e7ddf58b3222a38878b49b10616c082061d9b61dba7787",
+    "summary.json": "edced89396e9c3c8c306df6db29b3b57c0c92b585a68b3116a6bc4f4ba3aceb2",
+    "red-candidates.json": "a1ab61372579cf131c7fb5a17f76b2d9e51a37b416f0bf0030ab8c618589d584",
+    "candidates.json": "51685f2e750354719067ebf2542aedc57fda1e964df77e2ce98eef694ce3f075",
+    "native.cjs": "b6d6c53b05cbe356f7ec230245784c4d64c7bbf2995eec9a01fe921a26c316dc",
+    "native.json": "0d79e148828d870ceba498508911dc9152e0d7f1b74e30dc3ad8f14b605389c5",
+    "native-summary.json": "5d0dd998d992fee8afe7769ca516e45e8b7584cd6a393f537e5ee3fb7b2bc0dc"
+  }
+}

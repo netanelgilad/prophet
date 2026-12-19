@@ -422,3 +422,7 @@ String.prototype.charAt performs ordered conversion and bounded UTF-16 selection
 ## Function reflection and compatible name changes
 
 Source function name and length descriptors expose configurable, non-enumerable and non-writable data. Compatible name changes preserve these flags and function identity in the heap. A guarded flag change keeps each supported alternative after conversion. Direct assignments, arbitrary descriptor changes and general deletion remain separate.
+
+## Map and Set prototype inspection
+
+Map and Set have stable constructor, prototype, forEach and size getter identities. A fresh descriptor can expose the getter. Invalid receivers can throw TypeError. Valid construction, storage and iteration remain unsupported.

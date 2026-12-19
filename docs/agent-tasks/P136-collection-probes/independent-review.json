@@ -1,0 +1,50 @@
+{
+  "task": "P136",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "5cde8da2fb6dccb6478c9068281b8714e9c5a0f8",
+  "base": "b0729d2d02475e3ba1149e3dbbb92be3bd79b958",
+  "before": {
+    "src/Function/construct.ts": "5acfcc77186abddabd5ea3c80cbf2057cc34968b3b9e167d7b9e088f2b78a273",
+    "src/Object/getOwnPropertyDescriptor.ts": "d6ba72d614d2533ddadc524b5146f72a68b3666c7cde0ba8f30dd4006dbfb3d9",
+    "src/collection/intrinsics.ts": "33644ee53c7663556e811463dd2f8c748d0517127e203f906d182672e66102a2",
+    "src/execution-context/ESInitialGlobal.ts": "eb53b282df0ceb393c65d74c5b2e9b36bf3a28416816cfb91ae05c27638be86f",
+    "test/collection-probes.spec.ts": "61031d88152542e80b5ff8be531b4c783750af550e2f786264cfc379886d66e4",
+    "test/test262.spec.ts": "f55d248907079dfe348d6b7847af39cf7a66a9037cf9d28a634c227784cb5d90"
+  },
+  "after": {
+    "src/Function/construct.ts": "5acfcc77186abddabd5ea3c80cbf2057cc34968b3b9e167d7b9e088f2b78a273",
+    "src/Object/getOwnPropertyDescriptor.ts": "d6ba72d614d2533ddadc524b5146f72a68b3666c7cde0ba8f30dd4006dbfb3d9",
+    "src/collection/intrinsics.ts": "33644ee53c7663556e811463dd2f8c748d0517127e203f906d182672e66102a2",
+    "src/execution-context/ESInitialGlobal.ts": "eb53b282df0ceb393c65d74c5b2e9b36bf3a28416816cfb91ae05c27638be86f",
+    "test/collection-probes.spec.ts": "61031d88152542e80b5ff8be531b4c783750af550e2f786264cfc379886d66e4",
+    "test/test262.spec.ts": "f55d248907079dfe348d6b7847af39cf7a66a9037cf9d28a634c227784cb5d90"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-before.txt": "501af83ec7cb33a61a3f5241645db95278821722792daf1c83ba21c9443f0933",
+    "independent-after.txt": "501af83ec7cb33a61a3f5241645db95278821722792daf1c83ba21c9443f0933",
+    "independent-controls.ts": "289463ad84ebcd84d1c50bc0faf8c1bf19071d7e96cc45bc84d5af6a6feebbcd",
+    "independent-lookahead.ts": "df1e61c9f1c46639fbc45972d1585d797b0fcc74b86c46e104328024c087247b",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-focused.log": "ce3522e0b6ba21455beeca8c8561e58bdf1d40d041413163ddd8590346df1985",
+    "independent-extra.log": "279306916b37887b5aee6b75c7922244c11d211037828d69906f22b374112466",
+    "independent-active.log": "e6e0fffb42f2a39802e3459be3fa447e1f78f56d56b9418c6c83e179fa1f4f5d",
+    "independent-frozen-candidates.json": "51685f2e750354719067ebf2542aedc57fda1e964df77e2ce98eef694ce3f075",
+    "independent-native.cjs": "e16dad3b95caa9f5f9463d617c383395b8f220ed8d114b157e0dbcc64147a697",
+    "independent-native.json": "0d79e148828d870ceba498508911dc9152e0d7f1b74e30dc3ad8f14b605389c5",
+    "independent-exploratory.log": "77f651c754533e81db11a96ae26def1c45f432f4f02e475601cb2e269419cde1",
+    "independent-exploratory.ts": "48646758717c2b44c4618f46b49a055d41ae917dbd5b4022aa9d866d7d0579de"
+  },
+  "checks": [
+    "Verified stable patch-id 17e3964010993872f6ce863d2f8620e97f51858f across original and combined revisions. Frozen hashes and typecheck clean. 158 focused tests in 8 suites green.",
+    "76 passing in additional run including rerun of collection fixtures, metadata, 17 lookahead controls and 21 independent tests. Confirmed direct and bound prototype injection stops, mutations and key conversion, unsupported native function as accessor, conditional opaque receivers, source function descriptors, descriptor origin and global reassignment.",
+    "Verified locked 332-file survey with 5 complete green files matching activated list, 10 active modes and 659 native modes green."
+  ],
+  "limitations": [
+    "No collection storage, iteration, ordinary construction, unmodeled names or collection mutation support. 327 inactive files (74 metadata blocked).",
+    "Exploratory member update p.size++ reaches existing unsupported non-identifier update syntax. Direct use of builtin getter as defineProperty accessor guarded by interpreted-function requirement. Retested typed guard with sibling and verified interpreted wrapper independently.",
+    "No full suite or push."
+  ]
+}

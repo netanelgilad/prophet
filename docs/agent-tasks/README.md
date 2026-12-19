@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P136 Map and Set prototype inspection
+
+[Task](P136-collection-probes/task.md), [review](P136-collection-probes/review.md)
+and [validation](P136-collection-probes/evidence.json). Codex uppercase_review implemented collection probes. Root merged descriptor and Test262 changes with the function metadata work.
+Codex exec_review independently reviewed the change.
+
 ## P135 Function reflection and compatible name changes
 
 [Task](P135-function-metadata/task.md), [review](P135-function-metadata/review.md)

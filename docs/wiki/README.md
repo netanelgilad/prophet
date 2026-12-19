@@ -206,3 +206,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P134 UTF-16 character selection](../agent-tasks/P134-char-at/task.md) — An empty result for an out-of-range position still requires the evaluation of the position.
 
 - [P135 Function reflection and compatible name changes](../agent-tasks/P135-function-metadata/task.md) — A compatible descriptor can be proved on just one branch even when its flags are symbolic.
+
+- [P136 Map and Set prototype inspection](../agent-tasks/P136-collection-probes/task.md) — A size getter can be observed without materializing an instance. Borrowing it still requires the right receiver.

@@ -1152,3 +1152,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P134](agent-tasks/P134-char-at/task.md) Check the metadata changes used to name each generated HTTP error.
 
 [P135](agent-tasks/P135-function-metadata/task.md) Model the Map and Set probes demanded by object-inspect.
+
+[P136](agent-tasks/P136-collection-probes/task.md) Verify parser selection and HTTP class construction against Node.

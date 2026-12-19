@@ -1,8 +1,8 @@
-# Next work after P135
+# Next work after P136
 
 ## Current checkpoint
 
-Model the Map and Set probes demanded by object-inspect.
+Verify parser selection and HTTP class construction against Node.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
