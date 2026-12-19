@@ -1,3 +1,5 @@
+import { dirname } from "path";
+import { runFile } from "../src/cli/runtime";
 import { opaqueReference } from "../src/execution-context/opaque-reference";
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
@@ -216,3 +218,16 @@ test("a conditional native Error cycle preserves the old link only on failure",(
   expect(done===Undefined).toBe(true);
   expect(ctx.value.scope.proof).toMatchObject({value:true});
 });
+
+for(const action of ["Object.getPrototypeOf(e)","Reflect.getPrototypeOf(e)","Object.create(e)",
+    "Object.setPrototypeOf(e,{})","Object.setPrototypeOf(Error(),e)"]){
+  test("Node coded errors cannot establish an exact native prototype for "+action,()=>{
+    const src='try{require("path").join(null);}catch(e){module.exports='+action+'===TypeError.prototype;}';
+    withModuleFixture(src,filename=>{
+      expect(nodeModuleObservation(filename)).toEqual({kind:"return",value:{type:"boolean",value:false}});
+      const result=runFile({script:filename,args:[],runtime:"node@24.21.0",maxSteps:100000},dirname(filename));
+      expect(result.status).toBe("analysis-stop");
+      expect(result.completion).toMatchObject({kind:"unsupported"});
+    });
+  });
+}

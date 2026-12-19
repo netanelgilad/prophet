@@ -1,6 +1,6 @@
 import { isObjectValue, withValue } from "../conversion/toString";
 import { isOpaqueReference } from "../execution-context/opaque-reference";
-import { createError, isNativeError, isErrorPrototype } from "../error/Error";
+import { createError, isConstructedError, isErrorPrototype } from "../error/Error";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -62,7 +62,7 @@ function setErrorParent(target: WithProperties, parent: Any, context: TExecution
     if (link === target) return typeError(branch);
     if (isESNull(link)) return [target, writeFunctionPrototype(target, parent, branch)];
     if (depth >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
-    if (isOpaqueReference(link) || !(ordinaryPrototype(link) || isNativeError(link) || isErrorPrototype(link))) {
+    if (isOpaqueReference(link) || !(ordinaryPrototype(link) || isConstructedError(link) || isErrorPrototype(link))) {
       throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a known Error prototype chain");
     }
     return withInternalPrototype(link, branch, (next, selected) => visit(next, selected, depth + 1));
@@ -81,7 +81,7 @@ export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchR
         throw new UnsupportedAnalysisError("Object.setPrototypeOf requires a classified prototype");
       }
       if (primitive(target)) return [target, ready];
-      if (isNativeError(target) && !isOpaqueReference(target)) return setErrorParent(target as WithProperties, proto, ready);
+      if (isConstructedError(target) && !isOpaqueReference(target)) return setErrorParent(target as WithProperties, proto, ready);
       if (interpretedConstructor(target)) return setFunctionParent(target, proto, ready);
       if (!ordinaryPrototype(target)) {
         throw new UnsupportedAnalysisError("Object.setPrototypeOf requires an ordinary target");

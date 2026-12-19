@@ -12,7 +12,7 @@ import { ESObject, isESObject } from "../Object";
 import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype, setPrototypeOf } from "./setPrototypeOf";
 import { withEnumerableOwnProperties } from "./enumeration";
-import { createError, isErrorPrototype, isNativeError } from "../error/Error";
+import { createError, isErrorPrototype, isConstructedError } from "../error/Error";
 import { ESString } from "../string/String";
 import { Array as ESArray } from "../array/Array";
 import { ownPropertyPresence } from "../execution-context/Heap";
@@ -125,7 +125,7 @@ const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_
     if (isUndefined(proto) || isESBoolean(proto) || isESNumber(proto) || isESString(proto)) {
       return [ThrownValue(createError("TypeError", ESString())), branch];
     }
-    if (!isESNull(proto) && !ordinaryPrototype(proto) && !isErrorPrototype(proto) && !isNativeError(proto) && !opaquePrototypeWrites(proto)) {
+    if (!isESNull(proto) && !ordinaryPrototype(proto) && !isErrorPrototype(proto) && !isConstructedError(proto) && !opaquePrototypeWrites(proto)) {
       throw new UnsupportedAnalysisError("Object.create requires a null or ordinary prototype");
     }
     checkCreationChain(proto, branch, true);

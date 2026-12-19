@@ -22,6 +22,14 @@ export function isNativeError(value: Any): boolean {
   return nativeErrors.has(value);
 }
 
+// Host adapters also allocate native Error objects. A Node coded error may
+// have an extra prototype layer. Only standard constructor results have
+// the exact link needed by reflection and prototype reassignment here.
+const constructedErrors = new WeakSet<Any>();
+export function isConstructedError(value: Any): boolean {
+  return constructedErrors.has(value);
+}
+
 export function createError(name: ErrorName, message?: Any): TESObject {
   const error = Object.assign(ESObject(message === undefined ? {} : { message }, "unmodeled"), {
     prototype: getErrorPrototype(name), errorData: true,
@@ -80,6 +88,7 @@ export function getErrorConstructor(name: ErrorName) {
         bindNormal(toString(message, branch), (text, after) => [createError(name, text), after])), (error, afterMessage) =>
       withValue(args[1] || Undefined, afterMessage, (options, after) => {
         if (isObjectValue(options)) throw new Error("Error cause options are not yet supported");
+        constructedErrors.add(error);
         return [error, after];
       }));
   });

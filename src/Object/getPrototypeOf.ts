@@ -1,6 +1,6 @@
 import { createReflectApply } from "../Function/apply";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { createError, isNativeError, isErrorPrototype } from "../error/Error";
+import { createError, isConstructedError, isErrorPrototype } from "../error/Error";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
 import { sloppyBoxPrototypes } from "../Function/boxing";
@@ -29,9 +29,9 @@ export function prototypeReader(box: boolean) {
       }
       const model = target as WithProperties;
       if (!isObjectValue(target) || model.unmodeledPrototype ||
-          (isNativeError(target) || isErrorPrototype(target)) && isOpaqueReference(target) ||
+          (isConstructedError(target) || isErrorPrototype(target)) && isOpaqueReference(target) ||
           (!model.modeledPrototype && (model.unknownProperties ||
-            (!ordinaryPrototype(target) && !isNativeError(target) && !isErrorPrototype(target) &&
+            (!ordinaryPrototype(target) && !isConstructedError(target) && !isErrorPrototype(target) &&
               !functionDefinition(target) && target !== getFunctionPrototype())))) {
         throw new UnsupportedAnalysisError("getPrototypeOf requires a known prototype link");
       }
