@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P157 Guarded Express and MIME dependency paths
+
+[Task](P157-guarded-imports/task.md), [review](P157-guarded-imports/review.md)
+and [validation](P157-guarded-imports/evidence.json). Codex root migrated package, coercion and analysis boundary tests. Independent review caught a lost initializer checkpoint, corrected by root.
+Codex exec_review independently reviewed the change.
+
 ## P156 Node custom inspection symbol
 
 [Task](P156-inspect-custom/task.md), [review](P156-inspect-custom/review.md)

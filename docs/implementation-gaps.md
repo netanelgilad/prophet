@@ -3335,3 +3335,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and REPORT-001 retain formatting, registry lookup, symbol keys, metadata writes and custom dispatch.
 TEST-001 retains [46 historical skips](agent-tasks/P156-inspect-custom/test262-inventory.json).
 No stable gap closes.
+
+## P157 reconciliation — Guarded Express and MIME dependency paths
+
+LANG-003, LIB-001, OBJ-001 and REPORT-001 retain object literal prototype creation, POSIX extname, actual parsing and full Express setup. The declared LOAD choice covers import and skip only.
+TEST-001 retains [46 historical skips](agent-tasks/P157-guarded-imports/test262-inventory.json).
+No stable gap closes.

@@ -1195,3 +1195,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P155](agent-tasks/P155-prototype-reflection/task.md) Check Node metadata accessed by object-inspect.
 
 [P156](agent-tasks/P156-inspect-custom/task.md) Check both loading and skipping unmodified dependencies.
+
+[P157](agent-tasks/P157-guarded-imports/task.md) Implement prototype setters and path.extname, then rerun both package paths with declared alternatives.

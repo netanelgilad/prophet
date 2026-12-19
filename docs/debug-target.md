@@ -214,3 +214,7 @@ Object.getPrototypeOf and Reflect.getPrototypeOf follow modeled internal prototy
 ## Node custom inspection symbol
 
 Node util.inspect.custom exposes a stable Symbol(nodejs.util.inspect.custom) identity. Its description and prototype match the pinned Node observations. Formatting, mutations and custom callbacks remain guarded.
+
+## Guarded Express and MIME dependency paths
+
+The Express entry reads object-inspect/util.inspect.js and stops at a prototype setter in object-inspect. The four lazy parser reads load iconv-lite and mime-db and stop at path.extname in the nested mime-types entry. The decoded CLI graph retains the alternative that skips loading.

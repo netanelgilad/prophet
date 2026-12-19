@@ -1,0 +1,42 @@
+{
+  "task": "P157",
+  "status": "blocked",
+  "reviewer": "Codex exec_review",
+  "verified": "6e8c2fe8777768875c864b96e1f6b1e120a426e2",
+  "base": "a644627a0fe92c1a8705cc8815d2e810b856920b",
+  "before": {
+    "src/ASTResolvers.ts": "f50d3ac097570397d2641d1b459f8405514a20a7d999dc7f4e3098cacc3f5b5e",
+    "test/adversarial-p049-review.spec.ts": "3abf096595faf3e611d580c9710cc1923afa6bf8603752310a7264b47c2f1799",
+    "test/analysis-failure-context.spec.ts": "40428adf09fc818a0de592081612518ddfd020960f50b50fb1c54aeb52b47d94",
+    "test/conditional-member-keys.spec.ts": "f1b67978e56902d254841b55614539972e1e851700906e6a608c221663ba541f",
+    "test/error-construction.spec.ts": "71762206be42b06893845f5f169d1dacc2cef903e42de46c8a58046ad32ed82b",
+    "test/express-import.spec.ts": "e58176ea2640aa0bfb02047be6bc68f8f98303d640453d60a8a158332eac4ee9"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "f50d3ac097570397d2641d1b459f8405514a20a7d999dc7f4e3098cacc3f5b5e",
+    "test/adversarial-p049-review.spec.ts": "3abf096595faf3e611d580c9710cc1923afa6bf8603752310a7264b47c2f1799",
+    "test/analysis-failure-context.spec.ts": "40428adf09fc818a0de592081612518ddfd020960f50b50fb1c54aeb52b47d94",
+    "test/conditional-member-keys.spec.ts": "f1b67978e56902d254841b55614539972e1e851700906e6a608c221663ba541f",
+    "test/error-construction.spec.ts": "71762206be42b06893845f5f169d1dacc2cef903e42de46c8a58046ad32ed82b",
+    "test/express-import.spec.ts": "e58176ea2640aa0bfb02047be6bc68f8f98303d640453d60a8a158332eac4ee9"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-migrated.log": "1ffd5321fa00063602ba38b3c3128c485737032e31a2c748f3d0761f94c619f6",
+    "review-after.txt": "676ae8ecea339345e127f3378f45ef571ff7091ec1592c59d075ffb9ba896a8e",
+    "review-files.txt": "c9b2480ef2ba035b2aef4e13e4137188f9c532ef28f9aada25f2c7ab8dee1368",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-before.txt": "676ae8ecea339345e127f3378f45ef571ff7091ec1592c59d075ffb9ba896a8e",
+    "review-focused.log": "c7e76766497346a005892a0012f1453bdaf206b6fc92a3d724a7f01575c32dde",
+    "review-package.log": "f210e634c45cde0f82f26b7805cc8af8a8c36f3d5ba02bd2419989f4802a3791",
+    "review-controls.ts": "47bdd026e459ab1c86c4264b1fc03812f4d6bfaf8949ac95ac0c78e4239a8f33",
+    "review-archive.json": "1ca106e85bc6e6c6d2b2e78a65ae0cf8faf1443ef7ce6f95210e982c5c1b3ed3",
+    "review-package.ts": "94d86b07454b90e32e08cdde51a9d86e830d927dce776d34c2f9259c980c3ea4",
+    "review-migrated.ts": "2e0c5def2287e0a489eb57c952108e474642aa44d5de628bfe3edff110fd6aa2",
+    "review-extra.log": "34eacef13b4d7942f96b3300639071a9991186972572ae85ba7c04d226dfb4f5"
+  },
+  "checks": [
+    "97 focused passed, typecheck clean. Independent two quoted/unquoted prototype guard probes lost prior counter increment, expected 1 got 0. Three alternative spelling controls and three migrated effect checkpoints passed. Independent package probe initially failed to parse a scratch as-const annotation, removed in final round."
+  ]
+}

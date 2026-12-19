@@ -248,3 +248,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P155 Object and Reflect prototype reads](../agent-tasks/P155-prototype-reflection/task.md) — An object property named prototype is separate from the internal prototype link.
 
 - [P156 Node custom inspection symbol](../agent-tasks/P156-inspect-custom/task.md) — A metadata read may succeed without proving anything about later callbacks.
+
+- [P157 Guarded Express and MIME dependency paths](../agent-tasks/P157-guarded-imports/task.md) — Prior initializer writes and console output belong on the stopped path. The skip path gets neither.
