@@ -187,6 +187,8 @@ const activeCorpus = [
   "built-ins/String/prototype/toUpperCase/supplementary_plane.js",
   "built-ins/String/prototype/toUpperCase/this-value-not-obj-coercible.js",
   // Object literal prototype setters and computed data keys.
+  "annexB/built-ins/Object/prototype/__proto__/get-ordinary-obj.js",
+  "annexB/built-ins/Object/prototype/__proto__/get-to-obj-abrupt.js",
   "annexB/language/expressions/object/__proto__-duplicate-computed.js",
   "annexB/language/expressions/object/__proto__-duplicate.js",
   "annexB/language/expressions/object/__proto__-value-null.js",

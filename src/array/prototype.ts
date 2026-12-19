@@ -58,7 +58,7 @@ const deferred = ['at', 'copyWithin', 'entries', 'fill',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduceRight',
   'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
-  'toSpliced', 'toString', 'values', 'with', '__proto__'];
+  'toSpliced', 'toString', 'values', 'with'];
 
 function method(name: string, length: number, implementation: Parameters<typeof ESBuiltinFunction>[0]) {
   const fn = markUnsupportedBoundaryObject(ESBuiltinFunction(implementation));

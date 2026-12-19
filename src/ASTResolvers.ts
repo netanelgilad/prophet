@@ -59,13 +59,14 @@ import { evaluateTestLoop } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
 import { ordinaryPrototype } from "./Object/setPrototypeOf";
-import { checkCreationChain, prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
+import { checkCreationChain, getObjectPrototype, prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
 import { copyDataProperties } from "./Object/enumeration";
 import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
 import { staticPropertyName } from "./Object/static-key";
 import { createRegExpLiteral } from "./regexp/RegExp";
 import { createError } from "./error/Error";
+import { legacyPrototypeAccessor } from "./Object/getPrototypeOf";
 
 export type ASTResolver<TAST extends ESTree.Node> = (
   ast: TAST, context: TExecutionContext, captureValue?: boolean
@@ -281,6 +282,14 @@ let activeGetters = 0;
 function readSelectedMember(object: Any, name: string, context: TExecutionContext,
   lookup?: ClassifiedMemberLookup, inherited = false, receiver?: Any): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
+  if (name === "__proto__") {
+    if (object === getObjectPrototype()) return invoke(legacyPrototypeAccessor().get, [], context, receiver);
+    // A primitive's partial wrapper prototype cannot prove the absence of
+    // a shadowing property. Borrowing the getter directly skips this lookup.
+    if (isESNumber(object) || isESBoolean(object) || isESString(object) || symbolDescription(object) !== undefined) {
+      throw new UnsupportedAnalysisError("Primitive __proto__ lookup");
+    }
+  }
   const callee = name === "callee" && calleeAccessor(object);
   if (callee) return invoke(callee, [], context, receiver);
   if (isESString(object) && isArrayIndex(name)) {
@@ -357,6 +366,9 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
           isArray(object) && !model.modeledPrototype) {
         throw new UnsupportedAnalysisError(lookup.operation + " lookup has an unmodeled prototype");
       }
+    }
+    if (name === "__proto__" && isOpaqueReference(object)) {
+      throw new UnsupportedAnalysisError("Opaque __proto__ lookup");
     }
     const prototype = prototypeOf(object, branch);
     // Mutating links near the tail can extend an already long chain. Reuse

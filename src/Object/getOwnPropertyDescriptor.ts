@@ -19,6 +19,8 @@ import { ArrayValue, getArrayPrototype } from "../array/Array";
 import { getSymbolicArrayShape } from "../array/symbolic";
 import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
   ThrownValue, Undefined, WithProperties } from "../types";
+import { legacyPrototypeDescriptor } from "./getPrototypeOf";
+import { getObjectPrototype } from "./prototype";
 
 function unsupported(reason: string): never {
   throw new UnsupportedAnalysisError("Object.getOwnPropertyDescriptor " + reason);
@@ -27,6 +29,7 @@ function unsupported(reason: string): never {
 // FromPropertyDescriptor constructs a fresh ordinary snapshot. Do not use
 // Get here: it would invoke accessors or select an inherited property.
 function inspect(target: Any, name: string, context: TExecutionContext): BranchResult {
+  if (name === "__proto__" && target === getObjectPrototype()) return [legacyPrototypeDescriptor(), context];
   const callee = name === "callee" && calleeDescriptor(target);
   if (callee) return [callee, context];
   const size = name === "size" && collectionSizeDescriptor(target);

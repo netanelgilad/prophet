@@ -19,6 +19,7 @@ import { assumeInContext, BranchResult, evaluateBranches } from "../execution-co
 import { choiceOf, resolveBoolean, selectValue } from "../symbolic";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ESBoolean } from "../boolean/ESBoolean";
+import { legacyPrototypeAccessor } from "./getPrototypeOf";
 
 let objectPrototype: TESObject | undefined;
 
@@ -48,8 +49,7 @@ function withModeledStringTag(
 
 export function getObjectPrototype(): TESObject {
   if (objectPrototype) return objectPrototype;
-  objectPrototype = { ...ESObject(undefined, "unmodeled"), prototype: ESNull,
-    unmodeledPropertyReads: ["__proto__"] };
+  objectPrototype = { ...ESObject({ ["__proto__"]: legacyPrototypeAccessor() }, "unmodeled"), prototype: ESNull };
   Object.assign(objectPrototype.properties, { toString: ESBuiltinFunction(function*(self, _args, context) {
     return withValue(self, context, (value, branch) => {
       // Object.prototype.toString reads Symbol.toStringTag even when borrowed.
@@ -223,7 +223,7 @@ export function withoutPrototypeSetter(
 ): BranchResult {
   return withValue(value, context, (object, branch) => {
     if (seen.length >= 256) throw new ExecutionBudgetError("__proto__ lookup exceeds 256 prototype objects");
-    if (object === getObjectPrototype()) throw new Error("Inherited __proto__ setter is not yet supported");
+    if (object === getObjectPrototype()) throw new UnsupportedAnalysisError("Inherited __proto__ setter is not yet supported");
     if (seen.includes(object)) throw new Error("Cyclic prototype writes are not yet supported");
     return evaluateBranches(ownPropertyPresence(object as WithProperties, "__proto__", branch), branch,
       next, absent => withInternalPrototype(object, absent, (prototype, after) =>

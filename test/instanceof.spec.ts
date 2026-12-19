@@ -286,7 +286,8 @@ test("unmodeled inherited __proto__ setters cannot become ordinary own propertie
   const source = 'const value = {}; value.__proto__ = { marker: 1 }; module.exports = value.marker === 1;';
   expect(withModuleFixture(source, filename => nodeModuleObservation(filename)))
     .toEqual({ kind: "return", value: { type: "boolean", value: true } });
-  expect(() => run('const value = {}; value.__proto__ = { marker: 1 };')).toThrow(/prototype|__proto__|unmodeled/i);
+  expect(evaluateCode('const value = {}; value.__proto__ = { marker: 1 };', nodeInitialExecutionContext)[0])
+    .toMatchObject({kind:"unsupported"});
 });
 
 test("an own data property named __proto__ can still change without altering inheritance", () => {
@@ -333,12 +334,12 @@ for (const setup of [
   'function Item() {} const value = new Item();',
   'function Parent() {} function Child() {} Child.prototype = new Parent(); const value = new Child();'
 ]) {
-  test(`an inherited __proto__ getter stays an explicit boundary through ordinary ancestors: ${setup}`, () => {
+  test(`an inherited __proto__ getter preserves the receiver through ordinary ancestors: ${setup}`, () => {
     const source = setup + ' module.exports = value.__proto__ instanceof Object;';
     expect(withModuleFixture(source, filename => nodeModuleObservation(filename)))
       .toEqual({ kind: "return", value: { type: "boolean", value: true } });
-    expect(() => run(setup + ' const result = value.__proto__ instanceof Object;'))
-      .toThrow(/__proto__|prototype|unmodeled/i);
+    expect(run(setup + ' const result = value.__proto__ instanceof Object;').scope.result)
+      .toMatchObject({value:true});
   });
 }
 
