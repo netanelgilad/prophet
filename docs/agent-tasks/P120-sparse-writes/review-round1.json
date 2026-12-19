@@ -1,0 +1,49 @@
+{
+  "task": "P120",
+  "reviewer": "Codex lookahead_review",
+  "verified": "e0a2f6d174651e9fc46d866d7f33d7d31e41f508",
+  "base": "6513ef14be89363f71ce0f7d078c5698540e0674",
+  "before": {
+    "src/ASTResolvers.ts": "be1a5fce7c40308405061d412e3dbe3bd6f076a2021c104af71c89c53e2851c1",
+    "src/array/joined-write.ts": "d7f172a1ec959aea5590a3dcea9292b678023fd6b00f697d56e3d988f845e743",
+    "src/execution-context/Heap.ts": "af493a27f494206cced8ae22573306e725b2415d35e28383662c9b883e84dece",
+    "test/sparse-array-growth.spec.ts": null,
+    "test/test262.spec.ts": "484cb2d0464ff7c8102443001ff9420d794a1f8b5630265fd998824ade06946f"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "d39ac0d8b6858866ff55266de1c6f900be1bb02cdd50ea82f311f82cae4955b5",
+    "src/array/joined-write.ts": "4b824bfefe79dc9ecdee0b8ddc2ed6799f189c699816304dc80fe97ae1e02934",
+    "src/execution-context/Heap.ts": "993d053ffb7b990c4483c132b516624db499239e90beb28f80825e8da61ba9f4",
+    "test/sparse-array-growth.spec.ts": "486a069a267683d8cea2cefcc7d4605530a49177e2ac581c172b9d9a3769a84c",
+    "test/test262.spec.ts": "02d2cdcb853efd13a48321a9b8b7a6630e35f757d16625fced74de586300f412"
+  },
+  "status": "changes requested",
+  "node": "v24.21.0",
+  "checks": [
+    "Locked Yarn SHA512 and installed versus archive exact SHA256 for all 71 Array direct JS and length JS cases. Independent current survey in isolated archive confirms all 140 rows and statuses, including 2 metadata blocks, 30 passing files / 60 variants. Native evidence exact match to passing variants. Previous survey recorded 26 passing files, all 4 gains activated. Did not repeat unbounded red candidates.",
+    "61 focused cases across sparse growth, joined writes, joined writes review and array constructor. 60 activated Array direct/length Test262 variants. Typecheck passed.",
+    "Compared bounded 4097-length growth and shrink in isolated archives at both commits. No large probes of the base."
+  ],
+  "blockers": [
+    "const a=[1,2];a[4096]=3;a.length=2;a.reverse(); previously normal completion now throws unclassified host Error from src/array/reverse.ts:15. This loses symbolic siblings. Same prefix then push(4) previously normal now typed unsupported."
+  ],
+  "limitations": [
+    "Assignment to sparse storage loses elements vector even when a subsequent truncation restores a small, definite layout. Vector-dependent APIs can lose precision. Storage and key-order caps remain. No full suite, no shared edits."
+  ],
+  "artifacts": {
+    "candidates.json": "23e11fe0ef576d6837c0a61c81c1fafb041ae93c6dd5ecf18042da168c866fb7",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive.json": "24a5fba46e97c5add8fb07ec581ef72532fe8aa94656101f83efce767e73e412",
+    "active.log": "35537433878b3e053dca42906d7f93585917697aa7dfafbcc49ad4a3072a9e2c",
+    "focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "6513ef1.log": "f97c3bbf5b493ed319c35b7c34c7c86eb6203b24f71c4babd5f193330b1ed5fb",
+    "types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "active.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "review.py": "6a625a3f9f22fd6a7b3721299690da887d770a8f53701b9416235703b2e02ac6",
+    "survey.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "e0a2f6d.log": "c7030e5b511b47b58d0c865869de958146aee1e05f08f47c8c283436b51b11d6",
+    "survey.log": "9653232e42cd4b6d5f7e967ea0423c3a809f33027685ce551e61a36b954b6c57",
+    "probe.txt": "4b4529bd3fe660c5b492079469133987b4ccb50fea587d8bd26e0aed07ebbcc1",
+    "focused.log": "ca0a7329ab09553a3c3fff66398d40c13b3fa0b065d4e7c3d728d5cf74521558"
+  }
+}

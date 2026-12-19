@@ -3113,3 +3113,9 @@ No stable gap closes.
 REPORT-001 and OBJ-001 retain partial incoming message metadata, reserved names, other private names and general descriptor inspection.
 TEST-001 retains [46 historical skips](agent-tasks/P119-cache-presence/test262-inventory.json).
 No stable gap closes.
+
+## P120 reconciliation — Sparse array writes at extreme indices
+
+OBJ-001 and LIB-001 retain sparse method limitations, a 4096 unit storage work limit, vector restoration only for definite layouts of at most 65536 elements, and bounded conditional key-order processing. Earlier deadlines came from exploring extreme sparse indices. See the [survey](agent-tasks/P120-sparse-writes/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P120-sparse-writes/test262-inventory.json).
+No stable gap closes.

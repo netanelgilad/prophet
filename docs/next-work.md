@@ -1,8 +1,8 @@
-# Next work after P119
+# Next work after P120
 
 ## Current checkpoint
 
-Extend request-level checks to a second arrival with distinct caches and state shared across invocations.
+Continue with joint Boolean proofs while retaining explicit limits on large and conditional arrays.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1110,3 +1110,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P118](agent-tasks/P118-router-http/task.md) A single parsed request now reaches the real Express Router. Broaden the histories and include routing conditions and incomplete branches before claiming wider coverage.
 
 [P119](agent-tasks/P119-cache-presence/task.md) Extend request-level checks to a second arrival with distinct caches and state shared across invocations.
+
+[P120](agent-tasks/P120-sparse-writes/task.md) Continue with joint Boolean proofs while retaining explicit limits on large and conditional arrays.

@@ -1,0 +1,38 @@
+{
+  "task": "P120 correction",
+  "worker": "Codex exec_review",
+  "base": "e0a2f6d174651e9fc46d866d7f33d7d31e41f508",
+  "head": "4ba637515a3f81d365838ddcf8f0709b45a05acf",
+  "before": {
+    "src/ASTResolvers.ts": "d39ac0d8b6858866ff55266de1c6f900be1bb02cdd50ea82f311f82cae4955b5",
+    "src/array/reverse.ts": "052510a8fd06ca10dc6a5d4f6650c5541291e6f29fac69494e515584ecf65f80",
+    "src/execution-context/Heap.ts": "993d053ffb7b990c4483c132b516624db499239e90beb28f80825e8da61ba9f4",
+    "test/sparse-array-growth.spec.ts": "486a069a267683d8cea2cefcc7d4605530a49177e2ac581c172b9d9a3769a84c"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "4c6113cd8a5c2601b26590a033f4d4579b9ccc8bb79d6fac93f016eb793c36da",
+    "src/array/reverse.ts": "166e9b81e718f875b56f0d4ca0829c419e3acfc15aeaa54c06280e9ac9ce5b1f",
+    "src/execution-context/Heap.ts": "1fa07d9f0dc6b8ce60bc96e44c7e724dcf76342ba7455f11b08f0502f7031180",
+    "test/sparse-array-growth.spec.ts": "2cc9ce4b73d562f0385967f5eb905697fde4bf130cad9a2134eb530e19f55424"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "8 failures for review regression + 1 path-sensitive presence failure before corresponding fixes. All 17 sparse controls now pass.",
+    "455 passed in 22 focused suites including pinned Node oracle, branch state and joined writes.",
+    "8/8 P120 active Test262 modes passed. tsc --noEmit and git diff --check clean."
+  ],
+  "limitations": [
+    "Vector cutover at 65536 for indexed/length assignments. Restoration on bounded length assignment only, requires definite retained index presence under path knowledge. Typed reverse guard for residual layouts.",
+    "Conditional key order rewrites stop at depth 32 or cumulative 65536 visits/keys. Original 4096 sparse table work limit and joined array guards retained.",
+    "No full suite or push."
+  ],
+  "artifacts": {
+    "correction-262.log": "f0f518f1ccabc595816243652e7c3b9dd9ff6d48744148c572093de4ad2b2289",
+    "correction-focused.log": "73a052cbffb0a1c72ac71042f70eda4f45ebabf1251848ebd4d4417d6cc8653a",
+    "correction-red-guard.log": "be64533158f503d1ee438a694482b09cc8821a3d052356de2e638050d417e1da",
+    "correction-red.log": "96f918dc4a7513673a0cf2fe99434c6a36fff565876bfdca8f0f1378c3f82ecc",
+    "correction-related.log": "60cc62e721c2b811911ae50ad8096a5176d4a7fed286d3c73af633f21aa30536",
+    "correction-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "task": "P120",
+  "reviewer": "Codex lookahead_review",
+  "verified": "4ba637515a3f81d365838ddcf8f0709b45a05acf",
+  "base": "6513ef14be89363f71ce0f7d078c5698540e0674",
+  "before": {
+    "src/ASTResolvers.ts": "4c6113cd8a5c2601b26590a033f4d4579b9ccc8bb79d6fac93f016eb793c36da",
+    "src/array/joined-write.ts": "4b824bfefe79dc9ecdee0b8ddc2ed6799f189c699816304dc80fe97ae1e02934",
+    "src/array/reverse.ts": "166e9b81e718f875b56f0d4ca0829c419e3acfc15aeaa54c06280e9ac9ce5b1f",
+    "src/execution-context/Heap.ts": "1fa07d9f0dc6b8ce60bc96e44c7e724dcf76342ba7455f11b08f0502f7031180",
+    "test/sparse-array-growth.spec.ts": "2cc9ce4b73d562f0385967f5eb905697fde4bf130cad9a2134eb530e19f55424",
+    "test/test262.spec.ts": "02d2cdcb853efd13a48321a9b8b7a6630e35f757d16625fced74de586300f412"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "4c6113cd8a5c2601b26590a033f4d4579b9ccc8bb79d6fac93f016eb793c36da",
+    "src/array/joined-write.ts": "4b824bfefe79dc9ecdee0b8ddc2ed6799f189c699816304dc80fe97ae1e02934",
+    "src/array/reverse.ts": "166e9b81e718f875b56f0d4ca0829c419e3acfc15aeaa54c06280e9ac9ce5b1f",
+    "src/execution-context/Heap.ts": "1fa07d9f0dc6b8ce60bc96e44c7e724dcf76342ba7455f11b08f0502f7031180",
+    "test/sparse-array-growth.spec.ts": "2cc9ce4b73d562f0385967f5eb905697fde4bf130cad9a2134eb530e19f55424",
+    "test/test262.spec.ts": "02d2cdcb853efd13a48321a9b8b7a6630e35f757d16625fced74de586300f412"
+  },
+  "status": "approved",
+  "node": "v24.21.0",
+  "checks": [
+    "Locked Yarn SHA512 and installed versus archive exact SHA256 for all 71 Array direct JS and length JS cases. Independent current survey in isolated archive confirms all 140 rows and statuses, including 2 metadata blocks, 30 passing files / 60 variants. Native evidence exact match to passing variants. Previous survey recorded 26 passing files, all 4 gains activated. Did not repeat unbounded red candidates.",
+    "Independent corrected SHA survey 140/140 statuses match. 60 active Test262 variants passed. 529 tests across all 25 array suites passed, as did typecheck and aggregate diff --check.",
+    "Isolated archived correction checks original 4097 length assignment followed by shrink/reverse, push and join. Also tested shrink through known conditional own undefined vs holes with aliasing at indices 65536 and 4294967294, plus typed unresolved reversal beside a normal sibling. All seven controls plus survey passed.",
+    "Reviewed resolveBoolean use for retained presence under branch knowledge. Only definitely present values populate the restored vector. Unresolved positions keep the table. Conditional named-key order carried through vector rewrites.",
+    "Rehashed frozen reviewed files before and after verification against fresh git archive of reviewed commit. Both maps match the archived bytes. Base comparison retained separately in baseHashes."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Vector restoration requires bounded length assignment and resolved per-slot presence. Above 65536, storage remains table-backed and some methods stop or lose precision. Sparse storage work capped at 4096, conditional order rewrites capped at 65536 and depth 32. No full suite or push."
+  ],
+  "artifacts": {
+    "reviewer/r2-focused.log": "d347c3360a70166433ce8e2a638fcd2b0e760217a3b3571f3fcbaeca349a0e8c",
+    "reviewer/r2-candidates.json": "23e11fe0ef576d6837c0a61c81c1fafb041ae93c6dd5ecf18042da168c866fb7",
+    "reviewer/r2-focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reviewer/r2-active.log": "3d9e6a68bf65d86396a65130b1d6fad8b0fb08c83f92b38bee758ae13aa25c63",
+    "reviewer/r2-types.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reviewer/r2-probe.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reviewer/r2-active.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reviewer/r2-probe.log": "491c09682559298368ac666baf680a7c6487419bbbbb736995b5072c49f47c39",
+    "reviewer/r2-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reviewer/4ba6375/test/p120-review.spec.ts": "de3175589505a969a0ad3057e6f91d2947c0e8ab7530e4feea19fef69375aa81",
+    "review-round1.json": "2f1060dc4dc45cc277dd59b12f35fd9bcd99956ee642b55ddea08f17c76d9a9c"
+  },
+  "baseHashes": {
+    "src/ASTResolvers.ts": "be1a5fce7c40308405061d412e3dbe3bd6f076a2021c104af71c89c53e2851c1",
+    "src/array/joined-write.ts": "d7f172a1ec959aea5590a3dcea9292b678023fd6b00f697d56e3d988f845e743",
+    "src/array/reverse.ts": "052510a8fd06ca10dc6a5d4f6650c5541291e6f29fac69494e515584ecf65f80",
+    "src/execution-context/Heap.ts": "af493a27f494206cced8ae22573306e725b2415d35e28383662c9b883e84dece",
+    "test/sparse-array-growth.spec.ts": null,
+    "test/test262.spec.ts": "484cb2d0464ff7c8102443001ff9420d794a1f8b5630265fd998824ade06946f"
+  }
+}

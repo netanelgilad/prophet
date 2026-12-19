@@ -174,3 +174,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P118 Symbolic HTTP dispatch through Express Router](../agent-tasks/P118-router-http/task.md) — A property lookup can be concrete even while the request is symbolic. Recording every such decision inflates later joins without refining the request.
 
 - [P119 Request URL cache presence](../agent-tasks/P119-cache-presence/task.md) — Reading undefined does not establish whether an application has attached a cache. Inspect the presence condition as well.
+
+- [P120 Sparse array writes at extreme indices](../agent-tasks/P120-sparse-writes/task.md) — Growing a sparse array changes its length without creating every intervening property. Truncation can make a small definite vector available again.

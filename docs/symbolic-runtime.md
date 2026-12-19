@@ -374,3 +374,7 @@ An internal live host operation can inspect up to 32 synchronous source sites. T
 ## Persistent prototype links for interpreted functions
 
 An interpreted function can have a current internal prototype link in its heap entry. The entry belongs to the execution context, including the heap captured at an effect. A join selects between the effective links on both paths. The initial link remains the fallback when a path has no override. Constructor prototype properties stay ordinary guest properties.
+
+## Sparse array writes at extreme indices
+
+For large array writes the heap can retain a property table with an explicit length and no materialized elements vector. Truncation permits vector recovery at 65536 slots or fewer when the retained layout is definite. Holes, stored undefined and non-index keys remain distinct. Operations requiring a vector may still stop on larger or unresolved layouts.
