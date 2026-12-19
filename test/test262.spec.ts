@@ -1122,6 +1122,18 @@ const activeCorpus = [
   "built-ins/Array/prototype/every/15.4.4.16-8-1.js",
   "built-ins/Array/prototype/every/15.4.4.16-8-11.js",
   "built-ins/Array/prototype/every/15.4.4.16-8-12.js",
+  // Object.create with null and ordinary prototypes, and invalid arguments.
+  "built-ins/Object/create/15.2.3.5-0-1.js",
+  "built-ins/Object/create/15.2.3.5-0-2.js",
+  "built-ins/Object/create/15.2.3.5-1-1.js",
+  "built-ins/Object/create/15.2.3.5-1-2.js",
+  "built-ins/Object/create/15.2.3.5-1-3.js",
+  "built-ins/Object/create/15.2.3.5-1-4.js",
+  "built-ins/Object/create/15.2.3.5-1.js",
+  "built-ins/Object/create/15.2.3.5-2-1.js",
+  "built-ins/Object/create/15.2.3.5-2-2.js",
+  "built-ins/Object/create/15.2.3.5-4-2.js",
+  "built-ins/Object/create/15.2.3.5-4-3.js",
   // P070 complete Object.defineProperty cases.
   "built-ins/Object/defineProperty/15.2.3.6-0-1.js",
   "built-ins/Object/defineProperty/15.2.3.6-0-2.js",

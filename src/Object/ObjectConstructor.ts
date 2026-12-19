@@ -1,10 +1,11 @@
 import { defineProperty } from "./defineProperty";
-import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
-import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull } from "../types";
+import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
 import { tuple } from "@deaven/tuple";
 import { isObjectValue, withValue } from "../conversion/toString";
-import { ESObject } from "../Object";
+import { ESObject, isESObject } from "../Object";
+import { getObjectPrototype } from "./prototype";
 import { withEnumerableOwnProperties } from "./enumeration";
 import { createError } from "../error/Error";
 import { ESString } from "../string/String";
@@ -59,4 +60,42 @@ Object.assign(objectDefineProperty, {
   unmodeledPropertyReads: ["caller", "arguments"],
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
-Object.assign(ObjectConstructor.properties, { keys: objectKeys, defineProperty: objectDefineProperty });
+
+// https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.create
+// Keep the internal prototype link separate from a property named "prototype".
+// Do not inspect inherited fields, copy their values or invoke the prototype.
+const objectCreate = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return withValue(args[0] || Undefined, context, (proto, branch) => {
+    if (isUndefined(proto) || isESBoolean(proto) || isESNumber(proto) || isESString(proto)) {
+      return [ThrownValue(createError("TypeError", ESString())), branch];
+    }
+    if (!isESNull(proto) && proto !== getObjectPrototype() &&
+        (!isESObject(proto) || proto.ownPropertyModel !== "enumerable-data" || proto.unknownProperties ||
+         proto.propertyAccess || proto.hostSlots || proto.unmodeledPrototype || proto.unmodeledOwnPropertyInspection ||
+         proto.unmodeledPropertyReads || proto.unmodeledPropertyWrites || proto.wellKnownSymbols)) {
+      throw new UnsupportedAnalysisError("Object.create requires a null or ordinary prototype");
+    }
+    return withValue(args[1] || Undefined, branch, (properties, ready) => {
+      // ToObject(null) throws. A nonempty string's first enumerable index
+      // contains a primitive, which cannot be a property descriptor.
+      if (isESNull(properties) || (isESString(properties) && typeof properties.value === "string" && properties.value.length)) {
+        return [ThrownValue(createError("TypeError", ESString())), ready];
+      }
+      // Boxed numbers, booleans and empty strings have no enumerable keys.
+      if (!isUndefined(properties) && !isESBoolean(properties) && !isESNumber(properties) &&
+          !(isESString(properties) && properties.value === "")) {
+        throw new UnsupportedAnalysisError("Object.create descriptor map requires ObjectDefineProperties");
+      }
+      return [Object.assign(ESObject(), { prototype: proto }), ready];
+    });
+  });
+}));
+Object.assign(objectCreate.properties, { name: ESString("create"), length: ESNumber(2) });
+Object.assign(objectCreate, {
+  unknownProperties: "Object.create metadata",
+  modeledInheritedProperties: ["call", "constructor", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.create descriptors",
+  unmodeledPropertyReads: ["caller", "arguments"],
+  unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
+});
+Object.assign(ObjectConstructor.properties, { create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty });

@@ -41,11 +41,18 @@ describe("for-in enumeration order and domain", () => {
       const proof = seen.length === 4 && seen[0] === "0" && seen[1] === "1" && seen[2] === "b" && seen[3] === "a";`);
   });
 
-  // Inherited keys are pinned natively (own before inherited, shadowed
-  // inherited keys visited once, deletion reveals) but constructor prototype
-  // objects carry ownPropertyModel "unmodeled" in the VM and Object.create is
-  // unmodeled, so chains stop as legacy host errors until prototype
-  // descriptors are modeled (see the task record's remaining gaps).
+  test("Object.create chains enumerate own keys before unshadowed inherited keys", () => {
+    compare(`const parent=Object.create(null);
+      parent.shared=1; parent.last=2;
+      const child=Object.create(parent);
+      child.first=3; child.shared=4;
+      let keys="";
+      for(const key in child) keys+=key+",";
+      delete child.shared;
+      const proof=keys==="first,shared,last," && child.shared===1;`);
+  });
+
+  // A constructor's default prototype still has unmodeled descriptors.
   test("a chain through an unmodeled prototype stops with the enumeration error", () => {
     expect(() => run(`function P(){}
       P.prototype.p = 1;
