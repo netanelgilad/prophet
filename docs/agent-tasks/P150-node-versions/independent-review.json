@@ -1,0 +1,40 @@
+{
+  "task": "P150",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "verified": "44e62348006a9c0a5464c114a48264b8e1c58c6e",
+  "base": "5f2867543ff2a8b74ac3476c2c077397b86c9f3d",
+  "before": {
+    "src/cli/runtime.ts": "e77f493fe4ed728665d436e16aafd1c8c1b2d756c1691758c288b43f180a76b3",
+    "src/node/process.ts": "4d109931adebe35e4a3d9da868f90a1457d5e0008e5fb20f30b2cc52556d31d4",
+    "test/node-process-versions.spec.ts": "2593ad3fb9ec01a05e13ac34480a0961ca9b51f485017f404c15b34be854bc33"
+  },
+  "after": {
+    "src/cli/runtime.ts": "e77f493fe4ed728665d436e16aafd1c8c1b2d756c1691758c288b43f180a76b3",
+    "src/node/process.ts": "4d109931adebe35e4a3d9da868f90a1457d5e0008e5fb20f30b2cc52556d31d4",
+    "test/node-process-versions.spec.ts": "2593ad3fb9ec01a05e13ac34480a0961ca9b51f485017f404c15b34be854bc33"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-exploratory.log": "e4a28ecd64624623264f51f6fc745e64e63dd3db1895fdd214d3e8022d275cfd",
+    "review-after.txt": "e1c9de8f1aa2918b2b92ff822727251ec5e6b1905a3a7e7865457e4eaa1e7122",
+    "review-files.txt": "8032c6d22bd3527d51f0b883e954422f8828139ebe8f3251117bae44701d18bd",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-before.txt": "e1c9de8f1aa2918b2b92ff822727251ec5e6b1905a3a7e7865457e4eaa1e7122",
+    "review-focused.log": "3b53ea165f06a2864129d4f8ece25296bd3cb1425fa16c467a3c150818e64674",
+    "review-controls.ts": "f7566e7edcfa6e5a6fb7742de3cf3a6a2de414c8e7e6ce6af4902a2d40b6e409",
+    "review-extra.log": "18a2396e93fa830e7469c1557cbd254c5438e1f8e0fc4fbe89c5947fff123178",
+    "review-exploratory.ts": "d3f1f027a07bc627ff25d0273127a711c5ffd2855cdd4428d653ee58dd1e865e",
+    "provenance.json": "cb8b33975b58d38110e509e941583bd7f990c8c108112bab35a0f169e8e03b5f"
+  },
+  "checks": [
+    "121 tests across 5 suites for process, environment, path and CLI imports on frozen 44e6234, typecheck exit 0.",
+    "17 independent controls passed, including native comparison for strict/sloppy inherited writes to versions, folded keys, compound writes, and process.cwd replacement or conditional changes. Confirmed unknown fields, spread and mutation guards retain normal siblings.",
+    "Rechecked provenance.json against yarn.lock archive SHA512 and all seven installed file SHA256 hashes for iconv-lite 0.4.24 and safer-buffer 2.1.2. Native import succeeds, VM follows process.versions.node into streams.js and stops at stream.Transform."
+  ],
+  "limitations": [
+    "Only the explicitly pinned runtime enables versions.node, no assumptions about other components or release aliases. Descriptor inspection, mutation via deletion or redefinition and enumeration guarded.",
+    "Exploratory object-key stores and member ++ stop. Reproduced on ordinary objects, distinct language gaps. Full suite and Express fixture integration left to root."
+  ]
+}

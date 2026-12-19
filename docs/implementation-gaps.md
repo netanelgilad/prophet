@@ -3293,3 +3293,9 @@ No stable gap closes.
 OBJ-001, LIB-001 and TEST-001 retain symbol-bearing stores, incomplete hosts and the four unselected files. See the [survey](agent-tasks/P149-own-symbols/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P149-own-symbols/test262-inventory.json).
 No stable gap closes.
+
+## P150 reconciliation — Pinned Node version in the launch state
+
+LIB-001 and REPORT-001 retain additional version keys, mutation, enumeration and contexts without launch facts.
+TEST-001 retains [46 historical skips](agent-tasks/P150-node-versions/test262-inventory.json).
+No stable gap closes.

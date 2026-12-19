@@ -186,3 +186,7 @@ The unchanged safer-buffer 2.1.2 entry evaluates with the modeled Buffer prototy
 ## Own symbols on complete string-only values
 
 Object.getOwnPropertySymbols returns a fresh empty list only for proven string-only inputs. Incomplete objects, opaque references and intrinsics without exhaustive keys cannot establish absence.
+
+## Pinned Node version in the launch state
+
+The pinned CLI supplies process.versions.node as 24.21.0. Undeclared version data and incomplete metadata remain guarded. No version is inferred from the machine running the analysis.

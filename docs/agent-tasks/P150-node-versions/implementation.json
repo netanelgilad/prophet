@@ -1,0 +1,62 @@
+{
+  "task": "P150",
+  "worker": "/root/uppercase_review",
+  "base": "5f2867543ff2a8b74ac3476c2c077397b86c9f3d",
+  "head": "44e62348006a9c0a5464c114a48264b8e1c58c6e",
+  "verified": "44e62348006a9c0a5464c114a48264b8e1c58c6e",
+  "before": {
+    "src/cli/runtime.ts": "7dea04049a3b15ce573d75eefb8951c52718e29af12adb2c7f6de2b3050860d4",
+    "src/node/process.ts": "ae136aee9aaaf3ed2f27d676a66f5359b4fea9f304410bb97329f4f6e4b9e27f",
+    "test/node-process-versions.spec.ts": null
+  },
+  "after": {
+    "src/cli/runtime.ts": "e77f493fe4ed728665d436e16aafd1c8c1b2d756c1691758c288b43f180a76b3",
+    "src/node/process.ts": "4d109931adebe35e4a3d9da868f90a1457d5e0008e5fb20f30b2cc52556d31d4",
+    "test/node-process-versions.spec.ts": "2593ad3fb9ec01a05e13ac34480a0961ca9b51f485017f404c15b34be854bc33"
+  },
+  "pinned": "v24.21.0",
+  "executableSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "packages": {
+    "iconv-lite@0.4.24": {
+      "archive": ".yarn/cache/iconv-lite-npm-0.4.24-c5c4ac6695-bd9f120f5a.zip",
+      "verifiedLockChecksum": "bd9f120f5a5b306f0bc0b9ae1edeb1577161503f5f8252a20f1a9e56ef8775c9959fd01c55f2d3a39d9a8abaf3e30c1abeb1895f367dcbbe0a8fd1c9ca01c4f6",
+      "files": {
+        "node_modules/iconv-lite/package.json": "6f7c96c32f7d6e0498be71b0ccedaf298bb00ab4dd40c1d63655ec53477db384",
+        "node_modules/iconv-lite/lib/index.js": "77d20e2fd5bcd9e324fb6cfdb909cd06fdaf6a91769adffcf4d7c4c066cce4c3",
+        "node_modules/iconv-lite/lib/bom-handling.js": "c230d25d8e7fbb50960c634b636b71327c409e9a77e67fe9446b566bdcea362d",
+        "node_modules/iconv-lite/lib/streams.js": "25a423eaf41f8dc6bc40cb28189a24e2d63b990ed72c824940bed55d0264ea6d",
+        "node_modules/iconv-lite/lib/extend-node.js": "7b86aebd7175d940c50f60eac1981490962855d9723bf971981ddd703ba6af43"
+      }
+    },
+    "safer-buffer@2.1.2": {
+      "archive": ".yarn/cache/safer-buffer-npm-2.1.2-8d5c0b705e-cab8f25ae6.zip",
+      "verifiedLockChecksum": "cab8f25ae6f1434abee8d80023d7e72b598cf1327164ddab31003c51215526801e40b66c5e65d658a0af1e9d6478cadcb4c745f4bd6751f97d8644786c0978b0",
+      "files": {
+        "node_modules/safer-buffer/package.json": "4247a3a63c45a6a7ced1557fe4dd9d2a163af4915d594b95e5867b69a53edb52",
+        "node_modules/safer-buffer/safer.js": "37f9716144105051ab302f6a0c30a52ff5de7269b9e1173ac22be798fc11ccad"
+      }
+    }
+  },
+  "checks": {
+    "specFirst": "16 failed and 1 passed before implementation. 17 passed after. Final checks include two additional descriptor and CLI controls.",
+    "focused": "280 passed across 12 suites including 19 new tests. See focused.log for suite inventory.",
+    "typecheck": "node .yarn/releases/yarn-3.1.1.cjs typecheck passed",
+    "native": "Pinned Node observed strict/sloppy assignment outcomes, data flags, alias identity, version triple and supportsStreams on untouched iconv-lite source.",
+    "cli": "Decoded CLI graph shares version identity through a symbolic process.cwd override and retains non-writable versions attribute. Unsupported partial reads, writes, reflection and prototype uses retain their known sibling.",
+    "probe": "Unmodified Express reading body-parser.json now encounters stream.Transform in iconv-lite/lib/streams.js. Old rejection test intentionally stale at this commit, migration assigned to root."
+  },
+  "limitations": [
+    "Only process.versions.node is modeled for declared node@24.21.0. process.version and other version fields, descriptor reflection, enumeration, deletion and redefinition remain unsupported.",
+    "No stream.Transform model. Native iconv-lite supports streams, VM import remains incomplete.",
+    "Node host feature, no Test262 activation. Full suite, integration, documentation and push reserved for root."
+  ],
+  "artifacts": {
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red.log": "5b2cdc806ce8541088edba3bd483ccaf2365f9ad5e7dd2bbe1d8e48b7900cb06",
+    "green.log": "542c589c418d0cdc83d6821b33dfc9bf62d160076861bf658bd788b928d8b725",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extra.log": "e97a4d590ae67c2b296d5b2f3c57d04973c5c6c3a6f6ee613d7140008431f769",
+    "frontier.log": "10b22988099d82bfeedd5d0cf8114629108d03a6eef23adeb05c6dfaaa841da7",
+    "focused.log": "66af1e7d8fb6d5dcc236269cf6dbd70af6806eebf46ff99600b9c68ee995bc5c"
+  }
+}

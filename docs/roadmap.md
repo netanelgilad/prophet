@@ -1181,3 +1181,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P148](agent-tasks/P148-safer-buffer/task.md) Guard the missing symbol enumeration feature and model pinned process version reads before advancing more dependencies.
 
 [P149](agent-tasks/P149-own-symbols/task.md) Use registered symbols for concrete identity checks.
+
+[P150](agent-tasks/P150-node-versions/task.md) Trace the next import in the stream setup.

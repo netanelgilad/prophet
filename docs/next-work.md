@@ -1,8 +1,8 @@
-# Next work after P149
+# Next work after P150
 
 ## Current checkpoint
 
-Use registered symbols for concrete identity checks.
+Trace the next import in the stream setup.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

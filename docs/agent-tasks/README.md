@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P150 Pinned Node version in the launch state
+
+[Task](P150-node-versions/task.md), [review](P150-node-versions/review.md)
+and [validation](P150-node-versions/evidence.json). Codex uppercase_review implemented the process and CLI changes.
+Codex exec_review independently reviewed the change.
+
 ## P149 Own symbols on complete string-only values
 
 [Task](P149-own-symbols/task.md), [review](P149-own-symbols/review.md)
