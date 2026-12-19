@@ -3101,3 +3101,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain unsupported open lengths, numeric lengths above the 4096 position budget, extreme writes and partially modeled arrays. The initial survey deadlines are not semantic verdicts. See the [survey](agent-tasks/P117-array-overloads/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P117-array-overloads/test262-inventory.json).
 No stable gap closes.
+
+## P118 reconciliation — Symbolic HTTP dispatch through Express Router
+
+SYM-004 retains limits on conditional reasoning. REPORT-001 retains broader HTTP exploration and real wire delivery. Concrete predicates with expressions and conflicting assumptions still follow ordinary reasoning.
+TEST-001 retains [46 historical skips](agent-tasks/P118-router-http/test262-inventory.json).
+No stable gap closes.

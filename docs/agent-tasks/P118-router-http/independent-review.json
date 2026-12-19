@@ -1,0 +1,44 @@
+{
+  "task": "P118 literal branch facts and Router dispatch",
+  "reviewer": "/root/uppercase_review",
+  "verified": "a7373d226248fa452185d931c1a00b368f2f3124",
+  "head": "a7373d226248fa452185d931c1a00b368f2f3124",
+  "base": "bfbe9a765d2bd035c37bbffb5e2caf45b6c9ad99",
+  "node": "v24.21.0",
+  "verdict": "pass",
+  "baseHashes": {
+    "src/execution-context/branches.ts": "42f252b8fe570a6857c580179eea0e0bc192bc256930fd1b6767795ee7e42a31",
+    "test/concrete-branch-facts.spec.ts": null,
+    "test/debug-import.spec.ts": "05bd26b3f952e18ad86e557475aef6733964cfab1633a3fed7a97d0b8c8b08a8"
+  },
+  "checks": [
+    "21 focused suites 420 passed, typecheck clean, diff --check",
+    "Independent controls on both hashes preserve contradictory literal fact insertion, known not-expression refinement, unresolved branch facts, and unrelated unknowns. 100-read stress reproduces 203 facts including 202 matching literal facts on base and just 1 symbolic fact on head.",
+    "HTTP test uses actual CLI bin/prophet.js and decoded graph plus runFile against unchanged installed and hash-checked Express Router. HEAD fallback consumes PUBLIC_LABEL before end(items), POST invokes end(posted) without reading label. Bind error and waiting histories both retained. Native Node via server.emit for both methods."
+  ],
+  "limitations": [
+    "Single modeled parsed arrival, /items only. Native emit without transport. No claim about response bytes, arbitrary routes, or complete Express coverage.",
+    "Only matching expression-free booleans are elided. No general assumption simplification."
+  ],
+  "artifacts": {
+    "review-prior.log": "368efd9760e4cf94a22b73fd9e0cb9fd2ac6d47cb04bd0d1e6543f13f9a47e03",
+    "review-next.json": "ce8d15e819991529594ac3564a1917bdfdc30b2db58df9cc8e7ab49e4891d120",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-next.log": "b4c6f3e1e90f005a94dd1ed8f71b614ee0199c1f720b5c278e8d0d9ec4c5ca8d",
+    "review-prior.json": "2e353ac3b073a8f5a35a8b868ace23dd7d526d0ea143003a7165043c481adce6",
+    "review-probes.txt": "da4ee9cee29b16da172746c711aa62039e2b18d91d64a67e241747a78fc9f368",
+    "review-tests.log": "25315f89dc82807d25db25f8a285054facd86cae1a89a37ac9c767ac326a2641"
+  },
+  "before": {
+    "src/execution-context/branches.ts": "fe3eb8ecbf893488b591075047534960ee6e9a2878001492e7f27de3429f5557",
+    "test/concrete-branch-facts.spec.ts": "ada73185d666efcb4c2ba2ca998bf367e627463bf743d4761e8ff5dd92778173",
+    "test/debug-import.spec.ts": "580613de030e8a29ac37a5075ae3561e161e4e463b248d057726f7c263befe04"
+  },
+  "after": {
+    "src/execution-context/branches.ts": "fe3eb8ecbf893488b591075047534960ee6e9a2878001492e7f27de3429f5557",
+    "test/concrete-branch-facts.spec.ts": "ada73185d666efcb4c2ba2ca998bf367e627463bf743d4761e8ff5dd92778173",
+    "test/debug-import.spec.ts": "580613de030e8a29ac37a5075ae3561e161e4e463b248d057726f7c263befe04"
+  },
+  "integrity": "Compared frozen archive SHA256 against exact git objects before and after focused replay with no changes detected.",
+  "integrityLog": "323216c2f524dffbd191baa46362bdabc71ba857749e0901dad69896618fea9c"
+}

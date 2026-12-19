@@ -7,6 +7,12 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
 
+## P118 Symbolic HTTP dispatch through Express Router
+
+[Task](P118-router-http/task.md), [review](P118-router-http/review.md)
+and [validation](P118-router-http/evidence.json). Root profiled repeated assumptions, implemented the literal fast path and expanded the real-package CLI checks.
+/root/uppercase_review independently reviewed the change.
+
 ## P117 Array constructor overloads
 
 [Task](P117-array-overloads/task.md), [review](P117-array-overloads/review.md)

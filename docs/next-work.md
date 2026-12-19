@@ -1,8 +1,8 @@
-# Next work after P117
+# Next work after P118
 
 ## Current checkpoint
 
-Compare the full Express Router factory and its handling of a parsed request with Node.
+A single parsed request now reaches the real Express Router. Broaden the histories and include routing conditions and incomplete branches before claiming wider coverage.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

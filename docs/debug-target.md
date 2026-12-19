@@ -146,3 +146,7 @@ Function.prototype.apply reads supported array-like arguments in order and forwa
 ## Array constructor overloads
 
 A numeric argument allocates a bounded sparse array for the Express restore helper. Non-numeric single arguments and multiple arguments populate elements. Invalid numeric lengths throw on the affected path. Open numeric lengths and lengths beyond 4096 remain unfinished.
+
+## Symbolic HTTP dispatch through Express Router
+
+The CLI registers separate GET and POST handlers with the unchanged Express Router. For one parsed /items request, HEAD selects GET and reads PUBLIC_LABEL before end("items"). POST calls end("posted") without that read. The graph also retains bind failure and a waiting server. A pinned Node emit checks handler calls. Wire bytes, client receipt and arbitrary applications remain unverified.

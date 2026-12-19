@@ -170,3 +170,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P116 Ordered Function.prototype.apply calls](../agent-tasks/P116-apply/task.md) — Installing apply changes feature detection in other host models. Verify any listener fast path still distinguishes a replaced method from the intrinsic.
 
 - [P117 Array constructor overloads](../agent-tasks/P117-array-overloads/task.md) — Array(3) contains three absent keys. Array("3") stores a single string. The distinction is observable before any assignment.
+
+- [P118 Symbolic HTTP dispatch through Express Router](../agent-tasks/P118-router-http/task.md) — A property lookup can be concrete even while the request is symbolic. Recording every such decision inflates later joins without refining the request.
