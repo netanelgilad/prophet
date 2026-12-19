@@ -8,7 +8,7 @@ import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
 import { Any } from "../src/types";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
-import { resolveBoolean } from "../src/symbolic";
+import { choiceOf, resolveBoolean } from "../src/symbolic";
 import { decodeGraph } from "./decode-cli-graph";
 import { assertPinnedNode } from "./commonjs/oracle";
 
@@ -72,7 +72,7 @@ function native(env:Record<string,string>={}) {
         const loaded=names.filter(name=>require.cache[require.resolve("body-parser/lib/types/"+name)]);
         const same=value===body ? "body" : loaded.length===1 ? value===body[loaded[0]]
           : loaded.length===names.length && names.every(name=>value[name]===body[name]);
-        process.stdout.write(JSON.stringify({type:typeof value,arity:value.length,
+        process.stdout.write(JSON.stringify({type:typeof value,arity:value.length,exportName:loaded.length===1?value.name:undefined,
           bodyType:typeof body,names,descriptors,loaded,same,hierarchy,classes:classes && classes.length}));
       }
     `],{env,cwd:directory,encoding:"utf8",timeout:10000}));
@@ -92,7 +92,7 @@ const deprecationChecks=["Error.captureStackTrace","process.env.get","process.en
 const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
 // One abstract base class and the 41 concrete status constructors.
 const errorStartup=[...deprecationChecks,...Array(42).fill("util.inherits")];
-const extnameBoundary="Unmodeled host property 'extname': Node POSIX path API";
+
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -119,24 +119,14 @@ function checkBody(value:Any|undefined,ctx:TExecutionContext) {
   expect(new Set(getters).size).toBe(4);
 }
 
-function checkLazyStop(value:Any|undefined,parser:string) {
-  if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
-  expect(value.kind).toBe("unsupported");
-  expect(value.message).toBe(extnameBoundary);
-  // The CommonJS wrapper shifts the extname lookup one line.
-  expect(value.frames[0]).toMatchObject({
-    sourceFile:join(directory,"node_modules/type-is/node_modules/mime-types/index.js"),
-    node:{type:"MemberExpression",loc:{start:{line:17}},property:{name:"extname"}}});
-  const frames=value.frames.map(f=>f.sourceFile);
-  for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
-    expect(frames).toContain(join(directory,path));
-  }
+function checkParser(value:Any|undefined,parser:string) {
+  expect(value).toMatchObject({type:"function",properties:{name:{value:parser},length:{value:1}}});
 }
 
 function transport(diagnostic?:string) {
   const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","100000","--max-events","0","--",entry],
-    {cwd:directory,encoding:"utf8",timeout:30000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+    {cwd:directory,encoding:"utf8",timeout:60000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   expect(cli.error).toBeUndefined();
   expect(cli.status).toBe(diagnostic?2:0);
   expect(cli.stderr).toBe(diagnostic?"prophet: "+diagnostic+"\n":"");
@@ -165,12 +155,12 @@ test("body-parser exports four lazy getters without loading a parser",()=>{
   checkSources(cli.program.sources,bodySources);
 },30000);
 
-for(const parser of parsers)test("reading body-parser."+parser+" loads only the selected parser and reaches mime-types",()=>{
+for(const parser of parsers)test("reading body-parser."+parser+" returns the selected parser after MIME setup",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("body-parser").'+parser+';');
-  expect(native()).toMatchObject({type:"function",loaded:[parser],descriptors:true,same:true,hierarchy:true,classes:41});
+  expect(native()).toMatchObject({type:"function",exportName:parser,arity:1,loaded:[parser],descriptors:true,same:true,hierarchy:true,classes:41});
   const result=analyze();
-  expect(result.status).toBe("analysis-stop");
-  checkLazyStop(result.completion,parser);
+  expect(result.status).toBe("evaluated");
+  checkParser(result.completion,parser);
   const readsFirst=parser==="raw"||parser==="text";
   const read=["debug/package.json","debug/src/index.js","debug/src/node.js","debug/src/debug.js",
     "debug/node_modules/ms/package.json","debug/node_modules/ms/index.js","body-parser/lib/read.js"];
@@ -191,7 +181,7 @@ for(const parser of parsers)test("reading body-parser."+parser+" loads only the 
   expect(callsIn(result.current).map(c=>c.operation)).toEqual([...startup,
     ...(readsFirst?debugStartup.concat(errorStartup):errorStartup.concat(debugStartup)),
     ...(parser==="urlencoded"?deprecationChecks:[])]);
-});
+},60000);
 
 test("conditional lazy access preserves the callable sibling in the CLI graph",()=>{
   writeFileSync(join(directory,entry),`
@@ -201,23 +191,24 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   expect(native({LOAD:"no"})).toMatchObject({same:"body",loaded:[]});
   expect(native({LOAD:"yes"})).toMatchObject({same:true,loaded:["json"]});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
-  expect(result.status).toBe("analysis-stop");
-  for(const {completion} of [result,transport(extnameBoundary)]) {
-    if(!isForkedCompletion(completion))throw Error("Expected both a parser stop and the skipped sibling");
-    expect(completion.state).toBe("partial");
-    expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
-    for(const branch of [completion.consequent,completion.alternate]) {
-      const [done,ctx]=branch;
-      const active=resolveBoolean(completion.condition,ctx.value.knowledge);
-      expect(active).toBe(branch===completion.consequent);
-      const calls=callsIn(ctx);
+  expect(result.status).toBe("evaluated");
+  for(const {completion,current} of [result,transport()]) {
+    const choice=completion && choiceOf(completion);
+    if(!choice)throw Error("Expected parser and body exports");
+    expect(resolveBoolean(choice.condition,current.value.knowledge)).toBeUndefined();
+    const paths=effectPaths(current.value.effects,current.value.knowledge);
+    expect(paths).toHaveLength(2);
+    expect(paths.map(path=>resolveBoolean(choice.condition,path.knowledge))).toEqual([true,false]);
+    for(const path of paths) {
+      const active=resolveBoolean(choice.condition,path.knowledge);
+      const calls=path.events.filter(e=>e.kind==="call").map(e=>e.call);
       expect(calls.map(c=>c.operation)).toEqual([...startup,"process.env.get",...(active?errorStartup.concat(debugStartup):[])]);
       expect(calls[startup.length].args[0]).toMatchObject({value:"LOAD"});
-      if(active)checkLazyStop(done,"json");
-      else checkBody(done,ctx);
+      if(active)checkParser(choice.consequent,"json");
+      else checkBody(choice.alternate,current);
     }
   }
-},30000);
+},90000);
 
 test("Express loads the Router before an object literal prototype setter",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
