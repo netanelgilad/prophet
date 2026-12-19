@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "996e3c8d718592e9f014638dd7a7157a7b83c964",
+  "base": "21170832ea700613b292d14dad141b074c8f3f8f",
+  "before": {
+    "src/execution-context/branches.ts": "6fe821c9a8291b81b8d9332e77dd6c32b3e943af6e2db959eeadb5d9fbd6aa39",
+    "test/branch-state.spec.ts": "e127da2bae3631ffc85dfaab317531d8d749983e62d9bd2a7769ed01234cc35e",
+    "test/debug-import.spec.ts": "11c69e962052f7e78db9b0f22892c1261493698f988891ee8378c91130f272bb"
+  },
+  "after": {
+    "src/execution-context/branches.ts": "6fe821c9a8291b81b8d9332e77dd6c32b3e943af6e2db959eeadb5d9fbd6aa39",
+    "test/branch-state.spec.ts": "e127da2bae3631ffc85dfaab317531d8d749983e62d9bd2a7769ed01234cc35e",
+    "test/debug-import.spec.ts": "11c69e962052f7e78db9b0f22892c1261493698f988891ee8378c91130f272bb"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "bd6411efdb5e6fdd30da4830aa7bdaa5cf203916788c4a0c05655c39ce4327f1",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "c2424a9ca6f9cb3f45c22db896199fe2f1e9ffe34bed27ea3431cf9e3442baab",
+    "review-sequence.log": "6650687fcc2684d5c5b3bb6f7b1fef92636ed8a27e9168a3a124834b8f09720c",
+    "review-old.log": "a9580d4cf3624ae6fcbaa867497ad563099fe02342b693ebb9b0b6cd9e6e97f0"
+  },
+  "checks": [
+    "git diff --check, frozen SHA256 maps and tsc --noEmit clean. Both archived bin/prophet.js SHA256 82cb32b7fc86d7496b0d18866ad4eae1fdf634ab22bfe059e414360b307ed57d.",
+    "CLI and pinned native differential passed on both 6bc077c and 996e3c8. Eight projected traces include bind error, waiting, two singletons and four method pairs with label read only for GET then POST. Jest debug-import suite elapsed 28.773s before and 7.034s after (single observations).",
+    "191 tests in 13 focused suites incl five independent controls on retained conditional holes, order, data properties, inherited functions and conditional presence. Same controls passed before optimization. Verified heap writers replace entries and reuse applies only to identical entries on both paths."
+  ],
+  "limitations": [
+    "Ordered effects compared as sets of projections, not path multiplicity or raw graph identity. GET/POST only at /ticket with two parsed events. Native emits synthetic requests and no network bind.",
+    "No full suite or performance guarantee. Reuse assumes persistent entries remain immutable."
+  ]
+}

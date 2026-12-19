@@ -7,6 +7,12 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
 
+## P122 Two-request conditions through Express Router
+
+[Task](P122-ordered-router/task.md), [review](P122-ordered-router/review.md)
+and [validation](P122-ordered-router/evidence.json). Root added the native two-event comparison and reused unchanged persistent heap entries during branch joins. Root also replaced the outdated counter rejection after the full suite exposed it.
+/root/uppercase_review independently reviewed the change.
+
 ## P121 Joint Boolean proofs across conditional prototype links
 
 [Task](P121-boolean-identity/task.md), [review](P121-boolean-identity/review.md)

@@ -154,3 +154,7 @@ The CLI registers separate GET and POST handlers with the unchanged Express Rout
 ## Request URL cache presence
 
 Newly delivered requests start without a _parsedUrl key. The existing cache field is writable through the ordinary property model. Assigning undefined now creates the key on just the affected path. Other leading underscores remain outside this extension domain.
+
+## Two-request conditions through Express Router
+
+The CLI ticket example registers GET and POST on /ticket. GET arms a closure. A later POST consumes that state and reads TICKET_LABEL. Across the declared horizon, only GET then POST reaches that read. The native comparison covers four pairs, two one-request prefixes, idle and bind error as eight distinct projections. Server events are parsed inputs. No socket delivery or unbounded schedule is inferred.

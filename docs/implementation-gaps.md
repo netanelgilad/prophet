@@ -3125,3 +3125,9 @@ No stable gap closes.
 SYM-004 retains incomplete Boolean reasoning. The new proof accepts only Boolean literals and inputs, negation, selection and Boolean strict equality within four inputs, 64 evaluations and depth 12. Different wrappers may conservatively count as distinct inputs.
 TEST-001 retains [46 historical skips](agent-tasks/P121-boolean-identity/test262-inventory.json).
 No stable gap closes.
+
+## P122 reconciliation — Two-request conditions through Express Router
+
+REPORT-001 and SYM-004 retain wider input and schedule coverage. The set comparison checks distinct projected histories and does not count equivalent graph paths. Completion of end does not establish successful transport.
+TEST-001 retains [46 historical skips](agent-tasks/P122-ordered-router/test262-inventory.json).
+No stable gap closes.

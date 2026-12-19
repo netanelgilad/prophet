@@ -178,3 +178,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P120 Sparse array writes at extreme indices](../agent-tasks/P120-sparse-writes/task.md) — Growing a sparse array changes its length without creating every intervening property. Truncation can make a small definite vector available again.
 
 - [P121 Joint Boolean proofs across conditional prototype links](../agent-tasks/P121-boolean-identity/task.md) — A property can hold under every valuation while the event it describes remains conditional. Check both the property and the event.
+
+- [P122 Two-request conditions through Express Router](../agent-tasks/P122-ordered-router/task.md) — Only identical persistent entries are shared across a join. Changed entries still need guarded presence, descriptor, prototype and value merging.

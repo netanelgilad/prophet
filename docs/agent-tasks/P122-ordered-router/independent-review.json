@@ -1,0 +1,44 @@
+{
+  "task": "P122 persistent joined heap reuse and counter proof correction",
+  "verdict": "pass",
+  "reviewer": "/root/uppercase_review",
+  "base": "a4575ad4b178dc421743e4b4804dcdbd5dd26dc0",
+  "verified": "a71f437ae73fff41fdc9e8adb946a7fca5ea0952",
+  "head": "a71f437ae73fff41fdc9e8adb946a7fca5ea0952",
+  "node": "v24.21.0",
+  "before": {
+    "src/execution-context/branches.ts": "6fe821c9a8291b81b8d9332e77dd6c32b3e943af6e2db959eeadb5d9fbd6aa39",
+    "test/adversarial-counters.spec.ts": "e6a0d2bebe356d44ff9cff03a2f54b02d78e1a39ca9dd6021ec1aa4270269f2a",
+    "test/branch-state.spec.ts": "e127da2bae3631ffc85dfaab317531d8d749983e62d9bd2a7769ed01234cc35e",
+    "test/debug-import.spec.ts": "11c69e962052f7e78db9b0f22892c1261493698f988891ee8378c91130f272bb"
+  },
+  "after": {
+    "src/execution-context/branches.ts": "6fe821c9a8291b81b8d9332e77dd6c32b3e943af6e2db959eeadb5d9fbd6aa39",
+    "test/adversarial-counters.spec.ts": "e6a0d2bebe356d44ff9cff03a2f54b02d78e1a39ca9dd6021ec1aa4270269f2a",
+    "test/branch-state.spec.ts": "e127da2bae3631ffc85dfaab317531d8d749983e62d9bd2a7769ed01234cc35e",
+    "test/debug-import.spec.ts": "11c69e962052f7e78db9b0f22892c1261493698f988891ee8378c91130f272bb"
+  },
+  "baseHashes": {
+    "src/execution-context/branches.ts": "fe3eb8ecbf893488b591075047534960ee6e9a2878001492e7f27de3429f5557",
+    "test/adversarial-counters.spec.ts": "00e071c85c6fd5e70edd6831854cb52dcd9aa17c2e73662eed49ef6bdb645376",
+    "test/branch-state.spec.ts": "7ed6afa304bd2f2a40184b7678b20a79638c72e030439c9c8f1d8069a2aebe5d",
+    "test/debug-import.spec.ts": "580613de030e8a29ac37a5075ae3561e161e4e463b248d057726f7c263befe04"
+  },
+  "priorReview": "review-round1.json",
+  "checks": [
+    "All four changed paths frozen SHA256 before/after match git blobs, three identical to previously reviewed. git diff --check and typecheck clean.",
+    "14 focused suites (210 tests) passed, actual two-event CLI /ticket test passed. Native emit without transport. Five controls reused from prior reviewer plus ten fresh isolated controls passed.",
+    "Direct pure() sees untouched entries as identical, rejects changes via alias, deletion, descriptor creation, restoration, both arms writing same value, and a shared entry changed before a branch. Original snapshot preserved.",
+    "Additional finite-number symbolic counter loops over lengths 0 to 1000000 preserve proof with retained local alias. Guarded alias mutation and mutation preceding nested branch remain analysis stops. Pinned native independent observations on empty and mixed-sign input distinguish cases."
+  ],
+  "limitations": [
+    "Identity criterion depends on existing heap writers replacing entries. Pure() inspects effect and heap identity only. Existing loop guards and binding checks are still needed. No full suite by reviewer."
+  ],
+  "artifacts": {
+    "second-probes.txt": "1d7604837b2ff6d97fa31173c3c25ffcd6b57146c5193d5a320a1db717304bf4",
+    "second-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "second-focused.log": "a178045a3f59141cb40b9e098a1f6c2128540c9728fccb593207785f99ea3313",
+    "second-probes.log": "799f1b20e0eee24aa307e5e409d3eec4a3af0edb2152cdd302d486d75dc4e87f",
+    "second-sequence.log": "a4c10807c04aae665101d4a8ce13ac2bf38539730d543fbc2b8ec48651ebdc41"
+  }
+}

@@ -1,8 +1,8 @@
-# Next work after P121
+# Next work after P122
 
 ## Current checkpoint
 
-Use shared decisions to verify when earlier inputs change later effects, while retaining the observed branch guard.
+The unchanged Router preserves conditions across two requests. Follow the full Express import through body-parser and its lazy exports.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
