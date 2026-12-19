@@ -11,6 +11,12 @@ Published [P107 through P113](P113-router-import/publication.json) together on m
 
 Published [P114 through P122](P122-ordered-router/publication.json) together on master at `f54416d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50545289250).
 
+## P134 UTF-16 character selection
+
+[Task](P134-char-at/task.md), [review](P134-char-at/review.md)
+and [validation](P134-char-at/evidence.json). Codex lookahead_review implemented charAt and migrated unrelated unsupported-operation controls to anchor.
+Codex exec_review independently reviewed the change.
+
 ## P133 Own descriptor inspection
 
 [Task](P133-descriptors/task.md), [review](P133-descriptors/review.md)

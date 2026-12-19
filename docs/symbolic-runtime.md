@@ -414,3 +414,7 @@ The util.inherits model links interpreted constructor prototypes and supports Er
 ## Own descriptor inspection
 
 Object.getOwnPropertyDescriptor takes a fresh snapshot for supported data and function getter slots. Reflection does not invoke a getter or consult inherited values. The key may itself run guest code. Recursive coercion has a depth limit of 16.
+
+## UTF-16 character selection
+
+String.prototype.charAt performs ordered conversion and bounded UTF-16 selection. A known position outside the string yields the empty string. Unresolved segments can prevent an exact answer.

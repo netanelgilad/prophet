@@ -1,8 +1,8 @@
-# Next work after P133
+# Next work after P134
 
 ## Current checkpoint
 
-Follow status-code conversion through charAt.
+Check the metadata changes used to name each generated HTTP error.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

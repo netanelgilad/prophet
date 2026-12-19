@@ -3197,3 +3197,9 @@ No stable gap closes.
 OBJ-001 and LIB-001 retain exotic targets, unresolved keys, stack accessors and incomplete metadata. The 16-level synchronous conversion budget preserves siblings. One file needs additional harness support. See the [survey](agent-tasks/P133-descriptors/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P133-descriptors/test262-inventory.json).
 No stable gap closes.
+
+## P134 reconciliation — UTF-16 character selection
+
+LIB-001 and SYM-004 retain open positions, unknown segments, unclassified conversion hooks and exotic receivers. Limits are 16 nested calls and 4096 segment visits. Eleven complete cases remain inactive. See the [survey](agent-tasks/P134-char-at/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P134-char-at/test262-inventory.json).
+No stable gap closes.
