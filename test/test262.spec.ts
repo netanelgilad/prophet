@@ -1510,6 +1510,9 @@ const activeCorpus = [
 
   "built-ins/Atomics/proto.js",
   "built-ins/ArrayBuffer/undefined-newtarget-throws.js",
+  "built-ins/DataView/constructor.js",
+  "built-ins/DataView/proto.js",
+  "built-ins/SharedArrayBuffer/undefined-newtarget-throws.js",
   "built-ins/TypedArrayConstructors/BigInt64Array/constructor.js",
   "built-ins/TypedArrayConstructors/BigUint64Array/constructor.js",
   "built-ins/TypedArrayConstructors/Float32Array/constructor.js",
