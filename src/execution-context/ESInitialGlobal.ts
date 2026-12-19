@@ -15,6 +15,7 @@ import { ObjectConstructor } from "../Object/ObjectConstructor";
 import { ESNumber, Undefined } from "../types";
 import { parseIntGlobal } from "../number/parse-int";
 import { createGlobalIsNaN } from "../number/global-isnan";
+import { encodeURIComponentGlobal, encodeURIGlobal } from "../string/encode-uri";
 import { decodeURIComponentGlobal, decodeURIGlobal } from "../string/decode-uri";
 import { getErrorConstructor } from "../error/Error";
 import { createAggregateErrorConstructor } from "../error/AggregateError";
@@ -49,6 +50,8 @@ export const ESInitialGlobal = ESObject({
   isNaN: createGlobalIsNaN(),
   decodeURI: decodeURIGlobal,
   decodeURIComponent: decodeURIComponentGlobal,
+  encodeURI: encodeURIGlobal,
+  encodeURIComponent: encodeURIComponentGlobal,
   Infinity: ESNumber(Infinity),
   Math,
   Function: FunctionConstructor,
