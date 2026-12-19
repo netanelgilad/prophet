@@ -674,6 +674,9 @@ test("two HTTP arrivals through Express Layer preserve per-request effects and e
       server.emit("request",{url:"${second}"},response);
       module.exports=bodies;
     `,env);
+    let nativeVisits=0;
+    expect(observed).toEqual([first,second].map(url=>
+      url===hit?"hit"+(++nativeVisits)+":a/b":url===miss?"miss":"invalid"));
     expected.add(observed[0]);
     expected.add(observed.join(","));
   }
