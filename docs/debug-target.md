@@ -110,3 +110,7 @@ A HEAD request can reach GET handlers until an explicit HEAD handler takes prior
 ## Node stack hooks and capture boundaries
 
 The default CLI launch exposes the writable stack limit and hook identities on Error. Capture rejects primitive targets with the native TypeError. Object capture stops before inventing the accessor or invoking a formatter. A declared choice between these targets retains both outcomes.
+
+## Queued requests through Express Route
+
+One parsed HEAD or POST arrival invokes the unchanged registered route on an ordinary record containing method and URL. Only the HEAD fallback reads PUBLIC_LABEL. Both outcomes retain the actual response identity. Direct incoming message dispatch still stops when assigning route at this checkpoint.

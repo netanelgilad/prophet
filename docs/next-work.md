@@ -1,8 +1,8 @@
-# Next work after P104
+# Next work after P105
 
 ## Current checkpoint
 
-A zero-frame capture supports a lazy user formatter. Use supported synchronous sites to model bounded nonzero captures.
+An application-supplied request projection reaches Route.dispatch. Support ordinary writes to the actual incoming request next.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

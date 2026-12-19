@@ -1,0 +1,35 @@
+{
+  "task": "P105 queued parsed HTTP request through original Express Route.dispatch",
+  "worker": "/root/uppercase_review",
+  "head": "cb19ab1504730cfe2a569477a166475080deb6ff",
+  "base": "bcd28b92f00930e8e08182a0351bc2dd4ce0265a",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "test/debug-import.spec.ts": "3e1013b0243412ecab7b33897f09809f53bb090d1682d1f19b737bf4fee8982c"
+  },
+  "checks": [
+    "red.log direct IncomingMessage route assignment confirmed unmodeled API stop",
+    "entry-overwrite.log showed native control rewrote Layer entry before moved CLI invocation. Restored original execution order before native controls.",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/{debug-import,cli-incoming-events,node-http-request-input}.spec.ts 61 passed",
+    "git diff --check clean"
+  ],
+  "domain": "One parsed request at /items, HEAD or POST with complete environment and piped stdout/stderr. Compare waiting, bind failure, HEAD reads PUBLIC_LABEL and calls end(items), POST skips read and calls end(miss) in runFile and actual CLI roots/nodes. Pinned Node emits with direct IncomingMessage and projected ordinary record give identical traces on both methods.",
+  "limitations": [
+    "No real bind or wire transport, body reception, parser or full Express Router. Native control emits with a recording end method and observes PUBLIC_LABEL reads only.",
+    "Direct IncomingMessage still stops on Express req.route assignment. Successful guest code explicitly projects method and url onto a fresh ordinary record and uses original response. No changes to host guards or source packages.",
+    "Focused suites only, no push or docs."
+  ],
+  "evidence": {
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first.log": "938acdd76d12fa9701158d9dd2fa4daa175d53c2c63835e515002f4f85ba9455",
+    "red.log": "3142377d402bd241fa8db3417e8183d50951e2619ee2603b6aab5182c2931ee2",
+    "entry-overwrite.log": "53d811b6903d9b930311cb24af8491013047dfdcc0bf92d54ee983de955e99e0",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "record.py": "c676ce5fd0666fcea8a8f3a7db593d4ca7e19bcebda82b836ce40519fbc0fe01",
+    "final.log": "6330dd754d8177c38bf81629401494f925042b96db8c3a916ddbd2c9a6ded42e",
+    "probe.txt": "a63c11efee07f3ef58008072c1be91f6443e2ab8ee14d12d493d5f98c7b672db",
+    "frozen.txt": "d50257f5bb46936c720632accc9e4504a99391f37aad8f4c30c6dcc24d1a6c55"
+  }
+}

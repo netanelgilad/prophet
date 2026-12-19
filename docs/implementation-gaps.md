@@ -3015,3 +3015,9 @@ No stable gap closes.
 HOST-002 and OBJ-001/002 retain nonzero captures, constructor filters, nonempty targets, inherited accessors, reflection, recursion and default formatting. More than 32 unresolved target keys can stop. Node test-error-prepare-stack-trace.js requires additional harness, child process and default stack support.
 TEST-001 retains [46 historical skips](agent-tasks/P104-lazy-stack/test262-inventory.json).
 No stable gap closes.
+
+## P105 reconciliation — Queued requests through Express Route
+
+HTTP-001/004/006 retain incoming request annotations, full router construction and transport. The reference emits parsed events and records end calls. HEAD response bytes are not established by this observation.
+TEST-001 retains [46 historical skips](agent-tasks/P105-route-events/test262-inventory.json).
+No stable gap closes.

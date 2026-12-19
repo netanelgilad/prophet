@@ -140,3 +140,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P103 Synchronous CommonJS call positions](../agent-tasks/P103-source-sites/task.md) — A call site is a source position on an actual invocation. Identical function objects can be called at different locations.
 
 - [P104 Deferred formatting of zero-frame stacks](../agent-tasks/P104-lazy-stack/task.md) — Snapshot the capture settings at invocation. Resolve the current global Error and formatting hook only when reading an uncached stack.
+
+- [P105 Queued requests through Express Route](../agent-tasks/P105-route-events/task.md) — Preserve the direct request boundary beside the ordinary record projection until the real host object is supported.

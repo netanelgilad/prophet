@@ -1,0 +1,83 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "10732a8925482375d997ac986c51a6d3b25ec5a3",
+  "head": "eae070d3be6465a80b28649fbd75268e176c6b22",
+  "verified": "eae070d3be6465a80b28649fbd75268e176c6b22",
+  "before": {
+    "test/debug-import.spec.ts": "9287b1b300c0d784d936f96cde2c7f06748ac2c1ae972a90e34f4985d58e4613"
+  },
+  "after": {
+    "test/debug-import.spec.ts": "9287b1b300c0d784d936f96cde2c7f06748ac2c1ae972a90e34f4985d58e4613"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "packages": {
+    "express": {
+      "version": "4.22.1",
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "files": {
+        "lib/router/layer.js": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02",
+        "lib/router/route.js": "86db123570815a63dc23aa88d73e1b3dce908692ac2e3cf20fa350d69de63337",
+        "package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b"
+      }
+    },
+    "methods": {
+      "version": "1.1.2",
+      "sha512": "0917ff4041fa8e2f2fda5425a955fe16ca411591fbd123c0d722fcf02b73971ed6f764d85f0a6f547ce49ee0221ce2c19a5fa692157931cecb422984f1dcd13a",
+      "files": {
+        "index.js": "670576bfe96eb9e4fecd1e8c19f491a68b9bfd7da0e7564cd0a3c2ebd3839180",
+        "package.json": "1aea21641646c87a589208a9363141cd2acd503db45c635f8217613c45837c09"
+      }
+    },
+    "array-flatten": {
+      "version": "1.1.1",
+      "sha512": "a9925bf3512d9dce202112965de90c222cd59a4fbfce68a0951d25d965cf44642931f40aac72309c41f12df19afa010ecadceb07cfff9ccc1621e99d89ab5f3b",
+      "files": {
+        "array-flatten.js": "766ca145b6d25e3d60f352a716e8fa1876bcdf362c0767c360cf24f335bc281e",
+        "package.json": "5c5e0e10cfa23f163d1fe68aa57a881d09cac39d720e1361c697b86c4d33e0f5"
+      }
+    },
+    "path-to-regexp": {
+      "version": "0.1.13",
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "files": {
+        "index.js": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7",
+        "package.json": "643e7a3db344a1513c1c7797d2aff9c50fc52cab665233e11768cfbca9f8c0f9"
+      }
+    },
+    "debug": {
+      "version": "2.6.9",
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "files": {
+        "src/node.js": "a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0",
+        "src/debug.js": "d8d1c1d6c387ab67c3f28d78fd0b20b9becd69442db9d3efe110ca464b509c8a",
+        "src/index.js": "9a34fedeb2d269c46ed94e6f13039eb0d16d866dd460ec66fa3acd78122fa9fe",
+        "package.json": "6c3d2c892db282317913ce7c340dd2edccd326bcafd18b644b8738144967d6ee"
+      }
+    },
+    "ms": {
+      "version": "2.0.0",
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "files": {
+        "index.js": "4bd92209cb9dacf3e3773e725acb7aaec43ea9e78540324e4d0f73e5ce9adef7",
+        "package.json": "30fbfaa3840b2f63978ad4bcd7ed8dc24d277b818e4755fe93eda8cb1bc8b74c"
+      }
+    }
+  },
+  "artifacts": {
+    "review.log": "390afce688e3dbde44b35f77bc9abd334fd5deb27d7a11634b70c774bca4fce3",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "git diff --check clean. All added and removed lines match worker cb19ab1 on bcd28b9. implementation.json identifies the earlier cut.",
+    "Verified six package archives against Yarn lockfile, manifests and interpreted sources against archive bytes.",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts: 64 passed. Real CLI subprocess and in-process graph independently inspected for projected dispatch. Despite native helper rewriting entry, run(projected) rewrites original before CLI. Prior Layer CLI runs before native controls.",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck: exit 0.",
+    "Direct dispatch on model IncomingMessage stops at req.route extension. Native emit observed equivalent projected and direct traces for both methods. GET fallback for HEAD reads PUBLIC_LABEL before end(items), POST miss calls end(miss) without label read. Checks request order after listening, method independently resolved under branch facts, response receiver identity, source file and end argument. Waiting and bind error retained."
+  ],
+  "limitations": [
+    "Only a method and url projection on an ordinary request completes in Prophet. No direct IncomingMessage route assignment success, URL matching, full Express Router, parsing or transport.",
+    "One arrival horizon; history set checks categories, not duplicate path count. Filtered observations compare end calls and label reads only. HEAD bytes are not claimed. Native request emit does not bind sockets and uses a recording response."
+  ],
+  "issues": []
+}

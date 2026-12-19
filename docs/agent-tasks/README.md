@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P105 Queued requests through Express Route
+
+[Task](P105-route-events/task.md), [review](P105-route-events/review.md)
+and [validation](P105-route-events/evidence.json). Codex uppercase_review integrated direct and projected request controls. Root reconciled the stack tests during replay.
+Codex lookahead_review independently reviewed the change.
+
 ## P104 Deferred formatting of zero-frame stacks
 
 [Task](P104-lazy-stack/task.md), [review](P104-lazy-stack/review.md)

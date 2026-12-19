@@ -1080,3 +1080,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P103](agent-tasks/P103-source-sites/task.md) Direct CommonJS calls retain supported positions. Continue with stack capture and deferred formatting.
 
 [P104](agent-tasks/P104-lazy-stack/task.md) A zero-frame capture supports a lazy user formatter. Use supported synchronous sites to model bounded nonzero captures.
+
+[P105](agent-tasks/P105-route-events/task.md) An application-supplied request projection reaches Route.dispatch. Support ordinary writes to the actual incoming request next.
