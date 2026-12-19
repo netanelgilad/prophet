@@ -175,6 +175,11 @@ const activeCorpus = [
   "built-ins/String/prototype/toUpperCase/special_casing.js",
   "built-ins/String/prototype/toUpperCase/supplementary_plane.js",
   "built-ins/String/prototype/toUpperCase/this-value-not-obj-coercible.js",
+  // Object literal prototype setters and computed data keys.
+  "annexB/language/expressions/object/__proto__-duplicate-computed.js",
+  "annexB/language/expressions/object/__proto__-duplicate.js",
+  "annexB/language/expressions/object/__proto__-value-null.js",
+  "annexB/language/expressions/object/__proto__-value-obj.js",
   "annexB/language/literals/regexp/quantifiable-assertion-not-followed-by.js",
   "built-ins/RegExp/S15.10.2.8_A2_T10.js",
   "built-ins/RegExp/S15.10.2.8_A2_T11.js",

@@ -57,7 +57,8 @@ import { evaluateSwitch } from "./switch";
 import { evaluateTestLoop } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
-import { prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
+import { ordinaryPrototype } from "./Object/setPrototypeOf";
+import { checkCreationChain, prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
 import { copyDataProperties } from "./Object/enumeration";
 import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
@@ -681,15 +682,14 @@ function evaluatePropertyValue(property: ESTree.Property, name: string, context:
 }
 
 export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (ast, context) => {
-  const target = ESObject();
-  const build = (index: number, current: TExecutionContext): BranchResult => {
+  const build = (target: WithProperties, index: number, current: TExecutionContext): BranchResult => {
     let after = current;
     for (let position = index; position < ast.properties.length; position++) {
       const property = ast.properties[position];
       const next = position + 1;
       if (property.type === "SpreadElement") {
         return bindNormal(evaluate(property.argument, after), (source, afterSource) =>
-          bindNormal(copyDataProperties(target, source, afterSource), (_unused, afterCopy) => build(next, afterCopy)));
+          bindNormal(copyDataProperties(target, source, afterSource), (_unused, afterCopy) => build(target, next, afterCopy)));
       }
       assert(property.type === "Property" && property.kind === "init", "Object literal accessors are not yet supported");
       const entry = property as ESTree.Property;
@@ -703,7 +703,7 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
               return bindNormal(evaluatePropertyValue(entry, selectedName, branch), (item, afterValue) =>
                 tuple(Undefined, writeProperty(target, selectedName, item, afterValue)));
             }));
-          if (needsContinuation(written[0])) return bindNormal(written, (_value, ready) => build(next, ready));
+          if (needsContinuation(written[0])) return bindNormal(written, (_value, ready) => build(target, next, ready));
           after = written[1];
           continue;
         }
@@ -711,18 +711,36 @@ export const ObjectExpressionResolver: ASTResolver<ESTree.ObjectExpression> = (a
         after = key[1];
       } else name = staticPropertyName(entry.key, after);
       if (!entry.computed && !entry.method && !entry.shorthand && name === "__proto__") {
-        return withAnalysisFailureContext(after, () => {
-          throw new UnsupportedAnalysisError("Object literal prototype setters are not yet supported");
-        });
+        // PropertyDefinitionEvaluation evaluates the RHS without inferring
+        // a function name. Primitive values other than null are ignored.
+        return bindNormal(evaluate(entry.value!, after), (rhs, ready) =>
+          withAnalysisFailureContext(ready, () => withMemberChoices(rhs, ready, (parent, branch) => {
+            if (isUndefined(parent) || isESBoolean(parent) || isESNumber(parent) || isESString(parent) ||
+                symbolDescription(parent) !== undefined) return build(target, next, branch);
+            if (!isESNull(parent) && !ordinaryPrototype(parent)) {
+              throw new UnsupportedAnalysisError("Object literal requires a null or ordinary prototype");
+            }
+            checkCreationChain(parent, branch, true);
+            // The partial object has not escaped. Give each path its own
+            // identity and move its prior slots without replaying expressions
+            // or destroying conditional key order and presence.
+            const selected = Object.assign(ESObject(), { prototype: parent });
+            const prior = branch.value.heap && branch.value.heap.get(target);
+            if (!prior) return build(selected, next, branch);
+            const heap = new Map(branch.value.heap || []);
+            heap.delete(target);
+            heap.set(selected, prior);
+            return build(selected, next, ExecutionContext({ ...branch.value, heap }));
+          })));
       }
       const value = evaluatePropertyValue(entry, name, after);
       if (needsContinuation(value[0])) return bindNormal(value, (item, afterValue) =>
-        build(next, writeProperty(target, name, item, afterValue)));
+        build(target, next, writeProperty(target, name, item, afterValue)));
       after = writeProperty(target, name, value[0], value[1]);
     }
     return tuple(target, after);
   };
-  return build(0, context);
+  return build(ESObject(), 0, context);
 };
 
 export const ArrayExpressionResolver: ASTResolver<ESTree.ArrayExpression> = (ast, context) => {

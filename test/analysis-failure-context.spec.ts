@@ -117,19 +117,19 @@ test("a nested failure retains its branch condition and inner scope, not a joine
 });
 
 for (const key of ["__proto__", "'__proto__'"]) {
-  test("unsupported prototype setter keeps earlier initializer effects for " + key, () => {
+  test("unsupported prototype preserves earlier and setter expression effects for " + key, () => {
     const console = createConsoleModel();
-    const initial = setVariablesInScope(nodeInitialExecutionContext, {flag:ESBoolean(),console:console.module});
+    const initial = setVariablesInScope(nodeInitialExecutionContext, {flag:ESBoolean(),console:console.module,unknownParent:{}});
     const [done] = evaluateCode(`
       let n=0;
       if(flag){
-        try { const obj={a:++n,b:console.log("before"),${key}:++n,c:++n}; }
+        try { const obj={a:++n,b:console.log("before"),${key}:(++n,unknownParent),c:++n}; }
         catch(e){ n=99; }
       } else n=4;
     `,initial);
     if(!isForkedCompletion(done))throw Error("Expected both literal and skip paths");
     expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
-    expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+    expect(done.consequent[1].value.scope.n).toMatchObject({value:2});
     expect(console.inspectOutput(done.consequent[1])[0].chunks.map(chunk=>chunk.value)).toEqual(["before\n"]);
     expect(done.alternate[1].value.scope.n).toMatchObject({value:4});
     expect(console.inspectOutput(done.alternate[1])[0].chunks).toEqual([]);
