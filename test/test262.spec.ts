@@ -771,6 +771,10 @@ const activeCorpus = [
   "built-ins/Set/prototype/constructor/set-prototype-constructor-intrinsic.js",
   "built-ins/Set/set-undefined-newtarget.js",
   // P139 WeakMap and WeakSet constructors and call restrictions.
+  // P166 fresh symbol identity and description conversion.
+  "built-ins/Symbol/invoked-with-new.js",
+  "built-ins/Symbol/uniqueness.js",
+  "built-ins/Symbol/desc-to-string-symbol.js",
   "built-ins/WeakMap/constructor.js",
   "built-ins/WeakMap/undefined-newtarget.js",
   "built-ins/WeakSet/constructor.js",

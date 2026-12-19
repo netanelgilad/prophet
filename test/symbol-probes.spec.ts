@@ -36,7 +36,7 @@ test("conditional symbol selections preserve identity and branch correlation",()
 });
 
 for(const expr of ["Symbol.iterator=1","Symbol.toStringTag.description","Symbol.iterator.x=3",
- "Symbol.prototype.toString.call(Math)","Symbol('fresh')","({})[Symbol.iterator]",
+ "Symbol.prototype.toString.call(Math)","Symbol('fresh').description","({})[Symbol.iterator]",
  "Symbol.iterator in {}","({[Symbol.toStringTag]:1})","Object.keys(Symbol.iterator)"])
   test("incomplete symbol use "+expr+" keeps siblings",()=>{
     const [done]=evaluateCode('if(flag){'+expr+';} const proof=true;',

@@ -308,8 +308,9 @@ test("custom Symbol.hasInstance source stops explicitly before pretending to eva
     catch (error) { caught = true; }`,nodeInitialExecutionContext)[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 
-test("unmodeled Symbol creation remains an analysis boundary outside interpreted catch", () => {
-  expect(evaluateCode('try { Symbol("input"); } catch (error) {}',nodeInitialExecutionContext)[0])
+test("fresh Symbol is a primitive and unmodeled description reads stay outside guest catch", () => {
+  compare('const s=Symbol("input");module.exports=!(s instanceof Symbol) && !(s instanceof Object);');
+  expect(evaluateCode('try { Symbol("input").description; } catch (error) {}',nodeInitialExecutionContext)[0])
     .toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
 

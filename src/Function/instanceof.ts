@@ -1,3 +1,4 @@
+import { symbolDescription } from "../Object/symbol-value";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { Any, FunctionBinding, isESBoolean, isESNumber, isESString, isESNull, isUndefined, ThrownValue } from "../types";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
@@ -28,7 +29,8 @@ export function ordinaryHasInstance(ctor: Any, instance: Any, context: TExecutio
     // Bound functions/Proxy objects cannot currently be constructed by the VM.
     // Their internal delegation/traps need models before that surface opens.
     return withValue(instance, branch, (value, afterValue) => {
-      if (isUndefined(value) || isESNull(value) || isESNumber(value) || isESBoolean(value) || isESString(value)) {
+      if (isUndefined(value) || isESNull(value) || isESNumber(value) || isESBoolean(value) || isESString(value) ||
+          symbolDescription(value) !== undefined) {
         return [ESBoolean(false), afterValue];
       }
       if (!isObjectValue(value)) throw new UnsupportedAnalysisError("Unclassified instanceof operand");

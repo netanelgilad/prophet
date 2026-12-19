@@ -1,3 +1,4 @@
+import { symbolDescription } from "../../src/Object/symbol-value";
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { evaluate, nodeInitialExecutionContext } from "../../src";
@@ -81,6 +82,8 @@ function sameValue(left: Any, right: Any): boolean {
 }
 
 function sameValueOperand(value: Any): string | number | boolean | null | undefined | object {
+  // Registered symbols have concrete identity independent of their text.
+  if (symbolDescription(value) !== undefined) return value;
   const result = value as { type?: string; id?: object; expression?: { kind: string } };
   if (
     (result.type === "object" || result.type === "array" || result.type === "function") &&
