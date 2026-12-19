@@ -5,6 +5,8 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
+
 ## P113 Unchanged Express Router import
 
 [Task](P113-router-import/task.md), [review](P113-router-import/review.md)
