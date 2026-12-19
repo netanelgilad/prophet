@@ -1,3 +1,4 @@
+import { createBufferModule } from "../node/buffer-module";
 // Initialize the existing mutually dependent VM built-ins in their public-entry
 // order before importing individual constructors.
 import "../index";
@@ -98,9 +99,10 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
   const net = createNetModel(events, { nextTick, externalEvents });
   const http = createHTTPModel(events, { bind: symbolicTCPBind, nextTick, externalEvents,
     requestInput: environment && environment.requestInput });
+  const buffer = createBufferModule();
   const global = Object.assign(ESObject({
     ...ESInitialGlobal.properties, Math: ESMath, console: consoleModel.module, process: processModel.process,
-    setImmediate: createOpaqueHostFunction("setImmediate")
+    Buffer: buffer.Buffer, setImmediate: createOpaqueHostFunction("setImmediate")
   }, "unmodeled"), { unknownProperties: "Node globals not captured by the automatic starting environment" });
   markUnsupportedBoundaryObject(global);
   Object.assign(global.properties, { global, globalThis: global });
@@ -130,7 +132,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       // Public Node models share identities and one persistent job queue.
       // Filesystem facts are acquired separately from program source.
       https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
-      stream: createStreamModule(), zlib: createOpaqueBuiltinModule("zlib"),
+      buffer: buffer.module, stream: createStreamModule(), zlib: createOpaqueBuiltinModule("zlib"),
       os: createOpaqueBuiltinModule("os"), async_hooks: createOpaqueBuiltinModule("async_hooks"),
       tty: createTTYModule(environment && environment.pipes), util: createUtilModule(),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,

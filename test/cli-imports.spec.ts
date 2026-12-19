@@ -426,3 +426,53 @@ test("calling an opaque noncallable module throws after the argument effect",()=
   expect(result.completion).toMatchObject({value:true});
   expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
 });
+
+for(const name of ["buffer","node:buffer"])test("inspect "+name+" exports before any allocation",()=>{
+  const result=run({"entry.cjs":`
+    const api=require("${name}");
+    function keys(target) {
+      let text="";
+      for(const key in target) {
+        if(!target.hasOwnProperty(key))continue;
+        text+=key+"="+typeof target[key]+",";
+      }
+      return text;
+    }
+    console.log(keys(api));
+    console.log(keys(api.Buffer));
+    console.log(Object.keys(api).join(","));
+    console.log(Object.keys(Buffer).join(","));
+    module.exports=Buffer===api.Buffer && api===require("./again.cjs") &&
+      api.kMaxLength===9007199254740991 && api.kStringMaxLength===536870888 &&
+      Buffer.poolSize===65536 && api.INSPECT_MAX_BYTES===50 && api.Buffer.from===Buffer.from;
+  `,"again.cjs":'module.exports=require("node:buffer");'});
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
+});
+
+for(const expression of ["api.Buffer=1","Buffer.from=1","api.INSPECT_MAX_BYTES=12",
+  "delete Buffer.alloc","Object.getOwnPropertyDescriptor(api,'INSPECT_MAX_BYTES')",
+  "Buffer.alloc(3)","new Buffer(2)","Buffer(1)","Buffer.prototype","Buffer.hasOwnProperty('name')",
+  "Object.keys(api.constants)","api.constants.MAX_LENGTH","({...Buffer})","Object.assign({},Buffer)"])
+  test("buffer API boundary "+expression,()=>{
+    const result=run({"entry.cjs":`
+      const api=require("buffer");
+      if(Math.random()<0.5){ ${expression}; }
+      else module.exports=api.Buffer===Buffer;
+    `});
+    if(!isForkedCompletion(result.completion))throw Error("Expected a fork: "+result.diagnostic);
+    expect(result.completion.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(result.completion.alternate[0]).toMatchObject({value:true});
+  });
+
+test("host enumeration does not assume pristine inherited keys after a write",()=>{
+  const result=run({"entry.cjs":`
+    Object.prototype.additional = 1;
+    if(Math.random()<0.5){ for(const key in Buffer){} }
+    else module.exports=Object.keys(Buffer).length===12;
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected a guarded enumeration "+result.diagnostic);
+  expect(result.completion.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(result.completion.alternate[0]).toMatchObject({value:true});
+});

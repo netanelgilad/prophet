@@ -1,3 +1,5 @@
+import { markPartialIntrinsic } from "../execution-context/Heap";
+import { opaqueStrings } from "../execution-context/opaque-reference";
 import { getOwnPropertyDescriptor } from "./getOwnPropertyDescriptor";
 import { defineProperty } from "./defineProperty";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -34,6 +36,8 @@ const objectKeys = ESBuiltinFunction(function*(_self, args, context) {
     if (isUndefined(value) || isESNull(value)) {
       return [ThrownValue(createError("TypeError", ESString("Cannot convert undefined or null to object"))), initial];
     }
+    const listed = opaqueStrings(value);
+    if (listed) return [ESArray(listed.map(key => ESString(key))), initial];
     return withEnumerableOwnProperties(value, initial, (source, candidates, afterKeys) => {
       const collect = (index: number, keys: string[], current: TExecutionContext): BranchResult => {
         if (index === candidates.length) return [ESArray(keys.map(key => ESString(key))), current];
@@ -123,3 +127,6 @@ Object.assign(ObjectConstructor.properties, {
   getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
   create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty, setPrototypeOf: objectSetPrototypeOf
 });
+// Object.assign also copies enumerable symbols. A string-only key list
+// cannot support it, and a missing property would imply the wrong feature test.
+markPartialIntrinsic(ObjectConstructor, "Object", ["assign"]);

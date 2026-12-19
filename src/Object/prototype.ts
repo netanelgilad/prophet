@@ -1,4 +1,5 @@
 import { sloppyBoxPrototypes } from "../Function/boxing";
+import { opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -69,6 +70,8 @@ export function getObjectPrototype(): TESObject {
         if (isUndefined(self) || isESNull(self)) return [ThrownValue(createError("TypeError", ESString("Cannot convert null or undefined to object"))), branch];
         if (!isObjectValue(self)) throw new Error("Primitive receiver boxing is not yet supported for hasOwnProperty");
         if (typeof (name as TESString).value !== "string") throw new Error("Property keys require a concrete string");
+        const listed = opaqueStrings(self);
+        if (listed && listed.includes((name as TESString).value as string)) return [ESBoolean(true), branch];
         const ownership = (self as WithProperties).unmodeledOwnPropertyInspection;
         if (ownership) throw unsupportedPropertyError(self, `Unmodeled host own-property inspection: ${ownership}`);
         const unsupported = (self as WithProperties).unmodeledPropertyReads;

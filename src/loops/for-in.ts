@@ -1,3 +1,5 @@
+import { getFunctionPrototype } from "../Function/prototype";
+import { opaqueStrings } from "../execution-context/opaque-reference";
 import { loopCompletion } from "./completion";
 import { ESTree } from "cherow";
 import { evaluate, mapCompletions, bindNormal } from "../evaluate";
@@ -107,6 +109,18 @@ function withChainKeys(head: Any, context: TExecutionContext,
     walkContext: TExecutionContext, depth = 0): BranchResult => {
     if (depth > 64) throw new ExecutionBudgetError("For-in prototype depth exceeds 64");
     if (isUndefined(current) || isESNull(current)) return continuation(visible, walkContext);
+    const listed = opaqueStrings(current);
+    if (listed) {
+      // Registered host exports have no inherited enumerable string keys in
+      // the pristine runtime. Never assume this after a prototype mutation.
+      const heap = walkContext.value.heap;
+      if (heap && (heap.has(current) || heap.has(getObjectPrototype()) || heap.has(getFunctionPrototype()))) {
+        throw new UnsupportedAnalysisError("Host enumeration after prototype mutation");
+      }
+      const merged = visible.concat(listed.filter(key => !seen.includes(key)));
+      if (merged.length > 1024) throw new ExecutionBudgetError("For-in key snapshot exceeds 1024 entries");
+      return continuation(merged, walkContext);
+    }
     if (isESString(current) && typeof current.value === "string" && current.value.length > 1024) throw new ExecutionBudgetError("For-in string snapshot exceeds 1024 entries");
     if ([getObjectPrototype(), getStringPrototype(), sloppyBoxPrototypes.number, sloppyBoxPrototypes.boolean].includes(current as any)) {
       const intrinsic = current as WithProperties;
