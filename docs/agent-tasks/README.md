@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P148 Unchanged safer-buffer import and conditional parser dependencies
+
+[Task](P148-safer-buffer/task.md), [review](P148-safer-buffer/review.md)
+and [validation](P148-safer-buffer/evidence.json). Codex root verified newer package paths, classified Symbol stops and corrected the ordinary Boolean lookup regression and two stale match inventories.
+Codex exec_review independently reviewed the change.
+
 ## P147 Typed array factory identity
 
 [Task](P147-uint8-array/task.md), [review](P147-uint8-array/review.md)

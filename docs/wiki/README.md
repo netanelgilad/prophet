@@ -230,3 +230,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P146 Shared Buffer prototype and inherited instance checks](../agent-tasks/P146-buffer-prototype/task.md) — An unclassified input cannot prove that a value lacks a particular prototype.
 
 - [P147 Typed array factory identity](../agent-tasks/P147-uint8-array/task.md) — An inherited function must remain distinguishable from an own override.
+
+- [P148 Unchanged safer-buffer import and conditional parser dependencies](../agent-tasks/P148-safer-buffer/task.md) — A borrowed method can write to a fresh Boolean wrapper without changing the primitive. The same rule must hold while advancing imports.

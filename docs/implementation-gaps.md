@@ -3281,3 +3281,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain typed array construction, storage, factory calls and descriptor inspection. The probes establish factory identity only. See the [survey](agent-tasks/P147-uint8-array/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P147-uint8-array/test262-inventory.json).
 No stable gap closes.
+
+## P148 reconciliation — Unchanged safer-buffer import and conditional parser dependencies
+
+LIB-001, OBJ-001 and REPORT-001 retain symbol creation, lookup, unknown process metadata and future parser behavior. An earlier missing getOwnPropertySymbols feature read in object-inspect limits the meaning of the observed stop until P149. LANG-003 retains legacy fallbacks.
+TEST-001 retains [46 historical skips](agent-tasks/P148-safer-buffer/test262-inventory.json).
+No stable gap closes.

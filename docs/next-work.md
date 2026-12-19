@@ -1,8 +1,8 @@
-# Next work after P147
+# Next work after P148
 
 ## Current checkpoint
 
-Verify safe factory selection and the next parser and Express boundaries in the CLI.
+Guard the missing symbol enumeration feature and model pinned process version reads before advancing more dependencies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
