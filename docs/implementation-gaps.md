@@ -3509,3 +3509,9 @@ No stable gap closes.
 LIB-001, OBJ-001, SYM-004 and TEST-001 retain non-string inputs, open text, revivers, stringify, syntax error messages and inactive files. The global parser accepts at most 65536 UTF-16 units and 128 nested containers. Module loading keeps its previous independent limits. See the [survey](agent-tasks/P185-json-parse/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P185-json-parse/test262-inventory.json).
 No stable gap closes.
+
+## P186 reconciliation — Conditional JSON data through a real dependency
+
+LIB-001, OBJ-001, REPORT-001 and TEST-001 retain Map construction, full Express startup, invalid-text error formatting, arbitrary JSON inputs and unresolved paths. This proof covers two declared valid texts.
+TEST-001 retains [46 historical skips](agent-tasks/P186-json-package/test262-inventory.json).
+No stable gap closes.

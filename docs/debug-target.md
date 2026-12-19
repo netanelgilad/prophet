@@ -322,3 +322,7 @@ Global isFinite and isNaN use the same guest conversion discipline. The result o
 ## Bounded JSON parsing
 
 JSON.parse builds fresh VM data for known strings. A syntax failure produces a guest error. Reviver execution, error formatting and serialization still require separate models.
+
+## Conditional JSON data through a real dependency
+
+The unchanged json-parse-better-errors 1.0.2 package parses two known text alternatives. The declared input flag predicts the last duplicate value and nested data. An own __proto__ key leaves the object prototype intact. Error rewriting remains outside the test.

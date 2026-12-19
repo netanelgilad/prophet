@@ -1,8 +1,8 @@
-# Next work after P185
+# Next work after P186
 
 ## Current checkpoint
 
-Check observable data keys through unchanged package code.
+Enable empty Map and Set construction with guarded iterator identities.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

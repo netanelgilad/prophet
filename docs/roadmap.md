@@ -1254,3 +1254,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P184](agent-tasks/P184-global-isfinite/task.md) Follow the JSON namespace and parse typed data.
 
 [P185](agent-tasks/P185-json-parse/task.md) Check observable data keys through unchanged package code.
+
+[P186](agent-tasks/P186-json-package/task.md) Enable empty Map and Set construction with guarded iterator identities.

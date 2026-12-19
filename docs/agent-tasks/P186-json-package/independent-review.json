@@ -1,0 +1,70 @@
+{
+  "task": "P186 Map boundary and json-parse-better-errors verification",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "verified": "e0f563538505d4484a644d13d87dfd78498c095a",
+  "head": "e0f563538505d4484a644d13d87dfd78498c095a",
+  "base": "4ac82e5cfc714037c6fde00519380c4d2d26cecf",
+  "before": {
+    "test/express-import.spec.ts": "5d00a4e5a34e3954cf7a777eebc2da4743266098844dc302f1e4fa8859aa1a6a",
+    "test/json-package.spec.ts": "98366422a61a490c4d85e6e3dc2db0f270154e5a0179821d52c5340d71d2300b"
+  },
+  "after": {
+    "test/express-import.spec.ts": "5d00a4e5a34e3954cf7a777eebc2da4743266098844dc302f1e4fa8859aa1a6a",
+    "test/json-package.spec.ts": "98366422a61a490c4d85e6e3dc2db0f270154e5a0179821d52c5340d71d2300b"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Both affected suites 12/12 unmodified passed in pinned Node. Express 689 file tree digest validated. No runtime edits.",
+    "Two extra scratch assertions confirmed runFile and CLI transport stop at get-intrinsic/index.js new Map(), original line 98, CommonJS wrapper line 99, columns 105 to 114. Both unconditional and guarded path, including false skipped sibling with process.env.get only. Real CLI exit 2 and exact stderr, graph roots and nodes.",
+    "JSON package verified 1.0.2 package.json and index.js hashes from installed bytes and lock-matched archive. Native both branches, symbolic runFile and CLI graph checked duplicate expectations 3:5 universally true, 1:5 and 3:3 unresolved, 1:3 universally false. No branch dropping observed.",
+    "git diff --check clean, git blob hashes match before and after"
+  ],
+  "archives": {
+    "json-parse-better-errors": {
+      "archive": "json-parse-better-errors-npm-1.0.2-7f37637d19-ff2b5ba2a7.zip",
+      "sha512": "ff2b5ba2a70e88fd97a3cb28c1840144c5ce8fae9cbeeddba15afa333a5c407cf0e42300cd0a2885dbb055227fe68d405070faad941beeffbfde9cf3b2c78c5d",
+      "version": "1.0.2",
+      "package.json": "0cef31721374b7d90ae59b0ced7bd70d57a106edd002b2821741ddcd3ceea6f4",
+      "index.js": "89216d9ffcaf22326ee03bf4ace9e0dda0125e65f1563ad856627d239c8cdd9f"
+    },
+    "get-intrinsic": {
+      "archive": "get-intrinsic-npm-1.3.1-2f734f40ec-c02b3b6a44.zip",
+      "sha512": "c02b3b6a445f9cd53e14896303794ac60f9751f58a69099127248abdb0251957174c6524245fc68579dc8e6a35161d3d94c93e665f808274716f4248b269436a",
+      "version": "1.3.1",
+      "package.json": "4024f3aaa666a7fbb8fb240b940da0eed54713a194aa711c03bd49ecd083ee58",
+      "index.js": "9d7ffea461b855b2425a1bc0c15058ebc8c6af545f7fec4afbe062fa38c0fd47"
+    },
+    "express": {
+      "archive": "express-npm-4.22.1-0ea5210390-38fd76585f.zip",
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "version": "4.22.1",
+      "package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+      "index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140"
+    }
+  },
+  "findings": [],
+  "limitations": [
+    "Express still stops before Map allocation, no complete Express claim. JSON proof covers two valid texts, not revivers or invalid-input error rewriting.",
+    "Independent verification scoped to affected suites, scratch probes and archives."
+  ],
+  "artifacts": [
+    "review-archives.json",
+    "review-before.sha",
+    "review-focused.exit",
+    "review-focused.log",
+    "review-frame.exit",
+    "review-frame.log",
+    "review-frame.txt",
+    "review-negative.exit",
+    "review-negative.log",
+    "review-negative.txt",
+    "review-path"
+  ],
+  "exits": {
+    "review-negative.exit": 0,
+    "review-frame.exit": 0,
+    "review-focused.exit": 0
+  }
+}

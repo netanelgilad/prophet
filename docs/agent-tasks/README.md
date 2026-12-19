@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P186 Conditional JSON data through a real dependency
+
+[Task](P186-json-package/task.md), [review](P186-json-package/review.md)
+and [validation](P186-json-package/evidence.json). Codex root promoted the package observation by exec_review to a two-input proof and updated the Express import frontier.
+Codex lookahead_review independently reviewed the change.
+
 ## P185 Bounded JSON parsing
 
 [Task](P185-json-parse/task.md), [review](P185-json-parse/review.md)
