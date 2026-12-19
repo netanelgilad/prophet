@@ -7,7 +7,9 @@ import { bindNormal } from "../evaluate";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { dataAttributes, getProperties, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
+import { isOpaqueReference } from '../execution-context/opaque-reference';
+import { choiceOf } from '../symbolic';
+import { dataAttributes, getArrayElements, getProperties, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
 import { functionDefinition } from "../Function/definition";
 import { ESObject, isESObject } from "../Object";
 import { propertyKey } from "../operators/hasProperty";
@@ -73,7 +75,7 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
 // Copy its current length slot, preserving any guarded value in the snapshot.
 function arrayLengthDescriptor(array: ArrayValue, context: TExecutionContext): BranchResult {
   const attributes = dataAttributes(array, context);
-  if (!array.shape || !array.properties || array.prototype !== getArrayPrototype() ||
+  if (isOpaqueReference(array) || !array.shape || !array.properties || array.prototype !== getArrayPrototype() ||
       !array.modeledPrototype || array.ownPropertyModel !== "unmodeled" ||
       attributes && attributes.has("length") || ownPropertyPresence(array, "length", context).value !== true) {
     return unsupported("requires a modeled array length");
@@ -84,6 +86,28 @@ function arrayLengthDescriptor(array: ArrayValue, context: TExecutionContext): B
       array.shape.kind !== "elements" || !Array.isArray(array.value) ||
       !array.properties.length || !Object.is(array.properties.length.value, array.value.length))) {
     return unsupported("requires ordinary or symbolic array length storage");
+  }
+  if (!symbolic) {
+    // Initial array storage can differ from the current heap after a write.
+    // A joined sparse representation has no vector but every leaf must
+    // still be a valid array length.
+    const elements = getArrayElements(array, context);
+    const pending: Any[] = [value];
+    let visits = 0;
+    while (pending.length) {
+      if (++visits > 256) throw new ExecutionBudgetError("Array length descriptor exceeds 256 choice nodes");
+      const length = pending.pop()!;
+      const choice = choiceOf(length);
+      if (choice) {
+        pending.push(choice.consequent, choice.alternate);
+        continue;
+      }
+      if (!isESNumber(length) || typeof length.value !== "number" || !Number.isInteger(length.value) ||
+          length.value < 0 || length.value > 0xffffffff || Object.is(length.value, -0) ||
+          (elements !== undefined && (!Array.isArray(elements) || elements.length !== length.value))) {
+        return unsupported("requires coherent current array length storage");
+      }
+    }
   }
   return [ESObject({
     value, writable: ESBoolean(true), enumerable: ESBoolean(false), configurable: ESBoolean(false)

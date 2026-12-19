@@ -1,11 +1,12 @@
+import {opaqueReference} from "../src/execution-context/opaque-reference";
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { runFile } from "../src/cli/runtime";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
-import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
-import { resolveBoolean } from "../src/symbolic";
+import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { resolveBoolean, selectValue } from "../src/symbolic";
 import { Any, ESNumber, TESBoolean, Undefined } from "../src/types";
 import { assertPinnedNode, compareModule, nodeModuleObservation, withModuleGraphFixture } from "./commonjs/oracle";
 
@@ -125,4 +126,37 @@ test("unchanged gopd 1.2.0 exports the intrinsic after probing array length",()=
     expect(result.completion).toMatchObject({value:true});
     for(const file of ["index.js","gOPD.js"]) expect(result.input.sources.has(join(directory,"node_modules/gopd/"+file))).toBe(true);
   });
+});
+
+for(const variant of ["opaque","negative","fractional","NaN","unknown","mismatch","oversized","negative zero"]){
+  test("rejects unverified array length metadata for "+variant,()=>{
+    const a=ESArray<Any>([]);
+    if(variant==="opaque")opaqueReference(a);
+    const length=variant==="negative"?-1:variant==="fractional"?0.5:variant==="NaN"?NaN:
+      variant==="mismatch"?1:variant==="oversized"?0x100000000:variant==="negative zero"?-0:undefined;
+    const context=variant==="opaque"?nodeInitialExecutionContext:ExecutionContext({
+      ...nodeInitialExecutionContext.value,
+      heap:new Map([[a,{properties:{length:ESNumber(length)},elements:variant==="mismatch"?[]:undefined}]])
+    });
+    const [done]=evaluateCode(`
+      const d=Object.getOwnPropertyDescriptor(flag?a:[],"length");
+      const proof=d.writable;
+    `,setVariablesInScope(context,{flag:ESBoolean(),a}));
+    if(!isForkedCompletion(done))throw Error("Expected the invalid storage guard");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}
+
+test("excessive joined descriptor storage preserves the completed sibling",()=>{
+  let length:Any=ESNumber(0);
+  for(let i=1;i<=128;i++)length=selectValue(ESBoolean(),ESNumber(i),length);
+  const a=ESArray<Any>([]);
+  const context=ExecutionContext({...nodeInitialExecutionContext.value,
+    heap:new Map([[a,{properties:{length}}]])});
+  const [done]=evaluateCode('const proof=Object.getOwnPropertyDescriptor(flag?a:[], "length").value===0;',
+    setVariablesInScope(context,{flag:ESBoolean(),a}));
+  if(!isForkedCompletion(done))throw Error("Expected the choice budget");
+  expect(done.consequent[0]).toMatchObject({kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
