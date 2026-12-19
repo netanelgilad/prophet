@@ -1,0 +1,37 @@
+{
+  "task": "P158",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "191b70b187c78818a3086fa079b3389e2905b0dd",
+  "base": "3e848f9cadfbe08a63bfea0276dae35b1cb28bf3",
+  "before": {
+    "src/node/path.ts": "0f533b275ed265d81a7eb2c0368f486987282f5883f8a5a8563dfe648aaa729d",
+    "test/node-path-extname.spec.ts": "7a635b8834a16305496e77d17e43b6c769cc06ecc221fcd89abae85e27a23a3a"
+  },
+  "after": {
+    "src/node/path.ts": "0f533b275ed265d81a7eb2c0368f486987282f5883f8a5a8563dfe648aaa729d",
+    "test/node-path-extname.spec.ts": "7a635b8834a16305496e77d17e43b6c769cc06ecc221fcd89abae85e27a23a3a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "ef19bc607f524396d2ba01695294fda762839ac0b871f950d129fd52d0de2a33",
+    "independent-before.txt": "ef19bc607f524396d2ba01695294fda762839ac0b871f950d129fd52d0de2a33",
+    "independent-checks.json": "9802cacd01bb27dcafb26fa88319d5e798dba93abbb384145491cac10431e842",
+    "independent-extra.log": "f8bfe5aff8393357ec45b9dc2b6b05a4184a020ef3efcdc258d2c2b1314980df",
+    "independent-extra.ts": "a23a99ecf53d601abd3fbf51d52f9b0b257ef6fdc2678e13a4aa8dbae9fe935d",
+    "independent-files": "2047fa341fffc2aa0d3991549fddf25507cc97914693bc7908cb795d262edb05",
+    "independent-tests.log": "41a8375a4348d538a98653e20ef426622f7214ce4c42b42944fea6cdf8ca9859",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-upstream.log": "2958ec8ab54865a0bc0c350034cff7d0ea000bfd1f784e9cf0e5be85a360c8ea"
+  },
+  "checks": [
+    "Frozen archive 191b70b, clean typecheck and 227 focused tests across five suites passed. Examined shared POSIX tail handling, alias retention, TypeError formatting, mixed unsupported paths and call/return/throw effects.",
+    "Two additional controls passed. Direct pinned Node comparisons for extname and parse.ext across 2194 paths, including all 2187 length-seven words over slash, dot and x, UTF-16 edges, long dotted component and detached alias replacement.",
+    "Reverified SHA256 of upstream test/parallel/test-path-extname.js and two common files against saved manifest. Unmodified test passed on pinned Node 24.21.0."
+  ],
+  "blockers": [],
+  "limitations": [
+    "POSIX only. Open symbolic strings, complex invalid-argument diagnostics and unmodeled metadata remain guarded. Complete upstream suite mixes Win32 and common/assert and was only executed natively. No full suite."
+  ]
+}

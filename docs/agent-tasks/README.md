@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P158 POSIX path extension lookup
+
+[Task](P158-posix-extname/task.md), [review](P158-posix-extname/review.md)
+and [validation](P158-posix-extname/evidence.json). Codex exec_review implemented the public path method with guarded choices.
+Codex uppercase_review independently reviewed the change.
+
 ## P157 Guarded Express and MIME dependency paths
 
 [Task](P157-guarded-imports/task.md), [review](P157-guarded-imports/review.md)

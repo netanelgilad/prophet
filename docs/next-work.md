@@ -1,8 +1,8 @@
-# Next work after P157
+# Next work after P158
 
 ## Current checkpoint
 
-Implement prototype setters and path.extname, then rerun both package paths with declared alternatives.
+Remove recursive key collection on large JSON dictionaries.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

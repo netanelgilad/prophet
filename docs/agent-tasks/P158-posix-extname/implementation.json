@@ -1,0 +1,48 @@
+{
+  "task": "P158",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "head": "191b70b187c78818a3086fa079b3389e2905b0dd",
+  "verified": "191b70b187c78818a3086fa079b3389e2905b0dd",
+  "base": "3e848f9cadfbe08a63bfea0276dae35b1cb28bf3",
+  "files": {
+    "src/node/path.ts": "0f533b275ed265d81a7eb2c0368f486987282f5883f8a5a8563dfe648aaa729d",
+    "test/node-path-extname.spec.ts": "7a635b8834a16305496e77d17e43b6c769cc06ecc221fcd89abae85e27a23a3a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "upstream": {
+    "source": "https://github.com/nodejs/node/tree/955266bfdd854cd280dffd47548673914484e4c0",
+    "files": {
+      "test/parallel/test-path-extname.js": "923a9c4d615770ea3aa054756d21046c17883d350fe53dc7dad22ae65bb24048",
+      "test/common/tmpdir.js": "32001ed4697fccbe8d7c4b12312731d2d45d9272157c46b07d09d5ceaaf77727",
+      "test/common/index.js": "bdd2823eaf9c51027edb0b7f0942b8ad000bf3450d9f1840a2212ee7c1121fe0"
+    },
+    "nativeExit": 0,
+    "prophet": "Not activated. Complete file mixes Win32 cases with POSIX, common/assert, for-of and JSON diagnostics."
+  },
+  "checks": [
+    "18 failures before implementation. Initial run corrected the expected shared conditional return for two normal paths and removed an unused test variable. Additional test caught an unguarded inherited call alias mutation, now guarded for extname only.",
+    "334 tests passed across 8 suites. Final typecheck exit 0. 26 new specs compare 134 path spellings, pinned parse /.. distinction, detached calls, replacements, aliases, invalid argument messages and effect order. Symbolic proofs and unresolved siblings checked.",
+    "Complete unmodified upstream test-path-extname.js with upstream common and tmpdir ran against Node v24.21.0 with exit 0. This is native confirmation only."
+  ],
+  "limitations": [
+    "POSIX only. Finite string choices and known primitives supported. Open string paths and unmodeled diagnostic kinds including objects and Symbols remain unsupported. Open numbers retain guest throw with unknown message.",
+    "No path containment or filesystem claims. Function descriptor reflection and call shadow writes guarded. No integration fixture edits, full suite or push."
+  ],
+  "artifacts": {
+    "types.log": "a6aed8c2c043f1d07d830cb670c0ac84a0b2a15411e0a45442b14911e9b0f0f1",
+    "upstream-sha256.txt": "94956185f6c1b1ca47b66f63ede4bcaefe17ba8b25bfd8d28435c0b17a3e329a",
+    "first.log": "3f9c0e19f400d0f1aef42c4549a7eec45d8d39b14b64955be402a77292d739b8",
+    "red.log": "3ede10735a66446ec31b826cdb0024ff287f3cd6bba6a851591101b29c5837ae",
+    "second.log": "7dcb36f26e61b92ac6b078f9fedcb0e7b897e8806bde90f86c2484d2fddd96c4",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test-path-extname.js": "923a9c4d615770ea3aa054756d21046c17883d350fe53dc7dad22ae65bb24048",
+    "types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-red.log": "39a87b888bdd044cb515158327dbe583ab4f3844d1803c238af8012efd2b1609",
+    "final-focused.log": "14e76ce32ea2898627fbbba3cb202fef361533fe532b7182b3bedc9391018cd1",
+    "upstream-native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream-native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "focused.log": "05346453dfb3971ef4a620eab0ee6f9023cdd60e61913c8d49af1b9adc181c90"
+  }
+}

@@ -218,3 +218,7 @@ Node util.inspect.custom exposes a stable Symbol(nodejs.util.inspect.custom) ide
 ## Guarded Express and MIME dependency paths
 
 The Express entry reads object-inspect/util.inspect.js and stops at a prototype setter in object-inspect. The four lazy parser reads load iconv-lite and mime-db and stop at path.extname in the nested mime-types entry. The decoded CLI graph retains the alternative that skips loading.
+
+## POSIX path extension lookup
+
+POSIX path.extname handles declared path choices, dot segments and invalid arguments. The pinned upstream file also requires Win32 and test harness modules beyond this model.

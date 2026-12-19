@@ -250,3 +250,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P156 Node custom inspection symbol](../agent-tasks/P156-inspect-custom/task.md) — A metadata read may succeed without proving anything about later callbacks.
 
 - [P157 Guarded Express and MIME dependency paths](../agent-tasks/P157-guarded-imports/task.md) — Prior initializer writes and console output belong on the stopped path. The skip path gets neither.
+
+- [P158 POSIX path extension lookup](../agent-tasks/P158-posix-extname/task.md) — The extension returned by path.parse can differ from extname for dot segments.

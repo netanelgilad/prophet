@@ -3341,3 +3341,9 @@ No stable gap closes.
 LANG-003, LIB-001, OBJ-001 and REPORT-001 retain object literal prototype creation, POSIX extname, actual parsing and full Express setup. The declared LOAD choice covers import and skip only.
 TEST-001 retains [46 historical skips](agent-tasks/P157-guarded-imports/test262-inventory.json).
 No stable gap closes.
+
+## P158 reconciliation — POSIX path extension lookup
+
+LIB-001 and REPORT-001 retain Win32, unknown path contents and additional upstream harness support.
+TEST-001 retains [46 historical skips](agent-tasks/P158-posix-extname/test262-inventory.json).
+No stable gap closes.
