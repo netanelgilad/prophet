@@ -1185,3 +1185,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P150](agent-tasks/P150-node-versions/task.md) Trace the next import in the stream setup.
 
 [P151](agent-tasks/P151-transform-prototype/task.md) Support descriptor maps for ordinary prototype creation.
+
+[P152](agent-tasks/P152-symbol-identity/task.md) Share the same primitive identity model with host metadata.

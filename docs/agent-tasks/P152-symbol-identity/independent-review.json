@@ -1,0 +1,70 @@
+{
+  "task": "P152",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "40dea509687f91dea575b0638089364faedc7ed9",
+  "base": "958e0884fa76c00786a0ed9129aa558bf37cb4ee",
+  "before": {
+    "src/ASTResolvers.ts": "2492cf190932db45b9bd492b8e52bcf2fec98c5f86937b1e867d6055c4078d74",
+    "src/Object/ObjectConstructor.ts": "34f3657fff18ddc51f0bdbb54b9dfdfde8653f827d3cc3947c84ebb4f7f88d5e",
+    "src/Object/prototype.ts": "1badc0f599219be2f565775986fe0a0a53e6af22d8b0ae4ac6333e1eb3f0a285",
+    "src/Object/symbol-probes.ts": "0b92c214899de107330c3a1aded23dc7f11197a41fbf8a4d75757e3d5b226b98",
+    "src/Object/symbol-value.ts": "b6c8a1e0f96a87b25c7693043e58f7286602b8fab51a9af8f731bbd7f2a99036",
+    "src/array/join.ts": "c168249609b4fd722d92ff11ed8149495f7757a55888191206ae3d5ab565db56",
+    "src/array/joined-write.ts": "5e0397b3ed16e7f920ac6041da5fdc4c513afc4191c7a0f8210be7f49882d371",
+    "src/boolean/ESBoolean.ts": "d2a1cf4a75b9728fa988e435b8ad38dac7d6aa0a2ef2ae45d0061d1b5708ff81",
+    "src/conversion/toString.ts": "e483c2fd7e888abfdfc477e102239dd372fb3963b810fb2a5c059533ef24e7b7",
+    "src/execution-context/ESInitialGlobal.ts": "7b3c8f4af1ab2f29176501bac53b39527b55a35834ff7b889e9fe762eae75c2d",
+    "src/operators.ts": "5845ceddedf2fab36aa07bf27eb02a65417cab6aab00608040e601b5bcd9baaf",
+    "src/string/String.ts": "1da74eb38d028fd867d28067bc7ebb26892cb4adbbd1ce037bf330e3bdcbaf3b",
+    "src/symbolic/index.ts": "fbbbc673195827b66c936fa17bb4844848f0077ff0ff79af60892052f79c1463",
+    "test/symbol-operators.spec.ts": "bebbc803e7896115ed46503d2ef1eac6e8b8bf91493b79599a79d8b6c99b73bc",
+    "test/symbol-probes.spec.ts": "12223c9fde961c39546bab172f1797c0c04585b8593bfee3b3fe52266e2eb645"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "2492cf190932db45b9bd492b8e52bcf2fec98c5f86937b1e867d6055c4078d74",
+    "src/Object/ObjectConstructor.ts": "34f3657fff18ddc51f0bdbb54b9dfdfde8653f827d3cc3947c84ebb4f7f88d5e",
+    "src/Object/prototype.ts": "1badc0f599219be2f565775986fe0a0a53e6af22d8b0ae4ac6333e1eb3f0a285",
+    "src/Object/symbol-probes.ts": "0b92c214899de107330c3a1aded23dc7f11197a41fbf8a4d75757e3d5b226b98",
+    "src/Object/symbol-value.ts": "b6c8a1e0f96a87b25c7693043e58f7286602b8fab51a9af8f731bbd7f2a99036",
+    "src/array/join.ts": "c168249609b4fd722d92ff11ed8149495f7757a55888191206ae3d5ab565db56",
+    "src/array/joined-write.ts": "5e0397b3ed16e7f920ac6041da5fdc4c513afc4191c7a0f8210be7f49882d371",
+    "src/boolean/ESBoolean.ts": "d2a1cf4a75b9728fa988e435b8ad38dac7d6aa0a2ef2ae45d0061d1b5708ff81",
+    "src/conversion/toString.ts": "e483c2fd7e888abfdfc477e102239dd372fb3963b810fb2a5c059533ef24e7b7",
+    "src/execution-context/ESInitialGlobal.ts": "7b3c8f4af1ab2f29176501bac53b39527b55a35834ff7b889e9fe762eae75c2d",
+    "src/operators.ts": "5845ceddedf2fab36aa07bf27eb02a65417cab6aab00608040e601b5bcd9baaf",
+    "src/string/String.ts": "1da74eb38d028fd867d28067bc7ebb26892cb4adbbd1ce037bf330e3bdcbaf3b",
+    "src/symbolic/index.ts": "fbbbc673195827b66c936fa17bb4844848f0077ff0ff79af60892052f79c1463",
+    "test/symbol-operators.spec.ts": "bebbc803e7896115ed46503d2ef1eac6e8b8bf91493b79599a79d8b6c99b73bc",
+    "test/symbol-probes.spec.ts": "12223c9fde961c39546bab172f1797c0c04585b8593bfee3b3fe52266e2eb645"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "13f3f1ae4f54f80448bcfe75b72cb6f337f8dbb8355d69e9379fbd7c8acf7287",
+    "independent-before.txt": "13f3f1ae4f54f80448bcfe75b72cb6f337f8dbb8355d69e9379fbd7c8acf7287",
+    "independent-checks.json": "b4b5dbe23decae44cbef489d3e7abfe69e18b7dfe6ef383c3c29b5cc8ddfa88e",
+    "independent-cli.log": "edb5ecd9205a9fb57e05512a2cdbd71499671c2488c583cc8fff9f22c1c7e9a1",
+    "independent-cli.ts": "735356a69cbb0f9489f0fabc6e8da88802dbc8f4bc0f415e749ab0c5493eddd3",
+    "independent-conditional.json": "fe60fa30f2100fd251c0ce24ad467b617cfbe0230b45a804b7162218702c2568",
+    "independent-files": "98dac023b02ce20b586e2c4378844efce0dd68a6be3f2a9f33abf3d2624295c0",
+    "independent-grid.json": "4de7350fd4895e0402ee6f41fc5937477326321f66016b73402979a2cae94b1b",
+    "independent-grid.log": "5fe6d68ffd16b08e42380d0f4684bb1df656b932f0cd48dcefbdaea623985333",
+    "independent-mixed.json": "e3c27393f894cbb0c95ae08c53fa3a7d28f55e1cf301f3c82647f509d6f14c96",
+    "independent-opaque.json": "8d9d2a93267eaf2881ed563473443dac70be5259f7fcd2142305cca65543e50a",
+    "independent-tests.log": "01ab45a0fa1acc5f32099df036a46e6cff120edb6f6c2077f967efe49e396647",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Aggregate git archive 40dea50, clean typecheck and 237 focused tests across eight suites passed.",
+    "Re-ran prior 103-expression concrete grid, 38 conditional controls and 12 opaque controls. hasOwnProperty partial conversion stops without a fabricated TypeError. Unknown operand identity remains unresolved. Partial array length assignment correctly guards before Symbol TypeError.",
+    "All 98 mixed probes returned VM outcomes. 91 confirmed the Symbol TypeError branch, seven selected join probes explicitly unsupported. No host exceptions in the mixed probes.",
+    "Five direct CLI graph tests retained TypeError against unsupported siblings for x++, a.length=x, x(), x-1 and explicit unsupported for [x].join()."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Mixed Symbol join still stops for the whole selected element. It preserves unrelated outer branches only.",
+    "Preexisting generic gaps remain for Object.prototype.propertyIsEnumerable, String wrapper construction, member updates and unsupported compound assignment. Direct evaluator lacks the CLI JSON global.",
+    "No full suite or Test262 expansion. Earlier survey and native evidence remain separate."
+  ]
+}

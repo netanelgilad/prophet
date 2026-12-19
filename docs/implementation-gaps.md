@@ -3305,3 +3305,9 @@ No stable gap closes.
 LIB-001 and OBJ-001 retain construction, invocation, stream events and unknown inheritance.
 TEST-001 retains [46 historical skips](agent-tasks/P151-transform-prototype/test262-inventory.json).
 No stable gap closes.
+
+## P152 reconciliation — Symbol identity, conversion and guarded numeric paths
+
+LIB-001, OBJ-001, SYM-004 and TEST-001 retain fresh symbols, registry calls, key storage, boxing, selected joins and partial receivers. LANG-003 retains member updates, additional compound operations and unsupported coercions. See the [survey](agent-tasks/P152-symbol-identity/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P152-symbol-identity/test262-inventory.json).
+No stable gap closes.

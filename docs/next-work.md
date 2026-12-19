@@ -1,8 +1,8 @@
-# Next work after P151
+# Next work after P152
 
 ## Current checkpoint
 
-Support descriptor maps for ordinary prototype creation.
+Share the same primitive identity model with host metadata.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

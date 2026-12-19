@@ -1,0 +1,53 @@
+{
+  "task": "P152",
+  "status": "changes-requested",
+  "reviewer": "Codex lookahead_review",
+  "verified": "49a6cd5a40e0a24002a38043d4819e00681b7329",
+  "base": "f87229a1073e228784a69d79433e9adc608bbd61",
+  "before": {
+    "src/ASTResolvers.ts": "d20917dba9be01977b0f83b326d448f35534c1784f412bbc5361fb25e6bcdf04",
+    "src/Object/symbol-probes.ts": "0b92c214899de107330c3a1aded23dc7f11197a41fbf8a4d75757e3d5b226b98",
+    "src/Object/symbol-value.ts": "b6c8a1e0f96a87b25c7693043e58f7286602b8fab51a9af8f731bbd7f2a99036",
+    "src/boolean/ESBoolean.ts": "921b54f74a7127bbdf0c81a3fb85a0a37d3c05bda3748876114f6fd9174b7a05",
+    "src/conversion/toString.ts": "59ec529fc40c9d2bffa06192a58f816da8684cbd9aafef3666b010d77d9d1bb8",
+    "src/execution-context/ESInitialGlobal.ts": "7b3c8f4af1ab2f29176501bac53b39527b55a35834ff7b889e9fe762eae75c2d",
+    "src/string/String.ts": "1da74eb38d028fd867d28067bc7ebb26892cb4adbbd1ce037bf330e3bdcbaf3b",
+    "src/symbolic/index.ts": "a3af7c4185ccd97160868d2783704febd95c3fcd2a52977eddbdea3a6e004d1f",
+    "test/symbol-probes.spec.ts": "9c890c01cf3f063081a5a85016dd99f6979e3ffff206e39b3c793edc837bf9a6"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "d20917dba9be01977b0f83b326d448f35534c1784f412bbc5361fb25e6bcdf04",
+    "src/Object/symbol-probes.ts": "0b92c214899de107330c3a1aded23dc7f11197a41fbf8a4d75757e3d5b226b98",
+    "src/Object/symbol-value.ts": "b6c8a1e0f96a87b25c7693043e58f7286602b8fab51a9af8f731bbd7f2a99036",
+    "src/boolean/ESBoolean.ts": "921b54f74a7127bbdf0c81a3fb85a0a37d3c05bda3748876114f6fd9174b7a05",
+    "src/conversion/toString.ts": "59ec529fc40c9d2bffa06192a58f816da8684cbd9aafef3666b010d77d9d1bb8",
+    "src/execution-context/ESInitialGlobal.ts": "7b3c8f4af1ab2f29176501bac53b39527b55a35834ff7b889e9fe762eae75c2d",
+    "src/string/String.ts": "1da74eb38d028fd867d28067bc7ebb26892cb4adbbd1ce037bf330e3bdcbaf3b",
+    "src/symbolic/index.ts": "a3af7c4185ccd97160868d2783704febd95c3fcd2a52977eddbdea3a6e004d1f",
+    "test/symbol-probes.spec.ts": "9c890c01cf3f063081a5a85016dd99f6979e3ffff206e39b3c793edc837bf9a6"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "blockers": [
+    "Object.prototype.hasOwnProperty.call({}, Symbol.iterator) returns false in pinned Node, VM catches fabricated TypeError. Also applies to a key object returning Symbol.iterator. Actual CLI confirms incorrect completion.",
+    "An unclassified embedding operand {} proves unequal to Symbol.iterator in both operand orders. Unknown identity should be retained.",
+    "Legacy host errors lose conditional siblings for registered symbol arithmetic, comparison, unary numeric operators, update, array join/length, direct call, Object and Object.prototype conversions. Unregistered symbol String/Boolean also leak host exceptions. See grids for baseline unsupported operators."
+  ],
+  "checks": [
+    "384 tests across 10 suites and noEmit typecheck passed. Frozen 11-file upstream survey, 10 executable modes, 5 metadata blocked, no whole files green. Native evidence 20 variants pass.",
+    "Independent bounded expression controls comparing pinned Node vm with direct evaluation, guarded conditional cases and unclassified inputs. Actual CLI retains first-class symbol aliases, distinct descriptions and typed JSON presence stop.",
+    "Coercion, identity, metadata writes, brand and computed key probes. Explicit Symbol calls, literals, prototype mutations, strict receiver and registered Symbol toString identity behave as expected or guard."
+  ],
+  "limitations": [
+    "Existing direct evaluator without declared global JSON catches a ReferenceError, real CLI correctly returns typed unsupported. Unsupported syntax unrelated to the new feature was not treated as a new regression. No full suite."
+  ],
+  "artifacts": [
+    "review-types-49a6cd5.log",
+    "review-focused.log",
+    "review-summary.json",
+    "review-grid.json",
+    "review-conditional.json",
+    "review-opaque.json",
+    "review-transport.json"
+  ]
+}

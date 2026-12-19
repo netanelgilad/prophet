@@ -238,3 +238,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P150 Pinned Node version in the launch state](../agent-tasks/P150-node-versions/task.md) — Runtime version is part of the input state.
 
 - [P151 Node Transform identity and prototype](../agent-tasks/P151-transform-prototype/task.md) — A callable export lets the interpreter follow setup without running a stream.
+
+- [P152 Symbol identity, conversion and guarded numeric paths](../agent-tasks/P152-symbol-identity/task.md) — A TypeError proof needs both a known symbol and a classified operation. Partial writes must be checked first.

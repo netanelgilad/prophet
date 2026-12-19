@@ -15,6 +15,12 @@ Published [P123 through P131](P131-express-frontier/publication.json) together o
 
 Published [P132 through P140](P140-conditional-imports/publication.json) together on master at `9e4ea61` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50547886807).
 
+## P152 Symbol identity, conversion and guarded numeric paths
+
+[Task](P152-symbol-identity/task.md), [review](P152-symbol-identity/review.md)
+and [validation](P152-symbol-identity/evidence.json). Codex root implemented well-known symbols, corrected conversion and guarded partial arrays. Codex exec_review implemented operator semantics.
+Codex uppercase_review independently reviewed the change.
+
 ## P151 Node Transform identity and prototype
 
 [Task](P151-transform-prototype/task.md), [review](P151-transform-prototype/review.md)

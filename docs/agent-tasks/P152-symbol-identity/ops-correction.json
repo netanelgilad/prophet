@@ -1,0 +1,29 @@
+{
+  "task": "P152 operator corrections",
+  "base": "49a6cd5a40e0a24002a38043d4819e00681b7329",
+  "head": "351ba81b954868ff6fb05acc037e501290b59fa7",
+  "files": {
+    "src/ASTResolvers.ts": "8a07976e2bcce24b47b03e918f36e9c88e17d48ebf08533e45681f24dc953100",
+    "src/operators.ts": "484b8b7dbc41100474e754657e575da282320bf9acab7ad7a1609fa6e990f24d",
+    "test/symbol-operators.spec.ts": "a8a111fd74693ebcf68d4a803f7e93fe04cac62ef8c4749b94c57f54e2a3525e"
+  },
+  "implementer": "Codex exec_review",
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "42 red of 43 before change. Initial 43 green. 1 red on second round for unsupported exponentiation beside Symbol throw. Final 50 green, 445 passed in 14 suites total, final typecheck 0.",
+    "Pinned Node via compareModule for 16 binary operators in both positions and 13 unary, identifier updates, compound writes, call and length operations. Includes argument and expression order. No complete additional upstream tests activated in this correction."
+  ],
+  "limitations": [
+    "Nonidentifier updates and unsupported compound assignments retain legacy analysis failures. Existing supported +=, |=, <<= use shared operator logic. No general numeric implementations for **, &, ^, >>, >>>. Selected missing operators beside symbol failures stop with typed unsupported.",
+    "Object coercion requiring prior user work is guarded. Symbol keys, equality and other conversions are separate. Selection uses existing 16-deep 256-node finite member dispatch budget."
+  ],
+  "artifacts": {
+    "ops-red2.log": "6c0009597874fd8cc95aa5da6ffcfe8d9ece6ad09805187ed3ceadbd0e5f9309",
+    "ops-red.log": "1a6d192c13341e4544a5162f81c7e7f9e72e0baf7004571fd3ecc846fd431628",
+    "ops-focused.log": "170f3e39d341aad1b2b2dfaf7b5728e8141dfda9b44f19878dc6d36ccb9a6b0f",
+    "ops-types2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ops-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ops-first.log": "af4d5bd712f00eb7af835d22f46e26fd835dd04ad6b0e36f46f9c144c3136528"
+  }
+}

@@ -194,3 +194,7 @@ The pinned CLI supplies process.versions.node as 24.21.0. Undeclared version dat
 ## Node Transform identity and prototype
 
 The stream and node:stream exports share a Transform function and its prototype. The model guards calls, construction and unknown properties. No stream event is inferred.
+
+## Symbol identity, conversion and guarded numeric paths
+
+Symbol.iterator and Symbol.toStringTag have stable VM identities, truth, explicit text and primitive conversion failures. The model guards unclassified operands and separates supported failures from unsupported sibling work. No symbolic property store or registry is inferred.

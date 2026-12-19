@@ -1,0 +1,110 @@
+[
+  {
+    "file": "built-ins/Symbol/iterator/cross-realm.js",
+    "sha256": "0943ebbe2730bbb16cba1ce0b264f1c52373f5325aa4a36adf461e3c1619658f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/iterator/prop-desc.js",
+    "sha256": "3187f72864c9dcc48d7f45c8cb87527172c1e33dfb22bcb734ff02a448e963a4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/length.js",
+    "sha256": "fe42fbca73cfff9453fa55b80a29ce1b68cc27dec513dad873214d5be70ecb10",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/name.js",
+    "sha256": "3517e8f2bfe69b154594fd4900a10356359cf40b2929f46de97fab01b5eafac4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/prop-desc.js",
+    "sha256": "2e4eae9439274db9ad30a117f63da2458a51e67a796c08487d464088d9000d8c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/toString-default-attributes-non-strict.js",
+    "sha256": "bfa84dc53f081750ebae622d164f05874b21aca7958fe374a202a3d75ba83442",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/toString-default-attributes-strict.js",
+    "sha256": "dedf777f66a32a83e0b2c8995d1ce480480a9cbcd503d5716c49b3fb696be871",
+    "variants": [
+      "strict"
+    ],
+    "errors": [
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/toString.js",
+    "sha256": "f6e9cfe113ef351bd1f6f1a99aa66a82c650b0583d0b9708c0b3c8276ebe63e7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/prototype/toString/undefined.js",
+    "sha256": "633f0930f2d4a8003a3722e2c88239984ebf537e43a6481308de30ec898d9bc0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/toStringTag/cross-realm.js",
+    "sha256": "423f48c8959f347f942f628a0f8abd3c3c8bacf8e1792f5e2c587c34a04d5326",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Symbol/toStringTag/prop-desc.js",
+    "sha256": "55d3db5fd8fb07bf2f549d8988fef9e7c61cdcc27da9cf35ea4e00a4040a48ec",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  }
+]
