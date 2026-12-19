@@ -45,7 +45,11 @@ function collect(target: Any, receiver: Any, list: Any, length: number, context:
 
 function apply(self: Any, args: Any[], context: TExecutionContext): BranchResult {
   return withValue(self, context, (target, branch) => {
-    if (!(target as FunctionBinding).function) return typeError(branch);
+    if (isUndefined(target) || isESNull(target) || isESBoolean(target) || isESString(target) ||
+        isESNumber(target) || isArray(target) || (target as {type?: string}).type === "object") return typeError(branch);
+    const binding = target as FunctionBinding;
+    if ((target as {type?: string}).type !== "function" || !binding.function ||
+        typeof binding.function.implementation !== "function") return unsupported("unclassified callable receiver");
     const receiver = args[0] || Undefined;
     return withValue(args[1] || Undefined, branch, (list, ready) => {
       if (isUndefined(list) || isESNull(list)) return invoke(target, [], ready, receiver);
@@ -74,6 +78,10 @@ function apply(self: Any, args: Any[], context: TExecutionContext): BranchResult
   });
 }
 
+// Intrinsic-to-intrinsic forwarding can recur without visiting another AST
+// node. Bound only synchronous nesting and release the slot on every exit.
+let activeCalls = 0;
+
 export function createFunctionApply(): FunctionBinding & { type: "function"; nonConstructible: boolean } {
   return markUnsupportedBoundaryObject({
     type: "function",
@@ -85,7 +93,13 @@ export function createFunctionApply(): FunctionBinding & { type: "function"; non
     unmodeledOwnPropertyInspection: "Function.prototype.apply descriptors",
     function: {
       implementation: function*(self: Any, args, context) {
-        return apply(self, args, context);
+        if (activeCalls >= 16) throw new ExecutionBudgetError(operation + " exceeds 16 nested calls");
+        activeCalls++;
+        try {
+          return apply(self, args, context);
+        } finally {
+          activeCalls--;
+        }
       }
     }
   });

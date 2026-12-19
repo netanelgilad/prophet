@@ -135,3 +135,46 @@ test("a callable argument list with unmodeled length never implies zero inputs",
   const [done]=run("function count(){return arguments.length;}count.apply(null,Function);");
   expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
+
+test("an unclassified apply receiver cannot prove a catchable TypeError",()=>{
+  const [done,after]=run(`
+    let caught=false;
+    try{Function.prototype.apply.call(opaque,null,[]);}catch(e){caught=e instanceof TypeError;}
+  `,{opaque:{}});
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(after.value.scope.caught).toMatchObject({value:false});
+});
+
+for(const opaque of [{},{type:"function"}])test("unknown callability stops only its branch before list conversion",()=>{
+  const [done]=run(`
+    let trace="";
+    const list={length:{valueOf(){trace+="v";return 1;}},0:4};
+    function f(n){trace+="f";return n;}
+    let result;
+    try{result=Function.prototype.apply.call(flag?opaque:f,null,list);}catch(e){trace+="c";}
+  `,{opaque,flag:ESBoolean()});
+  if(!isForkedCompletion(done))throw Error("Expected an unresolved receiver and a callable sibling");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(done.consequent[1].value.scope.trace).toMatchObject({value:""});
+  expect(done.alternate[1].value.scope.trace).toMatchObject({value:"vf"});
+  expect(done.alternate[1].value.scope.result).toMatchObject({value:4});
+});
+
+test("recursive intrinsic forwarding retains its budget stop, finite sibling and subsequent calls",()=>{
+  const [done]=run(`
+    const apply=Function.prototype.apply;
+    const a=[apply];a[1]=a;
+    function f(n){return n+1;}
+    let result;
+    try{result=flag?apply.apply(apply,a):apply.apply(f,[null,[5]]);}catch(e){result=0;}
+  `,{flag:ESBoolean()});
+  if(!isForkedCompletion(done))throw Error("Expected bounded recursion beside finite reentry");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(done.consequent[1].value.scope.result).toBe(Undefined);
+  expect(done.alternate[1].value.scope.result).toMatchObject({value:6});
+  expect(compareModule(`
+    const apply=Function.prototype.apply;
+    function f(n){return n+1;}
+    module.exports=apply.apply(f,[null,[5]])===6;
+  `).loaded).toMatchObject({value:true});
+});
