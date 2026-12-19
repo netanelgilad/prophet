@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex p075_review",
+  "base": "fe50c040efc99fab0784abc91704c97eb0742825",
+  "verified": "a7f83ef14f4c5b3153b882f3c921cd77bd388054",
+  "head": "a7f83ef14f4c5b3153b882f3c921cd77bd388054",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p089-while/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "444d00d0048d4ca26bb1c47a09b918f3000d154b404add5ed6730ab146a63fa9",
+    "src/loops/for.ts": "933d4f26a8afc16741117f948282588f93e2704f611b4c0a68544d5016815bab",
+    "test/debug-import.spec.ts": "0a1674da82f348681f9019d3708e0df50261b1d01f125165b3b56a073a1b75eb",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/test262.spec.ts": "a73a1158000fe84994acd6e3f94cdaa5b3bf99b04301635679954c9bbc28ddc2",
+    "test/while-statement.spec.ts": "aca6ce9f09fc05ff0cc703f6bf33580fb75d0a6bdb1327e13b10a9fbd7c937fc"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "444d00d0048d4ca26bb1c47a09b918f3000d154b404add5ed6730ab146a63fa9",
+    "src/loops/for.ts": "933d4f26a8afc16741117f948282588f93e2704f611b4c0a68544d5016815bab",
+    "test/debug-import.spec.ts": "0a1674da82f348681f9019d3708e0df50261b1d01f125165b3b56a073a1b75eb",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/test262.spec.ts": "a73a1158000fe84994acd6e3f94cdaa5b3bf99b04301635679954c9bbc28ddc2",
+    "test/while-statement.spec.ts": "aca6ce9f09fc05ff0cc703f6bf33580fb75d0a6bdb1327e13b10a9fbd7c937fc"
+  },
+  "node": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "provenance": {
+    "locked": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "variants": 72,
+    "files": 38,
+    "active": 28,
+    "activeVariants": 53,
+    "archives": {
+      ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e"
+    },
+    "worker": "156ac2009236f5227bff45681f3a32ee70e4abbd",
+    "transfer": "533d734c2ac3c549ed713e3fa93c087408c37f06",
+    "patchId": "b988eea4947fdf3fdca730fbf218f091f3122d65",
+    "transferCheck": "Five frozen hashes checked at 156ac20. Four unchanged files in 533d734. Identical test262 additions over intervening P088. Only test/debug-import.spec.ts changed after transfer.",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "commands": [
+    "git diff --check fe50c04 a7f83ef",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts test/debug-import.spec.ts test/unknown-length-loop.spec.ts test/adversarial-counters.spec.ts test/test262.spec.ts",
+    "SURVEY=review- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts test/review-survey.spec.ts (temporary detached a7f83ef)",
+    "node /tmp/prophet-p089/native.js",
+    "python3 /tmp/prophet-p089/check-rev.py"
+  ],
+  "results": "Typecheck and diff check pass. 3480 passed, 46 skipped across six suites. Survey byte-identical to candidates.json, native identical with 71 of 72 pass (strict tco-body.js overflows in Node). All 28 activated files passed every variant. Real Express Layer setup advances through path compiler to explicitly unsupported .exec. Four independently reproduced eval failures.",
+  "probes": [
+    "Six symbolic cases and twelve native witnesses passed including try/finally break and continue, switch, aliasing, conditional guards, closures and nested for.",
+    "review2.spec.ts reproduces divergent while value results in eval when wrapped in if, block, try/finally, or followed by an empty block. All pinned Node results 42, Prophet normal undefined. See review-extra2.log."
+  ],
+  "review": "BLOCKED. Compound eval completion demand is lost before entering the loop resolver. Root notified.",
+  "limitations": [
+    "Only bounded iteration, with 1024 per path and 8192 shared driver visits. No while summaries. Labels, unsupported truthiness, general eval completion propagation and ten Test262 files remain outside verified support.",
+    "Express probe is an expected boundary at RegExp.exec, not completed matching. Full suite and publication gates owned by root."
+  ]
+}

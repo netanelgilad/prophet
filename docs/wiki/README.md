@@ -106,3 +106,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P087 ordered capture groups](../agent-tasks/P087-captures/task.md) — Reset captures in a repeated atom before a new attempt. Retain the prior successful snapshot for backtracking.
 
 - [P088 capture substitutions and interpreted callbacks](../agent-tasks/P088-replacers/task.md) — Snapshot spans and reset global lastIndex before the first callback. Guest writes during callbacks must remain visible to later callbacks.
+
+- [P089 bounded while loops](../agent-tasks/P089-while/task.md) — Empty trailing blocks can preserve earlier eval completion values. Propagate the demand through compounds and stop if a loop discarded a needed result.

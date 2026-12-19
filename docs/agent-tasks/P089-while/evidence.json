@@ -1,0 +1,119 @@
+{
+  "implementation": "c114e3282fa4a00482ed222c36a0935d2b634e41",
+  "base": "378a850f86db991c622807fb628a4b631b94c60f",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/ASTResolvers.ts": "e3632c3238df4411b715eace1f2299f916d3e6922e24e0f898aa0362727ca910",
+    "src/eval/eval.ts": "c26988d9b322eefa86605a9ab39d06cefa4cde12725f03274968d65f4e4a100d",
+    "src/evaluate.ts": "4d041ae4e96486b6430adf43a41ef114d2da0a70cb698f2546bbec7cbf139ed0",
+    "src/loops/completion.ts": "b5377bec664195d3a263d8f9526d805962f96edc40785bf5ddac5a8592482b45",
+    "src/loops/for-in.ts": "5ca66850b230884f3755bb07e37bc306103cee3581f9500518ca36fb24978c01",
+    "src/loops/for.ts": "42819965c8e12ba7f7b7a59af09c28c884ab998cf12497d33e6238bf78fe3042",
+    "test/debug-import.spec.ts": "0a1674da82f348681f9019d3708e0df50261b1d01f125165b3b56a073a1b75eb",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/test262.spec.ts": "a73a1158000fe84994acd6e3f94cdaa5b3bf99b04301635679954c9bbc28ddc2",
+    "test/while-statement.spec.ts": "acbbef0a2d0e91ad0804780b9965752421a124e62b2ec36f4f3c5cb240754c30"
+  },
+  "review": "independent-review.json",
+  "validation": [
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "head": "c114e3282fa4a00482ed222c36a0935d2b634e41",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/root-full.log",
+      "sha256": "2fd06f45c0c11364076fe179c5e1f886515e02ac300176d7e7aa2bd044b15e29"
+    },
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "head": "c114e3282fa4a00482ed222c36a0935d2b634e41",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1109,
+      "sha256": "ccb48aef030e7e53e42c1c01c9a825430735e1d2c1734fa4814e97b90fdcd91c",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "7bf38edf79ca7933bd0475cebb5a0d7cecb547c8be8e59a1094892b3bee23016",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "bf28c58cbbf56dd6b2f2a7b3b88bcddac0157e7f6042a5db26de7103e8433f90",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 5853,
+      "sha256": "4a8689acb7166000a51dba4076b493b2ce25ecea3afbac4f775e511f31b1128d",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p089/audit-boundaries.log"
+    }
+  ],
+  "summary": [
+    "Test Suites: 277 passed, 277 total",
+    "Tests:       46 skipped, 9808 passed, 9854 total",
+    "Time:        404.31s"
+  ]
+}

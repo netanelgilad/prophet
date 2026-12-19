@@ -1,0 +1,134 @@
+{
+  "worker": "Codex p074_filter",
+  "base": "c253dac9fcc32bd95c8029c8d26b3766a6bbc316",
+  "head": "156ac2009236f5227bff45681f3a32ee70e4abbd",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p089-while/prophet",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "files": {
+    "src/ASTResolvers.ts": "444d00d0048d4ca26bb1c47a09b918f3000d154b404add5ed6730ab146a63fa9",
+    "src/loops/for.ts": "933d4f26a8afc16741117f948282588f93e2704f611b4c0a68544d5016815bab",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/while-statement.spec.ts": "aca6ce9f09fc05ff0cc703f6bf33580fb75d0a6bdb1327e13b10a9fbd7c937fc",
+    "test/test262.spec.ts": "faec2000d6f854b9086aadc0f31331348c33e4a4dadde564da317689dbed5ad3"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p089/red.log",
+      "logSHA256": "411809099f74a73271c81bf30ad5b30e51dae83d09c22db80c1abb29d993dd9f",
+      "summary": [
+        "Test Suites: 2 failed, 2 total",
+        "Tests:       15 failed, 31 passed, 46 total"
+      ]
+    },
+    "red-survey": {
+      "command": "SURVEY=red- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-survey.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/red-survey.log",
+      "logSHA256": "3c2b965f0ca2189d055bcea394e994144cdb3775ba27072a49e845922b4de533",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total"
+      ]
+    },
+    "first": {
+      "command": "SURVEY='' node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/while-survey.spec.ts test/for-statement.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/first.log",
+      "logSHA256": "103599c5fd510e9c11481e81ed7dcdc74bbe85117a325f3c95d6c26fa49dd1b4",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       48 passed, 48 total"
+      ]
+    },
+    "unclassified-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p089/unclassified-red.log",
+      "logSHA256": "f7ed284ebbfda769c74d4c8427d167a0e8a304bc8344d49200f62fff7590ce68",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 16 passed, 17 total"
+      ]
+    },
+    "second": {
+      "command": "SURVEY='' node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/while-survey.spec.ts test/for-statement.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/second.log",
+      "logSHA256": "8770e243d188109b27aebc47931354fd8019be7043681fc0d0273011f5916f6c",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       51 passed, 51 total"
+      ]
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts test/for-in.spec.ts test/unknown-length-loop.spec.ts test/loop-min.spec.ts test/eval-environments.spec.ts test/evaluation-sequences.spec.ts test/conditional-member-keys.spec.ts test/switch.spec.ts test/control-flow.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/target.log",
+      "logSHA256": "00af05af6f22d409193e332f25776c6c42af996b9fe4554cbd2c61206c3b38b0",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       46 skipped, 3515 passed, 3561 total"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/types.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "survey": {
+    "locked": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "totals": {
+      "red-candidates": {
+        "sha256": "fdd644fd77ea609367a7939b92e59ba24fc3fc83aa74f35898c7c01859207601",
+        "files": 38,
+        "records": 72,
+        "metadataFailures": 1,
+        "passingFiles": 16,
+        "passingVariants": 31,
+        "passingWholeVariants": 31
+      },
+      "candidates": {
+        "sha256": "69fea2b3cdfd245b3169c489e3860d44370600ce8254f4a775ec7f6ca65f3d30",
+        "files": 38,
+        "records": 72,
+        "metadataFailures": 1,
+        "passingFiles": 28,
+        "passingVariants": 53,
+        "passingWholeVariants": 53
+      },
+      "native": {
+        "sha256": "116516cbc32848dc9ee96ebb8f4de77b98ae39c85fa20ed430dacae8d4f58f06",
+        "files": 38,
+        "records": 72,
+        "metadataFailures": 0,
+        "passingFiles": 37,
+        "passingVariants": 71,
+        "passingWholeVariants": 71
+      }
+    },
+    "activationSHA256": "709133fd06797f75ce7d417753419ee88e59f4327935c937efdb7a3375b9e8c7",
+    "surveySHA256": "2579db6de89335fa84ed09ba7e1fcd1354b393d838eaa160807317e058f22ab2",
+    "nativeSHA256": "242e038896380a934951a52e1674116feeb8bf80eb977f0c5bf1f28068833fab",
+    "nativeCommand": "node /tmp/prophet-p089/native.js >/tmp/prophet-p089/native.json",
+    "scope": "All 38 whole pinned language/statements/while files. Installed bytes and native harness sta.js, assert.js and tcoHelper.js match locked bytes. Fresh Node vm.Script context per variant. Strict tco-body.js hits Node stack overflow and uses an unsupported include in the VM. All activated cases agree with pinned Node."
+  },
+  "notes": [
+    "15 initial red tests before production; 1 more unclassified guard red before correcting mixed choices. test/while-survey.spec.ts temporarily restored from survey.txt for each sweep. No permanent scripts. Root owns downstream package probes, docs, full review and integration.",
+    "while shares iterative for frontier and control completions. No for initializer, iteration environment copy, increment, or summary. Initial and terminal tests keep effects. Continue returns directly to test and break exits."
+  ],
+  "gaps": [
+    "1024 body entries per path, 8192 shared frontier visits checked between advances. The test still runs before a refused entry. Work across nested loop evaluations, joins and host stack costs are separate limits.",
+    "No while summaries. Direct eval stops after effects on completed iterations requiring residual body values beyond empty/bare break cases. General compound statement values remain incomplete.",
+    "No labels, do-while, -= or tail-call optimization added. Ten files remain inactive. Opaque guard values retain a typed unsupported path."
+  ]
+}

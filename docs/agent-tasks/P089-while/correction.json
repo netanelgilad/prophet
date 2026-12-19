@@ -1,0 +1,127 @@
+{
+  "worker": "Codex p074_filter",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p089-while/prophet",
+  "node": {
+    "PROPHET_NODE_BINARY": "/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+    "version": "v24.21.0",
+    "sha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b"
+  },
+  "base": "a7f83ef14f4c5b3153b882f3c921cd77bd388054",
+  "head": "1cd15cf3cf761885293bfabaa7b104b8a3bf0b0b",
+  "files": {
+    "src/ASTResolvers.ts": "e3632c3238df4411b715eace1f2299f916d3e6922e24e0f898aa0362727ca910",
+    "src/eval/eval.ts": "c26988d9b322eefa86605a9ab39d06cefa4cde12725f03274968d65f4e4a100d",
+    "src/evaluate.ts": "4d041ae4e96486b6430adf43a41ef114d2da0a70cb698f2546bbec7cbf139ed0",
+    "src/loops/completion.ts": "b5377bec664195d3a263d8f9526d805962f96edc40785bf5ddac5a8592482b45",
+    "src/loops/for-in.ts": "5ca66850b230884f3755bb07e37bc306103cee3581f9500518ca36fb24978c01",
+    "src/loops/for.ts": "42819965c8e12ba7f7b7a59af09c28c884ab998cf12497d33e6238bf78fe3042",
+    "test/while-statement.spec.ts": "acbbef0a2d0e91ad0804780b9965752421a124e62b2ec36f4f3c5cb240754c30"
+  },
+  "before": {
+    "src/ASTResolvers.ts": "444d00d0048d4ca26bb1c47a09b918f3000d154b404add5ed6730ab146a63fa9",
+    "src/eval/eval.ts": "291aaf50d93d36926290e70537bf9d23d7b05fd38a16627a4f5ff23b2438d0a5",
+    "src/evaluate.ts": "0a07579e374059e3585870eb2de07252c8e1e4907b84125d0a78e27845fa840e",
+    "src/loops/completion.ts": null,
+    "src/loops/for-in.ts": "950bb9750dbd22217be68fc744815e37902bce64c3793581939e7c23ebf06038",
+    "src/loops/for.ts": "933d4f26a8afc16741117f948282588f93e2704f611b4c0a68544d5016815bab",
+    "test/while-statement.spec.ts": "aca6ce9f09fc05ff0cc703f6bf33580fb75d0a6bdb1327e13b10a9fbd7c937fc"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p089/correction-red.log",
+      "logSHA256": "3fb6c1ff746f865a8e0c2b8b3a96754632e3f146b3f6bde4aeddaaa3ba9ed53a",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       10 failed, 17 passed, 27 total"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-types.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "types-final": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-types-final.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "break-red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p089/correction-break-red.log",
+      "logSHA256": "3acb74d46e91bb93348846865058605947bfa1a0c008af2be2b447077115e902",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 28 passed, 29 total"
+      ]
+    },
+    "final": {
+      "command": "SURVEY=correction-final- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/while-survey.spec.ts test/while-review-correction.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-final.log",
+      "logSHA256": "b41dafa611437a17b1cf1bae5893ca7fbf91ce5c25b1d740d89c85a1e4a973e0",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       40 passed, 40 total"
+      ]
+    },
+    "target-final": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts test/for-in.spec.ts test/unknown-length-loop.spec.ts test/loop-min.spec.ts test/eval-environments.spec.ts test/evaluation-sequences.spec.ts test/conditional-member-keys.spec.ts test/switch.spec.ts test/control-flow.spec.ts test/test262.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-target-final.log",
+      "logSHA256": "35cbdae379372a5237cdcc46c4d885b5dc90187f1fcdb43e57edf79f9ffb7e5d",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       46 skipped, 3535 passed, 3581 total"
+      ]
+    },
+    "first": {
+      "command": "SURVEY=correction- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/while-survey.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-first.log",
+      "logSHA256": "b40bd6b48d45947262a9439ec74ff59b195a553f315e484968d1ff2b44196ac2",
+      "summary": [
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       28 passed, 28 total"
+      ]
+    },
+    "review": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-review-correction.spec.ts",
+      "exit": 0,
+      "log": "/tmp/prophet-p089/correction-review.log",
+      "logSHA256": "890abd89ac146d53acf3dfe0ba184529866e24445872e58ead02efb5c6a3fb12",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       10 passed, 10 total"
+      ]
+    },
+    "target": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts test/for-in.spec.ts test/unknown-length-loop.spec.ts test/loop-min.spec.ts test/eval-environments.spec.ts test/evaluation-sequences.spec.ts test/conditional-member-keys.spec.ts test/switch.spec.ts test/control-flow.spec.ts test/test262.spec.ts",
+      "exit": 1,
+      "log": "/tmp/prophet-p089/correction-target.log",
+      "logSHA256": "59b269cf9919db1919da9e517ab73ca34978f7f433e1d27228a9aa66980d9c37",
+      "summary": [
+        "Test Suites: 1 failed, 10 passed, 11 total",
+        "Tests:       2 failed, 46 skipped, 3531 passed, 3579 total"
+      ]
+    }
+  },
+  "artifacts": {
+    "correction-final-candidates.json": "69fea2b3cdfd245b3169c489e3860d44370600ce8254f4a775ec7f6ca65f3d30",
+    "correction-final-survey.txt": "2579db6de89335fa84ed09ba7e1fcd1354b393d838eaa160807317e058f22ab2",
+    "correction-final-review.spec.ts": "bdd5f3956bb46e6676fef61d8c19f2fa011d8945dcc3b55a90c84f249881771d",
+    "correction-candidates.json": "69fea2b3cdfd245b3169c489e3860d44370600ce8254f4a775ec7f6ca65f3d30",
+    "correction-review.spec.ts": "bdd5f3956bb46e6676fef61d8c19f2fa011d8945dcc3b55a90c84f249881771d",
+    "correction-survey.txt": "2579db6de89335fa84ed09ba7e1fcd1354b393d838eaa160807317e058f22ab2",
+    "implementation.json": "d58a172b95adbbebf95e91426c6520b8d385b1746220d49f3628c329836b29bc"
+  },
+  "controls": "Review copy of review2.spec.ts (four Node cases and six symbolic controls). Red spec failures all 10 on a7f83ef. Intermediate active suite caught S12.6.3_A9 (sloppy and strict) where a direct bare if-arm break establishes undefined. Added positive and counterexample cases and reran all targeted checks. Pinned Node generated concrete answers natively in specs. Test262 while directory rerun byte-identical to initial candidates, 28/38 whole files passing.",
+  "scope": "Value capture through eval statement lists, nested blocks, if, try and catch. Empty suffixes including empty blocks preserve the prior result. Normal finalizer value ignored. Reached nontrivial while/for/for-in bodies stop at loop exit if eval needs their value, including through outer loops. If all possible break exits use direct if-arm bare breaks, UpdateEmpty establishes undefined at a break exit. Disable for summaries in this capture mode.",
+  "limitations": "No general loop completion value accumulation or UpdateEmpty through jumps. Analysis boundaries stop prior to any remaining work, including finally. Switch retains existing compound guard. No full or Express run, root handles integration."
+}

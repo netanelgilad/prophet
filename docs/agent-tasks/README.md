@@ -5,18 +5,30 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P089 bounded while loops
+
+[Task](P089-while/task.md), [review](P089-while/review.md)
+and [validation](P089-while/evidence.json). Codex p074_filter implemented and corrected the loop driver. Root added the real path compiler probe.
+Codex p075_review reviewed both rounds.
+
 ## P088 capture substitutions and interpreted callbacks
+
+[Published with 378a850](P088-replacers/publication.json).
 
 [Task](P088-replacers/task.md), [review](P088-replacers/review.md)
 and [validation](P088-replacers/evidence.json). Root implemented and integrated the change. Codex p075_reduce independently reviewed it.
 
 ## P087 ordered capture groups
 
+[Published with 378a850](P087-captures/publication.json).
+
 [Task](P087-captures/task.md), [review](P087-captures/review.md)
 and [validation](P087-captures/evidence.json). Codex p075_review implemented the matcher and split changes. Root integrated them.
 Codex p075_reduce independently reviewed the result.
 
 ## P086 Express handler names and dispatch
+
+[Published with 378a850](P086-express-layer/publication.json).
 
 [Task](P086-express-layer/task.md), [review](P086-express-layer/review.md)
 and [validation](P086-express-layer/evidence.json). Root added the package checks and integrated Codex p074_review’s name implementation.

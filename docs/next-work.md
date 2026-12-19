@@ -1,15 +1,15 @@
-# Next work after P088
+# Next work after P089
 
 ## Current checkpoint
 
-Replacement callbacks reach the Express compiler loop and the debug uppercase operation. Follow those real package paths.
+The Express compiler reaches RegExp.exec in a while guard. Continue through stateful matching and debug option normalization.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
 skips unknown lookups after a match. Shared every and Array.isArray now cover vendor-list operations. [Generic CI detection](ci-info-target.md) now completes through hidden
 exports. The [transitive update](transitive-update.md) now connects vendor detection to a
 conditional network attempt. Environment observations now preserve source identity. The [release comparison](supports-color-target.md#release-comparison) now
-exercises conditional absence. [debug and ms](debug-target.md) reach environment enumeration. Filter and reduce are available. An empty environment completes debug import. A symbolic DEBUG choice now determines assignment or deletion. Wildcard exclusions now follow the same selection. The [debug upgrade](debug-target.md#two-releases) adds a key scan. Declared pipes now inform color selection. Next evaluate namespace hashing.
+exercises conditional absence. [debug and ms](debug-target.md) reach environment enumeration. Filter and reduce are available. An empty environment completes debug import. A symbolic DEBUG choice now determines assignment or deletion. Wildcard exclusions now follow the same selection. The [debug upgrade](debug-target.md#two-releases) adds a key scan. Declared pipes now inform color selection. The disabled logger computes the namespace hash.
 
 Instinct draft work is integrated and reviewed. The CLI exposes conditional state/effect graphs with exact source/package identity and actual call origins. It evaluates the unchanged node-notifier5.4.0 checkGrowl helper on explicit IPv4 inputs through TCP submission, selected connection completion, its actual empty end and user callback, first read registration, and selected empty-shutdown finalization. Pending input
 and timer work remain visible. Tests retain waiting/failure/partial histories and bounded HTTP/TCP combinations. This is one package subpath, not full npm coverage or Shai-Hulud detection.

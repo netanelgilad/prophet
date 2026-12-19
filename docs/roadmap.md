@@ -1046,3 +1046,5 @@ compiler in Express, with unfinished paths beside successful calls.
 [P087](agent-tasks/P087-captures/task.md) Ordered split captures pass. Carry their spans through replacement callbacks in the Express path compiler.
 
 [P088](agent-tasks/P088-replacers/task.md) Replacement callbacks reach the Express compiler loop and the debug uppercase operation. Follow those real package paths.
+
+[P089](agent-tasks/P089-while/task.md) The Express compiler reaches RegExp.exec in a while guard. Continue through stateful matching and debug option normalization.

@@ -1,0 +1,71 @@
+{
+  "reviewer": "Codex p075_review",
+  "base": "fe50c040efc99fab0784abc91704c97eb0742825",
+  "verified": "1cd15cf3cf761885293bfabaa7b104b8a3bf0b0b",
+  "head": "1cd15cf3cf761885293bfabaa7b104b8a3bf0b0b",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p089-while/prophet",
+  "before": {
+    "src/ASTResolvers.ts": "e3632c3238df4411b715eace1f2299f916d3e6922e24e0f898aa0362727ca910",
+    "src/eval/eval.ts": "c26988d9b322eefa86605a9ab39d06cefa4cde12725f03274968d65f4e4a100d",
+    "src/evaluate.ts": "4d041ae4e96486b6430adf43a41ef114d2da0a70cb698f2546bbec7cbf139ed0",
+    "src/loops/completion.ts": "b5377bec664195d3a263d8f9526d805962f96edc40785bf5ddac5a8592482b45",
+    "src/loops/for-in.ts": "5ca66850b230884f3755bb07e37bc306103cee3581f9500518ca36fb24978c01",
+    "src/loops/for.ts": "42819965c8e12ba7f7b7a59af09c28c884ab998cf12497d33e6238bf78fe3042",
+    "test/debug-import.spec.ts": "0a1674da82f348681f9019d3708e0df50261b1d01f125165b3b56a073a1b75eb",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/test262.spec.ts": "a73a1158000fe84994acd6e3f94cdaa5b3bf99b04301635679954c9bbc28ddc2",
+    "test/while-statement.spec.ts": "acbbef0a2d0e91ad0804780b9965752421a124e62b2ec36f4f3c5cb240754c30"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "e3632c3238df4411b715eace1f2299f916d3e6922e24e0f898aa0362727ca910",
+    "src/eval/eval.ts": "c26988d9b322eefa86605a9ab39d06cefa4cde12725f03274968d65f4e4a100d",
+    "src/evaluate.ts": "4d041ae4e96486b6430adf43a41ef114d2da0a70cb698f2546bbec7cbf139ed0",
+    "src/loops/completion.ts": "b5377bec664195d3a263d8f9526d805962f96edc40785bf5ddac5a8592482b45",
+    "src/loops/for-in.ts": "5ca66850b230884f3755bb07e37bc306103cee3581f9500518ca36fb24978c01",
+    "src/loops/for.ts": "42819965c8e12ba7f7b7a59af09c28c884ab998cf12497d33e6238bf78fe3042",
+    "test/debug-import.spec.ts": "0a1674da82f348681f9019d3708e0df50261b1d01f125165b3b56a073a1b75eb",
+    "test/for-statement.spec.ts": "3042c19729a35ac6456de8f1996ccae681360f76675d9343cec67566f1b2410f",
+    "test/test262.spec.ts": "a73a1158000fe84994acd6e3f94cdaa5b3bf99b04301635679954c9bbc28ddc2",
+    "test/while-statement.spec.ts": "acbbef0a2d0e91ad0804780b9965752421a124e62b2ec36f4f3c5cb240754c30"
+  },
+  "node": "/private/tmp/prophet-p059/node-v24.21.0-darwin-arm64/bin/node",
+  "version": "v24.21.0",
+  "provenance": {
+    "locked": ".yarn/cache/test262-https-8fd721f358-6d7931ea3c.zip",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "variants": 72,
+    "files": 38,
+    "active": 28,
+    "activeVariants": 53,
+    "archives": {
+      ".yarn/cache/express-npm-4.22.1-0ea5210390-38fd76585f.zip": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      ".yarn/cache/path-to-regexp-npm-0.1.13-53f2083228-0bf61c6068.zip": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e"
+    },
+    "worker": "156ac2009236f5227bff45681f3a32ee70e4abbd",
+    "transfer": "533d734c2ac3c549ed713e3fa93c087408c37f06",
+    "patchId": "b988eea4947fdf3fdca730fbf218f091f3122d65",
+    "transferCheck": "Five frozen hashes checked at 156ac20. Four unchanged files in 533d734. Identical test262 additions over intervening P088. Only test/debug-import.spec.ts changed after transfer.",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "firstReview": "a7f83ef14f4c5b3153b882f3c921cd77bd388054",
+    "correction": "1cd15cf3cf761885293bfabaa7b104b8a3bf0b0b",
+    "correctionCheck": "Follow-up commit only adds completion propagation, guards, and accompanying specs above reviewed a7f83ef."
+  },
+  "commands": [
+    "git diff --check fe50c04 1cd15cf",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/while-statement.spec.ts test/for-statement.spec.ts test/for-in.spec.ts test/eval-environments.spec.ts test/evaluation-sequences.spec.ts test/switch*.spec.ts test/debug-import.spec.ts test/unknown-length-loop.spec.ts test/adversarial-counters.spec.ts test/test262.spec.ts",
+    "SURVEY=review2- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/review.spec.ts test/review-survey.spec.ts (detached 1cd15cf, sources review2-extra.spec.ts and survey.txt)",
+    "node /tmp/prophet-p089/native.js",
+    "python3 /tmp/prophet-p089/check-rev2.py"
+  ],
+  "results": "Typecheck and diff check pass. Test Suites: 10 passed, 10 total Tests:       46 skipped, 3541 passed, 3587 total. Complete locked while survey unchanged, 28 files / 53 activated variants among 38 files / 72 variants. Pinned Node 71 of 72 pass (strict tco-body.js stack overflow).",
+  "probes": [
+    "Six independent symbolic cases and twelve native witnesses covering try/finally break and continue, switch, aliasing, conditional guards, closures and nested for.",
+    "Four original eval divergences, ten additional guard controls, fifteen concrete value controls with pinned Node in review2-extra.spec.ts. Includes prior-value breaks, if-arm UpdateEmpty, trailing empty blocks and declarations, overwritten values, switch, try/finally and catch, for and for-in. All 35 probes and survey passed."
+  ],
+  "review": "PASS. Prior false normal undefined results now become explicit unsupported stops. Shared statement capture honors normal block and branch values and empty trailing declarations. Loops stop at exit when values have been discarded, except proven undefined cases. Captured for loops skip summaries. Express probe remains an explicit .exec boundary.",
+  "limitations": [
+    "General entered-loop completion values and compound switch values remain unsupported. Unmodeled labels, ten inactive while files, bounded 1024 iterations per path and 8192 shared visits, no while summary.",
+    "Express probe at this base stops on .exec. Full suite and publication gates owned by root."
+  ]
+}

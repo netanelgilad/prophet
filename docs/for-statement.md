@@ -1,4 +1,4 @@
-# Shared bounded ForStatement
+# Bounded for and while loops
 
 One reusable loop driver (`src/loops/for.ts`) implements ordinary
 `for (init; test; update)` with absent clauses and unlabeled break/continue,
@@ -8,16 +8,20 @@ runs once; the test guards each body; the update runs after a normal body or
 an applicable continue, never after break/return/throw. An omitted test is
 true. Nested loops consume their own unlabeled jumps: the driver converts its
 own break leaves to normal completion and never leaks jump completions.
-Statement completion values keep the existing residual (loops complete with
-`Undefined`); full eval-value semantics remain out of scope under LANG-003.
+The same driver starts while loops at the test and returns directly to
+the guard after the body or continue. Only for loops can use the existing
+numeric summaries. When eval demands a result, propagate that demand
+through blocks and supported compounds. Empty trailing blocks preserve it.
+Entered loops with discarded, potentially observable body values stop at
+exit with their effects. General completion accumulation remains open
+under LANG-003. See [controls](../test/while-statement.spec.ts).
 
 The parser rejects stray jumps before evaluation; valid labeled statements
 parse, then stop at the unsupported labeled-statement resolver or the labeled
 jump guard. Six complete parse-negative Test262 cases pin the malformed-head
 and stray-jump parser boundaries (`A7_T1/A8_T1`, `decl-let`, `decl-const`,
 `break/A1_T1`, `continue/A1_T1`). Labeled jumps inside supported syntax stop
-explicitly as unsupported; while, do-while, for-in/of and switch
-remain honest resolver gaps under LANG-001. Loop heads accept identifier and
+explicitly as unsupported. Do-while and for-of remain open under LANG-001. Loop heads accept identifier and
 supported object and array binding patterns; rest patterns stop explicitly before
 any binding or effect, reusing the shared pattern helpers without adding new
 destructuring algorithms.
