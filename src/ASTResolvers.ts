@@ -40,7 +40,7 @@ import { ESTree } from "cherow";
 import { withAnalysisFailureContext } from "./execution-context/analysis-failure";
 import { unimplemented } from "@deaven/unimplemented";
 import { Array as ESArray, TArray, ArrayValue } from "./array/Array";
-import { assignJoinedArray } from "./array/joined-write";
+import { assignJoinedArray, assertOrdinaryArrayWrite } from "./array/joined-write";
 import { ordinarySpreadElements } from "./array/spread";
 import { choiceOf, isChoice } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
@@ -441,7 +441,7 @@ export function invoke(callee: Any, args: Any[], context: TExecutionContext, rec
   if (!binding.function && isOpaqueReference(callee)) {
     return [ThrownValue(createError("TypeError", ESString())), context];
   }
-  assert(binding.function, "Value is not callable");
+  if (!binding.function) throw new UnsupportedAnalysisError("Value is not callable");
   if (context.value.interceptCall) {
     const intercepted = context.value.interceptCall(callee, args, context, receiver);
     if (intercepted) return intercepted;
@@ -596,9 +596,7 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
       (length, branch) => assignMember(object, name, length, branch));
   }
   if (isArray(object) && name === "length" && isSymbolOperand(assigned)) {
-    if ((object as ArrayValue).shape.kind !== "elements" || (object as WithProperties).propertyAccess) {
-      throw new UnsupportedAnalysisError("Symbol length assignment requires an ordinary array");
-    }
+    assertOrdinaryArrayWrite(object as ArrayValue);
     return symbolTypeError(context);
   }
   // A joined ordinary array must establish its write model before invoking
@@ -634,9 +632,9 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
     }
     const elements = current.slice();
     if (name === "length") {
-      assert(isESNumber(assigned) && typeof assigned.value === "number" &&
-        Number.isInteger(assigned.value) && assigned.value >= 0 && assigned.value < 0x100000000,
-        "Array length requires a concrete valid length");
+      if (!(isESNumber(assigned) && typeof assigned.value === "number" &&
+        Number.isInteger(assigned.value) && assigned.value >= 0 && assigned.value < 0x100000000))
+        throw new UnsupportedAnalysisError("Array length requires a concrete valid length");
       elements.length = unsafeCast<number>(unsafeCast<TESNumber>(assigned).value);
     } else elements[Number(name)] = assigned;
     return tuple(assigned, writeArrayElements(array, elements, context));
@@ -898,7 +896,7 @@ export const UpdateExpressionResolver: ASTResolver<ESTree.UpdateExpression> = (a
   return bindNormal(evaluate(ast.argument, context), (input, after) =>
     withNumericOperand(input, after, (value, afterRead) => {
       if (isSymbolOperand(value)) return symbolTypeError(afterRead);
-      assert(isESNumber(value), "Update of non-numeric values is not yet supported");
+      if (!isESNumber(value)) throw new UnsupportedAnalysisError("Update of non-numeric values is not yet supported");
       const updated = (ast.operator === "++" ? plus : minus)(value, ESNumber(1), afterRead);
       return bindNormal(assignBinding(afterRead, name, updated, reference), (_assigned, afterWrite) =>
         tuple(ast.prefix ? updated : value, afterWrite));

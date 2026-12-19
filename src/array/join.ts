@@ -61,6 +61,6 @@ function primitiveText(value: Any): string | undefined {
     case "string":
       return typeof primitive.value === "string" ? primitive.value : undefined;
     default:
-      throw new Error("Array.join does not support object-to-primitive conversion");
+      throw new UnsupportedAnalysisError("Array.join does not support object-to-primitive conversion");
   }
 }

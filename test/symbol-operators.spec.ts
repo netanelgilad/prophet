@@ -1,3 +1,5 @@
+import { Array as ESArray } from "../src/array/Array";
+import { Any } from "../src/types";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -80,4 +82,40 @@ test("a missing numeric operation on one path cannot erase the Symbol throw",()=
   if(!isForkedCompletion(done))throw Error("Expected the unsupported numeric path");
   expect(done.consequent[1].value.scope.caught).toMatchObject({value:true});
   expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
+});
+
+for(const metadata of [{unmodeledPropertyWrites:["length"]},{unknownProperties:"partial"},
+    {ownPropertyModel:"host-data" as "host-data"},{unmodeledOwnPropertyInspection:"opaque"}]){
+  test("partial array cannot prove a Symbol length TypeError "+JSON.stringify(metadata),()=>{
+    const a=Object.assign(ESArray<Any>([]),metadata);
+    const [done]=evaluateCode(`
+      let caught=false;
+      if(flag){try{a.length=Symbol.iterator;}catch(e){caught=true;}}
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),a}));
+    if(!isForkedCompletion(done))throw Error("Expected array guard");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.caught).toMatchObject({value:false});
+  });
+}
+
+for(const expr of ["x++","++x","x()","a.length=x","x-1","x*2","x>1","+x","-x"]){
+  test("unsupported object arm preserves the Symbol throw for "+expr,()=>{
+    const [done]=evaluateCode(`
+      let x=flag?Symbol.iterator:{};
+      const a=[];
+      let caught=false;
+      try{${expr};}catch(e){caught=e instanceof TypeError;}
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done))throw Error("Expected unsupported object arm");
+    expect(done.consequent[1].value.scope.caught).toMatchObject({value:true});
+    expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
+  });
+}
+
+test("a join with a mixed symbol element stays an explicit boundary",()=>{
+  const [done]=evaluateCode('let proof=false; if(run){const x=flag?Symbol.iterator:2; [x].join();}else{proof=true;}',
+    setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),run:ESBoolean()}));
+  if(!isForkedCompletion(done))throw Error("Expected unsupported join");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });

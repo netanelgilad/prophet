@@ -85,7 +85,7 @@ function arithmetic(operator: ArithmeticOperator): BinaryOperatorResolver {
       const primitiveKind = (value: Any) =>
         ["number", "string", "boolean", "null", "undefined"].includes((value as Type<string>).type);
       if (!primitiveKind(a) || !primitiveKind(b)) {
-        throw new Error("Arithmetic object-to-primitive coercion is not yet supported");
+        throw new UnsupportedAnalysisError("Arithmetic object-to-primitive coercion is not yet supported");
       }
       const x = concrete(a), y = concrete(b);
       if (x.known && y.known) {
@@ -135,7 +135,7 @@ function numericComparison(operator: "<" | "<=" | ">" | ">="): BinaryOperatorRes
           case ">=": return ESBoolean(l >= r);
         }
       }
-      throw new Error("Symbolic relational coercion for these operands is not yet supported");
+      throw new UnsupportedAnalysisError("Symbolic relational coercion for these operands is not yet supported");
     });
   };
 }
@@ -221,7 +221,7 @@ function unaryNumeric(arg: Any, operator: "+" | "-", knowledge: Knowledge): Any 
   const value = concrete(arg);
   if (value.known) return ESNumber(operator === "+" ? +(value.value as any) : -(value.value as any));
   if (isESNumber(arg)) return operator === "+" ? arg : negateNumber(arg, knowledge);
-  throw new Error("Symbolic numeric coercion is not yet supported");
+  throw new UnsupportedAnalysisError("Symbolic numeric coercion is not yet supported");
 }
 
 export const unaryMinus: UnaryOperatorResolver = (arg, context) =>

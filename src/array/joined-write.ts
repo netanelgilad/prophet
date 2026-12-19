@@ -9,20 +9,24 @@ import { getObjectPrototype, prototypeOf } from '../Object/prototype';
 import { arrayBoundary, getArrayPrototype, hasDefaultArrayPrototypeIndexedLookup,
   hasDefaultArrayPrototypeIndexedWrite } from './prototype';
 
-// Finite ordinary arrays retain complete own storage after a join even when
-// their conditional layouts cannot share one elements vector. Work on that
-// storage directly; do not enumerate holes or reconstruct the original value.
-export function assignJoinedArray(
-  array: ArrayValue, name: string, assigned: Any, context: TExecutionContext
-): BranchResult {
+export function assertOrdinaryArrayWrite(array: ArrayValue): void {
   if (array.shape.kind !== 'elements' ||
-      array === getArrayPrototype() || array.propertyAccess || array.unknownProperties ||
+      array.ownPropertyModel === 'host-data' || array === getArrayPrototype() || array.propertyAccess || array.unknownProperties ||
       array.unmodeledPrototype || array.unmodeledOwnPropertyInspection ||
       array.unmodeledPropertyReads && array.unmodeledPropertyReads.length ||
       array.unmodeledPropertyWrites && array.unmodeledPropertyWrites.length ||
       array.prototype !== getArrayPrototype()) {
     return arrayBoundary('joined writes require complete ordinary array storage');
   }
+}
+
+// Finite ordinary arrays retain complete own storage after a join even when
+// their conditional layouts cannot share one elements vector. Work on that
+// storage directly; do not enumerate holes or reconstruct the original value.
+export function assignJoinedArray(
+  array: ArrayValue, name: string, assigned: Any, context: TExecutionContext
+): BranchResult {
+  assertOrdinaryArrayWrite(array);
   if (name !== 'length') assertOrdinaryDestination(name, context);
   if (name === 'length' && !validLength(assigned)) {
     return arrayBoundary('joined array length requires a concrete valid numeric length');
