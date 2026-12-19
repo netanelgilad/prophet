@@ -146,3 +146,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P106 Application properties on parsed requests](../agent-tasks/P106-request-fields/task.md) — Request fields written by middleware must stay attached to the same object. A reserved API read can stop one branch while a sibling reaches end.
 
 - [Direct dispatch integration](../agent-tasks/P106release-order/task.md) — Exercise direct imports of the resolver as well as the public runtime. A suite that starts at the public entry can hide an intrinsic initialization cycle.
+
+- [Constructor spread](../agent-tasks/P106input-native/task.md) — Check the candidate inventory for callers of a newly supported operation. Constructor tests can begin passing when arguments objects become available.

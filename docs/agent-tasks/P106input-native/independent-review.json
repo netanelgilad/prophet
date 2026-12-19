@@ -1,0 +1,58 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "251b87ec0276037a248c7cf7134f8c46c30f2bca",
+  "head": "006de5c94edd62f13cb18b6c591c29643534e43b",
+  "verified": "006de5c94edd62f13cb18b6c591c29643534e43b",
+  "before": {
+    "test/intrinsic-construction.spec.ts": "26c845030705bc610e7c4c0812fe7889c2a7d453bf4acfbf3a5c18055cf3d669",
+    "test/native-stdin.ts": "380de43c85e1ff0f9e366d0adcff1cffed73341d6cc0f109794f8cb05e2e8478",
+    "test/p007-independent-review.spec.ts": "3ca084ee3740cc96f8c9727c80036cb7eb153b26be7173886cac000c62efac67",
+    "test/p010-independent-review.spec.ts": "a3fdf2c85a5c2d94b328428daba08b82bbc80c080347c6253255e5c3da176117",
+    "test/p011-independent-review.spec.ts": "0dcf6c085a70f4931b8c8038351fc026565985de114a8a2053292073ef0fecf5",
+    "test/test262.spec.ts": "cf837d25c58731f66ca6fe13a075bd9272cce719b7442443cd452aac46036e9d"
+  },
+  "after": {
+    "test/intrinsic-construction.spec.ts": "26c845030705bc610e7c4c0812fe7889c2a7d453bf4acfbf3a5c18055cf3d669",
+    "test/native-stdin.ts": "380de43c85e1ff0f9e366d0adcff1cffed73341d6cc0f109794f8cb05e2e8478",
+    "test/p007-independent-review.spec.ts": "3ca084ee3740cc96f8c9727c80036cb7eb153b26be7173886cac000c62efac67",
+    "test/p010-independent-review.spec.ts": "a3fdf2c85a5c2d94b328428daba08b82bbc80c080347c6253255e5c3da176117",
+    "test/p011-independent-review.spec.ts": "0dcf6c085a70f4931b8c8038351fc026565985de114a8a2053292073ef0fecf5",
+    "test/test262.spec.ts": "cf837d25c58731f66ca6fe13a075bd9272cce719b7442443cd452aac46036e9d"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "constructorCorpus": {
+    "files": 55,
+    "active": 25,
+    "new": [
+      "spread-mult-empty.js",
+      "spread-mult-expr.js",
+      "spread-mult-literal.js",
+      "spread-sngl-empty.js",
+      "spread-sngl-expr.js",
+      "spread-sngl-literal.js"
+    ],
+    "inactive": 30,
+    "frontiers": 55
+  },
+  "artifacts": {
+    "review.log": "dc4d165d9ece0e51368c53f19ed3fccb773492023300db74d4a170545e268b80",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-spread.log": "94cf76908021d2e503a8013b35c6812ff6d72c7b353fae926ce24a89b0541e22",
+    "review-extra.log": "b1d256c224cc3145d3bb977ed7073733c203e31294823199b5e7613f33ccce93",
+    "review-input.txt": "c849604c6576d1943e3e3f9cc1f488dbef940bec0c16fcfe219c84d9f571b2e9",
+    "native.json": "4ada15f134fe944079a9e9d8daaa683cb9ad10a51d0c11516471448b6721a3e5"
+  },
+  "checks": [
+    "git diff --check clean for reviewed range. Only tests changed, all original reference strings, argv, JSON serialization, pinned binary, environment, timeouts, status and result assertions preserved. Concurrent documentation changes excluded.",
+    "PROPHET_REVIEW_RUN=p106input-review Jest P007 P010 P011 and intrinsic-construction specs: 156 passed. Typecheck exit 0.",
+    "Filtered test/test262.spec.ts: 12 passes. Independently ran all 12 in fresh pinned Node vm contexts with sta.js and assert.js. Both harness files and six complete sources match lockfile archive bytes. All 25 active new-expression filenames exactly match candidate exclusion list. Remaining inventory all has nonempty error records.",
+    "Isolated scratch test of git archive helper: 7 passes for 0, 65535, 65536, 65537 and 240000 byte input, including NUL and multibyte, nonzero exit and missing executable. Large payloads arrived via 0600 regular files. No temporary directories remained after each test."
+  ],
+  "limitations": [
+    "UTF-8 JSON only in three adapters. No general stdio, encoding or cross-platform claim.",
+    "Targeted Test262 selection only. No full suite by reviewer."
+  ],
+  "issues": []
+}

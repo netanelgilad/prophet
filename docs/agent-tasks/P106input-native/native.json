@@ -1,0 +1,74 @@
+[
+  {
+    "file": "language/expressions/new/spread-mult-empty.js",
+    "variant": "sloppy",
+    "sha256": "afd594b097dae9061c8abfbc06f601aa5b7e518475b7f8cc6e3d07d6b19501a0",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-mult-empty.js",
+    "variant": "strict",
+    "sha256": "afd594b097dae9061c8abfbc06f601aa5b7e518475b7f8cc6e3d07d6b19501a0",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-mult-literal.js",
+    "variant": "sloppy",
+    "sha256": "46800725ef5f76908a7975c231258163e33df37ce62e0ca65bddfe93169ba95b",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-mult-literal.js",
+    "variant": "strict",
+    "sha256": "46800725ef5f76908a7975c231258163e33df37ce62e0ca65bddfe93169ba95b",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-mult-expr.js",
+    "variant": "sloppy",
+    "sha256": "07989b0c41b1f99edc6e3c7ad74a62dc6ca7090c02652e2ddf5033f6f08b8f04",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-mult-expr.js",
+    "variant": "strict",
+    "sha256": "07989b0c41b1f99edc6e3c7ad74a62dc6ca7090c02652e2ddf5033f6f08b8f04",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-empty.js",
+    "variant": "sloppy",
+    "sha256": "184e85c3c288bb8ee69c721a2950a4506f429e52c222c2248f6d8701d08421cd",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-empty.js",
+    "variant": "strict",
+    "sha256": "184e85c3c288bb8ee69c721a2950a4506f429e52c222c2248f6d8701d08421cd",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-literal.js",
+    "variant": "sloppy",
+    "sha256": "e4a1c003c497c503ecf7f9988a2c31a115bbfc1733c765fc9a7d909c433e0491",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-literal.js",
+    "variant": "strict",
+    "sha256": "e4a1c003c497c503ecf7f9988a2c31a115bbfc1733c765fc9a7d909c433e0491",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-expr.js",
+    "variant": "sloppy",
+    "sha256": "3191556b45a8ec2b237e426e3053511abf8497f597100c4f86112d549e25c862",
+    "error": ""
+  },
+  {
+    "file": "language/expressions/new/spread-sngl-expr.js",
+    "variant": "strict",
+    "sha256": "3191556b45a8ec2b237e426e3053511abf8497f597100c4f86112d549e25c862",
+    "error": ""
+  }
+]

@@ -3031,3 +3031,7 @@ No stable gap closes.
 ## P106 integration
 
 TEST-001 retains the [46 historical skips](agent-tasks/P106release-order/test262-inventory.json). Moving the two imports restores direct resolver initialization. The existing module initialization cycles remain an implementation risk. No guest semantics or limits changed in the correction.
+
+## Integrated constructor controls and native comparison transport
+
+LANG-004 retains mapped arguments and special parameter cases. TEST-001 retains the [46 historical skips](agent-tasks/P106input-native/test262-inventory.json). Six additional complete constructor spread files pass with the current arguments support. TEST-004 remains open. The native comparison helper requires writable temporary storage for large input, and the original subprocess timeouts still apply.

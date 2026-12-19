@@ -5,6 +5,11 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P106 integrated reference checks
+
+[Large inputs and constructor spread activation](P106input-native/task.md).
+Root corrected the two issues. Codex lookahead_review independently checked the corrections.
+
 ## P095 through P106 direct dispatch integration
 
 [Linux test transport, import order and integration checks](P106release-order/task.md).
