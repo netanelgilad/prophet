@@ -1562,6 +1562,8 @@ const activeCorpus = [
   "built-ins/Reflect/apply/target-is-not-callable-throws.js",
   "built-ins/Reflect/getPrototypeOf/null-prototype.js",
   "built-ins/Reflect/getPrototypeOf/return-prototype.js",
+  "built-ins/Reflect/getPrototypeOf/target-is-symbol-throws.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-27.js",
   "built-ins/Reflect/getPrototypeOf/skip-own-properties.js",
   "built-ins/Reflect/getPrototypeOf/target-is-not-object-throws.js",
   // P133 complete Object.getOwnPropertyDescriptor cases.
