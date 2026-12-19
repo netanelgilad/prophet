@@ -302,3 +302,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P182 Bounded timestamp construction](../agent-tasks/P182-numeric-date/task.md) — TimeClip on known milliseconds needs no local timezone. Local date construction requires additional environment facts.
 
 - [P183 URI encoding and conversion](../agent-tasks/P183-uri-encoding/task.md) — An isolated surrogate raises URIError before subsequent code can observe a result.
+
+- [P184 Global finite number predicate](../agent-tasks/P184-global-isfinite/task.md) — A number known to differ from NaN can still be infinite.

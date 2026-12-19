@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P184 Global finite number predicate
+
+[Task](P184-global-isfinite/task.md), [review](P184-global-isfinite/review.md)
+and [validation](P184-global-isfinite/evidence.json). Codex root generalized the isNaN conversion path for isFinite.
+Codex uppercase_review independently reviewed the change.
+
 ## P183 URI encoding and conversion
 
 [Task](P183-uri-encoding/task.md), [review](P183-uri-encoding/review.md)

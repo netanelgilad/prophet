@@ -1,0 +1,57 @@
+{
+  "task": "P184",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "f7c22668b9105b531e14c2e1eceb4082f1ab5794",
+  "head": "a31686b004737516403dd36a88b47e52e86ebfc2",
+  "verified": "a31686b004737516403dd36a88b47e52e86ebfc2",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "32325698024ce4a3e7c970ee2bca50110f4999c9f4f8c84105686d5a658b9f15",
+    "src/number/global-isnan.ts": "64691e222ccfd2633bfeea04d5cdc65ab8ec9d55cdc0fbe5c07339e834830c04",
+    "test/global-isfinite.spec.ts": "16d6f0f7f9123d0252edeae57e4c8f9cbaa7b48b42c8108d923f62e737083d1c",
+    "test/test262.spec.ts": "3d43b34e9abbe28061f1eb54dd8ef34f21b52ed21474064604b7b66c02effdab"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "32325698024ce4a3e7c970ee2bca50110f4999c9f4f8c84105686d5a658b9f15",
+    "src/number/global-isnan.ts": "64691e222ccfd2633bfeea04d5cdc65ab8ec9d55cdc0fbe5c07339e834830c04",
+    "test/global-isfinite.spec.ts": "16d6f0f7f9123d0252edeae57e4c8f9cbaa7b48b42c8108d923f62e737083d1c",
+    "test/test262.spec.ts": "3d43b34e9abbe28061f1eb54dd8ef34f21b52ed21474064604b7b66c02effdab"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Replay on f7c2266 of prior 56eab0f review-round1.json. Fresh git archive, git diff --check, tsc --noEmit, 219 passing checks across 11 suites including prior review probes and Date and URI cases, 74 selected Test262 modes passed across global predicates and encoders.",
+    "32-file locked Test262 archive and harness verified. 50 VM modes matched prior survey byte for byte. Native 64/64 matched independently. 11 whole files green including 6 new activations and 7 files remain blocked by metadata.",
+    "Unmodified get-intrinsic and dependencies verified. Native probe true. VM advances to JSON availability at get-intrinsic/index.js line 97."
+  ],
+  "limitations": [
+    "Global predicates using bounded numeric conversions, unclassified values and opaque prototype chains stay guarded. Complete package loading not claimed."
+  ],
+  "findings": [],
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 32,
+    "modes": 64,
+    "failed": []
+  },
+  "newGreen": [
+    "built-ins/isFinite/S15.1.2.5_A2.6.js",
+    "built-ins/isFinite/S15.1.2.5_A2.7.js",
+    "built-ins/isFinite/return-abrupt-from-tonumber-number-symbol.js",
+    "built-ins/isFinite/return-abrupt-from-tonumber-number.js",
+    "built-ins/isFinite/return-false-on-nan-or-infinities.js",
+    "built-ins/isFinite/return-true-for-valid-finite-numbers.js"
+  ],
+  "survey": {
+    "head": "a31686b004737516403dd36a88b47e52e86ebfc2",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 32,
+    "modes": 50,
+    "green": 11,
+    "metadataBlocked": 7,
+    "active": 11,
+    "inactiveGreen": [],
+    "activeRed": []
+  }
+}

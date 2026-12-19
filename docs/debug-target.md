@@ -314,3 +314,7 @@ The Date constructor can consume one known number in range, including a finite c
 ## URI encoding and conversion
 
 Both URI encoding functions use guest conversion and keep failure paths separate. Unresolved conversion hooks remain boundaries.
+
+## Global finite number predicate
+
+Global isFinite and isNaN use the same guest conversion discipline. The result of isFinite must also exclude both infinities.

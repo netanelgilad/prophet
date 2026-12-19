@@ -3497,3 +3497,9 @@ No stable gap closes.
 LIB-001, SYM-004 and TEST-001 retain custom conversion, symbolic text, 65536 UTF-16 input units, bounded choices and 16 nested conversions. See the [survey](agent-tasks/P183-uri-encoding/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P183-uri-encoding/test262-inventory.json).
 No stable gap closes.
+
+## P184 reconciliation — Global finite number predicate
+
+LIB-001 and SYM-004 retain unmodeled coercion and a shared 16-call conversion bound. Each operation explores at most 256 choices with depth at most 16. TEST-001 tracks inactive files. See the [survey](agent-tasks/P184-global-isfinite/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P184-global-isfinite/test262-inventory.json).
+No stable gap closes.

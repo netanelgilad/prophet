@@ -1250,3 +1250,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P182](agent-tasks/P182-numeric-date/task.md) Exercise URI encoding during intrinsic discovery.
 
 [P183](agent-tasks/P183-uri-encoding/task.md) Check global isFinite without conflating finite values and non-NaNs.
+
+[P184](agent-tasks/P184-global-isfinite/task.md) Follow the JSON namespace and parse typed data.

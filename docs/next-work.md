@@ -1,8 +1,8 @@
-# Next work after P183
+# Next work after P184
 
 ## Current checkpoint
 
-Check global isFinite without conflating finite values and non-NaNs.
+Follow the JSON namespace and parse typed data.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

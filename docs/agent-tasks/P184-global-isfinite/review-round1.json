@@ -1,0 +1,68 @@
+{
+  "task": "P184",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "7c98c487db819f10abc9993ccec7e7bc3111aabb",
+  "head": "56eab0f323bb00f0623f6caa0ba323e446edae04",
+  "verified": "56eab0f323bb00f0623f6caa0ba323e446edae04",
+  "before": {
+    "src/execution-context/ESInitialGlobal.ts": "9c4904babeaffb6346451bcd25d425cf83ea62875567e2150db1e708871e5a0e",
+    "src/number/global-isnan.ts": "64691e222ccfd2633bfeea04d5cdc65ab8ec9d55cdc0fbe5c07339e834830c04",
+    "test/global-isfinite.spec.ts": "16d6f0f7f9123d0252edeae57e4c8f9cbaa7b48b42c8108d923f62e737083d1c",
+    "test/test262.spec.ts": "9b8b68a953a59755f269f29226e62a87c045b188336d954eaa65d2505c1c66dd"
+  },
+  "after": {
+    "src/execution-context/ESInitialGlobal.ts": "9c4904babeaffb6346451bcd25d425cf83ea62875567e2150db1e708871e5a0e",
+    "src/number/global-isnan.ts": "64691e222ccfd2633bfeea04d5cdc65ab8ec9d55cdc0fbe5c07339e834830c04",
+    "test/global-isfinite.spec.ts": "16d6f0f7f9123d0252edeae57e4c8f9cbaa7b48b42c8108d923f62e737083d1c",
+    "test/test262.spec.ts": "9b8b68a953a59755f269f29226e62a87c045b188336d954eaa65d2505c1c66dd"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "137/137 focused across 5 suites, plus 30/30 independent controls covering joined finite/infinite/NaN/negative zero, free numeric input, stored conversions and method replacement, direct and inherited opacity, unclassified hooks, alternating recursion budget, sibling preservation and Node effects.",
+    "Fresh before/after locked survey 32 files, 50 modes, 6 newly passing whole files, no regressions. Selected global isFinite and isNaN passed 22/22 modes. Native 64/64."
+  ],
+  "findings": [],
+  "red": {
+    "head": "7c98c487db819f10abc9993ccec7e7bc3111aabb",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 32,
+    "modes": 50,
+    "green": 5,
+    "metadataBlocked": 7,
+    "active": 5,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/isFinite/S15.1.2.5_A2.6.js",
+    "built-ins/isFinite/S15.1.2.5_A2.7.js",
+    "built-ins/isFinite/return-abrupt-from-tonumber-number-symbol.js",
+    "built-ins/isFinite/return-abrupt-from-tonumber-number.js",
+    "built-ins/isFinite/return-false-on-nan-or-infinities.js",
+    "built-ins/isFinite/return-true-for-valid-finite-numbers.js"
+  ],
+  "survey": {
+    "head": "56eab0f323bb00f0623f6caa0ba323e446edae04",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 32,
+    "modes": 50,
+    "green": 11,
+    "metadataBlocked": 7,
+    "active": 11,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 32,
+    "modes": 64,
+    "failed": []
+  },
+  "limitations": [
+    "Global numeric predicates only. Unclassified conversion hooks and opaque prototype chains stay unsupported. Nested invocation and choice limits apply.",
+    "7 files blocked by runner metadata. No claim of complete conversion coverage."
+  ]
+}
