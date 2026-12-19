@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P177 ArrayBuffer constructor identity
+
+[Task](P177-array-buffer/task.md), [review](P177-array-buffer/review.md)
+and [validation](P177-array-buffer/evidence.json). Codex uppercase_review implemented the constructor and exercised the dependency.
+Codex exec_review independently reviewed the change.
+
 ## P176 AggregateError identity and native error constructor links
 
 [Task](P176-aggregate-error/task.md), [review](P176-aggregate-error/review.md)

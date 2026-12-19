@@ -3455,3 +3455,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain AggregateError calls, construction and the remaining error cases. See the [survey](agent-tasks/P176-aggregate-error/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P176-aggregate-error/test262-inventory.json).
 No stable gap closes.
+
+## P177 reconciliation — ArrayBuffer constructor identity
+
+LIB-001, OBJ-001 and TEST-001 retain allocation, backing storage and detached-buffer differences. See the [survey](agent-tasks/P177-array-buffer/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P177-array-buffer/test262-inventory.json).
+No stable gap closes.

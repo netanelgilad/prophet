@@ -288,3 +288,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P175 Conditional JSON charset rejection](../agent-tasks/P175-json-charset/task.md) — A conditional error can be proved before any request bytes are consumed. Establish exactly which callback observed it.
 
 - [P176 AggregateError identity and native error constructor links](../agent-tasks/P176-aggregate-error/task.md) — A presence check needs the correct constructor and parent identities even before a call is attempted.
+
+- [P177 ArrayBuffer constructor identity](../agent-tasks/P177-array-buffer/task.md) — Calling ArrayBuffer without new fails before the length argument can be coerced.

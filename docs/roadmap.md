@@ -1236,3 +1236,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P175](agent-tasks/P175-json-charset/task.md) Follow the AggregateError check and then the subsequent global probes. Exercise actual stream paths separately.
 
 [P176](agent-tasks/P176-aggregate-error/task.md) Follow ArrayBuffer identity during intrinsic discovery.
+
+[P177](agent-tasks/P177-array-buffer/task.md) Follow the computed iterator access in get-intrinsic.

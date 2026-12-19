@@ -1,0 +1,120 @@
+{
+  "task": "P177",
+  "status": "implemented",
+  "implementer": "Codex uppercase_review",
+  "base": "cc2640e985bde9e2f5dfd673862c1c1cd0f4d185",
+  "head": "b371ce7d411d88ea36ccacd68631e2f572632f40",
+  "verified": "b371ce7d411d88ea36ccacd68631e2f572632f40",
+  "before": {
+    "src/array/array-buffer.ts": "5680959747eff40a105a79f550f14ea204086fe2ba180e4825384031b0d62ecc",
+    "src/execution-context/ESInitialGlobal.ts": "ec1af0b0c262b6282f418a1755cff2029ad566184fc9a7d6809e45f11ee0f193",
+    "test/array-buffer.spec.ts": "c77ac0a0a78987d8b74fe42ab88c1f263fc34b89b4468837ca52fdb061228f99",
+    "test/test262.spec.ts": "5d393c105a5a0aab96d8730c8bbbbe984502c9538f346db20c9deb060659ee0c"
+  },
+  "after": {
+    "src/array/array-buffer.ts": "5680959747eff40a105a79f550f14ea204086fe2ba180e4825384031b0d62ecc",
+    "src/execution-context/ESInitialGlobal.ts": "ec1af0b0c262b6282f418a1755cff2029ad566184fc9a7d6809e45f11ee0f193",
+    "test/array-buffer.spec.ts": "c77ac0a0a78987d8b74fe42ab88c1f263fc34b89b4468837ca52fdb061228f99",
+    "test/test262.spec.ts": "5d393c105a5a0aab96d8730c8bbbbe984502c9538f346db20c9deb060659ee0c"
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "baseline": {
+      "head": "cc2640e985bde9e2f5dfd673862c1c1cd0f4d185",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 80,
+      "modes": 114,
+      "green": 0,
+      "metadataBlocked": 23,
+      "active": 0,
+      "inactiveGreen": [],
+      "activeRed": []
+    },
+    "green": {
+      "head": "b371ce7d411d88ea36ccacd68631e2f572632f40",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 80,
+      "modes": 114,
+      "green": 1,
+      "metadataBlocked": 23,
+      "active": 1,
+      "inactiveGreen": [],
+      "activeRed": [],
+      "newGreen": [
+        "built-ins/ArrayBuffer/undefined-newtarget-throws.js"
+      ],
+      "lostGreen": []
+    },
+    "native": {
+      "node": "v24.21.0",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 80,
+      "modes": 160,
+      "failed": [
+        {
+          "file": "built-ins/ArrayBuffer/prototype/byteLength/detached-buffer.js",
+          "sha256": "5238de14a0d9878d234c1b9471a53a5e9be04cb5239adcff6facc6e4d4a77ccf",
+          "variants": [
+            "sloppy",
+            "strict"
+          ],
+          "errors": [
+            "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+            "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    "30 red cases before implementation, all pass after. 297 passed across 11 focused suites plus 14 active Test262 variants. Typecheck and git diff --check clean.",
+    "Broader sweep including object-spread had 343 pass, one failed obsolete raw Error spread expectation. Independently reproduced unchanged baseline failure at cc2640e. Parent notified and integrating migration separately in P175.",
+    "Node v24.21.0 comparisons for prototype and constructor identity, globals and binding replacement, arguments and ordinary invalid calls, and independent concrete controls on symbolic conditional selection.",
+    "15 package archives checked against yarn.lock, 71 package files verified byte for byte. Native get-intrinsic@1.3.1 returns %ArrayBuffer%. VM advanced from get-intrinsic/index.js wrapper line 64 ArrayBuffer global presence to line 65 computed Symbol.iterator access."
+  ],
+  "limitations": [
+    "Allocation remains explicitly unsupported after argument evaluation but before length conversion, even for zero bytes. No backing data, transfer, byteLength, isView, descriptor, inherited custom receiver or mutation modeling.",
+    "80 Test262 files surveyed. 23 blocked by metadata or harness, one newly green active in both modes. 158/160 native modes passed. Detached byteLength after structured clone transfer is 0 in pinned Node, contrary to older TypeError expectation in both modes of inactive detached-buffer.js. No replay of oversized allocation cases needed.",
+    "No Express changes, full suite, push or docs in this worker."
+  ],
+  "artifacts": {
+    "active.log": "402e41170bac0209b825538c0cf55142b05456ace8d793901b9ec570fe9c3a58",
+    "archive.json": "ce5a9d8f28e1ef81cf49e9b218286a04715d08f6e68c07e3d01f32d7230b3c85",
+    "baseline-spread.log": "71f2392cc3d1fc098e305d5c6d84fbf9c734f8e315232a46a6b0cafd764d2a73",
+    "broader.log": "30440a8cd3f29a56605688be6da1404f8c120ae7c61ec93c3d628a58447308e0",
+    "candidates.json": "ecbf43ef862a92377dc0aaab5b9c57515882b8b8a032c0ac8bb6fdd5546783f5",
+    "check-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check.log": "6d0748fd641d20a701bf5e11eac22c40f940a92abdd22df5860e6d44e5792cb4",
+    "final-package.json": "b5e5a7ed926434ec905883c114f8b18b2ffc467cfab49f6da187a200286ba5de",
+    "final-package.log": "934080b411b9858f3f89be0f5497a07d71d1ac608295d950e1a97786222066b7",
+    "focused.log": "459025c60cbfa594ec867cef5e08fae00baa2340150c4962b73da8539d9335b3",
+    "implement.py": "a7f065d1d53308537789abf03399e121ed26d85440ecc461a92204cd11d8449f",
+    "native-summary.json": "0a155a89c157a16c15bee6f5603887213f51070c57a87809ffbc17e8d0b7e5e9",
+    "native.cjs": "465e9fda91d6eb4c1c97a297b88b232c6ed73bc5645c35a882a5e2cd5c9e6f0b",
+    "native.json": "b72da71fb405256d258af83d3e486df56362873ef254e0b711453a44036afe1d",
+    "native.log": "1358e7ab89be67b018d977b0a3a0e52fe49960b0c4f83fb875ed227ff28b80e4",
+    "package-archives.json": "015cdcf74078daf6f07794320e5ca17e23477cf891809bb14bf747a93876df13",
+    "package-probe.ts": "9817a05506d2315a940105182fce699a0973231d60842962a9eba2b3bd619a72",
+    "pre-candidates.json": "ecbf43ef862a92377dc0aaab5b9c57515882b8b8a032c0ac8bb6fdd5546783f5",
+    "pre-package.json": "b5e5a7ed926434ec905883c114f8b18b2ffc467cfab49f6da187a200286ba5de",
+    "pre-package.log": "9f35a73c7ad60a3863d4e278ef7ce1720886c26f597b38e21297581e2008b8fa",
+    "pre-summary.json": "b1085338f916968053d0a2843ef048e011ff519538a16fc3d3d8c5d3d296b37e",
+    "pre-summary.log": "b1085338f916968053d0a2843ef048e011ff519538a16fc3d3d8c5d3d296b37e",
+    "pre-survey.log": "d82af525dcbc85bb840317c6d93b05df218ed3df441d15dd764dd2aa1605a6dc",
+    "red-candidates.json": "dab406d9642f57eb2a78a775cd8b08317e0192f9602302731ebc9378b04d9364",
+    "red-package.json": "48c05678e691d99ab029f07d3cd9daceb960a35777f57b0206bdeb0d847002cf",
+    "red-package.log": "dbe94a458554fb68dc42da3ead98a4d6336ba624c08c5ec12e3f30c306c2cd35",
+    "red-summary.json": "e6392280da76a6a7a8ebbb4012a56f021be4dcb5f72d32289ceff0117a4def38",
+    "red-summary.log": "e6392280da76a6a7a8ebbb4012a56f021be4dcb5f72d32289ceff0117a4def38",
+    "red-survey.log": "1cadf20aa4449540bbe28e0be1a6a6b01945a0dde1366c18cfcab62fe5881bff",
+    "red.log": "f6c24fd96f87318f28198eb67a86493597d8963c560d62679fe7d8f18f099772",
+    "summary.json": "a2957fc2f7cc3a3d31725cb2ea42bd0d562a5a545e957e08722a44e38e7b67bd",
+    "summary.log": "a2957fc2f7cc3a3d31725cb2ea42bd0d562a5a545e957e08722a44e38e7b67bd",
+    "survey.log": "d836d239cc5e3d8f85dfc1a8fa4e986835c3f2162249656ca2322fb39ffb328c",
+    "survey.py": "5874a76bdb9ee4f48c35eec0c8e7693017ce48715b1a4c46c4e74cc2985810ba",
+    "type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify-packages.py": "4e658fea1b33600f11ada4d347121f03211fa15b06094e17e2c7d80e48908120",
+    "verify-review.py": "b29a3a79550ce2d98030ee73dc091d95c5fe697cd69478470d1f5325f4c0c77d"
+  }
+}

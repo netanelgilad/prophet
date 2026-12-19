@@ -286,3 +286,7 @@ On a declared one-byte length and ISO-8859-1 charset the JSON middleware passes 
 ## AggregateError identity and native error constructor links
 
 The unchanged get-intrinsic module can read the AggregateError constructor. The call and construct paths remain unmodeled.
+
+## ArrayBuffer constructor identity
+
+The guarded ArrayBuffer function exposes constructor and prototype identity. Allocation and storage effects remain unresolved.
