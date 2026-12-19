@@ -1076,3 +1076,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P101](agent-tasks/P101-dispatch/task.md) Express Route dispatch preserves normal and error continuations. Continue through the stack hook used by the Router factory dependency.
 
 [P102](agent-tasks/P102-stack-hooks/task.md) Router import preserves the unsupported stack capture in depd. Model lazy stack access and supported call sites before completing this import.
+
+[P103](agent-tasks/P103-source-sites/task.md) Direct CommonJS calls retain supported positions. Continue with stack capture and deferred formatting.

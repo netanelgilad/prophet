@@ -3003,3 +3003,9 @@ No stable gap closes.
 HOST-002 retains lazy stack access, call sites, descriptors, formatter behavior, alternate launch flags and custom prepareStackTrace invocation during stack access. An attempted capture is not a completed stack write.
 TEST-001 retains [46 historical skips](agent-tasks/P102-stack-hooks/test262-inventory.json).
 No stable gap closes.
+
+## P103 reconciliation — Synchronous CommonJS call positions
+
+HOST-002 and LANG-007 retain eval, native and asynchronous tails, indirect edges and uncertain locations. The private prefix permits 0 through 32 sites. It is available only at the live host call.
+TEST-001 retains [46 historical skips](agent-tasks/P103-source-sites/test262-inventory.json).
+No stable gap closes.

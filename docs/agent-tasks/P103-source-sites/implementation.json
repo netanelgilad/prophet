@@ -1,0 +1,42 @@
+{
+  "worker": "Codex exec_review",
+  "base": "bcd28b92f00930e8e08182a0351bc2dd4ce0265a",
+  "head": "2e63716ee51b3c5fbe6f1efe1e0630bbf211198a",
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/ASTResolvers.ts": "1c277b418b175b15a61edc9afaee44b957796e09a309cec730e2360fbcd3f215",
+    "src/Function/Function.ts": "78a6d793b0b2e815badb8fde510e52cacb55462d25f23fe8d64c52f91f12aab5",
+    "src/effects/index.ts": "1b71be4a43993815dd9fdedd88b19e03188bf0989fb47664e8e5cef85e4d97e9",
+    "src/execution-context/source-sites.ts": null,
+    "src/require/commonjs.ts": "782507c444e832462de9ac0e68a952771a91b4d7fd370b7d607950261fc78a80",
+    "test/source-sites.spec.ts": null
+  },
+  "after": {
+    "src/ASTResolvers.ts": "ca34f42971927c9ea8b0349cf218de07d51a3ff28a7767da8388ad26e5a8091c",
+    "src/Function/Function.ts": "f289e24f12001bb6fbacf9df0db8cc0f4a269b2ccc8050cc0c47dbf13c9c9d00",
+    "src/effects/index.ts": "8a383c87629b4d2523fa9dc6ce91ebe3e96639d5ac6cce151d9c9d7661d76738",
+    "src/execution-context/source-sites.ts": "e7b3821a7533ad2ed71c221b663e0cffc51c05f74698bfc5d3f6ec66bb8dd00e",
+    "src/require/commonjs.ts": "a101b77d278fee1a148e6c07a459d944a0a3095e838bf0fe1d0db7d56c9e02c1",
+    "test/source-sites.spec.ts": "e35f25db9f75e212cf85de65006e590e82a105f81a268ad023e0baf8e6b04dd3"
+  },
+  "scope": "Internal synchronousSites(context, limit) at live host hook. Exact CJS AST and context identities via private weak maps, no graph attributes or accessor behavior.",
+  "checks": [
+    "Initial new spec red for missing module. Added parenthesized and escaped controls red before narrowing.",
+    "Pinned Node differential via temporary CJS files: nested chained call, dotted receiver, returns, catches, hashbang, CRLF, UTF-16, BOM, comments and split lines.",
+    "Symbolic alternatives, nested require, escaped closures, throw cleanup and explicit tail controls.",
+    "10 focused suites, 181 passed, no skips. See focused.log. Yarn typecheck exited 0. git diff --cached --check clean."
+  ],
+  "artifacts": {
+    "focused.log": "d21537b1e84185556b84f5469bb9cef7b9c5f95836eb4566339d8a7ccb55f646",
+    "ts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red.log": "5422cb21461a4ec7fadeb3928c8da8ecc2f0e3a99286b26b079fa226f9afc9b6",
+    "red2.log": "03a2b22db025eefe4b1639914aa589209937ba0cd5ab2cdca91fba11cf3f84eb"
+  },
+  "gaps": [
+    "Live direct CJS calls only. No source sites from script/eval/indirect edges, parenthesized callees, computed names, escaped spellings of selected identifier, or separated chains.",
+    "Finite prefix limit 0..32. Loader tail, unknown edge and limit are explicit. No native or scheduled frames inferred. No guest stack accessor, formatter, names or additional CallSite APIs.",
+    "Root owns documentation, review, full validation and publishing."
+  ],
+  "upstream": "Node/V8 stack positions outside Test262. Pinned native differential tests only."
+}

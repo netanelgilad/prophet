@@ -136,3 +136,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P101 Conditional Express Route dispatch](../agent-tasks/P101-dispatch/task.md) — Returning from next resumes the caller. Inspect effects on both sides of that call.
 
 - [P102 Node stack hooks and capture boundaries](../agent-tasks/P102-stack-hooks/task.md) — A missing host operation and a guest TypeError have different continuations. Only the latter can enter the guest catch block.
+
+- [P103 Synchronous CommonJS call positions](../agent-tasks/P103-source-sites/task.md) — A call site is a source position on an actual invocation. Identical function objects can be called at different locations.

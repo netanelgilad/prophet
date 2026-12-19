@@ -366,3 +366,7 @@ host-defined. Calls, paired returns and unfinished attempts have the same
 ordering, snapshots and origins as other host operations. No guest callable
 is synthesized. Ordinary objects do not acquire observation behavior from
 the spelling of a key. See [the process model](node-process.md#declared-processenv-reads).
+
+## Synchronous CommonJS call positions
+
+An internal live host operation can inspect up to 32 synchronous source sites. The prefix ends at a module wrapper, a missing edge or the requested limit. Wrapper adjustment accounts for line offsets and UTF-16 columns. Indirect calls, escaped or parenthesized forms and eval can leave a shorter prefix. No fields are added to the public graph.

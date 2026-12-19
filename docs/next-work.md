@@ -1,8 +1,8 @@
-# Next work after P102
+# Next work after P103
 
 ## Current checkpoint
 
-Router import preserves the unsupported stack capture in depd. Model lazy stack access and supported call sites before completing this import.
+Direct CommonJS calls retain supported positions. Continue with stack capture and deferred formatting.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

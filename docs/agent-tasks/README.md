@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P103 Synchronous CommonJS call positions
+
+[Task](P103-source-sites/task.md), [review](P103-source-sites/review.md)
+and [validation](P103-source-sites/evidence.json). Codex exec_review implemented source position tracking and differential tests.
+/root/uppercase_review independently reviewed the change.
+
 ## P102 Node stack hooks and capture boundaries
 
 [Task](P102-stack-hooks/task.md), [review](P102-stack-hooks/review.md)

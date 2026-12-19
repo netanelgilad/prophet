@@ -1,0 +1,53 @@
+{
+  "task": "P103 bounded private synchronous CommonJS site prefixes",
+  "reviewer": "/root/uppercase_review",
+  "head": "2e63716ee51b3c5fbe6f1efe1e0630bbf211198a",
+  "base": "bcd28b92f00930e8e08182a0351bc2dd4ce0265a",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/ASTResolvers.ts": "ca34f42971927c9ea8b0349cf218de07d51a3ff28a7767da8388ad26e5a8091c",
+    "src/Function/Function.ts": "f289e24f12001bb6fbacf9df0db8cc0f4a269b2ccc8050cc0c47dbf13c9c9d00",
+    "src/effects/index.ts": "8a383c87629b4d2523fa9dc6ce91ebe3e96639d5ac6cce151d9c9d7661d76738",
+    "src/execution-context/source-sites.ts": "e7b3821a7533ad2ed71c221b663e0cffc51c05f74698bfc5d3f6ec66bb8dd00e",
+    "src/require/commonjs.ts": "a101b77d278fee1a148e6c07a459d944a0a3095e838bf0fe1d0db7d56c9e02c1",
+    "test/source-sites.spec.ts": "e35f25db9f75e212cf85de65006e590e82a105f81a268ad023e0baf8e6b04dd3"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "ca34f42971927c9ea8b0349cf218de07d51a3ff28a7767da8388ad26e5a8091c",
+    "src/Function/Function.ts": "f289e24f12001bb6fbacf9df0db8cc0f4a269b2ccc8050cc0c47dbf13c9c9d00",
+    "src/effects/index.ts": "8a383c87629b4d2523fa9dc6ce91ebe3e96639d5ac6cce151d9c9d7661d76738",
+    "src/execution-context/source-sites.ts": "e7b3821a7533ad2ed71c221b663e0cffc51c05f74698bfc5d3f6ec66bb8dd00e",
+    "src/require/commonjs.ts": "a101b77d278fee1a148e6c07a459d944a0a3095e838bf0fe1d0db7d56c9e02c1",
+    "test/source-sites.spec.ts": "e35f25db9f75e212cf85de65006e590e82a105f81a268ad023e0baf8e6b04dd3"
+  },
+  "checks": [
+    "git diff --check bcd28b9 HEAD clean, typecheck exit 0",
+    "6 focused suites passed 131 checks including unchanged Express depd boundary and public graph regressions",
+    "18 additional differential CommonJS source cases matched pinned Node, including complex dotted references, chained calls, explicit names, recursive calls, defaults, arrows, astral code units, unicode identifiers, line terminators and nested arguments",
+    "7 depth and uncertain edge probes plus 1 baseline regression control passed in scratch git archive (review-green.log 26 total)."
+  ],
+  "findings": [
+    "Live context keys confined to fresh dispatch/host context. Activation identity and AST locations gate synchronous edges. Host cleanup uses finally, no changes to public graph schema.",
+    "Two initial scratch assumptions failed because .apply and .bind on a host callable without metadata do not reach the probe. Additional regression control independently confirms both outcomes unchanged on bcd28b9 and 2e63716. No fabricated source frame."
+  ],
+  "limitations": [
+    "Private CommonJS prefixes only, no stack accessor or runtime callback resumption. Limit 32, partial tails declared.",
+    "No complete indirect edge support. Function.prototype.apply has preexisting non-callable assertion, host bind metadata preexisting unsupported boundary.",
+    "Focused tests only. No full suite or push."
+  ],
+  "verdict": "pass",
+  "evidence": {
+    "review-before.txt": "db1736a514aed31c9d1296568da1512be0e2669c0ed376770a1053f5ae29fef7",
+    "review-boundaries.log": "850ae11dac56b19ad881dd8a50158a650a30adadb6a853d154f602924fa3f0ef",
+    "review-boundaries.txt": "2a9070b3c6fa6276f3716412095afe0cab9297c616092bb3e1013659f29715ce",
+    "review-green.log": "91dd4def153cfdbd130c96c58d7039efa5480d8484dd0203a6bff08e6ba39bef",
+    "review-preexisting-2e63716.log": "a5da1ba726f19d11e7823d345cd08d55ea0221622ab5742eaef91c46b8cc1ab5",
+    "review-preexisting-bcd28b9.log": "c262715ebdcf80f98b87516ad998b9b60e1dd6933e1d29c1a186c71fbdea1d30",
+    "review-preexisting.txt": "72f8d41d17a5eea7c39ae300b5b43bc936bb28a25e0c539365abe7cc2415756f",
+    "review-probes.log": "b68fbf68e5a6404b83d25fd62e92b2ca26a53d0b203dbc4fed09071e53abf5f5",
+    "review-probes.txt": "a22dfb580422db1abadf7f202574ffd3ddd114a0eafb0b71821a482351304c22",
+    "review-target.log": "9789f602feab6cf54c83ad619781f5e279b9f25b33eb8688a730c51a882a4334",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
