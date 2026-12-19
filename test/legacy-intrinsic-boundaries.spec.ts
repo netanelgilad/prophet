@@ -37,7 +37,7 @@ test("Number conversion works through the original constructor aliases", () => {
 
 test.each([
   "Number.MAX_VALUE", "Number.isFinite", "Number.prototype.valueOf",
-  "Boolean.prototype.valueOf", "const alias = Number; alias.MAX_VALUE"
+  "const alias = Number; alias.MAX_VALUE"
 ])("partial intrinsic API members do not become fabricated absent properties: %s", source => {
   expect(() => run(source)).toThrow(/not yet supported|unmodeled/i);
 });
@@ -140,4 +140,10 @@ test("Number converts the result of a completed console call to NaN", () => {
   const [, context] = run('const result = Number(console.log("argument"));', { console: console.module });
   expect(context.value.scope.result).toMatchObject({ value: NaN });
   expect(console.inspectOutput(context)[0].chunks.map(chunk => chunk.value)).toEqual(["argument\n"]);
+});
+
+test("incomplete Boolean prototype reads preserve an unsupported completion",()=>{
+  expect(run("Boolean.prototype.toLocaleString")[0]).toMatchObject({
+    type:"ExecutionBoundary", kind:"unsupported", message:expect.stringContaining("Boolean prototype API")
+  });
 });

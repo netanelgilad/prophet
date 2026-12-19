@@ -48,10 +48,11 @@ test("boxed wrappers survive own writes for their single activation, matching na
 test("reads missing on the wrapper reach the guarded intrinsic prototype", () => {
   // instanceof and prototype mutation stay guarded on the constructors and
   // prototypes; a miss on the fresh wrapper surfaces the prototype's guarded
-  // API message, proving the wrapper's internal prototype link. These remain
-  // legacy host assertions (LANG-003), not modeled boundary completions.
+  // API message. Number retains its legacy assertion. Boolean preserves a typed stop.
   expect(() => run('function f() { return this.valueOf; } f.call(0);')).toThrow(/Number prototype API/);
-  expect(() => run('function f() { return this.valueOf; } f.call(true);')).toThrow(/Boolean prototype API/);
+  expect(run('function f() { return this.valueOf; } f.call(true);').value).toMatchObject({
+    type:"ExecutionBoundary", kind:"unsupported", message:expect.stringContaining("Boolean prototype API")
+  });
 });
 
 test("strict and arrow receivers pass through unboxed, matching native", () => {

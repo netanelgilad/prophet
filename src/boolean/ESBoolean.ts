@@ -1,3 +1,4 @@
+import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import {
   TESBoolean,
   Any,
@@ -88,6 +89,7 @@ export const ESBooleanConstructor = Object.assign(ESFunction(function*(
 // Preserve the constructor alias without pretending this ordinary placeholder
 // has the Boolean prototype's internal [[BooleanData]] slot and methods.
 Object.assign(ESBooleanConstructor.properties.prototype, { unknownProperties: "Boolean prototype API" });
+markUnsupportedBoundaryObject(ESBooleanConstructor.properties.prototype);
 
 // The original intrinsic prototype boxes sloppy primitive receivers (ToObject).
 sloppyBoxPrototypes.boolean = ESBooleanConstructor.properties.prototype as TESObject;

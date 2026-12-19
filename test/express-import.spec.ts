@@ -92,7 +92,7 @@ const deprecationChecks=["Error.captureStackTrace","process.env.get","process.en
 const debugStartup=["process.env.keys","process.env.get","process.env.get","process.env.delete","tty.isatty"];
 // One abstract base class and the 41 concrete status constructors.
 const errorStartup=[...deprecationChecks,...Array(42).fill("util.inherits")];
-const streamBoundary="Unmodeled host property 'ReadStream': Node filesystem API";
+const streamBoundary="CommonJS builtin loading is not yet supported: no model registered for 'stream'";
 
 function checkSources(sources:Map<string,{sha256:string}>,expected:string[]) {
   expect(Array.from(sources.keys()).map(file=>relative(directory,file))).toEqual([entry,...expected]);
@@ -123,10 +123,10 @@ function checkLazyStop(value:Any|undefined,parser:string) {
   if(!isExecutionBoundary(value))throw Error("Expected a stop inside the selected parser");
   expect(value.kind).toBe("unsupported");
   expect(value.message).toBe(streamBoundary);
-  // The CommonJS wrapper shifts the ReadStream lookup one line.
+  // The CommonJS wrapper shifts the stream import one line.
   expect(value.frames[0]).toMatchObject({
     sourceFile:join(directory,"node_modules/destroy/index.js"),
-    node:{type:"MemberExpression",loc:{start:{line:17}},property:{name:"ReadStream"}}});
+    node:{type:"CallExpression",loc:{start:{line:18}},callee:{name:"require"}}});
   const frames=value.frames.map(f=>f.sourceFile);
   for(const path of ["node_modules/body-parser/lib/types/"+parser+".js","node_modules/body-parser/index.js",entry]) {
     expect(frames).toContain(join(directory,path));
@@ -212,13 +212,13 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },30000);
 
-test("Express loads the Router before the query parser checks Map",()=>{
+test("Express loads the Router before the query parser checks Boolean.prototype.valueOf",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property presence 'Map'");
+  expect(result.diagnostic).toBe("Unmodeled host property 'valueOf': Boolean prototype API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
@@ -254,7 +254,7 @@ test("a skipped Express import completes alongside an unmodeled builtin",()=>{
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property presence 'Map'";
+  const diagnostic="Unmodeled host property 'valueOf': Boolean prototype API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
