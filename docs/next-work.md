@@ -1,8 +1,8 @@
-# Next work after P181
+# Next work after P182
 
 ## Current checkpoint
 
-Investigate numeric dates without assuming a live clock.
+Exercise URI encoding during intrinsic discovery.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

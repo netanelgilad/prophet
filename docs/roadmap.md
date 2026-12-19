@@ -1246,3 +1246,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P180](agent-tasks/P180-typed-array-constructors/task.md) Follow the DataView read during intrinsic setup.
 
 [P181](agent-tasks/P181-guarded-constructors/task.md) Investigate numeric dates without assuming a live clock.
+
+[P182](agent-tasks/P182-numeric-date/task.md) Exercise URI encoding during intrinsic discovery.

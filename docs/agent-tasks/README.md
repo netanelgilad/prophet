@@ -23,6 +23,12 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+## P182 Bounded timestamp construction
+
+[Task](P182-numeric-date/task.md), [review](P182-numeric-date/review.md)
+and [validation](P182-numeric-date/evidence.json). Codex root added numeric Date construction and corrected method guards after independent review.
+Codex exec_review independently reviewed the change.
+
 ## P181 Guarded built-in constructors
 
 [Task](P181-guarded-constructors/task.md), [review](P181-guarded-constructors/review.md)

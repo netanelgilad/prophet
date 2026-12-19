@@ -3485,3 +3485,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain construction, memory, cleanup callbacks and inactive upstream files. See the [survey](agent-tasks/P181-guarded-constructors/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P181-guarded-constructors/test262-inventory.json).
 No stable gap closes.
+
+## P182 reconciliation — Bounded timestamp construction
+
+LIB-001, OBJ-001 and TEST-001 retain clocks, local timezones, invalid dates, nonnumeric coercion, multiple arguments, method metadata and unmodeled receivers. See the [survey](agent-tasks/P182-numeric-date/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P182-numeric-date/test262-inventory.json).
+No stable gap closes.

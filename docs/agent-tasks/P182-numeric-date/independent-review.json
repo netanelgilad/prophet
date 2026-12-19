@@ -1,0 +1,65 @@
+{
+  "task": "P182",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+  "head": "aab21c780864cea87c8fcf75ae35dd4b9938f243",
+  "verified": "aab21c780864cea87c8fcf75ae35dd4b9938f243",
+  "before": {
+    "src/date/Date.ts": "c21734445540d853d1047c31f51d070cc12f779461fe29b10c80c509a44eeb3f",
+    "src/execution-context/ESInitialGlobal.ts": "c28f45c33b815896177064baeded00d183b0d93f9bbbda9633002b9f2dbf7517",
+    "test/date-constructor.spec.ts": "60a58dedb4f9dcf3f8e7738a48bbdf3fe63f9574895a7e42d07c05ee59d431a2",
+    "test/test262.spec.ts": "367f7707959eb8576aa1d8009690b770e2f97c9fb0e5e22bac3ebf608ca8691f"
+  },
+  "after": {
+    "src/date/Date.ts": "c21734445540d853d1047c31f51d070cc12f779461fe29b10c80c509a44eeb3f",
+    "src/execution-context/ESInitialGlobal.ts": "c28f45c33b815896177064baeded00d183b0d93f9bbbda9633002b9f2dbf7517",
+    "test/date-constructor.spec.ts": "60a58dedb4f9dcf3f8e7738a48bbdf3fe63f9574895a7e42d07c05ee59d431a2",
+    "test/test262.spec.ts": "367f7707959eb8576aa1d8009690b770e2f97c9fb0e5e22bac3ebf608ca8691f"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "129/129 checks in six suites, including overlapping independent controls, all eight corrected host error cases, invalid and conditional borrowed receivers, retained valid siblings, file timestamps, near-limit UTC values and prototype checks. Removed one non-failure expectation for legal call override alone, retained override followed by invocation.",
+    "Fresh before/after locked survey 97 files, 164 modes, 2 newly passing whole files, no regressions. Selected cases passed 4/4 modes. Native 194/194 in TZ=UTC with vm realm helper.",
+    "Unchanged get-intrinsic files and dependencies verified against prior fixture, native true, Prophet stops on encodeURI at index.js:80."
+  ],
+  "findings": [],
+  "red": {
+    "head": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 97,
+    "modes": 164,
+    "green": 0,
+    "metadataBlocked": 15,
+    "active": 0,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/Date/TimeClip_negative_zero.js",
+    "built-ins/Date/prototype/getTime/this-value-valid-date.js"
+  ],
+  "survey": {
+    "head": "aab21c780864cea87c8fcf75ae35dd4b9938f243",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 97,
+    "modes": 164,
+    "green": 2,
+    "metadataBlocked": 15,
+    "active": 2,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 97,
+    "modes": 194,
+    "failed": []
+  },
+  "limitations": [
+    "Finite concrete timestamps and declared file times, UTC only. Clock access, string inputs, invalid dates and local time remain outside scope. Host-local native discrepancy documented by native-summary-local.json.",
+    "15 files blocked by runner metadata. No claim of complete import or conformance."
+  ]
+}
