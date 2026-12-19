@@ -325,3 +325,21 @@ test("unchanged JSON middleware skips already processed and empty requests",()=>
   expect(result.diagnostic).toBeUndefined();
   for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
 },90000);
+
+test("JSON middleware reports an unsupported charset only for matching content",()=>{
+  writeFileSync(join(directory,entry),`
+    const parse=require("body-parser").json();
+    const match=process.env.MATCH==="yes";
+    const mime=match?"application/json":"text/plain";
+    const req={headers:{"content-length":"1","content-type":mime+"; charset=iso-8859-1"}};
+    let count=0, observed;
+    const result=parse(req,{},function(err){count++;observed=err;});
+    module.exports=result===undefined && count===1 && !req._body &&
+      (match ? observed.status===415 && observed.type==="charset.unsupported" &&
+         observed.charset==="iso-8859-1" : observed===undefined);
+  `);
+  for(const MATCH of ["yes","no"])expect(native({MATCH})).toEqual({value:true,cached:true});
+  const result=analyze({MATCH:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
+},90000);
