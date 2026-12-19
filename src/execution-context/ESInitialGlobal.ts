@@ -1,4 +1,5 @@
 import { createPropertyIsEnumerable } from "../Object/propertyIsEnumerable";
+import { createReflect, prototypeReader } from "../Object/getPrototypeOf";
 import { createSymbolConstructor } from "../Object/symbol-probes";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
@@ -23,6 +24,8 @@ import { getRegExpConstructor } from "../regexp/constructor";
 
 ObjectConstructor.properties.prototype = getObjectPrototype();
 Object.assign(ObjectConstructor.properties.prototype.properties, { constructor: ObjectConstructor, propertyIsEnumerable: createPropertyIsEnumerable() });
+Object.assign(ObjectConstructor.properties, { getPrototypeOf: prototypeReader(true) });
+Object.assign(ObjectConstructor.properties.prototype.properties, { constructor: ObjectConstructor });
 Object.assign(FunctionConstructor.properties, { prototype: getFunctionPrototype() });
 Object.assign(FunctionConstructor.properties.prototype.properties, { constructor: FunctionConstructor });
 Object.assign(ObjectConstructor, { unmodeledPropertyWrites: ["prototype"] });
@@ -46,6 +49,7 @@ export const ESInitialGlobal = ESObject({
   BigInt: createBigIntConstructor(),
   Boolean: ESBooleanConstructor,
   Object: ObjectConstructor,
+  Reflect: createReflect(),
   Array: getArrayConstructor(),
   Map: createCollectionConstructor("Map"),
   Set: createCollectionConstructor("Set"),
