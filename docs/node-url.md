@@ -253,3 +253,7 @@ easier fragment:
 - [`test-deprecation-flags.js`](https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/sequential/test-deprecation-flags.js)
   needs its complete deprecated-function/class fixtures, child processes,
   flag variants and output/stack assertions.
+
+## Legacy Url construction and parseurl cache identity
+
+The Url constructor supports ordinary fresh receivers. Legacy parse dispatch uses the current prototype method and preserves an existing Url by identity. The parseurl 1.3.3 comparison checks the stored raw URL and cache reuse. Direct stateful calls to the original prototype parser and general URL formats remain outside this boundary. Recursive overrides have a bound of eight active calls.

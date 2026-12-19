@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P110 Legacy Url construction and parseurl cache identity
+
+[Task](P110-legacy-url/task.md), [review](P110-legacy-url/review.md)
+and [validation](P110-legacy-url/evidence.json). Codex uppercase_review implemented the Url model, package comparison and review corrections.
+Codex exec_review independently reviewed the change.
+
 ## P109 Null and ordinary prototypes in Object.create
 
 [Task](P109-object-create/task.md), [review](P109-object-create/review.md)

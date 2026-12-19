@@ -1090,3 +1090,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P108](agent-tasks/P108-loader-tail/task.md) The unchanged Router reaches Object.create(null) in depd after looking up the Express caller. Implement null and ordinary prototype creation next.
 
 [P109](agent-tasks/P109-object-create/task.md) The warning dictionary in depd can now be created. Verify legacy Url construction before advancing the Router import.
+
+[P110](agent-tasks/P110-legacy-url/task.md) The unchanged parseurl helper chooses between a cache hit and fresh parsing. Check which prototype helper the Router loads next.

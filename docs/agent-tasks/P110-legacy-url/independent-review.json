@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "3de7ffef68e39221c9e7968fffe84500e3f46f39",
+  "base": "cffe41bc21eefa21d39b0b10f97c456ac292144e",
+  "before": {
+    "src/node/url.ts": "68ef410f34ca20e82364ae109291385786dc37497ae94ca03689daed8b9fd437",
+    "test/node-parseurl.spec.ts": "f4aa4d6102073d4e14b4f8ccb1168d3b918bb0e996662dbf6a51438fb902c331",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939"
+  },
+  "after": {
+    "src/node/url.ts": "68ef410f34ca20e82364ae109291385786dc37497ae94ca03689daed8b9fd437",
+    "test/node-parseurl.spec.ts": "f4aa4d6102073d4e14b4f8ccb1168d3b918bb0e996662dbf6a51438fb902c331",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939"
+  },
+  "baseHashes": {
+    "src/node/url.ts": "c5728eeb32af4f0986096c4e131253f04b628f49cc3b97972032659e45860aef",
+    "test/node-parseurl.spec.ts": null,
+    "test/node-url.spec.ts": "3eaf7dc8a16bc38de819a21b4238c772a69357f3fa3995181103aba6bc6b5b00"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-round1.json": "a4dd6b886f543d69de0a612c73214955812757441c7ac572ec5eb01e1bdee2e8",
+    "review2-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review2-focused.log": "5c8b251f8b7fdd145daa2a5a08dc4b38555a0640a8c78156e6b406c92f2a90ef",
+    "review2-extra.log": "9dc5b73e26eb0fc3c05deb4daaaa6b22e78911a43a7bacec9561c2cb5a397094",
+    "review-archive.json": "745dcc9c5f585116cb4029615ffc487c93e6c07920dc493dc277d9349258dc4e",
+    "review-controls.ts": "b34fc7c7752325abb00a1f9554951f64ccc5997c9ac5e5b28ac24f04c042f255",
+    "review-parseurl.ts": "1a42cd9b16cc1bc0057f45a50e07db0936749dd62e942decaf5485f566a530f1"
+  },
+  "checks": [
+    "PASS. 3de7ffe resolves bound recursion, conditional object-diagnostic sibling loss and unclassified parser replacement from 7b1cfa3. git diff --check and typecheck clean; 10 suites, 276 focused checks passed.",
+    "20/20 isolated controls with verified source archive: 16 additional URL controls and four real parseurl cases (three existing, one extra). Includes bounded callback depth 8, unwinding, conditional recursion budget preserving sibling, warning/constructor effect order, unknown warning or parser callbacks, finite reentry, invalidation of both request caches and native Node differential cases.",
+    "Verified parseurl@1.3.3 SHA512 against yarn.lock and all five archive files byte-identical to installed package, with SHA256 per file."
+  ],
+  "limitations": [
+    "Node legacy path-only parser and Url constructor with initialized ordinary receiver; stateful Url.prototype.parse and other prototype methods remain unsupported. Not a WHATWG model or full Express proof.",
+    "Focused checks only; root owns full gates and publishing."
+  ]
+}

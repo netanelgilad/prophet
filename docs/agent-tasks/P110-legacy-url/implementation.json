@@ -1,0 +1,74 @@
+{
+  "task": "P110 legacy Url and parseurl",
+  "worker": "/root/uppercase_review",
+  "head": "3de7ffef68e39221c9e7968fffe84500e3f46f39",
+  "base": "cffe41bc21eefa21d39b0b10f97c456ac292144e",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/node/url.ts": "68ef410f34ca20e82364ae109291385786dc37497ae94ca03689daed8b9fd437",
+    "test/node-parseurl.spec.ts": "f4aa4d6102073d4e14b4f8ccb1168d3b918bb0e996662dbf6a51438fb902c331",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939"
+  },
+  "after": {
+    "src/node/url.ts": "68ef410f34ca20e82364ae109291385786dc37497ae94ca03689daed8b9fd437",
+    "test/node-parseurl.spec.ts": "f4aa4d6102073d4e14b4f8ccb1168d3b918bb0e996662dbf6a51438fb902c331",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939"
+  },
+  "files": {
+    "src/node/url.ts": "68ef410f34ca20e82364ae109291385786dc37497ae94ca03689daed8b9fd437",
+    "test/node-parseurl.spec.ts": "f4aa4d6102073d4e14b4f8ccb1168d3b918bb0e996662dbf6a51438fb902c331",
+    "test/node-url.spec.ts": "79eb3ba8f12cd485aed41b239f6b10587f4c3bc1fefc807d816a11e7a7405939"
+  },
+  "archive": {
+    "archive": ".yarn/cache/parseurl-npm-1.3.3-1542397e00-407cee8e0a.zip",
+    "sha512": "407cee8e0a3a4c5cd472559bca8b6a45b82c124e9a4703302326e9ab60fc1081442ada4e02628efef1eb16197ddc7f8822f5a91fd7d7c86b51f530aedb17dfa2",
+    "entry": "\n  version: 1.3.3\n  resolution: \"parseurl@npm:1.3.3\"\n  checksum: 407cee8e0a3a4c5cd472559bca8b6a45b82c124e9a4703302326e9ab60fc1081442ada4e02628efef1eb16197ddc7f8822f5a91fd7d7c86b51f530aedb17dfa2\n  languageName: node\n  linkType: hard",
+    "files": {
+      "node_modules/parseurl/package.json": "98c7b953c844cac7c0be2d5abc6559c6fd3a6075fd159b04c0f1bf46145bfed2",
+      "node_modules/parseurl/HISTORY.md": "aa6e5cd75ddde03b54623af11e6aeb6f92ccf6a1c69805b20890228182030189",
+      "node_modules/parseurl/index.js": "811223d4a19492ccc642384dc84f0af4ad935557dfe8f63750d7ffd673e40f17",
+      "node_modules/parseurl/LICENSE": "11d017c3b9f1ee3f44caf7203035f0461d5b57e0db8ce1bc03a9af34fa7d3f6b",
+      "node_modules/parseurl/README.md": "2d37d38021aa9eb04b9915958140a7e79350672555f60f4b271384de1c0cfb81"
+    }
+  },
+  "checks": [
+    "red.log 7 failing tests for constructor, callback dispatch and unchanged package before implementation. red-guards.log detached call failure. recursion-red.log direct parser alias reproduced host recursion before guard.",
+    "node .yarn/releases/yarn-3.1.1.cjs typecheck exit 0 and git diff --cached --check clean",
+    "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/{node-url,node-parseurl,node-url-path,node-url-warning-order,node-host-boundaries,node-warnings,cli-node-environment,cli-graph,debug-import,pico-static-server-analysis}.spec.ts 270 tests passed across 10 suites with no skips",
+    "All five parseurl@1.3.3 archive files byte-matched installed package and SHA512 lock verified. Full index.js and package.json used in real CommonJS graph and independent native comparisons.",
+    "Review corrections. fix-red.log 8 failures reproduced host recursion via bound callbacks and interpreted replacements, raw invalid-object guard losing the valid sibling, and unsupported host callbacks masquerading as non-callable. fix-green.log 10 targeted checks passed including finite reentry.",
+    "fix-types.log typecheck exit 0. fix-focused.log rerun of same 10 suites, 276 passed. Diff check clean."
+  ],
+  "scope": [
+    "One per-model legacy Url shared by aliases, null-initialized fields, instanceof and inherited constructor for both created and parsed objects. Once warning remains before callback and validation. Real parser override invocation with initialized receiver, three arguments, propagated throws and discarded return value.",
+    "parseurl fast path, cache identity and invalidation, original URL fallback, dependency warning suppression and finite symbolic fresh versus stale choice, including open cache-hit observation.",
+    "Scoped synchronous depth counter across prototype parser overrides, released in finally. Budget at the ninth active override. Unknown callback kinds classified unsupported. URL-specific invalid object diagnostic guard now preserves valid instance sibling with prior warning."
+  ],
+  "gaps": [
+    "URL-001 remains open. No general stateful Url.prototype.parse, format or resolve. Replacing Url.prototype, arbitrary non-fresh constructor receiver, direct recursive parser alias and partial metadata/descriptor operations remain guarded.",
+    "Original path-only URL domain retained. No support for query objects, authority/protocol, WHATWG, general diagnostic handling or arbitrary symbolic strings. No full Router claim.",
+    "Node host behavior outside Test262. No upstream Node suite activation, full suite, docs, debug-import edit or push.",
+    "No modeled recursion overflow or exact native error stack. Eight active parser overrides max. Object diagnostics unsupported. Legacy coded error formatting guard still unclassified."
+  ],
+  "evidence": {
+    "archive.json": "82825f2a86cfd35357b3f41b557da1a2b21e4bed6d197d6de63bfa5832249e82",
+    "final-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first.log": "505048889afb099d327b8010be89c4df168e1b3111f8c728853acf2a1dbe4af4",
+    "focused.log": "2d33d41bade63484c2724360a477dc8864fe9437fdbba5aabe736121fdc7a759",
+    "frozen.txt": "ece5b011d59175da789a176141cc3b64be7ecf855d2b612058e6f147f70f97c9",
+    "package.log": "0f368afb132b932575dc84a30439b0f961f8c2047efa2b01ff8e585c1c31a681",
+    "recursion-red.log": "efc12707d63276783e058c3f50d9c19a7151a176abee0a14324a4f175f2cb7d4",
+    "red-guards.log": "d9dc1f7a675d76e87a6d36bee27baf6e011336d6333e9f6288389dfc195d2c5c",
+    "red.log": "04a40efe45bfefbc3e8a18abe4bf932c8f5d4bb0396a68a491fefcf7222fd1eb",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementation-round1.json": "88f89a654eb7a4cf86c88a1e2b9d6af6a40a392d1ddc39400c3f0440d253b009",
+    "fix-red.log": "c9d977a3888d59de52f2c059ad2d1b80522e7fb65f71e6daaf969e3b718a4d2d",
+    "fix-focused.log": "a6c96a93911ba52dfce96bf92e83742623c902abd8f2e04c28569fd6827a1d91",
+    "fix-record.py": "4927679ec7074dcb234323d79df90731d7802b7aa0a402724b936dfd03060e8f",
+    "fix-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fix-green.log": "e5a0210d374d49f473ed8d36298415d75a44bcbb40123caf7666fb89633dbb4d",
+    "fix-frozen.txt": "4938fec29799269bc15ff4bf521057ee5ce58d76af008a50f30abd36643d81bf"
+  },
+  "round1": "7b1cfa38bc31014c5ddec9fa23cb7bdd3248b92b"
+}

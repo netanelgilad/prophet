@@ -1,8 +1,8 @@
-# Next work after P109
+# Next work after P110
 
 ## Current checkpoint
 
-The warning dictionary in depd can now be created. Verify legacy Url construction before advancing the Router import.
+The unchanged parseurl helper chooses between a cache hit and fresh parsing. Check which prototype helper the Router loads next.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

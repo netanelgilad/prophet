@@ -3053,3 +3053,9 @@ No stable gap closes.
 OBJ-001 and OBJ-002 retain descriptor maps including empty objects, nonordinary prototypes, metadata inspection and general property enumeration. Primitive descriptor arguments cover only the explicitly tested cases. See the [survey](agent-tasks/P109-object-create/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P109-object-create/test262-inventory.json).
 No stable gap closes.
+
+## P110 reconciliation — Legacy Url construction and parseurl cache identity
+
+URL-001 and URL-002 retain direct stateful prototype parsing, unmodeled URL formats, arbitrary constructor receivers and unknown diagnostics. At most eight active parser overrides are admitted. Beyond that bound analysis stops.
+TEST-001 retains [46 historical skips](agent-tasks/P110-legacy-url/test262-inventory.json).
+No stable gap closes.

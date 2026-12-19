@@ -154,3 +154,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P108 Opaque loader frames for nested CommonJS modules](../agent-tasks/P108-loader-tail/task.md) — The function identity of a module wrapper can outlive the loader invocation. Track its first activation separately.
 
 - [P109 Null and ordinary prototypes in Object.create](../agent-tasks/P109-object-create/task.md) — A null-prototype dictionary should start without inherited names and remain independently writable.
+
+- [P110 Legacy Url construction and parseurl cache identity](../agent-tasks/P110-legacy-url/task.md) — Cache behavior requires preserving the request’s previous parsed object and its raw input across calls.
