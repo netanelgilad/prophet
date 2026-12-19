@@ -2,6 +2,7 @@ import { createPropertyIsEnumerable } from "../Object/propertyIsEnumerable";
 import { createReflect, prototypeReader } from "../Object/getPrototypeOf";
 import { createSymbolRealm } from "../Object/symbol-probes";
 import { createDateConstructor } from "../date/Date";
+import { createJSONNamespace } from "../json/namespace";
 import { createBigIntConstructor } from "../number/BigInt";
 import { installBooleanValueOf } from "../boolean/valueOf";
 import { createCollectionConstructor } from "../collection/intrinsics";
@@ -60,6 +61,7 @@ export const ESInitialGlobal = ESObject({
   String: StringConstructor,
   Number: NumberConstructor,
   Date: createDateConstructor(),
+  JSON: createJSONNamespace(),
   BigInt: createBigIntConstructor(),
   Boolean: ESBooleanConstructor,
   Object: ObjectConstructor,
