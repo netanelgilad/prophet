@@ -31,6 +31,28 @@ export const ObjectConstructor = ESFunction(function*(
   });
 });
 
+// These primitives box without symbol keys. Ordinary guest data objects
+// currently admit only string keys. Partial host tables, including those
+// with complete enumerable string lists, cannot establish symbol absence.
+const objectSymbols = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return withValue(args[0] || Undefined, context, (value, branch) => {
+    if (isUndefined(value) || isESNull(value)) {
+      return [ThrownValue(createError("TypeError", ESString())), branch];
+    }
+    if (!isESNumber(value) && !isESBoolean(value) && !isESString(value) && !ordinaryPrototype(value)) {
+      throw new UnsupportedAnalysisError("Object.getOwnPropertySymbols requires known own symbol keys");
+    }
+    return [ESArray<Any>([]), branch];
+  });
+}));
+Object.assign(objectSymbols.properties, { length: ESNumber(1), name: ESString("getOwnPropertySymbols") });
+Object.assign(objectSymbols, {
+  unknownProperties: "Object.getOwnPropertySymbols metadata",
+  modeledInheritedProperties: ["call", "apply", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.getOwnPropertySymbols descriptors",
+  unmodeledPropertyWrites: ["name", "length", "call", "apply", "prototype"]
+});
+
 const objectKeys = ESBuiltinFunction(function*(_self, args, context) {
   return withValue(args[0] || Undefined, context, (value, initial) => {
     if (isUndefined(value) || isESNull(value)) {
@@ -124,7 +146,7 @@ Object.assign(objectSetPrototypeOf, {
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
 Object.assign(ObjectConstructor.properties, {
-  getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
+  getOwnPropertySymbols: objectSymbols, getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
   create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty, setPrototypeOf: objectSetPrototypeOf
 });
 // Object.assign also copies enumerable symbols. A string-only key list
