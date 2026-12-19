@@ -434,3 +434,7 @@ The filesystem module exposes a stable ReadStream function reference. The refere
 ## Weak collection and WeakRef probes
 
 WeakMap, WeakSet and WeakRef expose callable and prototype identities for has or deref. Their incompatible receivers have explicit errors for supported types. Reachability, storage and garbage collection remain unmodeled.
+
+## Stream and compression imports
+
+The CLI shares stream with node:stream and preserves its Stream self-reference. The zlib module is a known noncallable object. Unchanged destroy can import both. This models neither the use of compressed data nor a stream lifecycle.

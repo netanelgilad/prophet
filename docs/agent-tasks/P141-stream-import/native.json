@@ -1,0 +1,9 @@
+{
+  "node": "v24.21.0",
+  "stream": "function",
+  "zlib": "object",
+  "streamAlias": true,
+  "zlibAlias": true,
+  "self": true,
+  "destroy": "function"
+}

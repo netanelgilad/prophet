@@ -13,6 +13,12 @@ Published [P114 through P122](P122-ordered-router/publication.json) together on 
 
 Published [P123 through P131](P131-express-frontier/publication.json) together on master at `96b5558` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50546728274).
 
+## P141 Stream and compression imports
+
+[Task](P141-stream-import/task.md), [review](P141-stream-import/review.md)
+and [validation](P141-stream-import/evidence.json). Codex lookahead_review implemented the module identities. Root corrected inherited writes and noncallable module errors identified by uppercase_review.
+Codex uppercase_review independently reviewed the change.
+
 ## P140 Conditional Express and stream imports
 
 [Task](P140-conditional-imports/task.md), [review](P140-conditional-imports/review.md)

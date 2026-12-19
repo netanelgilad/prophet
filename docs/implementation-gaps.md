@@ -3239,3 +3239,9 @@ No stable gap closes.
 REPORT-001 and LIB-001 retain stream loading and the missing Boolean method at this checkpoint. LANG-003 tracks remaining legacy assertions including Number.
 TEST-001 retains [46 historical skips](agent-tasks/P140-conditional-imports/test262-inventory.json).
 No stable gap closes.
+
+## P141 reconciliation — Stream and compression imports
+
+LIB-001 and OBJ-001 retain stream implementation, compression, construction and unknown metadata. Opaque references cannot establish inherited write permissions.
+TEST-001 retains [46 historical skips](agent-tasks/P141-stream-import/test262-inventory.json).
+No stable gap closes.

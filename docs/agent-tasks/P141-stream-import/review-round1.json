@@ -1,0 +1,43 @@
+{
+  "task": "P141",
+  "status": "changes requested",
+  "reviewer": "Codex uppercase_review",
+  "verified": "f62dd2e83e16e32ab8b848260fdf130621287130",
+  "base": "a9872fd65f4e7dc8dff268d82a4a5ff3b682ca8c",
+  "before": {
+    "src/cli/runtime.ts": "9ea19ddbd8444ca8902f20c9b114e2895a68742a0d085aa0301ab6b1adcfe080",
+    "src/node/opaque.ts": "d366f1976c2a626c9a4602dda6959d6a5adebc2a12ddadc9e10b1bd1a96dfe0c",
+    "test/cli-imports.spec.ts": "3f854cc2c50e46f167a234596c266ff79fc324e3ab9591362d576ec0b0ef5e6f",
+    "test/node-fs-readstream-reference.spec.ts": "a10d91b61abe3eae0613413ccf177a211bc6aaca67e6f1492f40018452404bd1"
+  },
+  "after": {
+    "src/cli/runtime.ts": "9ea19ddbd8444ca8902f20c9b114e2895a68742a0d085aa0301ab6b1adcfe080",
+    "src/node/opaque.ts": "d366f1976c2a626c9a4602dda6959d6a5adebc2a12ddadc9e10b1bd1a96dfe0c",
+    "test/cli-imports.spec.ts": "3f854cc2c50e46f167a234596c266ff79fc324e3ab9591362d576ec0b0ef5e6f",
+    "test/node-fs-readstream-reference.spec.ts": "a10d91b61abe3eae0613413ccf177a211bc6aaca67e6f1492f40018452404bd1"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "108b354cce05b35c603041fa8d96fa34d7476dc36d0ce44a72dd0627f9528931",
+    "independent-before.txt": "108b354cce05b35c603041fa8d96fa34d7476dc36d0ce44a72dd0627f9528931",
+    "independent-checks.json": "69572aa454c16034df907d0cbc84b1e31962a4c995bff657922a9f45d131f3a2",
+    "independent-extra.log": "70bad0c7ff4ef43715437a15300de5bf761920d31061c96f7ae63448b0e1f128",
+    "independent-extra.ts": "62eccebfdadee36d7f38294fd958752bba3b358d8c791b8b068bb845d237fb39",
+    "independent-files": "d8cfd21b38ac237b1830e473275a21fe64b0f2eb240f5aeccdf9822964360f5a",
+    "independent-focused.log": "5231981002f5f135e3794f7c03d6d8135ddf8bc79430d758497da0cb4542cda1",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Verified all four diff paths against frozen archive before and after, git diff --check, tsc --noEmit, 191 passing across 8 focused suites.",
+    "9 independent positive controls including cross-module stream and node:stream, zlib and node:zlib aliases, repeated Stream edge, raw decoded CLI graph identities versus pinned Node and 8 alias/mutation/metadata/forwarded invocation sibling controls.",
+    "5 independent red controls. Native differential on inherited write produces false on Node and true on Prophet in all four cases. Calling zlib directly also loses supported sibling."
+  ],
+  "findings": [
+    "function F(){} F.prototype=require('stream'); const x=new F(); x.length=33; module.exports=x.length===33; gives false in Node and true in VM. Same failure for stream.name and zlib.constants / zlib.Z_NO_FLUSH. With ordinary construction, writes bypass unmodeled inherited descriptors.",
+    "if(Math.random()<0.5)require('zlib')();else module.exports=true loses the valid sibling to legacy Value is not callable assertion. Preserve modeled TypeError or typed stop for known noncallable opaque export."
+  ],
+  "limitations": [
+    "Import only. No stream or compression execution. Express stale assertion migration deferred to integration."
+  ]
+}

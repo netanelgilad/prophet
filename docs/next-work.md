@@ -1,8 +1,8 @@
-# Next work after P140
+# Next work after P141
 
 ## Current checkpoint
 
-Load stream and zlib by identity, then expose Boolean.prototype.valueOf and continue testing unmodified imports.
+Unbox Boolean receivers during intrinsic inspection.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

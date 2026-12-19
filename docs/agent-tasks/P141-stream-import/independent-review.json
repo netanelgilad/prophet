@@ -1,0 +1,48 @@
+{
+  "task": "P141",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "verified": "36e98bf263b0409c5b2f6c5de7531e53a0d27293",
+  "base": "65cae07fb476d03c56bdd8f270de8bb7a813bb6f",
+  "before": {
+    "src/ASTResolvers.ts": "3a6adbc0bcb794c00bba1ad0485c876e1f5de26be203a0f9347cb9c2a711e978",
+    "src/Function/construct.ts": "7daa06df803f58f0c7af8bc5a7a4aae9f1733fd4fa3bbec321a260e5ccc059fb",
+    "src/cli/runtime.ts": "9ea19ddbd8444ca8902f20c9b114e2895a68742a0d085aa0301ab6b1adcfe080",
+    "src/execution-context/opaque-reference.ts": "a31a984124564c6e90310ed6bbb527a5351e1e9f8ae9ad0c0fdd58c82cd7a662",
+    "src/node/opaque.ts": "449159daf695b5d41785ba64c20ff3d743a58efe98079919293feea6a5d118e5",
+    "test/cli-imports.spec.ts": "8f266b1a25b658a00295de69ae59c5a7d389b277fa6abd5b9bb98838168da7dc",
+    "test/node-fs-readstream-reference.spec.ts": "a10d91b61abe3eae0613413ccf177a211bc6aaca67e6f1492f40018452404bd1"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "3a6adbc0bcb794c00bba1ad0485c876e1f5de26be203a0f9347cb9c2a711e978",
+    "src/Function/construct.ts": "7daa06df803f58f0c7af8bc5a7a4aae9f1733fd4fa3bbec321a260e5ccc059fb",
+    "src/cli/runtime.ts": "9ea19ddbd8444ca8902f20c9b114e2895a68742a0d085aa0301ab6b1adcfe080",
+    "src/execution-context/opaque-reference.ts": "a31a984124564c6e90310ed6bbb527a5351e1e9f8ae9ad0c0fdd58c82cd7a662",
+    "src/node/opaque.ts": "449159daf695b5d41785ba64c20ff3d743a58efe98079919293feea6a5d118e5",
+    "test/cli-imports.spec.ts": "8f266b1a25b658a00295de69ae59c5a7d389b277fa6abd5b9bb98838168da7dc",
+    "test/node-fs-readstream-reference.spec.ts": "a10d91b61abe3eae0613413ccf177a211bc6aaca67e6f1492f40018452404bd1"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "independent-after.txt": "26ed20c73fdaaa82fc52bdab756e0eeede98c516158c44f001c974ef7e42bf78",
+    "independent-before.txt": "26ed20c73fdaaa82fc52bdab756e0eeede98c516158c44f001c974ef7e42bf78",
+    "independent-checks.json": "2e8001f3f63a8bbcde3ba4f8afbdb5acb4a94fb31682110b5135fb117bced880",
+    "independent-extra.log": "a2d42578e730d316ead57c8edc26801dc18ddff7a97dfb21ba65454cb8e407b4",
+    "independent-extra.ts": "bf1b1dc14382986a75f0b0224d7c86f8120d2b7edd98d9317f8eb8c2cf6e10cb",
+    "independent-files": "7f212b783ea0ada3b0def642a478e40539b00ba6f22b327e5ede6b5d6f8d239b",
+    "independent-focused.log": "de256708b7d5851071678ed5ed9961257fa63de1fcfa41cdc034fcbd4fe97456",
+    "independent-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": [
+    "Verified seven changed files against frozen archive before and after, git diff --check and tsc --noEmit. 311 tests passing in 11 focused suites.",
+    "22 independent positive controls. Re-ran all 14 round-one probes including the five previously red cases. All four inherited writes now stop before any invented outcome and the noncallable zlib branch retains its valid sibling.",
+    "Compared raw CLI graph to pinned Node across two modules, stream and node:stream aliases including repeated Stream edge, zlib and node:zlib aliases. Mutation, metadata, opaque construction, calls and forwarded invocation retain supported siblings.",
+    "Independent differential checks on util, tty, zlib, os, querystring, https and async_hooks show prior argument throw wins, other arguments execute once before guest TypeError. Conditional prototype choice preserves both argument effects and normal constructor branch, stopping the opaque branch before the constructor body."
+  ],
+  "findings": [],
+  "limitations": [
+    "Import and identity scope only. Opaque prototype construction is conservatively unsupported, including cases that may be valid in Node. No stream or compression behavior modeled. Noncallable TypeError diagnostic text remains symbolic.",
+    "Previous findings retained in review-round1.json under the old verified SHA. Express parser frontier updates reserved to integration."
+  ]
+}
