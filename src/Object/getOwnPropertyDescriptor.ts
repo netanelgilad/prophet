@@ -34,16 +34,20 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
 
   const model = target as WithProperties;
   const fn = functionDefinition(target);
+  const metadata = !!fn && (name === "name" || name === "length");
   if (model.propertyAccess || model.hostSlots || model.unknownProperties || model.wellKnownSymbols ||
       model.unmodeledOwnPropertyInspection || model.unmodeledPrototype ||
       model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name) ||
-      model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name) ||
+      !metadata && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name) ||
       (fn ? name === "prototype" : !isESObject(target) || model.ownPropertyModel !== "enumerable-data")) {
     return unsupported("requires a modeled own descriptor");
   }
   return evaluateBranches(ownPropertyPresence(model, name, context), context, present =>
     withValue(getProperties(model, present)[name], present, (value, ready) => {
       if (isStackAccessor(value)) return unsupported("cannot inspect a stack accessor");
+      if (metadata) return [ESObject({
+        value, writable: ESBoolean(false), enumerable: ESBoolean(false), configurable: ESBoolean(true)
+      }), ready];
       const table = dataAttributes(model, ready);
       const attributes = table && table.get(name);
       const enumerable = attributes ? attributes.enumerable : ESBoolean(true);

@@ -76,10 +76,10 @@ for (const source of [
   expect(after.value.scope.unknown).toMatchObject({value:undefined});
 });
 
-test("metadata never authorizes mutation, deletion or arbitrary descriptor changes",()=>{
+test("metadata retains unsupported writes, deletion and flag changes",()=>{
   expect(() => evaluateCode('function run(){} run.name="x";',nodeInitialExecutionContext)).toThrow(/Unmodeled host property write/);
   expect(() => evaluateCode('function run(){} Object.keys(run);',nodeInitialExecutionContext)).toThrow(/enumeration/);
-  for (const expression of ['delete run.name','Object.defineProperty(run,"name",{value:"x"})',
+  for (const expression of ['delete run.name','Object.defineProperty(run,"name",{value:"x",writable:true})',
     'run.bind(null).name="x"']) {
     const [done]=evaluateCode("function run(){} "+expression+";",nodeInitialExecutionContext);
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
@@ -114,4 +114,67 @@ test("an open computed key preserves its prefix and the known sibling",()=>{
   expect(done.consequent[1].value.scope.n).toMatchObject({value:2});
   expect(done.alternate[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[1].value.scope.n).toMatchObject({value:1});
+});
+
+for(const source of [
+  `function run(a,b=2){}
+   const read=Object.getOwnPropertyDescriptor;
+   const n=read(run,"name"),l=read(run,"length");
+   const proof=n.value==="run" && l.value===1 && n.configurable && l.configurable &&
+     !n.writable && !l.writable && !n.enumerable && !l.enumerable;`,
+  `function run(){return 7;}
+   const d=Object.getOwnPropertyDescriptor(run,"name");
+   d.value="First";
+   const same=Object.defineProperty(run,"name",d);
+   d.value="Second";
+   const next=Object.getOwnPropertyDescriptor(run,"name");
+   Object.defineProperty(run,"name",{value:"Final"});
+   const proof=run===same && run()===7 && next.value==="First" && run.name==="Final" &&
+     !next.writable && !next.enumerable && next.configurable && run.bind(null).name==="bound Final";`,
+  `function run(){}
+   Object.defineProperty(run,"name",{value:"Other"});
+   Object.defineProperty(run,"name",{enumerable:false});
+   const proof=run.name==="Other";`
+])test("native function metadata "+source.slice(0,40),()=>{
+  expect(native(source)).toBe("true");
+  const [done,after]=evaluateCode(source,nodeInitialExecutionContext);
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("a guarded function name change retains the other name and descriptor flags",()=>{
+  const source=`
+    function run(){}
+    if(flag) Object.defineProperty(run,"name",{value:"Other"});
+    const d=Object.getOwnPropertyDescriptor(run,"name");
+    const proof=d.configurable && !d.writable && !d.enumerable && (flag ? d.value==="Other" : d.value==="run");
+  `;
+  for(const flag of [true,false])expect(native("const flag="+flag+";"+source)).toBe("true");
+  const [done,after]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+for(const descriptor of ['{value:undefined}','{value:"x",configurable:false}','{enumerable:true}'])
+  test("unsupported function metadata change "+descriptor+" retains sibling",()=>{
+    const [done]=evaluateCode(`
+      function run(){}
+      if(flag)Object.defineProperty(run,"name",${descriptor});
+      const proof=run.name==="run";
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done))throw Error("Expected a guarded stop");
+    expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+
+test("recursive key conversion during redefinition retains the skipped name",()=>{
+  const [done]=evaluateCode(`
+    function f(){}
+    const key={toString(){return Object.defineProperty(f,key,{});}};
+    if(flag) Object.defineProperty(f,key,{value:"Other"});
+    const proof=f.name==="f";
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  if(!isForkedCompletion(done))throw Error("Expected a guarded stop");
+  expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });

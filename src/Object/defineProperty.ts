@@ -3,13 +3,14 @@ import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
-import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { functionDefinition } from "../Function/definition";
-import { isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
+import { writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
+import { resolveBoolean } from "../symbolic";
 import { ESString } from "../string/String";
 import { Any, Undefined, ThrownValue, WithProperties, isESString, isESNull, isUndefined, isESNumber, isESBoolean } from "../types";
 
@@ -31,9 +32,23 @@ const fields = ["enumerable", "configurable", "value", "writable", "get", "set"]
 function descriptor(target: WithProperties, name: string, source: Any, context: TExecutionContext, callable: boolean): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
-  const collect = (index: number, values: Any[], current: TExecutionContext, data = false, accessor = false): BranchResult => {
+  const collect = (index: number, values: Any[], current: TExecutionContext, data = false, accessor = false, hasValue = false): BranchResult => {
     if (index === fields.length) {
       if (accessor && data) return typeError(current);
+      if (callable && name === "name") {
+        // Source function names start configurable, non-enumerable and read-only.
+        // Preserve that invariant on every supported redefinition. An omitted
+        // value keeps the current name, including any effects of field reads.
+        const sameFlag = (item: Any, flag: boolean) => isUndefined(item) ||
+          isESBoolean(item) && resolveBoolean(item, current.value.knowledge) === flag;
+        if (accessor || !sameFlag(values[0], false) || !sameFlag(values[1], true) ||
+            !sameFlag(values[3], false)) return unsupported("function name attribute change");
+        if (!hasValue) return [target, current];
+        return withValue(values[2], current, (item, branch) => {
+          if (!isESString(item)) return unsupported("non-string function name");
+          return [target, writeProperty(target, name, item, branch)];
+        });
+      }
       if (callable && !accessor) return unsupported("function data descriptors");
       if (accessor && !isUndefined(values[5])) return unsupported("setter descriptors");
       // Store the getter itself in an internal slot. Absence of a setter
@@ -59,25 +74,36 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
                   if (isPrimitive(item) || isESObject(item)) return typeError(branch);
                   return unsupported("unclassified or exotic accessor");
                 }
-                return collect(index + 1, values.concat(item), branch, data, true);
+                return collect(index + 1, values.concat(item), branch, data, true, hasValue);
               });
             }
-            if (key === "value") return collect(index + 1, values.concat(value), next, true, accessor);
+            if (key === "value") return collect(index + 1, values.concat(value), next, true, accessor, true);
             // ToBoolean belongs to this field's read. Do not inspect later
             // descriptor fields on a branch whose conversion cannot complete.
             return withValue(value, next, (item, branch) => {
               if (!isPrimitive(item) && !isObjectValue(item)) return unsupported("unclassified " + key);
               const flag = coerceToBoolean(item, branch.value.knowledge);
-              return collect(index + 1, values.concat(flag), branch, data || key === "writable", accessor);
+              return collect(index + 1, values.concat(flag), branch, data || key === "writable", accessor, hasValue);
             });
           });
-      }, absent => collect(index + 1, values.concat(Undefined), absent, data, accessor)));
+      }, absent => collect(index + 1, values.concat(Undefined), absent, data, accessor, hasValue)));
   };
   return collect(0, [], context);
 }
 
 // https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.defineproperty
+let activeCalls = 0;
 export function defineProperty(args: Any[], context: TExecutionContext): BranchResult {
+  if (activeCalls >= 16) throw new ExecutionBudgetError("Object.defineProperty exceeds 16 nested calls");
+  activeCalls++;
+  try {
+    return define(args, context);
+  } finally {
+    activeCalls--;
+  }
+}
+
+function define(args: Any[], context: TExecutionContext): BranchResult {
   return withValue(args[0] || Undefined, context, (target, branch) => {
     if (isPrimitive(target)) return typeError(branch);
     if (!isObjectValue(target)) return unsupported("unclassified target");
@@ -89,11 +115,11 @@ export function defineProperty(args: Any[], context: TExecutionContext): BranchR
         if (callable && (model.propertyAccess || model.hostSlots || model.unknownProperties ||
             model.unmodeledPrototype || model.unmodeledOwnPropertyInspection || model.wellKnownSymbols ||
             model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name.value) ||
-            model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value))) {
+            name.value !== "name" && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value))) {
           return unsupported("custom function property model");
         }
         if (callable && (isArrayIndex(name.value) ||
-            ["name","length","prototype","caller","arguments","valueOf","toString"].includes(name.value))) {
+            ["length","prototype","caller","arguments","valueOf","toString"].includes(name.value))) {
           return unsupported("reserved or indexed function key");
         }
         if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
