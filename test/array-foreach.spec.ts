@@ -498,3 +498,18 @@ test('foreach results inherit filter and compact selected indices', () => {
     const b=a.filter(v=>v>1);
     const proof=a.filter===Array.prototype.filter && b!==a && b.length===2 && b[0]===3 && b[1]===4;`);
 });
+
+for (const size of [65,66]) test("forEach bounds continuing paths separately at size "+size,()=>{
+  const array=ESArray(Array.from({length:size},()=>ESBoolean()));
+  const result=run('let count=0;array.forEach(x=>{count++;if(x)throw count;});',{array});
+  const outcomes=leaves(result);
+  const thrown=outcomes.filter(([v])=>isThrownValue(v));
+  expect(thrown).toHaveLength(65);
+  expect(thrown.map(([,ctx])=>(ctx.value.scope.count as {value:number}).value))
+    .toEqual(Array.from({length:65},(_,i)=>i+1));
+  const remaining=outcomes.filter(([v])=>!isThrownValue(v));
+  expect(remaining).toHaveLength(1);
+  expect(remaining[0][1].value.scope.count).toMatchObject({value:65});
+  if(size===65)expect(remaining[0][0]).toBe(Undefined);
+  else expect(remaining[0][0]).toMatchObject({type:"ExecutionBoundary",kind:"budget"});
+});

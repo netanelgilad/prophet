@@ -3,7 +3,7 @@ import { getArrayElements, getProperties, ownPropertyPresence } from '../executi
 import { TExecutionContext } from '../execution-context/ExecutionContext';
 import { BranchResult, evaluateBranches, mergeBranchResults } from '../execution-context/branches';
 import { CompletionBranch, isExecutionBoundary, isForkedCompletion } from '../execution-context/Completion';
-import { captureExecutionBoundary } from '../execution-context/analysis-failure';
+import { captureExecutionBoundary, ExecutionBudgetError } from '../execution-context/analysis-failure';
 import { withValue } from '../conversion/toString';
 import { hasProperty, getObjectPrototype, prototypeOf } from '../Object/prototype';
 import { createError } from '../error/Error';
@@ -65,24 +65,23 @@ export function forEach(receiver: Any, args: Any[], context: TExecutionContext):
         return arrayBoundary('forEach exceeds the supported element limit');
       }
       const thisArg = args.length > 1 ? args[1] : Undefined;
-      return visitInOrder(array, fn, thisArg, 0, count, afterCallable);
+      return visitInOrder(array, fn, thisArg, 0, count, afterCallable, {remaining:64});
     });
   });
 }
 
-function visitInOrder(array: ArrayValue, callback: Any, thisArg: Any, index: number, count: number, context: TExecutionContext): BranchResult {
-  // Normal visits advance imperatively so host stack depth stays flat across
-  // the whole captured range; only genuine forks consume host recursion, one
-  // level per forked visit. Callbacks that fork on every visit can still grow
-  // the completion tree without bound, which stays a residual branch-volume
-  // limitation rather than a per-visit implementation cost.
+// Only a normal leaf with more indices to visit spends this shared
+// continuation budget. Preserve already reached exits and their state.
+type VisitBudget = {remaining:number};
+function visitInOrder(array: ArrayValue, callback: Any, thisArg: Any, index: number, count: number,
+    context: TExecutionContext, budget: VisitBudget): BranchResult {
   let current = context;
   for (let next = index; next < count; next++) {
     const step = visitOne(array, callback, thisArg, next, current);
     if (isForkedCompletion(step[0])) {
       return mergeBranchResults(step[0].condition, step[0].base,
-        continueVisits(array, callback, thisArg, next + 1, count, step[0].consequent),
-        continueVisits(array, callback, thisArg, next + 1, count, step[0].alternate));
+        continueVisits(array, callback, thisArg, next + 1, count, step[0].consequent, budget),
+        continueVisits(array, callback, thisArg, next + 1, count, step[0].alternate, budget));
     }
     if (isExecutionBoundary(step[0]) || isThrownValue(step[0]) || isReturnValue(step[0])) return step;
     current = step[1];
@@ -93,14 +92,19 @@ function visitInOrder(array: ArrayValue, callback: Any, thisArg: Any, index: num
 // A forked path continues visiting only on its normal leaves. Throwing,
 // returning and stopped leaves keep their completions with remaining visits
 // unexecuted, preserving the exact stop position per path.
-function continueVisits(array: ArrayValue, callback: Any, thisArg: Any, next: number, count: number, branch: CompletionBranch): BranchResult {
+function continueVisits(array: ArrayValue, callback: Any, thisArg: Any, next: number, count: number, branch: CompletionBranch, budget: VisitBudget): BranchResult {
   if (isForkedCompletion(branch[0])) {
     return mergeBranchResults(branch[0].condition, branch[0].base,
-      continueVisits(array, callback, thisArg, next, count, branch[0].consequent),
-      continueVisits(array, callback, thisArg, next, count, branch[0].alternate));
+      continueVisits(array, callback, thisArg, next, count, branch[0].consequent, budget),
+      continueVisits(array, callback, thisArg, next, count, branch[0].alternate, budget));
   }
   if (isExecutionBoundary(branch[0]) || isThrownValue(branch[0]) || isReturnValue(branch[0])) return branch;
-  return visitInOrder(array, callback, thisArg, next, count, branch[1]);
+  if (next < count && --budget.remaining < 0) {
+    return captureExecutionBoundary(branch[1], () => {
+      throw new ExecutionBudgetError("forEach exceeds 64 continuing callback paths");
+    });
+  }
+  return visitInOrder(array, callback, thisArg, next, count, branch[1], budget);
 }
 
 function visitOne(array: ArrayValue, callback: Any, thisArg: Any, index: number, context: TExecutionContext): BranchResult {
