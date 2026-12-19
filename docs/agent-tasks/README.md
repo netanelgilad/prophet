@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P104 Deferred formatting of zero-frame stacks
+
+[Task](P104-lazy-stack/task.md), [review](P104-lazy-stack/review.md)
+and [validation](P104-lazy-stack/evidence.json). Codex lookahead_review implemented the stack slot and corrected two issues from independent review. Root integrated the synchronous site changes.
+Codex exec_review independently reviewed the change.
+
 ## P103 Synchronous CommonJS call positions
 
 [Task](P103-source-sites/task.md), [review](P103-source-sites/review.md)

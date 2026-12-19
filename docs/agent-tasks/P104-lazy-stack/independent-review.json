@@ -1,0 +1,59 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "8500e185b5767fcc085d5c9f409bd6e69c533a07",
+  "base": "2e63716ee51b3c5fbe6f1efe1e0630bbf211198a",
+  "before": {
+    "src/ASTResolvers.ts": "b10e45668dc7762dfa94890fa192c610168513cfa92aea02cfc84a6950452cea",
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/cli/graph.ts": "6fe20ef1ccf0acdb646583fe57979b6f60beb7801720be350fb49081376a59e1",
+    "src/error/stack-accessor.ts": "846d3aa57ee7ff112dd6b8141ac4abb98d69609039a3b4d8fbebfe2a8c336ba8",
+    "src/execution-context/ExecutionContext.ts": "ff08b2be25ffa1e4c41d7b0a902268d0fe762c6d7cd23e00747ed087705e72ca",
+    "src/execution-context/branches.ts": "9f0d14dc816541078ded4b5fb669f389953d97408801fe3ec3e1332c09f381a4",
+    "src/node/error-stack.ts": "943a20c997ea1c5d3445561dcef6e3feed7f773c7fcc88806236b1d6b0269701",
+    "src/operators/delete.ts": "8276b9cde3046842922d6a78cfcff04cd93fbba7faeed634fef93d42ad5a24f4",
+    "test/debug-import.spec.ts": "3c2c5f8ec02a0d1e697ad36be381e4cfaf26e9e0a4af2cf7c33c0f1285ebb481"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "b10e45668dc7762dfa94890fa192c610168513cfa92aea02cfc84a6950452cea",
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/cli/graph.ts": "6fe20ef1ccf0acdb646583fe57979b6f60beb7801720be350fb49081376a59e1",
+    "src/error/stack-accessor.ts": "846d3aa57ee7ff112dd6b8141ac4abb98d69609039a3b4d8fbebfe2a8c336ba8",
+    "src/execution-context/ExecutionContext.ts": "ff08b2be25ffa1e4c41d7b0a902268d0fe762c6d7cd23e00747ed087705e72ca",
+    "src/execution-context/branches.ts": "9f0d14dc816541078ded4b5fb669f389953d97408801fe3ec3e1332c09f381a4",
+    "src/node/error-stack.ts": "943a20c997ea1c5d3445561dcef6e3feed7f773c7fcc88806236b1d6b0269701",
+    "src/operators/delete.ts": "8276b9cde3046842922d6a78cfcff04cd93fbba7faeed634fef93d42ad5a24f4",
+    "test/debug-import.spec.ts": "3c2c5f8ec02a0d1e697ad36be381e4cfaf26e9e0a4af2cf7c33c0f1285ebb481"
+  },
+  "baseHashes": {
+    "src/ASTResolvers.ts": "ca34f42971927c9ea8b0349cf218de07d51a3ff28a7767da8388ad26e5a8091c",
+    "src/Object/prototype.ts": "affc3cdc10fd708737ac3cdde6dd8a3f0b6deb258e6ed354173c77f768afbf74",
+    "src/cli/graph.ts": "690497e506c7f49aa00e7a9a056bf963a54ea7c6662482f2f634744e989dcc99",
+    "src/error/stack-accessor.ts": null,
+    "src/execution-context/ExecutionContext.ts": "8edb1ae514a33639b758d95bb8177fb685f16d68292cf886ca77909ab8d4aa9e",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/node/error-stack.ts": "1560980630ebf7365fba608ec5bd1d6b1d9fb440cada2e5acb6bad288afc4aa7",
+    "src/operators/delete.ts": "38219f83f5cb477ca2d84da017d578a34f9437c0b4c38ccddde1a6feb6b9cf20",
+    "test/debug-import.spec.ts": "3e6060da9d9db0a8b187c7493dc636a5320a4ab8bd9ea6aa14a8fe9a170a02e1"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review2-ts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review2-focused.log": "8c008731b3ae055f3706404d72b583af64d5651b47f184371595a13e77d9eee3",
+    "review2-seeded.log": "8be2a53d61780ebbb00211c68cddf2b6bc0f11489bf277e1458507509466a6ba",
+    "controls-round2.ts": "1be501c8ee8fb303c8ff49017b0a73b0b5f007c4fd88d873c202ee92c0a54ad2",
+    "controls-cli-stress.ts": "de48def2594ca02e7f239c9e23d0292a5b05c5c0ef4de28ee8ae483a2767a8f4",
+    "review-round1.json": "c615b79ead2f0373737b3edb6747567a9d23fc26f834bcd8d14321ee25b9b26d"
+  },
+  "checks": [
+    "PASS. 8500e18 over 10732a8 resolves both issues from round 1. git diff --check and typecheck clean. 13 focused suites, 280 passed, including public CLI heap/effect identity, recursive boundary, throw retry, and conditional updates.",
+    "Isolated archive of verified sources: 33 additional controls pass, including 11 symbolic comparisons to both native values, live inherited formatter, cached and replaced globals, lexical shadowing, throw/retry, descriptor and unrelated stack behavior, conditional deletions, mixed own-key siblings and guarded fallback.",
+    "Seeded VM heap with 33 independent conditional own keys reached exactly 32 forks and the explicit budget boundary. Separately stopped the CLI stress setup generating 33 independent process.env-conditioned writes at ~741MB RSS before completion. The direct budget check does not establish scalability of constructing the full conditional heap via the CLI.",
+    "Pinned Node v24.21.0 default and override smoke behavior via direct tests. Upstream test-error-prepare-stack-trace.js requires Error instances and source maps outside this increment. No Test262 additions for a Node host hook."
+  ],
+  "limitations": [
+    "Node guest-level behavior outside Test262. No coverage claim for nonzero limits, default or recursive formatting, nonordinary targets, inherited stack access or descriptor inspection.",
+    "Member-expression ++ and -- remain a separate syntax boundary, observed with t.stack++.",
+    "Focused review only. Full gate, documentation and integration owned by root."
+  ]
+}

@@ -486,3 +486,7 @@ runs in the host.
 [tty.isatty](node-process.md#pipe-descriptor-queries) observes explicitly
 declared stdout and stderr pipes. Other valid descriptors require
 additional launch state.
+
+## Deferred formatting of zero-frame stacks
+
+A stack-accessor slot on an admitted target records the captured frame count and optional cached value. The absence of a cache differs from a cached guest undefined. formattingStack identifies an active target if formatting stops. Hook exceptions preserve side effects and permit a retry. Only a zero limit is admitted at this checkpoint.

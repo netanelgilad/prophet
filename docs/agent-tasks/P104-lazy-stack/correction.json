@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex lookahead_review correction after exec_review findings",
+  "base": "10732a8925482375d997ac986c51a6d3b25ec5a3",
+  "head": "8500e185b5767fcc085d5c9f409bd6e69c533a07",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "src/error/stack-accessor.ts": "846d3aa57ee7ff112dd6b8141ac4abb98d69609039a3b4d8fbebfe2a8c336ba8",
+    "src/node/error-stack.ts": "943a20c997ea1c5d3445561dcef6e3feed7f773c7fcc88806236b1d6b0269701",
+    "test/debug-import.spec.ts": "3c2c5f8ec02a0d1e697ad36be381e4cfaf26e9e0a4af2cf7c33c0f1285ebb481"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts -t zero-frame",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/correction-red.log",
+      "sha256": "731f929e2308a344f67ca51125618f00eb73a472798cadbe268b50949c788426",
+      "summary": [
+        "  \u2715 zero-frame capture uses the live global formatter and receiver (31ms)",
+        "  \u2715 zero-frame capture retains the intrinsic capture limit after global replacement (35ms)",
+        "  \u2715 zero-frame capture rechecks the global formatter after a throw (44ms)",
+        "  \u2715 zero-frame capture keeps the supported sibling of target.stack=0 (32ms)",
+        "  \u2715 zero-frame capture keeps the supported sibling of target.x=1 (32ms)",
+        "  \u2715 zero-frame capture keeps the supported sibling of Object.prototype.stack=0 (30ms)",
+        "  \u2715 zero-frame capture keeps the supported sibling of globalThis.Error=null (34ms)",
+        "  \u2715 zero-frame capture selects the formatter on the current global object (30ms)",
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       8 failed, 40 skipped, 24 passed, 72 total",
+        "Time:        3.345s, estimated 13s"
+      ]
+    },
+    "green": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/define-property.spec.ts test/delete.spec.ts test/object-spread.spec.ts test/object-bindings.spec.ts test/prototype-state.spec.ts test/cli-graph.spec.ts test/host-slots-graph.spec.ts test/error-construction.spec.ts test/errors.spec.ts test/cli-runtime.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/correction-green.log",
+      "sha256": "db68ed83274ffb558c8dc1bb3c780f374f6ae97c3d87216709910a86faa6170e",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       257 passed, 257 total",
+        "Time:        14.796s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/correction-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "checks": [
+    "Capture retains intrinsic stackTraceLimit. Uncached access and retry use current global.Error.prepareStackTrace and current global.Error as this. Lexical Error shadows and cached reads are unaffected.",
+    "Conditional own and inherited target keys checked along selected paths. Supported siblings survive conditional stack and unrelated key writes. Conditional non-object or missing-hook replacement retains supported sibling.",
+    "10 added tests including native controls and conditional unknown equality checks."
+  ],
+  "limitations": [
+    "Non-object global.Error or lack of callable replacement hook may fall back to intrinsic or default formatting in pinned Node. The model explicitly stops on those paths.",
+    "32 unresolved target-key checks per path before a typed budget stop. Existing nonzero, nonempty target, constructor filter, inherited, recursion and descriptor restrictions remain."
+  ]
+}

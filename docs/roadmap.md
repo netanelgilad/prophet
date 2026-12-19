@@ -1078,3 +1078,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P102](agent-tasks/P102-stack-hooks/task.md) Router import preserves the unsupported stack capture in depd. Model lazy stack access and supported call sites before completing this import.
 
 [P103](agent-tasks/P103-source-sites/task.md) Direct CommonJS calls retain supported positions. Continue with stack capture and deferred formatting.
+
+[P104](agent-tasks/P104-lazy-stack/task.md) A zero-frame capture supports a lazy user formatter. Use supported synchronous sites to model bounded nonzero captures.

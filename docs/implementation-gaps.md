@@ -3009,3 +3009,9 @@ No stable gap closes.
 HOST-002 and LANG-007 retain eval, native and asynchronous tails, indirect edges and uncertain locations. The private prefix permits 0 through 32 sites. It is available only at the live host call.
 TEST-001 retains [46 historical skips](agent-tasks/P103-source-sites/test262-inventory.json).
 No stable gap closes.
+
+## P104 reconciliation — Deferred formatting of zero-frame stacks
+
+HOST-002 and OBJ-001/002 retain nonzero captures, constructor filters, nonempty targets, inherited accessors, reflection, recursion and default formatting. More than 32 unresolved target keys can stop. Node test-error-prepare-stack-trace.js requires additional harness, child process and default stack support.
+TEST-001 retains [46 historical skips](agent-tasks/P104-lazy-stack/test262-inventory.json).
+No stable gap closes.

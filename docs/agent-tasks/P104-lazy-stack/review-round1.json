@@ -1,0 +1,57 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "10732a8925482375d997ac986c51a6d3b25ec5a3",
+  "base": "2e63716ee51b3c5fbe6f1efe1e0630bbf211198a",
+  "before": {
+    "src/ASTResolvers.ts": "b10e45668dc7762dfa94890fa192c610168513cfa92aea02cfc84a6950452cea",
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/cli/graph.ts": "6fe20ef1ccf0acdb646583fe57979b6f60beb7801720be350fb49081376a59e1",
+    "src/error/stack-accessor.ts": "9727012723a4bbf3b24d1dda27280143d83d45160340857f631b052aa3498ae1",
+    "src/execution-context/ExecutionContext.ts": "ff08b2be25ffa1e4c41d7b0a902268d0fe762c6d7cd23e00747ed087705e72ca",
+    "src/execution-context/branches.ts": "9f0d14dc816541078ded4b5fb669f389953d97408801fe3ec3e1332c09f381a4",
+    "src/node/error-stack.ts": "4c778c36f65b4dcb1b77c2d63648ae77dddb32c3c681f3f4fe297d5daefd3abf",
+    "src/operators/delete.ts": "8276b9cde3046842922d6a78cfcff04cd93fbba7faeed634fef93d42ad5a24f4",
+    "test/debug-import.spec.ts": "b1aa32eefff3a41b6cc9375610da4112053f0ff0b802866422fe22debb8bf1b8"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "b10e45668dc7762dfa94890fa192c610168513cfa92aea02cfc84a6950452cea",
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/cli/graph.ts": "6fe20ef1ccf0acdb646583fe57979b6f60beb7801720be350fb49081376a59e1",
+    "src/error/stack-accessor.ts": "9727012723a4bbf3b24d1dda27280143d83d45160340857f631b052aa3498ae1",
+    "src/execution-context/ExecutionContext.ts": "ff08b2be25ffa1e4c41d7b0a902268d0fe762c6d7cd23e00747ed087705e72ca",
+    "src/execution-context/branches.ts": "9f0d14dc816541078ded4b5fb669f389953d97408801fe3ec3e1332c09f381a4",
+    "src/node/error-stack.ts": "4c778c36f65b4dcb1b77c2d63648ae77dddb32c3c681f3f4fe297d5daefd3abf",
+    "src/operators/delete.ts": "8276b9cde3046842922d6a78cfcff04cd93fbba7faeed634fef93d42ad5a24f4",
+    "test/debug-import.spec.ts": "b1aa32eefff3a41b6cc9375610da4112053f0ff0b802866422fe22debb8bf1b8"
+  },
+  "baseHashes": {
+    "src/ASTResolvers.ts": "ca34f42971927c9ea8b0349cf218de07d51a3ff28a7767da8388ad26e5a8091c",
+    "src/Object/prototype.ts": "affc3cdc10fd708737ac3cdde6dd8a3f0b6deb258e6ed354173c77f768afbf74",
+    "src/cli/graph.ts": "690497e506c7f49aa00e7a9a056bf963a54ea7c6662482f2f634744e989dcc99",
+    "src/error/stack-accessor.ts": null,
+    "src/execution-context/ExecutionContext.ts": "8edb1ae514a33639b758d95bb8177fb685f16d68292cf886ca77909ab8d4aa9e",
+    "src/execution-context/branches.ts": "ec13e55df3634ce17619b662a37ef9017a606aed10f16c2a924a919de451e90c",
+    "src/node/error-stack.ts": "1560980630ebf7365fba608ec5bd1d6b1d9fb440cada2e5acb6bad288afc4aa7",
+    "src/operators/delete.ts": "38219f83f5cb477ca2d84da017d578a34f9437c0b4c38ccddde1a6feb6b9cf20",
+    "test/debug-import.spec.ts": "3e6060da9d9db0a8b187c7493dc636a5320a4ab8bd9ea6aa14a8fe9a170a02e1"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-ts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "4ac5120dbf26ecda5f3a68b1f8af1f2757eedc9219c724f2b8af3abc995b005c",
+    "review-extra.log": "1c6578b935f66560a9c26d7dc558c55f739ce0f381db5bf88f52458b4d73292e",
+    "review-mixed.log": "8493302c1f839dcc3e68bdec15cecb48ba0f186bed36b39eff2bd86d8bc00726"
+  },
+  "checks": [
+    "BLOCKED: readStackAccessor always consults intrinsic Error. Pinned Node consults current global Error on first read. Assign Error={prepareStackTrace:()=>9} after capture, with original returning 1: native 9 vs VM 1.",
+    "Precision issue: mixed own key (stack or unrelated) before capture causes the valid empty-target sibling to be dropped. VM reports one unsupported boundary.",
+    "Typecheck and diff check clean. 13 focused suites 270 passed, including CLI identity checks, symbolic writes and recursive formatting.",
+    "Temp git archive: 16/18 extra controls passed including seven symbolic cases checked against both native values. The failures are replaced global Error and unrelated unsupported stack++. Three mixed own presence controls stop both siblings."
+  ],
+  "limitations": [
+    "Node guest-level behavior outside Test262. No coverage claim for nonzero limits, default or recursive formatting, nonordinary targets, inherited stack access or descriptor inspection.",
+    "Member-expression ++ and -- remain a separate syntax boundary, observed with t.stack++.",
+    "Focused review only. Full gate, documentation and integration owned by root."
+  ]
+}

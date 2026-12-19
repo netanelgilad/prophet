@@ -1,8 +1,8 @@
-# Next work after P103
+# Next work after P104
 
 ## Current checkpoint
 
-Direct CommonJS calls retain supported positions. Continue with stack capture and deferred formatting.
+A zero-frame capture supports a lazy user formatter. Use supported synchronous sites to model bounded nonzero captures.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

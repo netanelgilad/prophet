@@ -1,0 +1,91 @@
+{
+  "task": "P104 deferred zero-frame Node stack capture",
+  "worker": "Codex lookahead_review",
+  "base": "bcd28b92f00930e8e08182a0351bc2dd4ce0265a",
+  "head": "0646c18375b0d2fcc97898f9de877e163b939879",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p104-lazy/prophet",
+  "files": {
+    "src/ASTResolvers.ts": "99251e11c034c0c090ba76bf72dee6c8b542ce88889b47f80940f7072e7c1d0e",
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/cli/graph.ts": "6fe20ef1ccf0acdb646583fe57979b6f60beb7801720be350fb49081376a59e1",
+    "src/error/stack-accessor.ts": "9727012723a4bbf3b24d1dda27280143d83d45160340857f631b052aa3498ae1",
+    "src/execution-context/ExecutionContext.ts": "ff08b2be25ffa1e4c41d7b0a902268d0fe762c6d7cd23e00747ed087705e72ca",
+    "src/execution-context/branches.ts": "9f0d14dc816541078ded4b5fb669f389953d97408801fe3ec3e1332c09f381a4",
+    "src/node/error-stack.ts": "4c778c36f65b4dcb1b77c2d63648ae77dddb32c3c681f3f4fe297d5daefd3abf",
+    "src/operators/delete.ts": "8276b9cde3046842922d6a78cfcff04cd93fbba7faeed634fef93d42ad5a24f4",
+    "test/debug-import.spec.ts": "b1aa32eefff3a41b6cc9375610da4112053f0ff0b802866422fe22debb8bf1b8"
+  },
+  "runs": {
+    "initial": {
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/red.log",
+      "sha256": "3089b9826d06f6322d0533d7a12f0c82598fb0dffee719b51a3460e4c2294c01",
+      "exit": 1,
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts -t zero-frame",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       19 failed, 40 skipped, 2 passed, 61 total",
+        "Time:        6.102s"
+      ]
+    },
+    "expanded": {
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/focused.log",
+      "sha256": "3870230cf27d1048494b68b139c5d01b5b5dac1d27b6ddf45ce5a4f93700e334",
+      "exit": 1,
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/branch-state.spec.ts test/define-property.spec.ts test/delete.spec.ts test/object-spread.spec.ts test/object-bindings.spec.ts test/prototype-state.spec.ts test/cli-graph.spec.ts test/host-slots-graph.spec.ts test/error-construction.spec.ts test/errors.spec.ts test/cli-runtime.spec.ts",
+      "summary": [
+        "  \u25cf symbolic branches and persistent state \u203a different branch lengths retain conditional lengths without inventing known positions",
+        "Test Suites: 1 failed, 11 passed, 12 total",
+        "Tests:       1 failed, 253 passed, 254 total",
+        "Time:        15.719s"
+      ]
+    },
+    "untouchedBase": {
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/baseline.log",
+      "sha256": "7f36d2b2367d0dc5ee372e462f3e14cb584cc7d121c864f352e1bfaf4844e645",
+      "exit": 1,
+      "command": "git archive bcd28b9 src test package.json tsconfig.json .babelrc.js then node node_modules/jest/bin/jest.js --runInBand test/branch-state.spec.ts using same dependencies",
+      "summary": [
+        "  \u25cf symbolic branches and persistent state \u203a different branch lengths retain conditional lengths without inventing known positions",
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 6 passed, 7 total",
+        "Time:        3.97s"
+      ]
+    },
+    "focused": {
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/green.log",
+      "sha256": "1caaff959278d5d6a7d9cadda314ddbbd276fa991806d2ec4faf5fb08f4f7819",
+      "exit": 0,
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/debug-import.spec.ts test/define-property.spec.ts test/delete.spec.ts test/object-spread.spec.ts test/object-bindings.spec.ts test/prototype-state.spec.ts test/cli-graph.spec.ts test/host-slots-graph.spec.ts test/error-construction.spec.ts test/errors.spec.ts test/cli-runtime.spec.ts",
+      "summary": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       247 passed, 247 total",
+        "Time:        14.49s, estimated 16s"
+      ]
+    },
+    "typecheck": {
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p104/green-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "summary": []
+    }
+  },
+  "checks": [
+    "Spec first, 19 red of 21 selected. Replaced three inherited target probes using unavailable Object.create with actual Child prototype constructor chains. Added guarded retry and nested formatter partial outcomes. 23 new checks total, 13 pinned native executions plus CLI subprocess.",
+    "Graph preserves non-enumerable stack accessor slot with frameCount 0 at capture return, later cached array identity equals CLI completion. No target callback stored. Dynamic formatting target only present on active formatting contexts.",
+    "Symbolic conditional capture/read/assignment each give distinct native controls and unknown equality until flag selected. Throwing hook retry and normal branch observed independently.",
+    "Expanded 12 suites also found inherited test/branch-state.spec.ts:106 obsolete known-element rejection for slice on joined arrays, reproduced on clean bcd28b9. Root owns separate P098 correction. No edits to that test here."
+  ],
+  "upstream": {
+    "source": "https://github.com/nodejs/node/blob/955266bfdd854cd280dffd47548673914484e4c0/test/parallel/test-error-prepare-stack-trace.js",
+    "sha256": "ec22c10a5bd35b0cdc9ca428ab33dc94cc63ed0dae126e72d2d6578b5b47c9e4",
+    "status": "Reviewed whole, no activation. Requires default Error instances and stack sites, common/assert, source-map launch and child process."
+  },
+  "limitations": [
+    "One argument only, zero numeric limit, empty ordinary object without explicit prototype or custom metadata. No constructor filtering, nonzero frames, actual Error stacks, or repeated replacement of existing stack.",
+    "Default opaque formatter invocation, non-callable fallback, inherited reads/writes, recursive formatting, deletion/assignment while formatting and redefinition stop. General reflection, descriptors and accessor APIs remain outside model.",
+    "The stack-accessor slot uses writable attribute as setter permission. It is not a guest data descriptor. Direct reflection is not implemented. Merged key tables with absent but stored keys may reject capture conservatively."
+  ]
+}
