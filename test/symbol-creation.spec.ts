@@ -5,6 +5,8 @@ import { runFile } from "../src/cli/runtime";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { opaqueReference, registerOpaqueStrings } from "../src/execution-context/opaque-reference";
+import { ESObject } from "../src/Object";
 import { ESString } from "../src/string/String";
 import { resolveBoolean } from "../src/symbolic";
 import { Any, ESNumber, TESBoolean, Undefined } from "../src/types";
@@ -85,6 +87,19 @@ for(const expression of [
     if(flag){${expression};}else proof=Symbol("x")!==Symbol("x");
   `,{flag:ESBoolean(),text:ESString(),num:ESNumber(),unknown:{},fake:{type:"symbol"}});
   if(!isForkedCompletion(done))throw Error("Expected a guarded boundary");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+for (const inherited of [false,true]) test("opaque symbol conversion chain, inherited="+inherited,()=>{
+  const opaque=opaqueReference(ESObject());
+  registerOpaqueStrings(opaque,opaque.properties);
+  const input=inherited ? Object.assign(ESObject(),{prototype:opaque}) : opaque;
+  const [done]=run(`
+    let proof=false;
+    if(flag){Symbol(input);}else proof=String(Symbol("x"))==="Symbol(x)";
+  `,{flag:ESBoolean(),input});
+  if(!isForkedCompletion(done))throw Error("Expected an opaque prototype boundary");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });

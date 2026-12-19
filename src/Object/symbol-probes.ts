@@ -2,7 +2,7 @@ import { classifiedMethod } from "../conversion/classifiedNumber";
 import { bindNormal } from "../evaluate";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
+import { opaqueReference } from "../execution-context/opaque-reference";
 import { choiceOf } from "../symbolic";
 import { readSymbolProtocol } from "./symbol-protocol";
 import { hasInstanceSymbol, toPrimitiveSymbol } from "./wellKnownSymbols";
@@ -13,6 +13,7 @@ import { ESBuiltinFunction } from "../Function/Function";
 import { ESObject } from "../Object";
 import { ESString } from "../string/String";
 import { Any, Undefined, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue } from "../types";
+import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype } from "./setPrototypeOf";
 import { registerSymbol, symbolDescription } from "./symbol-value";
 
@@ -29,7 +30,8 @@ function descriptionString(input: Any, context: TExecutionContext): BranchResult
     }
     return toString(input, context);
   }
-  if (isOpaqueReference(input)) return unsupported("opaque description");
+  // A known string key list cannot exclude an inherited @@toPrimitive.
+  checkCreationChain(input, context, false, "Symbol");
   return bindNormal(readSymbolProtocol(input, toPrimitiveSymbol, context, "Symbol"), (method, after) =>
     withValue(method, after, (hook, ready) => {
       if (!isUndefined(hook) && !isESNull(hook)) return unsupported("custom primitive conversion");

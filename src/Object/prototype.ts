@@ -117,14 +117,14 @@ export function prototypeOf(value: Any, context: TExecutionContext): Any {
 // A string list registered on an opaque embedding does not prove the
 // absence of inherited descriptors. Object.create can retain an explicitly
 // registered parent, but descriptor field conversion needs ordinary lookup.
-export function checkCreationChain(value: Any, context: TExecutionContext, allowRegistered: boolean): void {
+export function checkCreationChain(value: Any, context: TExecutionContext, allowRegistered: boolean, operation = "Object.create"): void {
   let depth = 0;
   for (let link = value; !isESNull(link); link = prototypeOf(link, context)) {
-    if (++depth > 256) throw new ExecutionBudgetError("Object.create exceeds 256 prototype links");
-    if (choiceOf(link)) throw new UnsupportedAnalysisError("Object.create requires a concrete prototype chain");
+    if (++depth > 256) throw new ExecutionBudgetError(operation + " exceeds 256 prototype links");
+    if (choiceOf(link)) throw new UnsupportedAnalysisError(operation + " requires a concrete prototype chain");
     if (isOpaqueReference(link)) {
       if (allowRegistered && opaquePrototypeWrites(link)) return;
-      throw new UnsupportedAnalysisError("Object.create cannot assume opaque prototype descriptors");
+      throw new UnsupportedAnalysisError(operation + " cannot assume opaque prototype descriptors");
     }
   }
 }
