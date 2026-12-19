@@ -28,13 +28,13 @@ Automatic witness generation is another consumer of execution results.
 
 The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
 now isolates the exact request order that reads an environment value.
-The [body-parser import checks](real-world-target.md#express-imports)
-resolve all four lazy exports. The CLI preserves the JSON parser and
-the original body function under different values of one environment
-variable. The Express entry reaches the array length descriptor probe
-in gopd. Model that lookup and the strict arguments accessor next, then
-continue to unchanged application creation and request delivery. Measure
-loading, invocation and observed effects separately.
+The [body-parser checks](real-world-target.md#express-imports) now include
+direct invocation of the unchanged JSON middleware on empty and previously
+processed requests. For those inputs the next callback runs exactly once.
+The full Express import reaches Reflect.apply. Follow the prototype helper
+imports through that call, then check application creation. Separately,
+exercise rejection of unsupported charsets on a matching request. Keep
+direct middleware results distinct from actual server dispatch.
 
 ## Earlier checkpoint — 2026-10-21
 

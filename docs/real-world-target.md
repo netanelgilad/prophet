@@ -545,3 +545,16 @@ They include setup and environment reads. The test does not deliver a
 request body or establish what calling the factory will do. The full
 Express import still stops at the array length descriptor probe inside
 gopd. The alternative that skips Express completes.
+
+At P168, the unchanged JSON factory rejects an invalid verify option. A
+default middleware instance receives an object with empty headers and a
+symbolic previously processed flag. The [spec](../test/express-import.spec.ts)
+compares pinned Node on both concrete inputs and checks the joint proof in
+the VM and the CLI. The middleware returns undefined and calls next once
+without an error in both cases. It creates an empty body only for the fresh
+request. The test directly supplies the request. It does not cover incoming
+HTTP delivery, stream consumption or JSON decoding.
+
+The full Express entry now loads 104 pinned dependency files and reaches
+Reflect.apply in call-bind-apply-helpers. The load path is unfinished.
+The sibling path that skips Express returns false with just the LOAD read.
