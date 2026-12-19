@@ -1,3 +1,4 @@
+import { getOwnPropertyDescriptor } from "./getOwnPropertyDescriptor";
 import { defineProperty } from "./defineProperty";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
@@ -46,6 +47,17 @@ const objectKeys = ESBuiltinFunction(function*(_self, args, context) {
 });
 Object.assign(objectKeys.properties, { name: ESString("keys"), length: ESNumber(1) });
 Object.assign(objectKeys, {
+  unmodeledPropertyReads: ["caller", "arguments"],
+  unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
+});
+const objectGetOwnPropertyDescriptor = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return getOwnPropertyDescriptor(args, context);
+}));
+Object.assign(objectGetOwnPropertyDescriptor.properties, { name: ESString("getOwnPropertyDescriptor"), length: ESNumber(2) });
+Object.assign(objectGetOwnPropertyDescriptor, {
+  unknownProperties: "Object.getOwnPropertyDescriptor metadata",
+  modeledInheritedProperties: ["call", "apply", "bind", "constructor", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.getOwnPropertyDescriptor descriptors",
   unmodeledPropertyReads: ["caller", "arguments"],
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
@@ -108,5 +120,6 @@ Object.assign(objectSetPrototypeOf, {
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
 Object.assign(ObjectConstructor.properties, {
+  getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
   create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty, setPrototypeOf: objectSetPrototypeOf
 });
