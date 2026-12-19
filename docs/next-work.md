@@ -1,8 +1,8 @@
-# Next work after P115
+# Next work after P116
 
 ## Current checkpoint
 
-Router creation and registration through route(path).get(handler) work. Exercise the shorter registration path through apply and array allocation inside dispatch.
+Verify router.get registration and exercise the array lengths used when Express saves request state.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

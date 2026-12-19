@@ -1,0 +1,69 @@
+{
+  "task": "P116 apply",
+  "reviewer": "/root/uppercase_review",
+  "base": "936ba7f12c042693763443dd99bfcb6a71636c71",
+  "verified": "23b770e996de0f51cc9828769a9896cad40cb86a",
+  "head": "23b770e996de0f51cc9828769a9896cad40cb86a",
+  "node": "v26.9.0",
+  "before": {
+    "src/Function/apply.ts": "23b8cc338ab659216f7b878183ff3a96ea7bb05d7e157f78b8899bd57f0d5d11",
+    "src/Function/bind.ts": "672f6a2d060fc91d3a2afe580dd9d32128adec30467c939b9640c8f320f35e76",
+    "src/Function/call.ts": "c59e53606bc0aac6b3949e65711df9eaf7c77a4ecb807409dc963cf870232112",
+    "src/Function/prototype.ts": "69229bb81c7e3a5e0236bcaebf7afca93c968474f27b5d045f6fe6786719c27f",
+    "src/array/prototype.ts": "4cac3bbc6d345b5c55d3f49f2131de001c45fff104381c71a1960fd9943a822b",
+    "src/node/events.ts": "ff6f742993812a28a29f7a4802a8c3773b7253d2ff74c17736792f67b066cf87",
+    "test/function-apply.spec.ts": "0008ae1d8797be99cf44281587797a43a2199760688eacc332b646aa9b75504b",
+    "test/node-events.spec.ts": "6b5e044ade085448f6e8925a913ae2ad22406534e93208d78d99d06f4561c07a",
+    "test/test262.spec.ts": "80fa75d01751f263023e7e747f83ea75688aa1b7e0cd6dc7e991416769016061"
+  },
+  "after": {
+    "src/Function/apply.ts": "23b8cc338ab659216f7b878183ff3a96ea7bb05d7e157f78b8899bd57f0d5d11",
+    "src/Function/bind.ts": "672f6a2d060fc91d3a2afe580dd9d32128adec30467c939b9640c8f320f35e76",
+    "src/Function/call.ts": "c59e53606bc0aac6b3949e65711df9eaf7c77a4ecb807409dc963cf870232112",
+    "src/Function/prototype.ts": "69229bb81c7e3a5e0236bcaebf7afca93c968474f27b5d045f6fe6786719c27f",
+    "src/array/prototype.ts": "4cac3bbc6d345b5c55d3f49f2131de001c45fff104381c71a1960fd9943a822b",
+    "src/node/events.ts": "ff6f742993812a28a29f7a4802a8c3773b7253d2ff74c17736792f67b066cf87",
+    "test/function-apply.spec.ts": "0008ae1d8797be99cf44281587797a43a2199760688eacc332b646aa9b75504b",
+    "test/node-events.spec.ts": "6b5e044ade085448f6e8925a913ae2ad22406534e93208d78d99d06f4561c07a",
+    "test/test262.spec.ts": "80fa75d01751f263023e7e747f83ea75688aa1b7e0cd6dc7e991416769016061"
+  },
+  "verdict": "pass",
+  "checks": [
+    "Frozen git archive, exact replay SHA and diff --check",
+    "No P115 bind prototype branch guard lost. Only apply added to inherited property lists",
+    "Pinned locked archive and installed harness byte checks, 52 files. 96 native variants rerun matching reference. 38 whole active files 69 passing variants.",
+    "Typecheck clean",
+    "Single EventEmitter direct path dispatches only for intrinsic identity, independent once wrapper and conditional overrides covered.",
+    "Independent controls verify conditional bind, inherited override, nested apply."
+  ],
+  "focused": "14 passed, 14 total\nTests:       553 passed, 553 total",
+  "findings": [
+    "Round 1 controls now pass for opaque target and cyclic apply."
+  ],
+  "limitations": [
+    "Custom listener.apply, exotic list or missing callable length metadata unsupported. Counts above 4096 or >16 forked reads bounded. Synchronous apply depth limited to 16. 14 upstream files deferred."
+  ],
+  "artifacts": {
+    "review-candidates.json": "6959c1739bd09dd15f1025529c14ccb6639e79a272bf528fdf4856deca2768de",
+    "review-controls.txt": "bb573f403d52dc4467a5e72cce7c2f380625fc376542208e5c25bb4e8b222eb1",
+    "review-upstream.log": "2f459d8b9ef8b13d8e1a6e7b4895c0d99a0276dcf638ba380d6dbe605d1f15eb",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "53a6e431b6d56bbb5e501f87004cc465af90d2ccb8066d26df2ebb05f9faf2b1",
+    "review-controls.log": "9bdc49640d60ff5498739ef27c6b43848e6bb63ea7dc32cb4fcc1093ec7ed5a3",
+    "review-round1.json": "754eb91453728cafe8f75dd749b5e53dc804573905974c0bee7e30b6d3f7aba7",
+    "review-survey.log": "cb241777137ca988a99dd765deae99302ab10473feb1c0649e753134032c02b9"
+  },
+  "baseHashes": {
+    "src/Function/apply.ts": null,
+    "src/Function/bind.ts": "fb450817bbdb6dc108881666035c7f51e26db7dd5d2119ae6e2ea03142c4d58f",
+    "src/Function/call.ts": "2bd469a8d31897624de081ffcf6f288e31b3338da2797021429f3b71d12c1eac",
+    "src/Function/prototype.ts": "1ca417abce405b9c984e07f78eab382446d6b4de4cc1324e88f5588fb5b9d34b",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/node/events.ts": "0625acf98b4720661d8dc2ef7c49f1a26eb900ac9886365dfb7ccdb1b61f4399",
+    "test/function-apply.spec.ts": null,
+    "test/node-events.spec.ts": "f2819aa88b5c516c43d9425563ce359184ad06535a1327a68f66c91b921f03dd",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "integrity": "Compared frozen archive SHA256 against exact git objects before and after focused replay with no changes detected.",
+  "integrityLog": "fe13f578357550ac65c4b0a33b27b2de1c5c4539c51e1b4b6bff61c3899f292d"
+}

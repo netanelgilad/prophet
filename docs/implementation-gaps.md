@@ -3089,3 +3089,9 @@ No stable gap closes.
 OBJ-001 retains general ordinary object changes, arrays, nonconstructible functions, arbitrary parents and native functions. A proposed function chain is bounded at 128 interpreted links. REPORT-001 retains full Router request dispatch. SYM-004 retains a two-flag cycle proof where each of four valuations resolves correctly but the joint result remains unknown. See the [survey](agent-tasks/P115-constructor-links/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P115-constructor-links/test262-inventory.json).
 No stable gap closes.
+
+## P116 reconciliation — Ordered Function.prototype.apply calls
+
+LANG-006 and LIB-001 retain partial function metadata, exotic arguments, open lengths and other unclassified values. The model bounds forwarding at 4096 arguments, 16 forked position continuations and 16 nested calls. See the [survey](agent-tasks/P116-apply/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P116-apply/test262-inventory.json).
+No stable gap closes.

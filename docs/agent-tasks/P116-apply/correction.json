@@ -1,0 +1,63 @@
+{
+  "task": "P116 receiver and recursive forwarding correction",
+  "worker": "Codex lookahead_review",
+  "base": "e62eeb1bf8e648778d6da12e10f7f44bc41af398",
+  "head": "764ff39fc19ce79f714aac680bc70c3c4c49dc71",
+  "node": "v24.21.0",
+  "before": {
+    "src/Function/apply.ts": "9a9af36be57f40f3c38a89436b055c469437c21b74084a174dcfd2bdfda354c5",
+    "test/function-apply.spec.ts": "e2e05d63434400b1eadab926ef94932da2efc4119f71db21699a751effa83f78"
+  },
+  "after": {
+    "src/Function/apply.ts": "23b8cc338ab659216f7b878183ff3a96ea7bb05d7e157f78b8899bd57f0d5d11",
+    "test/function-apply.spec.ts": "0008ae1d8797be99cf44281587797a43a2199760688eacc332b646aa9b75504b"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/correction-red.log",
+      "sha256": "7ae816c71810c914614f7d9ab59934c85f8e0a7a177ada6504f2738c96e7fca1",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       4 failed, 15 passed, 19 total",
+        "Time:        0.769s, estimated 1s"
+      ]
+    },
+    "green": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts test/node-events.spec.ts test/bitwise-not.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/correction.log",
+      "sha256": "5a823103344fefb6d9e070de09485ee87f4375664a157de070c596be8b2139c9",
+      "summary": [
+        "Test Suites: 3 passed, 3 total",
+        "Tests:       249 passed, 249 total",
+        "Time:        3.904s, estimated 4s"
+      ]
+    },
+    "active": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/test262.spec.ts -t 'built-ins/Function/prototype/apply/'",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/correction-active.log",
+      "sha256": "ed83ef2286bbbd94f576699629d672d20d10c467fde01006c32e41dc92ba6984",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       4315 skipped, 69 passed, 4384 total",
+        "Time:        1.297s, estimated 2s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/correction-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "checks": [
+    "Four regression failures before the correction included unclassified receiver falsely caught by guest and recursive intrinsic host stack overflow. Green regression covers missing implementation, argument conversion ordering, sibling and recovery."
+  ],
+  "limitations": [
+    "16 synchronous nested apply calls. No general recursion budget outside this intrinsic. Original implementation limitations still apply."
+  ]
+}

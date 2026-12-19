@@ -1102,3 +1102,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P114](agent-tasks/P114-function-links/task.md) Wire persistent links into Object.setPrototypeOf for admitted interpreted functions and test a Router factory call.
 
 [P115](agent-tasks/P115-constructor-links/task.md) Router creation and registration through route(path).get(handler) work. Exercise the shorter registration path through apply and array allocation inside dispatch.
+
+[P116](agent-tasks/P116-apply/task.md) Verify router.get registration and exercise the array lengths used when Express saves request state.

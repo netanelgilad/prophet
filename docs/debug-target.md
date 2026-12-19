@@ -138,3 +138,7 @@ The Express Router module loads through its actual dependencies. The Node compar
 ## Function prototype mutation and Router registration
 
 Router({strict:true}) constructs a fresh function that inherits the Router methods. A new layer stores the handler and leaves another router’s stack empty. The registered route recognizes HEAD as a GET fallback and excludes POST. A direct HEAD request to the router currently stops in restore at a numeric Array construction.
+
+## Ordered Function.prototype.apply calls
+
+Function.prototype.apply reads supported array-like arguments in order and forwards to the ordinary call machinery. The implementation handles the sliced arguments in Router method registration. Unclassified receivers stop explicitly. The event listener fast path checks intrinsic identity.

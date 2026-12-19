@@ -7,6 +7,12 @@ has run. Review depth changes require a recorded decision, not a growing test co
 
 Published [P092 through P106input](P106input-native/publication.json) together on master at `8cc421d` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50541930281).
 
+## P116 Ordered Function.prototype.apply calls
+
+[Task](P116-apply/task.md), [review](P116-apply/review.md)
+and [validation](P116-apply/evidence.json). Codex lookahead_review implemented argument materialization and corrected both review findings.
+/root/uppercase_review independently reviewed the change.
+
 ## P115 Function prototype mutation and Router registration
 
 [Task](P115-constructor-links/task.md), [review](P115-constructor-links/review.md)

@@ -166,3 +166,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P114 Persistent prototype links for interpreted functions](../agent-tasks/P114-function-links/task.md) — A resumed snapshot needs the prototype link at the time of the event. Reading a later shared pointer would change the meaning of the event.
 
 - [P115 Function prototype mutation and Router registration](../agent-tasks/P115-constructor-links/task.md) — Making a callable inherit methods from another function should leave new and the constructor prototype property independent.
+
+- [P116 Ordered Function.prototype.apply calls](../agent-tasks/P116-apply/task.md) — Installing apply changes feature detection in other host models. Verify any listener fast path still distinguishes a replaced method from the intrinsic.

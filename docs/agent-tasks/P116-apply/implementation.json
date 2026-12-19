@@ -1,0 +1,214 @@
+{
+  "task": "P116 Function.prototype.apply",
+  "worker": "Codex lookahead_review",
+  "base": "71e005f5534348c049bc9f6a885ea1bad18fdce4",
+  "head": "e62eeb1bf8e648778d6da12e10f7f44bc41af398",
+  "worktree": "/Users/netanelgilad/.codex/worktrees/p116-apply/prophet",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "files": {
+    "src/Function/apply.ts": "9a9af36be57f40f3c38a89436b055c469437c21b74084a174dcfd2bdfda354c5",
+    "src/Function/bind.ts": "7473195bca0e7af4d91313ceb6fe4989da103674d9dfc1dcd3b6d95e5e99276d",
+    "src/Function/call.ts": "c59e53606bc0aac6b3949e65711df9eaf7c77a4ecb807409dc963cf870232112",
+    "src/Function/prototype.ts": "69229bb81c7e3a5e0236bcaebf7afca93c968474f27b5d045f6fe6786719c27f",
+    "src/array/prototype.ts": "4cac3bbc6d345b5c55d3f49f2131de001c45fff104381c71a1960fd9943a822b",
+    "src/node/events.ts": "ff6f742993812a28a29f7a4802a8c3773b7253d2ff74c17736792f67b066cf87",
+    "test/function-apply.spec.ts": "e2e05d63434400b1eadab926ef94932da2efc4119f71db21699a751effa83f78",
+    "test/node-events.spec.ts": "6b5e044ade085448f6e8925a913ae2ad22406534e93208d78d99d06f4561c07a",
+    "test/test262.spec.ts": "80fa75d01751f263023e7e747f83ea75688aa1b7e0cd6dc7e991416769016061"
+  },
+  "before": {
+    "src/Function/apply.ts": null,
+    "src/Function/bind.ts": "8f924c7cb839e8172c2027c242e3bc6b7c0d693f5a2f058da605dd434e75960c",
+    "src/Function/call.ts": "2bd469a8d31897624de081ffcf6f288e31b3338da2797021429f3b71d12c1eac",
+    "src/Function/prototype.ts": "1ca417abce405b9c984e07f78eab382446d6b4de4cc1324e88f5588fb5b9d34b",
+    "src/array/prototype.ts": "8667dcd22b541807385ba824ce8dbab44c1813e7765bc346433d9a72f05a6f7d",
+    "src/node/events.ts": "0625acf98b4720661d8dc2ef7c49f1a26eb900ac9886365dfb7ccdb1b61f4399",
+    "test/function-apply.spec.ts": null,
+    "test/node-events.spec.ts": "f2819aa88b5c516c43d9425563ce359184ad06535a1327a68f66c91b921f03dd",
+    "test/test262.spec.ts": "cddec1c63f8681d005a042d9277f795e97d57bf653693d067bbf33920183c2b3"
+  },
+  "after": {
+    "src/Function/apply.ts": "9a9af36be57f40f3c38a89436b055c469437c21b74084a174dcfd2bdfda354c5",
+    "src/Function/bind.ts": "7473195bca0e7af4d91313ceb6fe4989da103674d9dfc1dcd3b6d95e5e99276d",
+    "src/Function/call.ts": "c59e53606bc0aac6b3949e65711df9eaf7c77a4ecb807409dc963cf870232112",
+    "src/Function/prototype.ts": "69229bb81c7e3a5e0236bcaebf7afca93c968474f27b5d045f6fe6786719c27f",
+    "src/array/prototype.ts": "4cac3bbc6d345b5c55d3f49f2131de001c45fff104381c71a1960fd9943a822b",
+    "src/node/events.ts": "ff6f742993812a28a29f7a4802a8c3773b7253d2ff74c17736792f67b066cf87",
+    "test/function-apply.spec.ts": "e2e05d63434400b1eadab926ef94932da2efc4119f71db21699a751effa83f78",
+    "test/node-events.spec.ts": "6b5e044ade085448f6e8925a913ae2ad22406534e93208d78d99d06f4561c07a",
+    "test/test262.spec.ts": "80fa75d01751f263023e7e747f83ea75688aa1b7e0cd6dc7e991416769016061"
+  },
+  "runs": {
+    "red": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts test/node-events.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/red.log",
+      "sha256": "cb1f599adae717101045d4dc757496dc1c84553b1118d78c6568933e48435cbd",
+      "summary": [
+        "Test Suites: 2 failed, 2 total",
+        "Tests:       12 failed, 43 passed, 55 total",
+        "Time:        1.735s"
+      ]
+    },
+    "redSurvey": {
+      "command": "SURVEY=red- node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/p116-survey.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/red-survey.log",
+      "sha256": "a9ddc87ab56f7b3475b2df37affff1460194dd84c0aef3b56b50ec9a61a7cd27",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       1 passed, 1 total",
+        "Time:        4.054s"
+      ]
+    },
+    "redArray": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts test/node-events.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/second.log",
+      "sha256": "e56c6e692397deb2622d9746be01b1e2e5485e6b86b2b1ecacf96e237e913841",
+      "summary": [
+        "Test Suites: 2 failed, 2 total",
+        "Tests:       3 failed, 55 passed, 58 total",
+        "Time:        1.78s, estimated 3s"
+      ]
+    },
+    "redCallable": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts",
+      "exit": 1,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/third.log",
+      "sha256": "48c7075c3404ea7933714ea7b3f3f11658c8d7b576c2e06e52c2cd4b04cd9ce8",
+      "summary": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 14 passed, 15 total",
+        "Time:        0.74s, estimated 1s"
+      ]
+    },
+    "greenSurvey": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts test/node-events.spec.ts test/p116-survey.spec.ts test/bitwise-not.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/green.log",
+      "sha256": "365dd54a4d1fee09ec6e85b178c7a7ca5a1fc63b96dca0b52c7a692aaa2b7ad1",
+      "summary": [
+        "Test Suites: 4 passed, 4 total",
+        "Tests:       246 passed, 246 total",
+        "Time:        3.694s, estimated 6s"
+      ]
+    },
+    "focused": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/function-apply.spec.ts test/node-events.spec.ts test/node-net-shutdown.spec.ts test/node-net-shutdown-review.spec.ts test/opaque-host-functions.spec.ts test/bitwise-not.spec.ts test/function-bind.spec.ts test/arrow-functions.spec.ts test/unmapped-arguments.spec.ts test/arguments-boundaries.spec.ts test/prototype-state.spec.ts test/array-slice.spec.ts test/node-http-events.spec.ts test/debug-import.spec.ts",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/target.log",
+      "sha256": "4e558c89fe2aea6661d1b4e8c522a055d2b5d20de1b5e71ccebc029415d3233c",
+      "summary": [
+        "Test Suites: 14 passed, 14 total",
+        "Tests:       549 passed, 549 total",
+        "Time:        25.17s"
+      ]
+    },
+    "active": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs test --runInBand test/test262.spec.ts -t 'built-ins/Function/prototype/apply/'",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/active.log",
+      "sha256": "c9bc447294a6642e0ac8291686ee8e1828be68a951448c45e9b3c599c04573a2",
+      "summary": [
+        "Test Suites: 1 passed, 1 total",
+        "Tests:       4315 skipped, 69 passed, 4384 total",
+        "Time:        1.259s"
+      ]
+    },
+    "types": {
+      "command": "node .yarn/releases/yarn-3.1.1.cjs typecheck",
+      "exit": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p116/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  },
+  "test262": {
+    "source": "built-ins/Function/prototype/apply entire directory",
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "archiveSha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "before": {
+      "files": 52,
+      "records": 94,
+      "metadata": 2,
+      "whole": 6,
+      "passing": [
+        "built-ins/Function/prototype/apply/S15.3.4.3_A16.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T3.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T4.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T5.js"
+      ],
+      "variants": 12
+    },
+    "after": {
+      "files": 52,
+      "records": 94,
+      "metadata": 2,
+      "whole": 38,
+      "passing": [
+        "built-ins/Function/prototype/apply/15.3.4.3-1-s.js",
+        "built-ins/Function/prototype/apply/15.3.4.3-3-s.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A12.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A13.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A14.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A15.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A16.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A1_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A2_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T10.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T3.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T4.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T5.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T6.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T7.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T8.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A3_T9.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A5_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A5_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A5_T3.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A5_T4.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A5_T5.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T10.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T5.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T6.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T7.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T8.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A7_T9.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T1.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T2.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T3.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T4.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T5.js",
+        "built-ins/Function/prototype/apply/S15.3.4.3_A8_T6.js"
+      ],
+      "variants": 69
+    },
+    "nativePassed": 96
+  },
+  "checks": [
+    "Spec-first initial 12 failing assertions, additional red array-method, unmodeled and known callable list tests. Native pinned Node comparisons and symbolic proofs include receiver identity and writes, actual arguments/sliced forwarding, callability before conversion, nested throws, metadata, overrides, sparse/inherited indices, conversion effects and retained siblings beside unknown length and budget stops.",
+    "Node events single-listener dispatch checks actual intrinsic identity including private once wrapper and conditional overrides. No Router edits or package recognition.",
+    "Locked SHA512 archive plus SHA256 per candidate and unchanged harness inputs. Temporary survey spec removed before commit. Every whole green file activated in test262.spec.ts."
+  ],
+  "limitations": [
+    "4096 arguments and 16 forked position continuations. No unbounded or segmented array expansion, exotic list hooks, unresolved counts, incomplete callable length data, apply descriptor inspection or precise guest error text. Custom Node single-listener apply dispatch remains unsupported. Existing generic noncallable invocation asserts outside this intrinsic. Partial host method surfaces without apply remain guarded.",
+    "14 incomplete Test262 files include two propertyHelper metadata failures, function construction, primitive wrappers, Number Symbol.hasInstance and descriptor cases. All 96 pinned native variants pass. No full suite or push."
+  ],
+  "artifacts": {
+    "archive.json": "a976d298a013077c72f2e5b0cf794264f6e76709736acc0a5269f9327f68d7ab",
+    "verify.py": "79afd2692120915611e69882c6e6e7976b74da073829b317a5ed015049caaa00",
+    "survey.txt": "3650c5ab5438c3d0a80809f2de7f1cf472d02c83c9dcfbac3ece8706920b6920",
+    "red-candidates.json": "7c645e092f1a60c45f2fc00894da2b0999a5a096c9693b274c33979788e4e910",
+    "candidates.json": "6959c1739bd09dd15f1025529c14ccb6639e79a272bf528fdf4856deca2768de",
+    "native.cjs": "cc50690bd55282dbc7da760df124559ea64813dac52874ad6e482f97156065ba",
+    "native.json": "1a9442820e1e2228c07e69486dce4a557d110138f041be2e431b0a587b8d61cc"
+  }
+}
