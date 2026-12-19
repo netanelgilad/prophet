@@ -1,0 +1,65 @@
+[
+  {
+    "file": "built-ins/Reflect/apply/apply.js",
+    "sha256": "6b9fee46f520de3ab2924d19747dd7bb3da1e33ba8e01560a04241ea80746e2a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/arguments-list-is-not-array-like.js",
+    "sha256": "f482a4f2110c23d8a49cf9786f3abffbfc8f19941d9acf76c7d89c57c155d49e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/call-target.js",
+    "sha256": "071466ecaa503686ca047b5a3ffb80bb10f1c77e9a09e84b67aa02c9259836b5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/length.js",
+    "sha256": "7830c373f696a5399eaa36c65975850b2ba8b09eba9b5ebd71524ce463d60ebe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/name.js",
+    "sha256": "1ec90af67c59bf44b627fe926926c73863760545de029c8f91902a1228dc33aa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/return-target-call-result.js",
+    "sha256": "8ac856d3a9029821f1f534b4a1047b71a1a50d4dd5ac970806e3601120b4248c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Reflect/apply/target-is-not-callable-throws.js",
+    "sha256": "11ecc08abab21cdb00586db9281e974c9eef9fc248233e5e62a4d0ddf729c43b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

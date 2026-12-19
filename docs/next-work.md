@@ -1,8 +1,8 @@
-# Next work after P168
+# Next work after P169
 
 ## Current checkpoint
 
-Follow Reflect.apply and exercise a matching unsupported charset through the same middleware.
+Track the prototype reads in the unchanged binding helpers.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

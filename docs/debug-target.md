@@ -254,3 +254,7 @@ Global isNaN evaluates numeric conversion and preserves thrown values and ordere
 ## Conditional JSON middleware and Express imports
 
 The pinned JSON factory rejects a non-callable verify option and returns middleware for default options. For an already processed request the body remains absent. For empty headers on a fresh request the body becomes an empty object. Both cases return undefined and call next once without an error. These are direct calls with declared request objects.
+
+## Reflect.apply argument collection
+
+Reflect.apply checks the callable and object arguments before collecting indexed reads in order. The length must support modeled coercion. Unresolved conversions remain explicit.

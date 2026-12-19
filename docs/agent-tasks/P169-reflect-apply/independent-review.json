@@ -1,0 +1,45 @@
+{
+  "task": "P169",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "verified": "7a36e5de3f14e7ed6dcf0512ca95016cdb718723",
+  "base": "9eeb38aaab05969bb799fc97fff8541f143f9466",
+  "before": {
+    "src/Function/apply.ts": "7c55fcb7b024c6a430becc2d8dfaf9505f00da1692be22fda6cb60bc61785026",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "32907226c5ca92b4f37f755fa46194e02dfe6c05f3dd36fe0acfd55646118c9b",
+    "test/test262.spec.ts": "712935e5ee7752d1faaf956440c6fe8e866c86038246c9fa579292b8e26136f9"
+  },
+  "after": {
+    "src/Function/apply.ts": "7c55fcb7b024c6a430becc2d8dfaf9505f00da1692be22fda6cb60bc61785026",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "32907226c5ca92b4f37f755fa46194e02dfe6c05f3dd36fe0acfd55646118c9b",
+    "test/test262.spec.ts": "712935e5ee7752d1faaf956440c6fe8e866c86038246c9fa579292b8e26136f9"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Corrected aggregate 7a36e5d frozen archive, typecheck, git diff --check, 75 active apply cases passed. 255/255 focused green twice, including 11 independent controls. Both previous opaque defects now stop before conversion and invocation, raw length choices also retain supported branches for Reflect.apply and Function.prototype.apply. Independent native checks cover metadata, inherited indices, conversion order, callability and nested forwarding.",
+    "All seven locked Reflect/apply files surveyed. Three metadata blocked, eight VM modes, three passing complete files activated. Native 14/14."
+  ],
+  "limitations": [
+    "4096 arguments, 16 nested calls and 16 unresolved reads per path. Primitive nullish lists rejected only by Reflect.apply. Metadata, partial and exotic lists still guarded. No full suite or push."
+  ],
+  "artifacts": [
+    "reviewer-extra.ts",
+    "reviewer-focused.log",
+    "reviewer-types.exit",
+    "reviewer-active.log",
+    "reviewer-summary.json",
+    "reviewer-native/native-summary.json",
+    "review-round1.json",
+    "verified-extra.ts",
+    "verified-focused.log",
+    "verified-repeat.log",
+    "verified-active.log",
+    "verified-types.exit",
+    "verified-summary.json",
+    "verified-candidates.json"
+  ],
+  "blockers": []
+}

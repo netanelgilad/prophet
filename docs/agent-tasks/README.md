@@ -19,6 +19,12 @@ Published [P141 through P148](P148-safer-buffer/publication.json) together on ma
 
 Published [P149 through P157](P157-guarded-imports/publication.json) together on master at `980d32a` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50552173848).
 
+## P169 Reflect.apply argument collection
+
+[Task](P169-reflect-apply/task.md), [review](P169-reflect-apply/review.md)
+and [validation](P169-reflect-apply/evidence.json). Codex uppercase_review implemented the operation and the opaque length correction.
+Codex lookahead_review independently reviewed the change.
+
 ## P168 Conditional JSON middleware and Express imports
 
 [Task](P168-middleware-skips/task.md), [review](P168-middleware-skips/review.md)

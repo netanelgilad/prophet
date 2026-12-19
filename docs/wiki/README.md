@@ -272,3 +272,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P167 Coercing global isNaN](../agent-tasks/P167-global-isnan/task.md) — Global isNaN applies numeric conversion. Number.isNaN inspects the input type directly.
 
 - [P168 Conditional JSON middleware and Express imports](../agent-tasks/P168-middleware-skips/task.md) — Invoking a factory and calling the returned middleware are two different observations. Both require direct evidence.
+
+- [P169 Reflect.apply argument collection](../agent-tasks/P169-reflect-apply/task.md) — A callable target must be checked before observing argument getters.

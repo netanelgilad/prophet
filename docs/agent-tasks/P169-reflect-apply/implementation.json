@@ -1,0 +1,116 @@
+{
+  "task": "P169",
+  "status": "implemented",
+  "implementer": "Codex uppercase_review",
+  "base": "edaca46b86a0ed57c8cb6cb74ccd673e66572ed9",
+  "head": "4aabf9c436db3ba64e91c1b1eeb34e08d823e96f",
+  "verified": "4aabf9c436db3ba64e91c1b1eeb34e08d823e96f",
+  "before": {
+    "src/Function/apply.ts": "a38e5290405fdca179384cf7979f9a1e288b923e96868b505660eab52908a38a",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "96a47462f79c320a0c11e20b2994a022a7402ebd7538e9a212fb00225d72a524",
+    "test/test262.spec.ts": "68ecdb157d22d233c284d971a277b598277c2b6155e325b01d1f82678d0bdfe7"
+  },
+  "after": {
+    "src/Function/apply.ts": "a38e5290405fdca179384cf7979f9a1e288b923e96868b505660eab52908a38a",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "96a47462f79c320a0c11e20b2994a022a7402ebd7538e9a212fb00225d72a524",
+    "test/test262.spec.ts": "68ecdb157d22d233c284d971a277b598277c2b6155e325b01d1f82678d0bdfe7"
+  },
+  "test262": {
+    "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+    "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+    "baseline": {
+      "head": "edaca46b86a0ed57c8cb6cb74ccd673e66572ed9",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 7,
+      "modes": 8,
+      "green": 0,
+      "metadataBlocked": 3,
+      "active": 0,
+      "inactiveGreen": [],
+      "activeRed": []
+    },
+    "green": {
+      "head": "4aabf9c436db3ba64e91c1b1eeb34e08d823e96f",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 7,
+      "modes": 8,
+      "green": 3,
+      "metadataBlocked": 3,
+      "active": 3,
+      "inactiveGreen": [],
+      "activeRed": [],
+      "newGreen": [
+        "built-ins/Reflect/apply/call-target.js",
+        "built-ins/Reflect/apply/return-target-call-result.js",
+        "built-ins/Reflect/apply/target-is-not-callable-throws.js"
+      ],
+      "lostGreen": []
+    },
+    "native": {
+      "node": "v24.21.0",
+      "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+      "total": 7,
+      "modes": 14,
+      "failed": []
+    }
+  },
+  "checks": [
+    "12 failures, 4 passes before implementation. Supplemental partial array input initially caused a host TypeError and now stops as typed unsupported.",
+    "191 focused tests across 10 suites and 75 active Test262 variants passed. Typecheck passed, git diff --check clean.",
+    "Pinned Node v24.21.0 comparisons include strict arguments forwarding, detached intrinsic after guest mutation, sparse inherited lookup, coercion order, exception order, nullish contrast, symbols, 4096 arguments, and independent concrete controls for symbolic branch effects.",
+    "15 package archives checked against yarn.lock and 71 package files verified byte for byte. Native get-intrinsic@1.3.1 returns %ThrowTypeError% from the descriptor. VM advanced from call-bind-apply-helpers/reflectApply.js wrapper line 5 to dunder-proto/get.js wrapper line 10 reading __proto__. Standalone unchanged reflectApply.js import and invocation succeeded."
+  ],
+  "limitations": [
+    "Shared with Function.prototype.apply: max 4096 arguments, 16 unresolved reads, 16 nested calls, typed stops on unclassified target, unknown length and exotic conversion. Missing metadata, opaque or partial ordinary argument lists and opaque prototype chains guarded. Only VM-branded callee poison accessor bypasses the opaque chain check.",
+    "Intrinsic mutations and descriptors guarded. No new exotic getters, proxies, general symbol-to-number or unknown-length support.",
+    "Seven Test262 files surveyed. Three propertyHelper files blocked. arguments-list-is-not-array-like.js remains unfinished with a getter descriptor on an ordinary object. Three newly green files activated in both modes, all 14 modes passed pinned Node.",
+    "No Express changes, full suite, push or docs in this worker."
+  ],
+  "artifacts": {
+    "active.log": "f023f505933841b0444b1b09735853075c7c4b61b3ad7198c21e9bb98b3fbad1",
+    "archive.json": "ee168b78c3fd82a29f8ef3ab52b7923d5ac8f397abc3996756500d10f449c8ad",
+    "candidates.json": "c94a7cc1c733b0b28b1ab87d234943b73c48faed4fbda79c1b38c7c4ac6ea3fd",
+    "check.log": "348c3b1c646adaed4dfb05c84590d20245bdb47a4a6d98ab11c15b34cd9cd71e",
+    "final-package.json": "daa4edc61a7d435bad17bc063ce45c7eab10fb108800dba3a42c4984167b14e4",
+    "final-package.log": "e2f8ecacbf9be7da918ee86bb802d7492e71939d48a176dafcc18cd742422141",
+    "focused.log": "512faa40b18b4bb48bec8a89ad7ccd4721c43627670d1548290884f96aa8bb06",
+    "implement.py": "ce47f397ec4a7bffff60f7c392e5c88d46f111bf10487b4da99c94ac1e6874f7",
+    "native-summary.json": "c5f1abd9093c8461ab9c9d585a1ff658d966ddb83ecffef9e5bfcb8da7ac5468",
+    "native.cjs": "2ff794767fce21b9bf319cc66786f3caebd3fddb35aa0b411d266c869727dac1",
+    "native.json": "7ca4b3c02fe1528221bd24aeb831cca1a207c1022e576b78d2dd00f338c8a41c",
+    "native.log": "d7586be2c0342013f9c693c3343f4539df8a77fb05d8c68d6691feab8e26a496",
+    "package-archives.json": "015cdcf74078daf6f07794320e5ca17e23477cf891809bb14bf747a93876df13",
+    "package-probe.ts": "dfd97df0b6e1dbece3034ea9dca470657e1588179304aeae26e73160b083d3a6",
+    "partial-red.log": "67c59f1f7aa203ac8d5d6b75e58900aee77383ce28620e5f4d51cd1308b0cbcf",
+    "pre-candidates.json": "c94a7cc1c733b0b28b1ab87d234943b73c48faed4fbda79c1b38c7c4ac6ea3fd",
+    "pre-summary.json": "eda10e4215016c7b11596f69e868c4db33e423cd023a56a8c54b78e2528b31fa",
+    "pre-summary.log": "eda10e4215016c7b11596f69e868c4db33e423cd023a56a8c54b78e2528b31fa",
+    "pre-survey.log": "0ac492d62c48d65091c504e3dd3ac4ab1a82bd41be9e99e644b8269a640cc863",
+    "red-candidates.json": "bd266de60c0aba214ded8f981d98a6d74deca2f81782851f41d4bbce2e13f3f3",
+    "red-package.json": "c72aac0c0f56b5659c058ad8c6bfce7cef9d33a64370c3a2959a6e01eeeeca45",
+    "red-package.log": "bfd10d09303382366bf20d32d6b99ec73eb54d0297606b71b881bd987838ae3c",
+    "red-summary.json": "53e99a893f8f524607a4c8f7890b187a6c11521a5813fdde57bb05065ce9e650",
+    "red-summary.log": "53e99a893f8f524607a4c8f7890b187a6c11521a5813fdde57bb05065ce9e650",
+    "red-survey.log": "eb4d2c50fddbd3599766b51e0748b3990e25bb93bcdef174c399aa9198d84a0b",
+    "red.log": "5941f7a75bb24bf6d04cf2342a94246b9b7017fcc7f1a8f88a0fe35ae15606f2",
+    "summary.json": "3ed890ef7fd88b329047fecac411dedd8892fa8efe0b0146caba7dedf8ad10ad",
+    "summary.log": "3ed890ef7fd88b329047fecac411dedd8892fa8efe0b0146caba7dedf8ad10ad",
+    "survey.log": "c29d836146c4bffcfa766b0cfcc905716f09dbae0017826ec8439fd741500769",
+    "survey.py": "b5ecff07da9d1c37b5497ae0d0d3dd6a336e11d519082111cbf09210d55dce0a",
+    "type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "correction": {
+    "base": "d4a6673",
+    "head": "7a36e5de3f14e7ed6dcf0512ca95016cdb718723",
+    "checks": [
+      "2 opaque length red regressions now green before @@toPrimitive lookup. 40 selected apply tests passed and typecheck."
+    ],
+    "logs": {
+      "opaque-green.log": "bcad3fc63fd5df03392986deabb9e3987493379bc94260c055cc1b2bd1c99b87",
+      "opaque-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "opaque-red.log": "d5cbd7b0ccbcd0313e43656d97d99a53f54342d54269939868dcbbf182795448"
+    }
+  }
+}

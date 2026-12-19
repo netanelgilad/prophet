@@ -1,0 +1,39 @@
+{
+  "task": "P169",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes requested",
+  "verified": "d4a6673ba79b8596cae568213a748f280fbd203b",
+  "base": "9eeb38aaab05969bb799fc97fff8541f143f9466",
+  "before": {
+    "src/Function/apply.ts": "a38e5290405fdca179384cf7979f9a1e288b923e96868b505660eab52908a38a",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "96a47462f79c320a0c11e20b2994a022a7402ebd7538e9a212fb00225d72a524",
+    "test/test262.spec.ts": "712935e5ee7752d1faaf956440c6fe8e866c86038246c9fa579292b8e26136f9"
+  },
+  "after": {
+    "src/Function/apply.ts": "a38e5290405fdca179384cf7979f9a1e288b923e96868b505660eab52908a38a",
+    "src/Object/getPrototypeOf.ts": "d45a397d2df16acc6789d5211561d0eb17b09cf6a52c66bb1bf43fe6a4cd46ea",
+    "test/reflect-apply.spec.ts": "96a47462f79c320a0c11e20b2994a022a7402ebd7538e9a212fb00225d72a524",
+    "test/test262.spec.ts": "712935e5ee7752d1faaf956440c6fe8e866c86038246c9fa579292b8e26136f9"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen git archive, typecheck, git diff --check, 75 active apply cases passed. 249 of 251 focused probes passed. All tracked tests green including metadata, helper identity and guarded sibling. Independent native controls match for receiver metadata, inherited indices, conversion order, callability and nested forwarding.",
+    "All seven locked Reflect/apply files surveyed. Three metadata blocked, eight VM modes, three passing complete files activated. Native 14/14."
+  ],
+  "limitations": [
+    "No full suite or push."
+  ],
+  "artifacts": [
+    "reviewer-extra.ts",
+    "reviewer-focused.log",
+    "reviewer-types.exit",
+    "reviewer-active.log",
+    "reviewer-summary.json",
+    "reviewer-native/native-summary.json"
+  ],
+  "blockers": [
+    "Length coercion after list validation assumes absence of @@toPrimitive on an opaque length object or opaque ancestor. This runs conversion or target effects rather than keeping an unsupported branch."
+  ]
+}

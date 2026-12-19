@@ -1220,3 +1220,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P167](agent-tasks/P167-global-isnan/task.md) Verify conditional request skips through the unchanged JSON middleware.
 
 [P168](agent-tasks/P168-middleware-skips/task.md) Follow Reflect.apply and exercise a matching unsupported charset through the same middleware.
+
+[P169](agent-tasks/P169-reflect-apply/task.md) Track the prototype reads in the unchanged binding helpers.

@@ -3407,3 +3407,9 @@ No stable gap closes.
 LIB-001, OBJ-001, LANG-003 and TEST-001 retain the Reflect.apply probe, custom request streams, body parsing and inactive normalization files. The input is a handler fixture with empty headers. See the [survey](agent-tasks/P168-middleware-skips/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P168-middleware-skips/test262-inventory.json).
 No stable gap closes.
+
+## P169 reconciliation — Reflect.apply argument collection
+
+LIB-001, OBJ-001 and TEST-001 retain bounded argument counts, opaque conversions and remaining upstream files. See the [survey](agent-tasks/P169-reflect-apply/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P169-reflect-apply/test262-inventory.json).
+No stable gap closes.
