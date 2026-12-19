@@ -773,6 +773,8 @@ const activeCorpus = [
   "built-ins/BigInt/tostring-throws.js",
   "built-ins/BigInt/valueof-throws.js",
   // P130 Number calls and conversion.
+  "built-ins/Number/isNaN/nan.js",
+  "built-ins/Number/isNaN/not-nan.js",
   "built-ins/Number/S15.7.3_A1.js",
   "built-ins/Number/S15.7.3_A8.js",
   "built-ins/Number/S8.12.8_A3.js",
