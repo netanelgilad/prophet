@@ -130,3 +130,7 @@ A separate CommonJS consumer verifies the file selected by depd and its null-pro
 ## Object.setPrototypeOf validation and unchanged links
 
 The setprototypeof 1.2.0 entry selects Object.setPrototypeOf. Current support includes primitive returns, unchanged ordinary links, cycle errors and the immutable Object prototype. Changing a link still requires persistent state.
+
+## Unchanged Express Router import
+
+The Express Router module loads through its actual dependencies. The Node comparison checks that the export is callable, exposes handle, get and all and selects Object.setPrototypeOf. Router creation currently stops at the first prototype reassignment. The existing Route.dispatch HTTP example bypasses this factory.

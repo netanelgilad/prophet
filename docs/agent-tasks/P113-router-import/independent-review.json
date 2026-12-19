@@ -1,0 +1,116 @@
+{
+  "reviewer": "Codex lookahead_review",
+  "base": "08a1ec95c4113d60b1ecc4b567d1dd77632c9be0",
+  "head": "71e005f5534348c049bc9f6a885ea1bad18fdce4",
+  "verified": "71e005f5534348c049bc9f6a885ea1bad18fdce4",
+  "before": {
+    "test/debug-import.spec.ts": "182918fb4c1542f0def17f98ffc2d6e3f0f6a69c36c0a25476eb3a72c17af10e"
+  },
+  "after": {
+    "test/debug-import.spec.ts": "182918fb4c1542f0def17f98ffc2d6e3f0f6a69c36c0a25476eb3a72c17af10e"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "packages": {
+    "express": {
+      "version": "4.22.1",
+      "sha512": "38fd76585f6a2394e02d499f852fc70c94c9b1527bd5812eb5ee45c23b7f1297baaf13c55162253b14c1e36939b8401429d6594095e63d01ca77447dac72894e",
+      "files": {
+        "lib/router/layer.js": "c90709dcba8d9a6cfd1f2b4ef6d7a22d833e317f0c876d884342cee5a96f8a02",
+        "lib/router/route.js": "86db123570815a63dc23aa88d73e1b3dce908692ac2e3cf20fa350d69de63337",
+        "package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+        "lib/router/index.js": "19c5ca9b025396612dbe464d07fbe7104ff9170c4d6a1c7e5507df4dbbf4d5cb"
+      }
+    },
+    "methods": {
+      "version": "1.1.2",
+      "sha512": "0917ff4041fa8e2f2fda5425a955fe16ca411591fbd123c0d722fcf02b73971ed6f764d85f0a6f547ce49ee0221ce2c19a5fa692157931cecb422984f1dcd13a",
+      "files": {
+        "index.js": "670576bfe96eb9e4fecd1e8c19f491a68b9bfd7da0e7564cd0a3c2ebd3839180",
+        "package.json": "1aea21641646c87a589208a9363141cd2acd503db45c635f8217613c45837c09"
+      }
+    },
+    "array-flatten": {
+      "version": "1.1.1",
+      "sha512": "a9925bf3512d9dce202112965de90c222cd59a4fbfce68a0951d25d965cf44642931f40aac72309c41f12df19afa010ecadceb07cfff9ccc1621e99d89ab5f3b",
+      "files": {
+        "array-flatten.js": "766ca145b6d25e3d60f352a716e8fa1876bcdf362c0767c360cf24f335bc281e",
+        "package.json": "5c5e0e10cfa23f163d1fe68aa57a881d09cac39d720e1361c697b86c4d33e0f5"
+      }
+    },
+    "path-to-regexp": {
+      "version": "0.1.13",
+      "sha512": "0bf61c6068a0d92dbd3c2f4b24a9b8f153be2d8ec13c99bb7a45f31e5f7e153b91811e63b895ac9e0942ae16890ee15526e842f6f1b4920aa01335f94f6ce58e",
+      "files": {
+        "index.js": "a43ef587042b851058f07c35e9d10fd58ccea14a826bcb33f5acf8158e1661e7",
+        "package.json": "643e7a3db344a1513c1c7797d2aff9c50fc52cab665233e11768cfbca9f8c0f9"
+      }
+    },
+    "debug": {
+      "version": "2.6.9",
+      "sha512": "d2f51589ca66df60bf36e1fa6e4386b318c3f1e06772280eea5b1ae9fd3d05e9c2b7fd8a7d862457d00853c75b00451aa2d7459b924629ee385287a650f58fe6",
+      "files": {
+        "src/node.js": "a3e83594a4ce88997e2e4fc66bc942b17b9d736290ad62560c7f09d6d0989ad0",
+        "src/debug.js": "d8d1c1d6c387ab67c3f28d78fd0b20b9becd69442db9d3efe110ca464b509c8a",
+        "src/index.js": "9a34fedeb2d269c46ed94e6f13039eb0d16d866dd460ec66fa3acd78122fa9fe",
+        "package.json": "6c3d2c892db282317913ce7c340dd2edccd326bcafd18b644b8738144967d6ee"
+      }
+    },
+    "ms": {
+      "version": "2.0.0",
+      "sha512": "0e6a22b8b746d2e0b65a430519934fefd41b6db0682e3477c10f60c76e947c4c0ad06f63ffdf1d78d335f83edee8c0aa928aa66a36c7cd95b69b26f468d527f4",
+      "files": {
+        "index.js": "4bd92209cb9dacf3e3773e725acb7aaec43ea9e78540324e4d0f73e5ce9adef7",
+        "package.json": "30fbfaa3840b2f63978ad4bcd7ed8dc24d277b818e4755fe93eda8cb1bc8b74c"
+      }
+    },
+    "utils-merge": {
+      "version": "1.0.1",
+      "files": {
+        "index.js": "ec62860d6445addffd574f640451ea92e0558b6df793b2e0f1c7175fc2ff6366",
+        "package.json": "6238e6d7e2fddd3e4826014b4e69cb20d332b472999728a7157db454c69121b8"
+      },
+      "sha512": "c81095493225ecfc28add49c106ca4f09cdf56bc66731aa8dabc2edbbccb1e1bfe2de6a115e5c6a380d3ea166d1636410b62ef216bb07b3feb1cfde1d95d5080"
+    },
+    "setprototypeof": {
+      "version": "1.2.0",
+      "files": {
+        "index.js": "3e3495ca7ae72a7f0ca459f47dd3d97ae3a48fa4b1a669a31672be778cc97a5f",
+        "package.json": "5b39ddf23d2c12a751cb4af2ce12dd5c87314350be7526fff69b4a3ff2a2d538"
+      },
+      "sha512": "be18cbbf70e7d8097c97f713a2e76edf84e87299b40d085c6bf8b65314e994cc15e2e317727342fa6996e38e1f52c59720b53fe621e2eb593a6847bf0356db89"
+    },
+    "parseurl": {
+      "version": "1.3.3",
+      "files": {
+        "index.js": "811223d4a19492ccc642384dc84f0af4ad935557dfe8f63750d7ffd673e40f17",
+        "package.json": "98c7b953c844cac7c0be2d5abc6559c6fd3a6075fd159b04c0f1bf46145bfed2"
+      },
+      "sha512": "407cee8e0a3a4c5cd472559bca8b6a45b82c124e9a4703302326e9ab60fc1081442ada4e02628efef1eb16197ddc7f8822f5a91fd7d7c86b51f530aedb17dfa2"
+    },
+    "depd": {
+      "version": "2.0.0",
+      "files": {
+        "index.js": "4d587a5662e20a7bb9bfe6555afe5987e1b80303a819b447394f37a93297ee91",
+        "package.json": "5a3659bcc2e47b25ebf9f23f38eb9452a58920bfe4b59410bfa6fe84639a3b99"
+      },
+      "sha512": "abbe19c768c97ee2eed6282d8ce3031126662252c58d711f646921c9623f9052e3e1906443066beec1095832f534e57c523b7333f8e7e0d93051ab6baef5ab3a"
+    }
+  },
+  "checks": [
+    "Frozen git archive 71e005f, git diff --check clean, single changed test matches commit. Ten locked package archives verified, module entry and manifest bytes checked with router dependencies.",
+    "Pinned Node debug-import suite: 102 passed. Typecheck exit 0. Verified native and VM import agree on Router function and methods, same setprototypeof export as Object.setPrototypeOf, one depd capture and ordered environment reads.",
+    "Independent scratch Jest controls with native and VM: directory and explicit index.js imports give the same exported Router and methods; helper remains cached after global replacement. Separate instrumentation replaces setPrototypeOf before first import, confirms first factory operation invokes captured helper with fresh function and Router export before stack initialization.",
+    "Actual uninstrumented factory succeeds in pinned Node and stops in Prophet at function prototype reassignment in express/lib/router/index.js."
+  ],
+  "limitations": [
+    "Router import and export observations only. No successful modeled Router construction, routing, middleware dispatch or network traffic. Additional marker probe is diagnostic only."
+  ],
+  "issues": [],
+  "artifacts": {
+    "review.log": "a2fa6029dd1f46d7996702c86104b37233300fa3b778674697fc8b7f7dffe75e",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-extra.log": "7ae3e9346da45e693f73318a1744ab901cdaf3d00b791b0877e27d940e0eade1",
+    "review-extra.txt": "f52fd855f7b4f40a7c823903403a1c5770ee50fca034227c34651d15e3f24281"
+  }
+}

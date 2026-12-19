@@ -160,3 +160,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P111 Express Router dependency initialization](../agent-tasks/P111-router-dependencies/task.md) — A feature detection branch can take the wrong fallback even when the package loads successfully. Check which export was selected.
 
 - [P112 Object.setPrototypeOf validation and unchanged links](../agent-tasks/P112-set-prototype/task.md) — Validate the proposed prototype even when the target is a primitive. The helper’s fallback should stay unevaluated.
+
+- [P113 Unchanged Express Router import](../agent-tasks/P113-router-import/task.md) — Verify feature detection and module identity while keeping initialization and subsequent calls separate.

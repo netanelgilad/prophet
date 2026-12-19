@@ -1,8 +1,8 @@
-# Next work after P112
+# Next work after P113
 
 ## Current checkpoint
 
-Check Router import against the native helper export, then model changes to the prototype of an interpreted function.
+Router imports with the expected helper and methods. Next preserve function prototype links across assignments and symbolic joins, then compare Router creation and registration.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

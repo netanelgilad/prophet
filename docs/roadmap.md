@@ -1096,3 +1096,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P111](agent-tasks/P111-router-dependencies/task.md) The setprototypeof helper needs the Object.setPrototypeOf intrinsic. Verify its identity before exercising the Router factory.
 
 [P112](agent-tasks/P112-set-prototype/task.md) Check Router import against the native helper export, then model changes to the prototype of an interpreted function.
+
+[P113](agent-tasks/P113-router-import/task.md) Router imports with the expected helper and methods. Next preserve function prototype links across assignments and symbolic joins, then compare Router creation and registration.

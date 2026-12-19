@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P113 Unchanged Express Router import
+
+[Task](P113-router-import/task.md), [review](P113-router-import/review.md)
+and [validation](P113-router-import/evidence.json). Root verified the complete Router import and isolated the factory call.
+Codex lookahead_review independently reviewed the change.
+
 ## P112 Object.setPrototypeOf validation and unchanged links
 
 [Task](P112-set-prototype/task.md), [review](P112-set-prototype/review.md)

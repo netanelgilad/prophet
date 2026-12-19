@@ -3071,3 +3071,9 @@ No stable gap closes.
 OBJ-001 retains changed prototype links and unmodeled array, function and host targets. Walks are bounded at 128 objects. LIB-001 retains incomplete intrinsic metadata. See the [survey](agent-tasks/P112-set-prototype/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P112-set-prototype/test262-inventory.json).
 No stable gap closes.
+
+## P113 reconciliation — Unchanged Express Router import
+
+OBJ-001 and REPORT-001 retain function prototype reassignment, Router factory and end-to-end request dispatch. Import alone does not deliver any requests.
+TEST-001 retains [46 historical skips](agent-tasks/P113-router-import/test262-inventory.json).
+No stable gap closes.
