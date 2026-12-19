@@ -1,8 +1,8 @@
-# Next work after P162
+# Next work after P163
 
 ## Current checkpoint
 
-Compare the selected lazy exports on native Node and both CLI paths.
+Read the own length descriptor on ordinary arrays, then verify the strict arguments probe and the next unchanged dependency paths.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

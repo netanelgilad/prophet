@@ -1208,3 +1208,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P161](agent-tasks/P161-number-isnan/task.md) Reach the array length descriptor feature probe.
 
 [P162](agent-tasks/P162-foreach-visits/task.md) Compare the selected lazy exports on native Node and both CLI paths.
+
+[P163](agent-tasks/P163-parser-exports/task.md) Read the own length descriptor on ordinary arrays, then verify the strict arguments probe and the next unchanged dependency paths.

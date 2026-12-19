@@ -17,6 +17,12 @@ Published [P132 through P140](P140-conditional-imports/publication.json) togethe
 
 Published [P141 through P148](P148-safer-buffer/publication.json) together on master at `1d30e87` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50550893969).
 
+## P163 Four lazy body-parser exports and conditional effects
+
+[Task](P163-parser-exports/task.md), [review](P163-parser-exports/review.md)
+and [validation](P163-parser-exports/evidence.json). Codex root verified the four selected factory exports and migrated the guarded Express probe.
+Codex lookahead_review independently reviewed the change.
+
 ## P162 Large forEach inputs and bounded callback continuations
 
 [Task](P162-foreach-visits/task.md), [review](P162-foreach-visits/review.md)

@@ -234,3 +234,7 @@ Object.keys walks known keys in order without recursing per property. A shared 1
 ## Noncoercing Number.isNaN
 
 The unchanged math-intrinsics isNaN entry selects Number.isNaN. The predicate does not invoke user conversion hooks and preserves symbolic self-equality knowledge.
+
+## Four lazy body-parser exports and conditional effects
+
+Each unchanged body-parser getter resolves to its named one-argument function after MIME initialization. The JSON selection and skipped alternative are both complete, including ordered host observations. The Express root reaches the array length probe in gopd. No parser has been invoked on a request body in this check.

@@ -3371,3 +3371,9 @@ No stable gap closes.
 ARRAY-001, SYM-004 and TEST-001 retain the per-path captured limit of 4,096 and the shared limit of 64 callback continuations after a split. Work within a callback or nested operation is a separate concern. Of 184 surveyed files, 44 complete files pass. See the [survey](agent-tasks/P162-foreach-visits/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P162-foreach-visits/test262-inventory.json).
 No stable gap closes.
+
+## P163 reconciliation — Four lazy body-parser exports and conditional effects
+
+LIB-001, OBJ-001, SYM-004 and REPORT-001 retain actual middleware invocation, request-body delivery, unresolved array descriptors and full Express initialization. A verified export is not a verified callback execution.
+TEST-001 retains [46 historical skips](agent-tasks/P163-parser-exports/test262-inventory.json).
+No stable gap closes.
