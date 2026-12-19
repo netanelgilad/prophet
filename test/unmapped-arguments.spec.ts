@@ -39,7 +39,7 @@ test("branch-dependent writes preserve both argument identities and the original
   expect(after.value.scope.unknown).toMatchObject({value:undefined});
 });
 
-for(const expression of ["arguments.callee","arguments.callee=3","Object.keys(arguments)","delete arguments[0]","const [x]=arguments","f(...arguments)"]) {
+for(const expression of ["Object.keys(arguments)","delete arguments[0]","const [x]=arguments","f(...arguments)"]) {
   test("unsupported "+expression+" retains the completed sibling",()=>{
     const [done]=evaluateCode(`
       function f(){"use strict";if(flag){${expression};}return arguments[0];}

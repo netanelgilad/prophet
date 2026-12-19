@@ -1,3 +1,4 @@
+import { installCalleeAccessor } from "./arguments-callee";
 import { ESTree } from "cherow";
 import { Any, ESNumber, Undefined, isUndefined } from "../types";
 import { TExecutionContext, declareBinding, enterEnvironment, putBinding } from "../execution-context/ExecutionContext";
@@ -15,15 +16,16 @@ import { markUnsupportedBoundaryObject } from "../execution-context/analysis-fai
 // supplied arguments, including explicit undefined, before defaults run.
 // With zero formals or no actuals even a sloppy arguments object has no
 // parameter aliases. Its different callee descriptor stays guarded too.
-function argumentsObject(args: Any[]) {
+function argumentsObject(args: Any[], unmapped: boolean) {
   const data: Record<string, Any> = {};
   args.forEach((arg, index) => { data[index] = arg; });
   data.length = ESNumber(args.length);
-  return markUnsupportedBoundaryObject(Object.assign(ESObject(data, "unmodeled"), {
-    argumentsData: true,
-    unmodeledPropertyReads: ["callee"],
-    unmodeledPropertyWrites: ["callee"]
+  const object = markUnsupportedBoundaryObject(Object.assign(ESObject(data, "unmodeled"), {
+    argumentsData: true
   }));
+  if (unmapped) installCalleeAccessor(object);
+  else Object.assign(object, { unmodeledPropertyReads: ["callee"], unmodeledPropertyWrites: ["callee"] });
+  return object;
 }
 
 // Invocation validates all patterns before executing any initializer. Function
@@ -53,7 +55,7 @@ export function initializeParameters(
     // a formal named arguments. Keep it at the function's variable target.
     context = putBinding(context, initial.value.environment, "arguments", {
       kind: "var", mutable: !strict, initialized: true,
-      value: mapped ? Undefined : argumentsObject(args),
+      value: mapped ? Undefined : argumentsObject(args, !!strict || hasDefaults),
       unmodeled: mapped ? "Implicit arguments objects are not yet supported for mapped parameters" : undefined
     });
   }

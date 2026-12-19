@@ -2,7 +2,10 @@ import { evaluateCode, nodeInitialExecutionContext } from "../src";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { ESNumber, TESNumber } from "../src/types";
 
-const unsupportedArguments = /Implicit arguments objects are not yet supported/;
+const unsupportedArguments = {
+  type: "ExecutionBoundary", kind: "unsupported",
+  message: expect.stringContaining("Implicit arguments objects are not yet supported for mapped parameters")
+};
 
 describe("implicit arguments boundaries", () => {
   test.each([
@@ -16,8 +19,8 @@ describe("implicit arguments boundaries", () => {
   ])("reports the unmodeled object when it is actually read: %s", body => {
     // The wrapper receives a real argument, but modeling its arguments object
     // (including sloppy parameter aliases) remains an explicit language gap.
-    expect(() => evaluateCode(`function inspect(value) { ${body} } inspect(17);`,
-      nodeInitialExecutionContext)).toThrow(unsupportedArguments);
+    expect(evaluateCode(`function inspect(value) { ${body} } inspect(17);`,
+      nodeInitialExecutionContext)[0]).toMatchObject(unsupportedArguments);
   });
 
   test("does not accidentally read a host-supplied or enclosing arguments binding", () => {
@@ -64,10 +67,10 @@ describe("implicit arguments boundaries", () => {
     "if (guard) arguments = 17;",
     "if (!guard) arguments = 17;"
   ])("does not lose a possibly unmodeled object when joining paths: %s", assignment => {
-    expect(() => evaluateCode(`
+    expect(evaluateCode(`
       function inspect(guard) { ${assignment} return arguments; }
       inspect(Math.random() < 0.5);
-    `, nodeInitialExecutionContext)).toThrow(unsupportedArguments);
+    `, nodeInitialExecutionContext)[0]).toMatchObject(unsupportedArguments);
   });
 
   test("allows replacement on every path and unconditional replacement after a join", () => {

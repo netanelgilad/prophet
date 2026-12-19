@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "./analysis-failure";
 import { Any, ThrownValue, Undefined, TESBoolean } from "../types";
 import { createError } from "../error/Error";
 import { ESString } from "../string/String";
@@ -21,7 +22,7 @@ export function readBinding(context: TExecutionContext, name: string): BranchRes
       context.value.validateBinding(resolved.environment, name, context, "read");
     }
     const available = (branch: TExecutionContext): BranchResult => {
-      if (resolved.binding.unmodeled) throw new Error(resolved.binding.unmodeled);
+      if (resolved.binding.unmodeled) throw new UnsupportedAnalysisError(resolved.binding.unmodeled);
       return [resolved.binding.value, branch];
     };
     const unavailable = (branch: TExecutionContext): BranchResult => [

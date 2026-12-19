@@ -7,6 +7,7 @@ import { hasOrdinaryName } from "./Object/ordinary-names";
 import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisError } from "./execution-context/analysis-failure";
 
 import { ESString, TESString } from "./string/String";
+import { calleeAccessor } from "./Function/arguments-callee";
 import { functionDefinition } from "./Function/definition";
 import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import {
@@ -280,6 +281,8 @@ let activeGetters = 0;
 function readSelectedMember(object: Any, name: string, context: TExecutionContext,
   lookup?: ClassifiedMemberLookup, inherited = false, receiver?: Any): BranchResult {
   if (context.value.validateRead) context.value.validateRead(object, name, context);
+  const callee = name === "callee" && calleeAccessor(object);
+  if (callee) return invoke(callee, [], context, receiver);
   if (isESString(object) && isArrayIndex(name)) {
     const unit = stringUnit(object, Number(name));
     if (unit) return tuple(unit, context);
@@ -608,6 +611,8 @@ export function assignMember(object: Any, name: string, assigned: Any, context: 
   }
   const hostWrite = writeHostProperty(object, name, assigned, context);
   if (hostWrite) return hostWrite;
+  const callee = name === "callee" && calleeAccessor(object);
+  if (callee) return invoke(callee, [assigned], context, object);
   const unmodeledWrites = (object as WithProperties).unmodeledPropertyWrites;
   if ((object as WithProperties).ownPropertyModel === "host-data" ||
       (unmodeledWrites && unmodeledWrites.includes(name))) {

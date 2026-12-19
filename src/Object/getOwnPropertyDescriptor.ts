@@ -1,3 +1,4 @@
+import { calleeDescriptor } from "../Function/arguments-callee";
 import { collectionSizeDescriptor } from "../collection/intrinsics";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { withValue } from "../conversion/toString";
@@ -26,6 +27,8 @@ function unsupported(reason: string): never {
 // FromPropertyDescriptor constructs a fresh ordinary snapshot. Do not use
 // Get here: it would invoke accessors or select an inherited property.
 function inspect(target: Any, name: string, context: TExecutionContext): BranchResult {
+  const callee = name === "callee" && calleeDescriptor(target);
+  if (callee) return [callee, context];
   const size = name === "size" && collectionSizeDescriptor(target);
   if (size) return [size, context];
   if (isESNumber(target) || isESBoolean(target)) return [Undefined, context];

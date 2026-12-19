@@ -48,6 +48,17 @@ const activeCorpus = [
   "language/arguments-object/meth-args-trailing-comma-undefined.js",
   "language/arguments-object/unmapped/via-params-dflt.js",
   "language/arguments-object/unmapped/via-strict.js",
+  // P165 unmapped arguments and the realm thrower.
+  "built-ins/ThrowTypeError/is-function.js",
+  "built-ins/ThrowTypeError/prototype.js",
+  "built-ins/ThrowTypeError/throws-type-error.js",
+  "built-ins/ThrowTypeError/unique-per-realm-non-simple.js",
+  "built-ins/ThrowTypeError/unique-per-realm-unmapped-args.js",
+  "language/arguments-object/10.6-13-c-1-s.js",
+  "language/arguments-object/10.6-13-c-3-s.js",
+  "language/arguments-object/10.6-14-1-s.js",
+  "language/arguments-object/10.6-14-c-4-s.js",
+  "language/arguments-object/10.6-2gs.js",
   // P098 complete Array.prototype.slice cases.
   "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T1.js",
   "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T2.js",
