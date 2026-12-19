@@ -73,7 +73,7 @@ function operation(name: string, length: number, model: HostModel, publicName = 
     unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
   });
   Object.assign(method.properties, { name: ESString(publicName), length: ESNumber(length) });
-  return method;
+  return opaqueReference(markUnsupportedBoundaryObject(method));
 }
 
 // A bounded Date method reads only the declared time value of a bounded Date
