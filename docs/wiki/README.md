@@ -296,3 +296,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P179 Atomics namespace identity](../agent-tasks/P179-atomics-identity/task.md) — Recognizing a namespace does not establish what operations on it will do.
 
 - [P180 Shared typed array constructors](../agent-tasks/P180-typed-array-constructors/task.md) — Twelve distinct constructors can share one inherited factory without conflating their identities.
+
+- [P181 Guarded built-in constructors](../agent-tasks/P181-guarded-constructors/task.md) — A known prototype and a verified failure without new can coexist with unresolved allocation.

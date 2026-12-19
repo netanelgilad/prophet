@@ -1,0 +1,3755 @@
+[
+  {
+    "file": "built-ins/DataView/buffer-does-not-have-arraybuffer-data-throws.js",
+    "sha256": "52950a025aa37d92d37a0d9914e8c55eb73bcc205ff06088795b8a01efd7b9c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/buffer-not-object-throws.js",
+    "sha256": "3ff694945eafab0da1611ec455e2ad6953c48cf413d59147d4dc3921c87923cf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/buffer-reference.js",
+    "sha256": "8a405abbecfc82891c2899ed394786a8c3df411ad5237e348c3e7a4509c33bb1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/byteoffset-is-negative-throws.js",
+    "sha256": "c329deb32c7d3bce01170674bfe964fb9a5834d559e7068f181e47dd2b9e588d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/constructor.js",
+    "sha256": "ebbf41232ec50be84ed8918a521c077f6b90c54d573ba8100cef106a8ed7a1d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/custom-proto-access-detaches-buffer.js",
+    "sha256": "b6a2b6f42b9431d887bdc5a2ed76cd28d21cb41c99cb50c2f0346004b9529b23",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/custom-proto-access-throws.js",
+    "sha256": "eac022750588dc19893107168563076d53cefbd0562b22a6e87e7f0edcca0b68",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/custom-proto-if-not-object-fallbacks-to-default-prototype.js",
+    "sha256": "1337ee335dd72a7dd6c6da66f33f720196070faa12691c876bb2e6e0eaaf0e0f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/custom-proto-if-object-is-used.js",
+    "sha256": "45a8f882e1b234c5110f5e91d0883957cee1f1b9fa06927d9f6ca32cdc52c5c3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/dataview.js",
+    "sha256": "38d3f18ecbb3e5b26c628112b53114dee2dfcbb79f123db71935c6fc9f4fbd5d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/defined-bytelength-and-byteoffset.js",
+    "sha256": "dd82ee00448b5f9fb42f95afefeafd700ab2a44425a90078f7613826bb96301a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/defined-byteoffset-undefined-bytelength.js",
+    "sha256": "724aef53e600871daf3e630d130548737251f3da534d0bf1a703a058f6246696",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/defined-byteoffset.js",
+    "sha256": "127884da9fd8e2ff324858e2d728adb0ef69f6d7df0ee918a0b99fea015d842e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/detached-buffer.js",
+    "sha256": "72fbfbb284483f79df889dc7ee82b6e6528c797fa0a60b7a4cbdf78338a2a971",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/excessive-bytelength-throws.js",
+    "sha256": "ec45e4c782332fd3ac81e1f8b6a820c042a745330239247dd97c992aadfe6d9e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/excessive-byteoffset-throws.js",
+    "sha256": "4e0df64fd72afafbca2a7e8ca8f940ebc1acebbc16194a7bdc86d078556bc976",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/extensibility.js",
+    "sha256": "1ec498e073d47fdf26fc9358e4c75ddd87b8558b01b5416de19f94acb67c91a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/instance-extensibility.js",
+    "sha256": "27829a4b6a077aa3082e5b4c3df044fb4fa1d989d7bcd61cd0ab8004ddca1cdd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/length.js",
+    "sha256": "0dfb9118d23980b3e9e1cc7b16b962c7a07f18ad466d412c8bb834e7f441ac77",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/name.js",
+    "sha256": "1ec88f43107feda09dc540d9bf377b9f8da78ab8648aca42e75db936199dd1cf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/negative-bytelength-throws.js",
+    "sha256": "e68a4573e1655aa2c6abb4892335497866745eff439ddb27448825cbd57a483c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/negative-byteoffset-throws.js",
+    "sha256": "4e0540db12e2c7b92f99df2a098b61396f838969f186ba3a73895752661e45cd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/newtarget-undefined-throws.js",
+    "sha256": "cc9cf20077dc7b86bb6dbd0e251a8c27120650468ab0d8f642c8a02e45646692",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/proto-from-ctor-realm.js",
+    "sha256": "08fe5b58cb6f1487e8295c2948e67df59440a1fbdf366b371d91ed633dc2d420",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/proto.js",
+    "sha256": "c140c4e5f5660a190884e055a5a34467e08a2399833826a0ae1205f784c980d5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype.js",
+    "sha256": "ef7a0310a1a297c949372dbd19bdc1eb6e3cfa36c690e68ddf865b362e28bcb3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/Symbol.toStringTag.js",
+    "sha256": "83d8a582e2b4c854f38f97a8fc3c2ff05d69cfeb727d0b748b259ddb4d3630dc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/detached-buffer.js",
+    "sha256": "9dd485883860e1d519761afc979c74f72120f290729b1fd3732c5c25112fc994",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/invoked-as-accessor.js",
+    "sha256": "5b02bc57ed66bc8c21ae5dfd43f6f63176a51af0b4e1ee56c33c5428ab4f944d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/invoked-as-func.js",
+    "sha256": "d8bdbddc0378075c123052827a3f238ac432e316c9ba715f57e01d5c22dbf997",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/length.js",
+    "sha256": "d36689bf2e5550d641029b70d6413b6dc9a2556886ac31f8ebe291438f0f4679",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/name.js",
+    "sha256": "7340d31b073430135d71f621357766a678e746efd23166aa586ace1296f48bf7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/prop-desc.js",
+    "sha256": "8e220bca36833024cddf59f64aa73a4b008fc0be2604d9c59a20be89eebf9ee6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/return-buffer.js",
+    "sha256": "25c7d9ede248c3734c7b7b62f238376e5e9e043dea3b7438bf66c7953e5aab3e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/this-has-no-dataview-internal.js",
+    "sha256": "ea80338a785bdf776e1da28a4ca90655fa3a4e22fd2932f28329644261e47358",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/buffer/this-is-not-object.js",
+    "sha256": "361d71593be3b2a31c9c51c3766be8434fa2bec3511a3263ed1af4331e060d18",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/detached-buffer.js",
+    "sha256": "433e70ecc56a4f095a854fefe64d0d7b1b7fef1f266c8be8c17f28adbaf69227",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/invoked-as-accessor.js",
+    "sha256": "3edc778bc3ef0a00eeb4cc1411f9de753fe31e7055a14ce910697f61f4f9c5c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/invoked-as-func.js",
+    "sha256": "f920f4143dbdf2607787997b8cbf8a89f0b62ca366991e761b25d3043c95a089",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/length.js",
+    "sha256": "7236f1ff43cea77d8a706a5f0fdfc633e8e718305f6462401c696e92d7bb62e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/name.js",
+    "sha256": "d789b1a94c1ea49aad45ffe9859ca815ae11c3a15440281d2b40f6f8e5dc77d6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/prop-desc.js",
+    "sha256": "47fe9262be348ebabc5917f6b36aee39c8740dd7fcc00d4d9a41954a7a95b313",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/return-bytelength.js",
+    "sha256": "73d2987094b54fc4afa7fd97bc29f9aa0df585ec92b83272d04d271698e751de",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/this-has-no-dataview-internal.js",
+    "sha256": "5a5985a30c8a569401f819cc08a149fb1823170c209017467f39ad386a47c6d1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteLength/this-is-not-object.js",
+    "sha256": "010a111d4c06ca8592aab2e742c86a05b4dcb2a270f8f4569e09bdba9265573f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/detached-buffer.js",
+    "sha256": "08347d069aa48c46bebcf7f9db81a4abbc691af0c6209fa62076faf9c1c037f9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/invoked-as-accessor.js",
+    "sha256": "60952262741f6363c9d094042107cab8fe5c8928f6e183df1093a7e5c431fe11",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/invoked-as-func.js",
+    "sha256": "4b0ae18a48e0eb62070e4bb4dadd245bbaff5ec55e93e9562dc8430b0e54402d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/length.js",
+    "sha256": "15fd57232f199f043e9d298d805907cce693367f89f80f57f7259489c626b987",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/name.js",
+    "sha256": "d17a84d71b6275962ae1657d8cd389202c0f3e0898627db9465f1583015a1995",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/prop-desc.js",
+    "sha256": "ed9770805e0390c415acfb04a11be0e738cbf3ac99606263b2cc5e4fc3a11e62",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/return-byteoffset.js",
+    "sha256": "eca6fd29dd2122036cb9f851fdbc538979a978467af9dfaea1bbbc4d2359147a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/this-has-no-dataview-internal.js",
+    "sha256": "74632570326a591818e802fa2c12800e15874b694c4079a39b19cbebb3010177",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/byteOffset/this-is-not-object.js",
+    "sha256": "13e0abf2c8b5e28acd505491bf26433f465e58aebac04596344be155e1758209",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "258265fa20731a32bb8b9b24c7bda9ff041e1fb8598a06744825eea60c50c9db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "02d50637c84f00daef44010a5f9698c462cf78cc60a6eaaac7f575069af85686",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/detached-buffer.js",
+    "sha256": "b6eb5d0f572a15dac1fca51ae746c1c8337488ab9b497f65ae2796b43252291e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/index-is-out-of-range.js",
+    "sha256": "bf4184e076a952c59e6cf587e1b15fa01a33ace303fea5324b7f7c5d8437ebd9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/length.js",
+    "sha256": "558b23863ceab4a322da0dba362cd1eeceb8c9b80cee1f2b7bef7009a43fd2e7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/name.js",
+    "sha256": "b1c7eaba4dd152215ba1be0a484e8365ec486a13350f0950cc2409fb2de815f0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/negative-byteoffset-throws.js",
+    "sha256": "8801031dff073a266e7d3b75504d683689b47602fe07d9c1cfe1d424544aada6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "b43cbb5a4eb840662a4a00e275a5e79c9f874fe14adf1ace122b6b9b4db774db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "72b1839c40f4fb8cd60bd8782a2af3ac5196fde0d508f30adef91d4fce8388b8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/return-value-clean-arraybuffer.js",
+    "sha256": "57336c1246bc6deee474720a1921bfdbee9ad9fc6f843c6f2d4628b7df2c6bc0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/return-values-custom-offset.js",
+    "sha256": "2511403cdac7e20d86f00292e2d6e1dd293d7f3199e08a279998eb017723fd36",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/return-values.js",
+    "sha256": "f97315816b034ca01fe436702de608a921790e92922ed3a13cc14e6b1ce617fc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/this-has-no-dataview-internal.js",
+    "sha256": "02f8ef3b0f8a1d42bc1784b4acc21b6cc596f4dc065485ad96340ae7b1bc88e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/this-is-not-object.js",
+    "sha256": "f00338b6ccacd7ddec34e4cd038882c33778bc86841fc9358ca50526f31da72b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/to-boolean-littleendian.js",
+    "sha256": "aa7e74e4ecfecea1a43b3edec9d1a494262440313ecce8ac86cb6eab156e50fa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/toindex-byteoffset-errors.js",
+    "sha256": "34083cadba191cfbd4a7473d1967586641125e177880df1f114c55e79cf714d6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/toindex-byteoffset-toprimitive.js",
+    "sha256": "2abd792dbca774dca9ac690c1ad30f2d4231bc15f3142b953cec694954701dec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/toindex-byteoffset-wrapped-values.js",
+    "sha256": "3259c0ac81c9afa0d0503c4555e97eaf781dec9ae7f1a8c5e3b33c8599694f10",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigInt64/toindex-byteoffset.js",
+    "sha256": "8483a82c5fae96ce01c61728f5a5715c51ab7130895848ea9e1fe6085c13ad4c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "d064e3ad24d0fdb0c4b117e4fc90f0876a78212a7caeac6a8124e039c619401f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "abf189c296051d15d5c2608fffb3d254c35be24f8eda08fcd7b314b588118629",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/detached-buffer.js",
+    "sha256": "3e71d44bb5b7ce44abe2d8e301bfe3bc3eb66787696629033301b5f7a76edd28",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/index-is-out-of-range.js",
+    "sha256": "0ae932f9873a921fe1dd8bd7e044ead3cb062bf5588196711531ebe79edc5641",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/length.js",
+    "sha256": "db5acec42791fbb1cb5afb7db2fa9df115c3c61adba16d27279df63ba500b465",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/name.js",
+    "sha256": "28cd3d93e67b975f0553e420dd30307adc5cbf3dd6496eda7c078444c65c5c16",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/negative-byteoffset-throws.js",
+    "sha256": "27d54ec23a3f8cfdea07ed9cfe362a15723c1f8fa82555212038dc16b3630d86",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "ae2c7b688a769ea94410cbfea718f20dbb61786687861f746405c25613cdfd9e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "0d6faceace8b541ec7d26a9c3de6bc4f2072e458bd56f0cbc497d2576fd64fc8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/return-value-clean-arraybuffer.js",
+    "sha256": "bb1e6f5571b1b981bb6a49448c0520edee35386c47603a4f497919c5843827c8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/return-values-custom-offset.js",
+    "sha256": "b0d83f9521b7c2270e206ba7921f3ab932adf19151ddbbfc2f4e133ba86af597",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/return-values.js",
+    "sha256": "4e1731bf1f96a0d68d75ae7b2e454beb1f66396050c8bbed44d0806496ba99ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/this-has-no-dataview-internal.js",
+    "sha256": "101f8ebadec71ba51f07db925b8db36875444f3370987b19bca5a3ba8b2185e4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/this-is-not-object.js",
+    "sha256": "8c496f8f71727b2c02de793e4ae6c89670d6cb4597e90fcf20c154e9e49be2f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/to-boolean-littleendian.js",
+    "sha256": "f1e37014c165652daafd452eb9f0716633423bbc80cc39591d13086c0e8de611",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/toindex-byteoffset-errors.js",
+    "sha256": "27923a0826b74350853f6af5de9c6344dcb371f36e3d65d729714af4d2e7218d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/toindex-byteoffset-toprimitive.js",
+    "sha256": "ce55370153f78a09ef9fad75336e992fcdcb34159bea4263acfe63e3c2a850eb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/toindex-byteoffset-wrapped-values.js",
+    "sha256": "e8a15f2b260bc3491504be10ac2b4b93451649e24c6d5a6304fd2df083ed4d51",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getBigUint64/toindex-byteoffset.js",
+    "sha256": "e250d06944c83c004762167635b9de698cd1f1bb4710633e258127cd72e66ac2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "d0c43d5082d39857e44ca0a61ec27180bd8831a84bc47ce14d692e7555f4da61",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "26ff7f3580be09fc80252fff94dbe9189edc8c135832cbc627c88ed246100528",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/detached-buffer.js",
+    "sha256": "1f56f1db94cfa4126ddeeb39d7830167761bf97e07f6e018621f3271ecdf449d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/index-is-out-of-range.js",
+    "sha256": "b997de6f187199862fc501a194966140719728f64c9a2aef7ea6604ab05e654f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/length.js",
+    "sha256": "9c55b6c49347a882a768c2a7c24dd7dc9c3e0aab442d3229416d4c9ba8daa52d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/minus-zero.js",
+    "sha256": "e676424700b7fd7b38128626293e84a2d79cf1864b31d16fff361a8f28a82d4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/name.js",
+    "sha256": "7711634d3738cd1f6321686b6ed55555fafb1414cad462e29cb7407a8074b756",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/negative-byteoffset-throws.js",
+    "sha256": "e228c7e57c7abc735ffd2edba79ad68c9500fbca8030bdbdaa8040afc98ab030",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "0428e13bc28f19acf73daa80e98ec97bd6e6260926ceab31675e77034e11fbe9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "9a76749b6befab81c9aa2f6f58787f9639027cd44b279c20415379702c94f969",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-infinity.js",
+    "sha256": "de127a5c59468d5852e2703a777d6025c0662932b547a550f1e8fa357dd97751",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-nan.js",
+    "sha256": "407c6c182ad013335ccfe3bb6254359f682e4cc6813f69ffe0055c1cbd4bd8c3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-value-clean-arraybuffer.js",
+    "sha256": "47198a2a5c7f623cb2472c652044c3665952883728f3b2e405b3b4a981a884d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-values-custom-offset.js",
+    "sha256": "e7b40617d8128fb3cc995d327f81c9f8e1c635658f019604151e0ae79c47e897",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/return-values.js",
+    "sha256": "52b9ca243b419e021fab0fc4d79ba3761b557a1218946c8967b978efe0c5e6a7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/this-has-no-dataview-internal.js",
+    "sha256": "b5fbe9eafd481c4b97f2926bf7e95762de1aaad7bd50cfcdaee749d95a5175a9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/this-is-not-object.js",
+    "sha256": "ec61eebb7bbfd9ac279ee0566b8ead9d9d4b923ea03339b72542d198503b3ac1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/to-boolean-littleendian.js",
+    "sha256": "6c2e390f0024a8a2928cf7c58a3a968c9f87438fa6099aebc301436c929a58ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat32/toindex-byteoffset.js",
+    "sha256": "a2babe11665e36d9eafb1f68bd7e55d7ff9f1f65b8b64ca9e4d9decd061276d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "e5de1594ec97ded01f2e4c7d394247eca5614ea11dc08eb2efbd3668551065fc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "b4cefa11d67e31a14796237d440bca76a07695c425af7b750012607b09a30dab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/detached-buffer.js",
+    "sha256": "3b2afb6843f0c86b9704e76d518b5ada347422c3102c4c1ad33806e311ae4137",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/index-is-out-of-range.js",
+    "sha256": "509aaee4a1bb1d92fadceaf94008a94679a5a45987688a532596dbd0f6d76728",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/length.js",
+    "sha256": "0e3f72b3253f3ef190ebab13646c1cc010f56c7f30c07c98f991099285d11d36",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/minus-zero.js",
+    "sha256": "ca7a3ec69b7cf5b7808df9ff3eb41d63c0fe9cd70e032b38883ce99f58d5fd24",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/name.js",
+    "sha256": "4cdcc6b93c234f3c1c240adbaaf890cabe0c7d2a81b8c31a349f2e84752b3aef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/negative-byteoffset-throws.js",
+    "sha256": "6d808f8a0c3ebc079b6ea885931a90174a8b0ae9699633a59e27a42234564cec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "3fd0018eac6b165410980139ba38280bd97af5ba6fbe94345413e6c8ff4bcbca",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "fe7c6d2d1f3b4fd51b8bb2a8020d57c7d1a4826c2b758d9ec6fbfc90e07a15f5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-infinity.js",
+    "sha256": "ae38d10f4c4472f32e669368e72ad70473f75702c0fc623d6a688a3f5318e040",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-nan.js",
+    "sha256": "80dfbbb965d7e5f56e5beeff0395e3585cdccda52afa17d8e5e3ae6bfda3fce2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-value-clean-arraybuffer.js",
+    "sha256": "088946301237d044859d5d3f6a0a42ab380df774998f1498f6333de8a03f5151",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-values-custom-offset.js",
+    "sha256": "c51319d5dceb643e3fdb27108bcf6199e40fec0305431c8cdca8ada9bbad3953",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/return-values.js",
+    "sha256": "63991c68c624b9363fda6b85f4fe91a7f9bcaa439f56b1112f62a1d9a1d24c25",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/this-has-no-dataview-internal.js",
+    "sha256": "272bc8aeb556b2e37234c592b6fb65689f6caad2f6ee241bded408c9e3b572ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/this-is-not-object.js",
+    "sha256": "692dc0164af296066d59442e8761b65dc5b901d7766a46442c26b93dc2a119d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/to-boolean-littleendian.js",
+    "sha256": "bd1f8390df49e934637c67ca7ef569e981777cd93b0aa190f948adb2cee7282f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getFloat64/toindex-byteoffset.js",
+    "sha256": "91d6afab208c69c52ea74c67bd129bbf66859ac2b67d81689f2696e11f345f2a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "ee0e0bd6cba465df24f36b1fe93109df7a2b6b43108abd75422863744449dbb0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "48e4ded74ec7d89045ac7cfb22433f2d29f54a457b358d218fb015b99badec37",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/detached-buffer.js",
+    "sha256": "b59cafcec1aa7853c402006ad94c5236b1b6232a70d03092bdf1b7ff1cb69dbf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/index-is-out-of-range.js",
+    "sha256": "51b1318e524dac820cf49510aeac8e3b323121821ed3c5d5fe721d4ce158b9b9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/length.js",
+    "sha256": "7290e6f49a242ab26ef0ea4d0886803afdbe18fe6d61f709551fbec35c95a981",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/name.js",
+    "sha256": "9839fb43d7dc962f004ed0b595ca05543510fb50538719d97abdd9842c636209",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/negative-byteoffset-throws.js",
+    "sha256": "08b096c85c570de58f064a3791da40d0e56382ce09a3b27ba6006c3494cb9be2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "c5de484bf735eb726b35fd9db2a5644e5f5665d6d4a9c6e0842b5ac70e355d82",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "fc1e8119c5f312b4f8177fe2f5b4c5da040560c4d77d2e6c75a2f988fc3c0ba2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/return-value-clean-arraybuffer.js",
+    "sha256": "c0ff2368bf948625f94a1d8d511bd9ea58b94fb4801714081e12b19475815b64",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/return-values-custom-offset.js",
+    "sha256": "76780d6b30c45a381b33bd649617c9c617fc491eb375f09c15f319b4a547190d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/return-values.js",
+    "sha256": "362524e078bc758f0c780f142deec50f32579951fc04890deb61a3546c33f464",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/this-has-no-dataview-internal.js",
+    "sha256": "3207d14f753aafd3f1462a8a25bc6f556f1095216450d03a7166750100c0d82c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/this-is-not-object.js",
+    "sha256": "878c374b2d3e9adf7d9c679c3ac23488dd83059e57ea742e9f485837bfd006ad",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/to-boolean-littleendian.js",
+    "sha256": "9057115b18144fc1da83e6018a2ad6c1394ab4197214635fa4ee7ffe76b33c81",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt16/toindex-byteoffset.js",
+    "sha256": "56d29e264aed9c2b939cb793789a3e725ef20cbad5e80b14bc2c3fb888458bf4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "d362d68f2ec086c571b78730145cfdaab1665899910650ace60b5c82888801b3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "c56aa7d924b6ee5cde5a17009a54af145c2450288ed249442636a015fe5db2da",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/detached-buffer.js",
+    "sha256": "7f8fd744c27c2a21768577b697aaef44cee9e82ffe2981620b945bbd315511d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/index-is-out-of-range.js",
+    "sha256": "e49d84ccfa3042b57640913d9640a650819264b935561034f3c1ed20703f8c39",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/length.js",
+    "sha256": "844efb77efad696d96a173babfca57980b414889543d45509b603369df08a0db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/name.js",
+    "sha256": "63794f7068eea5025dda1cf4c40c1d5ec0ddddaf2d614d606cac5fae8603549c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/negative-byteoffset-throws.js",
+    "sha256": "ec1a59219334571f722611cf8bc755b946bca69e4c71c87401d33f4c92c8a0f2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "a8e5206ba923d249b599447c45d2bf09ec3fdad597d4c8541afdaf176270a753",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "44b790e04f558db2df8eb6fba4c35a468afe9e8b84068bf70e4704d3cb500f19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/return-value-clean-arraybuffer.js",
+    "sha256": "220598986ae824b6f7465bfc88dd694513b5a6d04232a49d4ab44a00f726378a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/return-values-custom-offset.js",
+    "sha256": "e93570ef0237448e1eb808c46a8dddd44facfa5b71ea95567a94ed29886643be",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/return-values.js",
+    "sha256": "69ede50b44c2be8620eb729e2a9a1d68baa5cb01b81a7d6e87fd503713855a82",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/this-has-no-dataview-internal.js",
+    "sha256": "62ad5164fa19e3888a472aba0cf2862cc973686aa77ca5c30f14ed8745ce0335",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/this-is-not-object.js",
+    "sha256": "3727e4e91091b806d17326d7fb4612ef6c01cb51a79bd86ce8308a123cb3592d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/to-boolean-littleendian.js",
+    "sha256": "e733e258ce98273bdf9be881b0a7e356eb41028fb3e5a31f883d77821a746d2c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt32/toindex-byteoffset.js",
+    "sha256": "8353d1d882b181043b5540c73f00fd685ccc09a5c09852ac34610aadfd86ba16",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "a25984562cceea4d8fc1d639c2eb2d921d46c79c8a314996056b89707d6892ac",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "d5a47fb805d38053a91bb4f76eaa49d469c3deb063f26c5e6e3318dfe18cd9c4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/detached-buffer.js",
+    "sha256": "dedc6eda00101ccdf388fd44af58fdbf08480205b7ecc0b95f51a696ad9b2e07",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/index-is-out-of-range.js",
+    "sha256": "b0c2a4115175984ecf86034a502ae276ec59d675509fd422ed9822cdb68fdff5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/length.js",
+    "sha256": "3db93281bc14ebcb6ce968635f606f9c37781bc2bdda3a50b3a4d211d241647a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/name.js",
+    "sha256": "3e309f4f8237d560c2a7431704847484c85f243c58ab379fe8e639801279fb0b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/negative-byteoffset-throws.js",
+    "sha256": "62106f8cbf2aef037e6145020ba966df239200e95f37a1da21bb962f720fb95a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "f711d6ee7fc5f60c87b8c8961706600b56cdab869cad4e342a53fcf1bb68607e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "c7d0e6edb4662c44fe22aac57885f69befcecbe7d6c84b6c7439530037845ccd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/return-value-clean-arraybuffer.js",
+    "sha256": "ac198d343f230003354dac54adfca57a9b56aae20f799defb881c280fe265fd3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/return-values-custom-offset.js",
+    "sha256": "972876bfe928cc83da6cdfb3c712d84885cef4b4fd16373a8139648bea6f3686",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/return-values.js",
+    "sha256": "1877447695fd105ecff44da76a3aa5f0d77c1a260b7348d12eb189133082b18c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/this-has-no-dataview-internal.js",
+    "sha256": "43faa70b76b7646bdb30e3bfb4b6e39227e934fb9df2dd1ecce53d3a85cc93e4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/this-is-not-object.js",
+    "sha256": "1149926697d72668dba0e304d9861df9c58129c4d5ba24866357897861c20dc9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getInt8/toindex-byteoffset.js",
+    "sha256": "95f270c160cd2cd89c205c6c140ffb14055aaea08c8a19e757784702a5b50aac",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "c3a6cd52ac43046123918247132c00ac21645288204fa1d2f9d46c288f2c4131",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "8a040025d94d868bba3241f21c5c7b945d3b1ba01fb03fbc3ec6c512f344cc15",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/detached-buffer.js",
+    "sha256": "84730e0b7401ef5c1cb46ffcc5fc5fdaf0237eb4670383530cd2dc18c459c4ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/index-is-out-of-range.js",
+    "sha256": "49f4d152e43cebb475826c58a8fede715003d49ec9f3e74ee8ab6b62d4281d51",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/length.js",
+    "sha256": "b7fff44b593aaf3b256dd3dc04a9c0ef9831462b2dee03b9a26b4a8975ffea98",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/name.js",
+    "sha256": "f143d1d503c7ac02955393100b7002328e6ccfff499c89dcc7b6c233abc2e1fe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/negative-byteoffset-throws.js",
+    "sha256": "0075925775baba0f8ef1c88fcd86b93e09a96f3e5f1235e5d3a9be8d64aa374f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "88af7aa23556d25e202c8ecd3a95b3242e7fd84cc54bcbc4bb110c341620a482",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "02c398e62b076e202d7a20695b3b2497e1e4cd5be2f799477e87d2026adaf30d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/return-value-clean-arraybuffer.js",
+    "sha256": "a6241fb275770bd4473eb1c2ff9d38c11f76b5361a1d0de13155580b7079300f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/return-values-custom-offset.js",
+    "sha256": "d918173f12b64d9371b6e9c413af1ec9f7370e564baea0041d3a9aa3dec4536f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/return-values.js",
+    "sha256": "607dfd2672f57ac1964cd63f287d82b0d59b730b3b377515fe78f69410e90916",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/this-has-no-dataview-internal.js",
+    "sha256": "033ee7fa70cfd30fdcdc3ddfe78bf3b48852ffe3a2edb7cd50506e1adcfd6101",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/this-is-not-object.js",
+    "sha256": "84d4c542be49603a7e4dac581571b660c1b20ddbcaa7fe405a517ca4c05387b2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/to-boolean-littleendian.js",
+    "sha256": "070ab64bd88ee795103da8b038663c4be78df918eabcdc4653ce1804adbee411",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint16/toindex-byteoffset.js",
+    "sha256": "e937f190345e82033f35f6aa002f7c4d699760fd1e8cd00580db93b27d9f2fca",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "020d5a9ae62ca3616dc5fcb0cc1bc237259afe4ad718c90023d4edfb20c565a8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "d77b9700d6f9ae4e2fb64ce3e713ede32da46c64f337682d50d10940f7e370a6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/detached-buffer.js",
+    "sha256": "88a620c0672b1610b5f4ccbbfdbffd96050c0b920cec79666d6d37c8bc9a2aa4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/index-is-out-of-range.js",
+    "sha256": "34c82dcd97d2bc48822ea51b28a9d00d1bad4b09b368cbe1dcfcb8e4b71d4bb7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/length.js",
+    "sha256": "2053cced8dc2eda62bf1f64ceaf91e78fe95066d7433bf625495ad3bf3552654",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/name.js",
+    "sha256": "e61052c898048d065b9b028afe736d4158acdeef7baf0fc4131635ee857a4cf2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/negative-byteoffset-throws.js",
+    "sha256": "13283aa1bb7cb398e982332e0afe7c351551ffa8cb1cd2ca89f5dd53e38d82bb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "b7f75e31665194801383a1ab675d52fd44b564d96e774f733ddf64cb5cb0d4c6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "464bcb68c6ac1804565c727f63f36f9af1bf537e363ac365479bee84e158b403",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/return-value-clean-arraybuffer.js",
+    "sha256": "45f22e4333b8c44eef2d50c81e7868ab5fd4fcefc086e48475979f7ac1c46b6f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/return-values-custom-offset.js",
+    "sha256": "27ccc3932c97bb3b12461047149559069b28763d73b17372719446eb79f69aa6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/return-values.js",
+    "sha256": "b999f441694258238146babf3b961d75aadc3deb40b224fc0fd9484873695f6a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/this-has-no-dataview-internal.js",
+    "sha256": "330b79659b90f87583387071cae23ad14972fefd94ca1c8060053415c197ac09",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/this-is-not-object.js",
+    "sha256": "cf197d7d2ac239da17173e6e847be2af94f3a781bea17371d5c444c33fb9af70",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/to-boolean-littleendian.js",
+    "sha256": "ace6e725c90408fdc0c4ad2c6628b79ecd1b0b838f7ab7f2a49b39c7ecc888e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint32/toindex-byteoffset.js",
+    "sha256": "ecd9da8be2529e3f24b122bb4d2c0d9106596c93d0b4009e50d6b74fdfd3b94a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "3f32d59e92646e93759960a67d9bc1512adc8247a8b9a9009f00224da273aeb2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "81e483ddeae74e9420c50c81648726954729ac3b00845380fbbd649b018dcb35",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/detached-buffer.js",
+    "sha256": "7f4eab46d08014298bf62f3c1c174851a4e0b5d3e3ec30fcf62ad316437bf1e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/index-is-out-of-range.js",
+    "sha256": "fa7d8a74acbba068086f7a82c7b149aed726b93e0178c622edb3bd0aa16f9910",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/length.js",
+    "sha256": "b6264829a7866cb4d40ec8aee52437ac0b6ee7e064468b17c57dfff99e2f1842",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/name.js",
+    "sha256": "a5bb35121948684e46c4dd5a95aab0e3f70cd6638b4f4c91afec72243a6da3c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/negative-byteoffset-throws.js",
+    "sha256": "23b13ce020e2c4793daecfe3b39e06633bdcb969a9c7f68d99e39205da32097b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "08aea8c27a84118085fd0bbcd199c27ab58332be66ab4ef38849c190cb958d55",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "c8483a284bcf8d94985b962ee344043ff579d4c76afe551406c6d6937b7dcb3b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/return-value-clean-arraybuffer.js",
+    "sha256": "bc1425f50bf91a0e76c595ae6510631b8d4a310934d2fe0e66e476c64f7eb6b5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/return-values-custom-offset.js",
+    "sha256": "01b82eb4811e580cc4f9d695dbcb415f93aceb3ba7abd4a928d0a239c2927bd2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/return-values.js",
+    "sha256": "c2a7bc62447132545019ea63f99f04f9c0802aaf96dcbd592761be190f6a5572",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/this-has-no-dataview-internal.js",
+    "sha256": "8cbde6aae1a4ae02dfe368410ad7d52777fe58912b4d96cf155c723156dead45",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/this-is-not-object.js",
+    "sha256": "285cf8d17c6acbc1aadb85b1087cb9ae84c868bed98edb504509c2efa34d9144",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/getUint8/toindex-byteoffset.js",
+    "sha256": "d39943f3638090a8798fca30278cbe0ba2f5763a9138b83bf19ac5acf051917d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/detached-buffer-after-bigint-value.js",
+    "sha256": "f408e9dfe672688395c1bc4ac6bb1fa4557cf5472f024dca8a381b75448e3621",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "470c11024b5d8483592715c89eb5305d5cb31695bf235e21336108dc544b7fa6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "92f7504bb34d2535da925c7d43904764615c19462e1b43544954ec3c913be229",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/detached-buffer.js",
+    "sha256": "121b144cb641ab502dd850b523787cce737066f8520c5d4a9a3804d1d10df7ec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/index-check-before-value-conversion.js",
+    "sha256": "03a2b7efe6536ac3058ab471eab2154209a3cfbaba6ec05c4910869c2944a8fa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/index-is-out-of-range.js",
+    "sha256": "469d78b8afb4706e8f781b855eb9bb6a7b931ecf6c76165b1b445183264a5cb0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/length.js",
+    "sha256": "8fe9629515e648d031d12b5b37da14551f001bac000add7a4b251dee5020b2c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/name.js",
+    "sha256": "0f360b75a3cb71d90f0504742c8def78e417912dffd64df6ba9f841b8d18bde5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/negative-byteoffset-throws.js",
+    "sha256": "3149382a221198b4047ed70f7b180dc20bb87bc06252ac45a5f77f51c8eb51ef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/no-value-arg.js",
+    "sha256": "a33ac7baaf281794cf90bb30fc0958cd0a46ea90c8a814b09d9b0af44f0e86ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/range-check-after-value-conversion.js",
+    "sha256": "208e712e1a237abb785462f6341a38f9e6998b03f4f62924be4dbfb6dd82964f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tobigint-value-symbol.js",
+    "sha256": "f0763ac642791229cb20ccc7864a5a5bc274ff97509db90f7c5b71c2db094bbc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tobigint-value.js",
+    "sha256": "f2bd8e9564fb08f6eebaf34cd81cb6a1b7268f10c80903c2d1cda9994ef20d20",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "26f1dc13ed6d82751356537d04e5e8f2bbd27ba6abc93b26efe8a1fe278f3189",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "6dc089d07416b78d861ff27122a0f2d16223bd3b77069c8ddf127407f852333b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/set-values-little-endian-order.js",
+    "sha256": "4ce83c35ffd5cd4e6c7ce8e49f6b9a7bbe49a378cbe13833949082a27f2a0745",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/set-values-return-undefined.js",
+    "sha256": "7ea4bee57800e8bb787f06c11cf62257589c34d211bc78b53f24ee0d8e0d165e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/this-has-no-dataview-internal.js",
+    "sha256": "ebb4afeb10bd420799beb39ff63f4c110f92b6d53d9ca9f541c957d67cf1486a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/this-is-not-object.js",
+    "sha256": "d11ba7419a535e905aecfc9494e1f0fac3c62b666517c366f316383c45a8a165",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/to-boolean-littleendian.js",
+    "sha256": "39eb708ceefc5be4129dcb3a583741a7f105826506712bdb36ec13b38cbdeb5e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setBigInt64/toindex-byteoffset.js",
+    "sha256": "b6c652695ccda5f7c6ffdd6e57416c6b422382e722a64031983a7e5adb54f1c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/detached-buffer-after-number-value.js",
+    "sha256": "d512ea38d3ac252cdfc4bb87b55b011156c43ea6468ddadf2c261ae3b1932ed9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "05dccaf32ae09e42b0d7261c0a65301966faf6b9bbaf146949424579ca901d2f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "873f03bc1877aa8ae7f6de99ca80643911b238e79a777c7d1b9b61d6ab95aa40",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/detached-buffer.js",
+    "sha256": "27bd2466153c43f78e5d7089765759acc5491c4bd654f1556ec6785169ef0c80",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/index-check-before-value-conversion.js",
+    "sha256": "54fa8c817266d9782d55a61b764153b222978fd8058bbe3a28ebb7008f7d12fa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/index-is-out-of-range.js",
+    "sha256": "3ad6c77a816219262cdedc5e111c43b7967f2650bd7a1e18be906a1b74f2bf16",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/length.js",
+    "sha256": "d26a79530017fc51ef45d87b40cea573085c15f7bfa73d98ddcbc1724a12913f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/name.js",
+    "sha256": "5d5ca665519c3715ea13c771c887a7dfcdf4db676adccc0d6b3d4c667113bd01",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/negative-byteoffset-throws.js",
+    "sha256": "3ebda6535418d35643d84b1b94be8d2915c5a654641c4b2d6048617b9f888192",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/no-value-arg.js",
+    "sha256": "db7f379cc34de278f16911ab221945357ffe264cd0d498a757f99e975be1c95e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/range-check-after-value-conversion.js",
+    "sha256": "0c311b4b8f2f2e6255652ff553ed765a8301c8f5ea8b4ba997277c428537483c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "8eb174bda23a15ea7c6a88d0f3ad8cabfa6b31c235de29f35f3542dfd862d787",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "fb7550acf01893c445c0e5231f3bfd8074514a1c7b02b44d8863cb3a5b3d040e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "6a63fcefdd8f4a1e1dc1434cc11500ba7310b6bb7e1442a24085641d44d3e4db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/return-abrupt-from-tonumber-value.js",
+    "sha256": "14734e7b7d3d3d7ed9d90c203a0518baade76a33eea1657e37478ed05ecfd6ef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/set-values-little-endian-order.js",
+    "sha256": "e2a2ca82fb23278ff392694db8222f23549d1201ad6a8418945d32fb2697ef59",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/set-values-return-undefined.js",
+    "sha256": "ca364f76a44035099df3a6bb5d325753c652eaa53e757bc8f78d3f5e9e2429b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/this-has-no-dataview-internal.js",
+    "sha256": "ddbc0e675df55e47908ebee99004a8bad53ab3fb6055e9c1c5d43cda4e4586f6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/this-is-not-object.js",
+    "sha256": "a315bba43d06076230b55997765960c0e66f8beb051622fa9cb45632ab8d8cb0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/to-boolean-littleendian.js",
+    "sha256": "0f430df5ecc48c0f25b87b49178dbbf04389cc121cfc2c8bd4a76f0e28e9b5c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat32/toindex-byteoffset.js",
+    "sha256": "0d85bc42e0d57c11eb510251a1da54cd6aeacb8422755be7bb4c95ac470f31e6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/detached-buffer-after-number-value.js",
+    "sha256": "584f2424878e91cf47ef45aee9897f8d9589091444b636e2ad0fcdec640d3406",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "7b2b79888bd920b84d37f16a64e1d2d0afa972a1e2a9e333ce23b0ab0e5975b4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "86092dd79b8afd0709756e12ced8e61f190f70b0f253a7405aab97b20e26fedd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/detached-buffer.js",
+    "sha256": "00a6476e86ac15184273dc280155cb7df867db06983229a2a244ee423c50567e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/index-check-before-value-conversion.js",
+    "sha256": "9443b14627cf96515825f6e4bc0fc417ae3f9095ae407caf7f79d4c6a15a2008",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/index-is-out-of-range.js",
+    "sha256": "d011bb9891e7fcd53084f02b01928036dc57d37ea97fe6745c45cbbf3b61d858",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/length.js",
+    "sha256": "adcd3f41a17195c64110d0136a2870a8a5f26b1a93cd105a249838148af25934",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/name.js",
+    "sha256": "aaefc95f20920118b1f9b533ca49b7f454dc8cd9cbaa753ebe38391f0f79927b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/negative-byteoffset-throws.js",
+    "sha256": "8857c16647878d1ab1a14e16f78c9b3c8f3d9baa664c8b3a7f6df4b60b435c44",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/no-value-arg.js",
+    "sha256": "07f086415568463f20bb1de0f6ab6c6f88201cc261aa78698c07913c2081078e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/range-check-after-value-conversion.js",
+    "sha256": "f3ddcc38b77de4af17015c5de69b76a6c96c4fe7ebbd77f0f312f8707dfc336d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "b9bc56599471622bc269734861339bef152702863df14dd2cdf0e0decab69a11",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "6101dae5533e85a04616528ce2ae9c7393e4323f24c4d78231e18dcd9dbe3230",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "76d584bc999d37d382a495baf5e792ed9c46bb6d7c8df83e0695c0927074176a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/return-abrupt-from-tonumber-value.js",
+    "sha256": "e297cfe80e5ab743e4b6725aa16a2ed2bd61f1f13c2e372c42bca8858db103b2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/set-values-little-endian-order.js",
+    "sha256": "c4a23de227ab547bc04535a33e7edd53df47e9aa22447bc562507e4d670d6b76",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/set-values-return-undefined.js",
+    "sha256": "ed8db7f94d591235b54081fee9c646b89b9694f84f74aad3c3591dde86625f75",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/this-has-no-dataview-internal.js",
+    "sha256": "b0a35325c2326393a9db2b8bd676d0e7adbdcbf3cde5970379deb2a6a260d25f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/this-is-not-object.js",
+    "sha256": "604047db5147cebc0a8425b39848923048ab5fd83edea71860dc0aef56c8f293",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/to-boolean-littleendian.js",
+    "sha256": "00429d9a18e686aec7f8d85e191095f8f6ab9dd79e26f7c64fb1d3cc809f664a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setFloat64/toindex-byteoffset.js",
+    "sha256": "b157a09dbd424146bef6d27fb165174cdedc38a9834e965d2fc5011746775e23",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/detached-buffer-after-number-value.js",
+    "sha256": "db5fa58f77d30ef5382170ca342c1703618e7d86c3527eaa66643860266bdc86",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "f1956e2568ec621372f4c8bad6e01fada3c0641c648e1cbe915b99f175412abf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "ab8f2ff92f0537f9b00b42eee6c75aa8f05dd0fe14f48b50235e74c8554fb43d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/detached-buffer.js",
+    "sha256": "327e5391718e3fa8647a721afd9498d86ad176eca5da1f4ec4849ea704fb9163",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/index-check-before-value-conversion.js",
+    "sha256": "152496d0b13a4601c8b3d87bec6872fd69b5237abdbe7976b74182f33d3b02ec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/index-is-out-of-range.js",
+    "sha256": "88bd7633fbb29a209c0e4c8fc62beff2e3f4162e1d537270444a55b9223f10ba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/length.js",
+    "sha256": "3c9395723d07ec3d828de13ebe94711e7e9aa4d6fb980dff169b8d5ae86b49c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/name.js",
+    "sha256": "08f9e51eaaf5578a8df4eccda6d21dae7afda09c2ae3ba17de2f5bec50cca46a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/negative-byteoffset-throws.js",
+    "sha256": "50e2e0e886950a58e6e5e55110b88fa1f058b62bc088e9f03e7c39cb1170ec21",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/no-value-arg.js",
+    "sha256": "aa661230f35ef8279bc514c58308ba6677bdaba5292798925b51a6dc3c15ae44",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/range-check-after-value-conversion.js",
+    "sha256": "49abf86be27bda2790b7e4505000d8901a3a782c8606e6fd8a5e1df9c4b5aa92",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "46f05f25d68f9b7f1b3db9214090e570e0433dfff4c2e578858825f36a2db7f2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "8c6cc245736aa68472e85537a4a8c542f4d3bc7cb33134e1c208cc05fbc91972",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "795f7dd7ebd4df5c46fc103133cf2fe7979363baf6bf423e1f2f969d462c846c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/return-abrupt-from-tonumber-value.js",
+    "sha256": "81c29c447fbbae342333051c55945f9e6a7c7e10f526447203bc382ec1125710",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/set-values-little-endian-order.js",
+    "sha256": "5dc62c18d9077ecedf327b7aad53a02e4b7c05f4ddb6a14213f3613346a64919",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/set-values-return-undefined.js",
+    "sha256": "ae8d8b908dfbe7e562cade7598f059a94a9dc546a2d79a7d8b58ecc0621eff53",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/this-has-no-dataview-internal.js",
+    "sha256": "d3ed31b69fcc570e74366e7b43923f0da8bdad2a59c38d182517de31d28639e6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/this-is-not-object.js",
+    "sha256": "2b7e9cedbd478ee7c6c80c35c6884b3f6005f1b0dd58392d85562ca97f559092",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/to-boolean-littleendian.js",
+    "sha256": "e5ccbf3bd2624cc964a544f1ab84f2c22349f3ec13237a23a8955029028aff0e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt16/toindex-byteoffset.js",
+    "sha256": "94cb99f5a635de54e331ab4c853b03e3a4b2d203e643d2b603fbddf388419e0f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/detached-buffer-after-number-value.js",
+    "sha256": "07652832a26acca7f453dc132df8c55c64895cdc21fe95bb2eb3caf7fb3ba906",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "f3a0e4c4f91a669f2c8701c58fa6bc190ac7134291fe16690647b8651d2a60ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "0f4654256657bd5735f88d7bafb0e63babd9e2726f19916588fb55127f16fb9b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/detached-buffer.js",
+    "sha256": "ea143708fad99e7273623b50ec5fefff6c7c912334b279cc70a8f3d8a0d886e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/index-check-before-value-conversion.js",
+    "sha256": "5de830820704fcf61d1b4c816485b1c87269be8d9b5cc7a796396ab1172c68c6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/index-is-out-of-range.js",
+    "sha256": "cc6a54f126b2293dbd8b9af52f397e3053c701140e4b7abfe7c6cc1c3800018e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/length.js",
+    "sha256": "6327ce390af3e7d25bd572cd50e665ded5d7f1ae8fd9e8168c1c31e4428a3655",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/name.js",
+    "sha256": "77067ef5ab3261bc7f6133bf16010bc28cc660d470cbeb5021e3aed96996c6f9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/negative-byteoffset-throws.js",
+    "sha256": "7ff35907ea76cac7a534d6e295813fa72f43cc808e12556229e3ea617b98634b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/no-value-arg.js",
+    "sha256": "c51ef88b74adb9cacf7f79bdd5996f01dc61e3247fcb29bae18229a5d8144d1d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/range-check-after-value-conversion.js",
+    "sha256": "9522be936100ad0923a21c702065a1a5edfd256c14da63b661bdea09eb272759",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "79c77d7d3204b68aef8809de29018aa46b7b02d42f0b76ec383f38ad32f64d4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "2ae137fc9a5ff70487ad881feebfb79337ecf44c96378b54786ed4a40b16ed9f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "200a44e8153dad524ffe37a5fc051f0afc2b748453f6786094641a96d08e2e01",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/return-abrupt-from-tonumber-value.js",
+    "sha256": "732b0ea5f8fcdfc5c9597f4527bab71a388ecbbe7f0c6df49833cf89bd40d3d3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/set-values-little-endian-order.js",
+    "sha256": "781abd42d9568e5463d62518715bc0238afc3b133ee8ee487b785a7f224e9388",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/set-values-return-undefined.js",
+    "sha256": "2f9b6b65b30581f7cac26bab0ec2042b39f3b8b5e8104b8d7a3285d6216f4cb5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/this-has-no-dataview-internal.js",
+    "sha256": "4098d3e0dcc859324ce0edf5a847d818d6e8bb70e82cd8213e03b8ce0f29e9ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/this-is-not-object.js",
+    "sha256": "b379be2462b1ebe57e1154e1fdbe38b7b2309bd291d43e9489ef3d22cb786829",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/to-boolean-littleendian.js",
+    "sha256": "6c89f5a5bd11aafb46010e9f8c66037d093c45b916d997364988882e7577e34a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt32/toindex-byteoffset.js",
+    "sha256": "501d241b2ac5bffce174f71d7165c1e22cf0f47058e887ceac3a0a787473506e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/detached-buffer-after-number-value.js",
+    "sha256": "56cb0d9a77e61237d9476cfcc001692c8d5c861899c16fb00d409c7044dd1e78",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "edda67bbed3227c5c166a1a3880e8d4f211d3031943a429146ce79ad591a06d9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "1389f053fc9c8fca9d7713c50fef09196b56f1206775b81f9df14f8719594997",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/detached-buffer.js",
+    "sha256": "5143dc0ae004ceb8226bdbab70efcbd6e9af850dc7d185a67c1381b75b8bfce5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/index-check-before-value-conversion.js",
+    "sha256": "36b9ed606e872579b53ac43e7b5c3dc2ff204fa5effeeaf229c7e0462f833622",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/index-is-out-of-range.js",
+    "sha256": "7a80622ba61e0281c00613f847d2f9d1dcb5cb26cb08e4be618dd541c1bd3734",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/length.js",
+    "sha256": "13a9c024e96e3010a076cd9eac21603bed41d402b34a09383a719b32754c3bde",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/name.js",
+    "sha256": "3b883a58f8ceeee72d0e2868ee4dab5494fc826dde0024a3c0a985f02670bc02",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/negative-byteoffset-throws.js",
+    "sha256": "b51eebd0b192aaf903bdb869f98f5cfd3a8d622d20a2f82972a34e61d06c07df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/no-value-arg.js",
+    "sha256": "57e85e8b3c5f12d90bfe19a93b07240c1dfd81d3d430719d41a20ce6174aa95b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/range-check-after-value-conversion.js",
+    "sha256": "54c28b1e4b0c137f02fdc6f6875767239dc534a2c4a362ae76359ed0e6f2ffdf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "3d02ffda6cbb4192d214af191d3cb342e9cf5061059f7cb25ed3296298de2c60",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "1b51f67873f01c38630ba43d4d67ba894a8105e28907d78a721bc6ab3f3bf24b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "730cc0a1301f7a3ff34a6b29ef2018257072db5eb3943046aacb5fa317deec06",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/return-abrupt-from-tonumber-value.js",
+    "sha256": "0340fca0e670f305690805e2f0653063df7d200a73d3b41c797466fc109da157",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/set-values-return-undefined.js",
+    "sha256": "11193d0b16a124e591072161e31203346dda224be82897b369d5e62108ca6e22",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/this-has-no-dataview-internal.js",
+    "sha256": "9b61778c52818cbf8563a39f153e201cad3d8480f7699be9c0d8f47ff5ced9f6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/this-is-not-object.js",
+    "sha256": "e434f115ad5d18df4df9c700e81202f73d527f8ec914d7f20766bc79bb67ddee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setInt8/toindex-byteoffset.js",
+    "sha256": "944bc2ba366919f82f1648a79a63c978cc229c83761e5ae6d737deccb5d13a4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/detached-buffer-after-number-value.js",
+    "sha256": "7637f87087964fad7e460de050c03354f39c928083c49170b40c780fbae44696",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "58e11fcfb7e46293b73adab5429925bf71918fa51bf9db005728ee880b5d0f7f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "79289fb8d0a2924d6b096a44340d50692536e9d0e819c8811fbdf6f66bb05f93",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/detached-buffer.js",
+    "sha256": "8277900703ec58a020841d198f22190c02e11ac06ca8e1e0469734fd411b6952",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/index-check-before-value-conversion.js",
+    "sha256": "b472c128f3a020f73f6738c3c1ef3865c9c58b5cb94b7f1eab5ff7f09aa77c06",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/index-is-out-of-range.js",
+    "sha256": "8a6dce0ec17c39a7f83201a44412ab022a2c6494578101613882b216602b1fe4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/length.js",
+    "sha256": "2e3111c9afee2f71ca5079b04c39de670b101174d0f286c0a939037c40ae1421",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/name.js",
+    "sha256": "a5e1beb6bd49deb00a60fd81edd67537997f04ce0f3718e6a9cf98d1708cde9d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/negative-byteoffset-throws.js",
+    "sha256": "b14b1bcb9b7eeabe67d3d01efb35e467832c0734784a66c6f64756d91c3591f5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/no-value-arg.js",
+    "sha256": "a2ebe5e24396c7f26a76a992afc7756ad4e1f6e706c651880f43933e5093a2e4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/range-check-after-value-conversion.js",
+    "sha256": "dc7d47100896b529adc6322c033e986ab32ba47811d16023654a44ce4c7d36d3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "b477fa4bab237bda5a12db299ef8a6902e6c09d0dc842d31d6cb225329d12ad6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "b4aed4af6c22bce24dff1a3f835bb1cc395673a1ac5b9a326d38b95ab6545547",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "e4b10cd83a66b3acbc92ecfdae1f8ad235e5a9a251248827a496c9a937b16afe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/return-abrupt-from-tonumber-value.js",
+    "sha256": "feba101a71929fbe74ec64f31fb6e46257d97f9cc203b0129d035d0f8725c978",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/set-values-little-endian-order.js",
+    "sha256": "221d864a4ed7def4a39b1372a38f3c42e2697ae32fe5013363b8d1d4e447e47d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/set-values-return-undefined.js",
+    "sha256": "b4addda7f1d522ef57bafd36b5ada428c5ed6ba647c9544f158845f07dceaf26",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/this-has-no-dataview-internal.js",
+    "sha256": "1569d4cc0f2fdc9fd7d34901c738ebc87c148a79562a4b6c204f92111c8a6071",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/this-is-not-object.js",
+    "sha256": "ed62425c192703a0ef22a610c73ab67522e36b11f4f1724996365a42f555f96f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/to-boolean-littleendian.js",
+    "sha256": "9534d72cef4f4e460e01a6cc08766dadd59cb84209779527533d07ad290ca1a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint16/toindex-byteoffset.js",
+    "sha256": "9f760c6cc9149fcb0bcb7fcc5005370f17bf5e5d4a088badae00295268d3981a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/detached-buffer-after-number-value.js",
+    "sha256": "4977900cdc0b21bb406cf97e4bee6878c08188a25d4f2da45e49cf869ed2c19f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "a25988e60161e91ef0102efcd7e178fbf0776013f64724032e6d3507386182de",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "5d9d92307007c52402256dff11641be2e5e756f8a2534c2d89dbf407246a2908",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/detached-buffer.js",
+    "sha256": "08385333df130c9962605ee9f1c48c2a4458f8547404921a19adaf45b6dabdfa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/index-check-before-value-conversion.js",
+    "sha256": "026b54ae5be83fad8c8472fd023720ad6b8747bb523fb07ab0f2bf92bf45475b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/index-is-out-of-range.js",
+    "sha256": "250fc8ef7f9155d8e8b68f5d1271aaf09219284634788d88e5aa9da05b94d8c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/length.js",
+    "sha256": "7f12844d48c2d87ddeb648b066be9c2ec0d5d01d6f0bd717a46ca89b79a04180",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/name.js",
+    "sha256": "d0043517ce1ee6fc284b8ee705c7cef00d5c57615e5246d2dfe592c19417a9f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/negative-byteoffset-throws.js",
+    "sha256": "e9bf816b04181acdc1e32e6c4fd8757b6c410560faa7a837e57ae4930f401832",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/no-value-arg.js",
+    "sha256": "d6523367b339bf262228c9448c529ce2464612f753ad4ddad59d9f9d61a923e7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/range-check-after-value-conversion.js",
+    "sha256": "22a6b5b054f6bbf987c72e9a4685942ccacee5fa4eb9075d3a244d5d8594c117",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "50751f9a3b87532868cbae3343f48753283224f16a3e0da72729592a0dbcdc07",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "6c61e8a374191a5f61a772d7eb0e21909d143a74a9ed6f9e952cdf930179b182",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "0175eafd0899ad5628a3400f8199cbd4ce25fdbd122600dca273e5462264e8b2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/return-abrupt-from-tonumber-value.js",
+    "sha256": "7a4ce1892f817f96a3d02ab7cac6fe512f64f03e8df121e75cff18134c8b657e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/set-values-little-endian-order.js",
+    "sha256": "aafa273b07b55c468c49726626dcf41a1abb49cc721930f691161391a8e4f682",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/set-values-return-undefined.js",
+    "sha256": "f3280b2967508660c077279c983368b60388b4ae80140325d7fba7e49f129782",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/this-has-no-dataview-internal.js",
+    "sha256": "4038ac0a1db5c74cf6518b99e7c233cde7a222abcc184de8d6fbc6f2aa443a0a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/this-is-not-object.js",
+    "sha256": "6541600a6422a4eeccd242e0dbf2545404731d864f0b618de86f79e24efc84e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/to-boolean-littleendian.js",
+    "sha256": "7291316b409eb30cb0b6d7f63b5d519c1d1114e6240f1a89a3bf4eaeee8670f4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint32/toindex-byteoffset.js",
+    "sha256": "47eb1e7370eb0eac7e30619c8dd73570a9a4cd8b102c6f0480d921c08ca59948",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/detached-buffer-after-number-value.js",
+    "sha256": "ad36582d37915a7621ec55b02f85e867b07ad945585135305e1ed17837663c6f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/detached-buffer-after-toindex-byteoffset.js",
+    "sha256": "d4a3e97f7dda6c609e6b7a305133f37f43a8b0433157b32ee1fd8e77e7fef5c6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/detached-buffer-before-outofrange-byteoffset.js",
+    "sha256": "7246c78342c2aed0827f24e8986a0304f0e67be526d8dd3aac785287d0b83d57",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/detached-buffer.js",
+    "sha256": "f435d178bf4e5e61025ff5132daa65a5830dfca9a92f2f8e1daf30e65152709c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/index-check-before-value-conversion.js",
+    "sha256": "c25cd3ce3259f36af31286324204d0a80964ec22d54dec4e9c007ba2fd73eba8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/index-is-out-of-range.js",
+    "sha256": "0f72036cc63745c14bc11c9542db728f430264e9679446847b3dfe8d5dafd7b7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/length.js",
+    "sha256": "54058ce206eaf0d1396bc2bf2cf95bc55bcbaaff788907506b2dde06f90ab450",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/name.js",
+    "sha256": "b35cb8015b535ac6168134c67a61e2febc2ee6e4846adaba69e762b728f169d6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/negative-byteoffset-throws.js",
+    "sha256": "3ac4a71f41b16fae7f195cd1c80632d3cf172289aab7cce16589fadd4d6ed48a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/no-value-arg.js",
+    "sha256": "937ca3762dd1fba06c8edcc9f925abf18e943ca0a2dacaba50167f72536e55e7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/range-check-after-value-conversion.js",
+    "sha256": "a9df5e245ebf64dd6cb6a3fa27d0834728c5ea04c92530fcc90a21f171d78929",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/return-abrupt-from-tonumber-byteoffset-symbol.js",
+    "sha256": "70c2bbe8f0ccd7c0bdb0ec73bc89fc483d0a6f74d0a6b5404758de880864ba4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/return-abrupt-from-tonumber-byteoffset.js",
+    "sha256": "89fdafc18b295f3003e01467e412829f52065ee408a2caf43c4dc077169eb293",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/return-abrupt-from-tonumber-value-symbol.js",
+    "sha256": "144252cc05704d6cf099720788b00967883b2381cd9af271a7cf2894c3975b92",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/return-abrupt-from-tonumber-value.js",
+    "sha256": "6278686c00cf28db2f560b8a20758317edc32abe27d8fa56718a60330acbea20",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/set-values-return-undefined.js",
+    "sha256": "cc50289983decda7084a5b46683a6767d615cb0ab02fe7a059bab346ebb0dd2e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/this-has-no-dataview-internal.js",
+    "sha256": "f42606a3dbddaebe7b0cbc7a99b610506edbf5197f55974788bd31e93c52b4f8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/this-is-not-object.js",
+    "sha256": "6d8e509a36bf813ef0baf711851c60c59e4ab8d4e708aa7a4b896715e0c0b079",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/prototype/setUint8/toindex-byteoffset.js",
+    "sha256": "27e011fa70238a5673d97c0b668cf8f242e5544790fb8aceb48c7ed67c173218",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/return-abrupt-tonumber-bytelength-symbol.js",
+    "sha256": "548a275546ff45488e7746789e9fa126762afc17bd8657a91ffc1874465ddd89",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/return-abrupt-tonumber-bytelength.js",
+    "sha256": "1aa87df476afd330c8a74220c871a697e92c435b69ee687014b608a2c492ecf1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/return-abrupt-tonumber-byteoffset-symbol.js",
+    "sha256": "46c9fd1bc3fcc5709cc43c4c64be417018113a74d3c8cfbbd7f1da3d117950ff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/return-abrupt-tonumber-byteoffset.js",
+    "sha256": "2b3c0a45a0ba358ef02d0d4befab36d00822e219e7ac98b6cceba93b9ca8293a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/return-instance.js",
+    "sha256": "e5c70181b3e1961b881032ceb4ea1f66e38e431c380367793dc1dcaa8e283f68",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/toindex-bytelength.js",
+    "sha256": "ea0f6ea8edfb819cffd0894db29ea8d12c529772ce89ebd422ee857f28edc68c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/DataView/toindex-byteoffset.js",
+    "sha256": "b00a5c7bfeaf9b13d7ef3c4aaf18d09db693215a30d991f2b8323df489a18968",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SharedArrayBuffer/undefined-newtarget-throws.js",
+    "sha256": "5e39205dd554a69b0ae1044b9f4ed53a595549127522462e3827f0a7c4a6f2fd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

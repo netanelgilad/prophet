@@ -1,0 +1,139 @@
+{
+  "task": "P181 DataView, SharedArrayBuffer and FinalizationRegistry guarded constructor identity",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for review",
+  "verified": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+  "head": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+  "base": "1369da62ef4cd9975295a05acafc63ab9ca59a24",
+  "before": {
+    "src/Function/guarded-constructor.ts": "77fd3bb7a102b8d15862734a5d2ca55df18af6dafba6dfa9077ee80c6c0bda40",
+    "src/execution-context/ESInitialGlobal.ts": "ba406d3ed5fb1951d210f1e6c11f6c3a2415997d74268502668e564f64451125",
+    "test/guarded-constructors.spec.ts": "fa52b99c16086e6d1823a096f7adfa91e80c4f4b10a2f2ab806dec5571acb624",
+    "test/test262.spec.ts": "04ae648c7d52723bc9af5bcb7b355e7aacf721caf8bcacd32c0c1b6e8ace25ed"
+  },
+  "after": {
+    "src/Function/guarded-constructor.ts": "77fd3bb7a102b8d15862734a5d2ca55df18af6dafba6dfa9077ee80c6c0bda40",
+    "src/execution-context/ESInitialGlobal.ts": "ba406d3ed5fb1951d210f1e6c11f6c3a2415997d74268502668e564f64451125",
+    "test/guarded-constructors.spec.ts": "fa52b99c16086e6d1823a096f7adfa91e80c4f4b10a2f2ab806dec5571acb624",
+    "test/test262.spec.ts": "04ae648c7d52723bc9af5bcb7b355e7aacf721caf8bcacd32c0c1b6e8ace25ed"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "70 focused red then green. 152 tests in 4 suites passed incl guarded-constructors, array-buffer, typed-array-constructors and atomics",
+    "8 active Test262 modes passed, three new files plus ArrayBuffer identity call control",
+    "Pinned native 417 files in 834 modes, no native shared memory operations. Excluded DataView cases mentioning SharedArrayBuffer and SharedArrayBuffer except undefined-newtarget-throws. FinalizationRegistry absent from 36091 locked test JS sources.",
+    "get-intrinsic@1.3.1 from 15 locked archives, 71 hashed files, 45 observed sources; same native true, same package closure. DataView:76 to Date:77. SharedArrayBuffer and FinalizationRegistry later in table are directly tested, not reached on this package path.",
+    "tsc --noEmit, diff --check passed"
+  ],
+  "survey": {
+    "head": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 512,
+    "modes": 740,
+    "green": 3,
+    "metadataBlocked": 142,
+    "active": 3,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 417,
+    "modes": 834,
+    "failed": []
+  },
+  "frames": [
+    [
+      "node_modules/get-intrinsic/index.js",
+      {
+        "start": {
+          "line": 76,
+          "column": 15
+        },
+        "end": {
+          "line": 76,
+          "column": 30
+        }
+      }
+    ],
+    [
+      "node_modules/get-intrinsic/index.js",
+      {
+        "start": {
+          "line": 77,
+          "column": 11
+        },
+        "end": {
+          "line": 77,
+          "column": 15
+        }
+      }
+    ]
+  ],
+  "limitations": [
+    "No construction including invalid inputs, descriptor flags, internal slots, methods, symbol values, mutation, finalizers or memory effects. 142 Test262 metadata exclusions and 367 remaining unpassed. No full suite or push."
+  ],
+  "artifacts": [
+    "active.exit",
+    "active.log",
+    "archive.json",
+    "candidates.json",
+    "checked-candidates.json",
+    "checked-head",
+    "checked-path",
+    "checked-pending.txt",
+    "checked-summary.json",
+    "checked-summary.log",
+    "checked-survey.jsonl",
+    "checked-survey.log",
+    "evidence.py",
+    "final-package.json",
+    "focused.exit",
+    "focused.log",
+    "green-package.json",
+    "green.exit",
+    "green.log",
+    "head",
+    "native-summary.json",
+    "native.cjs",
+    "native.json",
+    "native.log",
+    "package-archives.json",
+    "path",
+    "pending.txt",
+    "probe-final.log",
+    "probe-green.log",
+    "probe-red.log",
+    "probe.txt",
+    "red-candidates.json",
+    "red-head",
+    "red-package.json",
+    "red-path",
+    "red-pending.txt",
+    "red-summary.json",
+    "red-summary.log",
+    "red-survey.jsonl",
+    "red-survey.log",
+    "red.exit",
+    "red.log",
+    "registry-archive.json",
+    "summary.json",
+    "summary.log",
+    "survey.jsonl",
+    "survey.log",
+    "survey.py",
+    "survey.txt",
+    "types.exit",
+    "types.log",
+    "verify-packages.py"
+  ],
+  "exits": {
+    "red.exit": 1,
+    "green.exit": 0,
+    "focused.exit": 0,
+    "types.exit": 0,
+    "active.exit": 0
+  }
+}

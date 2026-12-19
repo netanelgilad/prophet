@@ -1,0 +1,33 @@
+{
+  "task": "P181",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "1369da62ef4cd9975295a05acafc63ab9ca59a24",
+  "head": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+  "verified": "5b0c5288cfd3190e6c6be2f7b3da3f664199f9a6",
+  "before": {
+    "src/Function/guarded-constructor.ts": "77fd3bb7a102b8d15862734a5d2ca55df18af6dafba6dfa9077ee80c6c0bda40",
+    "src/execution-context/ESInitialGlobal.ts": "ba406d3ed5fb1951d210f1e6c11f6c3a2415997d74268502668e564f64451125",
+    "test/guarded-constructors.spec.ts": "fa52b99c16086e6d1823a096f7adfa91e80c4f4b10a2f2ab806dec5571acb624",
+    "test/test262.spec.ts": "04ae648c7d52723bc9af5bcb7b355e7aacf721caf8bcacd32c0c1b6e8ace25ed"
+  },
+  "after": {
+    "src/Function/guarded-constructor.ts": "77fd3bb7a102b8d15862734a5d2ca55df18af6dafba6dfa9077ee80c6c0bda40",
+    "src/execution-context/ESInitialGlobal.ts": "ba406d3ed5fb1951d210f1e6c11f6c3a2415997d74268502668e564f64451125",
+    "test/guarded-constructors.spec.ts": "fa52b99c16086e6d1823a096f7adfa91e80c4f4b10a2f2ab806dec5571acb624",
+    "test/test262.spec.ts": "04ae648c7d52723bc9af5bcb7b355e7aacf721caf8bcacd32c0c1b6e8ace25ed"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive, 325 focused checks in 12 suites including repeat get-intrinsic and full surveyed VM corpus. Typecheck and git diff --check clean. Verified renamed constructor body, no use remains of removed array-buffer module.",
+    "71 package files compared against 15 locked archives. get-intrinsic@1.3.1 advances to unmodeled Date global presence, wrapper line 77. Native returns true for all three identity lookups.",
+    "48 supplemental controls across all four constructors: detached and borrowed calls and metadata, global replacement, construction, opaque inheritance, property access, shadowing, mutation and retained symbolic siblings.",
+    "VM outcomes reproduced for 512 complete DataView and SharedArrayBuffer files. Independently replayed all three newly activated files in pinned Node, six modes green. Eight active Test262 modes pass including original ArrayBuffer controls. Verified 417-file native evidence subset and no FinalizationRegistry mentions in pinned Test262 tests."
+  ],
+  "limitations": [
+    "Identity and metadata only. Allocation, internal slots, view access, shared memory, GC callbacks, prototype writes and unsupported descriptors stay guarded. Date and later globals still missing on this commit.",
+    "142 files blocked by metadata or harness rules. Native coverage excludes shared allocation files apart from non-constructing call controls."
+  ],
+  "findings": []
+}

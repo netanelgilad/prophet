@@ -3479,3 +3479,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain actual allocation, typed data, from calls, descriptor reads and the inactive upstream cases. See the [survey](agent-tasks/P180-typed-array-constructors/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P180-typed-array-constructors/test262-inventory.json).
 No stable gap closes.
+
+## P181 reconciliation — Guarded built-in constructors
+
+LIB-001, OBJ-001 and TEST-001 retain construction, memory, cleanup callbacks and inactive upstream files. See the [survey](agent-tasks/P181-guarded-constructors/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P181-guarded-constructors/test262-inventory.json).
+No stable gap closes.

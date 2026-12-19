@@ -302,3 +302,7 @@ The guarded Atomics namespace moves get-intrinsic to the BigInt64Array global. N
 ## Shared typed array constructors
 
 The constructor names and arities match pinned Node. Each typed array constructor has a distinct identity and a shared internal parent. Attempts to allocate storage remain explicit boundaries.
+
+## Guarded built-in constructors
+
+DataView and two other built-ins share a guarded constructor factory with ArrayBuffer. Construction and its possible effects remain unresolved.
