@@ -1,0 +1,87 @@
+{
+  "implementation": "56a63de1c0c30f2da44ff24a6b064e1773c3fb56",
+  "base": "8cc421de70040a04d1fc816727e39f25eec3e770",
+  "runtime": "v24.21.0",
+  "frozenHashes": {
+    "src/Object/prototype.ts": "d2dfa7a533c78b7b63a8ddb37ef5af70fcb5bdb7a9112e7427f34af9286d44bf",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "review": "independent-review.json",
+  "validation": null,
+  "audit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1145,
+      "sha256": "d1a803dcc3004491756330a84e4b75c1cdb0b2829b42f7bc0e050204b4c44e7c",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p107/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 22,
+      "sha256": "a98e22233843308f2b1c4ef94d640eb9a2136ab3a8c592f78646834b2777c573",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p107/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "c0f9bbe6c13fdc74cf04fdffb4ce532c99bd107a4999a81b9f5ad647e63c7f5e",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p107/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 6732,
+      "sha256": "1f1c5cb402ca6c6cd66315005fafa126a4903287d8c5146b2b780656b303f618",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p107/audit-boundaries.log"
+    }
+  ],
+  "integration": "Router dependency integration. Frozen hashes identify this reviewed step. The complete suite and typecheck cover the integrated tree recorded in validation."
+}

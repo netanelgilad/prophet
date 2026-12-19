@@ -148,3 +148,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [Direct dispatch integration](../agent-tasks/P106release-order/task.md) — Exercise direct imports of the resolver as well as the public runtime. A suite that starts at the public entry can hide an intrinsic initialization cycle.
 
 - [Constructor spread](../agent-tasks/P106input-native/task.md) — Check the candidate inventory for callers of a newly supported operation. Constructor tests can begin passing when arguments objects become available.
+
+- [P107 Bounded synchronous stack capture](../agent-tasks/P107-call-sites/task.md) — Capture the locations immediately. Materialize CallSite objects at formatting time so a retry can reuse the positions with new identities.

@@ -1,0 +1,50 @@
+{
+  "task": "P107 bounded Node CallSite snapshots",
+  "reviewer": "Codex lookahead_review",
+  "verified": "22fd0d45c172b1e2ba1f10853a84f62961e86354",
+  "head": "22fd0d45c172b1e2ba1f10853a84f62961e86354",
+  "base": "006de5c94edd62f13cb18b6c591c29643534e43b",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/Object/prototype.ts": "d2dfa7a533c78b7b63a8ddb37ef5af70fcb5bdb7a9112e7427f34af9286d44bf",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "after": {
+    "src/Object/prototype.ts": "d2dfa7a533c78b7b63a8ddb37ef5af70fcb5bdb7a9112e7427f34af9286d44bf",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "checks": [
+    "Frozen git archive 22fd0d4, six files checked against exact commit. git diff --check clean. Source differences from prior reviewed 7d8c672 confined to import ordering in ASTResolvers.ts and Object/prototype.ts. Sorted lines identical.",
+    "Typecheck clean. Seven focused suites 171 passed. Includes original CLI launch, retries, cache assignment preserving recorded sites and bounded source metadata, direct dispatch, unsupported siblings.",
+    "Isolated bitwise-not direct ASTResolvers import regression: 185 passed. Both string imports precede stack-accessor.",
+    "Repeated previous independent expanded probes on frozen archive: 24 passed, including pinned native controls, borrowed receiver guards, eval, aliases and correlated branches."
+  ],
+  "findings": [
+    "No blocker. Replayed source and committed specs preserve the original P107 domain. Prior independent review retained separately."
+  ],
+  "limitations": [
+    "Only known direct synchronous CommonJS positions, 0..32 fully known slots. Filters, loader tail and unsupported call syntax remain unknown.",
+    "Additional CallSite metadata, Symbol.toStringTag, direct writes, non-wrapper names and more general targets are unsupported. No claim of complete stack formatting or Router execution.",
+    "Focused tests only, no full or push."
+  ],
+  "verdict": "pass",
+  "evidence": {
+    "review-round1.json": "5571b133e1953b08364d15957cb41e9ba6da0ac6213477338b172098ce8012c2",
+    "r2-before.sha": "f35d3e1ae27819259c2881921333d4cf1dc331782a26a812b5c2189f2e4381eb",
+    "r2.log": "0561619a9500ae9e8cd5630622e634fb8a2fe005e01ba0f7dd03d1484981bbda",
+    "r2.sh": "e34673af9e2984feb18373f839ec75cd5d4725ed9a0e8c465f80ed914150bac4",
+    "r2-extra.log": "521061e776d237dc434718f909b0ccdb0fa7b521e3e08fcd95af8eb3d160a758",
+    "r2-entry.log": "586d961e3c777d7ea2a9bfc888e734f0e6093bbe67d3a1be9c031c79f07db7bc",
+    "r2-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-expanded.txt": "4c074e859d8d99540305b8e607cc197e58177564d63138c88818d062bdb1d112"
+  }
+}

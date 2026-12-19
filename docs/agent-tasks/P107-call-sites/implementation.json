@@ -1,0 +1,49 @@
+{
+  "task": "P107 bounded CommonJS CallSites",
+  "worker": "Codex exec_review",
+  "base": "42b1dd817dcad95b04bf07a169ff7e7840b0f38d",
+  "head": "7d8c6724ec42d8fe6084e0dc62af968aebe0fdfd",
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/Object/prototype.ts": "637b0830ecb839c34322e3b57aa1e6698e6f91d5af7fd0d86ae7751e19e317e9",
+    "src/error/call-site.ts": null,
+    "src/error/stack-accessor.ts": "846d3aa57ee7ff112dd6b8141ac4abb98d69609039a3b4d8fbebfe2a8c336ba8",
+    "src/execution-context/source-sites.ts": "e7b3821a7533ad2ed71c221b663e0cffc51c05f74698bfc5d3f6ec66bb8dd00e",
+    "src/node/error-stack.ts": "943a20c997ea1c5d3445561dcef6e3feed7f773c7fcc88806236b1d6b0269701",
+    "test/debug-import.spec.ts": "b281a1a1ab6c5b5b25c90885a29c8f3bec42466fad8d26d486992698bb8bb5eb"
+  },
+  "after": {
+    "src/Object/prototype.ts": "0e7c35cb021a402207136d8427a46dae9254d325da5d7b5fa950204b71b7916c",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "files": {
+    "src/Object/prototype.ts": "0e7c35cb021a402207136d8427a46dae9254d325da5d7b5fa950204b71b7916c",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "scope": "Verified direct synchronous CommonJS prefixes up to 32 frames. Snapshot positions at capture, fresh CallSites per lazy formatter attempt, retained frame metadata on cache and assignment. Per-runtime heap descriptors for shared read-only inherited methods, receiver and metadata guards.",
+  "checks": [
+    "Spec-first red 5 new positive assertions failed on the old zero frame guard. Updated stale one-frame stop expectations to request an unverified loader frame. 24 new tests in debug-import.spec.ts.",
+    "Pinned v24.21.0 independent Node comparisons: nested chained call, cross-module frames and borrowed method, cache, formatter retries, symbolic limits, invalid receiver sibling, derived write and exact depth 32. CLI graph slot identity through assignment.",
+    "17 focused suites via Yarn test --runInBand, 433 passed, no skipped. Yarn typecheck exited 0. git diff --cached --check clean."
+  ],
+  "artifacts": {
+    "red.log": "8190ba2356d9d384aac611c37111331c3042fb9d712e29b04dd138fb5f558d3e",
+    "green.log": "94a7d7d7b43eec118d883e7bb4b6aa892ffdfde59263f9657a481fd99bf4d986",
+    "ts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gaps": [
+    "Only integer limits 0..32 with enough known sites, one ordinary empty target and no constructor filter. Indirect capture, eval, unrecognized source spelling and loader/native/async tails remain unknown. The actual Express Router depd capture still asks for 10, exceeding the supported prefix.",
+    "Only getFileName/getLineNumber/getColumnNumber/isEval and wrapper getFunctionName. Other methods, non-wrapper names, metadata beyond modeled properties, forged/detached receivers and direct frame writes stop explicitly. No default formatting, regeneration or descriptor inspection.",
+    "Parent owns full gates, independent review, integration and documentation."
+  ],
+  "upstream": "Node/V8 capture and CallSite API outside Test262. Native smoke comparisons include descriptor metadata and allocation on formatter retry. Pinned differential tests use actual temporary CommonJS modules."
+}

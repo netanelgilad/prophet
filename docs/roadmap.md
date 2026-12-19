@@ -1084,3 +1084,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P105](agent-tasks/P105-route-events/task.md) An application-supplied request projection reaches Route.dispatch. Support ordinary writes to the actual incoming request next.
 
 [P106](agent-tasks/P106-request-fields/task.md) Express Route.dispatch now uses the delivered request directly. Full Router import still needs stack call sites in depd.
+
+[P107](agent-tasks/P107-call-sites/task.md) The CLI now formats verified synchronous frames. Determine how many additional opaque sites a fresh CommonJS require contributes.

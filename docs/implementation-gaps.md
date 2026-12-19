@@ -3035,3 +3035,9 @@ TEST-001 retains the [46 historical skips](agent-tasks/P106release-order/test262
 ## Integrated constructor controls and native comparison transport
 
 LANG-004 retains mapped arguments and special parameter cases. TEST-001 retains the [46 historical skips](agent-tasks/P106input-native/test262-inventory.json). Six additional complete constructor spread files pass with the current arguments support. TEST-004 remains open. The native comparison helper requires writable temporary storage for large input, and the original subprocess timeouts still apply.
+
+## P107 reconciliation — Bounded synchronous stack capture
+
+HOST-002 and OBJ-001 retain non-wrapper function names, unverified locations, formatter defaults, inherited stack mutation, opaque metadata and unsupported call edges. The stack limit must be an integer from 0 through 32 and the requested prefix must be known.
+TEST-001 retains [46 historical skips](agent-tasks/P107-call-sites/test262-inventory.json).
+No stable gap closes.

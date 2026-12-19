@@ -1,0 +1,51 @@
+{
+  "task": "P107 bounded Node CallSite snapshots",
+  "reviewer": "/root/uppercase_review",
+  "verified": "7d8c6724ec42d8fe6084e0dc62af968aebe0fdfd",
+  "head": "7d8c6724ec42d8fe6084e0dc62af968aebe0fdfd",
+  "base": "42b1dd817dcad95b04bf07a169ff7e7840b0f38d",
+  "node": "v24.21.0",
+  "nodeSHA256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "before": {
+    "src/Object/prototype.ts": "0e7c35cb021a402207136d8427a46dae9254d325da5d7b5fa950204b71b7916c",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "after": {
+    "src/Object/prototype.ts": "0e7c35cb021a402207136d8427a46dae9254d325da5d7b5fa950204b71b7916c",
+    "src/error/call-site.ts": "7a8c14961ba5e66908eb7acc6cfc5fb2b65b4b2aa8db13d618d59500004c1cff",
+    "src/error/stack-accessor.ts": "e7512e94eda29e18c0d8b2ee6f3c322556ea41503b72ca4372a9125b7344f21a",
+    "src/execution-context/source-sites.ts": "bd3f0df8708319169db5085c8589d240b9e350617128a919dc3d2b75331e61e3",
+    "src/node/error-stack.ts": "6443540f0122aa82f268489db4d856d709a36bfe70bd9ba4ee889cedb7317d01",
+    "test/debug-import.spec.ts": "ca8cd0ca298558c21d9832f79cea55d0b5860ca49bbd68d4fdaed0c6fc89e7b0"
+  },
+  "checks": [
+    "git diff --check and typecheck clean",
+    "Six focused suites, 164 passed. Includes CLI graph alias preservation, retries, unknown siblings, guarded methods, 32-frame bound and unchanged Express depd analysis stop.",
+    "24 checks on isolated git archive using pinned native comparisons and independent boundary probes. Tested sourceURL and columns, aliased and borrowed methods, default parameters, assigned undefined, formatter changes, conditionally cached and assigned stacks, alternate source positions, indirect capture and forged receivers.",
+    "Five native methods on the shared prototype confirmed read-only, non-enumerable, non-configurable with matching name and length 0."
+  ],
+  "findings": [
+    "Verified snapshot sites taken before lazy formatting, host frame state retained on cache and assignment, fresh CallSite identities for retries with inherited shared methods.",
+    "Initial scratch toString probe received explicit unsupported Symbol.toStringTag read. Revised expectation records this boundary alongside native [object Object]. No incorrect modeled result found."
+  ],
+  "limitations": [
+    "Only known direct synchronous CommonJS positions, 0..32 fully known slots. Filters, loader tail and unsupported call syntax remain unknown.",
+    "Additional CallSite metadata, Symbol.toStringTag, direct writes, non-wrapper names and more general targets are unsupported. No claim of complete stack formatting or Router execution.",
+    "Focused tests only, no full or push."
+  ],
+  "verdict": "pass",
+  "evidence": {
+    "review-before.txt": "fa2f1b416c5960cc42071e504a0062344e1ce965c24fe33a9c732cd2f1a98c34",
+    "review-descriptors.json": "2230eafb55245cde49fd3e2c2bda9d07295ebae2af35e3b4abfb424b6de254ca",
+    "review-expanded.log": "4e4e68158d5947f6f38ac7a1e92bff5fed7f7ef792af29df37ae9d8b7bd158d7",
+    "review-expanded.txt": "4c074e859d8d99540305b8e607cc197e58177564d63138c88818d062bdb1d112",
+    "review-probes.log": "b05f79fb327ddf3676d49f6a860e122f7b0d81425f6859f1eedcc674682d8f67",
+    "review-probes.txt": "585e6ad83ffdb1157c708da1c87b9d4e327d2562b6fdb617578be86736900fd3",
+    "review-target.log": "94ee7e30eb4da77ad9c07f56dd916f77be4ee330479551fb22ee878574032eb8",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

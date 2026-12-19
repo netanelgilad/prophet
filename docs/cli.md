@@ -490,3 +490,7 @@ additional launch state.
 ## Deferred formatting of zero-frame stacks
 
 A stack-accessor slot on an admitted target records the captured frame count and optional cached value. The absence of a cache differs from a cached guest undefined. formattingStack identifies an active target if formatting stops. Hook exceptions preserve side effects and permit a retry. Only a zero limit is admitted at this checkpoint.
+
+## Bounded synchronous stack capture
+
+A deferred stack slot can retain synchronous file positions. On first access a modeled user hook receives fresh frame objects whose methods share a prototype. Supported queries read the file, one-based line and UTF-16 column, non-eval status and anonymous CommonJS wrapper name. The default formatter, unknown calls and metadata outside the model stop explicitly.

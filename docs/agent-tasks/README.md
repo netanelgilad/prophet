@@ -5,6 +5,12 @@ independent review and integration. Keep actual thread IDs, model invocation,
 base/tested/published commits and archive status here; do not imply a queued task
 has run. Review depth changes require a recorded decision, not a growing test count.
 
+## P107 Bounded synchronous stack capture
+
+[Task](P107-call-sites/task.md), [review](P107-call-sites/review.md)
+and [validation](P107-call-sites/evidence.json). Codex exec_review implemented deferred frame construction and pinned metadata comparisons.
+Codex lookahead_review independently reviewed the change.
+
 ## P106 integrated reference checks
 
 [Large inputs and constructor spread activation](P106input-native/task.md).

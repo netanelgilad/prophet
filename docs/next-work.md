@@ -1,8 +1,8 @@
-# Next work after P106
+# Next work after P107
 
 ## Current checkpoint
 
-Express Route.dispatch now uses the delivered request directly. Full Router import still needs stack call sites in depd.
+The CLI now formats verified synchronous frames. Determine how many additional opaque sites a fresh CommonJS require contributes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
