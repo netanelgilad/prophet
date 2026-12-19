@@ -172,3 +172,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P117 Array constructor overloads](../agent-tasks/P117-array-overloads/task.md) — Array(3) contains three absent keys. Array("3") stores a single string. The distinction is observable before any assignment.
 
 - [P118 Symbolic HTTP dispatch through Express Router](../agent-tasks/P118-router-http/task.md) — A property lookup can be concrete even while the request is symbolic. Recording every such decision inflates later joins without refining the request.
+
+- [P119 Request URL cache presence](../agent-tasks/P119-cache-presence/task.md) — Reading undefined does not establish whether an application has attached a cache. Inspect the presence condition as well.

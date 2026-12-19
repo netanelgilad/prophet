@@ -3107,3 +3107,9 @@ No stable gap closes.
 SYM-004 retains limits on conditional reasoning. REPORT-001 retains broader HTTP exploration and real wire delivery. Concrete predicates with expressions and conflicting assumptions still follow ordinary reasoning.
 TEST-001 retains [46 historical skips](agent-tasks/P118-router-http/test262-inventory.json).
 No stable gap closes.
+
+## P119 reconciliation — Request URL cache presence
+
+REPORT-001 and OBJ-001 retain partial incoming message metadata, reserved names, other private names and general descriptor inspection.
+TEST-001 retains [46 historical skips](agent-tasks/P119-cache-presence/test262-inventory.json).
+No stable gap closes.

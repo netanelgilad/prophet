@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex exec_review",
+  "verified": "b2e58129f58c513dfc49bb517d7b9fec46078d19",
+  "base": "936ba7f12c042693763443dd99bfcb6a71636c71",
+  "before": {
+    "src/node/http.ts": "2168401051e6ee0cfa46c36be493977630ccbbde22987f97e80de8a9c6b05b42",
+    "src/node/request-properties.ts": "094a738c08993c8163d90d4e60fdf20822236f8a75c5e9754fdbe2568db8f847",
+    "test/node-http-server.spec.ts": "6bc5ff3cebae633d413c4dba624313c3a86db39c4957ad183c620f552bf40deb",
+    "test/sirv-custom-ignore.spec.ts": "2789bd014f64002e2515acd947cfc93fef022518fb34fdface7acb95bef9bf05"
+  },
+  "after": {
+    "src/node/http.ts": "2168401051e6ee0cfa46c36be493977630ccbbde22987f97e80de8a9c6b05b42",
+    "src/node/request-properties.ts": "094a738c08993c8163d90d4e60fdf20822236f8a75c5e9754fdbe2568db8f847",
+    "test/node-http-server.spec.ts": "6bc5ff3cebae633d413c4dba624313c3a86db39c4957ad183c620f552bf40deb",
+    "test/sirv-custom-ignore.spec.ts": "2789bd014f64002e2515acd947cfc93fef022518fb34fdface7acb95bef9bf05"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "artifacts": {
+    "review-controls.ts": "1067c4d808f52d2909ce833b66c149ee511552a56f00e3fb2c4562805dd968ae",
+    "review-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-focused.log": "e6f8e498bc7eb31e7fb58aa9cdeea6e30bc4a9f8720fc1c2955d2804817ded29",
+    "review-extra.log": "b8eb7f01cf3a9c87c96ac43d51818d4ac1fe12a8b1d8dc412eecf4c0e4746475"
+  },
+  "checks": [
+    "PASS frozen archive. Typecheck, diff check clean. 105 tests across nine focused suites, including actual parsed HTTP requests and sirv short/long open URL expectations.",
+    "Four extra controls including live pinned Node comparisons for an inherited cache shadowed with own undefined, repeated independent request identities and reads, a symbolic method controlling the write independently of URL, and exact admitted spelling. Checked before/after request event snapshot ownership and earlier request persistence."
+  ],
+  "limitations": [
+    "Only _parsedUrl is added to allowed application names. Other leading underscores, including _parsedOriginalUrl, remain outside the domain. Request descriptors, own inspection and deletion still unsupported. Focused review only."
+  ]
+}

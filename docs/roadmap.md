@@ -1108,3 +1108,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P117](agent-tasks/P117-array-overloads/task.md) Compare the full Express Router factory and its handling of a parsed request with Node.
 
 [P118](agent-tasks/P118-router-http/task.md) A single parsed request now reaches the real Express Router. Broaden the histories and include routing conditions and incomplete branches before claiming wider coverage.
+
+[P119](agent-tasks/P119-cache-presence/task.md) Extend request-level checks to a second arrival with distinct caches and state shared across invocations.

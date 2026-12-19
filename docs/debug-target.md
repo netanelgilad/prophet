@@ -150,3 +150,7 @@ A numeric argument allocates a bounded sparse array for the Express restore help
 ## Symbolic HTTP dispatch through Express Router
 
 The CLI registers separate GET and POST handlers with the unchanged Express Router. For one parsed /items request, HEAD selects GET and reads PUBLIC_LABEL before end("items"). POST calls end("posted") without that read. The graph also retains bind failure and a waiting server. A pinned Node emit checks handler calls. Wire bytes, client receipt and arbitrary applications remain unverified.
+
+## Request URL cache presence
+
+Newly delivered requests start without a _parsedUrl key. The existing cache field is writable through the ordinary property model. Assigning undefined now creates the key on just the affected path. Other leading underscores remain outside this extension domain.

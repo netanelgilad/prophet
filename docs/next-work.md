@@ -1,8 +1,8 @@
-# Next work after P118
+# Next work after P119
 
 ## Current checkpoint
 
-A single parsed request now reaches the real Express Router. Broaden the histories and include routing conditions and incomplete branches before claiming wider coverage.
+Extend request-level checks to a second arrival with distinct caches and state shared across invocations.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
