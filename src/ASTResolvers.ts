@@ -1,4 +1,4 @@
-import { symbolDescription } from "./Object/symbol-value";
+import { iteratorKeys, symbolDescription } from "./Object/symbol-value";
 import { isOpaqueReference } from "./execution-context/opaque-reference";
 import { startSourceCall } from "./execution-context/source-sites";
 import { hasOrdinaryName } from "./Object/ordinary-names";
@@ -42,7 +42,8 @@ import { withAnalysisFailureContext } from "./execution-context/analysis-failure
 import { unimplemented } from "@deaven/unimplemented";
 import { Array as ESArray, TArray, ArrayValue } from "./array/Array";
 import { assignJoinedArray, assertOrdinaryArrayWrite } from "./array/joined-write";
-import { ordinarySpreadElements } from "./array/spread";
+import { getArrayPrototype, getArrayValuesMethod } from "./array/prototype";
+import { assertOrdinaryArrayIterator, ordinarySpreadElements } from "./array/spread";
 import { choiceOf, isChoice } from "./symbolic";
 import { evaluateBranches, BranchResult } from "./execution-context/branches";
 import { maxArrayVectorLength, getProperties, getArrayElements, ownPropertyPresence, assertModeledOwnAbsence, writeArrayElements,
@@ -205,9 +206,16 @@ function withMemberOperands(ast: ESTree.MemberExpression, context: TExecutionCon
 export function withMemberReference(
   ast: ESTree.MemberExpression, context: TExecutionContext,
   continuation: (object: Any, name: string, context: TExecutionContext) => BranchResult,
-  symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult
+  symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult,
+  iteratorRead?: (receiver: Any, method: Any, context: TExecutionContext) => BranchResult
 ): BranchResult {
   return withMemberOperands(ast, context, (object, key, branch) => {
+    if (iteratorRead && iteratorKeys.has(key)) {
+      return withValue(object, branch, (receiver, selected) => {
+        if (receiver !== getArrayPrototype()) assertOrdinaryArrayIterator(receiver, selected);
+        return iteratorRead(receiver, getArrayValuesMethod(), selected);
+      });
+    }
     if (symbolicRead && isESNumber(key) && key.value === undefined &&
         (getSymbolicArrayShape(object, branch) || choiceOf(object))) {
       return symbolicRead(object, key, branch);
@@ -217,7 +225,7 @@ export function withMemberReference(
 }
 
 export const MemberExpressionResolver: ASTResolver<ESTree.MemberExpression> = (ast, context) =>
-  withMemberReference(ast, context, readMember, readSymbolicMember);
+  withMemberReference(ast, context, readMember, readSymbolicMember, (_self, method, branch) => [method, branch]);
 
 function readSymbolicMember(object: Any, index: TESNumber,
   context: TExecutionContext): BranchResult {
@@ -437,7 +445,8 @@ export const CallExpressionResolver: ASTResolver<ESTree.CallExpression> = (ast, 
       ast.callee.type === "Identifier" && ast.callee.name === "eval", ast));
   if (ast.callee.type === "MemberExpression") {
     return withMemberReference(ast.callee, context, (receiver, name, afterReference) =>
-      bindNormal(readMember(receiver, name, afterReference), (callee, afterRead) => call(callee, afterRead, receiver)));
+      bindNormal(readMember(receiver, name, afterReference), (callee, afterRead) => call(callee, afterRead, receiver)),
+      undefined, (receiver, method, branch) => call(method, branch, receiver));
   }
   return bindNormal(evaluate(ast.callee, context), (callee, after) => call(callee, after));
 };

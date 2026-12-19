@@ -13,6 +13,7 @@ import { push } from './push';
 import { unshift } from './unshift';
 import { concat } from './concat';
 import { forEach } from './forEach';
+import { createValuesIterator } from './iterator';
 import { arrayPredicate } from './predicate';
 import { reduce } from './reduce';
 import { indexOf } from './indexOf';
@@ -58,7 +59,7 @@ const deferred = ['at', 'copyWithin', 'entries', 'fill',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduceRight',
   'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
-  'toSpliced', 'toString', 'values', 'with'];
+  'toSpliced', 'toString', 'with'];
 
 function method(name: string, length: number, implementation: Parameters<typeof ESBuiltinFunction>[0]) {
   const fn = markUnsupportedBoundaryObject(ESBuiltinFunction(implementation));
@@ -70,6 +71,12 @@ function method(name: string, length: number, implementation: Parameters<typeof 
     unmodeledPropertyReads: ['caller', 'arguments'] });
 }
 
+let valuesMethod: ReturnType<typeof method>;
+export function getArrayValuesMethod() {
+  getArrayPrototype();
+  return valuesMethod;
+}
+
 export function getArrayPrototype(): ArrayValue {
   if (prototype) return prototype;
   // Array.prototype itself is an empty array exotic. Passing its actual parent
@@ -78,7 +85,12 @@ export function getArrayPrototype(): ArrayValue {
   Object.assign(prototype, { unmodeledPropertyReads: deferred,
     unmodeledOwnPropertyInspection: 'Array.prototype descriptors',
     propertyAccess: defaultIndexedLookup });
+  valuesMethod = method('values', 0, function*(self, _args, context) {
+    return withValue(self, context, (receiver, branch) =>
+      tuple(createValuesIterator(receiver, branch), branch));
+  });
   Object.assign(prototype.properties, {
+    values: valuesMethod,
     push: method('push', 1, function*(self, args, context) { return push(self, args, context); }),
     unshift: method('unshift', 1, function*(self, args, context) { return unshift(self, args, context); }),
     reverse: method('reverse', 0, function*(self, args, context) {

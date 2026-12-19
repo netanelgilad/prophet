@@ -9,3 +9,6 @@ export function registerSymbol(value: Any, description: string) {
 export function symbolDescription(value: Any) {
   return descriptions.get(value);
 }
+
+// A fresh Symbol with the same description is a different property key.
+export const iteratorKeys = new WeakSet<Any>();

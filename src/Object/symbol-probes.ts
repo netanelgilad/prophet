@@ -15,7 +15,7 @@ import { ESString } from "../string/String";
 import { Any, Undefined, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue } from "../types";
 import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype } from "./setPrototypeOf";
-import { registerSymbol, symbolDescription } from "./symbol-value";
+import { iteratorKeys, registerSymbol, symbolDescription } from "./symbol-value";
 
 function unsupported(detail: string): never {
   throw new UnsupportedAnalysisError("Symbol " + detail);
@@ -101,7 +101,9 @@ export function createSymbolRealm() {
     modeledPrototype:true, knownAbsentOwnSymbols:[hasInstanceSymbol], modeledInheritedProperties:["call","apply"],
     unmodeledPropertyWrites:["iterator","toStringTag","prototype","call","apply"]
   })));
-  Object.assign(ctor.properties,{prototype,iterator:make("Symbol.iterator"),toStringTag:make("Symbol.toStringTag")});
+  const iterator=make("Symbol.iterator");
+  iteratorKeys.add(iterator);
+  Object.assign(ctor.properties,{prototype,iterator,toStringTag:make("Symbol.toStringTag")});
   Object.assign(prototype.properties,{constructor:ctor,toString:method});
   return { ctor, make };
 }
