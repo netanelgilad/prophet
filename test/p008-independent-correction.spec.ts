@@ -29,7 +29,7 @@ function leaves(value:any,context?:any):any[] {
 
 test("native-discovered prototype own names guard every unmodeled read and own presence",()=>{
   const names:string[]=native('process.stdout.write(JSON.stringify(Object.getOwnPropertyNames(String.prototype).sort()));');
-  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","toUpperCase","charAt","charCodeAt","includes","indexOf","lastIndexOf","normalize","replace","startsWith","substring","valueOf"];
+  const supported=["length","constructor","concat","slice","toString","trim","toLowerCase","toUpperCase","charAt","charCodeAt","includes","indexOf","lastIndexOf","match","normalize","replace","startsWith","substring","valueOf"];
   expect(names).toHaveLength(52);
   // P009 supersedes only lowercase's old deferred checkpoint. Keep the native
   // name discovery and every residual guard; assert its actual supported result.
