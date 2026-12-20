@@ -1,8 +1,8 @@
-# Next work after P209
+# Next work after P210
 
 ## Current checkpoint
 
-Implement Number.prototype.toString radix conversion and verify the 256-entry table.
+Exercise the table in unchanged qs utilities.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

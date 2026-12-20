@@ -354,3 +354,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P208 Live-key WeakMap operations](../agent-tasks/P208-weak-map/task.md) — A weak entry cannot silently acquire strong reachability when histories join.
 
 - [P209 Conditional weak and strong side-channel keys](../agent-tasks/P209-weak-channel/task.md) — The selected key controls the collection used internally. Testing both choices detects accidental sharing or deletion across stores.
+
+- [P210 Number receivers and radix conversion](../agent-tasks/P210-number-radix/task.md) — Base conversion has to observe the receiver before coercing the radix. Invalid bases can throw inside the guest program.

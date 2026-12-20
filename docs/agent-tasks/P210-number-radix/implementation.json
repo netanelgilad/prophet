@@ -1,0 +1,38 @@
+{
+  "task": "P210",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "380fd3c03bb7aa88d2a83c741dfd80457efce12b",
+  "head": "380fd3c03bb7aa88d2a83c741dfd80457efce12b",
+  "base": "0fdb903a13f89c7a0fed9961a67d86d6f5759255",
+  "before": {
+    "src/Object/prototype.ts": "7c6f9e4b1c68ec52540a8d60f9e4e37f56ca170c572114d0d7ff760a078257a0",
+    "src/number/Number.ts": "ab9097e9cefc490f656d20895c1b6f52b8cf75bc6d6a91836440c0de590dac61",
+    "src/number/toString.ts": "34fe85a7ce98b7e87c3cddf99edb7539bf61ad6e2d29a24622c0a7a2d8802cea",
+    "test/legacy-intrinsic-boundaries.spec.ts": "4e74e32cc7941b54b00411ede04bfbada45584b2ab6fdc025ff08f0a92153d42",
+    "test/number-to-string.spec.ts": "b10f38284fe2f5e12b019c73ecf50e4d6ef29dae0c7352b55b51f80ecc0b6fa1",
+    "test/sloppy-receiver-boxing.spec.ts": "1adbd0b181a4a40f72683e9164a89346c9d032db78dd6bcfa7a916551ced210e",
+    "test/test262.spec.ts": "09590eabf079142283c32f618f27fc3bfdc1eefd6fa3ca8e517f0230f3b2b841"
+  },
+  "after": {
+    "src/Object/prototype.ts": "7c6f9e4b1c68ec52540a8d60f9e4e37f56ca170c572114d0d7ff760a078257a0",
+    "src/number/Number.ts": "ab9097e9cefc490f656d20895c1b6f52b8cf75bc6d6a91836440c0de590dac61",
+    "src/number/toString.ts": "34fe85a7ce98b7e87c3cddf99edb7539bf61ad6e2d29a24622c0a7a2d8802cea",
+    "test/legacy-intrinsic-boundaries.spec.ts": "4e74e32cc7941b54b00411ede04bfbada45584b2ab6fdc025ff08f0a92153d42",
+    "test/number-to-string.spec.ts": "b10f38284fe2f5e12b019c73ecf50e4d6ef29dae0c7352b55b51f80ecc0b6fa1",
+    "test/sloppy-receiver-boxing.spec.ts": "1adbd0b181a4a40f72683e9164a89346c9d032db78dd6bcfa7a916551ced210e",
+    "test/test262.spec.ts": "09590eabf079142283c32f618f27fc3bfdc1eefd6fa3ca8e517f0230f3b2b841"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "21 tests failed before implementation. Final 236/236 tests passed across ten focused suites, including native comparisons for 35 radices and 256 hex pairs, symbolic equal and differing representations, range validation, effect order, incompatible receiver and explicit unsupported/budget guards. Cold node bin/prophet.js --help, tsc --noEmit and git diff --check passed.",
+    "49 complete upstream files in Number/prototype/toString verified from yarn.lock revision 47bf9d1db9f6e7632120ac1b1946ad092e6c214e and archive hashes. Baseline 0 green, final 2, no losses, both additions activated. 160 active Number modes passed. 47 files still inactive including 3 blocked on harness metadata. Pinned Node 98/98 modes passed.",
+    "Isolated Jest probe on unchanged qs/lib/utils and pinned Express dependency tree of 689 files SHA-256 f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a. Native Node and Prophet agree on true after hex-table setup and side-channel markOverflow/isOverflow. Baseline stopped at Value is not callable. Final reached 72 source paths including entry."
+  ],
+  "limitations": [
+    "Primitive number receivers, Number.prototype and verified sloppy numeric boxes. No new Number wrapper construction. Decimal concrete formatting and radix 2\u201336 safe integers or nonfinite inputs. Other nondecimal formatting remains unsupported. No open numeric rendering or open radix proof. Classified ordinary radix conversion only, no custom Symbol.toPrimitive.",
+    "At most 16 nested calls and 16 levels or 256 visits of the local selection walker. Unsupported metadata and prototype writes. No Express or whole application coverage claim. No full suite run by implementer."
+  ],
+  "nativeMismatches": []
+}

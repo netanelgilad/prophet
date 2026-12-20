@@ -3653,3 +3653,9 @@ No stable gap closes.
 LIB-001, SYM-001 and REPORT-001 retain arbitrary keys, collector effects, primitive numeric method lookup and complete Express startup. The generic not-callable diagnostic here is an analysis stop.
 TEST-001 retains [46 historical skips](agent-tasks/P209-weak-channel/test262-inventory.json).
 No stable gap closes.
+
+## P210 reconciliation — Number receivers and radix conversion
+
+LIB-001 and SYM-001 retain open numeric rendering and radix, wrapper construction and custom primitive conversion. Nondecimal finite inputs require safe integers. Nested calls and selection depth are limited to 16 and selection visits to 256. Replacing Number.prototype can still raise a raw host error and lose an alternative. Treat this inherited failure as incomplete analysis. See the [survey](agent-tasks/P210-number-radix/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P210-number-radix/test262-inventory.json).
+No stable gap closes.

@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P210 Number receivers and radix conversion
+
+[Task](P210-number-radix/task.md), [review](P210-number-radix/review.md)
+and [validation](P210-number-radix/evidence.json). Codex uppercase_review implemented numeric rendering and the matching whole-file checks.
+Codex exec_review independently reviewed the change.
+
 ## P209 Conditional weak and strong side-channel keys
 
 [Task](P209-weak-channel/task.md), [review](P209-weak-channel/review.md)

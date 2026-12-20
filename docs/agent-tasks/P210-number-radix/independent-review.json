@@ -1,0 +1,48 @@
+{
+  "task": "P210",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "0fdb903a13f89c7a0fed9961a67d86d6f5759255",
+  "head": "380fd3c03bb7aa88d2a83c741dfd80457efce12b",
+  "verified": "380fd3c03bb7aa88d2a83c741dfd80457efce12b",
+  "before": {
+    "src/Object/prototype.ts": "7c6f9e4b1c68ec52540a8d60f9e4e37f56ca170c572114d0d7ff760a078257a0",
+    "src/number/Number.ts": "ab9097e9cefc490f656d20895c1b6f52b8cf75bc6d6a91836440c0de590dac61",
+    "src/number/toString.ts": "34fe85a7ce98b7e87c3cddf99edb7539bf61ad6e2d29a24622c0a7a2d8802cea",
+    "test/legacy-intrinsic-boundaries.spec.ts": "4e74e32cc7941b54b00411ede04bfbada45584b2ab6fdc025ff08f0a92153d42",
+    "test/number-to-string.spec.ts": "b10f38284fe2f5e12b019c73ecf50e4d6ef29dae0c7352b55b51f80ecc0b6fa1",
+    "test/sloppy-receiver-boxing.spec.ts": "1adbd0b181a4a40f72683e9164a89346c9d032db78dd6bcfa7a916551ced210e",
+    "test/test262.spec.ts": "09590eabf079142283c32f618f27fc3bfdc1eefd6fa3ca8e517f0230f3b2b841"
+  },
+  "after": {
+    "src/Object/prototype.ts": "7c6f9e4b1c68ec52540a8d60f9e4e37f56ca170c572114d0d7ff760a078257a0",
+    "src/number/Number.ts": "ab9097e9cefc490f656d20895c1b6f52b8cf75bc6d6a91836440c0de590dac61",
+    "src/number/toString.ts": "34fe85a7ce98b7e87c3cddf99edb7539bf61ad6e2d29a24622c0a7a2d8802cea",
+    "test/legacy-intrinsic-boundaries.spec.ts": "4e74e32cc7941b54b00411ede04bfbada45584b2ab6fdc025ff08f0a92153d42",
+    "test/number-to-string.spec.ts": "b10f38284fe2f5e12b019c73ecf50e4d6ef29dae0c7352b55b51f80ecc0b6fa1",
+    "test/sloppy-receiver-boxing.spec.ts": "1adbd0b181a4a40f72683e9164a89346c9d032db78dd6bcfa7a916551ced210e",
+    "test/test262.spec.ts": "09590eabf079142283c32f618f27fc3bfdc1eefd6fa3ca8e517f0230f3b2b841"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive typecheck, 334 focused checks in 13 suites including CLI imports, primitive reads and boxing. CLI --help and fresh 256 conversion table with side effects verified true in CLI and pinned Node. Unchanged qs/lib/utils overflow controls pass with source hashes. All seven reviewed paths are byte-identical on ab2c841.",
+    "Independent before and after surveys. 49 complete files, 92 attempted modes, 3 metadata blocked. 2 newly green whole files, 4/4 active modes, all 98 pinned native modes pass.",
+    "385 additional pinned native base comparisons across 11 values and 35 radices. 20/21 extra controls passed, including inherited function metadata write guards, inherited Number.prototype tag, conversion order, abrupt coercions, wrong receivers and conditional unsupported paths. Remaining constructor reassignment case reproduced on baseline and after change."
+  ],
+  "survey": {
+    "head": "380fd3c03bb7aa88d2a83c741dfd80457efce12b",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 49,
+    "modes": 92,
+    "green": 2,
+    "metadataBlocked": 3,
+    "active": 2,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "limitations": [
+    "The pre-existing raw host Error on Number.prototype={} drops a sibling branch. This concerns replacement of the constructor prototype itself, separately from typed guards on Number.prototype.toString and its metadata. Both 0fdb903 and 380fd3c fail the same review-legacy.ts control.",
+    "No new Number wrapper construction, arbitrary object conversions, open number rendering or fractional/unsafe integer nondecimal rendering. No full suite."
+  ]
+}

@@ -418,3 +418,7 @@ WeakMap get, set, has and delete operate on live keys under explicit eligibility
 ## Conditional weak and strong side-channel keys
 
 The unchanged side-channel packages keep object and string keys independent. The next incomplete Express step is the call to i.toString(16) in qs.
+
+## Number receivers and radix conversion
+
+The qs loop builds hexadecimal strings through numeric method dispatch for all 256 entries.
