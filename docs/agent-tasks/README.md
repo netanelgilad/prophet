@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P242 FormData construction and conditional URL parsing
+
+[Task](P242-form-data-construction/task.md), [review](P242-form-data-construction/review.md)
+and [validation](P242-form-data-construction/evidence.json). Codex exec_review migrated the package checks after getter support.
+Codex root independently reviewed the change.
+
 ## P241 Fresh getters and inherited receivers
 
 [Task](P241-ordinary-getters/task.md), [review](P241-ordinary-getters/review.md)

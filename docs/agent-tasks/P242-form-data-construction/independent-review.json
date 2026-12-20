@@ -1,0 +1,21 @@
+{
+  "task": "P242",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "6d486f935ba5ea6d682acaf40c85273248b5b516",
+  "head": "4709bf5b610c934528bdc6313f53da5c6924a67b",
+  "verified": "4709bf5b610c934528bdc6313f53da5c6924a67b",
+  "before": {
+    "test/form-data-import.spec.ts": "101a8a9374141972b60e8e9a8e52993560745f14fb7be7c526f912e7c040f2e5"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "101a8a9374141972b60e8e9a8e52993560745f14fb7be7c526f912e7c040f2e5"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Checked native interception, source manifest, shared inheritance event identities, mutable constructor snapshot, conditional call and skipped branch. Four checks plus a reversed selector with construction before the branch passed on the final P241 runtime."
+  ],
+  "limitations": [
+    "A pending url.parse is not an HTTP invocation. Options and transport remain unproven."
+  ]
+}

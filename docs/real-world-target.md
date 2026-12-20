@@ -799,3 +799,7 @@ The pinned form-data 2.3.3 tree stops at the delayed-stream readable getter. Nat
 ## Protocol getter definition in unchanged Express
 
 Express reaches request.js physical line 520 from the protocol definition at physical line 306, with 1158 startup calls. The skipped path reads only LOAD. Neither path asserts a completed server.
+
+## FormData construction and conditional URL parsing
+
+Unchanged form-data 2.3.3 loads and constructs an empty form. On the selected string submission branch the package calls url.parse with the supplied HTTP or HTTPS URL. The parse remains unfinished and the skipped branch returns normally.

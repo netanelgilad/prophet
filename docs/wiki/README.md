@@ -418,3 +418,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P240 Protocol getter definition in unchanged Express](../agent-tasks/P240-express-protocol/task.md) — Definition of a getter is a separate operation from calling it with a request receiver.
 
 - [P241 Fresh getters and inherited receivers](../agent-tasks/P241-ordinary-getters/task.md) — Reading a getter twice can cause two effects. Copying its internal record or caching the first result would both be wrong.
+
+- [P242 FormData construction and conditional URL parsing](../agent-tasks/P242-form-data-construction/task.md) — Changes to a constructor after loading must leave the earlier inheritance return snapshot intact.

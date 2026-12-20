@@ -3845,3 +3845,9 @@ No stable gap closes.
 LIB-001, SYM-001 and HTTP-005 retain setters, redefinitions, descriptor-map accessors and exotic objects. Spread checks visibility again after each getter. Legacy sandbox copies and stored header overlays stop when accessors or mutations prevent safe reads. Getter storage inspections stop after 512 checks. Review evidence records further recursion and spread limits. See the [survey](agent-tasks/P241-ordinary-getters/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P241-ordinary-getters/test262-inventory.json).
 No stable gap closes.
+
+## P242 reconciliation — FormData construction and conditional URL parsing
+
+TARGET-001 and HTTP-005 retain the protocol URL parser, multipart boundary generation and client invocation. An options-object probe stops at an unknown Stream property. No request is inferred from a pending parse.
+TEST-001 retains [46 historical skips](agent-tasks/P242-form-data-construction/test262-inventory.json).
+No stable gap closes.

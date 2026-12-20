@@ -1,8 +1,8 @@
-# Next work after P241
+# Next work after P242
 
 ## Current checkpoint
 
-Exercise property access through unchanged package code and compare conditional effects.
+Compare a bounded legacy protocol URL domain with pinned Node before moving to multipart handling.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
