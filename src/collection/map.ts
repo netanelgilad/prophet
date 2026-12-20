@@ -31,6 +31,11 @@ export function mapOperation(target: WithProperties, method: string, args: Any[]
       yes => visit(data.consequent, key, yes, depth + 1),
       no => visit(data.alternate, key, no, depth + 1));
     const entries = data.entries;
+    // Empty leaves may be shared by both brands at a branch join. Nonempty
+    // entries must preserve their reachability semantics on every read.
+    if (entries.length && (data.weak === true) !== (name === "WeakMap")) {
+      throw new UnsupportedAnalysisError("Map storage does not match the receiver brand");
+    }
     if (method === "get size") return [ESNumber(entries.length), branch];
     if (method === "keys" || method === "values" || method === "entries") {
       if (entries.length) throw new UnsupportedAnalysisError("Non-empty Map iteration");
