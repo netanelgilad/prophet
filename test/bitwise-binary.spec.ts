@@ -260,3 +260,27 @@ for (const op of [">>", "&"]) {
     }
   });
 }
+
+test("conditional symbol failure takes precedence over an unsupported right conversion", () => {
+  const [done] = run(`
+    let n=0,caught=false;
+    const left=flag?Symbol("no"):8;
+    try { left >> (n++, opaque); } catch(e) { caught=e instanceof TypeError; }
+    const proof=caught && n===1;
+  `, {flag:ESBoolean(), opaque:{}});
+  if (!isForkedCompletion(done)) throw Error("Expected divergent conversion paths");
+  expect(done.consequent[1].value.scope.proof).toMatchObject({value:true});
+  expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.n).toMatchObject({value:1});
+  expect(done.alternate[1].value.scope.caught).toMatchObject({value:false});
+});
+
+test("sign extraction and masking distinguish all independent input choices", () => {
+  const scope = prove(`
+    const x=negative?-65:128, y=wide?7:6;
+    const result=(x>>y)&63;
+    const proof=negative ? (wide?result===63:result===62) : (wide?result===1:result===2);
+    const uncertain=result===63;
+  `, {negative:ESBoolean(),wide:ESBoolean()});
+  expect(scope.uncertain).toMatchObject({value:undefined});
+});
