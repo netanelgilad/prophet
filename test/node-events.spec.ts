@@ -679,10 +679,17 @@ for(const expr of ["Object.getOwnPropertyNames(E)", "Object.getOwnPropertyNames(
   });
 }
 
-for(const change of ["copy","heap","presence","new","getter","slot","table"]) {
+for(const change of ["copy","heap","presence","new","getter","slot","table","order","hidden","flags","writable","configurable","wrapper","accessor"]) {
   test("prototype names require pristine registered state: "+change,()=>{
     const p:any=createEventEmitterModel().module.properties.prototype;
     let reads=0;
+    if(change==="order"){const on=p.properties.on;delete p.properties.on;p.properties.on=on;}
+    if(change==="hidden")Object.defineProperty(p.properties,"secret",{value:ESBoolean(true)});
+    if(change==="flags")Object.defineProperty(p.properties,"on",{enumerable:false});
+    if(change==="writable")Object.defineProperty(p.properties,"on",{writable:false});
+    if(change==="configurable")Object.defineProperty(p.properties,"on",{configurable:false});
+    if(change==="wrapper")Object.defineProperty(p,"properties",{writable:false});
+    if(change==="accessor")Object.defineProperty(p,"properties",{get(){reads++;throw Error("unexpected table getter");}});
     if(change==="getter")Object.defineProperty(p.properties,"on",{get(){reads++;throw Error("unexpected host getter");}});
     if(change==="slot")p.properties.on=p.properties.once;
     if(change==="new")p.properties.extra=ESBoolean(true);

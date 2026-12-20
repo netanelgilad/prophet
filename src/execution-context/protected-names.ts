@@ -16,7 +16,9 @@ export function registerProtectedNames(target: WithProperties, names: ReadonlyAr
   const table = target.properties;
   const slots = Object.getOwnPropertyNames(table).map((name): [string, unknown] => {
     const slot = Object.getOwnPropertyDescriptor(table, name)!;
-    if (!keys.has(name) || !("value" in slot)) throw Error("Missing protected host property evidence");
+    if (!keys.has(name) || !("value" in slot) || !slot.writable || !slot.enumerable || !slot.configurable) {
+      throw Error("Missing protected host property evidence");
+    }
     return [name, slot.value];
   });
   if (keys.size !== names.length || certificates.has(target)) throw Error("Duplicate protected host property evidence");
@@ -27,12 +29,15 @@ export function protectedNames(target: object, context: TExecutionContext): Read
   const record = certificates.get(target);
   if (!record) return undefined;
   const {table, slots} = record;
+  const wrapper = Object.getOwnPropertyDescriptor(target, "properties");
+  const currentNames = Object.getOwnPropertyNames(table);
   if (context.value.heap && context.value.heap.has(target) ||
-      (Object.getOwnPropertyDescriptor(target, "properties") || {}).value !== table ||
-      Object.getOwnPropertyNames(table).length !== slots.length ||
-      slots.some(([name, original]) => {
+      !wrapper || wrapper.value !== table || !wrapper.writable || !wrapper.enumerable || !wrapper.configurable ||
+      currentNames.length !== slots.length ||
+      slots.some(([name, original], index) => {
         const current = Object.getOwnPropertyDescriptor(table, name);
-        return !current || !("value" in current) || current.value !== original;
+        return currentNames[index] !== name || !current || !("value" in current) ||
+          !current.writable || !current.enumerable || !current.configurable || current.value !== original;
       })) {
     throw new UnsupportedAnalysisError("Object.getOwnPropertyNames requires an unchanged protected host object");
   }
