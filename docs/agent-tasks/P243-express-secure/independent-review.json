@@ -1,0 +1,25 @@
+{
+  "task": "P243",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "dc1742d1f286666410c6405b7397ef40d1d3fe0a",
+  "head": "ee7a0113525582364467716b199eeacaec6e6e0e",
+  "verified": "ee7a0113525582364467716b199eeacaec6e6e0e",
+  "merged": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "before": {
+    "test/express-import.spec.ts": "c2a7e352f848e17fdf758b4cea9463b79c8ec39c530ea23c7cd1bc807fdbbc30"
+  },
+  "after": {
+    "test/express-import.spec.ts": "c2a7e352f848e17fdf758b4cea9463b79c8ec39c530ea23c7cd1bc807fdbbc30"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Identical express-import.spec.ts in ee7a011 and a184395. Replayed on frozen a184395, including P241 getter corrections. Typecheck on clean archive before adding test-only scratch. Earlier transcription with unused scratch declarations omitted from typecheck.",
+    "All three changed specs passed against VM and CLI. Full import stops on response.js:44:24 ServerResponse lookup after 22 captures, with 1069 DEBUG_MIME calls. Skipped LOAD branch retains just the selector. Additional reversed TLS yes/no check with separate always-secure receiver and strict trust proxy key passed both VM and CLI.",
+    "Native Node independent control verified actual inheritance, protocol and secure on two receivers and repeated evaluation after mutation. Calls from request.js:454 and response.js:18 precede response.js:43 ServerResponse lookup."
+  ],
+  "limitations": [
+    "Trusted proxy branch not exercised, two explicit connection values only. No full Express import or response dispatch claimed. Focused suite only."
+  ]
+}

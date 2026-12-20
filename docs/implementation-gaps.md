@@ -3851,3 +3851,9 @@ No stable gap closes.
 TARGET-001 and HTTP-005 retain the protocol URL parser, multipart boundary generation and client invocation. An options-object probe stops at an unknown Stream property. No request is inferred from a pending parse.
 TEST-001 retains [46 historical skips](agent-tasks/P242-form-data-construction/test262-inventory.json).
 No stable gap closes.
+
+## P243 reconciliation — Inherited protocol and secure getters in Express
+
+HTTP-005 and TARGET-001 retain a supplied connection object, proxy trust disabled, two encryption states, and an unfinished ServerResponse lookup during full import. The program does not perform TLS or dispatch a live request.
+TEST-001 retains [46 historical skips](agent-tasks/P243-express-secure/test262-inventory.json).
+No stable gap closes.

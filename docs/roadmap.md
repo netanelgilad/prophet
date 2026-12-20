@@ -1418,3 +1418,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P241](agent-tasks/P241-ordinary-getters/task.md) Exercise property access through unchanged package code and compare conditional effects.
 
 [P242](agent-tasks/P242-form-data-construction/task.md) Compare a bounded legacy protocol URL domain with pinned Node before moving to multipart handling.
+
+[P243](agent-tasks/P243-express-secure/task.md) Resolve the native response prototype and validate extension lookup before claiming a complete Express import.

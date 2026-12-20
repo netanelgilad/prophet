@@ -420,3 +420,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P241 Fresh getters and inherited receivers](../agent-tasks/P241-ordinary-getters/task.md) — Reading a getter twice can cause two effects. Copying its internal record or caching the first result would both be wrong.
 
 - [P242 FormData construction and conditional URL parsing](../agent-tasks/P242-form-data-construction/task.md) — Changes to a constructor after loading must leave the earlier inheritance return snapshot intact.
+
+- [P243 Inherited protocol and secure getters in Express](../agent-tasks/P243-express-secure/task.md) — A caller's conditional read can depend on two getters in a dependency. Both must see the supplied receiver.

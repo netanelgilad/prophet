@@ -803,3 +803,7 @@ Express reaches request.js physical line 520 from the protocol definition at phy
 ## FormData construction and conditional URL parsing
 
 Unchanged form-data 2.3.3 loads and constructs an empty form. On the selected string submission branch the package calls url.parse with the supplied HTTP or HTTPS URL. The parse remains unfinished and the skipped branch returns normally.
+
+## Inherited protocol and secure getters in Express
+
+The unmodified Express request module computes secure via protocol. With proxy trust disabled, a caller reads LABEL only for the supplied encrypted connection. The complete import reaches express/lib/response.js line 43 after 186 dependency files and 1162 calls. It stops at the ServerResponse lookup and still returns false when loading is skipped.

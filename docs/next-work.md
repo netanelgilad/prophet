@@ -1,8 +1,8 @@
-# Next work after P242
+# Next work after P243
 
 ## Current checkpoint
 
-Compare a bounded legacy protocol URL domain with pinned Node before moving to multipart handling.
+Resolve the native response prototype and validate extension lookup before claiming a complete Express import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

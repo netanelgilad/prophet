@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P243 Inherited protocol and secure getters in Express
+
+[Task](P243-express-secure/task.md), [review](P243-express-secure/review.md)
+and [validation](P243-express-secure/evidence.json). Codex root tested the request module and updated the complete import. Codex exec_review independently compared native and interpreted receivers.
+Codex exec_review independently reviewed the change.
+
 ## P242 FormData construction and conditional URL parsing
 
 [Task](P242-form-data-construction/task.md), [review](P242-form-data-construction/review.md)
