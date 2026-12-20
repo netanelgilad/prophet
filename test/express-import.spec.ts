@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and follows get-intrinsic to the async-function module format",()=>{
+test("Express loads the Router and follows the module-sync wrapper to an async function expression",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("CommonJS loading of ES modules is not yet supported");
+  expect(result.diagnostic).toBe("Async functions are not yet supported");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the ES module boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/get-intrinsic/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:155}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the async function boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/async-function/index.js"),
+      node:{type:"FunctionExpression",loc:{start:{line:5}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -260,7 +260,7 @@ test("Express loads the Router and follows get-intrinsic to the async-function m
     "function-bind/index.js","function-bind/implementation.js",
     "call-bind-apply-helpers/functionCall.js","call-bind-apply-helpers/actualApply.js",
     "call-bind-apply-helpers/functionApply.js","call-bind-apply-helpers/reflectApply.js",
-    "async-function/package.json"].map(file=>"node_modules/"+file);
+    "async-function/package.json","async-function/require.mjs","async-function/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -269,14 +269,14 @@ test("Express loads the Router and follows get-intrinsic to the async-function m
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported ES module load",()=>{
+test("a skipped Express import completes alongside an unsupported async function expression",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="CommonJS loading of ES modules is not yet supported";
+  const diagnostic="Async functions are not yet supported";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
