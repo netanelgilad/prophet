@@ -1,8 +1,8 @@
-# Next work after P186
+# Next work after P187
 
 ## Current checkpoint
 
-Enable empty Map and Set construction with guarded iterator identities.
+Follow parseFloat in get-intrinsic and check Set on its own.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -7,7 +7,7 @@ files from the installed Test262 package. `yarn.lock` pins that package to commi
 `47bf9d1db9f6e7632120ac1b1946ad092e6c214e`. It is a small conformance baseline;
 the remaining historical selections are explicitly skipped.
 
-The active corpus contains **2870 complete files / 5652 strictness variants**,
+The active corpus contains **2907 complete files / 5726 strictness variants**,
 including 182 parse-negative files / 348 variants. The 46 historical skipped files
 remain unchanged. The installed pinned `test/` tree contains 36,091 `.js` files,
 or **35,960 after excluding names ending `_FIXTURE.js`**: 19,328 under language,
@@ -679,3 +679,5 @@ records nine variants that differ from pinned Node.
 [P184 survey](../../docs/agent-tasks/P184-global-isfinite/candidates.json) — 11 of 32 complete files pass. The active corpus grows by 6 files and 12 variants.
 
 [P185 survey](../../docs/agent-tasks/P185-json-parse/candidates.json) — 38 of 64 complete files pass. The active corpus grows by 38 files and 76 variants.
+
+[P187 survey](../../docs/agent-tasks/P187-empty-collections/candidates.json) — 42 of 385 complete files pass. The active corpus grows by 37 files and 74 variants.

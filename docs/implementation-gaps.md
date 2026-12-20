@@ -3515,3 +3515,9 @@ No stable gap closes.
 LIB-001, OBJ-001, REPORT-001 and TEST-001 retain Map construction, full Express startup, invalid-text error formatting, arbitrary JSON inputs and unresolved paths. This proof covers two declared valid texts.
 TEST-001 retains [46 historical skips](agent-tasks/P186-json-package/test262-inventory.json).
 No stable gap closes.
+
+## P187 reconciliation — Empty Map and Set construction
+
+LIB-001, OBJ-001 and TEST-001 retain iterable initializers, mutation, iteration callbacks, advancing the iterator and remaining upstream cases. Only absent, null or undefined initializers are admitted. See the [survey](agent-tasks/P187-empty-collections/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P187-empty-collections/test262-inventory.json).
+No stable gap closes.

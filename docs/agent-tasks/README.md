@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P187 Empty Map and Set construction
+
+[Task](P187-empty-collections/task.md), [review](P187-empty-collections/review.md)
+and [validation](P187-empty-collections/evidence.json). Codex exec_review added branded empty collections and shared iterator identity.
+Codex uppercase_review independently reviewed the change.
+
 ## P186 Conditional JSON data through a real dependency
 
 [Task](P186-json-package/task.md), [review](P186-json-package/review.md)

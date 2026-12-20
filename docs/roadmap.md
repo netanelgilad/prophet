@@ -1288,3 +1288,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P185](agent-tasks/P185-json-parse/task.md) Check observable data keys through unchanged package code.
 
 [P186](agent-tasks/P186-json-package/task.md) Enable empty Map and Set construction with guarded iterator identities.
+
+[P187](agent-tasks/P187-empty-collections/task.md) Follow parseFloat in get-intrinsic and check Set on its own.

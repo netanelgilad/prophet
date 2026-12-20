@@ -1,0 +1,40 @@
+{
+  "task": "P187",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "98ae049d01b0ef9f26ed3407661ca4565e89a887",
+  "head": "950a8f7b2743bd70c0819d2b60eb40131fb23372",
+  "verified": "950a8f7b2743bd70c0819d2b60eb40131fb23372",
+  "before": {
+    "src/ASTResolvers.ts": "be6bd22fa7dd11e9be9b12bad53c15a6be70bb388164f181446c3a89056705a7",
+    "src/array/iterator.ts": "e3f4d9be87a8016f8572848dec91f9f641588be9a1adf77cba8c49209fd12c4d",
+    "src/collection/intrinsics.ts": "ea5262a113d2c30bcc2c94149d24ead8d37fdef3123550c495bff2218ce813c3",
+    "src/iterator.ts": "89d61e58cde8f5fd9b0d67509a6521ef30a3e72f29a0d9d545274410b48d212b",
+    "src/types.ts": "d9fee31cfe5883b8ac3937bd5751d6c10d28d729cb0dc4c0ce4333da2940f254",
+    "test/collection-probes.spec.ts": "6a5eaac63bcb7ac80026d8e2ba7d451b4dca5278e3b19128ae0fdda8712f3a7a",
+    "test/empty-collections.spec.ts": "fd1746f48044a858ffa9f4ce10e816677bae16d5f6bc0593a2a52ed16516079b",
+    "test/test262.spec.ts": "15405edc313cdee405f782739ae2a0591332a764d8763a72ea4a5dff468fa48f"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "be6bd22fa7dd11e9be9b12bad53c15a6be70bb388164f181446c3a89056705a7",
+    "src/array/iterator.ts": "e3f4d9be87a8016f8572848dec91f9f641588be9a1adf77cba8c49209fd12c4d",
+    "src/collection/intrinsics.ts": "ea5262a113d2c30bcc2c94149d24ead8d37fdef3123550c495bff2218ce813c3",
+    "src/iterator.ts": "89d61e58cde8f5fd9b0d67509a6521ef30a3e72f29a0d9d545274410b48d212b",
+    "src/types.ts": "d9fee31cfe5883b8ac3937bd5751d6c10d28d729cb0dc4c0ce4333da2940f254",
+    "test/collection-probes.spec.ts": "6a5eaac63bcb7ac80026d8e2ba7d451b4dca5278e3b19128ae0fdda8712f3a7a",
+    "test/empty-collections.spec.ts": "fd1746f48044a858ffa9f4ce10e816677bae16d5f6bc0593a2a52ed16516079b",
+    "test/test262.spec.ts": "15405edc313cdee405f782739ae2a0591332a764d8763a72ea4a5dff468fa48f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Fresh frozen git archive with matching eight-file SHA256 maps. tsc --noEmit and git diff --check clean. 211 focused checks in 8 suites plus 14 separate guard checks passed.",
+    "Pinned differential instance identity, aliases, borrowed calls, shared iterator prototype, wrong brand TypeError and effect order. Independent conditional probes include mixed array/collection lookup, guarded initializer, mismatched brands, copied and inherited size hooks, path-local prototype changes and overridden symbol tables.",
+    "Verified locked Test262 files and harness. Independent baseline and final 385-file 581-mode surveys byte-identical to author results, 5 to 42 whole green, 37 newly active, all 84 selected modes passed, 88 metadata blocked. Independent native differential replay matched all 757 modes.",
+    "Locked get-intrinsic sources verified, pinned native iterator identities true. VM advances from line 99 Map construction to parseFloat availability at line 104. Set checks isolated, not reached in get-intrinsic."
+  ],
+  "limitations": [
+    "Only nullish or omitted initializers with empty immutable instances in one intrinsic realm. Iterable initializers, entries data, .next(), collection mutation, forEach callbacks and custom symbol behavior remain unsupported."
+  ],
+  "findings": []
+}

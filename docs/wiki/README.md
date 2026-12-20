@@ -308,3 +308,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P185 Bounded JSON parsing](../agent-tasks/P185-json-parse/task.md) — An own __proto__ data key does not change the parsed object prototype. Only module loading strips a leading BOM.
 
 - [P186 Conditional JSON data through a real dependency](../agent-tasks/P186-json-package/task.md) — A useful package proof should change when only one branch or both branches violate the assertion.
+
+- [P187 Empty Map and Set construction](../agent-tasks/P187-empty-collections/task.md) — An inherited size getter needs the original branded receiver. Copied object metadata cannot establish that identity.

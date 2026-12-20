@@ -326,3 +326,7 @@ JSON.parse builds fresh VM data for known strings. A syntax failure produces a g
 ## Conditional JSON data through a real dependency
 
 The unchanged json-parse-better-errors 1.0.2 package parses two known text alternatives. The declared input flag predicts the last duplicate value and nested data. An own __proto__ key leaves the object prototype intact. Error rewriting remains outside the test.
+
+## Empty Map and Set construction
+
+A fresh empty Map or Set now retains a branded identity, its zero size and guarded iterator factory. The dependency reaches parseFloat after the Map probe.
