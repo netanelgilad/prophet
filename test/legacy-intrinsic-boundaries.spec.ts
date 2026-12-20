@@ -35,8 +35,14 @@ test("Number conversion works through the original constructor aliases", () => {
   expect(context.value.scope.proof).toMatchObject({ value: true });
 });
 
+test("Number.prototype.valueOf remains an explicit analysis boundary", () => {
+  expect(run("Number.prototype.valueOf")[0]).toMatchObject({
+    type: "ExecutionBoundary", kind: "unsupported", message: expect.stringContaining("Number prototype API")
+  });
+});
+
 test.each([
-  "Number.MAX_VALUE", "Number.isFinite", "Number.prototype.valueOf",
+  "Number.MAX_VALUE", "Number.isFinite",
   "const alias = Number; alias.MAX_VALUE"
 ])("partial intrinsic API members do not become fabricated absent properties: %s", source => {
   expect(() => run(source)).toThrow(/not yet supported|unmodeled/i);

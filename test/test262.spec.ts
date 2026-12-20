@@ -1037,6 +1037,9 @@ const activeCorpus = [
   "built-ins/BigInt/new-target-throws.js",
   "built-ins/BigInt/tostring-throws.js",
   "built-ins/BigInt/valueof-throws.js",
+  // P210 Number.prototype.toString incompatible receivers.
+  "built-ins/Number/prototype/toString/S15.7.4.2_A4_T04.js",
+  "built-ins/Number/prototype/toString/S15.7.4.2_A4_T05.js",
   // P130 Number calls and conversion.
   "built-ins/Number/isNaN/nan.js",
   "built-ins/Number/isNaN/not-nan.js",

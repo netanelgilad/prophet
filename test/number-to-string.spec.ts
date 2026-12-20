@@ -105,3 +105,27 @@ test("recursive numeric rendering is bounded independently of subsequent calls",
   expect(done.consequent[0]).toMatchObject({kind:"budget"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+test("radix effects survive an open number, and invalid radix still throws",()=>{
+  const [done]=evaluateCode(`
+    let n=0,caught=false;
+    try{open.toString({valueOf(){n++;return flag?16:40;}});}catch(e){caught=e instanceof RangeError;}
+    const proof=caught && n===1;
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),open:ESNumber()}));
+  if(!isForkedCompletion(done))throw Error("Expected a guarded completion");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("unknown receiver internal slots cannot prove a catchable failure or coerce the radix",()=>{
+  const [done]=evaluateCode(`
+    let n=0,caught=false;
+    try{Number.prototype.toString.call(flag?opaque:{},{valueOf(){n++;return 2;}});}catch(e){caught=e instanceof TypeError;}
+    const proof=caught && n===0;
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),opaque:opaqueReference(ESObject())}));
+  if(!isForkedCompletion(done))throw Error("Expected an uncertain receiver");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.n).toMatchObject({value:0});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
