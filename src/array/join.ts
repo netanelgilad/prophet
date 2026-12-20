@@ -74,7 +74,9 @@ export function* join(self: TArray<any>, args: Any[], execContext: TExecutionCon
         return arrayBoundary("join requires modeled array elements");
       }
       const elements = getArrayElements(array, context);
-      if (!elements) return undefined;
+      // A missing layout can hide a conditional Symbol or an effectful
+      // object. An open string would incorrectly assert normal completion.
+      if (!elements) return arrayBoundary("join requires known element positions");
       if (elements.length > visits) throw new ExecutionBudgetError("Array.join exceeds visit budget");
       assertNoInheritedArrayElements(array, elements, context);
       active.add(array);

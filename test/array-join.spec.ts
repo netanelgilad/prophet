@@ -1,3 +1,4 @@
+import { execFileSync } from "child_process";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -87,4 +88,26 @@ test("custom or uncertain nested conversions cannot be bypassed by a choice",()=
   if(!isForkedCompletion(done))throw Error("Expected a guarded nested conversion");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+for(const [setup,target] of [
+  ["const x=[];if(a)x[0]=Symbol();","x"],
+  ["const x=new Array(1);if(a)x[0]=Symbol();","x"],
+  ["const x=[];if(a)x[0]={toString(){n++;return 'x';}};","x"],
+  ["const x=[];if(a)x[0]={toString(){n++;return 'x';}};","[x]"]
+])test("uncertain element presence cannot hide conversion effects in "+target+" "+setup,()=>{
+  const source=`
+    let n=0,caught=false;
+    ${setup}
+    try{${target}.join("");}catch(e){caught=true;}
+    const proof=n===0 && !caught;
+  `;
+  for(const a of [true,false]){
+    const answer=execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+      ["--no-global-search-paths","-e","const a="+a+";"+source+"process.stdout.write(String(proof));"],
+      {encoding:"utf8",env:{NODE_OPTIONS:"",NODE_PATH:""}});
+    expect(answer).toBe(String(!a));
+  }
+  const [done]=run(source);
+  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
 });
