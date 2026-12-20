@@ -1,12 +1,12 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
-import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { dataAttributes, getProperties } from "../src/execution-context/Heap";
 import { opaqueReference } from "../src/execution-context/opaque-reference";
 import { installErrorStackHooks } from "../src/node/error-stack";
 import { ESObject } from "../src/Object";
 import { resolveBoolean } from "../src/symbolic";
-import { TESBoolean, Undefined } from "../src/types";
+import { ESNumber, TESBoolean, Undefined } from "../src/types";
 import { assertPinnedNode, compareModule } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
@@ -151,4 +151,46 @@ test("an opaque descriptor cannot prove omission on a configurable target",()=>{
   const [done]=evaluateCode('const o={x:2};Object.defineProperty(o,"x",source);',
     setVariablesInScope(nodeInitialExecutionContext,{source:opaqueReference(ESObject())}));
   expect(done).toMatchObject({kind:"unsupported"});
+});
+
+for (const mode of ["unbacked", "missing value", "getter", "other getter", "hidden", "presence getter",
+  "invalid presence", "raw presence", "missing flags", "flag getter", "flag kind", "raw flag", "value getter", "heap getter"]) {
+  test("reject malformed supplied property storage before reading or copying: " + mode, () => {
+    const target=ESObject(), properties:any={x:ESNumber(1)}, presence:any={};
+    const attributes=new Map();
+    const entry={properties,presence,attributes};
+    let calls=0;
+    const trap=()=>{ calls++; throw Error("Host getter was invoked"); };
+    if(mode==="unbacked"){delete properties.x;presence.x=ESBoolean(true);}
+    if(mode==="missing value")properties.x=undefined;
+    if(mode==="getter")Object.defineProperty(properties,"x",{get:trap,enumerable:true});
+    if(mode==="other getter")Object.defineProperty(properties,"y",{get:trap,enumerable:true});
+    if(mode==="hidden")Object.defineProperty(properties,"y",{value:ESNumber(4)});
+    if(mode==="presence getter")Object.defineProperty(presence,"x",{get:trap,enumerable:true});
+    if(mode==="invalid presence")presence.x=ESNumber(1);
+    if(mode==="raw presence")presence.x=true;
+    if(mode==="raw flag")attributes.set("x",{configurable:true});
+    if(mode==="missing flags")attributes.set("x",{enumerable:ESBoolean(true)});
+    if(mode==="flag getter")attributes.set("x",{get configurable(){return trap();}});
+    if(mode==="flag kind")attributes.set("x",{configurable:ESBoolean(true),enumerable:ESNumber(1),writable:ESBoolean(false)});
+    if(mode==="value getter")Object.defineProperty(properties.x,"expression",{get:trap});
+    if(mode==="heap getter")Object.defineProperty(entry,"properties",{get:trap,enumerable:true});
+    const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[target,entry]])});
+    const [done]=evaluateCode('Object.defineProperty(target,"x",{value:3});',setVariablesInScope(ctx,{target}));
+    expect(calls).toBe(0);
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  });
+}
+
+test("malformed cyclic presence and attribute conditions cannot reach descriptor branching",()=>{
+  const target=ESObject({x:ESNumber(1)});
+  const condition=ESBoolean();
+  condition.expression={kind:"not",operand:condition};
+  const attributes=new Map([["x",{writable:ESBoolean(true),configurable:condition,enumerable:ESBoolean(true)}]]);
+  for(const extra of [{presence:{x:condition}},{attributes}]){
+    const ctx=ExecutionContext({...nodeInitialExecutionContext.value,
+      heap:new Map([[target,{properties:target.properties,...extra}]])});
+    const [done]=evaluateCode('Object.defineProperty(target,"x",{value:3});',setVariablesInScope(ctx,{target}));
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  }
 });

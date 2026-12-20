@@ -1,5 +1,6 @@
 import { isStackAccessor } from "../error/stack-accessor";
-import { choiceOf } from "../symbolic";
+import { assertJoinedExpression } from "../array/joined-write";
+import { choiceOf, resolveBoolean } from "../symbolic";
 import { isGetterSlot } from "./getter";
 import { readMember } from "../ASTResolvers";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
@@ -60,6 +61,68 @@ function defineErrorData(target: WithProperties, name: string, fields: Any[], ha
   };
   return evaluateBranches(ownPropertyPresence(target, name, context), context,
     present => apply(true, present), absent => apply(false, absent));
+}
+
+// An embedding may provide the heap. Before consulting presence or copying
+// records, verify that the backing tables contain ordinary enumerable storage.
+// VM getters are data slots here. A host getter must never be invoked.
+function checkDataStorage(target: WithProperties, name: string, context: TExecutionContext) {
+  const invalid = () => unsupported("requires complete ordinary data storage");
+  let work = 262144;
+  function charge() {
+    if (--work < 0) throw new ExecutionBudgetError("Data definition exceeds storage budget");
+  }
+  function data(object: object, key: string) {
+    if (!object || typeof object !== "object") return invalid();
+    const field = Object.getOwnPropertyDescriptor(object, key);
+    if (!field) return key in object ? invalid() : undefined;
+    if (!field.enumerable || !("value" in field)) return invalid();
+    return field.value;
+  }
+  function keys(object: object) {
+    if (!object || typeof object !== "object") return invalid();
+    const proto = Object.getPrototypeOf(object);
+    if (proto !== Object.prototype && proto !== null || Object.getOwnPropertySymbols(object).length) return invalid();
+    return Object.getOwnPropertyNames(object);
+  }
+  function boolean(value: TESBoolean) {
+    if (!value || data(value, "type") !== "boolean") return invalid();
+    const bit = data(value, "value");
+    if (bit !== undefined && typeof bit !== "boolean") return invalid();
+    data(value, "expression");
+    assertJoinedExpression(value, charge, invalid);
+  }
+  const entry = context.value.heap && context.value.heap.get(target);
+  if (entry) for (const key of keys(entry)) data(entry, key);
+  const table = data(entry || target, "properties");
+  for (const key of keys(table)) {
+    charge();
+    const slot = data(table, key);
+    if (!slot || typeof slot !== "object") return invalid();
+    if (key === name) {
+      if (typeof data(slot, "type") !== "string") return invalid();
+      data(slot, "expression");
+    }
+  }
+  if (!entry) return;
+  if (entry.presence !== undefined) for (const key of keys(entry.presence)) {
+    charge();
+    const present = data(entry.presence, key);
+    boolean(present);
+    if (!Object.prototype.hasOwnProperty.call(table, key) &&
+        resolveBoolean(present, context.value.knowledge) !== false) return invalid();
+  }
+  const attributes = entry.attributes;
+  if (attributes !== undefined) {
+    if (!attributes || Object.getPrototypeOf(attributes) !== Map.prototype || Reflect.ownKeys(attributes).length) return invalid();
+    if (attributes.has(name)) {
+      const flags = attributes.get(name);
+      if (!flags) return invalid();
+      boolean(data(flags, "configurable"));
+      boolean(data(flags, "enumerable"));
+      boolean(data(flags, "writable"));
+    }
+  }
 }
 
 // Called only after all descriptor field reads and a positive own-presence
@@ -143,6 +206,7 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
         writable: accessor ? ESBoolean(false) : coerceToBoolean(values[3], current.value.knowledge)
       };
       if (defer) return defer({ name, value: stored, attributes }, current);
+      if (!accessor && !callable) checkDataStorage(target, name, current);
       return evaluateBranches(ownPropertyPresence(target, name, current), current,
         present => {
           if (callable || accessor) return unsupported("redefinition of an existing property");
