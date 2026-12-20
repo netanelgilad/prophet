@@ -125,9 +125,10 @@ function checkParser(value:Any|undefined,parser:string) {
 }
 
 function transport(diagnostic?:string) {
+  // The 1,069 MIME reads retain successive heap snapshots (~120 MiB in this fixture).
   const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","100000","--max-events","0","--",entry],
-    {cwd:directory,encoding:"utf8",timeout:60000,maxBuffer:32*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+    {cwd:directory,encoding:"utf8",timeout:60000,maxBuffer:192*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   expect(cli.error).toBeUndefined();
   expect(cli.status).toBe(diagnostic?2:0);
   expect(cli.stderr).toBe(diagnostic?"prophet: "+diagnostic+"\n":"");
