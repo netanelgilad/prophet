@@ -3875,3 +3875,9 @@ No stable gap closes.
 TARGET-001 and HTTP-005 retain factory invocation, binding, dispatch, other environments and initialization beyond the 300000 step and zero event horizon. A separate factory probe reaches Object.getOwnPropertyNames in merge-descriptors, where the missing operation is reported as a non-callable value. That is an analysis limitation.
 TEST-001 retains [46 historical skips](agent-tasks/P246-express-import/test262-inventory.json).
 No stable gap closes.
+
+## P247 reconciliation — HTTP and HTTPS destinations before multipart generation
+
+HTTP-005 and TARGET-001 retain the inherited Stream _boundary lookup, multipart generation and downstream client call. No network attempt is inferred.
+TEST-001 retains [46 historical skips](agent-tasks/P247-form-data-destinations/test262-inventory.json).
+No stable gap closes.

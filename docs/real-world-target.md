@@ -815,3 +815,7 @@ The legacy parser accepts a bounded printable ASCII HTTP and HTTPS domain with o
 ## Complete Express import under a declared environment
 
 Express 4.22.1 exports createApplication after loading 204 dependency files and the entry. The original source tree has 689 files across 74 installed packages. With environment keys absent and output pipes declared, the VM and CLI record 1170 calls. A symbolic LOAD adds one read. Choosing no skips every package effect and returns false. Creating an app still reaches an unsupported reflection operation.
+
+## HTTP and HTTPS destinations before multipart generation
+
+For each selected uploads.invalid destination, form-data receives a parsed URL with the correct protocol, host and path. The next stop is the _boundary read at physical line 309 of form_data.js. A skipped submission performs only the SEND read.

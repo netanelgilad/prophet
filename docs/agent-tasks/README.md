@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P247 HTTP and HTTPS destinations before multipart generation
+
+[Task](P247-form-data-destinations/task.md), [review](P247-form-data-destinations/review.md)
+and [validation](P247-form-data-destinations/evidence.json). Codex root checked completed parser returns in the package submission history.
+Codex exec_review independently reviewed the change.
+
 ## P246 Complete Express import under a declared environment
 
 [Task](P246-express-import/task.md), [review](P246-express-import/review.md)

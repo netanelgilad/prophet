@@ -428,3 +428,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P245 Legacy HTTP and HTTPS URL parsing](../agent-tasks/P245-http-url/task.md) — A parsed URL remains an object with a live prototype. Native initialization cannot safely bypass inherited constraints.
 
 - [P246 Complete Express import under a declared environment](../agent-tasks/P246-express-import/task.md) — Importing the callable, invoking it and delivering events are separate proof obligations.
+
+- [P247 HTTP and HTTPS destinations before multipart generation](../agent-tasks/P247-form-data-destinations/task.md) — A complete URL parse can coexist with an unresolved upload.

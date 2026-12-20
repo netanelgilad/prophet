@@ -1,0 +1,23 @@
+{
+  "task": "P247",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "b31dcd8e758a7c83c215cc582b3dc7ecb6954e1f",
+  "head": "b35c9c8797b463d19bd782b201567b9dda1cfde4",
+  "verified": "b35c9c8797b463d19bd782b201567b9dda1cfde4",
+  "before": {
+    "test/form-data-import.spec.ts": "02abc7655c7c9ce7c5a44c9b649625e80799d3e0453ca0d16027b451d9b6b465"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "02abc7655c7c9ce7c5a44c9b649625e80799d3e0453ca0d16027b451d9b6b465"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Typecheck and 8 focused cases including changed domain other.invalid and path /alternate, HTTP and HTTPS present and skipped. VM plus decoded CLI and both native intercepted submissions verified.",
+    "Independent native probe trapped first _boundary lookup after complete parse of each protocol, with network disabled. Confirmed wrapped location 310:7 corresponds to physical form_data.js:309. Historical returned URL fields verified at effect time."
+  ],
+  "limitations": [
+    "Stops before multipart boundary generation and symbolic request attempts. No upload or real network. Focused tests only."
+  ]
+}

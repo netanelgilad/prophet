@@ -1,0 +1,24 @@
+{
+  "task": "P247",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "73c687e94e75543d253d4b54de74d59e78dba448",
+  "head": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "verified": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "before": {
+    "test/form-data-import.spec.ts": "02abc7655c7c9ce7c5a44c9b649625e80799d3e0453ca0d16027b451d9b6b465"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "02abc7655c7c9ce7c5a44c9b649625e80799d3e0453ca0d16027b451d9b6b465"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Typecheck and 8 focused cases including changed domain other.invalid and path /alternate, HTTP and HTTPS present and skipped. VM plus decoded CLI and both native intercepted submissions verified.",
+    "Independent native probe trapped first _boundary lookup after complete parse of each protocol, with network disabled. Confirmed wrapped location 310:7 corresponds to physical form_data.js:309. Historical returned URL fields verified at effect time.",
+    "Merged P245 URL fixes in 73c687e..54df7ae. Identical P247 file. All four affected tests rerun on merged candidate. Shared frozen typecheck in p246/review-fixed-types.log. Original b31dcd8..b35c9c8 evidence preserved in review-round1.json."
+  ],
+  "limitations": [
+    "Stops before multipart boundary generation and symbolic request attempts. No upload or real network. Focused tests only."
+  ]
+}

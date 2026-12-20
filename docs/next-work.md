@@ -1,8 +1,8 @@
-# Next work after P246
+# Next work after P247
 
 ## Current checkpoint
 
-Verify Object.getOwnPropertyNames ordering and descriptors on EventEmitter.prototype before exercising the factory again.
+Check absent data keys on a verified Stream prefix with a live Object.prototype.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
