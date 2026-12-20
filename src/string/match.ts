@@ -10,7 +10,7 @@ import { matchSymbol } from "../Object/wellKnownSymbols";
 import { readRegExpSymbol, withoutRegExpPrimitive } from "../regexp/protocol";
 import { createRegExpLiteral } from "../regexp/RegExp";
 import { validateRegExpPattern } from "../regexp/syntax";
-import { Any, FunctionBinding, FunctionImplementation, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
+import { Any, FunctionBinding, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 import { ESString } from "./String";
 
 function unsupported(reason: string): never {
@@ -45,7 +45,8 @@ function create(receiver: Any, pattern: Any, context: TExecutionContext): Branch
 }
 
 let active = 0;
-export const stringMatch: FunctionImplementation = function*(self, args, context) {
+// String.prototype may capture this implementation during a circular import.
+export function* stringMatch(self: Any, args: Any[], context: TExecutionContext) {
   if (active >= 16) throw new ExecutionBudgetError("String.prototype.match exceeds 16 nested calls");
   active++;
   try {
@@ -62,4 +63,4 @@ export const stringMatch: FunctionImplementation = function*(self, args, context
   } finally {
     active--;
   }
-};
+}

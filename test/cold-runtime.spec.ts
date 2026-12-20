@@ -3,7 +3,7 @@ import { resolve } from "path";
 
 // Each case must load its entry before the evaluator or any VM test helper.
 for (const entry of [
-  "execution-context/Heap", "Function/boxing", "boolean/ESBoolean", "string/String",
+  "execution-context/Heap", "Function/boxing", "boolean/ESBoolean", "string/String", "string/match",
   "number/Number", "Object/ObjectConstructor", "ASTResolvers", "index"
 ]) {
   test(entry + " can initialize first without losing intrinsic registrations", () => {
@@ -19,6 +19,7 @@ for (const entry of [
       function box() { return this; }
       const s = box.call("ok");
       const proof = s[1] === "k" && s.length === 2 &&
+        "abc3".match(3).index === 3 && s.match("k")[0] === "k" &&
         Object.getPrototypeOf("ok") === String.prototype &&
         Object.getPrototypeOf(1) === Number.prototype &&
         Object.getPrototypeOf(false) === Boolean.prototype &&
