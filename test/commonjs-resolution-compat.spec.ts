@@ -428,6 +428,9 @@ describe("local module resolution analysis boundaries", () => {
         if (filename.endsWith(".mjs") || packageSource.includes('"type":"module"')) {
           expect(load()[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
             message:expect.stringContaining("ES modules")});
+        } else if (filename.endsWith(".js")) {
+          expect(load()[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+            message:expect.stringContaining("syntax detection")});
         } else {
           expect(load).toThrow(/unmodeled|unsupported|not yet supported/i);
         }

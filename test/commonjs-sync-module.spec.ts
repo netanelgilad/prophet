@@ -1,8 +1,9 @@
+import {join} from "path";
 import { createCommonJSLoader, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESObject } from "../src/Object";
 import { ExecutionContext } from "../src/execution-context/ExecutionContext";
-import { assertPinnedNode, compareModuleGraph } from "./commonjs/oracle";
+import { assertPinnedNode, compareModuleGraph, withModuleGraphFixture, nodeModuleObservation } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
 
@@ -99,3 +100,35 @@ test("a conditional first import shares the snapshot only on the initialized pat
     global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})}));
   expect(result).toMatchObject({value:true});
 });
+const bridge=(file="./x.cjs")=>'import impl from "' + file + '"; export default impl; export {impl as "module.exports"};';
+for(const [title,extra,expected] of [
+ ["missing file",{},"ERR_MODULE_NOT_FOUND"],
+ ["extension fallback",{"x.cjs.js":"module.exports=4;"},"ERR_MODULE_NOT_FOUND"],
+ ["directory malformed",{"x.cjs/package.json":"{"},"ERR_UNSUPPORTED_DIR_IMPORT"],
+ ["directory broken main",{"x.cjs/package.json":'{"main":"./bad.js"}'},"ERR_UNSUPPORTED_DIR_IMPORT"],
+ ["directory valid",{"x.cjs/index.js":"module.exports=5;"},"ERR_UNSUPPORTED_DIR_IMPORT"],
+ ["relative self",{"package.json":'{"name":"./x.cjs","exports":"./absent.cjs"}', "x.cjs":"module.exports=3;"},"success"]
+] as [string,{[key:string]:string},string][])test(title,()=>{
+ const entry='try{const x=require("./a.mjs");module.exports=x===3?"success":"wrong";}catch(e){module.exports=e.code;}';
+ withModuleGraphFixture({"entry.cjs":entry,"a.mjs":bridge(),...extra},(files,dir)=>{
+  const name=join(dir,"entry.cjs");
+  expect(nodeModuleObservation(name)).toMatchObject({kind:"return",value:{value:expected}});
+  const [done]=createCommonJSLoader(files).load(name,nodeInitialExecutionContext);
+  if(expected==="success")expect(done).toMatchObject({value:expected});
+  else expect(done).toMatchObject({kind:"unsupported",message:expect.stringContaining("exact sibling")});
+ });
+});
+function run(entry:string,extra:{[key:string]:string}){
+ const initial=ExecutionContext({...nodeInitialExecutionContext.value,global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})});
+ return createCommonJSLoader({"/a/entry.cjs":entry,"/a/a.mjs":bridge(),"/a/x.cjs":"module.exports=3;",...extra}).load("/a/entry.cjs",initial);
+}
+const read='module.exports=flag?require("./a.mjs"):7;';
+function guarded(files:{[key:string]:string},entry=read){
+ const [done]=run(entry,files);
+ if(!isForkedCompletion(done))throw Error("missing fork: "+(done as any).type);
+ expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+ expect(done.alternate[0]).toMatchObject({value:7});
+}
+test("ambiguous JS dependency with ESM syntax",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"export default 41;"}));
+test("top level await in ambiguous JS",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"await 0; export default 1;"}));
+test("malformed ambiguous JS",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"(","/a/x.cjs":"module.exports=7;"}));
