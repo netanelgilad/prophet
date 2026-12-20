@@ -19,6 +19,10 @@ export function concatenateStrings(left: TESString, right: TESString): TESString
   }
   const result: TESString = { ...ESString(), expression: { kind: "binary", operator: "+", left, right } };
   const a = left.properties.length, b = right.properties.length;
+  if (typeof a.value === "number" && typeof b.value === "number" && Number.isSafeInteger(a.value + b.value)) {
+    result.properties.length = ESNumber(a.value + b.value);
+    return result;
+  }
   const length = arithmeticNumber("+", a, b);
   length.knowledge = (length.knowledge || []).concat(
     { kind: "finite", subject: length }, { kind: "integer", subject: length },

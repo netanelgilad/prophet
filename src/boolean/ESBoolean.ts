@@ -58,6 +58,8 @@ export function coerceToBoolean(val: Any, knowledge: Knowledge = []): TESBoolean
   }
 
   if (isESString(val)) {
+    const length = val.properties.length.value;
+    if (typeof length === "number") return ESBoolean(length !== 0);
     return typeof val.value === "string"
       ? val.value === ""
         ? ESBoolean(false)

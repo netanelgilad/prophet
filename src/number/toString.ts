@@ -16,7 +16,7 @@ import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { symbolDescription } from "../Object/symbol-value";
 import { matchSymbol, replaceSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
-import { choiceOf } from "../symbolic";
+import { choiceOf, numberBounds } from "../symbolic";
 import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
   TESNumber, ThrownValue, Undefined, WithProperties } from "../types";
 
@@ -32,7 +32,19 @@ function render(number: TESNumber, radix: Any, context: TExecutionContext): Bran
     return [ThrownValue(createError("RangeError", ESString("toString() radix argument must be between 2 and 36"))), context];
   }
   const value = number.value;
-  if (typeof value !== "number") return unsupported("open number");
+  if (typeof value !== "number") {
+    // Nonnegative integers below the radix always occupy one UTF-16 unit,
+    // including -0. Keep the operand, since two such digits need not agree.
+    const { lower, upper } = numberBounds(number, context.value.knowledge);
+    if (!number.knowledge || !number.knowledge.some(f => f.kind === "integer" && f.subject === number) ||
+        !lower || !upper || lower.value < 0 || upper.value >= base || lower.value > upper.value) {
+      return unsupported("open number");
+    }
+    const digit = ESString();
+    digit.expression = { kind: "binary", operator: operation, left: number, right: ESNumber(base) };
+    digit.properties.length = ESNumber(1);
+    return [digit, context];
+  }
   // Nondecimal rounding for large and fractional inputs can depend on the
   // engine. Delegate only the concrete, admitted primitive rendering.
   if (base !== 10 && Number.isFinite(value) && !Number.isSafeInteger(value)) {
