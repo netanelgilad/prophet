@@ -31,6 +31,8 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
+
 ## P209 Conditional weak and strong side-channel keys
 
 [Task](P209-weak-channel/task.md), [review](P209-weak-channel/review.md)

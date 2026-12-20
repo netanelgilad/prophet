@@ -666,3 +666,27 @@ At P203 the Express load reaches 117 dependency files plus the entry.
 stops in `get-intrinsic/index.js` on line 347 (wrapper line 348). The
 alternative that skips Express still returns false after one environment
 read. An incomplete import supplies no result for application creation.
+
+## Conditional collection effects
+
+At P209 the caller creates an object key in unchanged `side-channel-map`
+and reads `REMOVE`. Pinned Node 24.21.0 checks each concrete case.
+One symbolic input gives the following two histories in the VM and decoded
+CLI graph in `test/express-import.spec.ts`.
+
+| REMOVE | Caller reads in order | Returned value |
+| --- | --- | --- |
+| yes | REMOVE | removed |
+| no | REMOVE, TICKET_LABEL | issued |
+
+The package determines membership. Both reads belong to the caller.
+A separate check stores 11 under an object and 22 under a string in each
+of `side-channel-weakmap` and `side-channel`. Deleting either key succeeds,
+leaves the other value intact and keeps a fresh object absent. These checks
+assume live keys. They make no prediction about garbage collection.
+
+Express now passes the String method descriptor lookup, reaches 121
+dependency files plus the entry and stops at `i.toString(16)` in nested
+`qs@6.14.2/lib/utils.js` (line 33, wrapper line 34). The skipped load
+still returns false after reading only LOAD. The stop leaves the active
+import unresolved.

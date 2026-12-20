@@ -34,16 +34,15 @@ package code. The [middleware check](real-world-target.md#express-imports)
 proves a conditional charset error before any body bytes are consumed.
 
 The [constructor lookup check](real-world-target.md#conditional-constructor-lookup)
-now proves that the unchanged `get-intrinsic` package returns the correct
-constructor for three choices of name and repeats the lookup consistently.
-The [Express import](real-world-target.md#express-module-format) reaches
-`call-bound` and stops on a descriptor read. The skipped import completes.
+covers three names. The [collection checks](real-world-target.md#conditional-collection-effects)
+now show how deleting a key changes later reads. Express passes the
+descriptor lookup in `call-bound` and loads the side-channel packages.
+Its nested `qs` stops while constructing a hexadecimal lookup table.
 
-1. Model the descriptor of `String.prototype.indexOf` and check how
-   `call-bound` uses it. Preserve uncertainty when a property can change.
-2. Continue through `side-channel-map` with explicit tests for each
-   reached collection operation. Check application creation, middleware
-   registration and request delivery separately.
+1. Check numeric radix conversion through the complete table and follow
+   query encoding and parsing through the unchanged package.
+2. Check application creation, middleware registration and request delivery
+   separately once Express imports complete.
 3. Extend function execution beyond identity. Check suspension, promises
    and iteration against Node before claiming effects from those bodies.
 
@@ -57,6 +56,7 @@ first unfinished operation for each unresolved path.
 
 | Question | Evidence | Remaining limit |
 | --- | --- | --- |
+| Can deleting a key prevent a later environment read? | [side-channel-map](real-world-target.md#conditional-collection-effects) preserves both histories. Only the surviving key triggers the caller’s second read. | Two deletion choices and one object key. |
 | Which input selects a file read? | [sirv](sirv-target.md#p060-one-symbolic-get) distinguishes a 404 with no stream from a 200 with an HTML read. | Two unrestricted URL paths remain unresolved. |
 | Which event order reads an environment variable? | [Express Router](real-world-target.md#express-router-over-two-events) isolates GET then POST. | One route, two methods and at most two parsed events. |
 | Which request leads to a 415 error? | [body-parser](real-world-target.md#express-imports) distinguishes two content types with the same charset. | This observes the next callback before body consumption. |
