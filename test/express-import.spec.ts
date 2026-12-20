@@ -546,21 +546,20 @@ test("nested qs percent-encodes multibyte text and surrogate pairs",()=>{
   }
 },30000);
 
-test("nested qs stops when one choice changes the encoder loop count",()=>{
+for(const swapped of [false,true])test("nested qs preserves a different encoder loop count, swapped "+swapped,()=>{
+  const [pairText,bmpText]=swapped?["q=%C3%A9%E2%82%AC","q=%F0%9F%9A%80"]:["q=%F0%9F%9A%80","q=%C3%A9%E2%82%AC"];
   writeFileSync(join(directory,entry),`
     const qs=require("./node_modules/express/node_modules/qs");
     const pair=process.env.TEXT==="pair";
     const query=qs.stringify({q:pair?"🚀":"é€"});
-    module.exports=pair?query==="q=%F0%9F%9A%80":query==="q=%C3%A9%E2%82%AC";
+    module.exports=pair?query==="${pairText}":query==="${bmpText}";
   `);
-  for(const TEXT of ["pair","bmp"])expect(native({TEXT})).toEqual({value:true,cached:false});
+  for(const TEXT of ["pair","bmp"])expect(native({TEXT})).toEqual({value:!swapped,cached:false});
   const result=analyze({TEXT:{select:{condition:{symbolic:"boolean"},then:"pair",else:"bmp"}}});
-  const diagnostic="Array analysis is not yet supported: join requires known element positions";
-  expect(result.diagnostic).toBe(diagnostic);
-  for(const {completion} of [result,transport(diagnostic)]){
-    if(!isExecutionBoundary(completion))throw Error("Expected the unresolved array layout");
-    expect(completion.kind).toBe("unsupported");
-    expect(completion.frames[0].sourceFile).toBe(join(directory,"node_modules/express/node_modules/qs/lib/utils.js"));
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBe(!swapped);
   }
 },30000);
 

@@ -1,13 +1,14 @@
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
-import { getArrayElements, getProperties, ownPropertyPresence } from "../execution-context/Heap";
+import { getArrayElements, getProperties, isArrayIndex, maxArrayVectorLength, ownPropertyPresence } from "../execution-context/Heap";
 import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { ESString } from "../string/String";
 import { choiceOf, resolveBoolean } from "../symbolic";
 import { Any, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined, TESBoolean, Undefined } from "../types";
 import { ArrayValue, TArray } from "./Array";
+import { assertJoinedExpression, assertOrdinaryArrayWrite } from "./joined-write";
 import { assertNoInheritedArrayElements } from "./inherited-elements";
 import { arrayBoundary, getArrayPrototype, hasDefaultArrayPrototypeIndexedLookup } from "./prototype";
 
@@ -25,7 +26,7 @@ export function* join(self: TArray<any>, args: Any[], execContext: TExecutionCon
     function text(input: Any, separator: boolean): Part {
       let value = input;
       for (;;) {
-        if (--visits < 0) throw new ExecutionBudgetError("Array.join exceeds visit budget");
+        charge();
         const choice = choiceOf(value);
         if (!choice) break;
         const known = resolveBoolean(choice.condition, context.value.knowledge);
@@ -65,6 +66,73 @@ export function* join(self: TArray<any>, args: Any[], execContext: TExecutionCon
       throw new UnsupportedAnalysisError("Array.join does not support object-to-primitive conversion");
     }
 
+    function charge() {
+      if (--visits < 0) throw new ExecutionBudgetError("Array.join exceeds visit budget");
+    }
+
+    // A merge can lose the common vector but retain complete ordinary
+    // storage. Reconstruct only this path's layout from the current heap.
+    // A hole stays absent until the inherited lookup check below.
+    function positions(array: ArrayValue): Any[] | TESBoolean {
+      const entry = context.value.heap && context.value.heap.get(array);
+      if (!entry || !entry.presence || entry.symbolicArray || array.shape.kind !== "elements" ||
+          !Object.prototype.hasOwnProperty.call(entry.properties, "length") || !entry.properties.length) {
+        return arrayBoundary("join requires known element positions");
+      }
+      assertOrdinaryArrayWrite(array);
+      const ownLength = ownPropertyPresence(array, "length", context);
+      assertJoinedExpression(ownLength, charge);
+      if (resolveBoolean(ownLength, context.value.knowledge) !== true) {
+        return arrayBoundary("join requires an own length");
+      }
+      let length = entry.properties.length;
+      assertJoinedExpression(length, charge);
+      for (;;) {
+        charge();
+        const choice = choiceOf(length);
+        if (!choice) break;
+        const known = resolveBoolean(choice.condition, context.value.knowledge);
+        if (known === undefined) return choice.condition;
+        length = known ? choice.consequent : choice.alternate;
+      }
+      if (!isESNumber(length) || typeof length.value !== "number" || !Number.isInteger(length.value) ||
+          length.value < 0 || length.value > 0xffffffff) return arrayBoundary("join requires a finite array length");
+      if (length.value > maxArrayVectorLength || length.value > visits) {
+        throw new ExecutionBudgetError("Array.join exceeds layout budget");
+      }
+      visits -= length.value;
+      const elements = new Array<Any>(length.value);
+      let sparse = false;
+      for (let index = 0; index < elements.length; index++) {
+        const presence = ownPropertyPresence(array, String(index), context);
+        assertJoinedExpression(presence, charge);
+        const present = resolveBoolean(presence, context.value.knowledge);
+        if (present === undefined) return presence;
+        if (!present) { sparse = true; continue; }
+        if (!Object.prototype.hasOwnProperty.call(entry.properties, index) || !entry.properties[index]) {
+          return arrayBoundary("join requires stored values for present positions");
+        }
+        assertJoinedExpression(entry.properties[index], charge);
+        elements[index] = entry.properties[index];
+      }
+      if (sparse) {
+        const intrinsic = getArrayPrototype(), object = getObjectPrototype();
+        if (prototypeOf(array, context) !== intrinsic || !hasDefaultArrayPrototypeIndexedLookup(intrinsic) ||
+            prototypeOf(intrinsic, context) !== object || object.propertyAccess || !isESNull(prototypeOf(object, context))) {
+          return arrayBoundary("join requires ordinary inherited index lookup");
+        }
+        for (const link of [intrinsic, object]) {
+          if (link.unknownProperties || link.unmodeledPrototype) return arrayBoundary("join requires known prototypes");
+          for (const name of link.unmodeledPropertyReads || []) {
+            charge();
+            if (isArrayIndex(name) && Number(name) < elements.length &&
+                !Object.prototype.hasOwnProperty.call(elements, name)) return arrayBoundary("unmodeled inherited join index");
+          }
+        }
+      }
+      return elements;
+    }
+
     function arrayText(array: ArrayValue, separator: string | undefined): Part {
       if (active.has(array)) return "";
       if (active.size >= 32) throw new ExecutionBudgetError("Array.join exceeds 32 nested arrays");
@@ -73,10 +141,8 @@ export function* join(self: TArray<any>, args: Any[], execContext: TExecutionCon
           (array.propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(array))) {
         return arrayBoundary("join requires modeled array elements");
       }
-      const elements = getArrayElements(array, context);
-      // A missing layout can hide a conditional Symbol or an effectful
-      // object. An open string would incorrectly assert normal completion.
-      if (!elements) return arrayBoundary("join requires known element positions");
+      const elements = getArrayElements(array, context) || positions(array);
+      if (!Array.isArray(elements)) return elements;
       if (elements.length > visits) throw new ExecutionBudgetError("Array.join exceeds visit budget");
       assertNoInheritedArrayElements(array, elements, context);
       active.add(array);

@@ -1,5 +1,7 @@
 import { execFileSync } from "child_process";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { Array as ESArray } from "../src/array/Array";
+import { getObjectPrototype } from "../src/Object/prototype";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { ESString } from "../src/string/String";
@@ -109,5 +111,66 @@ for(const [setup,target] of [
     expect(answer).toBe(String(!a));
   }
   const [done]=run(source);
-  expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  if(!isForkedCompletion(done))throw Error("Expected unsupported conversion alongside the absent side");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+for(const source of [
+  'const x=[];if(a)x[0]="x";else{x[0]="y";x[1]="z";}const s=x.join("-");const proof=a?s==="x":s==="y-z";',
+  'const x=new Array(3);if(a)x[0]=1;else x[2]=2;const s=[x,"!"].join("");const proof=a?s==="1,,!":s===",,2!";',
+  'const x=[1,2,3];x.length=a?0:2;x.length=4;x[3]=9;const s=x.join("-");const proof=a?s==="---9":s==="1-2--9";',
+  'const x=[];if(a)x[1]="x";const s=x.join(a?"+":"-");const proof=a?s==="+x":s==="";'
+])test("finite layout matches pinned Node "+source,()=>{
+  for(const a of [true,false]){
+    expect(compareModule("const a="+a+";"+source+"module.exports=proof;").loaded).toMatchObject({value:true});
+  }
+  const [,ctx]=run(source);
+  expect(resolveBoolean(ctx.value.scope.proof as TESBoolean,ctx.value.knowledge)).toBe(true);
+});
+
+test("finite layout retains independent choices",()=>{
+  const [,ctx]=run('const x=[];if(a)x[1]=b?"x":"y";const proof=x.join("")===(a?"x":"");');
+  expect(resolveBoolean(ctx.value.scope.proof as TESBoolean,ctx.value.knowledge)).toBeUndefined();
+});
+
+test("finite layout checks inherited indices only on the path with a hole",()=>{
+  const [done]=run('const x=[1];x.length=a?0:1;x.length=1;Object.prototype[0]=5;const proof=x.join("")==="1";');
+  if(!isForkedCompletion(done))throw Error("Expected a guarded inherited lookup");
+  expect(done.consequent[1].value.scope.proof).toMatchObject({value:true});
+  expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
+});
+
+test("finite layout bounds a long sparse alternative before allocation",()=>{
+  const [done]=run('const x=[];if(a)x[0]=1;x.length=a?4294967295:0;const proof=x.join("")==="";');
+  if(!isForkedCompletion(done))throw Error("Expected a size budget");
+  expect(done.consequent[0]).toMatchObject({kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+for(const issue of ["unknown length","deep guard","missing slot","inherited unknown"])test("finite layout rejects "+issue,()=>{
+  const x=ESArray([ESNumber(1)]);
+  const [,ctx]=run("x.length=a?0:1;x.length=1;",{x});
+  const entry=ctx.value.heap!.get(x)!;
+  expect(entry.elements).toBeUndefined();
+  const proto=getObjectPrototype(),previous=proto.unmodeledPropertyReads;
+  try{
+    if(issue==="unknown length")entry.properties.length=ESNumber();
+    if(issue==="deep guard"){
+      let guard=ESBoolean();
+      for(let i=0;i<100;i++)guard={...ESBoolean(),expression:{kind:"not",operand:guard}};
+      entry.properties.length={...ESNumber(),expression:{kind:"select",condition:guard,consequent:ESNumber(1),alternate:ESNumber(2)}};
+    }
+    if(issue==="missing slot"){entry.presence!["0"]=ESBoolean(true);delete entry.properties[0];}
+    if(issue==="inherited unknown"){
+      entry.presence!["0"]=ESBoolean(false);
+      proto.unmodeledPropertyReads=["0"];
+    }
+    const [done,after]=evaluateCode("const proof=x.join('')==='';",ctx);
+    expect(done).toMatchObject({kind:"unsupported"});
+    expect(after.value.heap!.get(x)).toBe(entry);
+  }finally{
+    if(previous===undefined)delete proto.unmodeledPropertyReads;
+    else proto.unmodeledPropertyReads=previous;
+  }
 });

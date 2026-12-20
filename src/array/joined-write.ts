@@ -48,30 +48,7 @@ export function assignJoinedArray(
     active.add(value); verify(choice.consequent, depth + 1); verify(choice.alternate, depth + 1); active.delete(value);
   };
   verify(length, 0);
-  // selectValue consults the guard expression, not just its top-level value.
-  // Bound that closure too, including comparison refinements and operands.
-  let expressionVisits = 0;
-  const expressions = new Set<Any>();
-  const verifyExpression = (value: Any, depth: number): void => {
-    if (++expressionVisits > 1024 || depth > 32 || expressions.has(value)) {
-      return arrayBoundary('joined array length expressions exceed the supported work limit');
-    }
-    const expression = (value as { expression?: Expression }).expression;
-    if (!expression) return;
-    expressions.add(value);
-    const child = (next: Any): void => verifyExpression(next, depth + 1);
-    switch (expression.kind) {
-      case 'select': child(expression.condition); child(expression.consequent); child(expression.alternate); break;
-      case 'compare': child(expression.left); child(expression.right); if (expression.refinement) child(expression.refinement); break;
-      case 'strict-equal': case 'binary': child(expression.left); child(expression.right); break;
-      case 'not': case 'typeof': case 'truthy': case 'unary': child(expression.operand); break;
-      case 'indexed-element': child(expression.index); break;
-      case 'string-slice': child(expression.operand); child(expression.start); if (expression.end) child(expression.end); break;
-      default: return arrayBoundary('unmodeled joined array length expression');
-    }
-    expressions.delete(value);
-  };
-  verifyExpression(length, 0);
+  assertJoinedExpression(length);
   const nextLength = (value: Any): Any => {
     const choice = choiceOf(value);
     if (choice) return selectValue(choice.condition, nextLength(choice.consequent), nextLength(choice.alternate), context.value.knowledge);
@@ -105,4 +82,31 @@ function assertOrdinaryDestination(name: string, context: TExecutionContext): vo
       return arrayBoundary('unresolved inherited destination state in joined writes');
     }
   }
+}
+
+export function assertJoinedExpression(input: Any, charge?: () => void): void {
+  // The solver consults the guard expression, including comparison refinements.
+  let expressionVisits = 0;
+  const expressions = new Set<Any>();
+  const verifyExpression = (value: Any, depth: number): void => {
+    if (charge) charge();
+    if (++expressionVisits > 1024 || depth > 32 || expressions.has(value)) {
+      return arrayBoundary('joined array expressions exceed the supported work limit');
+    }
+    const expression = (value as { expression?: Expression }).expression;
+    if (!expression) return;
+    expressions.add(value);
+    const child = (next: Any): void => verifyExpression(next, depth + 1);
+    switch (expression.kind) {
+      case 'select': child(expression.condition); child(expression.consequent); child(expression.alternate); break;
+      case 'compare': child(expression.left); child(expression.right); if (expression.refinement) child(expression.refinement); break;
+      case 'strict-equal': case 'binary': child(expression.left); child(expression.right); break;
+      case 'not': case 'typeof': case 'truthy': case 'unary': child(expression.operand); break;
+      case 'indexed-element': child(expression.index); break;
+      case 'string-slice': child(expression.operand); child(expression.start); if (expression.end) child(expression.end); break;
+      default: return arrayBoundary('unmodeled joined array expression');
+    }
+    expressions.delete(value);
+  };
+  verifyExpression(input, 0);
 }
