@@ -9,7 +9,9 @@ import { getProperties } from "../src/execution-context/Heap";
 import { Any, WithProperties } from "../src/types";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
-import { resolveBoolean } from "../src/symbolic";
+import { TESNumber } from "../src/types";
+import { TESString } from "../src/string/String";
+import { numberBounds, resolveBoolean } from "../src/symbolic";
 import { decodeGraph } from "./decode-cli-graph";
 import { assertPinnedNode } from "./commonjs/oracle";
 
@@ -47,7 +49,7 @@ function analyze(source:string) {
   return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:300000,maxEvents:0,environment},directory);
 }
 
-const diagnostic="Function prototype has an unmodeled host property '_boundary': stream.Stream prototype API";
+
 const delayed="node_modules/delayed-stream/lib/delayed_stream.js";
 const combined="node_modules/combined-stream/lib/combined_stream.js";
 const formData="node_modules/form-data/lib/form_data.js";
@@ -89,7 +91,7 @@ function native(SEND="no") {
       const intercept=client=>options=>{
         attempts++;
         result={client,method:options.method,host:options.host,path:options.path,protocol:options.protocol,
-          multipart:options.headers["content-type"].startsWith("multipart/form-data; boundary=")};
+          multipart:/^multipart[/]form-data; boundary=-{26}[0-9]{24}$/.test(options.headers["content-type"])};
         throw stop;
       };
       let result;
@@ -113,7 +115,7 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
   expect(events.map(e=>e.kind+" "+e.call.operation)).toEqual([
     ...(url?pair("process.env.get"):[]),
     ...pair("util.inherits"),...pair("util.inherits"),...pair("util.inherits"),
-    ...(url?pair("url.parse"):[])
+    ...(url?[...pair("url.parse"),"call "+url.split(":")[0]+".request"]:[])
   ]);
   const links=[delayed,combined,formData].map((file,i)=>{
     const index=(url?2:0)+i*2;
@@ -128,27 +130,67 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
   expect(links[0].parent===links[1].parent).toBe(true);
   expect(links[2].parent===links[1].child).toBe(true);
   if(url){
-    const parse=events[events.length-2].call;
-    const returned=events[events.length-1];
+    const parse=events[events.length-3].call;
+    const returned=events[events.length-2];
     if(returned.kind!=="return")throw Error("Expected a parsed URL");
     expect(returned.call===parse).toBe(true);
     const parsed=getProperties(returned.value as WithProperties,effectContext(returned,ctx));
     expect(parsed).toMatchObject({protocol:{value:url.split("/")[0]},host:{value:"uploads.invalid"},
       pathname:{value:"/test"},path:{value:"/test"},href:{value:url}});
+    const request=events[events.length-1];
+    expect(request.call.origin.sourceFile).toBe(join(directory,formData));
+    const snapshot=effectContext(request,ctx);
+    const options=getProperties(request.call.args[0] as WithProperties,snapshot);
+    expect(options).toMatchObject({protocol:{value:url.split("/")[0]},host:{value:"uploads.invalid"},
+      path:{value:"/test"},method:{value:"post"},port:{type:"null"}});
+    const headers=getProperties(options.headers as WithProperties,snapshot);
+    const header=headers["content-type"] as TESString;
+    const prefix="multipart/form-data; boundary=";
+    expect(header.properties.length.value).toBe(prefix.length+50);
+    const joined=header.expression;
+    if(!joined||joined.kind!=="binary"||joined.operator!=="+")throw Error("Expected multipart header");
+    expect(joined.left).toMatchObject({value:prefix});
+    checkBoundary(joined.right as TESString);
     expect(parse.origin.sourceFile).toBe(join(directory,formData));
     expect(parse.args).toMatchObject([{type:"string",value:url}]);
   }
   return links[2].child;
 }
 
+function checkBoundary(boundary:TESString){
+  expect(boundary.properties.length.value).toBe(50);
+  expect(boundary.value).toBeUndefined();
+  const draws=new Set();
+  let node=boundary;
+  for(let i=0;i<24;i++){
+    const append=node.expression;
+    if(!append||append.kind!=="binary"||append.operator!=="+")throw Error("Expected digit append");
+    const digit=(append.right as TESString).expression;
+    if(!digit||digit.kind!=="binary"||digit.operator!=="Number.prototype.toString")throw Error("Expected radix expression");
+    expect(digit.right).toMatchObject({value:16});
+    const n=digit.left as TESNumber;
+    expect(numberBounds(n)).toMatchObject({lower:{value:0},upper:{value:9}});
+    const floor=n.expression;
+    if(!floor||floor.kind!=="unary"||floor.operator!=="Math.floor")throw Error("Expected floor");
+    const scaled=(floor.operand as TESNumber).expression;
+    if(!scaled||scaled.kind!=="binary"||scaled.operator!=="*")throw Error("Expected scaled random draw");
+    expect(scaled.right).toMatchObject({value:10});
+    draws.add(scaled.left);
+    node=append.left as TESString;
+  }
+  expect(draws.size).toBe(24);
+  expect(node.value).toBe("-".repeat(26));
+}
+
 function checkStop(stop:Any|undefined,ctx:TExecutionContext,url:string) {
-  if (!isExecutionBoundary(stop)) throw Error("Expected the multipart boundary lookup");
+  if (!isExecutionBoundary(stop)) throw Error("Expected a pending client invocation");
   expect(stop.kind).toBe("unsupported");
-  expect(stop.message).toBe(diagnostic);
+  const client=url.split(":")[0];
+  expect(stop.message).toBe("Unimplemented host operation '"+client+".request'");
   // CommonJS wrapper locations include an extra line above the package text.
   expect(stop.frames[0].sourceFile).toBe(join(directory,formData));
-  expect(stop.frames[0].node.type).toBe("MemberExpression");
-  expect(stop.frames[0].node.loc!.start).toEqual({line:310,column:7});
+  expect(stop.frames[0].node.type).toBe("CallExpression");
+  expect(stop.frames[0].node.loc!.start).toEqual({line:client==="https"?423:425,column:14});
   checkEffects(ctx,url);
 }
 
@@ -179,7 +221,7 @@ for(const [stage,source] of [
   if(stage==="export inspection")expect(getProperties(ctor,result.current).super_).toMatchObject({type:"null"});
 },60000);
 
-for(const client of ["http","https"])test("a skipped "+client+" submission completes alongside the multipart boundary lookup after parsing",()=>{
+for(const client of ["http","https"])test("a skipped "+client+" submission completes alongside the selected client call",()=>{
   const result=analyze(`
     if(process.env.SEND==="yes"){
       const FormData=require("form-data");
@@ -191,6 +233,7 @@ for(const client of ["http","https"])test("a skipped "+client+" submission compl
   expect(native("yes")).toEqual({result:{client,protocol:client+":",method:"post",host:"uploads.invalid",
     path:"/test",multipart:true},loaded:true});
   expect(result.status).toBe("analysis-stop");
+  const diagnostic="Unimplemented host operation '"+client+".request'";
   expect(result.diagnostic).toBe(diagnostic);
   const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","300000","--max-events","0","--",entry],
