@@ -111,14 +111,44 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
   function verify(value: Any) {
     const kind = data(value, "type");
     if (typeof kind !== "string") return unsupported();
+    // The branch solver inspects scalar operands, identities and local
+    // facts as well as the expression edges. Check their wrappers first.
+    data(value, "id");
+    const scalar = data(value, "value");
+    if (kind === "boolean" && scalar !== undefined && typeof scalar !== "boolean" ||
+        kind === "number" && scalar !== undefined && typeof scalar !== "number") return unsupported();
+    const facts = data(value, "knowledge");
+    if (facts !== undefined && (!Array.isArray(facts) || Object.getPrototypeOf(facts) !== Array.prototype ||
+        Object.prototype.hasOwnProperty.call(facts, "forEach"))) return unsupported();
     const expression = data(value, "expression");
-    if (!expression) {
+    if (expression === undefined) {
       if (kind === "choice") return unsupported();
       return;
     }
-    if (typeof expression !== "object") return unsupported();
+    if (!expression || typeof expression !== "object" ||
+        Object.getPrototypeOf(expression) !== Object.prototype && Object.getPrototypeOf(expression) !== null) {
+      return unsupported();
+    }
     for (const key of Object.getOwnPropertyNames(expression)) { charge(); data(expression, key); }
-    if (data(expression, "kind") === "select" && data(data(expression, "condition"), "type") !== "boolean") return unsupported();
+    const operation = data(expression, "kind");
+    const check = (field: string, type: string) => {
+      if (data(data(expression, field), "type") !== type) return unsupported();
+    };
+    if (kind === "choice" && operation !== "select") return unsupported();
+    if (operation === "select") {
+      check("condition", "boolean");
+      if (kind === "boolean" || kind === "number") {
+        check("consequent", kind);
+        check("alternate", kind);
+      }
+    } else if (operation === "not") {
+      check("operand", "boolean");
+    } else if (operation === "compare") {
+      if (!["<", "<=", ">", ">="].includes(data(expression, "operator"))) return unsupported();
+      check("left", "number");
+      check("right", "number");
+      if (data(expression, "refinement") !== undefined) check("refinement", "boolean");
+    }
   }
   const linkOf = (value: WithProperties, branch: TExecutionContext) => {
     charge();

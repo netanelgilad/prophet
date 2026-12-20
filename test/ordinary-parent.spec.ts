@@ -135,3 +135,44 @@ for(const source of ["raw null","heap null","false link","entry trap","inherited
     expect(done).toMatchObject({kind:"unsupported"});
   });
 }
+
+for(const field of ["flag value","invalid boolean","boolean branches","operator","operand","guard id",
+  "guard knowledge","wrong comparison","wrong negation","wrong refinement"]){
+  test("inspect internal link guard records before solving "+field,()=>{
+    let reads=0;
+    function trap(){reads++;throw Error("unexpected host accessor");}
+    const parent=ESObject(),flag:any=ESBoolean(),left=ESNumber(2);
+    const compare:any={kind:"compare",left,right:ESNumber(3),operator:"<"};
+    flag.expression=compare;
+    if(field==="flag value")Object.defineProperty(flag,"value",{enumerable:true,get:trap});
+    if(field==="invalid boolean")flag.value=123;
+    if(field==="boolean branches")flag.expression={kind:"select",condition:ESBoolean(),consequent:left,alternate:ESNumber(4)};
+    if(field==="operator"){
+      delete compare.operator;
+      Object.setPrototypeOf(compare,{get operator(){return trap();}});
+    }
+    if(field==="operand")Object.defineProperty(left,"value",{enumerable:true,get:trap});
+    if(field==="guard id")Object.defineProperty(flag,"id",{enumerable:true,get:trap});
+    if(field==="guard knowledge")Object.defineProperty(left,"knowledge",{enumerable:true,get:trap});
+    if(field==="wrong comparison")compare.left=ESBoolean(true);
+    if(field==="wrong negation")flag.expression={kind:"not",operand:ESNumber(1)};
+    if(field==="wrong refinement")compare.refinement=ESNumber(1);
+    const entry:any={properties:parent.properties,functionPrototype:{type:"choice",expression:{
+      kind:"select",condition:flag,consequent:ESObject(),alternate:ESNull}}};
+    const context=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[parent,entry]])});
+    const [done]=evaluateCode("Object.setPrototypeOf({},parent);",setVariablesInScope(context,{parent}));
+    expect(reads).toBe(0);
+    expect(done).toMatchObject({kind:"unsupported"});
+  });
+}
+
+test("a guarded numeric comparison still selects a live ordinary link",()=>{
+  const [done,current]=evaluateCode(`
+    const p={},target={},ancestor={x:2};
+    if(n<3)Object.setPrototypeOf(p,ancestor);
+    Object.setPrototypeOf(target,p);
+    const proof=n<3?target.x===2:target.x===undefined;
+  `,setVariablesInScope(nodeInitialExecutionContext,{n:ESNumber()}));
+  expect(done).toBe(Undefined);
+  expect(current.value.scope.proof).toMatchObject({value:true});
+});
