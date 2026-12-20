@@ -446,3 +446,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P254 Conditional form submission and destination selection](../agent-tasks/P254-form-data-selector/task.md) — The destination and decision to submit are separate inputs. Reading one should not force a read of the other.
 
 - [P255 Protected EventEmitter descriptors and method identity](../agent-tasks/P255-emitter-descriptors/task.md) — A partial host API needs guarded assignment as well as guarded invocation.
+
+- [P256 Fresh function data descriptors](../agent-tasks/P256-function-data/task.md) — Copying a descriptor must preserve attribute flags and alias identity even on a callable target.

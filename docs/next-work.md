@@ -1,8 +1,8 @@
-# Next work after P255
+# Next work after P256
 
 ## Current checkpoint
 
-Check copying each verified descriptor to an ordinary application function.
+Run the application factory past the original mixin.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

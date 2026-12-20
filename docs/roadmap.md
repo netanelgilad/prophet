@@ -1455,3 +1455,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P254](agent-tasks/P254-form-data-selector/task.md) Preserve source relationships for additional request options without assuming validation or success.
 
 [P255](agent-tasks/P255-emitter-descriptors/task.md) Check copying each verified descriptor to an ordinary application function.
+
+[P256](agent-tasks/P256-function-data/task.md) Run the application factory past the original mixin.

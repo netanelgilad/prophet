@@ -1,0 +1,32 @@
+{
+  "task": "P256",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "head": "182d97771981542fba899e4f3a80d4c8763b1d81",
+  "verified": "182d97771981542fba899e4f3a80d4c8763b1d81",
+  "base": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "before": {
+    "src/Object/defineProperty.ts": "84a46bc493e65548dfccdd04b1d5eaefc9ce1911483ef8abe3bd946c156a2240",
+    "src/Object/enumeration.ts": "8795a3dcb5ab640a60e020c8d179da7db1e4a48a4c41744fce056b162db1fad3",
+    "test/function-data.spec.ts": "4ce8626fe97bd656a3194b91a8d1483cc9d16cd74ade906d21d6b8218e2db1cd",
+    "test/function-name.spec.ts": "00ca1e0e4519a57cd12aa6f52a3698cffec482de41b22c292f198ca2120fd522",
+    "test/object-spread.spec.ts": "d57e165b55daec1e3235945defe9bbceb4fc9c8417feacffbda1dbe2501d8c17"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "84a46bc493e65548dfccdd04b1d5eaefc9ce1911483ef8abe3bd946c156a2240",
+    "src/Object/enumeration.ts": "8795a3dcb5ab640a60e020c8d179da7db1e4a48a4c41744fce056b162db1fad3",
+    "test/function-data.spec.ts": "4ce8626fe97bd656a3194b91a8d1483cc9d16cd74ade906d21d6b8218e2db1cd",
+    "test/function-name.spec.ts": "00ca1e0e4519a57cd12aa6f52a3698cffec482de41b22c292f198ca2120fd522",
+    "test/object-spread.spec.ts": "d57e165b55daec1e3235945defe9bbceb4fc9c8417feacffbda1dbe2501d8c17"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen git archive, all 5 SHA256 hashes before and after matched commit and implementation record. Typecheck clean, 559 focused across 25 suites and 1048 selected Test262 modes. Checked survey summaries of 1792 whole files, no losses and 3572 native modes passing.",
+    "34 additional tests in review-final.txt including 16 inherited/reserved-looking string names (__proto__, call, apply, bind, constructor, 4294967295 etc), assignment, receiver, invocation and prototype preservation against pinned Node. Descriptor conversion and getter effects, invalid setters, strict inherited blocks, null-prototype descriptor, borrowed methods and self links. 3 symbolic fresh conditional keys against both native values. 8 retained unsupported siblings.",
+    "Externally unmodified merge-descriptors fixture verifies installed hashes and native call against interpreted function, distinct from merged P255 probe. Reviewed changed constructor guards, reentrant own-presence check, metadata exclusions, spread and keys. No blocker found."
+  ],
+  "limitations": [
+    "First extra probe attempted Object.create(f) which remains separately unsupported for interpreted function prototype parents. Confirmed the explicit boundary in review-final.log. No support claimed for redefinition, indexed slots, deletion, opaque targets, metadata edits outside prior name support, keys or spread. Independent suite used implemented tests and additional controls, not a full Test262 rerun."
+  ]
+}

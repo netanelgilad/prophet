@@ -3929,3 +3929,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain unimplemented operations, native hidden state and uncertified mutations. Method identity alone gives no invocation result.
 TEST-001 retains [46 historical skips](agent-tasks/P255-emitter-descriptors/test262-inventory.json).
 No stable gap closes.
+
+## P256 reconciliation — Fresh function data descriptors
+
+LIB-001 retains protected built-in function properties, indexed keys, deletion, redefinition, enumeration and spread. Object.create with a function parent remains incomplete. See the [survey](agent-tasks/P256-function-data/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P256-function-data/test262-inventory.json).
+No stable gap closes.

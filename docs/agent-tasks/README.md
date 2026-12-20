@@ -41,6 +41,12 @@ Published [P229 through P236](P236-instance-enumeration/publication.json) togeth
 
 Published [P237 through P240](P240-express-protocol/publication.json) together on master at `4f722d8` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50567737407).
 
+## P256 Fresh function data descriptors
+
+[Task](P256-function-data/task.md), [review](P256-function-data/review.md)
+and [validation](P256-function-data/evidence.json). Codex uppercase_review extended ordinary interpreted functions and verified merge-descriptors.
+Codex lookahead_review independently reviewed the change.
+
 ## P255 Protected EventEmitter descriptors and method identity
 
 [Task](P255-emitter-descriptors/task.md), [review](P255-emitter-descriptors/review.md)

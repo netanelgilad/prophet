@@ -1,0 +1,33 @@
+{
+  "task": "P256",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "182d97771981542fba899e4f3a80d4c8763b1d81",
+  "head": "182d97771981542fba899e4f3a80d4c8763b1d81",
+  "base": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "before": {
+    "src/Object/defineProperty.ts": "84a46bc493e65548dfccdd04b1d5eaefc9ce1911483ef8abe3bd946c156a2240",
+    "src/Object/enumeration.ts": "8795a3dcb5ab640a60e020c8d179da7db1e4a48a4c41744fce056b162db1fad3",
+    "test/function-data.spec.ts": "4ce8626fe97bd656a3194b91a8d1483cc9d16cd74ade906d21d6b8218e2db1cd",
+    "test/function-name.spec.ts": "00ca1e0e4519a57cd12aa6f52a3698cffec482de41b22c292f198ca2120fd522",
+    "test/object-spread.spec.ts": "d57e165b55daec1e3235945defe9bbceb4fc9c8417feacffbda1dbe2501d8c17"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "84a46bc493e65548dfccdd04b1d5eaefc9ce1911483ef8abe3bd946c156a2240",
+    "src/Object/enumeration.ts": "8795a3dcb5ab640a60e020c8d179da7db1e4a48a4c41744fce056b162db1fad3",
+    "test/function-data.spec.ts": "4ce8626fe97bd656a3194b91a8d1483cc9d16cd74ade906d21d6b8218e2db1cd",
+    "test/function-name.spec.ts": "00ca1e0e4519a57cd12aa6f52a3698cffec482de41b22c292f198ca2120fd522",
+    "test/object-spread.spec.ts": "d57e165b55daec1e3235945defe9bbceb4fc9c8417feacffbda1dbe2501d8c17"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Initial regressions before runtime changes: 25 red checks, including unsupported branches that lost their ordinary sibling. Own metadata enumeration now stops explicitly for registered interpreted functions. Raw rejection expectations migrated in function-name and object-spread specs.",
+    "Pinned Node 24.21.0 complete installed merge-descriptors@1.0.3 CommonJS fixture, unchanged index.js and package.json checked against locked Yarn archive. Copy to a callable verifies receiver/identity, existing field skip, inherited constructor shadow, undefined presence and non-enumerable read-only data. Distinct from real EventEmitter or Express integration. Archive SHA512 52117adbe0313d5defa771c9993fe081e2d2df9b840597e966aadafde04ae8d0e3da46bac7ca4efc37d4d2b839436582659cd49c6a43eacb3fe3050896a105d1",
+    "559 checks across 25 focused suites and 1048 active modes. Pinned Node, symbolic joins, conversion sequencing, inherited names and strict/sloppy attributes. Typecheck, CLI startup, integrity and diff checks clean.",
+    "1792 complete locked Test262 files for Object/defineProperty, getOwnPropertyDescriptor, create and keys, 2762 VM modes before/after. 524 green fully active unchanged, 410 files metadata blocked. 3572 native modes passed."
+  ],
+  "limitations": [
+    "Fresh non-index string data slots of constructible interpreted functions only. Separate narrow name path unchanged. Existing slots, setters, function deletion, indexed/metadata keys and exotic targets stay unsupported. Function keys and spread remain typed boundaries because the raw property bag lacks complete native descriptors. No Express fixture changes."
+  ]
+}
