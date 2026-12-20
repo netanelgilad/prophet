@@ -331,3 +331,55 @@ test("unclassified input cannot prove a negative Buffer brand",()=>{
   expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   expect(done.alternate[1].value.scope.result).toMatchObject({value:false});
 });
+
+test("Object.create preserves Buffer prototype identity without copying its fields",()=>{
+  const body=`
+    const p=Buffer.prototype, x=Object.create(p), y=Object.create(p);
+    const own=Object.getOwnPropertyDescriptor;
+    module.exports=x!==y && Object.getPrototypeOf(x)===p && Reflect.getPrototypeOf(y)===p &&
+      x instanceof Buffer && x.toString===p.toString && Object.keys(x).length===0 &&
+      own(x,"toString")===undefined && own(x,"length")===undefined;
+  `;
+  expect(native(body)).toBe(true);
+  expect(load(body,{Buffer:createBufferModule().Buffer}).value).toMatchObject({value:true});
+});
+
+test("explicit own data descriptors stay local on a Buffer prototype child",()=>{
+  const body=`
+    const p=Buffer.prototype;
+    const child=Object.create(p,{label:{value:1,writable:true,enumerable:true,configurable:true}});
+    child.label=2;
+    const d=Object.getOwnPropertyDescriptor(child,"label");
+    module.exports=Object.getPrototypeOf(child)===p && d.value===2 && d.writable && d.configurable && d.enumerable &&
+      Object.keys(child).join("")==="label" && Object.getOwnPropertyDescriptor(Object.create(p),"label")===undefined;
+  `;
+  expect(native(body)).toBe(true);
+  expect(load(body,{Buffer:createBufferModule().Buffer}).value).toMatchObject({value:true});
+});
+
+test("finite alternatives retain the selected prototype and instanceof result",()=>{
+  const [,ctx]=evaluateCode(`
+    const p=Buffer.prototype, obj=Object.create(flag?p:null);
+    const proof=flag?Object.getPrototypeOf(obj)===p && obj instanceof Buffer:
+      Object.getPrototypeOf(obj)===null && !(obj instanceof Buffer);
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),Buffer:createBufferModule().Buffer}));
+  expect(resolveBoolean(ctx.value.scope.proof as ReturnType<typeof ESBoolean>,ctx.value.knowledge)).toBe(true);
+});
+
+for(const op of [
+  "x.length", "x[0]", "x.toString()", "x.missing", "x.parent", "x.length=5", "x[0]=2", "x.missing=1",
+  "x.toString=1", "x.parent=2", "x.__proto__=null", "'length' in x", "Object.keys(p)",
+  "Object.getOwnPropertyDescriptor(p,'toString')", "p.toString=1", "Object.create(copy)", "Object.create(bytes)",
+  "Object.create(Object.getPrototypeOf(p))", "Object.create(p,bytes)", "Object.create(null,{test:p})"
+])test("Buffer prototype admission preserves sibling guards for "+op,()=>{
+  const {Buffer}=createBufferModule();
+  const copy=Object.assign({},Buffer.properties.prototype);
+  const [done]=evaluateCode(`
+    const p=Buffer.prototype,x=Object.create(p);
+    if(flag){${op};}
+    const proof=Object.getPrototypeOf(x)===p && x.toString===p.toString;
+  `,setVariablesInScope(nodeInitialExecutionContext,{Buffer,flag:ESBoolean(),copy,bytes:createBufferValue([65])}));
+  if(!isForkedCompletion(done))throw Error("Expected a guarded Buffer branch");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
