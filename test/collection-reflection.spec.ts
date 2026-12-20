@@ -1,4 +1,5 @@
-import { evaluateCode, nodeInitialExecutionContext } from "../src";
+import { ESString } from "../src/string/String";
+import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { Undefined } from "../src/types";
@@ -67,4 +68,20 @@ test("read methods through descriptors and call them on a branded collection",()
       size.call(map)===1 && get.value.call(map,key)===31 &&
       read(p,"has").value.call(map,key) && read(p,"delete").value.call(map,key) && size.call(map)===0;
   `).loaded).toMatchObject({value:true});
+});
+
+test("an unknown ownership key preserves conversion effects and a completed sibling",()=>{
+  const [done]=evaluateCode(`
+    const getter=Object.getOwnPropertyDescriptor(Map.prototype,"size").get;
+    let n=0;
+    if (flag) {
+      Object.prototype.hasOwnProperty.call(getter,{toString(){n++;return open;}});
+    } else {
+      n=Object.getOwnPropertyDescriptor(getter,"length").value+2;
+    }
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),open:ESString()}));
+  if(!isForkedCompletion(done))throw Error("Expected two ownership outcomes");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+  expect(done.alternate[1].value.scope.n).toMatchObject({value:2});
 });
