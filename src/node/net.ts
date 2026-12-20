@@ -18,6 +18,7 @@ import { ExternalEvents } from "../external-events";
 import { strictEquality } from "../symbolic";
 import { ESString } from "../string/String";
 import { Any, ESNull, ESNumber, TESBoolean, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
+import { canonicalIPv4, classifyIP } from "./ip";
 import { createEventEmitterModel } from "./events";
 import { createEmptyWritableState, endEmptyWritable, completeEmptyWritableFinal, finishEmptyWritable } from "./writable-end";
 import { createFreshReadableState, startEmptyReadable } from "./readable-start";
@@ -50,11 +51,6 @@ function change(object: TESObject, fields: { [name: string]: Any }, context: TEx
   for (const name of Object.keys(fields)) context = writeProperty(object, name, fields[name], context);
   return context;
 }
-function canonicalIPv4(host: string) {
-  return host.length <= 15 && /^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(host) &&
-    host.split(".").every(part => Number(part) <= 255);
-}
-
 function requirePristineDefaults(context: TExecutionContext) {
   // Conditional intrinsic changes are conservatively outside this host domain.
   if (context.value.heap && context.value.heap.has(getObjectPrototype())) {
@@ -494,7 +490,17 @@ export function createNetModel(events: ReturnType<typeof createEventEmitterModel
       });
     });
   });
-  return { module: markUnsupportedBoundaryObject(Object.assign(ESObject({ connect, createConnection: connect }, "unmodeled"), {
+  function classifier(name: "isIP" | "isIPv4" | "isIPv6") {
+    const method = operation("net." + name, (call, context) => classifyIP(name, call.args[0] || Undefined, context));
+    Object.assign(method.properties, { name: ESString(name), length: ESNumber(1) });
+    method.modeledInheritedProperties.push("apply");
+    method.unmodeledPropertyWrites.push("name", "length", "apply");
+    return method;
+  }
+  return { module: markUnsupportedBoundaryObject(Object.assign(ESObject({
+    connect, createConnection: connect,
+    isIP: classifier("isIP"), isIPv4: classifier("isIPv4"), isIPv6: classifier("isIPv6")
+  }, "unmodeled"), {
     unknownProperties: "Node net module API", unmodeledOwnPropertyInspection: "Node net module descriptors"
   })) };
 }
