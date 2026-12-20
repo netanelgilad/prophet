@@ -85,3 +85,17 @@ for(const scenario of ["preloaded","cycle","second wrapper"])test("unmodeled "+s
   }).load("/entry.cjs",nodeInitialExecutionContext);
   expect(result).toMatchObject({kind:"unsupported",message:expect.stringMatching(/cycle|preloaded|wrapper/)});
 });
+
+test("a conditional first import shares the snapshot only on the initialized path",()=>{
+  const [result]=createCommonJSLoader({
+    "/entry.cjs":`
+      const initial=flag?require("./bridge.mjs"):null;
+      const current=require("./bridge.mjs");
+      module.exports=flag?current===initial:current!==initial;
+    `,
+    "/bridge.mjs":forwarding,
+    "/impl.cjs":"module.exports={};"
+  }).load("/entry.cjs",ExecutionContext({...nodeInitialExecutionContext.value,
+    global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})}));
+  expect(result).toMatchObject({value:true});
+});

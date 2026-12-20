@@ -1,3 +1,4 @@
+import { createForwarder } from "./forwarding";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { dirname } from "path";
 import { ESObject, TESObject } from "../Object";
@@ -145,6 +146,8 @@ export function createCommonJSLoaderFromResolver(
     return initialize(filename, resolver.readSource(filename), format, context, nested);
   };
 
+  const forward = createForwarder(resolver, cache, initialize);
+
   const loadRequest = (request: string, context: TExecutionContext, parent?: string): BranchResult => {
     try {
       // Entries retain the absolute-filename contract. Within modules, known
@@ -156,6 +159,7 @@ export function createCommonJSLoaderFromResolver(
       }
       const path = resolver.resolve(request, parent);
       if (path === undefined) return [loaderError("Error", "MODULE_NOT_FOUND"), context];
+      if (parent !== undefined && path.endsWith(".mjs")) return forward(path, context);
       const entries = getProperties(cache, context);
       const entry = Object.prototype.hasOwnProperty.call(entries, path) ? entries[path] : Undefined;
       return cachedOrInitialize(entry, path, context, parent !== undefined && /\.c?js$/.test(path));
