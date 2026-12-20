@@ -3,6 +3,8 @@ import { markUnsupportedBoundaryObject, unsupportedPropertyError, UnsupportedAna
 import { MapData } from "../collection/map-data";
 import { Any, WithProperties, ESNumber, TESBoolean, isArray } from "../types";
 import { ESBoolean } from "../boolean/ESBoolean";
+import { isESObject } from "../Object";
+import { isOpaqueReference } from "./opaque-reference";
 import { SymbolicArrayShape, symbolicOwnIndexPresence } from "../array/symbolic";
 import { TArray } from "../array/Array";
 import { ExecutionContext, TExecutionContext } from "./ExecutionContext";
@@ -210,10 +212,20 @@ export function writeProperty(
   if (descriptor && resolveBoolean(descriptor.writable, context.value.knowledge) !== true) {
     throw new UnsupportedAnalysisError("Direct write requires a writable data property");
   }
+  const updated = { ...properties, [name]: assigned };
+  // With no overrides, the own table already supplies both presence and
+  // ECMAScript key order. Keep a fresh table per write, but avoid retaining
+  // two redundant copies of its keys at every observed heap snapshot.
+  if (isESObject(value) && value.ownPropertyModel === "enumerable-data" &&
+      !value.unknownProperties && !value.propertyAccess && !value.hostSlots &&
+      !value.wellKnownSymbols && !isOpaqueReference(value) &&
+      !(prior && (prior.presence || prior.keyOrder || prior.functionPrototype || attributes || prior.mapData))) {
+    return writeEntry(value, { properties: updated }, context);
+  }
   return writeEntry(value, {
     ...prior && prior.functionPrototype && { functionPrototype: prior.functionPrototype },
     ...attributes && { attributes },
-    properties: { ...properties, [name]: assigned },
+    properties: updated,
     presence: { ...(prior && prior.presence), [name]: ESBoolean(true) },
     keyOrder: appendPropertyKey(getPropertyKeys(value, context), name),
     elements: isArray(value)
