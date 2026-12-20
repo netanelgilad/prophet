@@ -1924,7 +1924,10 @@ const activeCorpus = [
   "built-ins/Object/create/15.2.3.5-4-97.js",
   "built-ins/Object/create/15.2.3.5-4-99.js",
   "built-ins/Object/setPrototypeOf/o-not-obj-coercible.js",
+  "built-ins/Object/setPrototypeOf/o-not-obj.js",
+  "built-ins/Object/setPrototypeOf/proto-not-obj.js",
   "built-ins/Object/setPrototypeOf/set-failure-cycle.js",
+  "built-ins/Object/setPrototypeOf/success.js",
   // P241 fresh object getter descriptors, plus three prior whole-file passes.
   "built-ins/Object/create/15.2.3.5-4-105.js",
   "built-ins/Object/create/15.2.3.5-4-106.js",

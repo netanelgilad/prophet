@@ -128,16 +128,21 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
       data(value, key);
     }
     if (!ordinaryPrototype(value)) return unsupported();
+    if ("prototype" in value && !value.prototype) return unsupported();
     const heap = branch.value.heap;
     const entry = heap && heap.get(value);
     if (entry) {
       // writeInternalPrototype preserves the whole record by shallow copy.
       if (Object.getPrototypeOf(entry) !== Object.prototype || Object.getOwnPropertySymbols(entry).length) return unsupported();
       for (const key of Object.getOwnPropertyNames(entry)) { charge(); data(entry,key); }
-      if (entry.elements || entry.mapData || entry.symbolicArray) return unsupported();
+      if (entry.elements || entry.mapData || entry.symbolicArray ||
+          "functionPrototype" in entry && !entry.functionPrototype) return unsupported();
     }
     const properties = data(entry || value, "properties");
-    if (!properties || typeof properties !== "object") return unsupported();
+    if (!properties || typeof properties !== "object" ||
+        Object.getPrototypeOf(properties) !== Object.prototype && Object.getPrototypeOf(properties) !== null) {
+      return unsupported();
+    }
     const link = prototypeOf(value, branch);
     assertJoinedExpression(link, charge, unsupported, verify);
     return link;

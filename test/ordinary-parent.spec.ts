@@ -107,3 +107,31 @@ test("stack capture cannot assume the initial ordinary parent after reassignment
     Error.captureStackTrace(o);`,installErrorStackHooks(nodeInitialExecutionContext));
   expect(done).toMatchObject({kind:"unsupported",message:expect.stringContaining("Error.captureStackTrace")});
 });
+
+test("stack capture follows the current branch even after a prototype join",()=>{
+  const initial=setVariablesInScope(installErrorStackHooks(nodeInitialExecutionContext),{g:ESBoolean()});
+  const [done]=evaluateCode(`const o={};Error.stackTraceLimit=0;
+    if(g)Object.setPrototypeOf(o,{});
+    Error.captureStackTrace(o);
+    const proof=Object.getPrototypeOf(o)===Object.prototype;`,initial);
+  if(!isForkedCompletion(done))throw Error("missing stack sibling");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+for(const source of ["raw null","heap null","false link","entry trap","inherited entry","custom table"]){
+  test("an unclassified wrapper cannot authorize a link change: "+source,()=>{
+    const o=ESObject(),p=ESObject(),entry:any={properties:o.properties};
+    let reads=0;
+    if(source==="raw null")(o as any).prototype=null;
+    if(source==="heap null")entry.functionPrototype=null;
+    if(source==="false link")entry.functionPrototype=false;
+    if(source==="entry trap")Object.defineProperty(entry,"unknown",{enumerable:true,get(){reads++;throw Error("host getter");}});
+    if(source==="inherited entry")Object.setPrototypeOf(entry,{functionPrototype:p});
+    if(source==="custom table")entry.properties=[];
+    const initial=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[o,entry]])});
+    const [done]=evaluateCode("Object.setPrototypeOf(o,p);",setVariablesInScope(initial,{o,p}));
+    expect(reads).toBe(0);
+    expect(done).toMatchObject({kind:"unsupported"});
+  });
+}
