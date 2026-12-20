@@ -1,0 +1,33 @@
+{
+  "task": "P224",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "c4c3719307947dae7034512409126be9dcdbc459",
+  "head": "c4c3719307947dae7034512409126be9dcdbc459",
+  "base": "e569e474c8950e692142c83d45d0e503a8a3528b",
+  "before": {
+    "src/cli/runtime.ts": "882d1af9497bb1cfc20332198d8a33b0738c4a47b669b70cc541c5a4d945e206",
+    "test/cli-imports.spec.ts": "839cdd7dc7c3bac4df38577578a859848ee55865ba68deb716e7890a66fd17f9",
+    "test/node-opaque-builtins.spec.ts": "a59be771d74076401d68d87d2279987e0fcc3bd3564608102544bcaa63de6d6c"
+  },
+  "after": {
+    "src/cli/runtime.ts": "882d1af9497bb1cfc20332198d8a33b0738c4a47b669b70cc541c5a4d945e206",
+    "test/cli-imports.spec.ts": "839cdd7dc7c3bac4df38577578a859848ee55865ba68deb716e7890a66fd17f9",
+    "test/node-opaque-builtins.spec.ts": "a59be771d74076401d68d87d2279987e0fcc3bd3564608102544bcaa63de6d6c"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Before registration all 13 crypto-specific CLI checks failed and ten generic opaque module checks already passed. All 23 pass after registration. 273/273 targeted checks across six suites, tsc --noEmit, CLI cold --help and git diff --check clean.",
+    "Pinned Node recognizes crypto and node:crypto as the same object. No native crypto operation invoked in the probe. Native own descriptor shape recorded separately in native.json. CLI tests include cross-module identity, local package shadow avoidance, member lookup stopping before arguments, operand effects preserved on assignment, typed unsupported reads, reflection and writes and the completed sibling in public CLI transport.",
+    "Isolated unchanged etag 1.8.1 in a pinned 689-file Express tree with digest f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a. Pinned Node import returns function. Baseline CommonJS builtin loading is not yet supported: no model registered for 'crypto'. After registration Unmodeled host property 'Stats': Node filesystem API at etag/index.js wrapper 23:12. No etag function invocation."
+  ],
+  "limitations": [
+    "Identity and object kind only. No crypto API, descriptors, state, algorithm or operation modeled. No global crypto assumption. CommonJS and Node host scope outside Test262.",
+    "No completed etag or Express import claim. No full suite run by implementer."
+  ],
+  "sources": {
+    "node_modules/etag/index.js": "a95a23b9a60726a4522b768c88ad73a7ea2c539d220068227f5510a8ee2008ae",
+    "node_modules/etag/package.json": "836b9a5dd1c6af638f4602e83e2568277f9ab1f457db0b95d949c2a4ddb0462a"
+  }
+}

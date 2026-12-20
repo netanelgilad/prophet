@@ -1,0 +1,25 @@
+{
+  "task": "P224",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "e569e474c8950e692142c83d45d0e503a8a3528b",
+  "head": "c4c3719307947dae7034512409126be9dcdbc459",
+  "verified": "c4c3719307947dae7034512409126be9dcdbc459",
+  "before": {
+    "src/cli/runtime.ts": "882d1af9497bb1cfc20332198d8a33b0738c4a47b669b70cc541c5a4d945e206",
+    "test/cli-imports.spec.ts": "839cdd7dc7c3bac4df38577578a859848ee55865ba68deb716e7890a66fd17f9",
+    "test/node-opaque-builtins.spec.ts": "a59be771d74076401d68d87d2279987e0fcc3bd3564608102544bcaa63de6d6c"
+  },
+  "after": {
+    "src/cli/runtime.ts": "882d1af9497bb1cfc20332198d8a33b0738c4a47b669b70cc541c5a4d945e206",
+    "test/cli-imports.spec.ts": "839cdd7dc7c3bac4df38577578a859848ee55865ba68deb716e7890a66fd17f9",
+    "test/node-opaque-builtins.spec.ts": "a59be771d74076401d68d87d2279987e0fcc3bd3564608102544bcaa63de6d6c"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Checked CLI registration uses the shared opaque module and one identity per environment. Both focused suites passed 161 checks. Repeated all 13 crypto controls including alias precedence, explicit unsupported access, operand order and completed alternatives."
+  ],
+  "limitations": [
+    "No crypto API properties, operations or results are modeled."
+  ]
+}

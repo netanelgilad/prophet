@@ -1373,3 +1373,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P222](agent-tasks/P222-pattern-characters/task.md) Use the complete query parser from the Express middleware.
 
 [P223](agent-tasks/P223-buffer-aliases/task.md) Continue through etag, checking builtin identity and unsupported operations independently.
+
+[P224](agent-tasks/P224-crypto-import/task.md) Check constructor identity for file statistics reached by etag.

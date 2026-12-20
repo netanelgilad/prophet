@@ -3737,3 +3737,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain the unregistered crypto import at this revision and incomplete application setup. No Buffer operations are inferred from the shared identity.
 TEST-001 retains [46 historical skips](agent-tasks/P223-buffer-aliases/test262-inventory.json).
 No stable gap closes.
+
+## P224 reconciliation — Opaque Node crypto module imports
+
+LIB-001 retains every method, descriptor and operation on this module. Loading an object establishes no operation result.
+TEST-001 retains [46 historical skips](agent-tasks/P224-crypto-import/test262-inventory.json).
+No stable gap closes.

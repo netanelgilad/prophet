@@ -382,3 +382,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P222 Extended non-Unicode pattern characters](../agent-tasks/P222-pattern-characters/task.md) — Check for a complete quantifier before applying repetition limits to the digits that follow a brace.
 
 - [P223 Nested safe-buffer aliases and the etag import](../agent-tasks/P223-buffer-aliases/task.md) — Different physical package records can legitimately export a shared object. Preserve both source identities.
+
+- [P224 Opaque Node crypto module imports](../agent-tasks/P224-crypto-import/task.md) — A shared module reference permits comparison and forwarding even with an unmodeled API.

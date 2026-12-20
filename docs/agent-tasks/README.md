@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P224 Opaque Node crypto module imports
+
+[Task](P224-crypto-import/task.md), [review](P224-crypto-import/review.md)
+and [validation](P224-crypto-import/evidence.json). Codex uppercase_review registered the shared crypto module as an opaque reference.
+Codex root independently reviewed the change.
+
 ## P223 Nested safe-buffer aliases and the etag import
 
 [Task](P223-buffer-aliases/task.md), [review](P223-buffer-aliases/review.md)

@@ -474,3 +474,7 @@ The nested parser can now recognize query key delimiters with an unescaped closi
 ## Nested safe-buffer aliases and the etag import
 
 Both nested safe-buffer copies resolve to the same native module. Express reaches etag through send.
+
+## Opaque Node crypto module imports
+
+The crypto import is shared by both builtin spellings. Operations remain unresolved.
