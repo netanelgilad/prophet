@@ -1,10 +1,12 @@
+import {createHash} from "crypto";
+import {readFileSync} from "fs";
 import {execFileSync} from "child_process";
 import {evaluateCode, nodeInitialExecutionContext} from "../src";
 import {ESBoolean} from "../src/boolean/ESBoolean";
 import {setVariablesInScope} from "../src/execution-context/ExecutionContext";
 import {orderedCaptureMatcher, matches} from "../src/regexp/matcher";
 import {Undefined} from "../src/types";
-import {assertPinnedNode} from "./commonjs/oracle";
+import {assertPinnedNode, compareModule} from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
 
@@ -69,4 +71,21 @@ test("legacy decimal escapes, named references and lookbehind still stop",()=>{
 test("assertion paths and each backreference comparison share the scan work limit",()=>{
   expect(()=>orderedCaptureMatcher("(?=(?:a|aa)+z).","a".repeat(32))(0)).toThrow(/work/);
   expect(()=>orderedCaptureMatcher("(a+)\\1b","a".repeat(1800))(0)).toThrow(/work/);
+});
+
+test("the pinned property-path pattern reports quotes, numeric subscripts and empty elements",()=>{
+  const file=readFileSync("node_modules/get-intrinsic/index.js");
+  expect(createHash("sha256").update(file).digest("hex"))
+    .toBe("9d7ffea461b855b2425a1bc0c15058ebc8c6af545f7fec4afbe062fa38c0fd47");
+  const pattern=file.toString("utf8").split("var rePropName = ")[1].split(";")[0];
+  expect(compareModule(`
+    const path = ${pattern};
+    const parts = [];
+    const text = '%Map["a.b"][-2.5]..get%';
+    text.replace(path, function(match, number, quote, subString) {
+      parts[parts.length] = quote ? subString : number || match;
+    });
+    module.exports = parts.length === 5 && parts[0] === "Map" && parts[1] === "a.b" &&
+      parts[2] === "-2.5" && parts[3] === "" && parts[4] === "get" && path.lastIndex === 0;
+  `).loaded).toMatchObject({value:true});
 });

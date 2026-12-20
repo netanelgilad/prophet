@@ -195,11 +195,11 @@ describe("ordered RegExp replacement", () => {
     expect(getProperties(context.value.scope.r as TESRegExp,context).lastIndex).toMatchObject({value:0});
   });
 
-  test("open replacement text, custom layout and lookaround stay explicit", () => {
+  test("open replacement text, custom layout and lookbehind stay explicit", () => {
     const custom=createRegExpLiteral("a","g");
     custom.properties.flags=ESString("y");
     for(const code of ['"a".replace(/a/,open);',
-      '"a".replace(custom,"b");','"a".replace(/(?=a)/,"b");','"é".replace(/a/i,"b");']){
+      '"a".replace(custom,"b");','"a".replace(/(?<=a)/,"b");','"é".replace(/a/i,"b");']){
       expect(run(code,{custom,open:ESString()}).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
     }
   });

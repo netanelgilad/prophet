@@ -1,5 +1,5 @@
 import { execFileSync } from "child_process";
-import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { evaluateCode, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { matches, orderedCaptureMatcher, orderedMatcher } from "../src/regexp/matcher";
@@ -83,10 +83,9 @@ test("symbolic branches retain captures and explicit unsupported siblings", () =
   expect(done).toBe(Undefined);
   expect(ctx.value.scope.proof).toMatchObject({value:true});
   expect(ctx.value.scope.uncertain).toMatchObject({value:undefined});
-  const [mixed]=run('const n="ac".split(flag?/a(?!b)/:/a(?=c)/).length;',{flag:ESBoolean()});
-  if (!isForkedCompletion(mixed)) throw Error("expected a mixed result");
-  expect(mixed.consequent[1].value.scope.n).toMatchObject({value:2});
-  expect(mixed.alternate[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  const [mixed, joined]=run('const n="ac".split(flag?/a(?!b)/:/a(?=c)/).length;',{flag:ESBoolean()});
+  expect(mixed).toBe(Undefined);
+  expect(joined.value.scope.n).toMatchObject({value:2});
 });
 
 test("assertion attempts charge the same work, slot and nesting limits as the outer scan", () => {
@@ -101,9 +100,9 @@ test("assertion attempts charge the same work, slot and nesting limits as the ou
   }
 });
 
-test("other lookarounds, backreferences and Boolean NFA assertions remain unsupported", () => {
-  expect(()=>matches("(?!a)b","b")).toThrow(/lookaround/);
-  for (const pattern of ["(?=a)","(?<=a)","(?<!a)","(?!(a)\\1)","(?<name>a)"]) {
+test("Boolean search uses ordered assertions while lookbehind and named groups remain unsupported", () => {
+  expect(matches("(?!a)b","b")).toBe(true);
+  for (const pattern of ["(?<=a)","(?<!a)","(?<name>a)"]) {
     expect(()=>orderedCaptureMatcher(pattern,"ab")).toThrow(/does not yet support/);
   }
 });

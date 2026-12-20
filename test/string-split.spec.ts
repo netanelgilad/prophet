@@ -125,7 +125,7 @@ describe("intrinsic RegExp split", () => {
 
   test("unsupported path preserves its prior work and completing sibling", () => {
     const [done]=splitResult(`let calls=0;
-      const n="a,b".split(flag?/(?=,)/:/,/,(calls+=1)).length;`,{flag:ESBoolean()});
+      const n="a,b".split(flag?/(?<=,)/:/,/,(calls+=1)).length;`,{flag:ESBoolean()});
     if (!isForkedCompletion(done)) throw Error("expected both paths");
     expect(done.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
     expect(done.consequent[1].value.scope.calls).toMatchObject({value:1});
@@ -135,7 +135,7 @@ describe("intrinsic RegExp split", () => {
   test("unclassified operands, customized dispatch and unsupported flags stop explicitly",()=>{
     const custom=createRegExpLiteral(",","");
     Object.assign(custom.properties,{constructor:ESNumber(1)});
-    for (const source of ['"a".split(/a/u);','"a".split(/(?=a)/);','"a".split(/(?<n>a)/);',
+    for (const source of ['"a".split(/a/u);','"a".split(/(?<=a)/);','"a".split(/(?<n>a)/);',
       '"é".split(/e/i);','"x".split(custom);','open.split(/x/);','"a".split(/a/,limit);']) {
       expect(splitResult(source,{custom,open:ESString(),limit:ESNumber()})[0])
         .toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
@@ -236,8 +236,8 @@ describe("capture groups in split",()=>{
     expect(value.uncertain).toMatchObject({value:undefined});
   });
 
-  test("backreferences, lookaround and named groups remain explicit",()=>{
-    for(const source of [String.raw`"aaa".split(/(a)\1/);`,'"aaa".split(/(?=a)(a)/);','"aaa".split(/(?<letter>a)/);']){
+  test("legacy escapes, lookbehind and named groups remain explicit",()=>{
+    for(const source of [String.raw`"aaa".split(/(a)\2/);`,'"aaa".split(/(?<=a)(a)/);','"aaa".split(/(?<letter>a)/);']){
       expect(splitResult(source)[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
     }
   });

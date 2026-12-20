@@ -37,7 +37,7 @@ test("symbolic text and lastIndex retain the same choice and unresolved result",
   expect(resolveBoolean(after.value.scope.hit as TESBoolean)).toBeUndefined();
 });
 
-for(const operation of ['open.match(r)', '"a".match(open)', '"a".match(opaque)', '"a".match(/a/u)', '"aa".match(/(a)\\1/)', '"a".match(/a{150}/)']) {
+for(const operation of ['open.match(r)', '"a".match(open)', '"a".match(opaque)', '"a".match(/a/u)', '"aa".match(/(a)\\2/)', '"a".match(/a{150}/)']) {
   test("match guard retains sibling for "+operation,()=>{
     const [done]=run('const r=/a/g;r.lastIndex=9;if(flag){'+operation+';}const proof=r.lastIndex===9;');
     if(!isForkedCompletion(done))throw Error("Expected guarded match");

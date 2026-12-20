@@ -18,7 +18,7 @@ for(const flags of ['','d','g','i','m','s','u','v','y','dgimsuy','dgimsvy'])test
 for(const pair of [['[',''],['??',''],['[z-a]',''],['\\8','u'],['a','ii'],['a','q'],['a','uv'],['a','iiiiiiiii']])test('established malformed syntax gives guest SyntaxError: '+pair.join('/'),()=>{
  expect(native(pair[0],pair[1])).toBe('SyntaxError');const context=normal(`let name='',message='';try{new RegExp(pattern,flags);}catch(e){name=e.name;message=e.message;}const proof=name==='SyntaxError';const uncertain=message==='Invalid regular expression';`,{pattern:ESString(pair[0]),flags:ESString(pair[1])});expect(context.value.scope.proof).toMatchObject({value:true});expect(context.value.scope.uncertain).toMatchObject({value:undefined});
 });
-for(const pattern of ['(?=a)a','(a)\\1','\\p{Script=Tai_Yo}','[a&&a]'])test('valid unsupported matching syntax constructs separately from execution: '+pattern,()=>{
+for(const pattern of ['(?<=a)a','(a)\\2','\\p{Script=Tai_Yo}','[a&&a]'])test('valid unsupported matching syntax constructs separately from execution: '+pattern,()=>{
  const flags=pattern.indexOf('\\p')===0?'u':pattern==='[a&&a]'?'v':'';expect(native(pattern,flags)).toBe('valid');const context=normal('const r=new RegExp(pattern,flags);',{pattern:ESString(pattern),flags:ESString(flags)});const [done]=evaluateCode('r.test("aa");',context);expect(done).toMatchObject({type:'ExecutionBoundary',kind:'unsupported'});
 });
 for(const pattern of ['a'.repeat(512),'('.repeat(32)+'a'+')'.repeat(32)])test('constructor admits exact syntax bounds '+pattern.length,()=>{normal('const r=new RegExp(pattern);',{pattern:ESString(pattern)});});

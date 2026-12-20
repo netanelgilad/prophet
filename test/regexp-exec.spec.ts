@@ -33,7 +33,7 @@ test("index and input choices remain correlated with the result and the alias",(
   expect(context.value.scope.unknown).toMatchObject({value:undefined});
 });
 
-for(const expression of ['r.exec(text)','r.lastIndex=index;r.exec("a")','/a/m.exec("a")','/(a)\\1/.exec("aa")'])
+for(const expression of ['r.exec(text)','r.lastIndex=index;r.exec("a")','/a/m.exec("a")','/(a)\\2/.exec("aa")'])
   test("explicit unsupported "+expression,()=>{
     const [value]=evaluateCode('const r=/a/g;'+expression+';',setVariablesInScope(nodeInitialExecutionContext,{text:ESString(),index:ESNumber()}));
     expect(value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
