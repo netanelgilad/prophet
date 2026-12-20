@@ -1,3 +1,6 @@
+import { ESObject } from "../src/Object";
+import { ESNumber } from "../src/types";
+import { defineDataProperty } from "../src/execution-context/Heap";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { createHTTPModel } from "../src/node/http";
 import { ESString } from "../src/string/String";
@@ -117,12 +120,20 @@ for(const [kind,body] of [
   expect((result.alternate[0] as any).type).toBe("undefined");
 });
 
-test("HTTP header serialization does not double-invoke an accessor on the overlay path",()=>{
+for(const setup of [
+  'const headers={};Object.defineProperty(headers,"x",{enumerable:true,get(){calls++;return "value";}});',
+  `const headers={a:{toString(){
+    headers.a="safe";delete headers.b;
+    Object.defineProperty(headers,"b",{enumerable:true,get(){calls++;return "after";}});
+    return "safe";
+  }},b:"before"};`,
+  `const val={},headers={a:val};
+    Object.defineProperty(val,"toString",{get(){calls++;headers.a="safe";return function(){return "safe";};}});`
+])test("HTTP overlay cannot replay accessors or changed headers "+setup,()=>{
   const source=`
     const h=require("http");
     let calls=0;
-    const headers={};
-    Object.defineProperty(headers,"x",{enumerable:true,get(){calls++;return "value";}});
+    ${setup}
     const s=h.createServer(function(req,res){
       res.setHeader("other","1");
       res.writeHead(200,headers);
@@ -137,4 +148,69 @@ test("HTTP header serialization does not double-invoke an accessor on the overla
   const {result}=model.deliverRequest(server,{method:ESString("GET"),url:ESString("/")},ready);
   expect((result[0] as any).kind).toBe("unsupported");
   expect((result[0] as any).message).toContain("HTTP header");
+});
+
+test("conditional own getter and inherited fallback keep the selected receiver",()=>{
+  const source=`
+    const p={},o=Object.create(p);let n=0;
+    Object.defineProperty(p,"key",{get(){n++;return this===o?1:0;}});
+    if(flag)Object.defineProperty(o,"key",{get(){n+=2;return this===o?2:0;}});
+    const v=o.key;
+    const proof=flag?v===2&&n===2:v===1&&n===1;
+  `;
+  const [done,ctx]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  expect((done as any).type).toBe("undefined");
+  expect((ctx.value.scope.proof as any).value).toBe(true);
+});
+
+test("a getter and lazy stack can share a joined key with distinct caching behavior",()=>{
+  const source=`
+    const o={};let n=0;
+    Error.stackTraceLimit=0;
+    Error.prepareStackTrace=function(){n++;return 3;};
+    const flag=Math.random()<0.5;
+    if(flag)Object.defineProperty(o,"stack",{get(){n++;return 2;}});
+    else Error.captureStackTrace(o);
+    const a=o.stack,b=o.stack;
+    module.exports=flag?a===2&&b===2&&n===2:a===3&&b===3&&n===1;
+  `;
+  withModuleGraphFixture({"entry.cjs":source},(_,directory)=>{
+    for(const selected of ["true","false"]){
+      withModuleGraphFixture({"entry.cjs":source.replace("Math.random()<0.5",selected)},(_,fixed)=>{
+        expect(nodeModuleObservation(fixed+"/entry.cjs")).toEqual({kind:"return",value:{type:"boolean",value:true}});
+      });
+    }
+    const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000},directory);
+    if(result.status!=="evaluated")throw Error(result.diagnostic);
+    expect((result.completion as any).value).toBe(true);
+  });
+});
+
+for(const setup of [
+  "const p={},child=Object.create(p);",
+  "const p={},child=Object.create(Object.create(p));",
+  "function C(){}const p=C.prototype,child=new C();"
+])test("sandbox copying cannot silently skip an inherited getter "+setup,()=>{
+  const source=setup+`
+    const vm=require("vm");let n=0;
+    Object.defineProperty(p,"x",{get(){n++;return 7;}});
+    const kind=vm.runInContext("typeof x",vm.createContext(child));
+    const proof=n>0&&kind==="number";
+  `;
+  withModuleGraphFixture({"entry.cjs":source+"module.exports=proof;"},(_,directory)=>{
+    expect(nodeModuleObservation(directory+"/entry.cjs")).toEqual({kind:"return",value:{type:"boolean",value:true}});
+  });
+  const [done]=evaluateCode(source,nodeInitialExecutionContext);
+  expect((done as any).kind).toBe("unsupported");
+});
+
+test("large hidden snapshots do not recurse once per non-enumerable property",()=>{
+  const o=ESObject();
+  let ctx=setVariablesInScope(nodeInitialExecutionContext,{o});
+  for(let i=0;i<1024;i++)ctx=defineDataProperty(o,String(i),ESNumber(i),{
+    enumerable:ESBoolean(false),writable:ESBoolean(true),configurable:ESBoolean(true)
+  },ctx);
+  const [done,after]=evaluateCode("const copy={...o};const proof=Object.keys(copy).length===0;",ctx);
+  expect((done as any).type).toBe("undefined");
+  expect((after.value.scope.proof as any).value).toBe(true);
 });

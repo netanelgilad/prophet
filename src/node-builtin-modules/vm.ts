@@ -2,7 +2,7 @@ import {
   TExecutionContext,
   ExecutionContext
 } from "../execution-context/ExecutionContext";
-import { Any, ThrownValue } from "../types";
+import { Any, isESNull, ThrownValue } from "../types";
 import { evaluateCode, bindNormal } from "../evaluate";
 import { TESString, ESString } from "../string/String";
 import { unsafeCast } from "@deaven/unsafe-cast.macro";
@@ -13,6 +13,7 @@ import { tuple } from "@deaven/tuple";
 import { SyntaxErrorConstructor } from "../error/SyntaxError";
 import { choiceOf } from "../symbolic";
 import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { guardGetterStorage } from "../Object/getter";
 import { getProperties } from "../execution-context/Heap";
 
@@ -43,7 +44,15 @@ export const vm = {
           if (args[1] && (choiceOf(args[1]) || (args[1] as {type?:string}).type === "function")) {
             throw new UnsupportedAnalysisError("vm.runInContext with a function or conditional sandbox");
           }
-          if (args[1]) guardGetterStorage(unsafeCast<TESObject>(args[1]), execContext, "vm.runInContext");
+          if (args[1]) {
+            // This legacy copy only preserves own data. An inherited getter
+            // on a custom prototype would disappear without its effects.
+            const parent = prototypeOf(args[1], execContext);
+            if (parent !== getObjectPrototype() && !isESNull(parent)) {
+              throw new UnsupportedAnalysisError("vm.runInContext with a custom sandbox prototype");
+            }
+            guardGetterStorage(unsafeCast<TESObject>(args[1]), execContext, "vm.runInContext");
+          }
           const evalExecContext = ExecutionContext({
             ...execContext.value,
             global: ESObject({

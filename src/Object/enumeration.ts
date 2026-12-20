@@ -2,12 +2,13 @@ import { Array as ESArray } from "../array/Array";
 import { withKeyObservation } from "../effects";
 import { resolveBoolean } from "../symbolic";
 import { ExecutionBudgetError, UnsupportedAnalysisError, unsupportedPropertyError } from "../execution-context/analysis-failure";
-import { Any, WithProperties, Undefined, isUndefined, isESNull, isESNumber, isESBoolean, isESString } from "../types";
+import { Any, WithProperties, Undefined, isThrownValue, isUndefined, isESNull, isESNumber, isESBoolean, isESString } from "../types";
 import { ESObject } from "../Object";
 import { ESString } from "../string/String";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { dataAttributes, getPropertyKeys, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { PropertyKeys } from "../execution-context/PropertyKeys";
+import { isForkedCompletion, isExecutionBoundary } from "../execution-context/Completion";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { withValue } from "../conversion/toString";
 import { bindNormal } from "../evaluate";
@@ -112,23 +113,31 @@ export function withEnumerableOwnProperties(source: Any, context: TExecutionCont
 export function copyDataProperties(target: WithProperties, source: Any, context: TExecutionContext): BranchResult {
   return withOwnDataKeys(source, context, (object, keys, initial) => {
     let remainingForks = 128;
-    const copy = (index: number, current: TExecutionContext): BranchResult => {
-      if (index === keys.length) return [Undefined, current];
-      const key = keys[index];
-      const skip = (branch: TExecutionContext) => copy(index + 1, branch);
-      const read = (branch: TExecutionContext) => bindNormal(readMember(object, key, branch), (value, after) =>
-        copy(index + 1, writeProperty(target, key, value, after)));
-      return evaluateBranches(ownPropertyPresence(object, key, current), current, branch => {
-        // An earlier getter can delete and redefine a later key, changing
-        // its enumerability in either direction without changing the snapshot.
-        const table = dataAttributes(object, branch);
-        const descriptor = table && table.get(key);
-        if (!descriptor) return read(branch);
-        if (resolveBoolean(descriptor.enumerable, branch.value.knowledge) === undefined && --remainingForks < 0) {
-          throw new ExecutionBudgetError("Own enumeration exceeds 128 unresolved visibility checks");
-        }
-        return evaluateBranches(descriptor.enumerable, branch, read, skip);
-      }, skip);
+    const copy = (start: number, current: TExecutionContext, depth = 0): BranchResult => {
+      // Iterate on normal completion, including large hidden snapshots.
+      // Only an abrupt sibling needs a continuation for the remaining keys.
+      if (depth >= 32) throw new ExecutionBudgetError("Object spread exceeds 32 pending completions");
+      for (let index = start; index < keys.length; index++) {
+        const key = keys[index];
+        const skip = (branch: TExecutionContext): BranchResult => [Undefined, branch];
+        const read = (branch: TExecutionContext) => bindNormal(readMember(object, key, branch), (value, after) =>
+          [Undefined, writeProperty(target, key, value, after)]);
+        const step = evaluateBranches(ownPropertyPresence(object, key, current), current, branch => {
+          // An earlier getter can delete and redefine a later key, changing
+          // its enumerability in either direction without changing the snapshot.
+          const table = dataAttributes(object, branch);
+          const descriptor = table && table.get(key);
+          if (!descriptor) return read(branch);
+          if (resolveBoolean(descriptor.enumerable, branch.value.knowledge) === undefined && --remainingForks < 0) {
+            throw new ExecutionBudgetError("Own enumeration exceeds 128 unresolved visibility checks");
+          }
+          return evaluateBranches(descriptor.enumerable, branch, read, skip);
+        }, skip);
+        if (isForkedCompletion(step[0])) return bindNormal(step, (_value, branch) => copy(index + 1, branch, depth + 1));
+        if (isThrownValue(step[0]) || isExecutionBoundary(step[0])) return step;
+        current = step[1];
+      }
+      return [Undefined, current];
     };
     return copy(0, initial);
   });

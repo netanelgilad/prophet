@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { guardGetterStorage } from "../Object/getter";
 import { readMember } from "../ASTResolvers";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
@@ -121,7 +122,13 @@ export function overlayRawHeaders(stored: WithProperties, input: Any, context: T
     // This path currently re-reads the argument during serialization.
     guardGetterStorage(value as WithProperties, selected, "HTTP header overlay");
     return withEnumerableOwnProperties(value, selected, (source, keys, branch) => {
+      const snapshot = branch.value.heap && branch.value.heap.get(source);
       const overlay = (index: number, current: TExecutionContext): BranchResult => {
+        // Converting an earlier value may install an accessor or replace
+        // even the current field. Replaying the changed map is not sound.
+        if ((current.value.heap && current.value.heap.get(source)) !== snapshot) {
+          throw new UnsupportedAnalysisError("HTTP header overlay mutated its source");
+        }
         if (index === keys.length) return [stored, current];
         const key = keys[index];
         return evaluateBranches(ownPropertyPresence(source, key, current), current,
