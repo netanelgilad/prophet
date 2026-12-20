@@ -85,28 +85,32 @@ for (const expr of [
   expect(done.alternate[0]).toMatchObject({value:42});
 });
 
-test("unchanged etag 1.8.1 recognizes an observed Stats result and builds its weak tag", () => {
-  const sources: Record<string,string> = {
-    "entry.cjs": 'module.exports=require("etag")(require("fs").statSync(__filename));'
-  };
-  for (const [path, hash] of [
-    ["node_modules/etag/package.json", "836b9a5dd1c6af638f4602e83e2568277f9ab1f457db0b95d949c2a4ddb0462a"],
-    ["node_modules/etag/index.js", "a95a23b9a60726a4522b768c88ad73a7ea2c539d220068227f5510a8ee2008ae"]
-  ]) {
-    const bytes = readFileSync(path);
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe(hash);
-    sources[path] = bytes.toString("utf8");
-  }
-  withModuleGraphFixture(sources, (files, directory) => {
-    const filename = join(directory, "entry.cjs");
-    utimesSync(filename, 1700000000, 1700000000);
-    const observed = nodeModuleObservation(filename);
-    expect(observed).toMatchObject({ kind: "return", value: { type: "string", value: expect.stringMatching(/^W\/"[a-f0-9]+-[a-f0-9]+"$/) } });
-    const cli = runFile({script:"entry.cjs", args:[], maxSteps:100000, runtime:"node@24.21.0"},directory);
-    expect(cli.status).toBe("evaluated");
-    expect(observed).toEqual({ kind:"return", value:{ type:"string", value:(cli.completion as {value:string}).value } });
-    expect(Array.from(cli.input.sources.keys())).toEqual(Object.keys(files));
-    const calls = effectPaths(cli.current.value.effects)[0].events.filter(e=>e.kind==="call");
-    expect(calls.map(e=>e.call.operation)).toEqual(["fs.statSync","Date.prototype.getTime"]);
+// A fractional millisecond distinguishes the native Stats Date from
+// new Date(stat.mtimeMs), which truncates instead of rounding.
+for (const seconds of [1700000000, 1700000000.00025, 1700000000.00075]) {
+  test("unchanged etag 1.8.1 builds the observed weak tag at " + seconds, () => {
+    const sources: Record<string,string> = {
+      "entry.cjs": 'module.exports=require("etag")(require("fs").statSync(__filename));'
+    };
+    for (const [path, hash] of [
+      ["node_modules/etag/package.json", "836b9a5dd1c6af638f4602e83e2568277f9ab1f457db0b95d949c2a4ddb0462a"],
+      ["node_modules/etag/index.js", "a95a23b9a60726a4522b768c88ad73a7ea2c539d220068227f5510a8ee2008ae"]
+    ]) {
+      const bytes = readFileSync(path);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(hash);
+      sources[path] = bytes.toString("utf8");
+    }
+    withModuleGraphFixture(sources, (files, directory) => {
+      const filename = join(directory, "entry.cjs");
+      utimesSync(filename, 1700000000, seconds);
+      const observed = nodeModuleObservation(filename);
+      expect(observed).toMatchObject({ kind: "return", value: { type: "string", value: expect.stringMatching(/^W\/"[a-f0-9]+-[a-f0-9]+"$/) } });
+      const cli = runFile({script:"entry.cjs", args:[], maxSteps:100000, runtime:"node@24.21.0"},directory);
+      expect(cli.status).toBe("evaluated");
+      expect(observed).toEqual({ kind:"return", value:{ type:"string", value:(cli.completion as {value:string}).value } });
+      expect(Array.from(cli.input.sources.keys())).toEqual(Object.keys(files));
+      const calls = effectPaths(cli.current.value.effects)[0].events.filter(e=>e.kind==="call");
+      expect(calls.map(e=>e.call.operation)).toEqual(["fs.statSync","Date.prototype.getTime"]);
+    });
   });
-});
+}
