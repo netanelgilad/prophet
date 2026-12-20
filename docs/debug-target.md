@@ -502,3 +502,7 @@ The send import can link its interpreted constructor to the original Stream prot
 ## Encoded nested keys in the Express middleware
 
 A nested state field selects the caller read for both bare and encoded bracket syntax in the tested domain.
+
+## Bounded own key enumeration of ordinary arrays
+
+Object.keys can visit ordinary array elements during unchanged query compaction.

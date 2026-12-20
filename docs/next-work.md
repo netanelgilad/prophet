@@ -1,8 +1,8 @@
-# Next work after P230
+# Next work after P231
 
 ## Current checkpoint
 
-Check repeated values entering array enumeration.
+Use repeated values to check branch-local effects.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

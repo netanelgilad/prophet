@@ -1,0 +1,33 @@
+{
+  "task": "P231",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "head": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "verified": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "0c0ad0bec6bd76c217b54c13983dc1583164e61d93364aa86163569ee423509f",
+    "src/array/own-keys.ts": "570e35265fc76e66fca92498a108d4de4e1fbd9eb322a62ed491c5ff1e34479e",
+    "test/array-push.spec.ts": "74152e2be7a467c7809cc62a2a947ebb5c9e082814863ef6007a44e7cdbef14f",
+    "test/object-keys-arrays.spec.ts": "92730096efcbcaa9d38b949a0eb67269f7e080ea963e080bdcbc413754105ca2",
+    "test/object-spread.spec.ts": "143d6f72a31f408c1c204e0712e88713062b89c82e634c79ead116c536c589ae",
+    "test/test262.spec.ts": "24b3937d0ce5b3e49ef381c1d33966ad67e0f96a45c77862a892244142af36a8"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "0c0ad0bec6bd76c217b54c13983dc1583164e61d93364aa86163569ee423509f",
+    "src/array/own-keys.ts": "570e35265fc76e66fca92498a108d4de4e1fbd9eb322a62ed491c5ff1e34479e",
+    "test/array-push.spec.ts": "74152e2be7a467c7809cc62a2a947ebb5c9e082814863ef6007a44e7cdbef14f",
+    "test/object-keys-arrays.spec.ts": "92730096efcbcaa9d38b949a0eb67269f7e080ea963e080bdcbc413754105ca2",
+    "test/object-spread.spec.ts": "143d6f72a31f408c1c204e0712e88713062b89c82e634c79ead116c536c589ae",
+    "test/test262.spec.ts": "24b3937d0ce5b3e49ef381c1d33966ad67e0f96a45c77862a892244142af36a8"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc, 634 focused checks in 28 suites, 30 activated modes. Replayed complete locked Object/keys corpus (52 files, 100 VM modes, 15 passing files, 2 metadata-blocked, no inactive greens). 104/104 native modes.",
+    "Independent 16 extra controls: native/VM numeric order, conditional growth, sparse upper bound, inherited exclusions, pop and push, prior result snapshot and branch correlation. Verified duplicate ticket middleware in pinned Node, VM and CLI. Input guards for oversized results, symbols, guarded reads, accessor values, invalid order and missing slots. Replaced old array enumeration stop while preserving independent spread rejection."
+  ],
+  "limitations": [
+    "Only Object.keys on bounded ordinary arrays, not arbitrary host layouts or other enumeration APIs. No full suite."
+  ]
+}

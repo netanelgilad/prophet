@@ -1,0 +1,37 @@
+{
+  "task": "P231",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "head": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "base": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "0c0ad0bec6bd76c217b54c13983dc1583164e61d93364aa86163569ee423509f",
+    "src/array/own-keys.ts": "570e35265fc76e66fca92498a108d4de4e1fbd9eb322a62ed491c5ff1e34479e",
+    "test/array-push.spec.ts": "74152e2be7a467c7809cc62a2a947ebb5c9e082814863ef6007a44e7cdbef14f",
+    "test/object-keys-arrays.spec.ts": "92730096efcbcaa9d38b949a0eb67269f7e080ea963e080bdcbc413754105ca2",
+    "test/object-spread.spec.ts": "143d6f72a31f408c1c204e0712e88713062b89c82e634c79ead116c536c589ae",
+    "test/test262.spec.ts": "24b3937d0ce5b3e49ef381c1d33966ad67e0f96a45c77862a892244142af36a8"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "0c0ad0bec6bd76c217b54c13983dc1583164e61d93364aa86163569ee423509f",
+    "src/array/own-keys.ts": "570e35265fc76e66fca92498a108d4de4e1fbd9eb322a62ed491c5ff1e34479e",
+    "test/array-push.spec.ts": "74152e2be7a467c7809cc62a2a947ebb5c9e082814863ef6007a44e7cdbef14f",
+    "test/object-keys-arrays.spec.ts": "92730096efcbcaa9d38b949a0eb67269f7e080ea963e080bdcbc413754105ca2",
+    "test/object-spread.spec.ts": "143d6f72a31f408c1c204e0712e88713062b89c82e634c79ead116c536c589ae",
+    "test/test262.spec.ts": "24b3937d0ce5b3e49ef381c1d33966ad67e0f96a45c77862a892244142af36a8"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Pending duplicate Express middleware probe isolated in scratch found regular elements-array with keys 0,1,length rejecting enumeration. All 20 new selections red on d374028, then two red defensive heap corruption controls. Changes replayed over independent P229 before final survey.",
+    "Tests:       726 passed, 726 total in focused array, Object.keys, spread and for-in tests. Includes pinned native comparisons, missing positions, inherited and non-enumerable exclusions, partial and symbolic arrays, high sparse positions, conditional deletion, branch-specific key order and budget limits.",
+    "Unmodified pending duplicate ticket test passed in separate scratch replay. No Express spec edits. git diff --check, typecheck and fresh CLI --help passed.",
+    "Complete Object/keys survey 52 files, yarn.lock revision 47bf9d1db9f6e7632120ac1b1946ad092e6c214e, archive and installed hashes checked. 15 active green files including one newly green 15.2.3.14-3-3.js. 30 active modes passed. 37 remain inactive including two metadata blocks. Node 104/104 modes passed."
+  ],
+  "limitations": [
+    "Only Object.keys on complete ordinary arrays with assignment data slots plus nonenumerable length. No spread, for-in, proxy or arbitrary descriptor support. Unknown layout, opaque arrays, nonstandard metadata, stale presence, arbitrary descriptors and unresolved order/length remain guarded.",
+    "Bounded 262144 storage visits, 65536 output keys, 128 order choices and 16 depth, shared joined expression guards. No full suite by implementer."
+  ],
+  "nativeMismatches": []
+}

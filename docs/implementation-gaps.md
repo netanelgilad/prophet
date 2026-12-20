@@ -3779,3 +3779,9 @@ No stable gap closes.
 SYM-001 and HTTP-005 retain arbitrary keys, repeated inputs at this stage, direct invocation and absent HTTP dispatch.
 TEST-001 retains [46 historical skips](agent-tasks/P230-nested-queries/test262-inventory.json).
 No stable gap closes.
+
+## P231 reconciliation — Bounded own key enumeration of ordinary arrays
+
+LIB-001 and SYM-001 retain unclassified storage, unresolved length or ordering, unusual descriptors, proxies, spread and for-in. The limits are 262144 storage visits, 65536 output keys, 128 order choices and 16 levels. See the [survey](agent-tasks/P231-array-keys/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P231-array-keys/test262-inventory.json).
+No stable gap closes.

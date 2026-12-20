@@ -1390,3 +1390,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P229](agent-tasks/P229-stream-parent/task.md) Check the middleware with encoded nested keys and the network classifier imported by request.js.
 
 [P230](agent-tasks/P230-nested-queries/task.md) Check repeated values entering array enumeration.
+
+[P231](agent-tasks/P231-array-keys/task.md) Use repeated values to check branch-local effects.

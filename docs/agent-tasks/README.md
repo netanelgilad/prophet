@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P231 Bounded own key enumeration of ordinary arrays
+
+[Task](P231-array-keys/task.md), [review](P231-array-keys/review.md)
+and [validation](P231-array-keys/evidence.json). Codex uppercase_review added ordinary array support to Object.keys and migrated two old rejection checks.
+Codex exec_review independently reviewed the change.
+
 ## P230 Encoded nested keys in the Express middleware
 
 [Task](P230-nested-queries/task.md), [review](P230-nested-queries/review.md)
