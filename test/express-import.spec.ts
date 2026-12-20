@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } f
 import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, relative, resolve } from "path";
-import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
+import { effectPaths, isForkedCompletion } from "../src";
 import { Any } from "../src/types";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
