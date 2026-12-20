@@ -3551,3 +3551,9 @@ No stable gap closes.
 CJS-004, REPORT-001 and TEST-001 retain actual ES module loading, linking, evaluation, async module behavior and other legacy format failures. This change covers the .mjs suffix and scoped .js files declared as modules.
 TEST-001 retains [46 historical skips](agent-tasks/P192-module-format/test262-inventory.json).
 No stable gap closes.
+
+## P193 reconciliation — Static module declarations and source spans
+
+CJS-004 and TEST-001 retain the full module grammar, loader and execution. The strict token reader accepts a limited declaration grammar with optional initial string directives. Unsupported syntax stops before guest effects. No Test262 case was activated by parsing alone. See the [survey](agent-tasks/P193-module-declarations/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P193-module-declarations/test262-inventory.json).
+No stable gap closes.

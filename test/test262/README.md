@@ -689,3 +689,5 @@ records nine variants that differ from pinned Node.
 [P190 survey](../../docs/agent-tasks/P190-string-iterators/candidates.json) — 2 of 12 complete files pass. The active corpus grows by 2 files and 4 variants.
 
 [P191 survey](../../docs/agent-tasks/P191-nullish-read/candidates.json) — 46 of 117 complete files pass. The active corpus grows by 35 files and 68 variants.
+
+[P193 survey](../../docs/agent-tasks/P193-module-declarations/candidates.json) — 380 of 380 complete files pass. The active corpus grows by 0 files and 0 variants.

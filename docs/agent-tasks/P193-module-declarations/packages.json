@@ -1,0 +1,64 @@
+{
+  "async-function": {
+    "version": "1.0.0",
+    "archive": "async-function-npm-1.0.0-a81667ebcd-9102e246d1.zip",
+    "sha512": "9102e246d1ed9b37ac36f57f0a6ca55226876553251a31fc80677e71471f463a54c872dc78d5d7f80740c8ba624395cccbe8b60f7b690c4418f487d8e9fd1106",
+    "files": {
+      "node_modules/async-function/index.js": "8167d703cbd274159fa63ea8609000abc3bf9c2cfeafddde0a880047bc5403db",
+      "node_modules/async-function/package.json": "b4ba11bf2c4ab7d34d64b74a6b549e813d793693eb1364d9c48c63660b06c75f",
+      "node_modules/async-function/require.mjs": "fa1d9e12af2f3e4c1a0cff3362b2c28dc18680d3298c3e1931cd881e3d24c202"
+    }
+  },
+  "async-generator-function": {
+    "version": "1.0.0",
+    "archive": "async-generator-function-npm-1.0.0-14cf981d13-74a71a4a2d.zip",
+    "sha512": "74a71a4a2dd7afd06ebb612f6d612c7f4766a351bedffde466023bf6dae629e46b0d2cd38786239e0fbf245de0c7df76035465e16d1213774a0efb22fec0d713",
+    "files": {
+      "node_modules/async-generator-function/index.js": "4d9606f7ca628dc32f18c47dcbcad74f58bb3f6969ebc8eaaa7f000bdd1be42e",
+      "node_modules/async-generator-function/package.json": "08168b2b775f42237231aa3bc720c86aee69bfc4e39a0244fee2b409cd85ab72",
+      "node_modules/async-generator-function/require.mjs": "aae15dc28e9ad747f53d58ea215c637476ca5bf698c3745e9a07aa82c42eb838"
+    }
+  },
+  "generator-function": {
+    "version": "2.0.1",
+    "archive": "generator-function-npm-2.0.1-aed34a724a-3bf87f7b02.zip",
+    "sha512": "3bf87f7b0230de5d74529677e6c3ceb3b7b5d9618b5a22d92b45ce3876defbaf5a77791b25a61b0fa7d13f95675b5ff67a7769f3b9af33f096e34653519e873d",
+    "files": {
+      "node_modules/generator-function/index.js": "7902fa3a4c4b078308905cd66362f28ae7b34a2915d7193908d2a02880163147",
+      "node_modules/generator-function/package.json": "b7627a785e689ec434dc28b7e1dc2e75db98695b1361a696c519ae6875553761",
+      "node_modules/generator-function/require.mjs": "c30fc4947b0737a66cf18a72f2358c18a0e1802fd57999b4a6dcaee418406f64"
+    }
+  },
+  "cherow": {
+    "version": "1.5.4",
+    "archive": "cherow-npm-1.5.4-71f3b2e3fe-455a90b6fe.zip",
+    "sha512": "455a90b6fe7ef3b37a20b779f6a5d845d4b54aa041da51a6727c725ff3539c99d79a7cafbebf179f9a66d326c46115d163f8cb2da06517b26a094162f2f76f10",
+    "files": {
+      "node_modules/cherow/lib/chars.js": "0d9335d262f59362bec58e82e0f28812201a689fadacf33c4b1e0f6a6de6062a",
+      "node_modules/cherow/lib/cherow.js": "fc7269c4767b8e73599a2c329dbe0ceec3c1769000d54e3306bf24aed96a96db",
+      "node_modules/cherow/lib/errors.js": "4c17ed976f8f65ba6914ee59c719d4a498d5c0810480edb7db66fd076f84c739",
+      "node_modules/cherow/lib/estree.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+      "node_modules/cherow/lib/lexer/comments.js": "449716351cbea81fa5e400d9984619dfa3c86e1c1625875cf7b59653bfff709f",
+      "node_modules/cherow/lib/lexer/common.js": "2056c4ca3ba06fa7b88a39a1cd2c3c198ebf07f43bf51cbd57b6c33a97f240a1",
+      "node_modules/cherow/lib/lexer/identifier.js": "966604604da141e07aacd0dfb5367571bafc77651b5f1ce55bc774dbae34c591",
+      "node_modules/cherow/lib/lexer/index.js": "8ac76b857109182dcff647cd0b2b19e4aad3569bfd73a247e7a240c88c5d9941",
+      "node_modules/cherow/lib/lexer/numbers.js": "b377722a759a2fee33b1cf7874809dbfeae1b6d26941cc864d0f556023db5d17",
+      "node_modules/cherow/lib/lexer/regexp.js": "e27c6a427006950f79a721ce70a340a26ffde8977044765992c19738e3f2c98b",
+      "node_modules/cherow/lib/lexer/scan.js": "76792c77ec8a7b7de7a179d31f010653f422ed9b26138eb8d166d09135393562",
+      "node_modules/cherow/lib/lexer/string.js": "fbe1955c061818c1add9232749f229d1be551d2341afc767a4af3527bd5e5ebd",
+      "node_modules/cherow/lib/lexer/template.js": "6f545338506d4ab4be1012220fd8957137a390261c6d684e8e4cb0fc78e9bb25",
+      "node_modules/cherow/lib/parser/declarations.js": "946a4be4cf3e0a9e37e3a5a59b68a0403f49048ea08581df555959344cd0f9cd",
+      "node_modules/cherow/lib/parser/expressions.js": "bbda218ad349d845d646d7924b6912771d49b5f0adce12b2172a3545ccac4afd",
+      "node_modules/cherow/lib/parser/index.js": "a7baca1a7b054c87ad2e0ff723636cc3655f8a65126de0324afed7edde988d31",
+      "node_modules/cherow/lib/parser/jsx.js": "387bb884c76d52814fa3e23848d8468f52215c133dcc41da695010b7b122fa9c",
+      "node_modules/cherow/lib/parser/module.js": "bb635b0b0ea8f276ea0deb096098a0994422afda4432d76f044401c57fd411b7",
+      "node_modules/cherow/lib/parser/parser.js": "b1428aaf100bbb4e02aa8595f83938edfc27dcb95febe8b33e07ba918d635ed8",
+      "node_modules/cherow/lib/parser/pattern.js": "cbe6b54ef6535036e7846687c8e3296568fda2aec15bc7a8ee936d3d0f5d6fa6",
+      "node_modules/cherow/lib/parser/statements.js": "6978fcef15e8da470bdd3ae43d941a2da3a05af3818c88adbef072b8bb1386a1",
+      "node_modules/cherow/lib/token.js": "0dc89176899af15a9ccf1008b95171a06d506b24f67611324b819ef672b3a173",
+      "node_modules/cherow/lib/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+      "node_modules/cherow/lib/unicode.js": "61a7fdd638acf4668b585a972626b2ae54ec6e05f3a39132fdce4decad0bce92",
+      "node_modules/cherow/lib/utilities.js": "572f263ce4bf71b041e541859055fd64d4980ccc8abfdfa01d3096b845fdcbb7"
+    }
+  }
+}

@@ -350,3 +350,7 @@ The intentional null read in get-intrinsic now enters its own catch block and re
 ## Conditional ES module boundary
 
 The selected module-sync branch now retains a typed unsupported completion. No ES module entry point is executed by this change.
+
+## Static module declarations and source spans
+
+A bounded declaration reader retains original UTF-16 offsets and links local export references to their default imports. Runtime loading is separate.

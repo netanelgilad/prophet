@@ -1,0 +1,57 @@
+{
+  "task": "P193 standalone ES module declaration reader",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for review",
+  "verified": "491f14e5c763a1c3f084fea53c1c6e6df543b396",
+  "head": "491f14e5c763a1c3f084fea53c1c6e6df543b396",
+  "base": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "before": {
+    "src/require/module-syntax.ts": "8c8c6fe328391669ebacec923e5c6ad891ac07078c30c245ef38c17f919f598a",
+    "test/module-syntax.spec.ts": "5e5b5d94050427b7c74c4cc0e3001cc89478db84c92603c9cb87cb94adc2f825"
+  },
+  "after": {
+    "src/require/module-syntax.ts": "8c8c6fe328391669ebacec923e5c6ad891ac07078c30c245ef38c17f919f598a",
+    "test/module-syntax.spec.ts": "5e5b5d94050427b7c74c4cc0e3001cc89478db84c92603c9cb87cb94adc2f825"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first: missing module, then stub failed 13 controls, final 57 pass. tsc --noEmit and git diff --check pass.",
+    "Pinned Node syntax-only via vm.SourceTextModule with no linking, evaluation or dynamic imports. Covers 3 real locked facades, valid declarations, invalid and valid unsupported forms.",
+    "Pinned packages and scanner bytes match locked archives. 380 complete language/module-code JS files include 88 fixtures with runnable metadata only. Two accepted modules contain default imports but require linking failure checks. The module flag remains unsupported by the execution runner. No execution activations.",
+    "45 syntax specimens compared to all installed parsers. Cherow strict token stream used, never tolerant source recovery or rewriting."
+  ],
+  "survey": {
+    "files": 380,
+    "accepted": 2,
+    "unsupported": 378,
+    "budget": 0,
+    "nativeAccepted": 233,
+    "parserOnlyCandidates": [
+      "language/module-code/instn-named-err-dflt-thru-star-dflt.js",
+      "language/module-code/instn-named-err-not-found-dflt.js"
+    ],
+    "acceptedNativeInvalid": [],
+    "executionActivations": 0
+  },
+  "limitations": [
+    "Declaration syntax only. No loader, linking to dependencies, namespace evaluation, TLA or cache changes. 65536 UTF-16 units, 4096 tokens. Reject unknown syntax, escaped identifiers, mixed astral string escapes, unpaired surrogate names, re-exports, imports other than default, unbound or duplicate names, non-initial directives, executable statements.",
+    "No full suite or push. Source offsets in UTF-16 end-exclusive."
+  ],
+  "artifacts": [
+    "parser/matrix.json",
+    "packages.json",
+    "green.log",
+    "types.log",
+    "archive.json",
+    "candidates.json",
+    "summary.json",
+    "survey.log"
+  ],
+  "exits": {
+    "red.exit": 1,
+    "green.exit": 0,
+    "types.exit": 0,
+    "red-stub.exit": 1
+  }
+}

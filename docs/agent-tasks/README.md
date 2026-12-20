@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P193 Static module declarations and source spans
+
+[Task](P193-module-declarations/task.md), [review](P193-module-declarations/review.md)
+and [validation](P193-module-declarations/evidence.json). Codex lookahead_review implemented the reader and surveyed the pinned module corpus. Codex exec_review checked the three locked dependencies in Node.
+Codex uppercase_review independently reviewed the change.
+
 ## P192 Conditional ES module boundary
 
 [Task](P192-module-format/task.md), [review](P192-module-format/review.md)

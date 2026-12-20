@@ -1,8 +1,8 @@
-# Next work after P192
+# Next work after P193
 
 ## Current checkpoint
 
-Model synchronous ES module linking and evaluation with explicit cycle and asynchronous boundaries.
+Resolve the selected static binding to a CommonJS dependency under explicit format limits.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

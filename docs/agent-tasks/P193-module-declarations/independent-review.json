@@ -1,0 +1,44 @@
+{
+  "task": "P193",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "head": "491f14e5c763a1c3f084fea53c1c6e6df543b396",
+  "verified": "491f14e5c763a1c3f084fea53c1c6e6df543b396",
+  "before": {
+    "src/require/module-syntax.ts": "8c8c6fe328391669ebacec923e5c6ad891ac07078c30c245ef38c17f919f598a",
+    "test/module-syntax.spec.ts": "5e5b5d94050427b7c74c4cc0e3001cc89478db84c92603c9cb87cb94adc2f825"
+  },
+  "after": {
+    "src/require/module-syntax.ts": "8c8c6fe328391669ebacec923e5c6ad891ac07078c30c245ef38c17f919f598a",
+    "test/module-syntax.spec.ts": "5e5b5d94050427b7c74c4cc0e3001cc89478db84c92603c9cb87cb94adc2f825"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/async-function/package.json": "b4ba11bf2c4ab7d34d64b74a6b549e813d793693eb1364d9c48c63660b06c75f",
+    "node_modules/async-function/require.mjs": "fa1d9e12af2f3e4c1a0cff3362b2c28dc18680d3298c3e1931cd881e3d24c202",
+    "node_modules/generator-function/package.json": "b7627a785e689ec434dc28b7e1dc2e75db98695b1361a696c519ae6875553761",
+    "node_modules/generator-function/require.mjs": "c30fc4947b0737a66cf18a72f2358c18a0e1802fd57999b4a6dcaee418406f64",
+    "node_modules/async-generator-function/package.json": "08168b2b775f42237231aa3bc720c86aee69bfc4e39a0244fee2b409cd85ab72",
+    "node_modules/async-generator-function/require.mjs": "aae15dc28e9ad747f53d58ea215c637476ca5bf698c3745e9a07aa82c42eb838",
+    "node_modules/cherow/package.json": "316e894a7d3f750f2922a45628db44a7a40150ae39ac9f50f31442a2dfbf066d",
+    "node_modules/cherow/dist/cherow.js": "7db5553af5a045072210ec5fb2251cfd15edbaf447c3248ef262df58571fc697"
+  },
+  "matrix": {
+    "total": 5435,
+    "neverAccept": 213,
+    "nativeValid": 2145,
+    "accepted": 1853,
+    "wrongBoundary": 0
+  },
+  "checks": [
+    "Frozen archive, two matching SHA256 paths, tsc --noEmit, git diff --check and 57 module reader tests passed.",
+    "Pinned V8 SourceTextModule differential on 5435 generated and unchanged cases. All 1853 admitted modules parsed, linked to inert dependencies and matched request order, exported names, local bindings and source slices without evaluating bodies. All 213 deliberately unsupported cases stopped. All other rejections used typed boundaries. Includes ASI, mixed lexical trivia, malformed escapes, unpaired surrogates, hidden effects, prototype names and duplicate aliases.",
+    "Lock-verified Cherow, three original require.mjs files and full 380-file Test262 module-code tree. Independent syntax survey byte-identical to author. 2 syntax admissions, 378 typed unsupported, 0 invalid admissions against pinned V8."
+  ],
+  "limitations": [
+    "Syntax only. No module body evaluation, linking, resolution or namespace execution in Prophet. Two accepted upstream sources are not conformance activations. Test matrix is finite and excludes many grammar productions."
+  ],
+  "findings": []
+}

@@ -320,3 +320,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P191 Nullish member read exceptions](../agent-tasks/P191-nullish-read/task.md) — A nullish property read can be an intentional way to discover an intrinsic prototype. Guest exceptions must remain catchable.
 
 - [P192 Conditional ES module boundary](../agent-tasks/P192-module-format/task.md) — A chosen file format is an observation. An unsupported loader cannot silently substitute another export condition.
+
+- [P193 Static module declarations and source spans](../agent-tasks/P193-module-declarations/task.md) — A valid export name may be a string that cannot appear as an identifier.
