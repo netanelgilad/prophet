@@ -855,3 +855,7 @@ At P261 the unmodified Express 4.22.1 factory returns an application function. T
 ## Verified empty enumeration of interpreted functions
 
 The Express query parser is an interpreted function. For-in can verify an empty enumeration for pristine functions and their protected prototype chain. A changed chain or extra metadata can invalidate that conclusion.
+
+## Register a route on the returned Express application
+
+At P264 the factory test registers GET /ticket on unchanged Express. The application retains the query, expressInit and bound dispatch layers in that order. The route holds the original ticket handler. The registration returns the same application and never calls the handler. No incoming event is delivered.

@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P264 Register a route on the returned Express application
+
+[Task](P264-express-get/task.md), [review](P264-express-get/review.md)
+and [validation](P264-express-get/evidence.json). Codex root extended the factory check through registration while preserving its original state assertions.
+Codex uppercase_review independently reviewed the change.
+
 ## P263 Preserve the emitter initialization diagnostic
 
 [Task](P263-emitter-diagnostic/task.md), [review](P263-emitter-diagnostic/review.md)

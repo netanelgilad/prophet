@@ -1479,3 +1479,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P262](agent-tasks/P262-function-for-in/task.md) Recheck registration through the unchanged query middleware.
 
 [P263](agent-tasks/P263-emitter-diagnostic/task.md) Keep lifecycle error checks alongside the application route checks.
+
+[P264](agent-tasks/P264-express-get/task.md) Implement persistent prototype changes and verify aliases in historical contexts before dispatching a request.

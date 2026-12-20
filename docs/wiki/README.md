@@ -462,3 +462,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P262 Verified empty enumeration of interpreted functions](../agent-tasks/P262-function-for-in/task.md) — An own prototype field added to an arrow can be enumerable even though an ordinary constructor has a nonenumerable prototype.
 
 - [P263 Preserve the emitter initialization diagnostic](../agent-tasks/P263-emitter-diagnostic/task.md) — Both a reported failure and its classification can be part of callers’ expectations.
+
+- [P264 Register a route on the returned Express application](../agent-tasks/P264-express-get/task.md) — A registered handler has identity and order before it has any observed request effects.

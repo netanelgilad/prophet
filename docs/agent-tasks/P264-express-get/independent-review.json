@@ -1,0 +1,25 @@
+{
+  "task": "P264",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "5bd3366652db9c8b3d44103927cddb97406584b8",
+  "head": "5bd3366652db9c8b3d44103927cddb97406584b8",
+  "base": "711c900aaa6fdf216fcd735788d8190296b02615",
+  "before": {
+    "test/express-import.spec.ts": "baa5d30a9f837c986ba32f529dd511c2e2f9385e606afe5576e7a808a8181b1f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "baa5d30a9f837c986ba32f529dd511c2e2f9385e606afe5576e7a808a8181b1f"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "Focused /ticket route on verified 689-file Express 4.22.1 closure matched pinned Node, VM and actual decoded CLI. Factory metadata, exact registration identity, no handler execution, three middleware layers, 1174 host calls and final four operations checked.",
+    "Independent scratch /receipt alternate path with two same-named handler identities. Checked method and single-layer route stack, handler reference matches registered function only, retained mount identity and native on instrumentation at registration before count grows from zero to one. Both VM and decoded CLI matched."
+  ],
+  "findings": [],
+  "limitations": [
+    "Targeted checks only. Concrete Express factory and GET registration with no arrival or dispatch. No claim about listening, serving requests or all routes. No supplied-storage hardening assessed."
+  ]
+}

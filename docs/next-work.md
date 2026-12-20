@@ -1,8 +1,8 @@
-# Next work after P263
+# Next work after P264
 
 ## Current checkpoint
 
-Keep lifecycle error checks alongside the application route checks.
+Implement persistent prototype changes and verify aliases in historical contexts before dispatching a request.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
