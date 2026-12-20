@@ -1,4 +1,6 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { writeMapData } from "../src/execution-context/Heap";
+import { WithProperties } from "../src/types";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { encodeGraph } from "../src/cli/graph";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -89,3 +91,19 @@ for(const op of ["m.size","m.keys()", "m[Symbol.iterator]", "m.set=0", "WeakMap.
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+for (const name of ["Map","WeakMap"]) {
+  test(name+" rejects inconsistent storage before lookup or mutation",()=>{
+    const [,before]=evaluateCode("const m=new "+name+"(), key={};",nodeInitialExecutionContext);
+    const {m,key}=before.value.scope;
+    const entries=[{key,value:ESNumber(2)}];
+    const stale=writeMapData(m as WithProperties,name==="Map"
+      ? {kind:"entries",entries,weak:true} : {kind:"entries",entries},before);
+    const operations=["m.get(key)","m.has(key)","m.delete(key)","m.set(key,1)"];
+    if(name==="Map")operations.push("m.size","m.entries()");
+    for(const op of operations){
+      const [done]=evaluateCode(op+";",stale);
+      expect((done as {kind?:string}).kind).toBe("unsupported");
+    }
+  });
+}
