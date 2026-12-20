@@ -54,12 +54,13 @@ describe("for-in enumeration order and domain", () => {
 
   // A constructor's default prototype still has unmodeled descriptors.
   test("a chain through an unmodeled prototype stops with the enumeration error", () => {
-    expect(() => run(`function P(){}
+    const [done] = run(`function P(){}
       P.prototype.p = 1;
       const obj = new P();
       obj.o = 2;
-      for (const k in obj) { }`)).toThrow(
-        "Own property enumeration is not yet supported for unmodeled descriptors or keys");
+      for (const k in obj) { }`);
+    expect(done).toMatchObject({kind:"unsupported",
+      message:"Own property enumeration is not yet supported for unmodeled descriptors or keys"});
   });
 
   test("keys added during iteration are not visited", () => {

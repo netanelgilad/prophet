@@ -174,8 +174,8 @@ test("embedding hooks on a prototype or host metadata on a function stop before 
 });
 
 test("linking preserves the existing unsupported prototype enumeration boundary", () => {
-  expect(() => load("function A(){}function B(){}inherits(A,B);Object.keys(A.prototype);"))
-    .toThrow(/Own property enumeration is not yet supported/);
+  const [done] = load("function A(){}function B(){}inherits(A,B);Object.keys(A.prototype);");
+  expect(done).toMatchObject({kind:"unsupported",message:expect.stringContaining("Own property enumeration")});
 });
 
 test("an unclassified first input cannot prove which argument validation failed", () => {

@@ -1,7 +1,7 @@
 import { Array as ESArray } from "../array/Array";
 import { withKeyObservation } from "../effects";
 import { resolveBoolean } from "../symbolic";
-import { ExecutionBudgetError, unsupportedPropertyError } from "../execution-context/analysis-failure";
+import { ExecutionBudgetError, UnsupportedAnalysisError, unsupportedPropertyError } from "../execution-context/analysis-failure";
 import { Any, WithProperties, Undefined, isUndefined, isESNull, isESNumber, isESBoolean, isESString } from "../types";
 import { ESObject } from "../Object";
 import { ESString } from "../string/String";
@@ -12,6 +12,7 @@ import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { withValue } from "../conversion/toString";
 import { bindNormal } from "../evaluate";
 import { readMember } from "../ASTResolvers";
+import { originalInstancePrototype } from "./setPrototypeOf";
 
 type KeyContinuation = (source: WithProperties, keys: ReadonlyArray<string>, context: TExecutionContext) => BranchResult;
 
@@ -64,7 +65,11 @@ function withOwnDataKeys(source: Any, context: TExecutionContext,
     }
     if (object.unknownProperties || object.unmodeledOwnPropertyInspection || object.ownPropertyModel !== "enumerable-data") {
       return withKeyObservation(object, branch, () => {
-        throw unsupportedPropertyError(object, "Own property enumeration is not yet supported for unmodeled descriptors or keys");
+        const message = "Own property enumeration is not yet supported for unmodeled descriptors or keys";
+        // The original constructor slot is non-enumerable. Preserve this
+        // unfinished path without guessing visibility from the property bag.
+        if (originalInstancePrototype(object)) throw new UnsupportedAnalysisError(message);
+        throw unsupportedPropertyError(object, message);
       });
     }
     if (object.unmodeledPropertyReads && object.unmodeledPropertyReads.length) {
