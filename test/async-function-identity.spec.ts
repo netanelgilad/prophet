@@ -40,7 +40,9 @@ test("new evaluates arguments first and cannot instantiate the async expression"
     function fail() { throw "argument"; }
     try { new f(++n); } catch (e) { if (e instanceof TypeError) count++; }
     try { new f(++n, fail()); } catch (e) { if (e === "argument") count++; }
-    module.exports = n === 2 && count === 2;
+    try { p(++n); } catch (e) { if (e instanceof TypeError) count++; }
+    try { new p(++n); } catch (e) { if (e instanceof TypeError) count++; }
+    module.exports = n === 4 && count === 4;
   `).loaded).toMatchObject({value:true});
 });
 
@@ -60,7 +62,8 @@ for (const operation of [
   "f(++n)", "f.call(null, ++n)", "f.apply(null, [++n])", "Reflect.apply(f, null, [++n])",
   "C(++n)", "new C(++n)", "f.name = 1", "f.constructor = 1", "p.constructor = 1",
   "C.prototype = 1", "f.prototype = 1", "f.extra", "p.extra = 1", "f.bind(null)",
-  "Object.keys(f)", "Object.getOwnPropertyDescriptor(p, 'constructor')", "Object.create(p)",
+  "Function.prototype.toString.call(f)", "Function.prototype.toString.call(C)",
+  "Function.prototype.bind.call(f)", "Object.keys(f)", "Object.getOwnPropertyDescriptor(p, 'constructor')", "Object.create(p)",
   "Object.prototype.toString.call(f)", "p[Symbol.toStringTag]", "Object.setPrototypeOf(C, null)"
 ]) test("a guarded branch preserves earlier effects at " + operation, () => {
   const [done] = evaluateCode(`

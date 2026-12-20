@@ -13,6 +13,37 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // P197 empty async function expressions and their intrinsic links.
+  "built-ins/AsyncFunction/AsyncFunction.js",
+  "built-ins/AsyncFunction/AsyncFunctionPrototype-prototype.js",
+  "language/expressions/async-function/syntax-expression-is-PrimaryExpression.js",
+  // P197 existing global absence and async expression early errors.
+  "built-ins/AsyncFunction/is-not-a-global.js",
+  "language/expressions/async-function/await-as-binding-identifier-escaped.js",
+  "language/expressions/async-function/await-as-binding-identifier.js",
+  "language/expressions/async-function/await-as-identifier-reference-escaped.js",
+  "language/expressions/async-function/await-as-identifier-reference.js",
+  "language/expressions/async-function/await-as-label-identifier-escaped.js",
+  "language/expressions/async-function/await-as-label-identifier.js",
+  "language/expressions/async-function/early-errors-expression-NSPL-with-USD.js",
+  "language/expressions/async-function/early-errors-expression-binding-identifier-arguments.js",
+  "language/expressions/async-function/early-errors-expression-binding-identifier-eval.js",
+  "language/expressions/async-function/early-errors-expression-body-contains-super-call.js",
+  "language/expressions/async-function/early-errors-expression-body-contains-super-property.js",
+  "language/expressions/async-function/early-errors-expression-eval-in-formal-parameters.js",
+  "language/expressions/async-function/early-errors-expression-formals-contains-super-call.js",
+  "language/expressions/async-function/early-errors-expression-formals-contains-super-property.js",
+  "language/expressions/async-function/escaped-async.js",
+  "language/expressions/async-function/named-await-as-binding-identifier-escaped.js",
+  "language/expressions/async-function/named-await-as-binding-identifier.js",
+  "language/expressions/async-function/named-await-as-identifier-reference-escaped.js",
+  "language/expressions/async-function/named-await-as-identifier-reference.js",
+  "language/expressions/async-function/named-await-as-label-identifier-escaped.js",
+  "language/expressions/async-function/named-await-as-label-identifier.js",
+  "language/expressions/async-function/named-dflt-params-rest.js",
+  "language/expressions/async-function/named-rest-params-trailing-comma-early-error.js",
+  "language/expressions/async-function/nameless-dflt-params-rest.js",
+  "language/expressions/async-function/nameless-rest-params-trailing-comma-early-error.js",
   // P191 nullish property reads and method calls.
   "language/expressions/call/11.2.3-3_3.js",
   "language/expressions/property-accessors/S11.2.1_A3_T4.js",

@@ -1,3 +1,4 @@
+import { unsupportedPropertyError } from "../execution-context/analysis-failure";
 import { createFunctionApply } from "./apply";
 import { ESBuiltinFunction } from "./Function";
 import { functionCall } from "./call";
@@ -34,8 +35,8 @@ export function getFunctionPrototype() {
       apply: createFunctionApply(),
       bind: functionBind,
       call: functionCall,
-      toString: ESBuiltinFunction(function*() {
-        throw new Error("Function source string conversion is not yet supported");
+      toString: ESBuiltinFunction(function*(self) {
+        throw unsupportedPropertyError(self, "Function source string conversion is not yet supported");
       })
     });
   }
