@@ -69,12 +69,17 @@ The [direct application check](real-world-target.md#conditional-get-handler-effe
 then calls the returned app with two matching URL choices. Only the open ticket
 reads LABEL. This is a direct call with plain request and response objects.
 
-1. Follow Express app.listen(0) through server.listen.apply. Check the
-   listener identity and preserve bind failures and the waiting server
-   separately. Treat startup and incoming events as distinct stages.
-2. Deliver the same two GET choices through a modeled HTTP request. Check
-   native initialization, headers, conditional reads and response completion.
-   Include a missing route and explicit scheduling bounds.
+The [startup check](real-world-target.md#express-startup-and-conditional-bind-outcomes)
+follows app.listen(0) and retains the waiting and failed bind histories.
+This check stops before incoming delivery.
+
+1. Support a modeled incoming message acquiring an application prototype
+   without losing its native behavior. Preserve the native tail, historical
+   aliases and writable request link. Check for later shadowing of native
+   methods through aliases before using them.
+2. Deliver the same two GET choices through a modeled HTTP event. Compare
+   initialization, headers, conditional reads and response completion with
+   Node. Add a missing route and an explicit scheduling bound.
 3. Compare client argument validation with offline native controls. Preserve
    synchronous errors separately from successful calls and later delivery.
 4. Measure runtime, graph size and uncertainty for these same fixtures as

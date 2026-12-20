@@ -878,3 +878,8 @@ At P267, Express 4.22.1 registers GET /ticket and receives a direct application 
 ## Express startup and conditional bind outcomes
 
 At P270 the original app.listen(0) reaches HTTP server creation, listen, bind and notification. One branch returns the waiting server and the other retains the unhandled error. Neither invokes the route or reads LABEL. Native controls intercept listen before binding. These checks use a zero incoming-event horizon.
+
+A one-event probe reaches the prototype change at express/lib/middleware/init.js
+line 35 on a modeled incoming request. That probe is incomplete. The direct
+call with plain objects and the successful startup trace cannot be combined
+into a claim of end-to-end HTTP delivery.

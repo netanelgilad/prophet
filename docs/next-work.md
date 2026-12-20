@@ -2,7 +2,37 @@
 
 ## Current checkpoint
 
-Preserve live native message links and property ownership during request prototype changes before evaluating incoming GET events.
+| Check | What it establishes | What remains unresolved |
+| --- | --- | --- |
+| [Direct Express call](../test/express-import.spec.ts) | A real registered handler reads LABEL only when the parsed ticket is open | The caller supplies plain request and response objects |
+| [Express listen](../test/express-import.spec.ts) | The same package can create a server and retain both a waiting server and a failed bind | Zero incoming requests in this check |
+| [Conditional form submission](../test/form-data-import.spec.ts) | SEND and DESTINATION determine the HTTP or HTTPS invocation and matching host and path | Client validation, connection and delivery |
+
+### Next integration test
+
+Use the registered GET route and the real listen method together. With one
+incoming event allowed, keep the failed bind and no-arrival paths alongside
+the request. The first probe reaches express/lib/middleware/init.js line 35.
+Express assigns the application's request prototype to the native message.
+A plain supplied object can already change its prototype, but the modeled
+HTTP message carries additional state.
+
+1. Verify genuine message identity and the original native prototype tail.
+   Reject forged or incompatible replacements. Keep aliases and earlier
+   snapshots stable when the receiver changes its prototype.
+2. Check later writes through aliases of the new prototype. A replacement
+   end method or headers getter must not be masked by a cached native value.
+3. Compare the two ticket URLs against Node. Require the same status, header,
+   environment reads and response body. No reading LABEL on the skipped path.
+4. Check a missed route and two successive requests before increasing the
+   event horizon. Keep unresolved histories alongside completed results.
+
+### Downstream package review
+
+The client test reaches a public method before validation. Next distinguish
+rejected arguments from accepted invocation, scheduled network work and
+eventual delivery. Keep authorization and malware classifications outside
+the evaluator.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
