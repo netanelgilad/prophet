@@ -240,6 +240,7 @@ export function createEventEmitterModel() {
     if (receiver.type !== "object" || receiver.prototype !== prototype) {
       throw new UnsupportedAnalysisError("EventEmitter calls without new or custom receivers");
     }
+    markUnsupportedBoundaryObject(receiver);
     receiver.modeledInheritedProperties = ["constructor", ...Object.keys(deferred)];
     receiver.unmodeledPropertyWrites = Object.keys(deferred);
     return [receiver, initialize(receiver, context)];

@@ -782,3 +782,24 @@ for(const op of ["fn()", "fn.call(new E())", "new fn()", "fn.name", "fn.call=1",
     expect(done.alternate[0]).toMatchObject({value:true});
   });
 }
+
+for(const key of ["setMaxListeners","getMaxListeners","prependListener","prependOnceListener",
+  "removeAllListeners","listeners","rawListeners","eventNames"]) {
+  test("an unsupported emitter instance write keeps the original inherited "+key+" sibling",()=>{
+    const file="/app/write.cjs";
+    const source=`
+      const E=require("events"),e=new E(),fn=Object.getOwnPropertyDescriptor(E.prototype,"${key}").value;
+      if(flag){e.${key}=4;}
+      module.exports=e.${key}===fn;
+    `;
+    for(const flag of [true,false])withModuleFixture("const flag="+flag+";"+source,filename=>{
+      expect(nodeModuleObservation(filename)).toMatchObject({kind:"return",value:{type:"boolean",value:!flag}});
+    });
+    const initial=ExecutionContext({...nodeInitialExecutionContext.value,
+      global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})});
+    const [done]=createCommonJSLoader({[file]:source},{builtins:{events:createEventEmitterModel().module}}).load(file,initial);
+    if(!isForkedCompletion(done))throw Error("Expected a retained inherited method");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[0]).toMatchObject({value:true});
+  });
+}
