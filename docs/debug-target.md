@@ -338,3 +338,7 @@ The decimal parser recognizes numeric prefixes and uses ordered guest string con
 ## Guarded Promise and Proxy identities
 
 Promise and Proxy expose name, arity and constructor identities. Their ordinary calls produce TypeError. Instantiation remains an explicit boundary.
+
+## String iterator identity
+
+String iterator lookup creates fresh opaque objects with the shared iterator ancestor. No string elements are consumed.

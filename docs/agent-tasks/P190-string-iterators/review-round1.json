@@ -1,0 +1,34 @@
+{
+  "task": "P190",
+  "status": "changes_requested",
+  "reviewer": "Codex uppercase_review",
+  "base": "5f0ecd27bd7c76dc4dbdde722885679e1a2925c5",
+  "head": "440082755daafc100c1e83ea41dd5ec56c634099",
+  "verified": "440082755daafc100c1e83ea41dd5ec56c634099",
+  "before": {
+    "src/ASTResolvers.ts": "365772d0f475a907b0a29216b4787f502cf85004e77a30338acf64ad6e0f214a",
+    "src/iterator.ts": "4b9f2c6cbc34103c5bd308aa9d695f175e27a5be68d0c736ab52c3fe2a0cab32",
+    "src/string/iterator.ts": "1075c00b4ef168ae9bf21312dab757ccca6d7b13f59e713df0a0e2929b81a3da",
+    "test/string-iterator.spec.ts": "e9e1b5419d9484f248300f20c04c758044c1111f3291094a60c6ce613aeb2597",
+    "test/test262.spec.ts": "1bb5e6a8d589c894784d8eaae2c5e8664d22a81c979cddb69497189760423d34"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "365772d0f475a907b0a29216b4787f502cf85004e77a30338acf64ad6e0f214a",
+    "src/iterator.ts": "4b9f2c6cbc34103c5bd308aa9d695f175e27a5be68d0c736ab52c3fe2a0cab32",
+    "src/string/iterator.ts": "1075c00b4ef168ae9bf21312dab757ccca6d7b13f59e713df0a0e2929b81a3da",
+    "test/string-iterator.spec.ts": "e9e1b5419d9484f248300f20c04c758044c1111f3291094a60c6ce613aeb2597",
+    "test/test262.spec.ts": "1bb5e6a8d589c894784d8eaae2c5e8664d22a81c979cddb69497189760423d34"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Fresh git archive, matching five-file SHA256 maps, tsc --noEmit and diff --check clean. 106 focused checks, 4 active variants, native 24 variants matched, 12-file upstream survey matched.",
+    "Verified get-intrinsic source lock and dependencies. Native StringIteratorPrototype identity true. Prophet reaches null or undefined property diagnostic."
+  ],
+  "limitations": [
+    "Identity and prototype only. Iterator next and general object coercions unsupported."
+  ],
+  "findings": [
+    "String.prototype.toString assignments bypassed when invoking iterator method with String.prototype receiver. Both mutating and throwing replacement controls fail vs pinned Node. See independent-mutation.ts and log."
+  ]
+}

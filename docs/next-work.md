@@ -1,8 +1,8 @@
-# Next work after P189
+# Next work after P190
 
 ## Current checkpoint
 
-Check string iterator lookup in the intrinsic table.
+Check the intentionally caught null property read in get-intrinsic.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

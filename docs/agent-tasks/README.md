@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P190 String iterator identity
+
+[Task](P190-string-iterators/task.md), [review](P190-string-iterators/review.md)
+and [validation](P190-string-iterators/evidence.json). Codex root implemented string iterator lookup and guarded boxed conversion after review.
+Codex uppercase_review independently reviewed the change.
+
 ## P189 Guarded Promise and Proxy identities
 
 [Task](P189-promise-proxy/task.md), [review](P189-promise-proxy/review.md)

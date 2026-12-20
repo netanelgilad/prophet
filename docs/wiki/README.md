@@ -314,3 +314,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P188 Decimal prefix conversion](../agent-tasks/P188-parse-float/task.md) — A shared function must preserve its identity across bindings as well as its numeric behavior.
 
 - [P189 Guarded Promise and Proxy identities](../agent-tasks/P189-promise-proxy/task.md) — Constructibility cannot be inferred from the presence of a public prototype property.
+
+- [P190 String iterator identity](../agent-tasks/P190-string-iterators/task.md) — Primitive strings do not consult a replaced toString when allocating an iterator. A boxed receiver can.

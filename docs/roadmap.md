@@ -1294,3 +1294,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P188](agent-tasks/P188-parse-float/task.md) Check the Promise and Proxy probes.
 
 [P189](agent-tasks/P189-promise-proxy/task.md) Check string iterator lookup in the intrinsic table.
+
+[P190](agent-tasks/P190-string-iterators/task.md) Check the intentionally caught null property read in get-intrinsic.

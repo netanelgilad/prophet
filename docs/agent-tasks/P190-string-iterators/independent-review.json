@@ -1,0 +1,34 @@
+{
+  "task": "P190",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "5f0ecd27bd7c76dc4dbdde722885679e1a2925c5",
+  "head": "c5cbd5553e0684859ef1e473683e45914bd77708",
+  "verified": "c5cbd5553e0684859ef1e473683e45914bd77708",
+  "before": {
+    "src/ASTResolvers.ts": "365772d0f475a907b0a29216b4787f502cf85004e77a30338acf64ad6e0f214a",
+    "src/iterator.ts": "4b9f2c6cbc34103c5bd308aa9d695f175e27a5be68d0c736ab52c3fe2a0cab32",
+    "src/string/iterator.ts": "2ede498c92f8efb2dc85772f9ad13f621212454f6c37f48450ff3d8e80dcdd93",
+    "test/string-iterator.spec.ts": "b88f940d3f68044ca08a4b4fc9e75928b85293698442e3e195fd8467da372b41",
+    "test/test262.spec.ts": "1bb5e6a8d589c894784d8eaae2c5e8664d22a81c979cddb69497189760423d34"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "365772d0f475a907b0a29216b4787f502cf85004e77a30338acf64ad6e0f214a",
+    "src/iterator.ts": "4b9f2c6cbc34103c5bd308aa9d695f175e27a5be68d0c736ab52c3fe2a0cab32",
+    "src/string/iterator.ts": "2ede498c92f8efb2dc85772f9ad13f621212454f6c37f48450ff3d8e80dcdd93",
+    "test/string-iterator.spec.ts": "b88f940d3f68044ca08a4b4fc9e75928b85293698442e3e195fd8467da372b41",
+    "test/test262.spec.ts": "1bb5e6a8d589c894784d8eaae2c5e8664d22a81c979cddb69497189760423d34"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive with matching SHA256 maps for 5 files, typecheck and git diff --check clean. 111 focused checks plus 4 late mutation checks passed.",
+    "Both round one repros now explicitly unsupported. Applied and direct calls recheck boxed receiver conversion after argument effects. Restoring original method allows iteration. Primitive receivers do not invoke the replacement. Nullish receiver errors, opaque and inherited symbols, sibling retention, array and collection iterator ancestry checked.",
+    "12-file locked survey and harness verified. VM matches author across 12 attempted modes, 6 files metadata blocked, 2 whole green cases with 4 selected modes passed. 24 native variants matched.",
+    "Verified get-intrinsic source and dependencies. Pinned Node confirms StringIteratorPrototype identity. VM reaches Cannot read a property of null or undefined, no frame reported."
+  ],
+  "limitations": [
+    "Identity and ancestry only. Iterator progression and general object receivers unsupported. Boxed prototype conversion replacement explicitly stops."
+  ],
+  "findings": []
+}

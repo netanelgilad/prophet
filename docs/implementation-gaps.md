@@ -3533,3 +3533,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain construction, executor scheduling, proxy traps, asynchronous tests and historical version differences. See the [survey](agent-tasks/P189-promise-proxy/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P189-promise-proxy/test262-inventory.json).
 No stable gap closes.
+
+## P190 reconciliation — String iterator identity
+
+LIB-001, OBJ-001 and TEST-001 retain next, generic receiver conversion, replaced boxed conversion, custom symbols and the remaining corpus. See the [survey](agent-tasks/P190-string-iterators/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P190-string-iterators/test262-inventory.json).
+No stable gap closes.
