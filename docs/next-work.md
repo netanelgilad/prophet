@@ -1,8 +1,8 @@
-# Next work after P212
+# Next work after P213
 
 ## Current checkpoint
 
-Model the missing date serializer and recover finite choices inside join.
+Exercise the default date serializer through unchanged qs.stringify.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

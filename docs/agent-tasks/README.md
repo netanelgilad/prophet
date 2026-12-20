@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P213 Numeric Date slots and ISO serialization
+
+[Task](P213-date-iso/task.md), [review](P213-date-iso/review.md)
+and [validation](P213-date-iso/evidence.json). Codex uppercase_review extended numeric Date construction and rendering.
+Codex exec_review independently reviewed the change.
+
 ## P212 Conditional overflow markers and percent encoding
 
 [Task](P212-qs-overflow/task.md), [review](P212-qs-overflow/review.md)

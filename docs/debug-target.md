@@ -430,3 +430,7 @@ Cold-start tests exercise the heap and boxed primitive initialization order befo
 ## Conditional overflow markers and percent encoding
 
 The hexadecimal table completes. The independent marker and encoding checks expose the different precision of separate calls and a merged input.
+
+## Numeric Date slots and ISO serialization
+
+A numeric Date can reach the ISO formatter through the saved prototype method. Private identity and invalid date behavior matter even when no clock is read.

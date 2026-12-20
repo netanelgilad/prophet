@@ -1348,3 +1348,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P211](agent-tasks/P211-cold-heap/task.md) Retain cold imports alongside integration checks for interpreted packages.
 
 [P212](agent-tasks/P212-qs-overflow/task.md) Model the missing date serializer and recover finite choices inside join.
+
+[P213](agent-tasks/P213-date-iso/task.md) Exercise the default date serializer through unchanged qs.stringify.

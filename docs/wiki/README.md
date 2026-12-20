@@ -360,3 +360,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P211 Cold loading of the heap and boxed primitives](../agent-tasks/P211-cold-heap/task.md) — A warm runtime can hide a circular dependency. Passing the string factory when boxing a receiver avoids accessing it during module initialization.
 
 - [P212 Conditional overflow markers and percent encoding](../agent-tasks/P212-qs-overflow/task.md) — Two equivalent caller expressions can expose different precision in the VM. Keep the merged form as a regression target.
+
+- [P213 Numeric Date slots and ISO serialization](../agent-tasks/P213-date-iso/task.md) — Numeric construction can retain an invalid Date. Reading its time and producing an ISO string have different outcomes.

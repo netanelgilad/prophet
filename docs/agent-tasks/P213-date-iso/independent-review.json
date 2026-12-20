@@ -1,0 +1,42 @@
+{
+  "task": "P213",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "ab2c841e4427c74e3aa0dfe7dc714843e7758463",
+  "head": "cccbbc20f7b7bbd6b90e365e41e207b31dc1eb04",
+  "verified": "cccbbc20f7b7bbd6b90e365e41e207b31dc1eb04",
+  "before": {
+    "src/date/Date.ts": "6a00a92759fd47baaaaec6b976a71ad6acdf8522a20bf5903eba58768adee4e6",
+    "test/date-constructor.spec.ts": "5f9a48d6447ed7cc39987045e6b5642c6683191fd08959d45fed9cd8ba09e94c",
+    "test/date-iso.spec.ts": "01f14cf2aa7b105349fb643819c57d7a897aceeb2d17bd31c77cadc4ac6ba114",
+    "test/test262.spec.ts": "e436530c088b7245e5f570dc3b9e0715cb33e4d6f22f65086ac7471e181adabb"
+  },
+  "after": {
+    "src/date/Date.ts": "6a00a92759fd47baaaaec6b976a71ad6acdf8522a20bf5903eba58768adee4e6",
+    "test/date-constructor.spec.ts": "5f9a48d6447ed7cc39987045e6b5642c6683191fd08959d45fed9cd8ba09e94c",
+    "test/date-iso.spec.ts": "01f14cf2aa7b105349fb643819c57d7a897aceeb2d17bd31c77cadc4ac6ba114",
+    "test/test262.spec.ts": "e436530c088b7245e5f570dc3b9e0715cb33e4d6f22f65086ac7471e181adabb"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Independent archive typecheck, 228/228 checks in 10 suites including date constructors, arguments objects, CLI imports and unchanged express/node_modules/qs/lib/stringify. Fresh CLI vs native on negative fraction and invalid ISO throw true.",
+    "Independent UTC red and green surveys 113 files, 194 attempted VM modes, 16 metadata blocked, 2 to 11 green, 22/22 active modes. Native 226/226.",
+    "8 extra controls. Compared 350 UTC timestamps including leap centuries, negative years and extended years through ISO, UTC string and millisecond results. All three methods reject genuine strict arguments, boxed numbers, Date.prototype and construction with TypeError and preserve argument effects. Opaque arguments-like receiver with unknown Date slots retains stop beside catchable strict arguments sibling. Validation rejects nonfinite and out-of-range file milliseconds."
+  ],
+  "survey": {
+    "head": "cccbbc20f7b7bbd6b90e365e41e207b31dc1eb04",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 113,
+    "modes": 194,
+    "green": 11,
+    "metadataBlocked": 16,
+    "active": 11,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "limitations": [
+    "Numeric Date(TimeClip) only. No clock, timezone inputs, date parsing or arbitrary host receiver assumptions. No full suite."
+  ],
+  "evidence": "/Users/netanelgilad/.codex/prophet-validation/reviewer213-5EiY4q"
+}

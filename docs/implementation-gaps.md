@@ -3671,3 +3671,9 @@ No stable gap closes.
 SYM-001 retains merged input precision through array joining. LIB-001 retains the date serializer lookup and the full Express import. Unicode text needs additional bitwise operations.
 TEST-001 retains [46 historical skips](agent-tasks/P212-qs-overflow/test262-inventory.json).
 No stable gap closes.
+
+## P213 reconciliation — Numeric Date slots and ISO serialization
+
+LIB-001 and SYM-001 retain clock access, date parsing, local time and component constructors, mutations and unknown receiver brands. File observations still require finite timestamps within range. See the [survey](agent-tasks/P213-date-iso/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P213-date-iso/test262-inventory.json).
+No stable gap closes.
