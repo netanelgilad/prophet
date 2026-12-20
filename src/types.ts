@@ -151,7 +151,7 @@ export type WithProperties<
   // a returned pair retains the current path's value, effects and heap.
   // Presence, descriptors and enumeration require separate models.
   propertyAccess?: {
-    read(name: string, context: TExecutionContext): [Any, TExecutionContext] | undefined;
+    read(name: string, context: TExecutionContext, receiver?: Any): [Any, TExecutionContext] | undefined;
     write(name: string, assigned: Any, context: TExecutionContext): [Any, TExecutionContext] | undefined;
   };
 };

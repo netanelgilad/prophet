@@ -42,9 +42,11 @@ function emptyCollection(name: StrongCollection, prototype: WithProperties) {
     modeledInheritedProperties: ["constructor", "keys", "values", "entries", "forEach"],
     unmodeledOwnPropertyInspection: name + " instance descriptors",
     propertyAccess: {
-      read(key: string, context: TExecutionContext): BranchResult | undefined {
+      read(key: string, context: TExecutionContext, receiver?: Any): BranchResult | undefined {
         if (key !== "size") return;
-        if (prototypeOf(object, context) !== prototype) throw new UnsupportedAnalysisError(name + " prototype changed");
+        if (receiver !== object || prototypeOf(object, context) !== prototype) {
+          throw new UnsupportedAnalysisError(name + " size requires the original receiver and prototype");
+        }
         return [ESNumber(0), context];
       },
       write() { throw new UnsupportedAnalysisError(name + " instance mutation"); }

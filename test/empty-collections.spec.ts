@@ -90,3 +90,13 @@ test("only the selected initializer requires iteration",()=>{
   expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+test("copying a collection model does not copy its internal slots",()=>{
+  const [,created]=evaluateCode("const real=new Map();",nodeInitialExecutionContext);
+  const copy=Object.assign({},created.value.scope.real,{id:{}});
+  const [done]=evaluateCode("const x=flag?copy:real;const proof=x.size===0;",
+    setVariablesInScope(created,{flag:ESBoolean(),copy}));
+  if(!isForkedCompletion(done)) throw Error("Expected a guarded completion");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});

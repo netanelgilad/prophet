@@ -323,7 +323,7 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
     throw unsupportedPropertyError(object, `Unmodeled property read '${name}'`);
   }
   const access = (object as WithProperties).propertyAccess;
-  const exotic = access && access.read(name, context);
+  const exotic = access && access.read(name, context, receiver);
   if (exotic) return exotic;
   if (!lookup) assertModeledProperty(object, name, properties);
   return evaluateBranches(ownPropertyPresence(object as WithProperties, name, context), context, branch => {
