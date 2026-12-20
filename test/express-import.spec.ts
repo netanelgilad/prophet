@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads side-channel and reaches the qs hexadecimal table",()=>{
+test("Express loads the qs hexadecimal table and reaches the date serializer",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Value is not callable");
+  expect(result.diagnostic).toBe("Unmodeled host property 'toISOString': Date prototype API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the numeric method boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/qs/lib/utils.js"),
-      node:{type:"CallExpression",loc:{start:{line:34,column:59}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the date serializer boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/qs/lib/stringify.js"),
+      node:{type:"MemberExpression",loc:{start:{line:28,column:12}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -274,14 +274,14 @@ test("Express loads side-channel and reaches the qs hexadecimal table",()=>{
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported numeric method call",()=>{
+test("a skipped Express import completes alongside an unsupported date serializer lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Value is not callable";
+  const diagnostic="Unmodeled host property 'toISOString': Date prototype API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -465,3 +465,38 @@ for (const pkg of ["side-channel-weakmap","side-channel"]) {
     for(const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
   },30000);
 }
+
+test("nested qs marks only the chosen object and percent-encodes the selected text",()=>{
+  writeFileSync(join(directory,entry),`
+    const utils=require("./node_modules/express/node_modules/qs/lib/utils");
+    const a={}, b={}, left=process.env.KEY==="left";
+    const selected=left?a:b, other=left?b:a;
+    const encoded=left?utils.encode("a /&"):utils.encode("b?=+");
+    module.exports=!utils.isOverflow(selected) && utils.markOverflow(selected,8)===selected &&
+      utils.isOverflow(selected) && !utils.isOverflow(other) &&
+      (left?utils.isOverflow(a) && encoded==="a%20%2F%26":utils.isOverflow(b) && encoded==="b%3F%3D%2B");
+  `);
+  for(const KEY of ["left","right"])expect(native({KEY})).toEqual({value:true,cached:false});
+  const result=analyze({KEY:{select:{condition:{symbolic:"boolean"},then:"left",else:"right"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean proof");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBe(true);
+  }
+},30000);
+
+test("nested qs retains uncertainty when the text choice crosses the encoder boundary",()=>{
+  writeFileSync(join(directory,entry),`
+    const utils=require("./node_modules/express/node_modules/qs/lib/utils");
+    const left=process.env.KEY==="left";
+    const encoded=utils.encode(left?"a /&":"b?=+");
+    module.exports=left?encoded==="a%20%2F%26":encoded==="b%3F%3D%2B";
+  `);
+  for(const KEY of ["left","right"])expect(native({KEY})).toEqual({value:true,cached:false});
+  const result=analyze({KEY:{select:{condition:{symbolic:"boolean"},then:"left",else:"right"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBeUndefined();
+  }
+},30000);
