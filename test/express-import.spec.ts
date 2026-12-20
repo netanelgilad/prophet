@@ -215,21 +215,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express builds the request prototype and reaches the protocol getter definition",()=>{
+test("Express defines request getters and reaches the response prototype",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,protocol:true,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Object.defineProperty accessor descriptors");
+  expect(result.diagnostic).toBe("Unmodeled host property 'ServerResponse': Node HTTP module API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the protocol getter definition boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/request.js"),
-      node:{type:"CallExpression",loc:{start:{line:521,column:2}}}});
-    expect(done.frames[2]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/request.js"),
-      node:{type:"CallExpression",loc:{start:{line:307,column:0}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the response prototype boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/response.js"),
+      node:{type:"MemberExpression",loc:{start:{line:44,column:24}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -297,7 +295,9 @@ test("Express builds the request prototype and reaches the protocol getter defin
     "mime-db/index.js","mime-db/db.json",
     "type-is/package.json","type-is/index.js",
     "media-typer/package.json","media-typer/index.js",
-    "type-is/node_modules/mime-types/package.json","type-is/node_modules/mime-types/index.js"].map(file=>"node_modules/"+file);
+    "type-is/node_modules/mime-types/package.json","type-is/node_modules/mime-types/index.js",
+    "express/lib/response.js","cookie-signature/package.json","cookie-signature/index.js",
+    "cookie/package.json","cookie/index.js","vary/package.json","vary/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -306,20 +306,20 @@ test("Express builds the request prototype and reaches the protocol getter defin
       ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks,
       ...Array(1069).fill("process.env.get"),"util.inherits",
       ...Array(8).fill("Error.captureStackTrace"),...deprecationChecks,
-      "Error.captureStackTrace",...deprecationChecks,...Array(3).fill("Error.captureStackTrace")]);
+      "Error.captureStackTrace",...deprecationChecks,...Array(4).fill("Error.captureStackTrace"),...deprecationChecks]);
     const mimeReads=callsIn(ctx).slice(70,1139);
     expect(mimeReads.every(call=>(call.args[0] as {value?:string}).value==="DEBUG_MIME")).toBe(true);
   }
 },300000);
 
-test("a skipped Express import completes alongside an unsupported request getter definition",()=>{
+test("a skipped Express import completes alongside an unsupported response prototype lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Object.defineProperty accessor descriptors";
+  const diagnostic="Unmodeled host property 'ServerResponse': Node HTTP module API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -332,7 +332,7 @@ test("a skipped Express import completes alongside an unsupported request getter
     expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
     expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(20);
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(22);
   }
 },300000);
 
@@ -705,3 +705,42 @@ test("a repeated query key gates a later HTTPS invocation in the caller",()=>{
     }
   }
 },30000);
+
+test("inherited Express secure and protocol getters condition a caller read",()=>{
+  writeFileSync(join(directory,entry),`
+    const req=Object.create(require("express/lib/request"));
+    Object.defineProperty(req,"connection",{value:{encrypted:process.env.TLS==="yes"}});
+    req.app={get:function(key){return function(){return false}}};
+    module.exports=req.secure?process.env.LABEL:"plain";
+  `);
+  for(const TLS of ["yes","no"])expect(native({TLS,LABEL:"encrypted"})).toEqual({
+    value:TLS==="yes"?"encrypted":"plain",cached:false
+  });
+  const result=analyze({TLS:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}},LABEL:"encrypted"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.status).toBe("evaluated");
+  for(const {completion,current} of [result,transport()]){
+    const output=completion && choiceOf(completion);
+    if(!output)throw Error("Expected conditional secure result");
+    expect(resolveBoolean(output.condition,current.value.knowledge)).toBeUndefined();
+    const paths=effectPaths(current.value.effects,current.value.knowledge);
+    const inputs=paths.map(path=>{
+      const reads=path.events.filter(e=>e.kind==="return" && e.call.operation==="process.env.get" &&
+        ["TLS","LABEL"].includes((e.call.args[0] as {value:string}).value));
+      const first=reads[0];
+      if(!first || first.kind!=="return")throw Error("Expected TLS read");
+      const input=choiceOf(first.value);
+      if(!input)throw Error("Expected conditional TLS input");
+      const selected=resolveBoolean(input.condition,path.knowledge);
+      const branch=resolveBoolean(output.condition,path.knowledge);
+      expect(selected).toBeDefined();
+      expect(branch).toBeDefined();
+      const tls=(selected?input.consequent:input.alternate) as {value:string};
+      const secure=tls.value==="yes";
+      expect(reads.map(e=>(e.call.args[0] as {value:string}).value)).toEqual(secure?["TLS","LABEL"]:["TLS"]);
+      expect(branch?output.consequent:output.alternate).toMatchObject({value:secure?"encrypted":"plain"});
+      return tls.value;
+    });
+    expect(inputs.sort()).toEqual(["no","yes"]);
+  }
+},90000);
