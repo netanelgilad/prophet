@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P244 Response prototype identity and protected message chains
+
+[Task](P244-server-response/task.md), [review](P244-server-response/review.md)
+and [validation](P244-server-response/evidence.json). Codex lookahead_review shared the native message model and isolated the EventEmitter prototype table.
+Codex exec_review independently reviewed the change.
+
 ## P243 Inherited protocol and secure getters in Express
 
 [Task](P243-express-secure/task.md), [review](P243-express-secure/review.md)

@@ -1,0 +1,36 @@
+{
+  "task": "P244",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "head": "7aa659648d0ca27fc9a2615c329e247b29710612",
+  "verified": "7aa659648d0ca27fc9a2615c329e247b29710612",
+  "before": {
+    "src/node/events.ts": "660facf7ce4f9c524bb814dd5312f0d33b690c5eb2598d1a4cd94cacef21a7de",
+    "src/node/http.ts": "f9a298171c36d84b09847fa6f9d237250943ca6bef9b855dade57b10504363b8",
+    "src/node/incoming-message.ts": "888c0e73023d2bfbf1af8066d4c8d5aa165814ac1f1ef71ab584a495bab46761",
+    "src/node/response-properties.ts": "e2968499143fbbdcfaa2f86073f0f347ec572baa861f5bd941bb5cb48af02e61",
+    "test/node-http-lifecycle.spec.ts": "934e532654ae49c7250862df138a116b68cb79ba1deb2c0dc662877f028a8337",
+    "test/node-http-server.spec.ts": "f151bb0a1371140269c5ceda5eaab1de0af3740e6b075d312dfd37175fddfe83",
+    "test/node-server-response.spec.ts": "767fca43d26ef2d8fda09e1aab61213c9553306eeccb85d0f43ca1c9ed98e7f4"
+  },
+  "after": {
+    "src/node/events.ts": "660facf7ce4f9c524bb814dd5312f0d33b690c5eb2598d1a4cd94cacef21a7de",
+    "src/node/http.ts": "f9a298171c36d84b09847fa6f9d237250943ca6bef9b855dade57b10504363b8",
+    "src/node/incoming-message.ts": "888c0e73023d2bfbf1af8066d4c8d5aa165814ac1f1ef71ab584a495bab46761",
+    "src/node/response-properties.ts": "e2968499143fbbdcfaa2f86073f0f347ec572baa861f5bd941bb5cb48af02e61",
+    "test/node-http-lifecycle.spec.ts": "934e532654ae49c7250862df138a116b68cb79ba1deb2c0dc662877f028a8337",
+    "test/node-http-server.spec.ts": "f151bb0a1371140269c5ceda5eaab1de0af3740e6b075d312dfd37175fddfe83",
+    "test/node-server-response.spec.ts": "767fca43d26ef2d8fda09e1aab61213c9553306eeccb85d0f43ca1c9ed98e7f4"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Reviewed aggregate including follow-up to fb92449 retaining incoming-message.ts. Seven changed files, no deletions. Checked lifecycle descriptor stops for server and response, existing function descriptor rejection and EventEmitter attachment without constructor aliasing.",
+    "Frozen typecheck plus 392 tests across 20 suites for Node HTTP, events and CLI incoming events. Local loopback only for pinned native request and response observations.",
+    "Additional 23 scratch checks passed, including distinct live request and response constructor and prototype identities, isolated properties, transitive extension paths, EventEmitter identity, changed constructor, branch-local unsupported operations on opaque references, symbols, metadata and protected keys. Original scratch incorrectly expected req.on===res.on, disproved by native controls. Verified independently that reading req.on stops analysis, no identity claimed."
+  ],
+  "limitations": [
+    "Constructors, hidden ancestry and native request methods such as req.on remain unsupported. No full suite or Express run here."
+  ]
+}

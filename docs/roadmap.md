@@ -1424,3 +1424,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P242](agent-tasks/P242-form-data-construction/task.md) Compare a bounded legacy protocol URL domain with pinned Node before moving to multipart handling.
 
 [P243](agent-tasks/P243-express-secure/task.md) Resolve the native response prototype and validate extension lookup before claiming a complete Express import.
+
+[P244](agent-tasks/P244-server-response/task.md) Separate importing the response module from constructing an Express application.

@@ -577,3 +577,7 @@ and `test/cli-imports.spec.ts` exercise this distinction with no network traffic
 ## IncomingMessage identity and inherited property checks
 
 The HTTP module exposes IncomingMessage identity. Proven extension misses resume at the current Object.prototype. Hidden stream members and changed native chains remain uncertain.
+
+## Response prototype identity and protected message chains
+
+Delivered requests and responses have distinct public constructor identities. Installing event methods preserves them. Only proven extension misses can continue through a hidden native prefix.

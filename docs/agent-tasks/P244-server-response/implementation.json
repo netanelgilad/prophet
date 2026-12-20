@@ -1,0 +1,43 @@
+{
+  "task": "P244",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "verified": "7aa659648d0ca27fc9a2615c329e247b29710612",
+  "head": "7aa659648d0ca27fc9a2615c329e247b29710612",
+  "before": {
+    "src/node/events.ts": "660facf7ce4f9c524bb814dd5312f0d33b690c5eb2598d1a4cd94cacef21a7de",
+    "src/node/http.ts": "f9a298171c36d84b09847fa6f9d237250943ca6bef9b855dade57b10504363b8",
+    "src/node/incoming-message.ts": "888c0e73023d2bfbf1af8066d4c8d5aa165814ac1f1ef71ab584a495bab46761",
+    "src/node/response-properties.ts": "e2968499143fbbdcfaa2f86073f0f347ec572baa861f5bd941bb5cb48af02e61",
+    "test/node-http-lifecycle.spec.ts": "934e532654ae49c7250862df138a116b68cb79ba1deb2c0dc662877f028a8337",
+    "test/node-http-server.spec.ts": "f151bb0a1371140269c5ceda5eaab1de0af3740e6b075d312dfd37175fddfe83",
+    "test/node-server-response.spec.ts": "767fca43d26ef2d8fda09e1aab61213c9553306eeccb85d0f43ca1c9ed98e7f4"
+  },
+  "after": {
+    "src/node/events.ts": "660facf7ce4f9c524bb814dd5312f0d33b690c5eb2598d1a4cd94cacef21a7de",
+    "src/node/http.ts": "f9a298171c36d84b09847fa6f9d237250943ca6bef9b855dade57b10504363b8",
+    "src/node/incoming-message.ts": "888c0e73023d2bfbf1af8066d4c8d5aa165814ac1f1ef71ab584a495bab46761",
+    "src/node/response-properties.ts": "e2968499143fbbdcfaa2f86073f0f347ec572baa861f5bd941bb5cb48af02e61",
+    "test/node-http-lifecycle.spec.ts": "934e532654ae49c7250862df138a116b68cb79ba1deb2c0dc662877f028a8337",
+    "test/node-http-server.spec.ts": "f151bb0a1371140269c5ceda5eaab1de0af3740e6b075d312dfd37175fddfe83",
+    "test/node-server-response.spec.ts": "767fca43d26ef2d8fda09e1aab61213c9553306eeccb85d0f43ca1c9ed98e7f4"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Fresh per launch ServerResponse reference on http and node:http. Same prototype on delivered response with stable constructor and exact ordinary @@hasInstance inherited via OutgoingMessage, Stream and EventEmitter. Same generic private identity factory for IncomingMessage. Shared factory in incoming-message.ts.",
+    "Verified alphanumeric names absent from all response instance and inherited keys may fall through protected levels to live Object.prototype. Existing model handles explicit response fields, methods and event effects. Unknown accessors and descriptors are never treated as absent.",
+    "EventEmitter.prototype now owns a separate copy of the shared methods so the prototype constructor cannot be attached as a field on a response, server or socket. Direct emitters inherit constructor. Unknown HTTP server and response lookups preserve guarded siblings."
+  ],
+  "checks": [
+    "Spec first red.log 35 failing and 11 passing checks. green.log response identity discrepancy and attach-red.log exposed shared EventEmitter constructor alias, observed against pinned Node. Corrected green2.log 132 tests. One stale lifecycle test expecting legacy thrown errors now checks typed unsupported descriptors for server and response while preserving the original function check. 156 checks in green3.log passed.",
+    "Pinned Node subprocess verified real response fields through the complete runtime prototype chain on existing loopback delivery fixture. Delivery, native aliases, inherited writes, nonwritable and modified embedding, unsupported sibling controls. CLI prototype graph decoded successfully.",
+    "Focused host and language regression run ['Test Suites: 53 passed, 53 total', 'Tests:       1075 passed, 1075 total'] with tsc --noEmit green and final-cold.json 213 runtime module cold starts. No direct language Test262 scope for Node host APIs.",
+    "Express 4.22.1 689-file immutable fixture under maxSteps=300000 maxEvents=0. probe.txt and probe.log unchanged express/lib/response proved prototype, constructor, instanceof, send callable and type/contentType alias in VM and pinned Node. full.txt and delta.json unchanged express import VM returns function, no boundary. 205 sources verified including entry, 1170 calls extending exact earlier prefix, 24 Error.captureStackTrace calls. Actual express() factory separately reaches Value is not callable at merge-descriptors/index.js wrapper 49:2 (Object.getOwnPropertyNames) via express/lib/express.js wrapper 43:2. Native export and factory controls pass. Parent owns integration and CLI full graph."
+  ],
+  "limitations": [
+    "No stream, socket, networking or response constructor behavior inferred from identities. Direct invocation and construction remain guarded. Native descriptors, unverified writes, hidden chain reflection and private, numeric, symbolic fields outside the extension proof domain stay unresolved.",
+    "An Express import success does not cover app construction, dispatch, listeners or request handling. Separate work owns the integration fixture, full suite, documentation and publication."
+  ]
+}

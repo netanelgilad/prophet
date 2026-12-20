@@ -1,11 +1,8 @@
-# Next work after P243
+# Next work after P244
 
 ## Current checkpoint
 
-Resolve the native response prototype and validate extension lookup before claiming a complete Express import.
-Then call the exported factory separately. For form-data, check the returned
-URL fields and their use by the submitting package. Keep the parser call,
-client invocation and network delivery distinct.
+Separate importing the response module from constructing an Express application.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -422,3 +422,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P242 FormData construction and conditional URL parsing](../agent-tasks/P242-form-data-construction/task.md) — Changes to a constructor after loading must leave the earlier inheritance return snapshot intact.
 
 - [P243 Inherited protocol and secure getters in Express](../agent-tasks/P243-express-secure/task.md) — A caller's conditional read can depend on two getters in a dependency. Both must see the supplied receiver.
+
+- [P244 Response prototype identity and protected message chains](../agent-tasks/P244-server-response/task.md) — Reusing a method dictionary as prototype storage can overwrite an unrelated host constructor.

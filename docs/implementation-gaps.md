@@ -3857,3 +3857,9 @@ No stable gap closes.
 HTTP-005 and TARGET-001 retain a supplied connection object, proxy trust disabled, two encryption states, and an unfinished ServerResponse lookup during full import. The program does not perform TLS or dispatch a live request.
 TEST-001 retains [46 historical skips](agent-tasks/P243-express-secure/test262-inventory.json).
 No stable gap closes.
+
+## P244 reconciliation — Response prototype identity and protected message chains
+
+HTTP-005 and LIB-001 retain native construction, hidden stream prototypes and unsupported request methods. This does not establish arbitrary stream or listener behavior.
+TEST-001 retains [46 historical skips](agent-tasks/P244-server-response/test262-inventory.json).
+No stable gap closes.
