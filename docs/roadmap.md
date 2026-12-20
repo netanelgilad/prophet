@@ -42,9 +42,13 @@ follows flat, nested and repeated keys through real package code. A
 can skip an HTTPS call or reach it with one of two possible URLs. The graph
 retains the calling module and argument identity. Transport remains unresolved.
 
-1. Follow fresh getter definitions through Express and form-data. Verify
-   receiver identity, delayed effects and repeated reads against Node. The
-   two packages currently stop at the protocol and readable definitions.
+The [Express request getter check](real-world-target.md#inherited-protocol-and-secure-getters-in-express)
+tracks a caller read through two inherited getters on a declared connection.
+The [form-data fixture](real-world-target.md#formdata-construction-and-conditional-url-parsing)
+constructs an empty form and reaches a conditional URL parse.
+
+1. Resolve the ServerResponse prototype in the complete Express import.
+   Independently verify exported identity and the branch that skips loading.
 2. Check a complete dependency that calls a client method itself. Preserve
    validation errors and distinguish a public invocation from an actual
    network attempt before modeling DNS, sockets or transfer.

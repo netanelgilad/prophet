@@ -794,11 +794,11 @@ to that earlier checkpoint. Larger histories still incur repeated copies.
 
 ## Conditional form-data import and offline submission controls
 
-The pinned form-data 2.3.3 tree stops at the delayed-stream readable getter. Native controls intercept HTTP and HTTPS before transport. The skipped alternative remains observable.
+At P238 the pinned form-data 2.3.3 tree stops at the delayed-stream readable getter. Native controls intercept HTTP and HTTPS before transport. The skipped alternative remains observable.
 
 ## Protocol getter definition in unchanged Express
 
-Express reaches request.js physical line 520 from the protocol definition at physical line 306, with 1158 startup calls. The skipped path reads only LOAD. Neither path asserts a completed server.
+At P240 Express reaches request.js physical line 520 from the protocol definition at physical line 306, with 1158 startup calls. The skipped path reads only LOAD. Neither path asserts a completed server.
 
 ## FormData construction and conditional URL parsing
 
