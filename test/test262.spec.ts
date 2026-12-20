@@ -85,6 +85,16 @@ const activeCorpus = [
   "built-ins/StringIteratorPrototype/ancestry.js",
   "built-ins/Date/TimeClip_negative_zero.js",
   "built-ins/Date/prototype/getTime/this-value-valid-date.js",
+  // P213 ISO rendering, invalid dates and receiver brands.
+  "built-ins/Date/prototype/getTime/this-value-invalid-date.js",
+  "built-ins/Date/prototype/getTime/this-value-non-date.js",
+  "built-ins/Date/prototype/getTime/this-value-non-object.js",
+  "built-ins/Date/prototype/toISOString/15.9.5.43-0-13.js",
+  "built-ins/Date/prototype/toISOString/15.9.5.43-0-2.js",
+  "built-ins/Date/prototype/toISOString/15.9.5.43-0-3.js",
+  "built-ins/Date/prototype/toISOString/15.9.5.43-0-6.js",
+  "built-ins/Date/prototype/toISOString/15.9.5.43-0-7.js",
+  "built-ins/Date/prototype/toUTCString/invalid-date.js",
   "built-ins/Array/prototype/values/returns-iterator.js",
   // P097 arguments objects, strict restrictions and non-aliasing.
   "language/arguments-object/10.5-1-s.js",
