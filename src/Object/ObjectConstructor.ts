@@ -1,5 +1,6 @@
 import { markPartialIntrinsic } from "../execution-context/Heap";
 import { isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
+import { ownPropertyNames } from "./own-names";
 import { getOwnPropertyDescriptor } from "./getOwnPropertyDescriptor";
 import { defineCreatedProperties, defineProperty } from "./defineProperty";
 import { resolveBoolean } from "../symbolic";
@@ -57,6 +58,18 @@ Object.assign(objectSymbols, {
   modeledInheritedProperties: ["call", "apply", "prototype"],
   unmodeledOwnPropertyInspection: "Object.getOwnPropertySymbols descriptors",
   unmodeledPropertyWrites: ["name", "length", "call", "apply", "prototype"]
+});
+
+const objectNames = markUnsupportedBoundaryObject(ESBuiltinFunction(function*(_self, args, context) {
+  return ownPropertyNames(args[0] || Undefined, context);
+}));
+Object.assign(objectNames.properties, { name: ESString("getOwnPropertyNames"), length: ESNumber(1) });
+Object.assign(objectNames, {
+  unknownProperties: "Object.getOwnPropertyNames metadata",
+  modeledInheritedProperties: ["call", "apply", "bind", "constructor", "prototype"],
+  unmodeledOwnPropertyInspection: "Object.getOwnPropertyNames descriptors",
+  unmodeledPropertyReads: ["caller", "arguments"],
+  unmodeledPropertyWrites: ["name", "length", "prototype", "caller", "arguments"]
 });
 
 const objectKeys = ESBuiltinFunction(function*(_self, args, context) {
@@ -168,7 +181,7 @@ Object.assign(objectSetPrototypeOf, {
   unmodeledPropertyWrites: ["name", "length", "caller", "arguments"]
 });
 Object.assign(ObjectConstructor.properties, {
-  getOwnPropertySymbols: objectSymbols, getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
+  getOwnPropertyNames: objectNames, getOwnPropertySymbols: objectSymbols, getOwnPropertyDescriptor: objectGetOwnPropertyDescriptor,
   create: objectCreate, keys: objectKeys, defineProperty: objectDefineProperty, setPrototypeOf: objectSetPrototypeOf
 });
 // Object.assign also copies enumerable symbols. A string-only key list

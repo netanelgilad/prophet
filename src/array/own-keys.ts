@@ -13,14 +13,14 @@ import { isESNumber } from "../types";
 import { Array as ESArray, ArrayValue, getArrayPrototype } from "./Array";
 import { assertJoinedExpression } from "./joined-write";
 
-function unsupported(): never {
-  throw new UnsupportedAnalysisError("Object.keys requires complete ordinary array storage");
-}
-
-// Object.keys needs enumerable own string names only. For ordinary array
-// assignments every such key except length is enumerable. Do not read values,
-// walk prototypes, or authorize other consumers such as spread and for-in.
-export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext): BranchResult {
+// The only non-enumerable own string of an ordinary array with complete
+// assignment-created storage is length. Both operations validate the same
+// storage, without reading elements, visiting holes or walking prototypes.
+export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext,
+  operation: "Object.keys" | "Object.getOwnPropertyNames" = "Object.keys"): BranchResult {
+  function unsupported(): never {
+    throw new UnsupportedAnalysisError(operation + " requires complete ordinary array storage");
+  }
   return withKeyObservation(array, context, (started, finish) => {
     if (isOpaqueReference(array) || !array.shape || array.shape.kind !== "elements" ||
         !Array.isArray(array.value) || !array.properties || !array.properties.length ||
@@ -33,7 +33,7 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext): Bra
     }
     let remaining = 262144;
     function charge() {
-      if (--remaining < 0) throw new ExecutionBudgetError("Object.keys exceeds array storage budget");
+      if (--remaining < 0) throw new ExecutionBudgetError(operation + " exceeds array storage budget");
     }
     const entry = started.value.heap && started.value.heap.get(array);
     const properties = getProperties(array, started);
@@ -68,7 +68,7 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext): Bra
     let choices = 128;
     function verify(node: PropertyKeys, depth: number): void {
       if (node.kind === "keys") return;
-      if (depth >= 16 || --choices < 0) throw new ExecutionBudgetError("Object.keys exceeds array order budget");
+      if (depth >= 16 || --choices < 0) throw new ExecutionBudgetError(operation + " exceeds array order budget");
       assertJoinedExpression(node.condition, charge);
       verify(node.consequent, depth + 1);
       verify(node.alternate, depth + 1);
@@ -105,11 +105,14 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext): Bra
         if (isArrayIndex(key)) {
           if (Number(key) <= previous) return unsupported();
           previous = Number(key);
-        } else previous = Infinity;
-        if (key !== "length") names.push(key);
+        } else {
+          if (operation === "Object.getOwnPropertyNames" && previous !== Infinity && key !== "length") return unsupported();
+          previous = Infinity;
+        }
+        if (key !== "length" || operation === "Object.getOwnPropertyNames") names.push(key);
       }
       if (present.size) return unsupported();
-      if (names.length > maxArrayVectorLength) throw new ExecutionBudgetError("Object.keys exceeds array result budget");
+      if (names.length > maxArrayVectorLength) throw new ExecutionBudgetError(operation + " exceeds array result budget");
       const result = ESArray(names.map(key => ESString(key)));
       return [result, finish(result, branch)];
     });
