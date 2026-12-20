@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P232 Retain ordinary writes without duplicate metadata
+
+[Task](P232-heap-metadata/task.md), [review](P232-heap-metadata/review.md)
+and [validation](P232-heap-metadata/evidence.json). Codex exec_review profiled the import and derived the implicit membership and order of ordinary properties.
+Codex root independently reviewed the change.
+
 ## P231 Bounded own key enumeration of ordinary arrays
 
 [Task](P231-array-keys/task.md), [review](P231-array-keys/review.md)

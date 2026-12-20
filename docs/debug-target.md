@@ -506,3 +506,7 @@ A nested state field selects the caller read for both bare and encoded bracket s
 ## Bounded own key enumeration of ordinary arrays
 
 Object.keys can visit ordinary array elements during unchanged query compaction.
+
+## Retain ordinary writes without duplicate metadata
+
+A measured Express import used about 44 percent less space for graph nodes when ordinary properties implied both presence and order.

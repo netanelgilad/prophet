@@ -1,0 +1,23 @@
+{
+  "task": "P232",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "d374028cc2d04e0e52fe931e352aea247764226f",
+  "head": "8939b314b38603d2b19631e176619f0b9a16b52b",
+  "verified": "8939b314b38603d2b19631e176619f0b9a16b52b",
+  "before": {
+    "src/execution-context/Heap.ts": "f8c3cfe3a9856d0f01ae6fc48fdf3acf734a7be31d2f5e9e50d513acc6426282",
+    "test/ordinary-heap-metadata.spec.ts": "6000ff56bd2037b8e36178bbab9259b33d77f8f30d798f9a1984d4c569594272"
+  },
+  "after": {
+    "src/execution-context/Heap.ts": "f8c3cfe3a9856d0f01ae6fc48fdf3acf734a7be31d2f5e9e50d513acc6426282",
+    "test/ordinary-heap-metadata.spec.ts": "6000ff56bd2037b8e36178bbab9259b33d77f8f30d798f9a1984d4c569594272"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed the existing fallback for implicit own presence and key order and the exclusions for conditional and exotic storage. Four suites passed 62 checks. Independent controls checked 72 persistent snapshots across 13 keys including __proto__, array-index boundaries and numeric-looking names."
+  ],
+  "limitations": [
+    "Per-write property tables and heap maps remain. The improvement depends on how often the program updates ordinary objects between observations."
+  ]
+}

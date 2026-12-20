@@ -398,3 +398,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P230 Encoded nested keys in the Express middleware](../agent-tasks/P230-nested-queries/task.md) — Both the path and the parsed value matter when relating a request input to a caller effect.
 
 - [P231 Bounded own key enumeration of ordinary arrays](../agent-tasks/P231-array-keys/task.md) — Array length need not equal the number of enumerable own slots. A hole and an own undefined value contribute different keys.
+
+- [P232 Retain ordinary writes without duplicate metadata](../agent-tasks/P232-heap-metadata/task.md) — A missing override on a complete ordinary table has a defined fallback. Reuse that representation while retaining separate heap versions.

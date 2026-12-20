@@ -3785,3 +3785,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain unclassified storage, unresolved length or ordering, unusual descriptors, proxies, spread and for-in. The limits are 262144 storage visits, 65536 output keys, 128 order choices and 16 levels. See the [survey](agent-tasks/P231-array-keys/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P231-array-keys/test262-inventory.json).
 No stable gap closes.
+
+## P232 reconciliation — Retain ordinary writes without duplicate metadata
+
+REPORT-001 and SYM-001 retain quadratic growth of properties and heap maps. Measurements are local to the pinned fixture. Arrays and objects with explicit presence or ordering retain their own metadata.
+TEST-001 retains [46 historical skips](agent-tasks/P232-heap-metadata/test262-inventory.json).
+No stable gap closes.

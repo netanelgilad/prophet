@@ -1,0 +1,27 @@
+{
+  "task": "P232",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "d374028cc2d04e0e52fe931e352aea247764226f",
+  "head": "8939b314b38603d2b19631e176619f0b9a16b52b",
+  "verified": "8939b314b38603d2b19631e176619f0b9a16b52b",
+  "before": {
+    "src/execution-context/Heap.ts": "f8c3cfe3a9856d0f01ae6fc48fdf3acf734a7be31d2f5e9e50d513acc6426282",
+    "test/ordinary-heap-metadata.spec.ts": "6000ff56bd2037b8e36178bbab9259b33d77f8f30d798f9a1984d4c569594272"
+  },
+  "after": {
+    "src/execution-context/Heap.ts": "f8c3cfe3a9856d0f01ae6fc48fdf3acf734a7be31d2f5e9e50d513acc6426282",
+    "test/ordinary-heap-metadata.spec.ts": "6000ff56bd2037b8e36178bbab9259b33d77f8f30d798f9a1984d4c569594272"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Red metadata duplication regression before implementation. Six focused regressions cover graph identity, call/return pairs, independent identical objects, conditional presence/ordering, undefined own values, delete/reinsert, numeric and null-prototype keys, descriptor semantics, explicit symbols, array join and pop paths.",
+    "Frozen tsc clean, 373 focused across 20 suites, 3 integration cases against CLI and native Express, 848 selected active Test262 modes. No new capability or active corpus changes.",
+    "Before and after profile.ts: 125847412 to 70730937 encoded node bytes (~43.8% lower), 2279 effect events and 1188 distinct heaps unchanged. Same two main MIME collections across 1069 and 826 versions with 918182 total property pairs.",
+    "equivalence.ts strips only verified default presence and order tables with absent vector, normalizes temp directory and basename and assigns BFS references to compare all remaining edges. Identical SHA256 b30bff33a5f96889b9c98a84c88865270b093f52486cc147e6705fa2a0d80a24 over 219584 nodes and 1846960 entries. Initial path-only normalization gave distinct hashes; basename normalization also needed for FS tree."
+  ],
+  "limitations": [
+    "Measurement on one pinned import; sampled times and memory in before.json and after.json are not universal. Node totals include delimiters, exclude envelope and roots. Heap versions and property table snapshots still scale quadratically for unbounded growing histories. No graph schema changes, no shared identities collapsed, no full suite or push."
+  ]
+}

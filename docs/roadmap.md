@@ -1392,3 +1392,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P230](agent-tasks/P230-nested-queries/task.md) Check repeated values entering array enumeration.
 
 [P231](agent-tasks/P231-array-keys/task.md) Use repeated values to check branch-local effects.
+
+[P232](agent-tasks/P232-heap-metadata/task.md) Track graph cost on other packages and keep alias checks in performance work.

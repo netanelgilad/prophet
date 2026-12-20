@@ -1,8 +1,8 @@
-# Next work after P231
+# Next work after P232
 
 ## Current checkpoint
 
-Use repeated values to check branch-local effects.
+Track graph cost on other packages and keep alias checks in performance work.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
