@@ -197,3 +197,24 @@ function guarded(files:{[key:string]:string},entry=read){
 test("ambiguous JS dependency with ESM syntax",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"export default 41;"}));
 test("top level await in ambiguous JS",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"await 0; export default 1;"}));
 test("malformed ambiguous JS",()=>guarded({"/a/a.mjs":bridge("./x.js"),"/a/x.js":"(","/a/x.cjs":"module.exports=7;"}));
+
+for (const initial of ["undefined", "null", "false"]) {
+  for (const before of [true, false]) {
+    test("first ESM read after " + initial + " with early replacement " + before, () => {
+      expect(compareModuleGraph({
+        "entry.cjs": `
+          require("./impl.cjs");
+          const state = require("./state.cjs");
+          ${before ? "state.change(42);" : ""}
+          const first = require("./bridge.mjs");
+          state.change(43);
+          module.exports = first === ${before && initial === "undefined" ? "42" : initial} &&
+            first === require("./other.mjs") && require("./impl.cjs") === 43;
+        `,
+        "bridge.mjs": forwarding, "other.mjs": forwarding,
+        "state.cjs": "module.exports={};",
+        "impl.cjs": `module.exports=${initial};require("./state.cjs").change=function(v){module.exports=v;};`
+      }).loaded).toMatchObject({value:true});
+    });
+  }
+}
