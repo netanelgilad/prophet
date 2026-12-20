@@ -126,21 +126,21 @@ describe("arrays with known element positions", () => {
   test("join reads the updated state and follows primitive separator semantics", () => {
     const array = ESArray([ESNumber(1), ESNumber(2)], "elements");
     const [, context] = reverse(array, [], nodeInitialExecutionContext).next().value;
-    expect(join(array, [], context).next().value[0].value).toBe("2,1");
-    expect(join(array, [ESString("-")], context).next().value[0].value).toBe("2-1");
-    expect(join(array, [], nodeInitialExecutionContext).next().value[0].value).toBe("1,2");
+    expect(join(array, [], context).next().value[0]).toMatchObject({type:"string", value:"2,1"});
+    expect(join(array, [ESString("-")], context).next().value[0]).toMatchObject({type:"string", value:"2-1"});
+    expect(join(array, [], nodeInitialExecutionContext).next().value[0]).toMatchObject({type:"string", value:"1,2"});
 
     const parts = [ESNumber(1), Undefined, ESNull, array];
     delete parts[1];
     const nested = ESArray(parts, "elements");
-    expect(join(nested, [ESString("|")], context).next().value[0].value).toBe("1|||2,1");
-    expect(join(array, [ESNull], context).next().value[0].value).toBe("2null1");
-    expect(join(ESArray([], "elements"), [], context).next().value[0].value).toBe("");
+    expect(join(nested, [ESString("|")], context).next().value[0]).toMatchObject({type:"string", value:"1|||2,1"});
+    expect(join(array, [ESNull], context).next().value[0]).toMatchObject({type:"string", value:"2null1"});
+    expect(join(ESArray([], "elements"), [], context).next().value[0]).toMatchObject({type:"string", value:""});
   });
 
   test("join keeps unknown primitive elements symbolic", () => {
     const array = ESArray([ESNumber(), ESNumber(2)], "elements");
-    expect(join(array, [], nodeInitialExecutionContext).next().value[0].value).toBeUndefined();
+    expect(join(array, [], nodeInitialExecutionContext).next().value[0]).toMatchObject({type:"string", value:undefined});
   });
 
   const sliceCases: [Any[], number[]][] = [

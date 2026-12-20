@@ -502,18 +502,19 @@ test("nested qs marks only the chosen object and percent-encodes the selected te
   }
 },30000);
 
-test("nested qs retains uncertainty when the text choice crosses the encoder boundary",()=>{
+for(const swapped of [false,true])test("nested qs encodes a merged string with swapped expectations "+swapped,()=>{
+  const a="a%20%2F%26", b="b%3F%3D%2B";
   writeFileSync(join(directory,entry),`
     const utils=require("./node_modules/express/node_modules/qs/lib/utils");
     const left=process.env.KEY==="left";
     const encoded=utils.encode(left?"a /&":"b?=+");
-    module.exports=left?encoded==="a%20%2F%26":encoded==="b%3F%3D%2B";
+    module.exports=left?encoded==="${swapped?b:a}":encoded==="${swapped?a:b}";
   `);
-  for(const KEY of ["left","right"])expect(native({KEY})).toEqual({value:true,cached:false});
+  for(const KEY of ["left","right"])expect(native({KEY})).toEqual({value:!swapped,cached:false});
   const result=analyze({KEY:{select:{condition:{symbolic:"boolean"},then:"left",else:"right"}}});
   expect(result.diagnostic).toBeUndefined();
   for(const {completion,current} of [result,transport()]){
     if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
-    expect(resolveBoolean(completion,current.value.knowledge)).toBeUndefined();
+    expect(resolveBoolean(completion,current.value.knowledge)).toBe(!swapped);
   }
 },30000);
