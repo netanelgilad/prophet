@@ -1,0 +1,28 @@
+{
+  "task": "P255",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "73a8110e36d0d453be0f302fb774f43ad711d28e",
+  "head": "ab041c097d755f1647dc6ec944e2530df12a2a20",
+  "verified": "ab041c097d755f1647dc6ec944e2530df12a2a20",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "1ddc4cf3494206e5912bca42c94e40ae10a9d688802bcfda95bdf87a25a20093",
+    "test/node-events.spec.ts": "02d26bb7bfa79d13fd46910603ae4fbf2acad80377a76a0a5e21eab324f32fb8"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "1ddc4cf3494206e5912bca42c94e40ae10a9d688802bcfda95bdf87a25a20093",
+    "test/node-events.spec.ts": "02d26bb7bfa79d13fd46910603ae4fbf2acad80377a76a0a5e21eab324f32fb8"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Typecheck, 160 focused and 195 merged tests passed. Invocation aliases, borrowed listeners, copied data, reflection metadata and constructor controls. 20/21 extra checks green; merged 5861692 21/22 incl interpreted function descriptor copy."
+  ],
+  "limitations": [
+    "Instance e.listeners=4 leaks host Error when conditional instead of retaining alternate branch."
+  ]
+}

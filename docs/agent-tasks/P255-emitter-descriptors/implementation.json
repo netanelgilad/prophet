@@ -1,0 +1,34 @@
+{
+  "task": "P255",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "head": "7c771fcf2f6809f1600f2eeabba885016d73ebd8",
+  "verified": "7c771fcf2f6809f1600f2eeabba885016d73ebd8",
+  "base": "73a8110e36d0d453be0f302fb774f43ad711d28e",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "64944fd07c0283ad6c53fd1ff9d3bb083e6fa8141abb8ee916ce5975817c128f",
+    "test/node-events.spec.ts": "72a67359640ba9d38d4cc12fbccfddcef8c63469d05de8c06717d9812cc47455"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "64944fd07c0283ad6c53fd1ff9d3bb083e6fa8141abb8ee916ce5975817c128f",
+    "test/node-events.spec.ts": "72a67359640ba9d38d4cc12fbccfddcef8c63469d05de8c06717d9812cc47455"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Identity-bound opt-in registration of a complete set of configurable and writable data properties. Exact values and enumeration flags for all own string properties on the pinned Node EventEmitter.prototype, including non-enumerable constructor, internal prototype defaults, two alias pairs and eight opaque method identities."
+  ],
+  "checks": [
+    "Pinned flat native descriptor table in native.json including key order and alias groups. Guest compares every slot and duplicate identity, borrow and method receiver tests with the same unmodified source on Node. 13 failing tests before runtime. 8 further unsupported emitter writes dropping siblings caught and fixed with native controls. 128 focused green. 867 related across 32 suites including stream inheritance and HTTP listeners. Typecheck clean.",
+    "Fork controls for opaque invocation, call, construction, mutation, metadata, receiver errors and descriptor inspection. 12 malformed or copied target controls for names, positive and negative descriptor lookups. Key coercion and selected key proofs and unknowns. Shared state through reflected on/once/off/emit/listenerCount.",
+    "216 runtime files cold loaded. Pinned 689-file Express tree. Native factory succeeds. VM maxSteps=300000 maxEvents=0 reaches Object.defineProperty function data descriptors at merge-descriptors/index.js wrapper 57:4 from express/lib/express.js 43:2. 1170 calls 205 sources. See factory.json.",
+    "Node host shape only, no new Test262 language case or fixture edits."
+  ],
+  "limitations": [
+    "Registration requires the exact protected object, initial field table and captured slot identities. Heap overlays remain unsupported even if equivalent. Opaque functions expose identities only and invocation remains a typed stop. No symbol, arbitrary prototype, inherited host, descriptor redefinition, listener introspection or instance private state claims. Existing listener lifecycle and deferred HTTP restrictions retained. No factory completion claimed. Full suite and publication owned by parent."
+  ]
+}

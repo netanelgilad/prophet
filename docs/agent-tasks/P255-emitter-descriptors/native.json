@@ -1,0 +1,312 @@
+[
+  {
+    "name": "constructor",
+    "enumerable": false,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "constructor"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "_events",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "undefined",
+    "aliases": [
+      "_events",
+      "_maxListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "_eventsCount",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "number",
+    "aliases": [
+      "_eventsCount"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "_maxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "undefined",
+    "aliases": [
+      "_events",
+      "_maxListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "setMaxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "setMaxListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "getMaxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "getMaxListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "emit",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "emit"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "addListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "addListener",
+      "on"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "on",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "addListener",
+      "on"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "prependListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "prependListener"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "once",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "once"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "prependOnceListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "prependOnceListener"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "removeListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "removeListener",
+      "off"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "off",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "removeListener",
+      "off"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "removeAllListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "removeAllListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "listeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "listeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "rawListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "rawListeners"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "listenerCount",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "listenerCount"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  },
+  {
+    "name": "eventNames",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function",
+    "aliases": [
+      "eventNames"
+    ],
+    "keys": [
+      "value",
+      "writable",
+      "enumerable",
+      "configurable"
+    ]
+  }
+]

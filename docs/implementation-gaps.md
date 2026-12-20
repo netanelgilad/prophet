@@ -3923,3 +3923,9 @@ No stable gap closes.
 HTTP-005 and TARGET-001 retain the empty body, two declared URLs, pre-validation client boundary and absence of a delivery result.
 TEST-001 retains [46 historical skips](agent-tasks/P254-form-data-selector/test262-inventory.json).
 No stable gap closes.
+
+## P255 reconciliation — Protected EventEmitter descriptors and method identity
+
+HTTP-005 and LIB-001 retain unimplemented operations, native hidden state and uncertified mutations. Method identity alone gives no invocation result.
+TEST-001 retains [46 historical skips](agent-tasks/P255-emitter-descriptors/test262-inventory.json).
+No stable gap closes.

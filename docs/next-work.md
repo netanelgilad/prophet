@@ -1,8 +1,8 @@
-# Next work after P254
+# Next work after P255
 
 ## Current checkpoint
 
-Preserve source relationships for additional request options without assuming validation or success.
+Check copying each verified descriptor to an ordinary application function.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

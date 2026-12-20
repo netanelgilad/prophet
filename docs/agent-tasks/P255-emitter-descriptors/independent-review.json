@@ -1,0 +1,29 @@
+{
+  "task": "P255",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "73a8110e36d0d453be0f302fb774f43ad711d28e",
+  "head": "7c771fcf2f6809f1600f2eeabba885016d73ebd8",
+  "verified": "7c771fcf2f6809f1600f2eeabba885016d73ebd8",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "64944fd07c0283ad6c53fd1ff9d3bb083e6fa8141abb8ee916ce5975817c128f",
+    "test/node-events.spec.ts": "72a67359640ba9d38d4cc12fbccfddcef8c63469d05de8c06717d9812cc47455"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "18352b6d6648314395ef039e8b31abee1ddbb857213004ec43adbecf466066c7",
+    "src/execution-context/protected-names.ts": "25a5fefdcb035076be9733a858335c7df58d80821b50b611ae5c84c5cdcb27bf",
+    "src/node/events.ts": "64944fd07c0283ad6c53fd1ff9d3bb083e6fa8141abb8ee916ce5975817c128f",
+    "test/node-events.spec.ts": "72a67359640ba9d38d4cc12fbccfddcef8c63469d05de8c06717d9812cc47455"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen typecheck, 235 focused and 29 extra checks passed. Native descriptor values and attributes, stateful reflected aliases on/off/emit, caller guards, opaque metadata and first-order descriptor copies.",
+    "Original failed conditional e.listeners write extended to all eight deferred writes. All eight now retain supported sibling on final SHA. Additional 203 focused and 30 controls on 5861692 isolated archive with P255 correction applied, including copied descriptor on an interpreted function via P256."
+  ],
+  "limitations": [
+    "Unsupported instance method writes, opaque method calls, constructor options and hidden ancestry remain outside complete model. Focused checks only."
+  ]
+}

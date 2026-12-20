@@ -444,3 +444,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P253 EventEmitter prototype name order](../agent-tasks/P253-protected-names/task.md) — A complete name inventory can exist before individual descriptors are available.
 
 - [P254 Conditional form submission and destination selection](../agent-tasks/P254-form-data-selector/task.md) — The destination and decision to submit are separate inputs. Reading one should not force a read of the other.
+
+- [P255 Protected EventEmitter descriptors and method identity](../agent-tasks/P255-emitter-descriptors/task.md) — A partial host API needs guarded assignment as well as guarded invocation.

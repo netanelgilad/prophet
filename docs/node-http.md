@@ -589,3 +589,7 @@ Stream extension reads and membership checks continue past proven missing native
 ## EventEmitter prototype name order
 
 The protected EventEmitter prototype now exposes the ordered 19 own string names from pinned Node when the underlying storage remains intact.
+
+## Protected EventEmitter descriptors and method identity
+
+Public data descriptors include the nonenumerable constructor, initial state fields and aliased methods. Opaque native operations retain their uncertainty when copied.
