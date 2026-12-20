@@ -779,17 +779,28 @@ test("inherited Express secure and protocol getters condition a caller read",()=
   }
 },90000);
 
-test("Express factory returns an application with linked prototypes and a pending mount listener",()=>{
-  writeFileSync(join(directory,entry),'const express=require("express");module.exports=express();');
+test("Express factory links the app, retains a mount listener and registers GET without dispatch",()=>{
+  writeFileSync(join(directory,entry),`
+    const app=require("express")();
+    let hits=0;
+    function ticket(req,res){hits++;res.end("ticket");}
+    const result=app.get("/ticket",ticket);
+    const layers=app._router.stack;
+    const route=layers[layers.length-1].route;
+    module.exports=result===app && hits===0 && route.path==="/ticket" &&
+      route.methods.get===true && route.stack[0].handle===ticket ? app : false;
+  `);
   const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
     ["--no-global-search-paths","-e",`
       const app=require("./entry.cjs");
       const d=Object.getOwnPropertyDescriptor(app.settings,"@@symbol:trust_proxy_default");
       process.stdout.write(JSON.stringify([typeof app,app.get("env"),app.get("trust proxy"),
         app.on===require("node:events").prototype.on,app.request.app===app,app.response.app===app,
-        d.value,d.configurable,d.writable,d.enumerable,app.listenerCount("mount")]));
+        d.value,d.configurable,d.writable,d.enumerable,app.listenerCount("mount"),
+        app._router.stack.map(layer=>layer.name)]));
     `],{cwd:directory,env:{},encoding:"utf8",timeout:10000});
-  expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false,1]);
+  expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false,1,
+    ["query","expressInit","bound dispatch"]]);
   const result=analyze();
   expect(result.status).toBe("evaluated");
   expect(result.diagnostic).toBeUndefined();
@@ -805,6 +816,15 @@ test("Express factory returns an application with linked prototypes and a pendin
     expect(settings["trust proxy"]).toMatchObject({value:false});
     expect(settings["@@symbol:trust_proxy_default"]).toMatchObject({value:true});
     expect(fields.mountpath).toMatchObject({value:"/"});
+    const layers=readObject(readObject(fields._router).stack);
+    expect(layers.length).toMatchObject({value:3});
+    expect(["0","1","2"].map(i=>(readObject(layers[i]).name as {value?:string}).value))
+      .toEqual(["query","expressInit","bound dispatch"]);
+    const route=readObject(readObject(layers["2"]).route);
+    expect(route.path).toMatchObject({value:"/ticket"});
+    const handler=readObject(readObject(route.stack)["0"]);
+    expect(handler.method).toMatchObject({value:"get"});
+    expect(handler.handle).toMatchObject({type:"function",properties:{name:{value:"ticket"}}});
     const application=join(directory,"node_modules/express/lib/application.js");
     const calls=callsIn(current);
     expect(calls.length).toBe(1174);
