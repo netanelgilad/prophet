@@ -458,3 +458,7 @@ The multibyte probe separates guarded calls from a single merged argument that c
 ## Numeric pattern and replacement protocol lookup
 
 Numeric patterns again reach RegExp creation when their prototype chain has no matching hook.
+
+## Guarded inheritance from Buffer.prototype
+
+Object.create can retain a verified Buffer prototype link. Unsupported descriptors and unmodeled inherited fields stay guarded.

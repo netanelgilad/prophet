@@ -1,8 +1,8 @@
-# Next work after P219
+# Next work after P220
 
 ## Current checkpoint
 
-Check cold execution as well as import success.
+Check alias identity across multiple physical package copies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

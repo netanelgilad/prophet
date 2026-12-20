@@ -3713,3 +3713,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain open numeric patterns and unsupported intrinsic properties. First-import execution of the string matcher is tracked separately. Custom replacement dispatch and non-string searches remain unsupported. See the [survey](agent-tasks/P219-number-match/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P219-number-match/test262-inventory.json).
 No stable gap closes.
+
+## P220 reconciliation — Guarded inheritance from Buffer.prototype
+
+LIB-001 retains opaque Buffer behaviors, prototype mutation and descriptor enumeration. The added shadowable key is limited to toString. See the [survey](agent-tasks/P220-buffer-parent/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P220-buffer-parent/test262-inventory.json).
+No stable gap closes.

@@ -1,0 +1,31 @@
+{
+  "task": "P220",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "8b14d0898593dfadcbcbbd0bd64dfb7807cfc7ff",
+  "head": "8b14d0898593dfadcbcbbd0bd64dfb7807cfc7ff",
+  "base": "2299ebff9140cd8f64bf53b8a1b2c6198f32bae3",
+  "before": {
+    "src/node/buffer.ts": "4263a281357369bace6ff5c10d7c958ad80b414280a46c05a649c75e12559f42",
+    "test/node-buffer.spec.ts": "398cb1757f7e62a12203d8bf92d471c44aa9414ac80d85dd4b659e1d09ad87fe",
+    "test/test262.spec.ts": "f9c85f90291c11c2452bc4147f023a5ebe0794e8b5db4410b5e0da00b5d3d8ba"
+  },
+  "after": {
+    "src/node/buffer.ts": "4263a281357369bace6ff5c10d7c958ad80b414280a46c05a649c75e12559f42",
+    "test/node-buffer.spec.ts": "398cb1757f7e62a12203d8bf92d471c44aa9414ac80d85dd4b659e1d09ad87fe",
+    "test/test262.spec.ts": "f9c85f90291c11c2452bc4147f023a5ebe0794e8b5db4410b5e0da00b5d3d8ba"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "23 red tests before registration at ee4d7de and again after P216 replay. A blank shadow allowlist failed the existing Buffer override and the new child override tests. Verified writable own toString descriptor under pinned Node before permitting only that inherited shadow.",
+    "171/171 targeted tests across five suites and 22/22 Buffer CLI import tests. Explicit own data descriptors, alias and instanceof, prototype identity, unregistered lookalikes, guarded reads, writes and conditional sibling checks. tsc --noEmit, CLI cold help and git diff --check passed.",
+    "315 whole Object/create files verified at yarn.lock revision 47bf9d1db9f6e7632120ac1b1946ad092e6c214e with unchanged results across activation. All 93 green active, including three previously inactive. 186 active modes passed. 222 files remain inactive including 36 metadata blocked. Pinned Node 630/630 modes passed.",
+    "Isolated unchanged Express nested safe-buffer 5.2.1 probe authenticated by complete pinned Express tree SHA256 f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a, index.js 184d5c4a83512e3f49d4d5b52f7073f601f933bad11f1fbb3ad364ca5e6478e1. Before registration: Object.create requires a null or ordinary prototype. After: exact node:buffer module/constructor/prototype alias agreement with Node, four source paths including entry."
+  ],
+  "limitations": [
+    "Only the original Buffer.prototype identity is registered. This does not create genuine Buffer data, expose unverified typed array methods or descriptors, or admit inherited writes other than toString shadows.",
+    "No Express or whole application proof. No full suite run by implementer."
+  ],
+  "nativeMismatches": []
+}

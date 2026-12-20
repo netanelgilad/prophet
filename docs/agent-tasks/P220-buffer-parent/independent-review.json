@@ -1,0 +1,27 @@
+{
+  "task": "P220",
+  "reviewer": "Codex lookahead_review",
+  "base": "2299ebff9140cd8f64bf53b8a1b2c6198f32bae3",
+  "verified": "8b14d0898593dfadcbcbbd0bd64dfb7807cfc7ff",
+  "head": "8b14d0898593dfadcbcbbd0bd64dfb7807cfc7ff",
+  "status": "approved",
+  "before": {
+    "src/node/buffer.ts": "4263a281357369bace6ff5c10d7c958ad80b414280a46c05a649c75e12559f42",
+    "test/node-buffer.spec.ts": "398cb1757f7e62a12203d8bf92d471c44aa9414ac80d85dd4b659e1d09ad87fe",
+    "test/test262.spec.ts": "f9c85f90291c11c2452bc4147f023a5ebe0794e8b5db4410b5e0da00b5d3d8ba"
+  },
+  "after": {
+    "src/node/buffer.ts": "4263a281357369bace6ff5c10d7c958ad80b414280a46c05a649c75e12559f42",
+    "test/node-buffer.spec.ts": "398cb1757f7e62a12203d8bf92d471c44aa9414ac80d85dd4b659e1d09ad87fe",
+    "test/test262.spec.ts": "f9c85f90291c11c2452bc4147f023a5ebe0794e8b5db4410b5e0da00b5d3d8ba"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "103 focused tests plus 11 independent inherited read, write, descriptor, Buffer branding and conditional controls on a two-link chain passed. Native Node prototype toString writable data confirmed. No broader opaque admission. Typecheck and diff check clean.",
+    "Independent 315-file Object.create survey checked pinned yarn/archive/installed files. 558 VM modes, 36 metadata stops, 93 entire active greens, three previously green cases activated. All 630 Node modes rerun, no active mismatch."
+  ],
+  "limitations": [
+    "Only intrinsic Buffer.prototype is registered with toString shadowing. General Buffer and typed array behavior, additional inherited properties and descriptors remain guarded."
+  ]
+}

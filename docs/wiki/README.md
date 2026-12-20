@@ -374,3 +374,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P218 Unicode query serialization and safe-buffer import boundary](../agent-tasks/P218-qs-unicode/task.md) — A surrogate pair needs two input code units but emits one array element. The other two-unit string emits two. Finite choices alone do not recover a missing vector.
 
 - [P219 Numeric pattern and replacement protocol lookup](../agent-tasks/P219-number-match/task.md) — Prototype registration affects more than ordinary reads. The symbol protocol can consult an inherited hook before converting the receiver.
+
+- [P220 Guarded inheritance from Buffer.prototype](../agent-tasks/P220-buffer-parent/task.md) — A known prototype identity permits a new link without establishing arbitrary inherited data or effects.

@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P220 Guarded inheritance from Buffer.prototype
+
+[Task](P220-buffer-parent/task.md), [review](P220-buffer-parent/review.md)
+and [validation](P220-buffer-parent/evidence.json). Codex uppercase_review added guarded object creation with a registered prototype.
+Codex lookahead_review independently reviewed the change.
+
 ## P219 Numeric pattern and replacement protocol lookup
 
 [Task](P219-number-match/task.md), [review](P219-number-match/review.md)
