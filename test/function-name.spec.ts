@@ -78,7 +78,7 @@ for (const source of [
 
 test("metadata retains unsupported writes, deletion and flag changes",()=>{
   expect(() => evaluateCode('function run(){} run.name="x";',nodeInitialExecutionContext)).toThrow(/Unmodeled host property write/);
-  expect(() => evaluateCode('function run(){} Object.keys(run);',nodeInitialExecutionContext)).toThrow(/enumeration/);
+  expect(evaluateCode('function run(){} Object.keys(run);',nodeInitialExecutionContext)[0]).toMatchObject({kind:'unsupported'});
   for (const expression of ['delete run.name','Object.defineProperty(run,"name",{value:"x",writable:true})',
     'run.bind(null).name="x"']) {
     const [done]=evaluateCode("function run(){} "+expression+";",nodeInitialExecutionContext);

@@ -67,6 +67,7 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
   defer?: (entry: Definition, context: TExecutionContext) => BranchResult): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
+  if (callable && name !== "name") checkCreationChain(source, context, false, "Object.defineProperty");
   if (isConstructedError(target)) {
     if (!ordinaryPrototype(source)) return unsupported("requires an ordinary Error descriptor source");
     checkCreationChain(source, context, false, "Object.defineProperty");
@@ -99,7 +100,9 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
         return keep(0, current);
       }
       if (!accessor && originalInstancePrototype(target)) return unsupported("instance prototype data descriptors");
-      if (callable && !accessor) return unsupported("function data descriptors");
+      // Fresh function fields use exactly the ordinary descriptor table.
+      // Intrinsic slots are excluded before conversion. Recheck own presence
+      // below after field getters have run, including for inherited names.
       if (accessor && !isUndefined(values[5])) return unsupported("setter descriptors");
       // Store the getter itself in an internal slot. Absence of a setter
       // uses the same assignment rules as a read-only data property.
@@ -166,7 +169,7 @@ function define(args: Any[], context: TExecutionContext): BranchResult {
         if (!isESString(name) || typeof name.value !== "string") return unsupported("open property key");
         const callable = !!functionDefinition(target) && !(target as {nonConstructible?:boolean}).nonConstructible;
         const model = target as WithProperties;
-        if (callable && (model.propertyAccess || model.hostSlots || model.unknownProperties ||
+        if (callable && (isOpaqueReference(target) || !model.properties || model.propertyAccess || model.hostSlots || model.unknownProperties ||
             model.unmodeledPrototype || model.unmodeledOwnPropertyInspection || model.wellKnownSymbols ||
             model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name.value) ||
             name.value !== "name" && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value))) {

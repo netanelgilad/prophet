@@ -3,6 +3,7 @@ import { withKeyObservation } from "../effects";
 import { resolveBoolean } from "../symbolic";
 import { ExecutionBudgetError, UnsupportedAnalysisError, unsupportedPropertyError } from "../execution-context/analysis-failure";
 import { Any, WithProperties, Undefined, isThrownValue, isUndefined, isESNull, isESNumber, isESBoolean, isESString } from "../types";
+import { functionDefinition } from "../Function/definition";
 import { ESObject } from "../Object";
 import { ESString } from "../string/String";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -67,9 +68,9 @@ function withOwnDataKeys(source: Any, context: TExecutionContext,
     if (object.unknownProperties || object.unmodeledOwnPropertyInspection || object.ownPropertyModel !== "enumerable-data") {
       return withKeyObservation(object, branch, () => {
         const message = "Own property enumeration is not yet supported for unmodeled descriptors or keys";
-        // The original constructor slot is non-enumerable. Preserve this
-        // unfinished path without guessing visibility from the property bag.
-        if (originalInstancePrototype(object)) throw new UnsupportedAnalysisError(message);
+        // Instance constructor slots and function metadata are not enumerable.
+        // Do not expose either through a raw property-bag snapshot.
+        if (originalInstancePrototype(object) || functionDefinition(object)) throw new UnsupportedAnalysisError(message);
         throw unsupportedPropertyError(object, message);
       });
     }
