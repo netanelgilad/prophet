@@ -1,3 +1,4 @@
+import { MapData } from "../collection/map-data";
 import { Any, WithProperties, ESNumber, TESBoolean, isArray } from "../types";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { SymbolicArrayShape, symbolicOwnIndexPresence } from "../array/symbolic";
@@ -18,6 +19,7 @@ export type DataAttributes = {
 };
 
 export type HeapEntry = {
+  mapData?: MapData;
   // Internal [[Prototype]] override, never the constructor's own "prototype" key.
   functionPrototype?: Any;
   attributes?: ReadonlyMap<string, DataAttributes>;
@@ -99,6 +101,11 @@ function writeEntry(
   const heap = new Map<object, HeapEntry>(context.value.heap || []);
   heap.set(value, entry);
   return ExecutionContext({ ...context.value, heap });
+}
+
+export function writeMapData(target: WithProperties, mapData: MapData, context: TExecutionContext) {
+  const prior = context.value.heap && context.value.heap.get(target);
+  return writeEntry(target, { ...prior, properties: getProperties(target, context), mapData }, context);
 }
 
 // For interpreted functions, their instance prototypes and native Errors. The

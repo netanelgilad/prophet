@@ -1,3 +1,4 @@
+import { mergeMapData } from "../collection/map-data";
 import { Any, TESBoolean, Undefined, WithProperties, isArray,
   isReturnValue, isThrownValue, isBreakValue, isContinueValue,
   ReturnValue, ThrownValue, BreakValue, ContinueValue } from "../types";
@@ -82,6 +83,9 @@ export function mergeContexts(
     };
     const yesEntry = consequent.value.heap && consequent.value.heap.get(value);
     const noEntry = alternate.value.heap && alternate.value.heap.get(value);
+    if ((yesEntry && yesEntry.mapData) || (noEntry && noEntry.mapData)) {
+      entry.mapData = mergeMapData(condition, yesEntry && yesEntry.mapData, noEntry && noEntry.mapData);
+    }
     if ((yesEntry && yesEntry.functionPrototype) || (noEntry && noEntry.functionPrototype)) {
       // An untouched branch retains its original internal prototype.
       entry.functionPrototype = select(prototypeOf(object, consequent), prototypeOf(object, alternate));

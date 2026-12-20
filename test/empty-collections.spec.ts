@@ -62,7 +62,7 @@ test("conditional empty collections preserve method, receiver and iterator corre
 });
 
 for (const op of [
-  "new Map([])", "new Set(input)", "m.set('k',1)", "s.add(1)", "m.get(0)", "s.has(0)",
+  "new Map([])", "new Set(input)", "m.clear()", "s.add(1)", "s.has(0)",
   "m.size=1", "m.keys=1", "s[Symbol.iterator]=1", "m[Symbol('Symbol.iterator')]",
   "m.forEach(function(){})", "m.values().next()", "s.entries().next=1", "Map.prototype.keys=1",
   "Set.prototype.values.call=1", "Object.defineProperty(m,'size',{value:1})",

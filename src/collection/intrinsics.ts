@@ -1,3 +1,4 @@
+import { mapOperation } from "./map";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { withValue } from "../conversion/toString";
 import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
@@ -19,8 +20,7 @@ import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefin
 const sizeGetters = new WeakMap<object, Any>();
 const intrinsics = new WeakSet<object>();
 
-// An immutable empty collection carries a private brand, independent of
-// constructor names or properties. No mutating operation is admitted.
+// Brands are immutable identities. Mutable Map entries live in the context heap.
 type StrongCollection = "Map" | "Set";
 const instances = new WeakMap<object, WithProperties>();
 const iteratorMethods = new WeakMap<object, Any>();
@@ -39,7 +39,8 @@ function emptyCollection(name: StrongCollection, prototype: WithProperties) {
   const object = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
     prototype, modeledPrototype: true,
     unknownProperties: name + " instance API",
-    modeledInheritedProperties: ["constructor", "keys", "values", "entries", "forEach"],
+    modeledInheritedProperties: ["constructor", "keys", "values", "entries", "forEach",
+      ...(name === "Map" ? ["get", "set", "has", "delete"] : [])],
     unmodeledOwnPropertyInspection: name + " instance descriptors",
     propertyAccess: {
       read(key: string, context: TExecutionContext, receiver?: Any): BranchResult | undefined {
@@ -47,7 +48,7 @@ function emptyCollection(name: StrongCollection, prototype: WithProperties) {
         if (receiver !== object || prototypeOf(object, context) !== prototype) {
           throw new UnsupportedAnalysisError(name + " size requires the original receiver and prototype");
         }
-        return [ESNumber(0), context];
+        return name === "Map" ? mapOperation(object, "get size", [], context) : [ESNumber(0), context];
       },
       write() { throw new UnsupportedAnalysisError(name + " instance mutation"); }
     }
@@ -97,13 +98,14 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
   });
 
   const prototype = ctor.properties.prototype;
-  const method = (key: string, length: number) => metadata(ESBuiltinFunction(function*(self, _args, context) {
+  const method = (key: string, length: number) => metadata(ESBuiltinFunction(function*(self, args, context) {
     return withValue(self, context, (receiver, branch) => {
       if ((name !== "Map" && name !== "Set") || instances.get(receiver) !== prototype) {
         return checkReceiver(receiver, branch);
       }
-      if (key === "get size") return [ESNumber(0), branch];
       if (key === "forEach") throw new UnsupportedAnalysisError(name + " iteration callbacks");
+      if (name === "Map") return mapOperation(receiver as WithProperties, key, args, branch);
+      if (key === "get size") return [ESNumber(0), branch];
       return [createIterator(name), branch];
     });
   }), key, length);
@@ -119,6 +121,9 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
       }
     });
     Object.assign(prototype, {modeledPrototype: true});
+    if (name === "Map") Object.assign(prototype.properties, {
+      get: method("get", 1), set: method("set", 2), has: method("has", 1), delete: method("delete", 1)
+    });
     sizeGetters.set(prototype, method("get size", 0));
     const entries = method("entries", 0), values = method("values", 0);
     const keys = name === "Set" ? values : method("keys", 0);
