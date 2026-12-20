@@ -97,9 +97,7 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
   defer?: (entry: Definition, context: TExecutionContext) => BranchResult): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
-  if (!defer && !isConstructedError(target) && (!callable || name !== "name")) {
-    checkCreationChain(source, context, false, "Object.defineProperty");
-  }
+  if (callable && name !== "name") checkCreationChain(source, context, false, "Object.defineProperty");
   if (isConstructedError(target)) {
     if (!ordinaryPrototype(source)) return unsupported("requires an ordinary Error descriptor source");
     checkCreationChain(source, context, false, "Object.defineProperty");
@@ -148,6 +146,7 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
       return evaluateBranches(ownPropertyPresence(target, name, current), current,
         present => {
           if (callable || accessor) return unsupported("redefinition of an existing property");
+          checkCreationChain(source, present, false, "Object.defineProperty");
           return redefineData(target, name, values, hasValue, present);
         },
         ready => [target, defineDataProperty(target, name, stored, attributes, ready)]);

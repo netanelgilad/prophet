@@ -116,7 +116,7 @@ for (const setup of [
   "Object.defineProperty(o,'x',{value:1,configurable:!flag});",
   "if(flag)Object.defineProperty(o,'x',{configurable:true,get:function(){calls++;return 2;}});else o.x=1;",
   "if(flag)Object.defineProperty(o,'x',{value:1});else o.x=1;",
-  "if(flag)Error.captureStackTrace(o);else o.stack=1;"
+  "Error.stackTraceLimit=0;if(flag)Error.captureStackTrace(o);else o.stack=1;"
 ])test("guarded previous slots retain ordinary siblings: "+setup,()=>{
   const flag=ESBoolean();
   const key=setup.includes("captureStackTrace")?"stack":"x";
