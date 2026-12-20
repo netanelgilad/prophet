@@ -442,3 +442,7 @@ Bitwise operations used in UTF-8 encoding now preserve signed shifts, mask bound
 ## Conditional query serialization with dates
 
 The complete qs import reaches Express View and a conditional date or string can be serialized under a single key.
+
+## Finite primitive choices in array joins
+
+The same ASCII text choice now survives one call into the encoder. Swapping the expected strings returns false.

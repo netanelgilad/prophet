@@ -1354,3 +1354,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P214](agent-tasks/P214-bitwise/task.md) Check the three multibyte encoder branches in the pinned query package.
 
 [P215](agent-tasks/P215-qs-stringify/task.md) Extend the merged input and path component checks.
+
+[P216](agent-tasks/P216-join-choices/task.md) Follow differing array lengths through the real multibyte encoder.

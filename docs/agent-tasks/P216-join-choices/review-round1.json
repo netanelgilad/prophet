@@ -1,0 +1,31 @@
+{
+  "task": "P216",
+  "reviewer": "Codex lookahead_review",
+  "base": "48c388269d794bf2a99c8b92173fc2b4a76c352b",
+  "verified": "d9d448ce5de6025f65057d92caabd42765532d19",
+  "head": "d9d448ce5de6025f65057d92caabd42765532d19",
+  "status": "changes-requested",
+  "before": {
+    "src/array/join.ts": "5ed04867f6e4667ecc4e566ec3551cdc2d819c34b4146264f3e74c7269aa000a",
+    "test/array-join.spec.ts": "5de0c62e143716d332b9c60dd7257d49ed7c41bf300784711bd1abebadd71d5e",
+    "test/arrays.spec.ts": "57bdf0e766136012733e221c604fcde2678ad30b34da6cd4311813a099dd078a",
+    "test/express-import.spec.ts": "6578d78f81e688865b1f96bd3f8030664961cc22008bf77ba202d49e38151187",
+    "test/test262.spec.ts": "1e285b3a26e08b5b591d29eba7a35fa0558ed70b810abaeef3cc1a72b3b9bd06"
+  },
+  "after": {
+    "src/array/join.ts": "5ed04867f6e4667ecc4e566ec3551cdc2d819c34b4146264f3e74c7269aa000a",
+    "test/array-join.spec.ts": "5de0c62e143716d332b9c60dd7257d49ed7c41bf300784711bd1abebadd71d5e",
+    "test/arrays.spec.ts": "57bdf0e766136012733e221c604fcde2678ad30b34da6cd4311813a099dd078a",
+    "test/express-import.spec.ts": "6578d78f81e688865b1f96bd3f8030664961cc22008bf77ba202d49e38151187",
+    "test/test262.spec.ts": "1e285b3a26e08b5b591d29eba7a35fa0558ed70b810abaeef3cc1a72b3b9bd06"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Clean tsc and diff check. Arrays and array-join suites pass. Eight independent controls for Symbol/object conditional elements and separators, mutations and skipped effects, nullish correlated inputs, holes, cycles and guard correlation pass.",
+    "Four further controls in review-controls.txt fail. Conditional mutation loses elements vector. Native proof=!a but VM proves true even on the mutation path, both for direct and nested toString hooks and Symbol elements added conditionally to an empty or sparse array."
+  ],
+  "limitations": [
+    "Guard unknown layouts in arrayText before returning an open string. Potentially effectful conversions cannot be classified as pure."
+  ]
+}

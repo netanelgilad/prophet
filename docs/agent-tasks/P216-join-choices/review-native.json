@@ -1,0 +1,173 @@
+[
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A1.1_T1.js",
+    "sha256": "9ee7c85c352454bd45a56f2d38ab3087413c6f681528117ab6cdcf51edf7b31a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T1.js",
+    "sha256": "9b68e0eb1ae1fcd25417807d9bbcfadd3f70ae73f38f326875512e0e354052c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T2.js",
+    "sha256": "b67ebc24e9e757bb5e2b9c78a640384e8a864d5b7b2de95a03cb73668df700a4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A1.3_T1.js",
+    "sha256": "eaedff687d059d10b39f2f00ff04e2da4eda3f2adeafa843068c9967cf806fc8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A2_T1.js",
+    "sha256": "c9e0f69451a2b5813fe834a6dd2d66f96f61fbdf8d562ea8d3ac40def638b0d9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A2_T2.js",
+    "sha256": "9409d0a9173e6c68fcefa43d76adae6748dfc90d47b57944e3649f2c6eb058b6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A2_T3.js",
+    "sha256": "105abb20b042ba8fee5f23acbbf59001fe7d3cb2b2eab34871ed2a0130ef5d61",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A2_T4.js",
+    "sha256": "cda4d36f974b903e8899a89c1db6836595f521eccafd1d4ff22d0eb939344bb0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A3.1_T1.js",
+    "sha256": "5d1abd5c8fa4c79b476ce950ca735071c5f2060140fde379008b2e8fbbca1d28",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A3.1_T2.js",
+    "sha256": "74e2e08e15e5ae31486f10cb87dd5404282052a89d968470ba418cf2197bb767",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A3.2_T1.js",
+    "sha256": "f79b38903845a0b398aed204215c99e9a664be35139672f2c4d61804cfad9e80",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A3.2_T2.js",
+    "sha256": "4e553dc7073a60c3a4a15987afec7cc55152b4a71e3b2d8770d8c7cbc0163dc5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A4_T3.js",
+    "sha256": "918953682e3d577215f294843b62bb822ee3ab387785ad30e97caf8311443d52",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A5_T1.js",
+    "sha256": "75f85ee436a773aa9fd97b7d37c904dbe89be9746a1891afe4ef9d90693b254f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A6.6.js",
+    "sha256": "76ce3093695788ba4acc7395b71f7d22c22db155a2d03f5f72ebec0f8e40b59d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/S15.4.4.5_A6.7.js",
+    "sha256": "8b04b9faf904d6efb631d15600e4f197887e28324b4b926c86406b9f1988af23",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/length.js",
+    "sha256": "3cc74214ac4e4d67e24e48af018a659247c48b4dab9d9d8e78be13b467f3dbac",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/name.js",
+    "sha256": "43f76e733184fb0265529f12f55aaae79a23a7f4c69b57c41e138fe8dcb43091",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/join/prop-desc.js",
+    "sha256": "d83e8a2ed942c82fc6938de0d6d903a944fe71213030c67877c32d666b41918e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

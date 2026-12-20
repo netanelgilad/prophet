@@ -3689,3 +3689,9 @@ No stable gap closes.
 LIB-001 retains the View path calls at this step. SYM-001 retains inputs merged before encoding. No parsing behavior is inferred from a successful import.
 TEST-001 retains [46 historical skips](agent-tasks/P215-qs-stringify/test262-inventory.json).
 No stable gap closes.
+
+## P216 reconciliation — Finite primitive choices in array joins
+
+LIB-001 and SYM-001 retain unknown layouts, open elements, unmodeled conversion and inherited indices. Limits include 16 split levels, 256 scans, 262144 visits, 32 nested arrays and 1048576 output code units. See the [survey](agent-tasks/P216-join-choices/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P216-join-choices/test262-inventory.json).
+No stable gap closes.

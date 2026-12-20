@@ -1,8 +1,8 @@
-# Next work after P215
+# Next work after P216
 
 ## Current checkpoint
 
-Extend the merged input and path component checks.
+Follow differing array lengths through the real multibyte encoder.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

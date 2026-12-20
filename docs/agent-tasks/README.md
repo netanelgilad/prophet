@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P216 Finite primitive choices in array joins
+
+[Task](P216-join-choices/task.md), [review](P216-join-choices/review.md)
+and [validation](P216-join-choices/evidence.json). Codex uppercase_review implemented branch-aware joins and corrected missing layout handling after independent review.
+Codex lookahead_review independently reviewed the change.
+
 ## P215 Conditional query serialization with dates
 
 [Task](P215-qs-stringify/task.md), [review](P215-qs-stringify/review.md)
