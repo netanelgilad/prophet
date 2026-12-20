@@ -1,8 +1,8 @@
-# Next work after P234
+# Next work after P235
 
 ## Current checkpoint
 
-Verify the full Express startup prefix and conditional caller history.
+Continue through the public request prototype while retaining unsupported members.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

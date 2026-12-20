@@ -324,3 +324,7 @@ advance when an execution scenario or shared semantic correctness requires them.
 ## Conditional HTTP client invocation histories
 
 The CLI preserves dependency-attributed http.get, http.request, https.get and https.request calls with their arguments. Each reaches a typed boundary before validation and transport. A caller that never invokes the function can still complete. Destination policy belongs to the consumer.
+
+## Conditional HTTPS invocation after repeated query parsing
+
+The caller of real Express middleware reads a destination and invokes HTTPS only when the second ticket is open. Reversing the two values skips both. The test observes an API invocation and excludes any claim about DNS or delivery.

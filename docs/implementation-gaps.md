@@ -3803,3 +3803,9 @@ No stable gap closes.
 LIB-001 and HOST-002 retain open strings, exotic conversion, arrays and construction. Limits include 65536 code units, 16 nested calls, 256 selection visits and 16 selection levels. The connect model remains limited to canonical IPv4.
 TEST-001 retains [46 historical skips](agent-tasks/P234-net-addresses/test262-inventory.json).
 No stable gap closes.
+
+## P235 reconciliation — Conditional HTTPS invocation after repeated query parsing
+
+HTTP-005, TARGET-001 and REPORT-001 retain direct middleware invocation, two selected queries, pre-validation client stops and the HTTP prototype lookup. The Express fixture uses 300000 steps, a 180-second CLI timeout, a 192 MiB capture limit and 300-second whole-import test timeouts. Completion beyond this budget remains open.
+TEST-001 retains [46 historical skips](agent-tasks/P235-query-client/test262-inventory.json).
+No stable gap closes.

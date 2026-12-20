@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P235 Conditional HTTPS invocation after repeated query parsing
+
+[Task](P235-query-client/task.md), [review](P235-query-client/review.md)
+and [validation](P235-query-client/evidence.json). Codex root connected the middleware to an intercepted caller and classified unknown HTTP member reads as unfinished.
+Codex exec_review independently reviewed the change.
+
 ## P234 Node IP address classification
 
 [Task](P234-net-addresses/task.md), [review](P234-net-addresses/review.md)

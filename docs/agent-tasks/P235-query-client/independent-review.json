@@ -1,0 +1,28 @@
+{
+  "task": "P235",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "754fefe60d26b53a7b211857b128e0f191b648b1",
+  "head": "b4ebf91d7844b1434c6ec21915fa1d892b1b2925",
+  "verified": "b4ebf91d7844b1434c6ec21915fa1d892b1b2925",
+  "before": {
+    "src/node/http.ts": "fcfd98efae5ba213e46e784cfa6273d250f099407046dd25828e3c05050451e7",
+    "test/cli-imports.spec.ts": "fc02e48da9ebd2e40c485885805b8e54fdd67e13465617fe13b13d6eff2f3ad4",
+    "test/express-import.spec.ts": "c94ede23f823ac471665df8af806c6bb3b587972643b297a19018b53d5a7cb3f"
+  },
+  "after": {
+    "src/node/http.ts": "fcfd98efae5ba213e46e784cfa6273d250f099407046dd25828e3c05050451e7",
+    "test/cli-imports.spec.ts": "fc02e48da9ebd2e40c485885805b8e54fdd67e13465617fe13b13d6eff2f3ad4",
+    "test/express-import.spec.ts": "c94ede23f823ac471665df8af806c6bb3b587972643b297a19018b53d5a7cb3f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc and 16 focused tests including repeated query HTTPS direct VM and CLI. Repeated caller input choices crossed with both endpoint values independently in native Node, intercepting HTTPS before any real request. Confirmed conditional URL read, argument identity, terminal call attempt and no return on active vs untouched sibling.",
+    "3 more cases including reversed repeated query selection and endpoint ordering with saved alias plus Node DNS, TCP and TLS tripwires, HTTP export sibling and computed property sibling through CLI. Separate native import traced exactly 1069 MIME reads, SendStream inheritance and express/lib/request.js:31 HTTP getter with correct native prototype chain. Physical line 31, wrapped 32 col 24 confirmed.",
+    "Checked root-owned import.log, import.head and import.exit for exact b4ebf91: 5 passed including large CLI comparisons of import and skipped paths. This expensive control was not duplicated by reviewer."
+  ],
+  "limitations": [
+    "Express root evaluation stops at unmodeled http.IncomingMessage. Intercepted Node calls observe intent only. No connection, request dispatch, completion or delivery implied. Test-only 300000 step and extended timeout domain. No full suite."
+  ]
+}

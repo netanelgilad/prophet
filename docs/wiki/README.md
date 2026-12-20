@@ -404,3 +404,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P233 Conditional HTTP client invocation histories](../agent-tasks/P233-client-invocation/task.md) — A call event gives the consumer the reached public API and original values. It cannot show that Node accepted them or made a connection.
 
 - [P234 Node IP address classification](../agent-tasks/P234-net-addresses/task.md) — A classification result is separate from transport availability and address resolution.
+
+- [P235 Conditional HTTPS invocation after repeated query parsing](../agent-tasks/P235-query-client/task.md) — A selected call can retain an independent destination choice. Its caller may differ from the package that computed the condition.

@@ -1398,3 +1398,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P233](agent-tasks/P233-client-invocation/task.md) Relate the original parsed query to the invocation through the public graph.
 
 [P234](agent-tasks/P234-net-addresses/task.md) Verify the full Express startup prefix and conditional caller history.
+
+[P235](agent-tasks/P235-query-client/task.md) Continue through the public request prototype while retaining unsupported members.
