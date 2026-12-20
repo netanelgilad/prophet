@@ -1396,3 +1396,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P232](agent-tasks/P232-heap-metadata/task.md) Track graph cost on other packages and keep alias checks in performance work.
 
 [P233](agent-tasks/P233-client-invocation/task.md) Relate the original parsed query to the invocation through the public graph.
+
+[P234](agent-tasks/P234-net-addresses/task.md) Verify the full Express startup prefix and conditional caller history.

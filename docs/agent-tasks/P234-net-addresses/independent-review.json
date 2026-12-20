@@ -1,0 +1,29 @@
+{
+  "task": "P234",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "head": "2fed9ab3cc7bb9a476560b948a2ba50c298eb4d0",
+  "verified": "2fed9ab3cc7bb9a476560b948a2ba50c298eb4d0",
+  "before": {
+    "src/conversion/bounded-string.ts": "03c4d0376a3162f1041b48b55952ba1327e1ffd9e84ed593ede07662f21c6d3e",
+    "src/node/ip.ts": "b8c4cfc75d897657785eaf0a1ab3bc0e12caea315f78e0cb8272b6c22124267a",
+    "src/node/net.ts": "6b1c501721f7a04ca28ad3bbaaad0dfdbf6ca806287e07436d12ce62c4b7760a",
+    "test/node-net-ip.spec.ts": "aa1a8d383971534a56062b08b4f22df0ecc5fc9415229a7ac907b006e0fe65b0"
+  },
+  "after": {
+    "src/conversion/bounded-string.ts": "03c4d0376a3162f1041b48b55952ba1327e1ffd9e84ed593ede07662f21c6d3e",
+    "src/node/ip.ts": "b8c4cfc75d897657785eaf0a1ab3bc0e12caea315f78e0cb8272b6c22124267a",
+    "src/node/net.ts": "6b1c501721f7a04ca28ad3bbaaad0dfdbf6ca806287e07436d12ce62c4b7760a",
+    "test/node-net-ip.spec.ts": "aa1a8d383971534a56062b08b4f22df0ecc5fc9415229a7ac907b006e0fe65b0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc and 770 tests across 40 suites including net, HTTP, URI and globals. 91 bounded conversion checks (overlapping encodeURI) and 142 activated Test262 modes for existing parseFloat and URI consumers.",
+    "Additional pinned native differential: 79,605 classifications over 26,535 strings using all three classifiers, malformed compression, boundary IPv4 octets, mixed dotted tails, zones, controls and Unicode. No disagreements. Five object coercion checks and one open-stopped sibling with call-only vs call-return effects also passed. Native aliases and writable, enumerable, configurable descriptors, arity one, names confirmed."
+  ],
+  "limitations": [
+    "No open-string completion, opaque object conversion or custom protocol handling. Budgeted conversion length and nesting. Classification is not connection support. No full suite."
+  ]
+}

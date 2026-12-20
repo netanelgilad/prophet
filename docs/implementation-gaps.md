@@ -3797,3 +3797,9 @@ No stable gap closes.
 HTTP-005, HOST-002 and REPORT-001 retain validation, actual network attempts, request creation, TLS, bytes, transport outcomes and later callbacks. HTTPS export replacement stays guarded. Unclassified HTTP module reads are addressed in P235.
 TEST-001 retains [46 historical skips](agent-tasks/P233-client-invocation/test262-inventory.json).
 No stable gap closes.
+
+## P234 reconciliation — Node IP address classification
+
+LIB-001 and HOST-002 retain open strings, exotic conversion, arrays and construction. Limits include 65536 code units, 16 nested calls, 256 selection visits and 16 selection levels. The connect model remains limited to canonical IPv4.
+TEST-001 retains [46 historical skips](agent-tasks/P234-net-addresses/test262-inventory.json).
+No stable gap closes.

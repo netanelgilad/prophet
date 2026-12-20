@@ -1,0 +1,31 @@
+{
+  "task": "P234",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "verified": "2fed9ab3cc7bb9a476560b948a2ba50c298eb4d0",
+  "head": "2fed9ab3cc7bb9a476560b948a2ba50c298eb4d0",
+  "before": {
+    "src/conversion/bounded-string.ts": "03c4d0376a3162f1041b48b55952ba1327e1ffd9e84ed593ede07662f21c6d3e",
+    "src/node/ip.ts": "b8c4cfc75d897657785eaf0a1ab3bc0e12caea315f78e0cb8272b6c22124267a",
+    "src/node/net.ts": "6b1c501721f7a04ca28ad3bbaaad0dfdbf6ca806287e07436d12ce62c4b7760a",
+    "test/node-net-ip.spec.ts": "aa1a8d383971534a56062b08b4f22df0ecc5fc9415229a7ac907b006e0fe65b0"
+  },
+  "after": {
+    "src/conversion/bounded-string.ts": "03c4d0376a3162f1041b48b55952ba1327e1ffd9e84ed593ede07662f21c6d3e",
+    "src/node/ip.ts": "b8c4cfc75d897657785eaf0a1ab3bc0e12caea315f78e0cb8272b6c22124267a",
+    "src/node/net.ts": "6b1c501721f7a04ca28ad3bbaaad0dfdbf6ca806287e07436d12ce62c4b7760a",
+    "test/node-net-ip.spec.ts": "aa1a8d383971534a56062b08b4f22df0ecc5fc9415229a7ac907b006e0fe65b0"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first 21 red and 1 previously guarded. Additional conditional missing exec red then green. 25 direct cases green, including 607 address inputs times three classifiers (1821 independent comparisons), all ASCII zone suffixes, zero compression positions, decimal boundaries, dotted tails and k=0..9 groups. Compared native effects of argument evaluation, double conversion, aliases, fallback and guest throws.",
+    "492 tests across 24 suites, 209 cold module entries, typecheck after excluding scratch probe and diff check clean. No native network operations during classification.",
+    "CLI symbolic process.env selection proves IPv4 vs IPv6 branches and expected call histories. With 300000 steps the exact unchanged Express import now reaches Node HTTP IncomingMessage after net.isIP. First probe expected frames and exposed a legacy stop, verified diagnostic on rerun."
+  ],
+  "limitations": [
+    "No real DNS or network IO. No change to modeled connect domain, which still admits only canonical IPv4. Node APIs outside Test262. Open strings, arrays, unclassified or opaque objects, custom primitive hooks, construction and unmodeled metadata stop explicitly. Bounded string coercion permits 65536 UTF-16 units, 16 nested calls, 256 selection visits and 16 selection levels.",
+    "No whole Express import yet. This revision still encounters an HTTP module legacy stop with no completion frame. No full suite by implementer."
+  ]
+}

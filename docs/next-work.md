@@ -1,8 +1,8 @@
-# Next work after P233
+# Next work after P234
 
 ## Current checkpoint
 
-Relate the original parsed query to the invocation through the public graph.
+Verify the full Express startup prefix and conditional caller history.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

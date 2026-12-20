@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P234 Node IP address classification
+
+[Task](P234-net-addresses/task.md), [review](P234-net-addresses/review.md)
+and [validation](P234-net-addresses/evidence.json). Codex lookahead_review implemented the three address classifiers and bounded conversion.
+Codex exec_review independently reviewed the change.
+
 ## P233 Conditional HTTP client invocation histories
 
 [Task](P233-client-invocation/task.md), [review](P233-client-invocation/review.md)

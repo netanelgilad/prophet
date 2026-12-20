@@ -510,3 +510,7 @@ Object.keys can visit ordinary array elements during unchanged query compaction.
 ## Retain ordinary writes without duplicate metadata
 
 A measured Express import used about 44 percent less space for graph nodes when ordinary properties implied both presence and order.
+
+## Node IP address classification
+
+Request setup reaches the HTTP request prototype after loading the Node network address predicates.
