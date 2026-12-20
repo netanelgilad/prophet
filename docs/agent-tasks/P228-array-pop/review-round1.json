@@ -1,0 +1,29 @@
+{
+  "task": "P228",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "c16b310c381f4b28c9276eb035ebc35574101811",
+  "head": "b3b841838f1de16a805e49289610b33b4f1fe91f",
+  "verified": "b3b841838f1de16a805e49289610b33b4f1fe91f",
+  "before": {
+    "src/array/pop.ts": "21ffba70039638601a9fbf42ba90d83e08ed51d58d6689c538ce239a8995b62a",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "36155bb222acaf2ffb206c209e151bf8cd88a8e4e8a709f738184095adedf160",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "after": {
+    "src/array/pop.ts": "21ffba70039638601a9fbf42ba90d83e08ed51d58d6689c538ce239a8995b62a",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "36155bb222acaf2ffb206c209e151bf8cd88a8e4e8a709f738184095adedf160",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc clean, 531 checks across 24 suites, 6 active Test262 modes. Independent replay 17 locked cases, 3 active and passing files, no inactive greens. Native 34/34.",
+    "10 additional controls in review-extra.log. Conditional growth, truncation, inherited holes, sparse over 100000 and uint32 nonindex retained. Unmodified nested qs positive and negative expectations in pinned Node, CLI and VM with source checks."
+  ],
+  "limitations": [
+    "5 failures on inconsistent supplied presence metadata in review-malformed.ts and .log. Missing values for potentially present last index or own length leak host TypeError undefined.type; missing property for present out-of-range index silently disappears."
+  ]
+}

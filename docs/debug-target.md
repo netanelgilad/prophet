@@ -490,3 +490,7 @@ The merged Unicode example proves both expected values and refutes the swapped p
 ## Query middleware conditions and transitive import history
 
 Pinned query middleware makes one additional caller read feasible only for the open ticket. The module import separately reaches send.
+
+## Ordinary array pop and query compaction
+
+The query parser can compact a nested value using ordinary pop. Untrusted or incomplete array layouts still need validation.

@@ -1,0 +1,32 @@
+{
+  "task": "P228",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "c16b310c381f4b28c9276eb035ebc35574101811",
+  "verified": "9d8044ce263bcd9064dfc0dc362c7db2faee9572",
+  "head": "9d8044ce263bcd9064dfc0dc362c7db2faee9572",
+  "before": {
+    "src/array/pop.ts": "9ea1417277944f1decdb78b7e2a384e458efc1ce1a2d401ec57dfc9b2b2f901d",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "3de7ae69b1d0f09837cfc5e2fd05b5b353292c50fa6347bfa81ac8f53adb5bc7",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "after": {
+    "src/array/pop.ts": "9ea1417277944f1decdb78b7e2a384e458efc1ce1a2d401ec57dfc9b2b2f901d",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "3de7ae69b1d0f09837cfc5e2fd05b5b353292c50fa6347bfa81ac8f53adb5bc7",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first on c16b310 (7e6302d with 7601f58 applied): 21 failures then 1 additional failing coherence control, 25 passing final focused controls including 5 additional missing presence and length cases (correction-red.log and correction-green.log). Native pinned results with both values of flag, nested data alias and persistent snapshots, sparse max length and inherited holes, finite receiver and length choices, unknown and opaque guards.",
+    "556 tests across 26 suites, 208 cold module entry orders, typecheck and diff checks clean.",
+    "17 pinned complete Array.prototype.pop files verified, 34 native modes passed, VM 28 modes with 3 metadata blocked cases. 0 to 3 passing files and all 6 active variants green. Candidate survey unchanged after activation.",
+    "Pinned unchanged nested qs bracket parsing returns true with correct value and false with swapped expectation in native Node, VM and CLI. Both source hashes verified against full 689-file closure."
+  ],
+  "limitations": [
+    "Generic array-like nonarrays, descriptor and exotic arrays, unknown lengths, unclassified receiver and incomplete layouts stop explicitly. Finite receiver and length choices bounded by 256 visits and 16 levels, ordinary 4096 key limit plus joined-storage 4096 work and 32-depth order caps.",
+    "Focused validation only. No whole Express or generic array-like support claim."
+  ]
+}

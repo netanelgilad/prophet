@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P228 Ordinary array pop and query compaction
+
+[Task](P228-array-pop/task.md), [review](P228-array-pop/review.md)
+and [validation](P228-array-pop/evidence.json). Codex lookahead_review implemented pop and hardened it against malformed storage after review.
+Codex exec_review independently reviewed the change.
+
 ## P227 Query middleware conditions and transitive import history
 
 [Task](P227-query-effects/task.md), [review](P227-query-effects/review.md)

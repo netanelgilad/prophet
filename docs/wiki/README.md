@@ -390,3 +390,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P226 Finite conditional array layouts in joins](../agent-tasks/P226-join-layouts/task.md) — Use current presence, length and stored values under each branch. Reconstructing an impossible dense array can drop effects.
 
 - [P227 Query middleware conditions and transitive import history](../agent-tasks/P227-query-effects/task.md) — Correlate the input, read history and returned label on each path. A set of possible strings alone loses that relation.
+
+- [P228 Ordinary array pop and query compaction](../agent-tasks/P228-array-pop/task.md) — Validate backing slots before treating an element as absent. Presence and storage can disagree in a supplied state.

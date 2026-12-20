@@ -1381,3 +1381,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P226](agent-tasks/P226-join-layouts/task.md) Exercise middleware query parsing and its downstream caller effects.
 
 [P227](agent-tasks/P227-query-effects/task.md) Follow a nested key through the same parser and measure retained graph cost.
+
+[P228](agent-tasks/P228-array-pop/task.md) Check nested URL keys through the middleware, including percent-encoded delimiters.

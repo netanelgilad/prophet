@@ -1,8 +1,8 @@
-# Next work after P227
+# Next work after P228
 
 ## Current checkpoint
 
-Follow a nested key through the same parser and measure retained graph cost.
+Check nested URL keys through the middleware, including percent-encoded delimiters.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,155 @@
+[
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A1.1_T1.js",
+    "sha256": "e1327df76104cf13dbccc733c6ce91be0d6eb10fc9f632936da3c704bd0f182e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A1.2_T1.js",
+    "sha256": "f1a5e81b95946596a0862c638f4b3e140dad1799ebceae2ac92d5110170bef0b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A2_T1.js",
+    "sha256": "087e794bf60d06a47354929413b2513d6684e5d716080dafae7f10909a8c976c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A2_T2.js",
+    "sha256": "227d3a04e0c2402f633bd91861d5f3f071fbadaad3a252de2a32d03ad57e12f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A2_T3.js",
+    "sha256": "8cb389c048eb124e9292c8a4c9969bf3d2bd21a19ade6c688c34ba730d5cfaa5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A2_T4.js",
+    "sha256": "2594441ae3e8cc417bbb24fa109ed82495a36f9fcaf9a6e1c23770d1b5ceaf2b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A3_T1.js",
+    "sha256": "14b862717f1706df70b294cf7ca960536a9261c653e239faa7aab6e1dc500881",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A3_T2.js",
+    "sha256": "ad4db14dc6ac93ca9eb0ed6217750266afc1e397371eadfa1f279565f490f991",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A3_T3.js",
+    "sha256": "9b5d2c67a1f8d4a19659fd1d17e5a83547eb7aec3328633982f4b9f83f2fe8c9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A4_T1.js",
+    "sha256": "e6abe02d1f9c8d0b5e00385571cb955cd257b8e8bc51d050f12cf9f18d8e2bd8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A4_T2.js",
+    "sha256": "7a55250bf63459609d1f10f7449e2376f4a6785fd7dde91085bd54d724a1dc96",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/S15.4.4.6_A5.7.js",
+    "sha256": "b5f6acddb21be0ed545d5fe2c4ac8c2f80e9248d641d2234f5949274f23fe661",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/clamps-to-integer-limit.js",
+    "sha256": "69706c2c6cd528bef1378ff50f2f44d1f35a2c2735defbad6297b2546436a2d3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/length-near-integer-limit.js",
+    "sha256": "7010a34231c5399d7898aecef95166e1d8beac5a3ec7f9ea8285b24f81bd990a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/length.js",
+    "sha256": "1e5e582e6cf43dfd95a739c828cbfdf453f792a444a1a0b53c27e84b52993a97",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/name.js",
+    "sha256": "136ffee7b52668b9dc0256a483bdd5e6d6f67d84d2d44b8583fe75216cb424db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/pop/prop-desc.js",
+    "sha256": "578ab2c4550a22dee4176e50be233cb3d46a195dcff68e2ba8867fa4b6fdead5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

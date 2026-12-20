@@ -1,0 +1,29 @@
+{
+  "task": "P228",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "c16b310c381f4b28c9276eb035ebc35574101811",
+  "head": "9d8044ce263bcd9064dfc0dc362c7db2faee9572",
+  "verified": "9d8044ce263bcd9064dfc0dc362c7db2faee9572",
+  "before": {
+    "src/array/pop.ts": "9ea1417277944f1decdb78b7e2a384e458efc1ce1a2d401ec57dfc9b2b2f901d",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "3de7ae69b1d0f09837cfc5e2fd05b5b353292c50fa6347bfa81ac8f53adb5bc7",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "after": {
+    "src/array/pop.ts": "9ea1417277944f1decdb78b7e2a384e458efc1ce1a2d401ec57dfc9b2b2f901d",
+    "src/array/prototype.ts": "97464b65659ec64c8b06947c58f344ae4e9f54d634534823a42535f35f099d3e",
+    "test/array-pop.spec.ts": "3de7ae69b1d0f09837cfc5e2fd05b5b353292c50fa6347bfa81ac8f53adb5bc7",
+    "test/test262.spec.ts": "5fb4ea9bc4174b72489a5cd0d6fa725020152f527fc249cf7606c5b4109d1c34"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen 546 checks across 27 suites including the 5 original malformed heap probes, 6 activated Test262 modes and tsc green. Independent corrected survey 17 locked files, 28 VM modes, 3 metadata-blocked files and 3 active complete greens. Same pinned native 34/34. All prior host errors and silent deletion for missing slots now typed stops.",
+    "10 additional controls in review-extra.log. Conditional growth, truncation, inherited holes, sparse over 100000 and uint32 nonindex retained. Unmodified nested qs positive and negative expectations in pinned Node, CLI and VM with source checks."
+  ],
+  "limitations": [
+    "Bounded ordinary arrays only. Generic array-likes, irregular descriptors, unresolved lengths and incomplete storage stop. No full suite."
+  ]
+}

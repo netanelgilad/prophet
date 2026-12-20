@@ -3761,3 +3761,9 @@ No stable gap closes.
 LIB-001 and REPORT-001 retain incomplete stream inheritance and large graph storage. This is direct middleware invocation under two URL choices with no request transport. Repeated property snapshots can dominate output size.
 TEST-001 retains [46 historical skips](agent-tasks/P227-query-effects/test262-inventory.json).
 No stable gap closes.
+
+## P228 reconciliation — Ordinary array pop and query compaction
+
+LIB-001 and SYM-001 retain unsupported borrowed receivers, malformed storage, indexed accessors, symbolic or oversized layouts and inherited index uncertainty. See the [survey](agent-tasks/P228-array-pop/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P228-array-pop/test262-inventory.json).
+No stable gap closes.
