@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P261 Express application creation through the CLI
+
+[Task](P261-express-application/task.md), [review](P261-express-application/review.md)
+and [validation](P261-express-application/evidence.json). Codex root verified application identity and historical event state against pinned Node.
+Codex lookahead_review independently reviewed the change.
+
 ## P260 First borrowed listener registration on functions
 
 [Task](P260-function-listener/task.md), [review](P260-function-listener/review.md)

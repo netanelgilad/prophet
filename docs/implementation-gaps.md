@@ -3959,3 +3959,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain repeated registrations, emission and other methods on this receiver. Only certified fresh ordinary state, known event strings and supported listener shapes are admitted. Key-order depth 16, expression depth 32 and storage budget 65536 remain explicit limits.
 TEST-001 retains [46 historical skips](agent-tasks/P260-function-listener/test262-inventory.json).
 No stable gap closes.
+
+## P261 reconciliation — Express application creation through the CLI
+
+TARGET-001, HTTP-005 and REPORT-001 retain the absent NODE_ENV assumption, zero-event horizon, further listeners, route setup, incoming dispatch, sockets and delivery. The native oracle does not bind a server.
+TEST-001 retains [46 historical skips](agent-tasks/P261-express-application/test262-inventory.json).
+No stable gap closes.

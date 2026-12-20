@@ -1,8 +1,8 @@
-# Next work after P260
+# Next work after P261
 
 ## Current checkpoint
 
-Validate the returned application and its historical registration snapshots.
+Register a real route and compare native behavior before dispatching a modeled request.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

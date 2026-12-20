@@ -456,3 +456,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P259 Conditional application listener registration](../agent-tasks/P259-express-mount/task.md) — The last recorded call can be incomplete even after the settings have been updated.
 
 - [P260 First borrowed listener registration on functions](../agent-tasks/P260-function-listener/task.md) — The application function owns public listener state. Reusing a mutable host record across branches could make an unregistered listener appear present.
+
+- [P261 Express application creation through the CLI](../agent-tasks/P261-express-application/task.md) — Importing a package and calling its factory are different proofs. A completed factory can still have pending callbacks.

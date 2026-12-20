@@ -847,3 +847,7 @@ Configurable ordinary data can be updated after descriptor conversion with omitt
 ## Conditional application listener registration
 
 At P259 the factory reaches the mount listener after reading NODE_ENV and updating its settings. At this checkpoint the on call has no return event.
+
+## Express application creation through the CLI
+
+At P261 the unmodified Express 4.22.1 factory returns an application function. The CLI retains request and response links back to the application, shared settings, the default development mode, a mount path of / and the mount listener. The registration changes the listener count from zero to one. No mount event is emitted. The harness supplies an empty environment with pipe output, 300000 steps and zero delivered events. No server is started.
