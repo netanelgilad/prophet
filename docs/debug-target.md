@@ -406,3 +406,7 @@ Map stores keys and values together across conditional updates and returns the c
 ## Collection property ownership and reflection
 
 Registered collection fields participate in descriptor and presence checks without exposing arbitrary unknown properties.
+
+## Conditional side-channel membership and caller effects
+
+One path returns removed. The other reads TICKET_LABEL and returns issued. Both outcomes retain the earlier REMOVE read.

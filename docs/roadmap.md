@@ -1336,3 +1336,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P205](agent-tasks/P205-map-entries/task.md) Check these methods when retrieved through intrinsic reflection and invoked through bound helpers.
 
 [P206](agent-tasks/P206-collection-reflection/task.md) Check package-level Map membership and removal across a symbolic input.
+
+[P207](agent-tasks/P207-channel-effect/task.md) Check how the generic channel selects weak and strong stores for different key types.

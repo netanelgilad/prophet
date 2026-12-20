@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P207 Conditional side-channel membership and caller effects
+
+[Task](P207-channel-effect/task.md), [review](P207-channel-effect/review.md)
+and [validation](P207-channel-effect/evidence.json). Codex root added ordered effect checks through side-channel-map.
+Codex lookahead_review independently reviewed the change.
+
 ## P206 Collection property ownership and reflection
 
 [Task](P206-collection-reflection/task.md), [review](P206-collection-reflection/review.md)

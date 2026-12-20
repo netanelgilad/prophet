@@ -1,8 +1,8 @@
-# Next work after P206
+# Next work after P207
 
 ## Current checkpoint
 
-Check package-level Map membership and removal across a symbolic input.
+Check how the generic channel selects weak and strong stores for different key types.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

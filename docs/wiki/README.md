@@ -348,3 +348,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P205 Persistent finite Map entries](../agent-tasks/P205-map-entries/task.md) — A missing key and a present key whose value is undefined must remain distinct across joins.
 
 - [P206 Collection property ownership and reflection](../agent-tasks/P206-collection-reflection/task.md) — Ownership is different from inherited presence. The getter function still inherits properties from the current Function prototype.
+
+- [P207 Conditional side-channel membership and caller effects](../agent-tasks/P207-channel-effect/task.md) — The caller decides how to use a membership result. Its next effect can remain conditional after the library returns.

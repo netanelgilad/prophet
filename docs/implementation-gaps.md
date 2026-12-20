@@ -3635,3 +3635,9 @@ No stable gap closes.
 LIB-001, REPORT-001 and TEST-001 retain unknown prototype members, descriptor redefinition, deletion, open property keys, primitive boxing and direct imports of internal modules before runtime initialization. See the [survey](agent-tasks/P206-collection-reflection/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P206-collection-reflection/test262-inventory.json).
 No stable gap closes.
+
+## P207 reconciliation — Conditional side-channel membership and caller effects
+
+REPORT-001, SYM-001 and TEST-001 retain wider input and event domains. The example supplies a synthetic label and two removal choices. It does not ascribe an environment read to the library itself.
+TEST-001 retains [46 historical skips](agent-tasks/P207-channel-effect/test262-inventory.json).
+No stable gap closes.
