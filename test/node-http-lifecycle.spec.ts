@@ -410,15 +410,19 @@ test("host field values do not fabricate unsupported own-property descriptor kno
   const server = getProperties(exports, context).server;
   const [, ready] = model.completeListen(server, context);
   const delivered = model.deliverRequest(server, request, ready);
-  for (const expression of [
-    'Object.prototype.hasOwnProperty.call(server, "listening")',
-    'Object.prototype.hasOwnProperty.call(response, "statusCode")',
-    'Object.prototype.hasOwnProperty.call(createServer, "prototype")'
+  const scope = setVariablesInScope(delivered.result[1], {
+    server, response: delivered.response, createServer: getProperties(exports, context).createServer
+  });
+  for (const [expression, kind] of [
+    ['Object.prototype.hasOwnProperty.call(server, "listening")', "server"],
+    ['Object.prototype.hasOwnProperty.call(response, "statusCode")', "response"]
   ]) {
-    expect(() => evaluateCode(expression, setVariablesInScope(delivered.result[1], {
-      server, response: delivered.response, createServer: getProperties(exports, context).createServer
-    }))).toThrow("Unmodeled host own-property inspection");
+    const [stop] = evaluateCode(expression, scope);
+    expect(stop).toMatchObject({type:"ExecutionBoundary", kind:"unsupported",
+      message:"Unmodeled host own-property inspection: Node HTTP " + kind + " descriptors"});
   }
+  expect(() => evaluateCode('Object.prototype.hasOwnProperty.call(createServer, "prototype")', scope))
+    .toThrow("Unmodeled host own-property inspection: Node HTTP function descriptors");
 });
 
 for (const invalidStatus of ["99", "1000", "NaN"]) {

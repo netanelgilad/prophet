@@ -6,7 +6,7 @@ import { Array as ESArray } from "../array/Array";
 import { ESObject, TESObject } from "../Object";
 import { withEnumerableOwnProperties, withKeyOrder } from "../Object/enumeration";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
-import { createHTTPMessage } from "./http-message";
+import { createIncomingMessage, createServerResponse } from "./incoming-message";
 import { isResponseExtension } from "./response-properties";
 import { isRequestExtension } from "./request-properties";
 import { getObjectPrototype } from "../Object/prototype";
@@ -624,8 +624,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     deliverRequest(call.receiver, requestInput === undefined
       ? { method: ESString(), url: ESString() } : requestInput(), context).result);
 
-  const { constructor: IncomingMessage, prototype: requestPrototype } = createHTTPMessage("IncomingMessage");
-  const { constructor: ServerResponse, prototype: responsePrototype } = createHTTPMessage("ServerResponse");
+  const { IncomingMessage, prototype: requestPrototype } = createIncomingMessage();
+  const { ServerResponse, prototype: responsePrototype } = createServerResponse();
 
   function deliverRequest(server: Any, input: IncomingRequestInput, context: TExecutionContext) {
       if (!isESString(input.method) || !isESString(input.url)) unsupported("request method and URL must be strings");

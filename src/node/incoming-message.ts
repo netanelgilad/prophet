@@ -11,7 +11,7 @@ import { isResponseExtension } from "./response-properties";
 // Node 24.21.0. The intermediate class, Stream and EventEmitter form a
 // protected prefix before Object.prototype. Only verified extension keys
 // miss all four levels. Unmodeled inherited accessors stay unknown.
-export function createHTTPMessage(name: "IncomingMessage" | "ServerResponse") {
+function createHTTPMessage(name: "IncomingMessage" | "ServerResponse") {
   const incoming = name === "IncomingMessage";
   const parent = incoming ? "Readable" : "OutgoingMessage";
   const constructor = createOpaqueHostFunction("http." + name);
@@ -29,4 +29,14 @@ export function createHTTPMessage(name: "IncomingMessage" | "ServerResponse") {
   const methods = (getFunctionPrototype() as WithProperties).wellKnownSymbols!;
   registerInheritedSymbols(constructor, new Map([[hasInstanceSymbol, methods.get(hasInstanceSymbol)!]]));
   return { constructor, prototype };
+}
+
+export function createIncomingMessage() {
+  const { constructor: IncomingMessage, prototype } = createHTTPMessage("IncomingMessage");
+  return { IncomingMessage, prototype };
+}
+
+export function createServerResponse() {
+  const { constructor: ServerResponse, prototype } = createHTTPMessage("ServerResponse");
+  return { ServerResponse, prototype };
 }
