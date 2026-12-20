@@ -402,3 +402,7 @@ call-bound resolves String.prototype.indexOf from its own property descriptor an
 ## Persistent finite Map entries
 
 Map stores keys and values together across conditional updates and returns the current size for each path.
+
+## Collection property ownership and reflection
+
+Registered collection fields participate in descriptor and presence checks without exposing arbitrary unknown properties.

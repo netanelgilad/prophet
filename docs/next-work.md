@@ -1,8 +1,8 @@
-# Next work after P205
+# Next work after P206
 
 ## Current checkpoint
 
-Check these methods when retrieved through intrinsic reflection and invoked through bound helpers.
+Check package-level Map membership and removal across a symbolic input.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

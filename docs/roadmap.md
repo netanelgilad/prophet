@@ -1334,3 +1334,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P204](agent-tasks/P204-intrinsic-methods/task.md) Check constructor ownership and accessors used by side-channel-map.
 
 [P205](agent-tasks/P205-map-entries/task.md) Check these methods when retrieved through intrinsic reflection and invoked through bound helpers.
+
+[P206](agent-tasks/P206-collection-reflection/task.md) Check package-level Map membership and removal across a symbolic input.

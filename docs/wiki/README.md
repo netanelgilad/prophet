@@ -346,3 +346,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P204 String method descriptors at call-bound startup](../agent-tasks/P204-intrinsic-methods/task.md) — Keep current values separate from installation-time evidence for descriptor attributes.
 
 - [P205 Persistent finite Map entries](../agent-tasks/P205-map-entries/task.md) — A missing key and a present key whose value is undefined must remain distinct across joins.
+
+- [P206 Collection property ownership and reflection](../agent-tasks/P206-collection-reflection/task.md) — Ownership is different from inherited presence. The getter function still inherits properties from the current Function prototype.

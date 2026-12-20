@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P206 Collection property ownership and reflection
+
+[Task](P206-collection-reflection/task.md), [review](P206-collection-reflection/review.md)
+and [validation](P206-collection-reflection/evidence.json). Codex root added guarded reflection and corrected open-key failures after independent review. Codex lookahead_review surveyed and activated 26 previously passing hasOwnProperty cases.
+Codex exec_review independently reviewed the change.
+
 ## P205 Persistent finite Map entries
 
 [Task](P205-map-entries/task.md), [review](P205-map-entries/review.md)

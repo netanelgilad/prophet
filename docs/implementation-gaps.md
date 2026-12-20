@@ -3629,3 +3629,9 @@ No stable gap closes.
 LIB-001, SYM-001 and TEST-001 retain iterable construction, nonempty iteration, clear, callbacks, open numeric and string keys, and limits of 256 entries, 32 branch levels and 256 visits per operation. See the [survey](agent-tasks/P205-map-entries/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P205-map-entries/test262-inventory.json).
 No stable gap closes.
+
+## P206 reconciliation — Collection property ownership and reflection
+
+LIB-001, REPORT-001 and TEST-001 retain unknown prototype members, descriptor redefinition, deletion, open property keys, primitive boxing and direct imports of internal modules before runtime initialization. See the [survey](agent-tasks/P206-collection-reflection/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P206-collection-reflection/test262-inventory.json).
+No stable gap closes.

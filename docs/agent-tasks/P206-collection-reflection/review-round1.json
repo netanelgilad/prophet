@@ -1,0 +1,52 @@
+{
+  "task": "P206",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "0ba0478b052f95351aa80bc01581469b32633196",
+  "head": "b8f79839596e794f01fc457672e223bff3552bf5",
+  "verified": "b8f79839596e794f01fc457672e223bff3552bf5",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "727c1cd1d4902860eeea07d4f1c492acf56bf40ab77d0f67958c93c848913fac",
+    "src/Object/prototype.ts": "13e5b02c2a3830d866612d29e18e7bb2d9175e5640db40c05d0e2d88b6107ba5",
+    "src/collection/intrinsics.ts": "eeb4d253b50bbc25f1e7f1a3bc7ac1fc0e79a5c420790f8595af56788b7ac415",
+    "src/collection/reflection.ts": "7ed80bec94926d6c3d35fc7d522700f1a6ec8aa3c3d1b8acf7ab0254427179f5",
+    "src/operators/hasProperty.ts": "36bf528abfd3f6fc72711500a98837914c5ab311c8e2c2bab12c1e81733723fd",
+    "test/collection-probes.spec.ts": "9e4e5a262e4d8c4dfd969157578b8819fc1dccb2458b90bc0a5cf2da9712892c",
+    "test/collection-reflection.spec.ts": "c80ba286c0d7fe87a3f99360cd29a867036c5b4f775dc322bbc50ca87afa4491",
+    "test/test262.spec.ts": "bdd6761c8ed3a009d2a2b339e450c5447188f4381bb2007a6a5025f61a07bf1a"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "727c1cd1d4902860eeea07d4f1c492acf56bf40ab77d0f67958c93c848913fac",
+    "src/Object/prototype.ts": "13e5b02c2a3830d866612d29e18e7bb2d9175e5640db40c05d0e2d88b6107ba5",
+    "src/collection/intrinsics.ts": "eeb4d253b50bbc25f1e7f1a3bc7ac1fc0e79a5c420790f8595af56788b7ac415",
+    "src/collection/reflection.ts": "7ed80bec94926d6c3d35fc7d522700f1a6ec8aa3c3d1b8acf7ab0254427179f5",
+    "src/operators/hasProperty.ts": "36bf528abfd3f6fc72711500a98837914c5ab311c8e2c2bab12c1e81733723fd",
+    "test/collection-probes.spec.ts": "9e4e5a262e4d8c4dfd969157578b8819fc1dccb2458b90bc0a5cf2da9712892c",
+    "test/collection-reflection.spec.ts": "c80ba286c0d7fe87a3f99360cd29a867036c5b4f775dc322bbc50ca87afa4491",
+    "test/test262.spec.ts": "bdd6761c8ed3a009d2a2b339e450c5447188f4381bb2007a6a5025f61a07bf1a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Independent frozen archive. Typecheck clean. 143/143 focused collection tests, 78/78 CLI imports including cold starts, 434/434 active Test262 modes. Independent full 941-file survey 1620 attempted VM modes, 217 whole green, 128 metadata blocked, no inactive green or active red.",
+    "Native replay of 1876 modes. Three inactive historic weak symbol rejection files differ in Node 24.21.0. Every green record has passing native modes. The 26 hasOwnProperty activations were already green.",
+    "23/24 extra controls passed including 8 native positives, inherited keys, changed heap entries, getter metadata, unknown descriptors, guarded mutation, and preservation of unsupported branches."
+  ],
+  "survey": {
+    "head": "b8f79839596e794f01fc457672e223bff3552bf5",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 941,
+    "modes": 1620,
+    "green": 217,
+    "metadataBlocked": 128,
+    "active": 217,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "limitations": [
+    "No full suite. Unsupported key families, nonregistered operations and assignment/redefinition are still outside the scope."
+  ],
+  "blockers": [
+    "Open ESString() in Object.prototype.hasOwnProperty.call(g,open) for g=Object.getOwnPropertyDescriptor(Map.prototype,\"size\").get leaks raw Error Property keys require a concrete string at src/Object/prototype.ts:85, losing the complementary branch. See review-extra.ts and review-extra.log."
+  ]
+}
