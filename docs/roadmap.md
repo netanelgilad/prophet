@@ -52,13 +52,15 @@ HTTPS client. The other path skips loading the package.
 The [complete Express import](real-world-target.md#complete-express-import-under-a-declared-environment)
 now returns the exported factory. The alternate path skips every package call.
 
-1. Resolve the incomplete EventEmitter.prototype key inventory encountered
-   by Object.getOwnPropertyNames during Express application creation. Check
-   descriptors, order and changes to those properties against pinned Node.
-2. Vary the form-data destination independently of the submission decision.
-   Check that each invocation retains the correct protocol, hostname and
-   path. Then preserve failures during validation before modeling DNS,
-   sockets or transfer.
+The [destination selection check](real-world-target.md#conditional-form-submission-and-destination-selection)
+now combines two possible URLs with an independent SEND choice. Both client
+calls retain the matching host and path. The skipped path never reads a URL.
+
+1. Follow the [Express settings update](real-world-target.md#express-application-settings-initialization).
+   Verify configurable data redefinition and the subsequent registration
+   of the mount listener on a callable receiver.
+2. Capture validation errors on real dependency client calls. Keep the
+   invocation, any failure, and possible network delivery distinct.
 3. Keep measuring memory and evaluation time on unchanged imports. Repeated
    property updates still copy large tables even after the metadata reduction.
 4. Check application creation, middleware registration and bounded request

@@ -348,3 +348,8 @@ establish random independence, uniqueness or the actual bytes sent.
 Native controls intercept requests before transport. Prophet ends the
 active path at the public API call. A consumer can report the invocation
 and its condition while leaving connection, transfer and response unknown.
+
+The P254 check lets DESTINATION vary independently of SEND. Each destination
+determines the matching client, hostname and path. Skipping submission also
+skips the environment read of DESTINATION. Reversing both inputs and changing
+both URLs in review preserved those relationships.

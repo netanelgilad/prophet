@@ -41,6 +41,12 @@ Published [P229 through P236](P236-instance-enumeration/publication.json) togeth
 
 Published [P237 through P240](P240-express-protocol/publication.json) together on master at `4f722d8` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50567737407).
 
+Published [P241 through P243](P243-express-secure/publication.json) together on master at `a67efae` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50569050584).
+
+Published [P244 through P247](P247-form-data-destinations/publication.json) together on master at `412afe6` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50569305295).
+
+Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
+
 ## P257 Express application settings initialization
 
 [Task](P257-express-settings/task.md), [review](P257-express-settings/review.md)

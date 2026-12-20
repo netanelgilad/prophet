@@ -1,0 +1,16 @@
+{
+  "published": "412afe61ce4f863f02247a908417e7081a2d483e",
+  "source": "a67efae95f56c87e798537a31a18a5ccaa69037a",
+  "ci": 50569305295,
+  "ciConclusion": "success",
+  "remoteReadback": "412afe61ce4f863f02247a908417e7081a2d483e",
+  "branch": "master",
+  "tasks": [
+    "P244",
+    "P245",
+    "P246",
+    "P247"
+  ],
+  "integration": "Authorized direct fast-forward after required test and type-check passed on the exact combined candidate. GitHub reported the pull request bypass. No protection changes.",
+  "preservedOwnerFiles": 50
+}

@@ -2,7 +2,13 @@
 
 ## Current checkpoint
 
-Support configurable data updates while preserving omitted attributes and original snapshots.
+The first Express factory invocation now enters default configuration.
+Verify configurable data updates with omitted attributes and earlier snapshots.
+Then follow the mount listener registered on the application function.
+
+The independent destination test in form-data now passes. Next compare an
+invalid request option and a successful invocation using offline controls.
+Preserve the failure path alongside a possible submission.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
