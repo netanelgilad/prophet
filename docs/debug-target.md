@@ -378,3 +378,7 @@ Empty generator expressions have separate function and iterator prototype chains
 ## Shared CommonJS snapshots across ES module wrappers
 
 Preloaded children and shared successful aliases preserve the original ESM value per path, even after direct CommonJS replacement.
+
+## Three constructor helpers across one input choice
+
+The CLI evaluates all three constructor helper packages under a finite choice of inputs. The consumer still stops at its splice lookup at this revision.

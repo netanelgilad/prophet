@@ -1,8 +1,8 @@
-# Next work after P199
+# Next work after P200
 
 ## Current checkpoint
 
-Compare cyclic evaluation and failure propagation with pinned Node before widening linking.
+Model array splice and ordered regular expression assertions before revisiting get-intrinsic.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

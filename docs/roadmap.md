@@ -1321,3 +1321,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P198](agent-tasks/P198-generator-identities/task.md) Check constructor lookups through all three unmodified forwarding modules.
 
 [P199](agent-tasks/P199-shared-exports/task.md) Compare cyclic evaluation and failure propagation with pinned Node before widening linking.
+
+[P200](agent-tasks/P200-constructor-packages/task.md) Model array splice and ordered regular expression assertions before revisiting get-intrinsic.

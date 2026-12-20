@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P200 Three constructor helpers across one input choice
+
+[Task](P200-constructor-packages/task.md), [review](P200-constructor-packages/review.md)
+and [validation](P200-constructor-packages/evidence.json). Codex root joined the three unchanged constructor helpers and checked the next step through Express.
+Codex uppercase_review independently reviewed the change.
+
 ## P199 Shared CommonJS snapshots across ES module wrappers
 
 [Task](P199-shared-exports/task.md), [review](P199-shared-exports/review.md)

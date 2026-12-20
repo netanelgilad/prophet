@@ -3593,3 +3593,9 @@ No stable gap closes.
 CJS-004 and REPORT-001 retain cycles, a second wrapper after failed ESM initialization, asynchronous jobs, complex URLs, namespaces and general module linking. The closed loader has no guest cache invalidation API.
 TEST-001 retains [46 historical skips](agent-tasks/P199-shared-exports/test262-inventory.json).
 No stable gap closes.
+
+## P200 reconciliation — Three constructor helpers across one input choice
+
+LANG-005, CJS-004 and REPORT-001 retain invocation and general module behavior. At this revision the get-intrinsic lookup stops before reading KIND. No full Express completion is claimed.
+TEST-001 retains [46 historical skips](agent-tasks/P200-constructor-packages/test262-inventory.json).
+No stable gap closes.

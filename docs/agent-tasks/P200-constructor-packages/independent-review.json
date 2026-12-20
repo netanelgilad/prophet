@@ -1,0 +1,40 @@
+{
+  "task": "P200",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "head": "c0eb00cd39513c37390229c06b22f6e764c927f7",
+  "verified": "c0eb00cd39513c37390229c06b22f6e764c927f7",
+  "before": {
+    "test/express-import.spec.ts": "24419b40fb5f85fb8095d860d05944e7f47dd0f606eaececcd1c6a4603359f7f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "24419b40fb5f85fb8095d860d05944e7f47dd0f606eaececcd1c6a4603359f7f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/async-function/package.json": "b4ba11bf2c4ab7d34d64b74a6b549e813d793693eb1364d9c48c63660b06c75f",
+    "node_modules/async-function/require.mjs": "fa1d9e12af2f3e4c1a0cff3362b2c28dc18680d3298c3e1931cd881e3d24c202",
+    "node_modules/async-function/index.js": "8167d703cbd274159fa63ea8609000abc3bf9c2cfeafddde0a880047bc5403db",
+    "node_modules/generator-function/package.json": "b7627a785e689ec434dc28b7e1dc2e75db98695b1361a696c519ae6875553761",
+    "node_modules/generator-function/require.mjs": "c30fc4947b0737a66cf18a72f2358c18a0e1802fd57999b4a6dcaee418406f64",
+    "node_modules/generator-function/index.js": "7902fa3a4c4b078308905cd66362f28ae7b34a2915d7193908d2a02880163147",
+    "node_modules/async-generator-function/package.json": "08168b2b775f42237231aa3bc720c86aee69bfc4e39a0244fee2b409cd85ab72",
+    "node_modules/async-generator-function/require.mjs": "aae15dc28e9ad747f53d58ea215c637476ca5bf698c3745e9a07aa82c42eb838",
+    "node_modules/async-generator-function/index.js": "4d9606f7ca628dc32f18c47dcbcad74f58bb3f6969ebc8eaaa7f000bdd1be42e",
+    "node_modules/get-intrinsic/package.json": "4024f3aaa666a7fbb8fb240b940da0eed54713a194aa711c03bd49ecd083ee58",
+    "node_modules/get-intrinsic/index.js": "9d7ffea461b855b2425a1bc0c15058ebc8c6af545f7fec4afbe062fa38c0fd47",
+    "node_modules/express/package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+    "node_modules/express/index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140"
+  },
+  "checks": [
+    "Scope restricted to test/express-import.spec.ts in aggregate replay. Frozen git archive. One matching before and after SHA256. tsc --noEmit and scoped git diff --check passed.",
+    "All four changed tests passed against pinned Node, runtime and actual decoded CLI graph. Express tree 689-file closure digest checked. Source order through all three package.json, require.mjs and index.js wrappers and hasown checked. Active history stops at splice. Skipped import retains only LOAD read.",
+    "Independent inverted three-way choice with mismatched constructor returns true only on one of three pinned Node inputs. VM and decoded graph retain an unknown comparison and source captures for all nine wrapper files. Independent get-intrinsic fixture confirms KIND read and guest catch are not reached before unsupported Array.prototype.splice lookup at physical line 241, wrapper line 242."
+  ],
+  "limitations": [
+    "No production code reviewed in this scope. Constructor choices succeed through the three direct helper imports. Full get-intrinsic and Express import remain unsupported before lookup completes."
+  ],
+  "findings": []
+}
