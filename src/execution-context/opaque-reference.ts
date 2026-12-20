@@ -26,9 +26,18 @@ export function opaqueStrings(value: object): ReadonlyArray<string> | undefined 
 // knowledge. A listed key can become an own data property on a fresh child
 // (absent through the chain, or the first inherited descriptor is writable).
 const prototypes = new WeakMap<object, ReadonlySet<string>>();
-export function registerOpaquePrototype(value: object, shadowable: ReadonlyArray<string>): void {
+// A protected native prefix may establish absence for selected names only.
+// This certificate never identifies the actual parent of any hidden link.
+const misses = new WeakMap<object, (name: string) => boolean>();
+export function missesOpaquePrefix(value: object, name: string): boolean {
+  const check = misses.get(value);
+  return !!check && check(name);
+}
+export function registerOpaquePrototype(value: object, shadowable: ReadonlyArray<string>,
+  absentBeforeObject?: (name: string) => boolean): void {
   if (!isOpaqueReference(value)) throw new Error("Expected an opaque reference");
   prototypes.set(value, new Set(shadowable));
+  if (absentBeforeObject) misses.set(value, absentBeforeObject);
 }
 export function opaquePrototypeWrites(value: object): ReadonlySet<string> | undefined {
   return prototypes.get(value);

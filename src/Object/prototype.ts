@@ -1,7 +1,7 @@
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
-import { hasOpaqueDataChain, isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
+import { missesOpaquePrefix, hasOpaqueDataChain, isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -108,6 +108,18 @@ export function getObjectPrototype(): TESObject {
   return objectPrototype;
 }
 
+// Get, HasProperty and inherited Set must all resume on the live
+// Object.prototype after the same proven miss. Do not bypass altered links.
+export function resumeAtObjectPrototype(value: Any, name: string, context: TExecutionContext): boolean {
+  if (!missesOpaquePrefix(value, name)) return false;
+  const model = value as WithProperties;
+  if (context.value.heap && context.value.heap.has(value) || model.propertyAccess ||
+      Object.prototype.hasOwnProperty.call(model.properties, name)) {
+    throw new UnsupportedAnalysisError("Modified opaque prototype chain");
+  }
+  return true;
+}
+
 export function prototypeOf(value: Any, context: TExecutionContext): Any {
   const entry = context.value.heap && context.value.heap.get(value);
   if (entry && entry.functionPrototype) return entry.functionPrototype;
@@ -200,7 +212,9 @@ export function withDataWrite(
           throw new UnsupportedAnalysisError("Modified opaque prototype chain");
         }
         if (shadows.has(name)) return write(current);
-        if (complete && name !== "__proto__") return visit(getObjectPrototype(), current, depth + 1);
+        if ((complete || resumeAtObjectPrototype(holder, name, current)) && name !== "__proto__") {
+          return visit(getObjectPrototype(), current, depth + 1);
+        }
       }
       throw new UnsupportedAnalysisError("Unmodeled prototype write '" + name + "'");
     }
@@ -261,6 +275,7 @@ export function hasProperty(value: Any, name: string, context: TExecutionContext
   if (object.unmodeledPropertyReads && object.unmodeledPropertyReads.includes(name)) {
     throw unsupportedPropertyError(object, `Unmodeled property presence '${name}'`);
   }
+  if (resumeAtObjectPrototype(object, name, context)) return hasProperty(getObjectPrototype(), name, context, depth + 1);
   const own = ownPropertyPresence(object, name, context);
   const known = resolveBoolean(own, context.value.knowledge);
   if (known === true) return ESBoolean(true);

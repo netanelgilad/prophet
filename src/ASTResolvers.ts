@@ -64,7 +64,7 @@ import { evaluateTestLoop } from "./loops/for";
 import { evaluateForInStatement } from "./loops/for-in";
 import { isExecutionBoundary, isForkedCompletion } from "./execution-context/Completion";
 import { ordinaryPrototype } from "./Object/setPrototypeOf";
-import { checkCreationChain, getObjectPrototype, prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
+import { checkCreationChain, resumeAtObjectPrototype, getObjectPrototype, prototypeOf, withDataWrite, withoutPrototypeSetter } from "./Object/prototype";
 import { copyDataProperties } from "./Object/enumeration";
 import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
@@ -345,6 +345,11 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
       (object as WithProperties).unmodeledPropertyReads!.includes(name)) {
     if (lookup) throw new UnsupportedAnalysisError(lookup.operation + ` has an unmodeled property read '${name}'`);
     throw unsupportedPropertyError(object, `Unmodeled property read '${name}'`);
+  }
+  if (resumeAtObjectPrototype(object, name, context)) {
+    return readMember(getObjectPrototype(), name, context, lookup && {
+      operation: lookup.operation, seen: (lookup.seen || []).concat([object])
+    }, true, receiver);
   }
   const access = (object as WithProperties).propertyAccess;
   const exotic = access && access.read(name, context, receiver);

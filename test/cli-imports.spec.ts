@@ -697,7 +697,7 @@ for(const domain of ["finite","open"])test("CLI preserves "+domain+" URL input a
 test("an unsupported HTTP export retains a completed sibling before invocation",()=>{
   const result=run({"entry.cjs":`
     const http=require("node:http");
-    module.exports=Math.random()<0.5?http.IncomingMessage:42;
+    module.exports=Math.random()<0.5?http.Agent:42;
   `});
   if(!isForkedCompletion(result.completion))throw Error("Expected a guarded HTTP lookup");
   expect(result.completion.consequent[0]).toMatchObject({kind:"unsupported"});

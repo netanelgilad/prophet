@@ -6,6 +6,7 @@ import { Array as ESArray } from "../array/Array";
 import { ESObject, TESObject } from "../Object";
 import { withEnumerableOwnProperties, withKeyOrder } from "../Object/enumeration";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
+import { createIncomingMessage } from "./incoming-message";
 import { isRequestExtension } from "./request-properties";
 import { getObjectPrototype } from "../Object/prototype";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
@@ -621,6 +622,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     deliverRequest(call.receiver, requestInput === undefined
       ? { method: ESString(), url: ESString() } : requestInput(), context).result);
 
+  const { IncomingMessage, prototype: requestPrototype } = createIncomingMessage();
+
   function deliverRequest(server: Any, input: IncomingRequestInput, context: TExecutionContext) {
       if (!isESString(input.method) || !isESString(input.url)) unsupported("request method and URL must be strings");
       // Leave the modeled URL cache absent until guest code assigns it.
@@ -640,6 +643,9 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       }
       const request = Object.assign(ESObject({ method: input.method, url: input.url,
         headers: ESObject(headerProperties) }), {
+        prototype: requestPrototype,
+        modeledPrototype: true,
+        modeledInheritedProperties: ["constructor"],
         unknownProperties: "Node HTTP incoming request API",
         unmodeledOwnPropertyInspection: "Node HTTP incoming request descriptors"
       });
@@ -683,7 +689,10 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
 
   return {
     module: markUnsupportedBoundaryObject(Object.assign(ESObject({ createServer, ...clientExports("http"),
-      METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" })),
+      IncomingMessage, METHODS: methods, STATUS_CODES: statusCodes }), {
+      unknownProperties: "Node HTTP module API",
+      unmodeledPropertyWrites: ["IncomingMessage"]
+    })),
     eventsModule: events.module,
     completeListen,
     deliverRequest,

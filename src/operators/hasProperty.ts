@@ -13,7 +13,7 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { assertModeledOwnAbsence, isArrayIndex, ownPropertyPresence } from "../execution-context/Heap";
 import { functionDefinition } from "../Function/definition";
 import { getFunctionPrototype } from "../Function/prototype";
-import { checkCreationChain, getObjectPrototype, prototypeOf } from "../Object/prototype";
+import { checkCreationChain, resumeAtObjectPrototype, getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
@@ -93,6 +93,9 @@ function selectedPresence(receiver: Any, name: string, branch: TExecutionContext
     present => [ESBoolean(true), present],
     absent => {
       assertModeledOwnAbsence(model, name);
+      if (resumeAtObjectPrototype(receiver, name, absent)) {
+        return presence(getObjectPrototype(), name, absent, seen.concat([receiver]));
+      }
       const inherited = model.modeledInheritedProperties && model.modeledInheritedProperties.includes(name);
       if (model.unknownProperties && !inherited && !hasOrdinaryName(model, name)) {
         throw new UnsupportedAnalysisError("Unmodeled host property presence '" + name + "': " + model.unknownProperties);
