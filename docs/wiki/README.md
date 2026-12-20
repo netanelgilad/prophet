@@ -336,3 +336,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P199 Shared CommonJS snapshots across ES module wrappers](../agent-tasks/P199-shared-exports/task.md) — An uninitialized record, a completed undefined export and a failed job have different future behavior.
 
 - [P200 Three constructor helpers across one input choice](../agent-tasks/P200-constructor-packages/task.md) — Resolving all helper packages is distinct from executing the consumer that combines them.
+
+- [P201 Dense array splice with persistent mutations](../agent-tasks/P201-array-splice/task.md) — A property read and the vector entry for the same selected index must agree before a bulk mutation can return a value.

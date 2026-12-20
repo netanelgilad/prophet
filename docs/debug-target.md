@@ -382,3 +382,7 @@ Preloaded children and shared successful aliases preserve the original ESM value
 ## Three constructor helpers across one input choice
 
 The CLI evaluates all three constructor helper packages under a finite choice of inputs. The consumer still stops at its splice lookup at this revision.
+
+## Dense array splice with persistent mutations
+
+Dense ordinary arrays now support bounded splice with separate deleted entries and persistent updates visible through aliases.

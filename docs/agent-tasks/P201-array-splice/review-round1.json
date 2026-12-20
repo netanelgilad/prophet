@@ -1,0 +1,35 @@
+{
+  "task": "P201",
+  "reviewer": "Codex lookahead_review",
+  "base": "c0eb00cd39513c37390229c06b22f6e764c927f7",
+  "verified": "17dcbb127ec9fdea4c56b2cd257d4c05b5bd1dd8",
+  "head": "17dcbb127ec9fdea4c56b2cd257d4c05b5bd1dd8",
+  "status": "changes requested",
+  "before": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "f2086db6e29775e221ac96beb6b3d6b8116008c02be3d65468826a419628d30d",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "test/array-splice.spec.ts": "3423c013f7fe4c9b72a760fcaac0f1ebd77b19be34327b2e05a37dc9836167d3",
+    "test/test262.spec.ts": "5bad15cb31ee8d7b9140682215bf1e65f3af9204ac18bf1a3e4e81ce6bc47f41"
+  },
+  "after": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "f2086db6e29775e221ac96beb6b3d6b8116008c02be3d65468826a419628d30d",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "test/array-splice.spec.ts": "3423c013f7fe4c9b72a760fcaac0f1ebd77b19be34327b2e05a37dc9836167d3",
+    "test/test262.spec.ts": "5bad15cb31ee8d7b9140682215bf1e65f3af9204ac18bf1a3e4e81ce6bc47f41"
+  },
+  "checks": [
+    "17dcbb1 runtime identical to 61588e5, 78-file survey repeated, 32 active complete passes and 156 native variants. 351 primitive start/count/insert combinations plus ordinary and nested aliases, opaque guards, 1024/1025 mutation cap and symbolic siblings passed."
+  ],
+  "findings": [
+    "Mismatch between authoritative current property and stale vector can prove a false proposition. review-controls.txt last test and review-mismatch.log. Heap properties {length:1,0:2}, elements [1]. const value=a[0]; const proof=value===a.splice(0)[0] proves false instead of stopping. Ensure coherent ordinary array storage."
+  ],
+  "limitations": [
+    "Typecheck, broader focused and final verification pending corrected revision."
+  ]
+}

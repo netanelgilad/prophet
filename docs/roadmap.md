@@ -1323,3 +1323,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P199](agent-tasks/P199-shared-exports/task.md) Compare cyclic evaluation and failure propagation with pinned Node before widening linking.
 
 [P200](agent-tasks/P200-constructor-packages/task.md) Model array splice and ordered regular expression assertions before revisiting get-intrinsic.
+
+[P201](agent-tasks/P201-array-splice/task.md) Check the paths that consume the splice function in unchanged dependencies.

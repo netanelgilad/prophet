@@ -1,0 +1,39 @@
+{
+  "task": "P201",
+  "reviewer": "Codex lookahead_review",
+  "base": "c0eb00cd39513c37390229c06b22f6e764c927f7",
+  "verified": "765f84e13a597c2aaa8a5d3025e3342646cd768e",
+  "head": "765f84e13a597c2aaa8a5d3025e3342646cd768e",
+  "status": "approved",
+  "before": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "964e5fd4204a78b87ef2cdd1757c99f0b3ff2f20c32f599d3ceea36b5d7faa67",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "src/execution-context/branches.ts": "2506d7d7be989e6f9ba15fa444915a5b8ac04e18b77c33125ab2fc9e8559ea9a",
+    "test/array-splice.spec.ts": "0c0b85cf239b24beb0ae3d970cdf92cf5c5fcc2051fd2cee1bd8cc33a67d877d",
+    "test/test262.spec.ts": "5bad15cb31ee8d7b9140682215bf1e65f3af9204ac18bf1a3e4e81ce6bc47f41"
+  },
+  "after": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "964e5fd4204a78b87ef2cdd1757c99f0b3ff2f20c32f599d3ceea36b5d7faa67",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "src/execution-context/branches.ts": "2506d7d7be989e6f9ba15fa444915a5b8ac04e18b77c33125ab2fc9e8559ea9a",
+    "test/array-splice.spec.ts": "0c0b85cf239b24beb0ae3d970cdf92cf5c5fcc2051fd2cee1bd8cc33a67d877d",
+    "test/test262.spec.ts": "5bad15cb31ee8d7b9140682215bf1e65f3af9204ac18bf1a3e4e81ce6bc47f41"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Eight frozen files match git archive, typecheck and git diff --check clean. 477 checks in 21 array suites passed. 64 active Test262 variants passed.",
+    "Repeated 78-file Test262 splice survey, verified lock and file hashes, 32 active complete passes, 156 passing native modes. No omitted green cases.",
+    "Independent 19 tests passed including 351 primitive clamp combinations, nested argument aliasing, guarded symbolic branches and try/finally prefix effects, opaque and symbol conversions and 1024/1025 budget boundary.",
+    "Round 1 stale element-vector discrepancy now stops. branches.ts reuses the same selected property only on coherent indices with identical vector layouts. Seven joined-index controls retain valid proofs for ordinary values, NaN, aliases, null, undefined, and different types."
+  ],
+  "limitations": [
+    "Bounded ordinary dense arrays only. Generic or custom receivers, sparse data, hooks, unresolved constructor/species, unclassified numeric coercion and open positions remain unsupported. 1024 element cap. No full repository or Express replay claim."
+  ]
+}

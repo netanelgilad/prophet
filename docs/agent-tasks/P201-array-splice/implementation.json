@@ -1,0 +1,100 @@
+{
+  "task": "P201",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "43e7b3ea7b1bc91bcac04a071495ec7835e9a04b",
+  "head": "61588e5c71036133abca78c0e41b917fc236fad3",
+  "verified": "61588e5c71036133abca78c0e41b917fc236fad3",
+  "before": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "f2086db6e29775e221ac96beb6b3d6b8116008c02be3d65468826a419628d30d",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "test/array-splice.spec.ts": "3423c013f7fe4c9b72a760fcaac0f1ebd77b19be34327b2e05a37dc9836167d3",
+    "test/test262.spec.ts": "ad460a7a264bbbb914f639ae42fdb52d405de7ca33966c09ff9eecd1a3d9118b"
+  },
+  "after": {
+    "src/array/map.ts": "697546a7419b299b74ced1a5cd06568a9910346867aaf03ebd0eaa6c22065e14",
+    "src/array/prototype.ts": "f02789d0cb85d14a33d7fc1ea73c05ec2bc168287fa19706b30f60615a2fc917",
+    "src/array/search.ts": "ee3dce9e2e77c0711969d34e4b688537f36e9bee277e2f5710b19ba21dd09ec4",
+    "src/array/splice.ts": "f2086db6e29775e221ac96beb6b3d6b8116008c02be3d65468826a419628d30d",
+    "src/array/unshift.ts": "bd7a28db089a7574f0dd0d330cd6e1e5aed18ae94245d5d38e5552ff2b1a3c89",
+    "test/array-splice.spec.ts": "3423c013f7fe4c9b72a760fcaac0f1ebd77b19be34327b2e05a37dc9836167d3",
+    "test/test262.spec.ts": "ad460a7a264bbbb914f639ae42fdb52d405de7ca33966c09ff9eecd1a3d9118b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "12 red, 10 guarded cases already stopped before implementation. 22/22 green including eight pinned native comparisons. Frozen archive tsc --noEmit and 475/475 in 21 array suites green.",
+    "78 complete locked Array/prototype/splice files surveyed before and after. 138 attempted modes, 9 metadata blocked, 32 newly green files all active. Jest selection 64/64 green. Pinned native all 156 modes green.",
+    "33 pinned native entries true with unchanged files. get-intrinsic imports successfully on 4facd50, same source as 61588e5. See design.md for further controls and limits."
+  ],
+  "red": {
+    "head": "43e7b3ea7b1bc91bcac04a071495ec7835e9a04b",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 78,
+    "modes": 138,
+    "green": 0,
+    "metadataBlocked": 9,
+    "active": 0,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/Array/prototype/splice/15.4.4.12-9-a-1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T3.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T4.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T5.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T6.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T3.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T4.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T5.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T3.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T4.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T5.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T3.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T4.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T5.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T6.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.5_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A1.5_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T1.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T2.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A5.7.js",
+    "built-ins/Array/prototype/splice/S15.4.4.12_A6.1_T1.js",
+    "built-ins/Array/prototype/splice/called_with_one_argument.js"
+  ],
+  "survey": {
+    "head": "61588e5c71036133abca78c0e41b917fc236fad3",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 78,
+    "modes": 138,
+    "green": 32,
+    "metadataBlocked": 9,
+    "active": 32,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 78,
+    "modes": 156,
+    "failed": []
+  },
+  "limitations": [
+    "Only dense ordinary arrays up to 1024 elements before and after, intrinsic species, no custom descriptors or inherited setters. No generic receivers except nullish TypeError. Only supported primitive position conversions, no object coercion or open numeric positions. Unknown, sparse and joined layouts without concrete length and vector stop explicitly.",
+    "No full package claims. Calling get-intrinsic stops in rePropName. Parent owns Express markers and full suite."
+  ]
+}

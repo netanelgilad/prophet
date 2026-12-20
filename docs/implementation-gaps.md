@@ -3599,3 +3599,9 @@ No stable gap closes.
 LANG-005, CJS-004 and REPORT-001 retain invocation and general module behavior. At this revision the get-intrinsic lookup stops before reading KIND. No full Express completion is claimed.
 TEST-001 retains [46 historical skips](agent-tasks/P200-constructor-packages/test262-inventory.json).
 No stable gap closes.
+
+## P201 reconciliation — Dense array splice with persistent mutations
+
+ARRAY-001, LIB-002 and TEST-001 retain sparse and generic receivers, nonstandard descriptors or species, conversion hooks, uncertain presence and vectors beyond 1,024 elements. Only supported primitive positions are admitted. See the [survey](agent-tasks/P201-array-splice/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P201-array-splice/test262-inventory.json).
+No stable gap closes.

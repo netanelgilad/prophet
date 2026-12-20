@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P201 Dense array splice with persistent mutations
+
+[Task](P201-array-splice/task.md), [review](P201-array-splice/review.md)
+and [validation](P201-array-splice/evidence.json). Codex exec_review implemented splice and activated complete cases. Codex root corrected inconsistent heap admission and retained index identity across joined branches after independent review.
+Codex lookahead_review independently reviewed the change.
+
 ## P200 Three constructor helpers across one input choice
 
 [Task](P200-constructor-packages/task.md), [review](P200-constructor-packages/review.md)

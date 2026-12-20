@@ -1,8 +1,8 @@
-# Next work after P200
+# Next work after P201
 
 ## Current checkpoint
 
-Model array splice and ordered regular expression assertions before revisiting get-intrinsic.
+Check the paths that consume the splice function in unchanged dependencies.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

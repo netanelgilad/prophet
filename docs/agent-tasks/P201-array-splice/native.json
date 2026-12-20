@@ -1,0 +1,704 @@
+[
+  {
+    "file": "built-ins/Array/prototype/splice/15.4.4.12-9-a-1.js",
+    "sha256": "b7d95c1d9c0d64966666e505f9704a66224045290ff1fdacf75c078effb182d1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/15.4.4.12-9-c-ii-1.js",
+    "sha256": "0afc0234b8250c15bf883fab788e3207a67c02e1ece1ffd43d9bc7d612391666",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T1.js",
+    "sha256": "3d779794734d85a79ccdac590ff7eb901cb90de73c0964670ed0c97ebbfb7994",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T2.js",
+    "sha256": "d71aa9c50abf6d566a3bf23d4e50a626ffde685036fd809111737926af15f153",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T3.js",
+    "sha256": "b9aaaec6cf107885757d6c862f596598284121126a81a278d7c50e3820082328",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T4.js",
+    "sha256": "bde3271fa66a7c178dfa1986b77f926c44a50ea2f27f8962ca831a7939437cd0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T5.js",
+    "sha256": "74010f121ccea8c51476b61c7c6ee08e5d61b126bef845f85cd0d57e1c31dd19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.1_T6.js",
+    "sha256": "11e39eaeda9d23f117eb6750a14d20860df2b51a31e6bac44dfac5a05b870bd0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T1.js",
+    "sha256": "60691e38f13a2d0548a097551bc863493ca81714a72982a8a77d280947b5300b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T2.js",
+    "sha256": "60620c8f17555f63bdb238dbf5dddaa430d38dfc2b155c0476f71640094d0fa9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T3.js",
+    "sha256": "68e011651bc1ee535abac51dddfd82b315ed599d0c649b42a8edccfe67bd7898",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T4.js",
+    "sha256": "bff33b1307bec62f29c68d811c80b4d2f60b7ec9f7b855b41c6806d18d8cbc68",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.2_T5.js",
+    "sha256": "b299e23780f7c0d9cab74d17df014b38332f3817492b9d05c09d61dea1ede2d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T1.js",
+    "sha256": "16a74fbb9f36fbfbc8d451ba482f5fc2be7fd0c0da7090a2093e3120d4cf13c8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T2.js",
+    "sha256": "74de4418dde64d0983dffdf81122856ebfd1bf370b2fe4c53f9358790786dda7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T3.js",
+    "sha256": "c3b19acefa9c420a54dfd105c22b5a02103a866fc485d96788a632b9dd86ca4c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T4.js",
+    "sha256": "c84ff9100eaef35e1d9ff4b46b55c114e41f3befe48c9026f97bd7bcef8afcf1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.3_T5.js",
+    "sha256": "6e0007b8fa977651eeda5d4bf0ff871b7b107926b500cdc108d77ebe7eac09ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T1.js",
+    "sha256": "2ead6f5300d0c97a71aa4576cf93f127498ddcb17dbb474a87f754432d664b45",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T2.js",
+    "sha256": "1ed06f9d4dbe5f770fa3a048b41f0bfbfa6fc20c01adfaa68109906b2758e409",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T3.js",
+    "sha256": "e4ef8a150a4565302fe81f9ccb995f3abdeb002b83c468e0ada8b0b2681c13e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T4.js",
+    "sha256": "46bc62d4038d2a3944a44621a9cd418c795d588e402abb91112a77695dc14b57",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T5.js",
+    "sha256": "9fca9304e16ee01707c02aa29787ff357eb130e34147104b75ce0c077aba67ce",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.4_T6.js",
+    "sha256": "0a57d10c29d09f00192581bccda88a9e00f5740b636643f67adf6c007a0259fd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.5_T1.js",
+    "sha256": "7aabea7ada61fabe89ede53e57f1ec6c19d7103cd664672256202cca412fdb20",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A1.5_T2.js",
+    "sha256": "907207e3024385b42da5625a9505626771528e1c0c81654813de6cc078140cf5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T1.js",
+    "sha256": "b61d9d24cde21789bb7a27a0d3cbd8a8ebaac847cb4e8c8609fee38c12fb07cc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T2.js",
+    "sha256": "be8601f0ef5bcde565be134463d8290c720076849051c6cbd88213b73001c00a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T3.js",
+    "sha256": "a0dd8793bfda1980eb2fcafd37242bc2f275fe5385155927c26e18327a4defab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T4.js",
+    "sha256": "8b97b92dfbb096d398e0cb52cdc9ee0d11fbdd84fc1773a8d8af6332bc8bdadf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.1_T5.js",
+    "sha256": "e7669dd8d84bf97a2fc48833efccdb817e2c54534fdd34379842222b558ec486",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T1.js",
+    "sha256": "ca32f759e8ce323a2ee01aa6d4ee3f2e4a315f401f26afe7ea1dc1fc1cd64fb5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T2.js",
+    "sha256": "44dc52498aaad78feaf7568232ec4299211c73e14785852784108a77907ada3d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T3.js",
+    "sha256": "045002ed4926804dc44047186937443ed5c5ed9295118bff3c52cfbb97b48ba2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T4.js",
+    "sha256": "85423cf865b2018728d15d39f1f0986ff0e1a2b37a8be89b511cf20d3ac31dbd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2.2_T5.js",
+    "sha256": "392d128f024b2c2e7538b04c49f6f17cd018380b67f3d509bb69853b65e5e46b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2_T1.js",
+    "sha256": "fa3252f2d1b4d1070fef2d3bf43642859a003f01ab066667485557404bb77743",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2_T2.js",
+    "sha256": "9dc4a258fe0c6b16e51fb4fcc74b6a03e0068cb484ff1dc13dfe27a9adcfe6c9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2_T3.js",
+    "sha256": "ea3bd54eb7c93e9387354d7390fd49f404a94953450c68723017887fe5ea283f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A2_T4.js",
+    "sha256": "355b2db8b5b03345ce4f494860487ee4e09aef31959e467d9157ed5ead50da28",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A3_T1.js",
+    "sha256": "9549d1028b8e42b318b72153e14c5a116420216965f3faf911377bb6bb4af82f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A3_T3.js",
+    "sha256": "8eb483501004e29fd4da922012ecdab8643d5d12362cd609f1db6e4b0097aa14",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A4_T1.js",
+    "sha256": "e935fcef9489430e0a288a9e67156aad970599f74974d7cd1a91602827121971",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A4_T2.js",
+    "sha256": "141e880ad564ffd4b78223260b17c11e1686ef7872f17501ca7e69d69ccf106e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A4_T3.js",
+    "sha256": "5aee811eceeedfe4827467f80b43fdffa00bda775d11384cbd8e724148e32854",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A5.7.js",
+    "sha256": "bc303d3cd528ccb7fbf6d470c26eb4409346822c1cfc55fa97009b9a32ad3992",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A6.1_T1.js",
+    "sha256": "12fd2193f8c41b4ff1bc5bb5c1d7af4aecaa76afff79a5760c7e3ed89bb6abcd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A6.1_T2.js",
+    "sha256": "88cabf8d496368df213dd9502490a9393abfb6cc42b28eec57571d1973a0161d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/S15.4.4.12_A6.1_T3.js",
+    "sha256": "01b369348b522efc3de376a7e4711902e9309ac197fde73b7fb67449d0f015c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/called_with_one_argument.js",
+    "sha256": "957521b7e7f318966ea5a09d14af5e930aca4c12da2dc9d0b312fa8d2ba443fb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/clamps-length-to-integer-limit.js",
+    "sha256": "d59ebe57b84ba8b983707753adc4f2a55c0b160544f746ef331b98c72fd4e2fe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-ctor-non-object.js",
+    "sha256": "f465a7812159cdb04b8e15fcf5395c713cf437a535d05ed71b299adb61a16faf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-ctor-poisoned.js",
+    "sha256": "74656ce95b003221787330f40ccab4849a6b507ce0c9278d93cdd773cc02361d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-non-array-invalid-len.js",
+    "sha256": "5f30defdf85dc641d17dbc0d62cb83751c97a3c4e4407e6fdc34985787c3163e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-non-array.js",
+    "sha256": "519902548591d015516266d739756ee191e65fe21ba92bc920d1766dbf0a466b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-proto-from-ctor-realm-array.js",
+    "sha256": "aafd6a453ecdec7e9bea0b6bce8ba1d13de8e162538291035305dd4c66f3a2f0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-proto-from-ctor-realm-non-array.js",
+    "sha256": "12a4fdbe7d360c91fa7f59ad84c954302827ab91730265654dfd0d409eaf142d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-proxy.js",
+    "sha256": "4906045124826307d09d42e15af343370fd670aa62ccd13bc0d6654754bdc548",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-revoked-proxy.js",
+    "sha256": "f4c2f2eeef0471a6404c09ff3d73b7f2e8b3fec97424a7f29bfc8fbc1959b636",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-abrupt.js",
+    "sha256": "62c35ab041a4361f8d8a08afd666e85adc621c3d5a3a3dcb725b678d0fa11070",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-length-exceeding-integer-limit.js",
+    "sha256": "6a8aff52b34e687e4d0fe851b16e68b81dccf79883932056b481e9e1a7dd09a8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-neg-zero.js",
+    "sha256": "e1ef5a2f6fafc1fa51a3e9d43c44c96c252bb1bbb5eb648fa744b98a0fef1c31",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-non-ctor.js",
+    "sha256": "94dbabc7cfb6d2c397e728db09f740bc90e706030df2f6c66f4c72e583826bec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-null.js",
+    "sha256": "d929b4e41c3e2cc79ae0456510d589f34b8fb0818607323e112e85895325da08",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-poisoned.js",
+    "sha256": "547393fe265af70923086f6b23a2f9ceb720cd6e718e7ab47fcbedbb7b12c448",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-undef-invalid-len.js",
+    "sha256": "c12efea6d9825b0a24d708138f9f45f049d65d93893005206584e469979a5c41",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species-undef.js",
+    "sha256": "69d3726389301d82f5956b3e5d65022ba17bb3bcf4bb9a167186255cc94eece0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/create-species.js",
+    "sha256": "c3b7731b4c0d11206ba928b0504689398e7ffd6b86358b556979259f12de026e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/length-and-deleteCount-exceeding-integer-limit.js",
+    "sha256": "0fb33d0027dfe864618afbab3a441806bce80f6c80f0d60bf312781c5b8d07cb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/length-exceeding-integer-limit-shrink-array.js",
+    "sha256": "abdaf82bf4ede83b9ceb908c454de848068c8d42827d2d6f2913245b5732454e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/length-near-integer-limit-grow-array.js",
+    "sha256": "b47032fc873269cce6e6800cef1e520fe30fb0b102919ef1721df9637d759d89",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/length.js",
+    "sha256": "ae341957618408f9e57f7aa45aad948a65d725aa4c3e901162f3ff555a5cbb8e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/name.js",
+    "sha256": "f51a9597fe7104e5e02ac91f8c9a28a9ba5787c2aee402e7ffbb504b98856afb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/prop-desc.js",
+    "sha256": "a68aebbbc81340fe3a35676cd0a68c7169a4e55f0874af37ec78ba9970070913",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/property-traps-order-with-species.js",
+    "sha256": "129afe509efe905afd50b50db479d8fa7ff03decb1ee5b4fee521b1954b16fe8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/set_length_no_args.js",
+    "sha256": "579ccb1711deee4d13b3e21ab39ac5e0be0d48bbf0d58a7ce142b9acca2ae394",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/target-array-with-non-writable-property.js",
+    "sha256": "6b2e772bce5a63080ed1550092e2f75a169ad021baac47243b0d4f250b7b8d8a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Array/prototype/splice/throws-if-integer-limit-exceeded.js",
+    "sha256": "07eb13a1d391c8ed40757cc0559eb942a46c0f0a9a6d824d7482746fc0e21e45",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]
