@@ -120,3 +120,33 @@ for(const operation of [
     expect((result.completion.alternate[0] as any).value).toBe(true);
   });
 });
+
+for (const directive of ["", '"use strict";']) test("changed constructor descriptors invalidate inherited write permission " + directive, () => {
+  const source = directive + prelude;
+  const native = pinned(source + `
+    Object.defineProperty(p, "constructor", {
+      value: I, writable: false, configurable: false, enumerable: false
+    });
+    let caught = false, mark = 0;
+    try { r.constructor = ++mark; } catch (e) { caught = e instanceof TypeError; }
+    process.stdout.write(JSON.stringify([caught, mark, r.constructor === I, Object.hasOwn(r, "constructor")]));
+  `);
+  expect(JSON.parse(native)).toEqual([!!directive, 1, true, false]);
+
+  const http = createHTTPModel().module;
+  const ctor = http.properties.IncomingMessage as WithProperties;
+  const parent = ctor.properties.prototype as WithProperties;
+  const changed = defineDataProperty(parent, "constructor", ctor, {
+    writable: ESBoolean(false), configurable: ESBoolean(false), enumerable: ESBoolean(false)
+  }, nodeInitialExecutionContext);
+  const [done] = createCommonJSLoader({"/app/main.cjs": source + `
+    let mark = 0;
+    if (Math.random() < 0.5) {
+      try { r.constructor = ++mark; } catch (e) { mark = 2; }
+    } else module.exports = r.constructor === I && mark === 0;
+  `}, {builtins:{http}}).load("/app/main.cjs", changed);
+  if (!isForkedCompletion(done)) throw Error("Expected a stopped write and an unchanged sibling");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported", message:"Modified opaque prototype chain"});
+  expect(done.consequent[1].value.scope.mark).toMatchObject({value:1});
+  expect(done.alternate[0]).toMatchObject({value:true});
+});

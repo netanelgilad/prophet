@@ -207,12 +207,13 @@ export function withDataWrite(
     const shadows = opaquePrototypeWrites(holder);
     if (shadows) {
       if (holder !== receiver) {
-        const complete = hasOpaqueDataChain(holder);
-        if (complete && current.value.heap && current.value.heap.has(holder)) {
+        // Shadowing permissions describe the original native descriptors.
+        // A supplied heap can override a writable slot even on a partial chain.
+        if (current.value.heap && current.value.heap.has(holder)) {
           throw new UnsupportedAnalysisError("Modified opaque prototype chain");
         }
         if (shadows.has(name)) return write(current);
-        if ((complete || resumeAtObjectPrototype(holder, name, current)) && name !== "__proto__") {
+        if ((hasOpaqueDataChain(holder) || resumeAtObjectPrototype(holder, name, current)) && name !== "__proto__") {
           return visit(getObjectPrototype(), current, depth + 1);
         }
       }
