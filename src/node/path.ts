@@ -8,7 +8,7 @@ import { bindNormal } from "../evaluate";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult } from "../execution-context/branches";
 import { ESObject, TESObject } from "../Object";
-import { ESString } from "../string/String";
+import { ESString, TESString } from "../string/String";
 import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 import { withStringArgument } from "./arguments";
 
@@ -53,7 +53,7 @@ function relativePath(from: string, to: string): string {
   return parents + to.slice(boundary);
 }
 
-// Both parse and extname inspect the last nonempty POSIX component without
+// POSIX component operations inspect the last nonempty component without
 // resolving dot segments or consulting mutable path and String methods.
 function pathTail(path: string) {
   let end = path.length;
@@ -62,6 +62,26 @@ function pathTail(path: string) {
   const base = path.slice(separator + 1, end);
   const dot = base.lastIndexOf(".");
   return { separator, base, extension: dot > 0 && base !== ".." ? base.slice(dot) : "" };
+}
+
+function dirname(path: string): string {
+  const { separator } = pathTail(path);
+  if (separator <= 0) return path[0] === "/" ? "/" : ".";
+  // Unlike parse().dir, dirname preserves a double leading slash here.
+  if (separator === 1 && path[0] === "/") return "//";
+  return path.slice(0, separator);
+}
+
+function basename(path: string, suffix: string): string {
+  const { base, separator } = pathTail(path);
+  if (!suffix || suffix.length > path.length) return base;
+  if (suffix === path) return "";
+  // A suffix equal to just the component does not erase that component.
+  if (suffix.length < base.length && base.endsWith(suffix)) return base.slice(0, -suffix.length);
+  // Node scans backward from the last non-slash. If the component runs
+  // out before a longer matching suffix, it keeps the trailing separators.
+  if (suffix.length > base.length && suffix.endsWith(base)) return path.slice(separator + 1);
+  return base;
 }
 
 function parsePath(path: string) {
@@ -87,6 +107,18 @@ function withPath(value: Any, context: TExecutionContext,
   });
 }
 
+// Formatting a rejected object can run guest code. Stop on that alternative
+// before assuming a guest throw. Validation itself needs only the string type.
+function componentArgument(method: string, name: "path" | "suffix", value: Any, context: TExecutionContext,
+  next: (input: TESString, branch: TExecutionContext) => BranchResult): BranchResult {
+  return withValue(value, context, (input, branch) => {
+    if (!isESString(input) && !isUndefined(input) && !isESNull(input) && !isESNumber(input) && !isESBoolean(input)) {
+      return unsupported(method + " argument diagnostics for this value kind");
+    }
+    return withStringArgument(name, input, branch, next);
+  });
+}
+
 function operation(name: string, length: number, model: HostModel) {
   const method = Object.assign(createHostFunction(`path.posix.${name}`, model), {
     unknownProperties: `Node path.posix.${name} function API`,
@@ -101,8 +133,9 @@ function operation(name: string, length: number, model: HostModel) {
 }
 
 /**
- * Node v24.21.0 POSIX join/normalize/parse/extname/resolve/relative. An embedding can register the same module
- * as path/posix and, in an explicitly POSIX environment, path. Open string
+ * Node v24.21.0 POSIX join, normalize, parse, dirname, basename, extname,
+ * resolve and relative. An embedding can register the same module as
+ * path/posix and, in an explicitly POSIX environment, path. Open string
  * reasoning, other APIs, Win32 and complete descriptors remain separate gaps.
  * Assumes the intrinsic Array.prototype.push is unchanged: pinned join uses it
  * on its temporary array, and that intrinsic's mutation is not modeled yet.
@@ -121,19 +154,27 @@ export function createPosixPathModel(options: { process?: TESObject } = {}) {
     withPath(call.args[0] || Undefined, context, (path, branch) => [ESString(normalizePath(path)), branch]));
   module.properties.parse = operation("parse", 1, (call, context) =>
     withPath(call.args[0] || Undefined, context, (path, branch) => [parsePath(path), branch]));
-  const extname = operation("extname", 1, (call, context) =>
-    withValue(call.args[0] || Undefined, context, (value, branch) => {
-      // Formatting a rejected object can run guest code. Keep unsupported
-      // diagnostics local to this alternative, before assuming a guest throw.
-      if (!isESString(value) && !isUndefined(value) && !isESNull(value) && !isESNumber(value) && !isESBoolean(value)) {
-        return unsupported("extname argument diagnostics for this value kind");
-      }
-      return withPath(value, branch, (path, ready) => [ESString(pathTail(path).extension), ready]);
-    }));
-  // The inherited call alias is readable, but defining a shadow requires
-  // metadata we do not model on this host function.
-  extname.unmodeledPropertyWrites.push("call");
-  module.properties.extname = extname;
+  for (const name of ["dirname", "basename", "extname"]) {
+    const method = operation(name, name === "basename" ? 2 : 1, (call, context) => {
+      const readPath = (suffix: TESString | undefined, current: TExecutionContext): BranchResult =>
+        componentArgument(name, "path", call.args[0] || Undefined, current, (input, branch) => {
+          if (typeof input.value !== "string") return unsupported("open symbolic path string");
+          if (name === "dirname") return [ESString(dirname(input.value)), branch];
+          if (name === "extname") return [ESString(pathTail(input.value).extension), branch];
+          const text = suffix ? suffix.value : "";
+          if (typeof text !== "string") return unsupported("open symbolic basename suffix");
+          return [ESString(basename(input.value, text)), branch];
+        });
+      // Node validates a supplied suffix first, even for an invalid path.
+      if (name !== "basename") return readPath(undefined, context);
+      return withValue(call.args[1] || Undefined, context, (suffix, branch) =>
+        isUndefined(suffix) ? readPath(undefined, branch) :
+          componentArgument(name, "suffix", suffix, branch, readPath));
+    });
+    // Reading inherited call is supported, shadowing its metadata is not.
+    method.unmodeledPropertyWrites.push("call");
+    module.properties[name] = method;
+  }
   module.properties.resolve = operation("resolve", 0, (call, context) => {
     const cwd = (current: TExecutionContext,
       next: (path: string, after: TExecutionContext) => BranchResult): BranchResult => {
