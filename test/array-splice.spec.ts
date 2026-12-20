@@ -3,7 +3,7 @@ import { evaluateCode, nodeInitialExecutionContext } from '../src';
 import { Array as ESArray } from '../src/array/Array';
 import { ESBoolean } from '../src/boolean/ESBoolean';
 import { isExecutionBoundary, isForkedCompletion } from '../src/execution-context/Completion';
-import { setVariablesInScope } from '../src/execution-context/ExecutionContext';
+import { ExecutionContext, setVariablesInScope } from '../src/execution-context/ExecutionContext';
 import { getArrayElements } from '../src/execution-context/Heap';
 import { opaqueReference } from '../src/execution-context/opaque-reference';
 import { randomNumber, resolveBoolean } from '../src/symbolic';
@@ -85,4 +85,30 @@ test.each([
   expect(done.consequent[1].value.scope.marker).toMatchObject({ value: 1 });
   expect(getArrayElements(a, done.consequent[1])).toEqual([ESNumber(1)]);
   expect(done.alternate[1].value.scope.marker).toMatchObject({ value: 2 });
+});
+
+test("a merged index and its deleted copy preserve the same selection", () => {
+  const [done, after] = run(`
+    const a=[1]; if (flag) a[0]=2;
+    const direct=a[0], deleted=a.splice(0);
+    const proof=deleted[0]===direct && (flag ? direct===2 : direct===1);
+  `, {flag:ESBoolean()});
+  expect(isExecutionBoundary(done)).toBe(false);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+});
+
+test("incoherent heap entries stop before removing or returning the wrong value", () => {
+  const item=ESNumber(1);
+  for (const entry of [
+    {properties:{length:ESNumber(1), "0":ESNumber(2)}, elements:[item]},
+    {properties:{length:ESNumber(1), "0":item, "1":item}, elements:[item]},
+    {properties:{length:ESNumber(1), "0":item}, elements:{0:item,length:1}},
+    {properties:{length:ESNumber(1), "0":item}, elements:[item], presence:{length:ESBoolean(false)}}
+  ]) {
+    const a=ESArray([item]);
+    const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[a,entry]])});
+    const [done,after]=evaluateCode("a.splice(0);",setVariablesInScope(ctx,{a}));
+    expect(isExecutionBoundary(done) && done.kind).toBe("unsupported");
+    expect(getArrayElements(a,after)).toBe(entry.elements);
+  }
 });
