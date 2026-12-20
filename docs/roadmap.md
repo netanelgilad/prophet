@@ -33,12 +33,22 @@ nested and duplicate property values for two valid texts through unchanged
 package code. The [middleware check](real-world-target.md#express-imports)
 proves a conditional charset error before any body bytes are consumed.
 
-The current full Express import stops at empty Map construction. Next,
-model empty collections and their iterators, then follow the remaining
-intrinsic checks. Preserve the completed alternative that skips the import.
-After loading, check application creation and middleware registration
-before delivering requests. Keep the two-input proofs and bounded event
-histories as controls throughout.
+The [full Express import](real-world-target.md#express-module-format)
+passes the Map, Set and string iterator probes. The first unfinished step
+is the synchronous ES module selected by the async-function package.
+Keep the successful alternative that skips the import.
+
+1. Parse the module under the module grammar, including quoted export
+   names. Preserve source locations and distinguish unsupported syntax
+   from a guest syntax error.
+2. Resolve its static imports before running their bodies. Compare cache
+   identity, ordering and failure paths with pinned Node. Retain explicit
+   stops for unresolved cycles and asynchronous module graphs.
+3. Check the value returned to CommonJS for the special `module.exports`
+   export. Separately check creation of async and generator function
+   objects without executing the body on creation.
+4. Resume the full Express import and check application creation, middleware
+   registration and request delivery as separate milestones.
 
 ## What can be checked today
 

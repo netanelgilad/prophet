@@ -603,3 +603,25 @@ This check covers two declared strings. Invalid JSON can enter the
 package's separate error-rewriting path. A guest SyntaxError in the
 [parser spec](../test/json-parse.spec.ts) alone does not establish that
 the package rewrites its message correctly.
+
+## Express module format
+
+At P192, the [import check](../test/express-import.spec.ts) reaches 105
+dependency files. Empty collections and string iterators expose the
+prototype identities inspected by get-intrinsic. Its intentional property
+read on null raises a guest TypeError, so the package can catch it and
+walk its prototype chain. The next require reaches the async-function
+manifest on line 154 of get-intrinsic (wrapper line 155).
+
+Node selects the `module-sync` target `./require.mjs`. The analyzer stops
+before evaluating that file. The alternative that skips Express still
+completes with the single environment read. The [format control](../test/cli-imports.spec.ts)
+checks a smaller package with a different default export. Node prints the
+pre-import line and the selected module's line. Prophet retains only the
+pre-import output on the stopped path. The completion records an analysis
+limit, so the guest catch block never runs.
+
+The next loader milestone needs a default import from CommonJS, an ES
+default export and a quoted `module.exports` export. The pinned Cherow
+parser rejects that quoted export syntax in each of the three installed
+function-constructor helpers. Parsing and execution need separate tests.

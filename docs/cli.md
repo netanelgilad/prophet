@@ -29,7 +29,12 @@ specs handle local/nested imports, JSON, package main and supported exports rule
 including finite symbolic choices of module names. This does not scan only
 literal `require` syntax: computed names and saved require functions use the
 same loading path. `.cjs` selects CommonJS directly; `.js` consults captured
-package-format metadata. ESM, native addons and other unsupported formats stop.
+package-format metadata. An explicit `.mjs` or a `.js` selected under
+`"type":"module"` now produces a typed unsupported completion. In a conditional
+load the completed sibling and earlier effects survive. A selected
+`module-sync` target cannot be replaced with a later default export.
+The [CLI import tests](../test/cli-imports.spec.ts) check this behavior.
+Native addons and other formats can still reach legacy failures.
 
 Each first file/directory/missing probe and each file's first bytes/SHA-256 hash
 are retained internally across symbolic branches. Module evaluation and exports

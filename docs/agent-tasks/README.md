@@ -25,6 +25,8 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
+
 ## P192 Conditional ES module boundary
 
 [Task](P192-module-format/task.md), [review](P192-module-format/review.md)
