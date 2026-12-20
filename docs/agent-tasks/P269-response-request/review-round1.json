@@ -1,0 +1,28 @@
+{
+  "task": "P269",
+  "reviewer": "Codex uppercase_review",
+  "status": "changes requested",
+  "verified": "4ff5f52a49fca2a725a2a9363f4afffc97220f10",
+  "head": "4ff5f52a49fca2a725a2a9363f4afffc97220f10",
+  "base": "770c1564d1c487d2f2c32005ade49588b8cd2c38",
+  "before": {
+    "src/node/http.ts": "a0bc6e78fda2047c3cb31921305b03d646bb43cbdef779df620f3cc4835e2de8",
+    "test/node-http-response-req.spec.ts": "c3daa867c022108ed30505c2ff224b8e8e814a715beb2269a7b38b5b6191387c"
+  },
+  "after": {
+    "src/node/http.ts": "a0bc6e78fda2047c3cb31921305b03d646bb43cbdef779df620f3cc4835e2de8",
+    "test/node-http-response-req.spec.ts": "c3daa867c022108ed30505c2ff224b8e8e814a715beb2269a7b38b5b6191387c"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "265 focused tests across 10 suites passed. Four of five independent controls passed (writable inherited req, repeated deliveries and alias changes incl HEAD and GET snapshots)."
+  ],
+  "findings": [
+    "Supplied inherited non-writable Object.prototype.req throws TypeError on detached ServerResponse construction in pinned Node, VM directly builds a successful response alias and listener effects instead. See review/native.json, review/independent.log and review/scratch/test/p269-independent.spec.ts."
+  ],
+  "limitations": [
+    "No networking. Explicit VM request delivery and detached Node request/response only."
+  ]
+}

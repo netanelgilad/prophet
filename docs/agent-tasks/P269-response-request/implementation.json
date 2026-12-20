@@ -1,0 +1,42 @@
+{
+  "task": "P269",
+  "implementer": "lookahead_review",
+  "base": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "verified": "d9fc27ade3067ebbe5cb9499f65c092e903ad412",
+  "before": {
+    "src/node/http.ts": "0bbd39d0d4b6cac4dcafae39ec92c628da2ca91506395306bd3fb38645988b78",
+    "src/node/incoming-message.ts": "763e1b5a80cb2699a649aecb9a84b44c2d483846cf43d483f6e893661ce7b090",
+    "test/node-http-response-req.spec.ts": "f9e5c1f4c48c6c278458fca943612c8314f300bc1834404f86c163b7dc27e202"
+  },
+  "after": {
+    "src/node/http.ts": "0bbd39d0d4b6cac4dcafae39ec92c628da2ca91506395306bd3fb38645988b78",
+    "src/node/incoming-message.ts": "763e1b5a80cb2699a649aecb9a84b44c2d483846cf43d483f6e893661ce7b090",
+    "test/node-http-response-req.spec.ts": "f9e5c1f4c48c6c278458fca943612c8314f300bc1834404f86c163b7dc27e202"
+  },
+  "checks": [
+    "Pre-replay: First revision: red.log initial fails 9 of 10, red-final.log final baseline 12 red, pinned native green",
+    "Pre-replay: First revision: green-final.log 54/54 Node incoming request input, prototype links and 13 new request aliases including repeated delivery, deferred finish, branch identity and guards",
+    "Pre-replay: First revision: types.log tsc --noEmit passed",
+    "Pre-replay: First revision: cold.json all 217 direct imports pass",
+    "Pre-replay: First revision: detached.json pinned Node 24.21.0 offline ServerResponse without sockets, GET/HEAD suppression independent of rewritten public req field",
+    "Pre-replay: First revision: direct1.json runFile horizon1 unchanged pinned Express application and GET registration via http.createServer(app).listen(0), 205 sources, 1179 bind failure, 1180 waiting and 1184 unsupported Object.setPrototypeOf on delivered request in middleware/init.js wrapper 36:4",
+    "Pre-replay: First revision: git diff --cached --check",
+    "Pre-replay: correction-red.log four failed cases: uncertain or nonwritable inherited req, altered prototype heap and raw prototype getter",
+    "Pre-replay: correction-focused.log 65 passing including 19 response-req, 5 independent controls, prototype links and incoming request inputs",
+    "Pre-replay: correction-types.exit tsc --noEmit zero",
+    "Pre-replay: cold.json 217 successful direct entries",
+    "Pre-replay: git diff --cached --check",
+    "storage-red.log and storage-extra-red.log 12 failed malformed supplied-state controls prior to storage fixes",
+    "storage-focused.log 81 passing including 31 response-req, 9 independent controls, prototype links and incoming request inputs",
+    "storage-types.exit tsc --noEmit zero",
+    "cold.json 217 successful direct entries",
+    "git diff --cached --check"
+  ],
+  "limitations": [
+    "No descriptor reflection, deletion, redefinition or implicit reverse link. Incoming request stream and socket APIs remain unsupported.",
+    "No live network, no Express-specific modeling. Probe uses direct http server registration because app.listen requires separate P268 support.",
+    "Node host feature, no Test262 activation. No full suite in this branch.",
+    "Conservative early unsupported if native prefix altered, inherited request descriptor uncertain or nonwritable. No general ServerResponse constructor semantics or unknown accessor execution.",
+    "Targeted inherited req field checks, no complete supplied-state validation. Restricts attribute maps to ordinary Map and slot values to recognized VM tags."
+  ]
+}

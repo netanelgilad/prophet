@@ -1,0 +1,30 @@
+{
+  "task": "P269",
+  "reviewer": "Codex uppercase_review",
+  "status": "changes requested",
+  "verified": "3aa5221b276d5cf4b2b27b50edff13cd5be74ab7",
+  "head": "3aa5221b276d5cf4b2b27b50edff13cd5be74ab7",
+  "base": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "before": {
+    "src/node/http.ts": "0bbd39d0d4b6cac4dcafae39ec92c628da2ca91506395306bd3fb38645988b78",
+    "src/node/incoming-message.ts": "dd37c3cc38879ac84d9a11d977d87ba9dde96439346da6a06311015809c649da",
+    "test/node-http-response-req.spec.ts": "6341d657d7ce3d017c1399dec6b44953aedae7f2fb915fbf46207a0e5bcc36cb"
+  },
+  "after": {
+    "src/node/http.ts": "0bbd39d0d4b6cac4dcafae39ec92c628da2ca91506395306bd3fb38645988b78",
+    "src/node/incoming-message.ts": "dd37c3cc38879ac84d9a11d977d87ba9dde96439346da6a06311015809c649da",
+    "test/node-http-response-req.spec.ts": "6341d657d7ce3d017c1399dec6b44953aedae7f2fb915fbf46207a0e5bcc36cb"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "282 tests across 12 suites passed including first five independent controls (nonwritable and writable inherited req, repeated deliveries and alias changes incl HEAD and GET snapshots). Additional four malformed-storage controls failed."
+  ],
+  "findings": [
+    "Inherited Object.prototype.req guards fix round 1. A supplied fake attributes Map leaks a raw TypeError. Supplied present but missing descriptor and incomplete key backing/presence fixtures are incorrectly accepted. See review/independent.log and review/scratch/test/p269-independent.spec.ts."
+  ],
+  "limitations": [
+    "No networking. Explicit VM request delivery and detached Node request/response only."
+  ]
+}

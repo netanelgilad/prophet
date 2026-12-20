@@ -609,3 +609,7 @@ The prototype cycle check recognizes verified HTTP request and response prototyp
 ## Inherited apply for HTTP server setup
 
 The modeled createServer and server.listen operations resolve inherited apply. Unsupported receiver and startup states preserve completed alternatives. This adds no new socket or response method behavior.
+
+## Response link to the arriving request
+
+A newly delivered ServerResponse holds its own request link. Later reassignment leaves earlier snapshots and the original method used for HEAD suppression intact. Inherited write restrictions and unknown storage are checked before delivery.

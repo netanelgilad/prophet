@@ -1,8 +1,8 @@
-# Next work after P268
+# Next work after P269
 
 ## Current checkpoint
 
-Exercise the actual application listen method through the CLI.
+Recheck the initialization middleware with actual delivered messages and live aliases.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

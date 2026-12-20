@@ -4007,3 +4007,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain response method metadata, unsupported overloads, lookup scheduling and construction limits. Startup results remain conditional on binding.
 TEST-001 retains [46 historical skips](agent-tasks/P268-http-apply/test262-inventory.json).
 No stable gap closes.
+
+## P269 reconciliation — Response link to the arriving request
+
+HTTP-005 and LIB-001 retain native descriptors, deletion, redefinition, request stream behavior and subsequent changes to native message prototype links. Unsupported initialization does not imply request delivery.
+TEST-001 retains [46 historical skips](agent-tasks/P269-response-request/test262-inventory.json).
+No stable gap closes.

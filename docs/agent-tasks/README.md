@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P269 Response link to the arriving request
+
+[Task](P269-response-request/task.md), [review](P269-response-request/review.md)
+and [validation](P269-response-request/evidence.json). Codex lookahead_review modeled the writable response link and guarded inherited and malformed storage. Root replayed on the corrected setup operations.
+Codex uppercase_review independently reviewed the change.
+
 ## P268 Inherited apply for HTTP server setup
 
 [Task](P268-http-apply/task.md), [review](P268-http-apply/review.md)

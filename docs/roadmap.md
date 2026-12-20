@@ -1497,3 +1497,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P267](agent-tasks/P267-express-handler/task.md) Follow server.listen.apply before delivering the same GET through a modeled HTTP event.
 
 [P268](agent-tasks/P268-http-apply/task.md) Exercise the actual application listen method through the CLI.
+
+[P269](agent-tasks/P269-response-request/task.md) Recheck the initialization middleware with actual delivered messages and live aliases.

@@ -472,3 +472,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P267 Conditional GET handler effects through the Express application](../agent-tasks/P267-express-handler/task.md) — A caller can supply a label to a handler even when the package supplies the routing and query parsing. Both the environment read and the response depend on the same input.
 
 - [P268 Inherited apply for HTTP server setup](../agent-tasks/P268-http-apply/task.md) — The receiver supplied to apply and the function that provided the method can differ. Inspect both before changing server state.
+
+- [P269 Response link to the arriving request](../agent-tasks/P269-response-request/task.md) — A public link may change while an earlier decision such as HEAD body suppression still depends on the original request.
