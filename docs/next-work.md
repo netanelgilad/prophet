@@ -1,8 +1,8 @@
-# Next work after P201
+# Next work after P202
 
 ## Current checkpoint
 
-Check the paths that consume the splice function in unchanged dependencies.
+Check the package-level property path consumer using the unmodified dependency tree.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -338,3 +338,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P200 Three constructor helpers across one input choice](../agent-tasks/P200-constructor-packages/task.md) — Resolving all helper packages is distinct from executing the consumer that combines them.
 
 - [P201 Dense array splice with persistent mutations](../agent-tasks/P201-array-splice/task.md) — A property read and the vector entry for the same selected index must agree before a bulk mutation can return a value.
+
+- [P202 Positive lookahead and decimal backreferences](../agent-tasks/P202-assertion-captures/task.md) — A successful positive assertion discards its internal alternatives while exposing its chosen captures at the original position.

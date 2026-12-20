@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P202 Positive lookahead and decimal backreferences
+
+[Task](P202-assertion-captures/task.md), [review](P202-assertion-captures/review.md)
+and [validation](P202-assertion-captures/evidence.json). Codex root implemented the matcher and package-pattern checks. Codex lookahead_review surveyed and activated the upstream corpus.
+Codex uppercase_review independently reviewed the change.
+
 ## P201 Dense array splice with persistent mutations
 
 [Task](P201-array-splice/task.md), [review](P201-array-splice/review.md)

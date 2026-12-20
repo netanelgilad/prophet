@@ -3605,3 +3605,9 @@ No stable gap closes.
 ARRAY-001, LIB-002 and TEST-001 retain sparse and generic receivers, nonstandard descriptors or species, conversion hooks, uncertain presence and vectors beyond 1,024 elements. Only supported primitive positions are admitted. See the [survey](agent-tasks/P201-array-splice/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P201-array-splice/test262-inventory.json).
 No stable gap closes.
+
+## P202 reconciliation — Positive lookahead and decimal backreferences
+
+REGEXP-001 and TEST-001 retain named captures, lookbehind, legacy numeric escapes, unsupported flags, non-ASCII case folding and open inputs. Existing work, depth, source, capture and input budgets apply. Each compared reference unit consumes work. See the [survey](agent-tasks/P202-assertion-captures/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P202-assertion-captures/test262-inventory.json).
+No stable gap closes.

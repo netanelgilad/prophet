@@ -386,3 +386,7 @@ The CLI evaluates all three constructor helper packages under a finite choice of
 ## Dense array splice with persistent mutations
 
 Dense ordinary arrays now support bounded splice with separate deleted entries and persistent updates visible through aliases.
+
+## Positive lookahead and decimal backreferences
+
+The ordered matcher handles positive lookahead and decimal backreferences. The Boolean path uses that matcher when assertion priority or capture text matters.

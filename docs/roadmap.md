@@ -1325,3 +1325,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P200](agent-tasks/P200-constructor-packages/task.md) Model array splice and ordered regular expression assertions before revisiting get-intrinsic.
 
 [P201](agent-tasks/P201-array-splice/task.md) Check the paths that consume the splice function in unchanged dependencies.
+
+[P202](agent-tasks/P202-assertion-captures/task.md) Check the package-level property path consumer using the unmodified dependency tree.

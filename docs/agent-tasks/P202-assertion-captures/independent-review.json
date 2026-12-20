@@ -1,0 +1,51 @@
+{
+  "task": "P202",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "17dcbb127ec9fdea4c56b2cd257d4c05b5bd1dd8",
+  "head": "8fd39a9b59f48f94c2790465420f436d6429806f",
+  "verified": "8fd39a9b59f48f94c2790465420f436d6429806f",
+  "before": {
+    "src/regexp/matcher.ts": "1fe2b2c3f32c30899e48c56da2b06d020517bceb4848d4209eceffe76ecedf49",
+    "test/regexp-assertion-captures.spec.ts": "0cfbb464102b4e20bf41b8ff6484c5f6c51d5a755558cfa8076ef31990036deb",
+    "test/regexp-exec.spec.ts": "884c1488851171873362baa800f4e013bdd574595cc3ca23134c695b272d9bf7",
+    "test/regexp-negative-lookahead.spec.ts": "ee96b584d086714cba97419dfd4b5f07a91766a878545cf352571a2c6e6db447",
+    "test/regexp-syntax.spec.ts": "caf8bb9ec7aa7c3a039d409a296697f8317ab8bd39c6404038da6904c87b522a",
+    "test/regexp-test.spec.ts": "2932602e577424f4c8059f38f254e4d87f7d97c7dab88fcba6a409de3d3b4e9e",
+    "test/string-match.spec.ts": "4d519f9d90ff84092212229cd95a6a4dd1ae07e0ebb404d3193e700632e061c7",
+    "test/string-replace.spec.ts": "6392bfe16435b2f28cbb34f483a093cbafd5da2d3979a6db4e5bf936b60f0745",
+    "test/string-split.spec.ts": "b90f421c17528bcf15aec2ca9199fbcd2047ca7ff6906b3df1f055fcbc83b84c",
+    "test/test262.spec.ts": "b773fe5f9da989b4948d921d1a9142cf78e6351672d97ef9767766b7b2347ca9"
+  },
+  "after": {
+    "src/regexp/matcher.ts": "1fe2b2c3f32c30899e48c56da2b06d020517bceb4848d4209eceffe76ecedf49",
+    "test/regexp-assertion-captures.spec.ts": "0cfbb464102b4e20bf41b8ff6484c5f6c51d5a755558cfa8076ef31990036deb",
+    "test/regexp-exec.spec.ts": "884c1488851171873362baa800f4e013bdd574595cc3ca23134c695b272d9bf7",
+    "test/regexp-negative-lookahead.spec.ts": "ee96b584d086714cba97419dfd4b5f07a91766a878545cf352571a2c6e6db447",
+    "test/regexp-syntax.spec.ts": "caf8bb9ec7aa7c3a039d409a296697f8317ab8bd39c6404038da6904c87b522a",
+    "test/regexp-test.spec.ts": "2932602e577424f4c8059f38f254e4d87f7d97c7dab88fcba6a409de3d3b4e9e",
+    "test/string-match.spec.ts": "4d519f9d90ff84092212229cd95a6a4dd1ae07e0ebb404d3193e700632e061c7",
+    "test/string-replace.spec.ts": "6392bfe16435b2f28cbb34f483a093cbafd5da2d3979a6db4e5bf936b60f0745",
+    "test/string-split.spec.ts": "b90f421c17528bcf15aec2ca9199fbcd2047ca7ff6906b3df1f055fcbc83b84c",
+    "test/test262.spec.ts": "b773fe5f9da989b4948d921d1a9142cf78e6351672d97ef9767766b7b2347ca9"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "matrix": {
+    "patterns": 1812,
+    "rows": 67044,
+    "offsets": 240996,
+    "errors": []
+  },
+  "checks": [
+    "Frozen archives, tsc --noEmit and git diff --check clean.",
+    "Independent pinned comparison of 1,812 generated patterns in 67,044 rows and 240,996 sticky offsets. Exact match end and capture strings including undefined, Boolean agreement, nested atomic positive and negative assertions, forward/self references, zero-width quantified assertions, capture resets, choices, ASCII case folding, astral input and isolated surrogates.",
+    "Unsupported and budget controls for legacy decimals, lookbehind, named groups, malformed syntax, non-ASCII ignoreCase, length-only matching, source/input/depth/repeat/capture limits, shared scan work and sibling retention after an effectful input conversion. Prior rejections migrated to positive tests with unsupported neighbors retained.",
+    "All 32 new locked Test262 files matched independently in 64 pinned native modes.",
+    "527 passing tests across 15 suites including independent checks and splice. All 64 distinct combined P201 and P202 activation files present once and passed 128 modes."
+  ],
+  "limitations": [
+    "Bounded ordered UTF-16 matching and ASCII-only ignoreCase. Unsupported lookbehind, named references and legacy decimal escapes remain. Independent native replay targeted the newly activated cases, not all inactive files."
+  ],
+  "findings": []
+}
