@@ -466,3 +466,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P264 Register a route on the returned Express application](../agent-tasks/P264-express-get/task.md) — A registered handler has identity and order before it has any observed request effects.
 
 - [P265 Persistent ordinary prototype reassignment](../agent-tasks/P265-ordinary-prototype/task.md) — Prototype identity is part of the execution state. Updating the original object would corrupt prior aliases and alternative paths.
+
+- [P266 Cycle checks on protected HTTP message prototypes](../agent-tasks/P266-http-prototype-tail/task.md) — Knowing that a particular receiver is absent from a hidden prototype chain says nothing about native member values.

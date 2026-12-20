@@ -1488,3 +1488,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P264](agent-tasks/P264-express-get/task.md) Implement persistent prototype changes and verify aliases in historical contexts before dispatching a request.
 
 [P265](agent-tasks/P265-ordinary-prototype/task.md) Check certified request and response prototype tails before attempting direct Express dispatch.
+
+[P266](agent-tasks/P266-http-prototype-tail/task.md) Check the request and response links after initialization by real Express middleware.

@@ -601,3 +601,7 @@ A first borrowed on or addListener call can initialize verified ordinary functio
 ## Preserve the emitter initialization diagnostic
 
 A receiver attached in a later execution state or in another model cannot be used to emit in an earlier state. The unsupported error retains the original diagnostic.
+
+## Cycle checks on protected HTTP message prototypes
+
+The prototype cycle check recognizes verified HTTP request and response prototype prefixes. Property lookup, mutation and invocation retain their own separate restrictions.

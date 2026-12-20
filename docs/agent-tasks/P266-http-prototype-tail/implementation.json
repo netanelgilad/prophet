@@ -1,0 +1,31 @@
+{
+  "task": "P266",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "e0060b5a141a2613eb8a2172c8da41f405eb8799",
+  "head": "e0060b5a141a2613eb8a2172c8da41f405eb8799",
+  "base": "f9be10f44824fb0e5125893972a783fc35e08429",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "238cf49feecd1c786a2134a2e11c176a7a593c6ad8374ad781a07f1218d8a72b",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "238cf49feecd1c786a2134a2e11c176a7a593c6ad8374ad781a07f1218d8a72b",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec-first red on f9be10f: 18 failed, 14 passed before implementation. Four extra pinned-depth and 128-link boundary checks added after correction.",
+    "240 targeted checks in ten suites including 36 new Node HTTP chain checks. v24.21.0 pinned native constructor ancestry, identity, own shadowing, cycles, both concrete branches for conditional cycle. Guarded hidden fields read, in and assignment, heap mutation, spoofed and copied identities, altered native records and foreign Object.prototype tails.",
+    "git diff --check, tsc --noEmit and full active test/test262.spec.ts: 7080 passed, 46 pre-existing skipped. This is a Node-only admission certificate with no additional Test262 surface."
+  ],
+  "findings": [],
+  "limitations": [
+    "Cycle checking for ordinary receivers only, with four fixed pinned native HTTP levels verified as a protected prefix before live Object.prototype. No new inherited key, descriptor or write permissions. No native prototype exposure, HTTP request delivery or actual transport assertions. 128 total prototype links and pre-existing selection budgets retained. Express integration maintained separately by parent."
+  ]
+}

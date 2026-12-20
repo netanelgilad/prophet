@@ -1,0 +1,33 @@
+{
+  "task": "P266",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "f9be10f44824fb0e5125893972a783fc35e08429",
+  "head": "e0060b5a141a2613eb8a2172c8da41f405eb8799",
+  "verified": "e0060b5a141a2613eb8a2172c8da41f405eb8799",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "238cf49feecd1c786a2134a2e11c176a7a593c6ad8374ad781a07f1218d8a72b",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "238cf49feecd1c786a2134a2e11c176a7a593c6ad8374ad781a07f1218d8a72b",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Source review of stored native identities, protected records, 128-object limit, aliases, heap override and Object.prototype tail checks.",
+    "Clean archive typecheck and 36 focused tests pass, including pinned four-level native prefixes and descriptor stops.",
+    "155 passed in 5 suites including 28 independent extra controls (review-extra.txt), 16 extra pinned Node observations on borrowed references and cyclic and acyclic rewrites, both outcomes of joined links. No network connections.",
+    "Hidden metadata tampering, changed record identities, prototype and symbol additions, stale heap tail and side-effecting getters preserve a supported sibling without a host read.",
+    "10 active Object.setPrototypeOf Test262 modes green, 7116 unrelated filtered."
+  ],
+  "limitations": [
+    "This approval covers only the four-file HTTP prefix delta. Inherited P265 condition metadata issue tracked separately in p265/review-round1.json.",
+    "Guard checks native record field identities for cycle detection only. No additional authorization for intermediate constructors, inherited descriptors, hidden parent reads, registration or dispatch."
+  ]
+}

@@ -1,8 +1,8 @@
-# Next work after P265
+# Next work after P266
 
 ## Current checkpoint
 
-Check certified request and response prototype tails before attempting direct Express dispatch.
+Check the request and response links after initialization by real Express middleware.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

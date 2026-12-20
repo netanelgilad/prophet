@@ -1,0 +1,31 @@
+{
+  "task": "P266",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "4f040b20653e60543da86c831b895687934be0ce",
+  "head": "4671bfbaddff3005773ca36e58262ff723e7616c",
+  "verified": "4671bfbaddff3005773ca36e58262ff723e7616c",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "ce0d306bbd4174019eb6f3e3387be7f283cd92b0e280086be1552b5dc43c575e",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "ce0d306bbd4174019eb6f3e3387be7f283cd92b0e280086be1552b5dc43c575e",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Patch-id matches originally reviewed f9be10f..e0060b5. Source review retained in review-round1.json. Fresh archive tsc --noEmit passed.",
+    "212 tests across 5 suites pass, including complete ordinary and HTTP prototype specs with both independent probes appended, lifecycle controls and standard object setPrototypeOf. Covers 16 additional pinned Node alias and cyclic rewrite observations, record tampering and all seven P265 blockers.",
+    "Six new combined probes reject unsafe supplied conditions, nested fact getters and numerical operand getters before native prefix traversal, keeping the normal sibling for both HTTP classes. See review-joined.txt.",
+    "10 active whole-file Object.setPrototypeOf modes green, 7116 unrelated filtered."
+  ],
+  "limitations": [
+    "Native prefix depth and identities justify cycle checks only. Hidden constructors, unknown fields, unsupported descriptors and unsupported supplied collection facts remain guarded. No HTTP dispatch or full-suite claim."
+  ]
+}

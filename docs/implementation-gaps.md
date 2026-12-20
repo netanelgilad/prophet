@@ -3989,3 +3989,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain opaque and exotic chains, supplied collection-region facts, bounds on prototype traversal and concrete-chain requirements for some consumers. Unresolved links cannot establish that a cycle is absent. See the [survey](agent-tasks/P265-ordinary-prototype/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P265-ordinary-prototype/test262-inventory.json).
 No stable gap closes.
+
+## P266 reconciliation — Cycle checks on protected HTTP message prototypes
+
+HTTP-005 and LIB-001 retain opaque field and method behavior. Native prefix counts only inform cycle checks. A changed chain, forged identity or unsupported ordinary target cannot reuse this certificate.
+TEST-001 retains [46 historical skips](agent-tasks/P266-http-prototype-tail/test262-inventory.json).
+No stable gap closes.
