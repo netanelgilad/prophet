@@ -104,7 +104,21 @@ for (const exec of ['Object.prototype.exec = function() { return null; };', ''])
   });
 }
 
-for (const source of ['a|(?=a)', '(?:a|(a)\\1){0}', 'a|\\q', 'a|[\\d-a]', '(?:a|\\b)*']) {
+for (const source of ['a|(?=a)', '(?:a|(a)\\1){0}']) {
+  test("ordered matching preserves conversion before a successful or unused alternative " + source, () => {
+    const script = 'let trace = ""; const r = /' + source + '/; ' +
+      'r.lastIndex = {valueOf() { trace += "i"; return 0; }}; ' +
+      'const answer = r.test({toString() { trace += "s"; return "a"; }});';
+    const expected = native(script + 'process.stdout.write(JSON.stringify({trace,answer}));');
+    expect(expected).toEqual({trace:"si",answer:true});
+    const [completion, after] = evaluateCode(script, nodeInitialExecutionContext);
+    expect(completion).toBe(Undefined);
+    expect(after.value.scope.trace).toMatchObject({value:expected.trace});
+    expect(after.value.scope.answer).toMatchObject({value:expected.answer});
+  });
+}
+
+for (const source of ['a|(?<=a)', '(?:a|(a)\\2){0}', 'a|\\q', 'a|[\\d-a]', '(?:a|\\b)*']) {
   test("unsupported syntax cannot hide in successful/unexecuted alternative: " + source, () => {
     const [completion, after] = evaluateCode('let trace = ""; const r = /' + source + '/; r.lastIndex = {valueOf() { trace = trace + "i"; return 0; }}; r.test({toString() { trace = trace + "s"; return "a"; }});', nodeInitialExecutionContext);
     expect(completion).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
