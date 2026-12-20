@@ -1,6 +1,6 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
-import { setVariablesInScope, TExecutionContext } from "../src/execution-context/ExecutionContext";
+import { ExecutionContext, setVariablesInScope, TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { defineDataProperty, getProperties } from "../src/execution-context/Heap";
 import { createHTTPModel } from "../src/node/http";
 import { ESString } from "../src/string/String";
@@ -196,3 +196,43 @@ test("a supplied host getter on the inherited writable flag is never executed", 
   expect(result[0]).toMatchObject({ kind: "unsupported" });
   expect(result[1] === initial).toBe(true);
 });
+
+for (const problem of ["unbranded map", "missing descriptor", "unbacked presence", "host getter",
+  "invalid presence", "getter choice", "stack-accessor", "filtered-stack-accessor",
+  "arguments-accessor", "prototype-accessor", "undefined slot", "invalid flags"]) {
+  test("rejects malformed inherited req storage before dispatch: " + problem, () => {
+    const { ready, send } = listen("res.checked = true;");
+    const parent = getObjectPrototype();
+    const heap = new Map(ready.value.heap!);
+    const properties = { ...parent.properties };
+    const attributes = new Map<string, any>();
+    const presence = {};
+    let reads = 0;
+    if (problem === "missing descriptor") {
+      properties.req = ESString("old");
+      attributes.set("req", undefined);
+    }
+    if (problem === "unbacked presence") Object.assign(presence, { req: ESBoolean(true) });
+    if (problem === "invalid presence") Object.assign(presence, { req: ESString("yes") });
+    if (problem === "host getter") Object.defineProperty(presence, "req", {
+      enumerable: true, get() { reads++; return ESBoolean(true); }
+    });
+    if (problem === "getter choice") properties.req = {
+      type: "choice", expression: { kind: "select", condition: ESBoolean(), consequent: ESString("old"),
+        alternate: { type: "function-getter" } }
+    } as any;
+    if (problem.endsWith("-accessor")) properties.req = { type: problem } as any;
+    if (problem === "undefined slot") Object.assign(properties, { req: undefined });
+    if (problem === "invalid flags") {
+      properties.req = ESString("old");
+      attributes.set("req", { writable: ESBoolean(true) });
+    }
+    heap.set(parent, { properties, presence,
+      attributes: problem === "unbranded map" ? Object.create(Map.prototype) : attributes });
+    const initial = ExecutionContext({ ...ready.value, heap });
+    const { result } = send(initial);
+    expect(reads).toBe(0);
+    expect(result[0]).toMatchObject({ kind: "unsupported" });
+    expect(result[1] === initial).toBe(true);
+  });
+}

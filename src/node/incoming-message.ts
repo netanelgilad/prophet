@@ -1,3 +1,4 @@
+import { assertJoinedExpression } from "../array/joined-write";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { getObjectPrototype } from "../Object/prototype";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
@@ -5,7 +6,7 @@ import { fixedOpaquePrefixDepth, opaqueReference, registerFixedOpaquePrefix, reg
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
 import { hasInstanceSymbol, registerInheritedSymbols } from "../Object/wellKnownSymbols";
-import { ESNull, WithProperties } from "../types";
+import { Any, ESNull, WithProperties } from "../types";
 import { createOpaqueHostFunction } from "./opaque";
 import { isRequestExtension } from "./request-properties";
 import { isResponseExtension } from "./response-properties";
@@ -59,7 +60,7 @@ export function checkResponseRequestWrite(prototype: WithProperties, context: TE
     if (!record || typeof record !== "object") return stop();
     const slot = Object.getOwnPropertyDescriptor(record, name);
     if (!slot) return name in (record as object) ? stop() : undefined;
-    if (!("value" in slot)) return stop();
+    if (!slot.enumerable || !("value" in slot)) return stop();
     return slot.value;
   }
   const heap = context.value.heap;
@@ -68,15 +69,48 @@ export function checkResponseRequestWrite(prototype: WithProperties, context: TE
   const entry = heap && heap.get(tail);
   if (data(tail, "prototype") !== ESNull || data(tail, "propertyAccess") ||
       entry && data(entry, "functionPrototype") !== undefined) return stop();
+  // Inspect only this field. No other prototype properties are copied,
+  // and no supplied guard has to be evaluated to allow an own shadow.
+  function flag(value: unknown) {
+    if (data(value, "type") !== "boolean") return stop();
+    const bit = data(value, "value");
+    if (bit !== undefined && typeof bit !== "boolean") return stop();
+    return bit;
+  }
   const table = data(entry || tail, "properties");
   const inherited = data(table, "req");
-  if (inherited !== undefined && data(inherited, "type") === "function-getter") return stop();
+  const backed = Object.prototype.hasOwnProperty.call(table, "req");
+  if (backed) {
+    // A conditional data value can hide an accessor on either arm. Check
+    // expression edges before the shared bounded walker reads them.
+    assertJoinedExpression(inherited as Any, undefined, stop, value => {
+      const kind = data(value, "type");
+      if (typeof kind !== "string" || !["undefined", "null", "boolean", "number", "string",
+        "symbol", "object", "array", "function", "choice"].includes(kind)) return stop();
+      const expr = data(value, "expression");
+      if (expr === undefined && kind !== "choice") return;
+      const operation = data(expr, "kind");
+      if (kind === "choice" && operation !== "select") return stop();
+      if (operation === "select") flag(data(expr, "condition"));
+      for (const key of ["condition", "consequent", "alternate", "left", "right", "refinement",
+        "operand", "index", "start", "end"]) data(expr, key);
+    });
+  }
+  const presence = entry && data(entry, "presence");
+  if (presence !== undefined) {
+    const bit = data(presence, "req");
+    if (Object.prototype.hasOwnProperty.call(presence, "req") && flag(bit) !== false && !backed) return stop();
+  }
   const attributes = entry && data(entry, "attributes");
   if (attributes === undefined) return;
-  if (!(attributes instanceof Map)) return stop();
+  if (!(attributes instanceof Map) || Object.getPrototypeOf(attributes) !== Map.prototype ||
+      Reflect.ownKeys(attributes).length) return stop();
+  let hasDescriptor: boolean;
+  try { hasDescriptor = Map.prototype.has.call(attributes, "req"); }
+  catch { return stop(); }
+  if (!hasDescriptor) return;
   const descriptor = Map.prototype.get.call(attributes, "req");
-  if (descriptor !== undefined) {
-    const writable = data(descriptor, "writable");
-    if (data(writable, "type") !== "boolean" || data(writable, "value") !== true) return stop();
-  }
+  if (!backed || flag(data(descriptor, "writable")) !== true) return stop();
+  flag(data(descriptor, "enumerable"));
+  flag(data(descriptor, "configurable"));
 }
