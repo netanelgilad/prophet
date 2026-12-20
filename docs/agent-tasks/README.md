@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P226 Finite conditional array layouts in joins
+
+[Task](P226-join-layouts/task.md), [review](P226-join-layouts/review.md)
+and [validation](P226-join-layouts/evidence.json). Codex uppercase_review recovered finite ordinary layouts from branch-specific heap facts.
+Codex root independently reviewed the change.
+
 ## P225 Filesystem Stats identity and Date observations
 
 [Task](P225-stats-identity/task.md), [review](P225-stats-identity/review.md)

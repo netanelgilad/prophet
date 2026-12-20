@@ -1,0 +1,35 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/Array/prototype/join/S15.4.4.5_A1.1_T1.js": "9ee7c85c352454bd45a56f2d38ab3087413c6f681528117ab6cdcf51edf7b31a",
+    "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T1.js": "9b68e0eb1ae1fcd25417807d9bbcfadd3f70ae73f38f326875512e0e354052c0",
+    "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T2.js": "b67ebc24e9e757bb5e2b9c78a640384e8a864d5b7b2de95a03cb73668df700a4",
+    "built-ins/Array/prototype/join/S15.4.4.5_A1.3_T1.js": "eaedff687d059d10b39f2f00ff04e2da4eda3f2adeafa843068c9967cf806fc8",
+    "built-ins/Array/prototype/join/S15.4.4.5_A2_T1.js": "c9e0f69451a2b5813fe834a6dd2d66f96f61fbdf8d562ea8d3ac40def638b0d9",
+    "built-ins/Array/prototype/join/S15.4.4.5_A2_T2.js": "9409d0a9173e6c68fcefa43d76adae6748dfc90d47b57944e3649f2c6eb058b6",
+    "built-ins/Array/prototype/join/S15.4.4.5_A2_T3.js": "105abb20b042ba8fee5f23acbbf59001fe7d3cb2b2eab34871ed2a0130ef5d61",
+    "built-ins/Array/prototype/join/S15.4.4.5_A2_T4.js": "cda4d36f974b903e8899a89c1db6836595f521eccafd1d4ff22d0eb939344bb0",
+    "built-ins/Array/prototype/join/S15.4.4.5_A3.1_T1.js": "5d1abd5c8fa4c79b476ce950ca735071c5f2060140fde379008b2e8fbbca1d28",
+    "built-ins/Array/prototype/join/S15.4.4.5_A3.1_T2.js": "74e2e08e15e5ae31486f10cb87dd5404282052a89d968470ba418cf2197bb767",
+    "built-ins/Array/prototype/join/S15.4.4.5_A3.2_T1.js": "f79b38903845a0b398aed204215c99e9a664be35139672f2c4d61804cfad9e80",
+    "built-ins/Array/prototype/join/S15.4.4.5_A3.2_T2.js": "4e553dc7073a60c3a4a15987afec7cc55152b4a71e3b2d8770d8c7cbc0163dc5",
+    "built-ins/Array/prototype/join/S15.4.4.5_A4_T3.js": "918953682e3d577215f294843b62bb822ee3ab387785ad30e97caf8311443d52",
+    "built-ins/Array/prototype/join/S15.4.4.5_A5_T1.js": "75f85ee436a773aa9fd97b7d37c904dbe89be9746a1891afe4ef9d90693b254f",
+    "built-ins/Array/prototype/join/S15.4.4.5_A6.6.js": "76ce3093695788ba4acc7395b71f7d22c22db155a2d03f5f72ebec0f8e40b59d",
+    "built-ins/Array/prototype/join/S15.4.4.5_A6.7.js": "8b04b9faf904d6efb631d15600e4f197887e28324b4b926c86406b9f1988af23",
+    "built-ins/Array/prototype/join/length.js": "3cc74214ac4e4d67e24e48af018a659247c48b4dab9d9d8e78be13b467f3dbac",
+    "built-ins/Array/prototype/join/name.js": "43f76e733184fb0265529f12f55aaae79a23a7f4c69b57c41e138fe8dcb43091",
+    "built-ins/Array/prototype/join/prop-desc.js": "d83e8a2ed942c82fc6938de0d6d903a944fe71213030c67877c32d666b41918e"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "assertRelativeDateMs.js": "fe643636f82b6ebd20bacc038ae355e0795cf8ca7ad2af3e7dfb2b38fde2def1",
+    "compareArray.js": "a83b0e9cec2afa8571c5b6260403cf1c81761111e8004e5a15a45c28c8a32dcd",
+    "dateConstants.js": "6e0bd1b3b2519556706a1a5eea9c6c262e9f1c5ad833eae01686b8c6712a6e4d",
+    "detachArrayBuffer.js": "d0e1f6420f96ad49a08452df4889f4cbf77fc62c7fde2db848e4a42d5b2115d5",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5",
+    "testTypedArray.js": "a3d4a37cb5b946a857b513c06196f085e898f0b468fe56adf23d185767642fec"
+  }
+}

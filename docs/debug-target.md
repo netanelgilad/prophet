@@ -482,3 +482,7 @@ The crypto import is shared by both builtin spellings. Operations remain unresol
 ## Filesystem Stats identity and Date observations
 
 File stats retain the wrapper prototype and the native modification Date. The etag file path can use the captured Date.
+
+## Finite conditional array layouts in joins
+
+The merged Unicode example proves both expected values and refutes the swapped pair. Different loop counts need distinct layouts.

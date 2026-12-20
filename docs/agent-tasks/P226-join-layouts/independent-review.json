@@ -1,0 +1,27 @@
+{
+  "task": "P226",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "ad6f11a4b5fe78f745ded9c816512bc3bb060ec3",
+  "head": "1c9ba2221da56abb36c21bb94fa699d6b037720c",
+  "verified": "1c9ba2221da56abb36c21bb94fa699d6b037720c",
+  "before": {
+    "src/array/join.ts": "4d17a848da656cffe079ba26c11926f92e644442624e204e43ddff30e8ae1bf0",
+    "src/array/joined-write.ts": "3ead8617ec60832085770e53426e23bbbc63219d6e59b6f6e0be63dfdb17e281",
+    "test/array-join.spec.ts": "facdd25fd4b3ca61fe5f31e02928feb43a6bf3afcf9d12408f22aff5a7e473ad",
+    "test/express-import.spec.ts": "e4f96a737520a905dd058b536a139600e74bd518f0eedf1a4cddfb93daef5bd6"
+  },
+  "after": {
+    "src/array/join.ts": "4d17a848da656cffe079ba26c11926f92e644442624e204e43ddff30e8ae1bf0",
+    "src/array/joined-write.ts": "3ead8617ec60832085770e53426e23bbbc63219d6e59b6f6e0be63dfdb17e281",
+    "test/array-join.spec.ts": "facdd25fd4b3ca61fe5f31e02928feb43a6bf3afcf9d12408f22aff5a7e473ad",
+    "test/express-import.spec.ts": "e4f96a737520a905dd058b536a139600e74bd518f0eedf1a4cddfb93daef5bd6"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed reconstruction from complete heap entries and explicit guards for inaccessible, malformed or unbounded layouts. 23 selected array and real package tests passed. Independently checked alias writes at eight indices with three separators against pinned Node in 24 cases."
+  ],
+  "limitations": [
+    "Finite ordinary storage only. Guarded presence, inherited indices, conversion hooks and resources may still stop."
+  ]
+}

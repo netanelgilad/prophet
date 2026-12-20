@@ -1,8 +1,8 @@
-# Next work after P225
+# Next work after P226
 
 ## Current checkpoint
 
-Check downstream import identity and guarded input alternatives.
+Exercise middleware query parsing and its downstream caller effects.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

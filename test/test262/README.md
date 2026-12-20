@@ -734,3 +734,5 @@ In `S11.13.2_A6.7_T1` and `S11.13.2_A6.9_T1`, direct eval introduces a local
 updates the outer binding and leaves the local value at 2. In both modes of
 `S11.13.2_A7.7_T4` and `S11.13.2_A7.9_T4`, Node converts the computed
 property key twice. Prophet uses the key captured on the first read.
+
+[P226 survey](../../docs/agent-tasks/P226-join-layouts/candidates.json) — 8 of 19 complete files pass. The active corpus grows by 0 files and 0 variants.

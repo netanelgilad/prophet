@@ -1,0 +1,34 @@
+{
+  "task": "P226",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "1c9ba2221da56abb36c21bb94fa699d6b037720c",
+  "head": "1c9ba2221da56abb36c21bb94fa699d6b037720c",
+  "base": "ad6f11a4b5fe78f745ded9c816512bc3bb060ec3",
+  "before": {
+    "src/array/join.ts": "4d17a848da656cffe079ba26c11926f92e644442624e204e43ddff30e8ae1bf0",
+    "src/array/joined-write.ts": "3ead8617ec60832085770e53426e23bbbc63219d6e59b6f6e0be63dfdb17e281",
+    "test/array-join.spec.ts": "facdd25fd4b3ca61fe5f31e02928feb43a6bf3afcf9d12408f22aff5a7e473ad",
+    "test/express-import.spec.ts": "e4f96a737520a905dd058b536a139600e74bd518f0eedf1a4cddfb93daef5bd6"
+  },
+  "after": {
+    "src/array/join.ts": "4d17a848da656cffe079ba26c11926f92e644442624e204e43ddff30e8ae1bf0",
+    "src/array/joined-write.ts": "3ead8617ec60832085770e53426e23bbbc63219d6e59b6f6e0be63dfdb17e281",
+    "test/array-join.spec.ts": "facdd25fd4b3ca61fe5f31e02928feb43a6bf3afcf9d12408f22aff5a7e473ad",
+    "test/express-import.spec.ts": "e4f96a737520a905dd058b536a139600e74bd518f0eedf1a4cddfb93daef5bd6"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "13 selected failures before runtime edits. Additional deep guard and unmodeled inherited index regressions reproduced on initial implementation before tightening.",
+    "230/230 tests in 9 relevant suites including array-join, joined-array-writes and review, arrays, push, symbolic arrays and strings, branch state, bitwise binary. Includes pinned native outcomes and explicit unsupported conversion alternatives.",
+    "Unchanged nested Express qs compares pair \ud83d\ude80 and BMP \u00e9\u20ac query with exact percent encoding, both correct and swapped outcomes via Node, VM and CLI graph. Tests:       18 skipped, 7 passed, 25 total",
+    "git diff --check, typecheck and fresh CLI --help passed.",
+    "Complete 19-file Array/prototype/join survey matched yarn.lock revision 47bf9d1db9f6e7632120ac1b1946ad092e6c214e and archive hashes. 8 existing whole green files remain activated, 16/16 active modes passed. 11 inactive including 3 metadata blocks. Pinned Node 38/38 modes passed."
+  ],
+  "limitations": [
+    "Only complete ordinary array storage from the current heap can supply a missing vector. Unknown layouts, missing values for present slots, unsupported conversions, custom hooks and sparse inherited values remain guarded. Unknown primitive text stays open.",
+    "Bounded to 65536 positions per rebuilt vector, sharing visit budget 262144 across scans and guards, 16 split depth, 256 attempts, 32 nested arrays, 1048576 UTF-16 units. Reused joined expression limit 1024 nodes, 32 depth. No claim of full application analysis. Root owns full suite."
+  ],
+  "nativeMismatches": []
+}

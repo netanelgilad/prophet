@@ -3749,3 +3749,9 @@ No stable gap closes.
 FS-001 and LIB-001 retain direct Stats construction, unmodeled fields including raw mtimeMs and non-file overloads. Explicitly declared file facts retain their earlier contract. Acquisition is limited to the observed filesystem snapshot.
 TEST-001 retains [46 historical skips](agent-tasks/P225-stats-identity/test262-inventory.json).
 No stable gap closes.
+
+## P226 reconciliation — Finite conditional array layouts in joins
+
+SYM-001 and LIB-001 retain unclassified arrays, unknown inherited slots, conversion hooks and unbounded layout sizes. Reconstruction requires known storage with at most 65536 positions and shares the existing join budgets. See the [survey](agent-tasks/P226-join-layouts/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P226-join-layouts/test262-inventory.json).
+No stable gap closes.
