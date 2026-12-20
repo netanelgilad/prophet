@@ -1,0 +1,23 @@
+{
+  "task": "P240",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "0a68b4faed35e8d9e33b6e8b20b2d344d7610fef",
+  "head": "898a4dfc961d80699d72d7ef185b0011cb1619af",
+  "verified": "898a4dfc961d80699d72d7ef185b0011cb1619af",
+  "before": {
+    "test/express-import.spec.ts": "ebfa1bb59c4d97ec4116c90f4f7ed6dc163bdd9f0e34137ab6b1599ffe410554"
+  },
+  "after": {
+    "test/express-import.spec.ts": "ebfa1bb59c4d97ec4116c90f4f7ed6dc163bdd9f0e34137ab6b1599ffe410554"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc, direct request module with inverted raw LOAD condition, native protocol chain and descriptor, exact wrapped frames 521:2 and 307:0, explicit skipped env-only path. Initial probe assumed fork orientation followed raw LOAD selector, then corrected to resolve actual comparison and check original input under each branch.",
+    "Separate native full import observed request.js Error.captureStackTrace caller sites 17,150,167,184 followed by Object.defineProperty at physical 520 from 306 then capture 454. Three extra deprecate wrappers account for 17 to 20 total. Checked root focused.log, focused.head and focused.exit for this exact SHA on expensive joined imports, no duplicate replay here."
+  ],
+  "limitations": [
+    "Incomplete at protocol getter definition. No getter invocation or full suite."
+  ]
+}

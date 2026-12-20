@@ -1412,3 +1412,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P238](agent-tasks/P238-form-data-import/task.md) Model fresh getter definitions and recheck both transport choices.
 
 [P239](agent-tasks/P239-var-instantiation/task.md) Profile parameter setup independently before changing calls.
+
+[P240](agent-tasks/P240-express-protocol/task.md) Evaluate fresh getter descriptors with inherited receivers.

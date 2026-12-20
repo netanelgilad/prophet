@@ -35,6 +35,12 @@ Published [P197 through P203](P203-intrinsic-lookup/publication.json) together o
 
 Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
 
+## P240 Protocol getter definition in unchanged Express
+
+[Task](P240-express-protocol/task.md), [review](P240-express-protocol/review.md)
+and [validation](P240-express-protocol/evidence.json). Codex root updated both Express import paths and pinned the native descriptor shape.
+Codex exec_review independently reviewed the change.
+
 ## P239 Batch creation of hoisted variable bindings
 
 [Task](P239-var-instantiation/task.md), [review](P239-var-instantiation/review.md)

@@ -3833,3 +3833,9 @@ No stable gap closes.
 SYM-001 retains larger startup costs and incomplete parameter environments. A destructured default with a closure and a colliding var triggers a preexisting assertion in both revisions.
 TEST-001 retains [46 historical skips](agent-tasks/P239-var-instantiation/test262-inventory.json).
 No stable gap closes.
+
+## P240 reconciliation — Protocol getter definition in unchanged Express
+
+TARGET-001 and LIB-001 retain getter installation, subsequent response initialization and dispatch. The 300000 step and zero event horizon still apply.
+TEST-001 retains [46 historical skips](agent-tasks/P240-express-protocol/test262-inventory.json).
+No stable gap closes.

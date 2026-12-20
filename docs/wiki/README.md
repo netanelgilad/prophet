@@ -414,3 +414,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P238 Conditional form-data import and offline submission controls](../agent-tasks/P238-form-data-import/task.md) — The import path can encounter stream prototype accessors before a caller creates a form.
 
 - [P239 Batch creation of hoisted variable bindings](../agent-tasks/P239-var-instantiation/task.md) — A group of absent bindings can be published before observable initializers run. Existing arguments and parameters keep their bindings.
+
+- [P240 Protocol getter definition in unchanged Express](../agent-tasks/P240-express-protocol/task.md) — Definition of a getter is a separate operation from calling it with a request receiver.
