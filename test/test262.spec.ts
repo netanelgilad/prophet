@@ -13,6 +13,9 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  // Non-enumerable metadata on strict function declarations.
+  "language/statements/function/13.2-23-s.js",
+  "language/statements/function/13.2-27-s.js",
   // P197 empty async function expressions and their intrinsic links.
   "built-ins/AsyncFunction/AsyncFunction.js",
   "built-ins/AsyncFunction/AsyncFunctionPrototype-prototype.js",

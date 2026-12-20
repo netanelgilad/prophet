@@ -1,5 +1,6 @@
 import { getFunctionPrototype } from "../Function/prototype";
-import { opaqueStrings } from "../execution-context/opaque-reference";
+import { functionDefinition, hasInitialFunctionTable } from "../Function/definition";
+import { isOpaqueReference, opaqueStrings } from "../execution-context/opaque-reference";
 import { loopCompletion } from "./completion";
 import { ESTree } from "cherow";
 import { evaluate, mapCompletions, bindNormal } from "../evaluate";
@@ -99,6 +100,40 @@ function presenceInChain(head: Any, key: string, context: TExecutionContext): Br
     });
 }
 
+// Source functions have only hidden initial own names. Ordinary, strict,
+// and arrow functions can differ in which ones exist. No such difference
+// matters while both intrinsic ancestors contribute no enumerable keys.
+// This is only a for-in certificate, never a complete list of descriptors.
+function requireEmptyFunctionChain(value: Any, context: TExecutionContext): void {
+  const fn = value as WithProperties;
+  const parent = getFunctionPrototype(), root = getObjectPrototype();
+  const heap = context.value.heap;
+  function metadata(target: WithProperties, allowed: string[]) {
+    const wrapper = Object.getOwnPropertyDescriptor(target, "properties");
+    const table = wrapper && wrapper.value;
+    if (!table || typeof table !== "object" || isOpaqueReference(target) ||
+        Object.getPrototypeOf(table) !== Object.prototype) return false;
+    if (target === fn && (!Object.prototype.hasOwnProperty.call(table, "name") ||
+        !Object.prototype.hasOwnProperty.call(table, "length"))) return false;
+    return Reflect.ownKeys(table).every(key => {
+      const slot = Object.getOwnPropertyDescriptor(table, key)!;
+      return typeof key === "string" && allowed.includes(key) && !!slot.enumerable && !!slot.value;
+    });
+  }
+  const parentLink = Object.getOwnPropertyDescriptor(parent, "prototype");
+  const rootLink = Object.getOwnPropertyDescriptor(root, "prototype");
+  if (!hasInitialFunctionTable(fn) || fn.unknownProperties || fn.propertyAccess || fn.hostSlots ||
+      fn.unmodeledPrototype || fn.unmodeledOwnPropertyInspection || fn.wellKnownSymbols ||
+      heap && (heap.has(fn) || heap.has(parent) || heap.has(root)) ||
+      "prototype" in fn || !parentLink || parentLink.value !== root ||
+      !rootLink || !rootLink.value || !isESNull(rootLink.value) ||
+      !metadata(fn, ["length", "name", "prototype"]) ||
+      !metadata(parent, ["constructor", "bind", "call", "apply", "toString"]) ||
+      !metadata(root, ["constructor", "__proto__", "valueOf", "toString", "hasOwnProperty", "propertyIsEnumerable"])) {
+    throw new UnsupportedAnalysisError("For-in requires an unchanged interpreted function and intrinsic prototypes");
+  }
+}
+
 // Snapshot the chain's enumerable string keys, own before inherited, first
 // occurrence winning. The continuation receives the deduplicated key list.
 function withChainKeys(head: Any, context: TExecutionContext,
@@ -109,6 +144,10 @@ function withChainKeys(head: Any, context: TExecutionContext,
     walkContext: TExecutionContext, depth = 0): BranchResult => {
     if (depth > 64) throw new ExecutionBudgetError("For-in prototype depth exceeds 64");
     if (isUndefined(current) || isESNull(current)) return continuation(visible, walkContext);
+    if (functionDefinition(current)) {
+      requireEmptyFunctionChain(current, walkContext);
+      return continuation(visible, walkContext);
+    }
     const listed = opaqueStrings(current);
     if (listed) {
       // Registered host exports have no inherited enumerable string keys in
