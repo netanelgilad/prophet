@@ -1,8 +1,8 @@
-# Next work after P266
+# Next work after P267
 
 ## Current checkpoint
 
-Check the request and response links after initialization by real Express middleware.
+Follow server.listen.apply before delivering the same GET through a modeled HTTP event.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

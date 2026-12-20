@@ -1490,3 +1490,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P265](agent-tasks/P265-ordinary-prototype/task.md) Check certified request and response prototype tails before attempting direct Express dispatch.
 
 [P266](agent-tasks/P266-http-prototype-tail/task.md) Check the request and response links after initialization by real Express middleware.
+
+[P267](agent-tasks/P267-express-handler/task.md) Follow server.listen.apply before delivering the same GET through a modeled HTTP event.

@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P267 Conditional GET handler effects through the Express application
+
+[Task](P267-express-handler/task.md), [review](P267-express-handler/review.md)
+and [validation](P267-express-handler/evidence.json). Codex root supplied direct request and response objects and compared the original Express pipeline with pinned Node.
+Codex uppercase_review independently reviewed the change.
+
 ## P266 Cycle checks on protected HTTP message prototypes
 
 [Task](P266-http-prototype-tail/task.md), [review](P266-http-prototype-tail/review.md)

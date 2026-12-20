@@ -1,0 +1,42 @@
+{
+  "task": "P267",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "fd9d9884d2f953a15077b685eb69ebfd2466e39a",
+  "head": "fd9d9884d2f953a15077b685eb69ebfd2466e39a",
+  "base": "3a1f93535ec074cfc5ee9a740b8aac9643d34a75",
+  "before": {
+    "test/express-import.spec.ts": "03f53f12107655f57f0ff87ab95c59b4167943092dfa6f04db3cf8025a73cb5f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "03f53f12107655f57f0ff87ab95c59b4167943092dfa6f04db3cf8025a73cb5f"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed on both candidate and corrected P265 integration.",
+    "Pinned Node v24.21.0, VM and decoded CLI matched /ticket and independently reversed URL selector on /entry-alt?ticket=denied vs open and LABEL alt-label-37. Verified exactly one handler, request and response identity, parsed query, response header and body, conditional LABEL read at guest entry, and both call/return histories. Native listen and connect tripwires retained.",
+    "Replayed on 543d3a4 (checked all six aggregate paths against frozen files). Both dispatch controls passed and all 117 ordinary, HTTP and Object.setPrototypeOf checks green."
+  ],
+  "findings": [],
+  "limitations": [
+    "Direct matched GET application call on plain caller-supplied objects with in-memory response methods. No networking, server listener delivery, absent route, or arbitrary query proof. Test filtering intentionally excluded unrelated cases."
+  ],
+  "merged": "543d3a4090fe5b93770bd26d9488ae5d942b7a42",
+  "mergedBefore": {
+    "src/Object/setPrototypeOf.ts": "ce0d306bbd4174019eb6f3e3387be7f283cd92b0e280086be1552b5dc43c575e",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/express-import.spec.ts": "03f53f12107655f57f0ff87ab95c59b4167943092dfa6f04db3cf8025a73cb5f",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950"
+  },
+  "mergedAfter": {
+    "src/Object/setPrototypeOf.ts": "ce0d306bbd4174019eb6f3e3387be7f283cd92b0e280086be1552b5dc43c575e",
+    "src/execution-context/opaque-reference.ts": "a3afacc9f2b356bde3756b45235f348c92d85709184ae4774f993c4ba18a7ff5",
+    "src/node/incoming-message.ts": "cc8e2215bdaf98614b5bc5e015c4ea8f5912add6248535fd03042acbd5863a7b",
+    "test/express-import.spec.ts": "03f53f12107655f57f0ff87ab95c59b4167943092dfa6f04db3cf8025a73cb5f",
+    "test/node-http-prototype-links.spec.ts": "f84b1e0c35d6bc5f3de83c27f34590ebd5e32cddee2dc680536268182ada35c3",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950"
+  }
+}

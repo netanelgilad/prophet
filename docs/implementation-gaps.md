@@ -3995,3 +3995,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain opaque field and method behavior. Native prefix counts only inform cycle checks. A changed chain, forged identity or unsupported ordinary target cannot reuse this certificate.
 TEST-001 retains [46 historical skips](agent-tasks/P266-http-prototype-tail/test262-inventory.json).
 No stable gap closes.
+
+## P267 reconciliation — Conditional GET handler effects through the Express application
+
+TARGET-001 and HTTP-005 retain caller-provided plain objects, two matching URLs, a simple header recorder, zero incoming events and no server binding. This is direct application invocation. HTTP listener delivery, misses and arbitrary query values remain open.
+TEST-001 retains [46 historical skips](agent-tasks/P267-express-handler/test262-inventory.json).
+No stable gap closes.

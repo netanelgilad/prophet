@@ -870,3 +870,7 @@ or network behavior follows from these checks.
 ## Persistent ordinary prototype reassignment
 
 Ordinary prototype reassignment now preserves prior and branch-local links. The VM checks cycles along the chosen path. Exotic targets and unsupported chains remain explicit boundaries.
+
+## Conditional GET handler effects through the Express application
+
+At P267, Express 4.22.1 registers GET /ticket and receives a direct application call on plain objects. For /ticket?ticket=open the handler reads LABEL and ends with issued. For /ticket?ticket=shut it ends with closed without reading LABEL. Both paths require exactly one handler invocation, no fallthrough, the expected header, linked request and response prototypes and mutual references. The graph preserves the two URL choices, parsing effects and conditional label read. The harness starts no server.

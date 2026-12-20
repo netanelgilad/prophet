@@ -468,3 +468,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P265 Persistent ordinary prototype reassignment](../agent-tasks/P265-ordinary-prototype/task.md) — Prototype identity is part of the execution state. Updating the original object would corrupt prior aliases and alternative paths.
 
 - [P266 Cycle checks on protected HTTP message prototypes](../agent-tasks/P266-http-prototype-tail/task.md) — Knowing that a particular receiver is absent from a hidden prototype chain says nothing about native member values.
+
+- [P267 Conditional GET handler effects through the Express application](../agent-tasks/P267-express-handler/task.md) — A caller can supply a label to a handler even when the package supplies the routing and query parsing. Both the environment read and the response depend on the same input.
