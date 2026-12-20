@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and reaches descriptor inspection while importing call-bound",()=>{
+test("Express loads the Router and imports side-channel-map and reaches the WeakMap helper",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Object.getOwnPropertyDescriptor requires a modeled own descriptor");
+  expect(result.diagnostic).toBe("Unmodeled property presence for 'get'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the descriptor lookup boundary");
+    if(!isExecutionBoundary(done))throw Error("Expected the WeakMap lookup boundary");
     expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/get-intrinsic/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:348}}}});
+      node:{type:"BinaryExpression",loc:{start:{line:341}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -263,7 +263,8 @@ test("Express loads the Router and reaches descriptor inspection while importing
     "async-function/package.json","async-function/require.mjs","async-function/index.js",
     "generator-function/package.json","generator-function/require.mjs","generator-function/index.js",
     "async-generator-function/package.json","async-generator-function/require.mjs","async-generator-function/index.js",
-    "hasown/package.json","hasown/index.js","call-bound/package.json","call-bound/index.js"].map(file=>"node_modules/"+file);
+    "hasown/package.json","hasown/index.js","call-bound/package.json","call-bound/index.js",
+    "side-channel-weakmap/package.json","side-channel-weakmap/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -272,14 +273,14 @@ test("Express loads the Router and reaches descriptor inspection while importing
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported descriptor lookup",()=>{
+test("a skipped Express import completes alongside an unsupported WeakMap lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Object.getOwnPropertyDescriptor requires a modeled own descriptor";
+  const diagnostic="Unmodeled property presence for 'get'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -381,4 +382,62 @@ test("get-intrinsic resolves the same constructor choices and caches them",()=>{
     {select:{condition:{symbolic:"boolean"},then:"generator",else:"both"}}}}});
   expect(result.diagnostic).toBeUndefined();
   for (const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+},30000);
+
+test("a side-channel-map operation sequence preserves aliases and conditional removal",()=>{
+  writeFileSync(join(directory,entry),`
+    const make=require("side-channel-map");
+    const channel=make(), key={}, other={};
+    const remove=process.env.REMOVE==="yes";
+    const empty=!channel.has(key) && channel.get(key)===undefined;
+    channel.set(key,17);
+    channel.set(other,23);
+    const alias=channel;
+    const before=alias.get(key);
+    if(remove)alias.delete(key);
+    const found=channel.has(key);
+    const after=channel.get(key);
+    const rest=channel.delete(other) && !channel.has(other);
+    module.exports = empty && before===17 && rest &&
+      (remove ? !found && after===undefined : found && after===17);
+  `);
+  for(const REMOVE of ["yes","no"])expect(native({REMOVE})).toEqual({value:true,cached:false});
+  const result=analyze({REMOVE:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+},30000);
+
+test("only a surviving side-channel entry causes the caller to read TICKET_LABEL",()=>{
+  writeFileSync(join(directory,entry),`
+    const channel=require("side-channel-map")();
+    const key={};
+    channel.set(key,true);
+    if (process.env.REMOVE==="yes") channel.delete(key);
+    module.exports=channel.has(key)?process.env.TICKET_LABEL:"removed";
+  `);
+  for (const REMOVE of ["yes","no"]) {
+    expect(native({REMOVE,TICKET_LABEL:"issued"})).toEqual({
+      value:REMOVE==="yes"?"removed":"issued",cached:false
+    });
+  }
+  const result=analyze({TICKET_LABEL:"issued",REMOVE:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    const choice=completion && choiceOf(completion);
+    if(!choice)throw Error("Expected conditional side-channel membership");
+    expect(resolveBoolean(choice.condition,current.value.knowledge)).toBeUndefined();
+    const paths=effectPaths(current.value.effects,current.value.knowledge);
+    expect(paths).toHaveLength(2);
+    const labels=paths.map(path=>{
+      const active=resolveBoolean(choice.condition,path.knowledge);
+      expect(active).toBeDefined();
+      const label=active?choice.consequent:choice.alternate;
+      const reads=path.events.filter(e=>e.kind==="call").map(e=>e.call)
+        .filter(call=>call.operation==="process.env.get").map(call=>call.args[0]);
+      const issued=(label as {value?:string}).value==="issued";
+      expect(reads).toMatchObject(issued?[{value:"REMOVE"},{value:"TICKET_LABEL"}]:[{value:"REMOVE"}]);
+      return (label as {value?:string}).value;
+    });
+    expect(labels.sort()).toEqual(["issued","removed"]);
+  }
 },30000);
