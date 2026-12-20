@@ -75,3 +75,15 @@ for(const action of ['server.listen.name','server.listen.apply=1','http.createSe
     expect(effects.every(path=>path.events.every(e=>e.call.operation!=="http.server.bind"))).toBe(true);
   });
 }
+
+test("a pending lookup guards only the repeated borrowed listen",()=>{
+  const [done]=run(setup+'server.listen(0,"127.0.0.1");if(flag){other.listen.apply(server,[0]);}else{other.listen.apply(other,[0]);}',{flag:ESBoolean()});
+  if(!isForkedCompletion(done))throw Error("expected an unsupported branch");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported",message:expect.stringContaining("created")});
+  expect(done.alternate[0]===Undefined).toBe(true);
+  for(const branch of [done.consequent,done.alternate]){
+    const events=effectPaths(branch[1].value.effects)[0].events;
+    const binds=events.filter(e=>e.kind==="call"&&e.call.operation==="http.server.bind");
+    expect(binds.length).toBe(branch===done.alternate?1:0);
+  }
+});

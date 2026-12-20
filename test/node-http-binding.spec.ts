@@ -180,7 +180,8 @@ test("retry before consuming a queued bind failure remains an explicit unsupport
     const server = require("http").createServer(); server.listen(8080);
     module.exports = { server: server, retry: function() { return server.listen(0); } };
   `, (_call, branch) => [error, branch]);
-  expect(() => observe(exports, "loaded.retry()", context)).toThrow(/HTTP|pending|deliver/i);
+  const [stop] = evaluateCode("loaded.retry();", setVariablesInScope(context, { loaded: exports }));
+  expect(stop).toMatchObject({ kind: "unsupported", message: expect.stringContaining("created") });
   expect(getProperties(attempt(server, context), context).delivered).toMatchObject({ value: false });
 });
 

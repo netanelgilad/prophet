@@ -269,13 +269,13 @@ test("a server used with a context preceding its creation reports an explicit li
 });
 
 test("overlapping explicit-host lookup remains a gap instead of inventing a bound-handle duplicate error", () => {
-  expect(() => load(`
+  expect(initialize(`
     const http = require("node:http");
     const server = http.createServer();
     server.listen(0, "127.0.0.1");
     server.listen(0, "127.0.0.1");
     module.exports = { server: server };
-  `)).toThrow(/HTTP analysis is not yet supported/);
+  `).exports).toMatchObject({kind:"unsupported",message:expect.stringContaining("created")});
 });
 
 test("immediate binding does not bypass the declared listening-event-before-request schedule", () => {

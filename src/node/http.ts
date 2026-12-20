@@ -163,10 +163,10 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     if (!state) return unsupported("receiver is not a response from this HTTP environment");
     return state;
   };
-  const requireState = (state: TESObject, expected: string, context: TExecutionContext) => {
+  const requireState = (state: TESObject, expected: string, context: TExecutionContext, reject = unsupported) => {
     if (resolveBoolean(strictEquality(getProperties(state, context).phase || Undefined,
       ESString(expected), context.value.knowledge), context.value.knowledge) !== true) {
-      unsupported(`delivery requires the known '${expected}' state`);
+      reject(`delivery requires the known '${expected}' state`);
     }
   };
 
@@ -260,7 +260,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     return evaluateBranches(bound as TESBoolean, context,
       branch => failure("Error", "ERR_SERVER_ALREADY_LISTEN", "Listen method has been called more than once without closing.", branch),
       branch => {
-        requireState(state, "created", branch);
+        requireState(state, "created", branch, unsupportedStartup);
         const select = (index: number, args: Any[], current: TExecutionContext): BranchResult =>
           index === call.args.length ? start(args, current) :
             withValue(call.args[index], current, (value, after) => select(index + 1, args.concat(value), after));
