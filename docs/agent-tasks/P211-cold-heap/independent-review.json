@@ -1,0 +1,30 @@
+{
+  "task": "P211",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "1b4a43ac47f78a698cc6eea9620aa867ce44a05f",
+  "head": "bcfe800b50522da9b878886d6892747249a4a98b",
+  "verified": "bcfe800b50522da9b878886d6892747249a4a98b",
+  "before": {
+    "src/Function/Function.ts": "4b676b8d05762874856665f1c3eaf217033f656b066ced47d833dafc427a26b1",
+    "src/Function/boxing.ts": "dac076286ba97c43ac6486e37daa6fffa772e763cfcbf7d43c0a3f3280c6e78b",
+    "src/execution-context/Heap.ts": "c9b9ff09da721d6c258d8d85173d474047fbfb1d47f1cc073cfa731762505cfa",
+    "test/cold-runtime.spec.ts": "8aa9b7ff98d538f6753e4a3f3d7a245de2361c2392dd1bee7f212ccff026a8f1"
+  },
+  "after": {
+    "src/Function/Function.ts": "4b676b8d05762874856665f1c3eaf217033f656b066ced47d833dafc427a26b1",
+    "src/Function/boxing.ts": "dac076286ba97c43ac6486e37daa6fffa772e763cfcbf7d43c0a3f3280c6e78b",
+    "src/execution-context/Heap.ts": "c9b9ff09da721d6c258d8d85173d474047fbfb1d47f1cc073cfa731762505cfa",
+    "test/cold-runtime.spec.ts": "8aa9b7ff98d538f6753e4a3f3d7a245de2361c2392dd1bee7f212ccff026a8f1"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive typecheck, 342/342 checks in 13 suites including cold-runtime and cli-imports. No additional callers of the internal boxSloppyReceiver signature.",
+    "Independent fresh first-import order matrix (review-cold.ts) over 206 non-declaration src modules, using UTF-16 surrogate pairs, identity-sensitive Map keys, primitive prototype links and a retained unsupported guard. Before 154 passes, after 206, no prior passes lost.",
+    "Extra direct process tests using CLI TypeScript loader bootstrap with Heap, boxing or Boolean first. Three initialization TypeErrors before and successful indexed string and guard results after."
+  ],
+  "limitations": [
+    "Toolchain-specific module initialization only. No new language capability. Extra Object.getPrototypeOf on a sloppy boxed string object remains a typed unsupported result on all loadable paths both before and after (review-boxed.ts). The passing matrix checks the primitive prototype separately from the indexed sloppy wrapper. No full suite."
+  ]
+}

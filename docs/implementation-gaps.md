@@ -3659,3 +3659,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain open numeric rendering and radix, wrapper construction and custom primitive conversion. Nondecimal finite inputs require safe integers. Nested calls and selection depth are limited to 16 and selection visits to 256. Replacing Number.prototype can still raise a raw host error and lose an alternative. Treat this inherited failure as incomplete analysis. See the [survey](agent-tasks/P210-number-radix/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P210-number-radix/test262-inventory.json).
 No stable gap closes.
+
+## P211 reconciliation — Cold loading of the heap and boxed primitives
+
+LIB-001 retains unsupported prototype inspection on sloppy boxed strings. The survey covers this source tree and loader configuration only.
+TEST-001 retains [46 historical skips](agent-tasks/P211-cold-heap/test262-inventory.json).
+No stable gap closes.

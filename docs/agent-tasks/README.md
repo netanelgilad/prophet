@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P211 Cold loading of the heap and boxed primitives
+
+[Task](P211-cold-heap/task.md), [review](P211-cold-heap/review.md)
+and [validation](P211-cold-heap/evidence.json). Codex lookahead_review removed an initialization cycle in primitive boxing.
+Codex exec_review independently reviewed the change.
+
 ## P210 Number receivers and radix conversion
 
 [Task](P210-number-radix/task.md), [review](P210-number-radix/review.md)

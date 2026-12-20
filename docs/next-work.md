@@ -1,8 +1,8 @@
-# Next work after P210
+# Next work after P211
 
 ## Current checkpoint
 
-Exercise the table in unchanged qs utilities.
+Retain cold imports alongside integration checks for interpreted packages.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

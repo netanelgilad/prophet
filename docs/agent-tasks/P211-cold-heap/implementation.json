@@ -1,0 +1,32 @@
+{
+  "task": "P211 cold Heap import and eager boxing dependency",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for review",
+  "base": "1b4a43ac47f78a698cc6eea9620aa867ce44a05f",
+  "verified": "bcfe800b50522da9b878886d6892747249a4a98b",
+  "head": "bcfe800b50522da9b878886d6892747249a4a98b",
+  "before": {
+    "src/Function/Function.ts": "4b676b8d05762874856665f1c3eaf217033f656b066ced47d833dafc427a26b1",
+    "src/Function/boxing.ts": "dac076286ba97c43ac6486e37daa6fffa772e763cfcbf7d43c0a3f3280c6e78b",
+    "src/execution-context/Heap.ts": "c9b9ff09da721d6c258d8d85173d474047fbfb1d47f1cc073cfa731762505cfa",
+    "test/cold-runtime.spec.ts": "8aa9b7ff98d538f6753e4a3f3d7a245de2361c2392dd1bee7f212ccff026a8f1"
+  },
+  "after": {
+    "src/Function/Function.ts": "4b676b8d05762874856665f1c3eaf217033f656b066ced47d833dafc427a26b1",
+    "src/Function/boxing.ts": "dac076286ba97c43ac6486e37daa6fffa772e763cfcbf7d43c0a3f3280c6e78b",
+    "src/execution-context/Heap.ts": "c9b9ff09da721d6c258d8d85173d474047fbfb1d47f1cc073cfa731762505cfa",
+    "test/cold-runtime.spec.ts": "8aa9b7ff98d538f6753e4a3f3d7a245de2361c2392dd1bee7f212ccff026a8f1"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Red-clean: spec first, normal entry works, Heap first missing markUnsupportedBoundaryObject, Boolean and boxing first missing sloppyBoxPrototypes.",
+    "Boundaries initialized before intrinsic registration, string factory supplied by the single sloppy boxing caller. No public schema changes or new lazy require.",
+    "Final 9 cases pass including 8 reset-module first imports, primitive prototype links, boxed string indices, observed Map heap writes and guard on String.repeat. Decoded real CLI and pinned native agree. Typecheck and git diff --check clean.",
+    "11 suites 427 focused passes with original four import tests, then expanded 9-case regression separately. Replayed weak-map-entries.spec.ts in isolated archive with writeMapData imported first. Before: suite fails to initialize and four cold checks fail. After: all 32 pass.",
+    "cold.py probe tested every non-declaration TypeScript module under src as first import under Jest with resetModules followed by evaluator and boxed string/Map proof. Before 154/206, after 206/206. No prior passes lost."
+  ],
+  "limitations": [
+    "Module-load order maintenance only. No new JS or Node semantic capability and no Test262 activation. Cold matrix is a smoke check on the locked codebase and toolchain, not a universal guarantee for arbitrary loader transforms. Parent owns full run and integration."
+  ]
+}

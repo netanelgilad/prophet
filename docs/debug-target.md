@@ -422,3 +422,7 @@ The unchanged side-channel packages keep object and string keys independent. The
 ## Number receivers and radix conversion
 
 The qs loop builds hexadecimal strings through numeric method dispatch for all 256 entries.
+
+## Cold loading of the heap and boxed primitives
+
+Cold-start tests exercise the heap and boxed primitive initialization order before interpreting application code.

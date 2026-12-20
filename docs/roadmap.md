@@ -1344,3 +1344,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P209](agent-tasks/P209-weak-channel/task.md) Implement Number.prototype.toString radix conversion and verify the 256-entry table.
 
 [P210](agent-tasks/P210-number-radix/task.md) Exercise the table in unchanged qs utilities.
+
+[P211](agent-tasks/P211-cold-heap/task.md) Retain cold imports alongside integration checks for interpreted packages.
