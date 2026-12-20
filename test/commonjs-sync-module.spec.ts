@@ -218,3 +218,22 @@ for (const initial of ["undefined", "null", "false"]) {
     });
   }
 }
+
+test("only an initially undefined branch reads the replacement when the first wrapper loads", () => {
+  const [result] = createCommonJSLoader({
+    "/entry.cjs": `
+      require("./impl.cjs");
+      const state = require("./state.cjs");
+      state.change(42);
+      const first = require("./bridge.mjs");
+      state.change(43);
+      const second = require("./other.mjs");
+      module.exports = (flag ? first === 42 : first === null) && second === first;
+    `,
+    "/bridge.mjs": forwarding, "/other.mjs": forwarding,
+    "/state.cjs": "module.exports={};",
+    "/impl.cjs": 'module.exports=flag?undefined:null;require("./state.cjs").change=function(v){module.exports=v;};'
+  }).load("/entry.cjs",ExecutionContext({...nodeInitialExecutionContext.value,
+    global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})}));
+  expect(result).toMatchObject({value:true});
+});

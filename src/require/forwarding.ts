@@ -52,11 +52,13 @@ function lookup(table: TESObject, key: string, context: TExecutionContext,
   return select(Object.prototype.hasOwnProperty.call(entries, key) ? entries[key] : Undefined, context);
 }
 
-export function createForwarder(resolver: ModuleResolver, cache: TESObject, initialize: Initialize) {
+export function createForwarder(resolver: ModuleResolver, cache: TESObject, snapshots: TESObject, initialize: Initialize) {
   // CommonJS can replace its exports or retry after failure. The ES module
   // retains its original result independently, including an undefined payload.
   const records = ESObject();
-  const claimed = ESObject();
+  // A boolean marks an active or failed job. A record holds the default
+  // import shared by all successful wrappers of the same child.
+  const jobs = ESObject();
   return (filename: string, context: TExecutionContext): BranchResult =>
     lookup(records, filename, context, (record, branch) => {
       if (!isUndefined(record)) {
@@ -64,16 +66,31 @@ export function createForwarder(resolver: ModuleResolver, cache: TESObject, init
         return [isESBoolean(failed) && failed.value === true ? ThrownValue(payload) : payload, branch];
       }
       const path = targetFor(resolver.readSource(filename), filename, resolver);
-      return lookup(claimed, path, branch, (owner, current) => {
-        if (!isUndefined(owner)) return stop("cycle or second wrapper");
+      return lookup(jobs, path, branch, (job, current) => {
+        if (isESBoolean(job)) return stop("cycle or second wrapper after failure");
+        if (!isUndefined(job)) return [getProperties(job as TESObject, current).payload, current];
         return lookup(cache, path, current, (existing, fresh) => {
-          if (!isUndefined(existing)) return stop("preloaded child or cycle");
+          if (!isUndefined(existing)) {
+            return lookup(snapshots, path, fresh, (snapshot, ready) => {
+              if (isUndefined(snapshot)) return stop("cycle through a loading CommonJS child");
+              // In pinned Node only undefined falls back to the current
+              // export on first ESM access. Later replacements never do.
+              return lookup(snapshot as TESObject, "payload", ready, (initial, selected) => {
+                const payload = isUndefined(initial)
+                  ? getProperties(existing as TESObject, selected).exports : initial;
+                return [payload, writeProperty(jobs, path, ESObject({ payload }), selected)];
+              });
+            });
+          }
           const format = resolver.format(path);
-          const entered = writeProperty(claimed, path, ESBoolean(true), fresh);
+          const entered = writeProperty(jobs, path, ESBoolean(true), fresh);
           return mapCompletions(initialize(path, resolver.readSource(path), format, entered, true), (value, after) => {
             const snapshot = ESObject({ failed: ESBoolean(isThrownValue(value)),
               payload: isThrownValue(value) ? value.value : value });
-            return [value, writeProperty(records, filename, snapshot, after)];
+            // A second wrapper may reuse a successful child. A failed ESM
+            // job remains distinct even after a direct CommonJS retry.
+            const next = isThrownValue(value) ? after : writeProperty(jobs, path, snapshot, after);
+            return [value, writeProperty(records, filename, snapshot, next)];
           });
         });
       });

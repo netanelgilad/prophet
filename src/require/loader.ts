@@ -64,6 +64,9 @@ export function createCommonJSLoaderFromResolver(
 ): CommonJSLoader {
   const main = options.main;
   const cache = ESObject();
+  // The first completed export remains visible to ESM even if a closure
+  // later replaces module.exports. Keep this out of guest module metadata.
+  const snapshots = ESObject();
   const builtins = new Map<string, Any>();
   if (options.builtins) for (const name of Object.keys(options.builtins)) {
     if (canonicalBuiltinName("node:" + name) !== name) {
@@ -130,7 +133,8 @@ export function createCommonJSLoaderFromResolver(
         // loses its cache entry; a later require retries with a fresh record.
         return [value, writeProperty(cache, filename, Undefined, after)];
       }
-      return [value, writeProperty(module, "loaded", ESBoolean(true), after)];
+      const loaded = writeProperty(module, "loaded", ESBoolean(true), after);
+      return [value, writeProperty(snapshots, filename, ESObject({ payload: value }), loaded)];
     });
   };
 
@@ -146,7 +150,7 @@ export function createCommonJSLoaderFromResolver(
     return initialize(filename, resolver.readSource(filename), format, context, nested);
   };
 
-  const forward = createForwarder(resolver, cache, initialize);
+  const forward = createForwarder(resolver, cache, snapshots, initialize);
 
   const loadRequest = (request: string, context: TExecutionContext, parent?: string): BranchResult => {
     try {
