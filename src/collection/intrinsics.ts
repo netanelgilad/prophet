@@ -1,4 +1,9 @@
 import { ESBoolean } from "../boolean/ESBoolean";
+import { withValue } from "../conversion/toString";
+import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
+import { createIterator } from "../iterator";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { prototypeOf } from "../Object/prototype";
 import { createError } from "../error/Error";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
@@ -13,6 +18,41 @@ import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefin
 // inherited constructor reference cannot establish an intrinsic descriptor.
 const sizeGetters = new WeakMap<object, Any>();
 const intrinsics = new WeakSet<object>();
+
+// An immutable empty collection carries a private brand, independent of
+// constructor names or properties. No mutating operation is admitted.
+type StrongCollection = "Map" | "Set";
+const instances = new WeakMap<object, WithProperties>();
+const iteratorMethods = new WeakMap<object, Any>();
+
+export function collectionIteratorMethod(receiver: Any, context: TExecutionContext) {
+  const parent = instances.get(receiver);
+  const method = iteratorMethods.get(parent || receiver);
+  if (method && ((parent && prototypeOf(receiver, context) !== parent) ||
+      (receiver as WithProperties).wellKnownSymbols || (parent && parent.wellKnownSymbols))) {
+    throw new UnsupportedAnalysisError("Unresolved collection iterator lookup");
+  }
+  return method;
+}
+
+function emptyCollection(name: StrongCollection, prototype: WithProperties) {
+  const object = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
+    prototype, modeledPrototype: true,
+    unknownProperties: name + " instance API",
+    modeledInheritedProperties: ["constructor", "keys", "values", "entries", "forEach"],
+    unmodeledOwnPropertyInspection: name + " instance descriptors",
+    propertyAccess: {
+      read(key: string, context: TExecutionContext): BranchResult | undefined {
+        if (key !== "size") return;
+        if (prototypeOf(object, context) !== prototype) throw new UnsupportedAnalysisError(name + " prototype changed");
+        return [ESNumber(0), context];
+      },
+      write() { throw new UnsupportedAnalysisError(name + " instance mutation"); }
+    }
+  })));
+  instances.set(object, prototype);
+  return object;
+}
 
 export function isCollectionIntrinsic(value: Any) {
   return intrinsics.has(value);
@@ -31,9 +71,9 @@ function typeError(context: TExecutionContext): BranchResult {
 // guest object cannot acquire those slots by copying or borrowing methods.
 // An arbitrary embedding value, however, proves nothing about its slots.
 function checkReceiver(receiver: Any, context: TExecutionContext): BranchResult {
-  if (intrinsics.has(receiver) || isUndefined(receiver) || isESNull(receiver) ||
+  if (instances.has(receiver) || intrinsics.has(receiver) || isUndefined(receiver) || isESNull(receiver) ||
       isESNumber(receiver) || isESBoolean(receiver) || isESString(receiver) ||
-      ordinaryPrototype(receiver)) return typeError(context);
+      (!isOpaqueReference(receiver) && ordinaryPrototype(receiver))) return typeError(context);
   throw new UnsupportedAnalysisError("Collection receiver internal slots are not modeled");
 }
 
@@ -53,19 +93,38 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
     // All require new. Valid construction needs actual slots.
     return typeError(context);
   });
-  Object.assign(ctor, { unmodeledConstruct: name + " construction" });
+
   const prototype = ctor.properties.prototype;
   const method = (key: string, length: number) => metadata(ESBuiltinFunction(function*(self, _args, context) {
-    return checkReceiver(self, context);
+    return withValue(self, context, (receiver, branch) => {
+      if ((name !== "Map" && name !== "Set") || instances.get(receiver) !== prototype) {
+        return checkReceiver(receiver, branch);
+      }
+      if (key === "get size") return [ESNumber(0), branch];
+      if (key === "forEach") throw new UnsupportedAnalysisError(name + " iteration callbacks");
+      return [createIterator(name), branch];
+    });
   }), key, length);
   intrinsics.add(prototype);
   if (name === "Map" || name === "Set") {
+    Object.assign(ctor, {
+      modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
+      construct(args: Any[], context: TExecutionContext): BranchResult {
+        return withValue(args[0] || Undefined, context, (input, branch) => {
+          if (!isUndefined(input) && !isESNull(input)) throw new UnsupportedAnalysisError(name + " iterable initializer");
+          return [emptyCollection(name, prototype), branch];
+        });
+      }
+    });
+    Object.assign(prototype, {modeledPrototype: true});
     sizeGetters.set(prototype, method("get size", 0));
-    Object.assign(prototype.properties, { forEach: method("forEach", 1) });
-  } else if (name === "WeakRef") {
-    Object.assign(prototype.properties, { deref: method("deref", 0) });
+    const entries = method("entries", 0), values = method("values", 0);
+    const keys = name === "Set" ? values : method("keys", 0);
+    iteratorMethods.set(prototype, name === "Set" ? values : entries);
+    Object.assign(prototype.properties, { entries, keys, values, forEach: method("forEach", 1) });
   } else {
-    Object.assign(prototype.properties, { has: method("has", 1) });
+    Object.assign(ctor, { unmodeledConstruct: name + " construction" });
+    Object.assign(prototype.properties, name === "WeakRef" ? { deref: method("deref", 0) } : { has: method("has", 1) });
   }
   markUnsupportedBoundaryObject(Object.assign(prototype, {
     unknownProperties: name + ".prototype API",

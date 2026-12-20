@@ -62,7 +62,7 @@ test("conditional probes preserve identity across aliases without conflating col
 });
 
 for (const operation of [
-  "new Map()", "new Set([])", "Map.prototype.get", "Set.prototype.add", "Map.prototype.constructor=4",
+  "new Map([1])", "new Set([])", "Map.prototype.get", "Set.prototype.add", "Map.prototype.constructor=4",
   "Map.prototype.forEach=1", "Set.prototype.size=1", "Map.prototype={}", "Set.name='bad'",
   "get.length=2", "get.call=null", "Map.prototype.forEach.apply=null",
   "Object.defineProperty(Map.prototype,'size',{value:0})", "delete Set.prototype.size",

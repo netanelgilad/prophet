@@ -43,6 +43,7 @@ import { unimplemented } from "@deaven/unimplemented";
 import { Array as ESArray, TArray, ArrayValue } from "./array/Array";
 import { assignJoinedArray, assertOrdinaryArrayWrite } from "./array/joined-write";
 import { checkValuesReceiver } from "./array/iterator";
+import { collectionIteratorMethod } from "./collection/intrinsics";
 import { getArrayValuesMethod } from "./array/prototype";
 import { ordinarySpreadElements } from "./array/spread";
 import { choiceOf, isChoice } from "./symbolic";
@@ -213,6 +214,8 @@ export function withMemberReference(
   return withMemberOperands(ast, context, (object, key, branch) => {
     if (iteratorRead && iteratorKeys.has(key)) {
       return withValue(object, branch, (receiver, selected) => {
+        const method = collectionIteratorMethod(receiver, selected);
+        if (method) return iteratorRead(receiver, method, selected);
         checkValuesReceiver(receiver, selected);
         return iteratorRead(receiver, getArrayValuesMethod(), selected);
       });
