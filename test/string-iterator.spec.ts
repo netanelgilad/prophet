@@ -50,3 +50,29 @@ test("a custom symbol override cannot prove intrinsic identity",()=>{
     else delete target.wellKnownSymbols;
   }
 });
+
+for (const body of ['n++;return "x";', 'throw "stop";']) {
+  test("a replacement String.prototype conversion cannot be skipped: " + body, () => {
+    const [done] = evaluateCode(`
+      const p=String.prototype;
+      let n=0;
+      if(flag) {
+        p.toString=function(){${body}};
+        try { p[Symbol.iterator](); } catch(e) { if(e==="stop") n++; }
+      } else n=2;
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if (!isForkedCompletion(done)) throw Error("Expected a guarded conversion");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.n).toMatchObject({value:2});
+  });
+}
+
+test("primitive iteration cannot call a replacement String.prototype.toString", () => {
+  const source=`
+    let n=0;
+    String.prototype.toString=function(){n++;return "x";};
+    const item="a"[Symbol.iterator]();
+    module.exports=typeof item==="object" && n===0;
+  `;
+  expect(compareModule(source).loaded).toMatchObject({value:true});
+});

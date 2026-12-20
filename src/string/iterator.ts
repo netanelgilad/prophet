@@ -2,6 +2,7 @@ import { withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { getProperties } from "../execution-context/Heap";
 import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
 import { ESBuiltinFunction } from "../Function/Function";
 import { createIterator } from "../iterator";
@@ -37,6 +38,12 @@ export function stringIteratorMethod(value: Any, context: TExecutionContext) {
           return [ThrownValue(createError("TypeError", ESString())), current];
         }
         checkString(receiver, current);
+        // The prototype is itself a boxed empty string. Unlike a primitive,
+        // its conversion can execute a guest replacement or throw.
+        const prototype = getStringPrototype();
+        if (receiver === prototype && getProperties(prototype, current).toString !== prototype.properties.toString) {
+          throw new UnsupportedAnalysisError("String iterator requires the original prototype conversion");
+        }
         return [createIterator("String"), current];
       });
     });
