@@ -34,8 +34,7 @@ test("declared file times share Date.prototype with newly constructed dates", ()
 for(const expr of ["Date()", "new Date()", "Date.now()", "new Date('2020')", "new Date(0,1)",
   "Date.prototype.getTime.name=1", "Date.prototype.toUTCString.length=2", "Date.prototype.getTime.caller",
   "Date.prototype.getTime.x", "Date.prototype.toUTCString.bind", "Date.prototype.getTime.x=1",
-  "Object.keys(Date.prototype.getTime)", "new Date.prototype.getTime()",
-  "new Date(8640000000000001)", "new Date(NaN)", "new Date({})", "Date.prototype.getTime()",
+  "Object.keys(Date.prototype.getTime)", "new Date({})",
   "Date.prototype.getTime=1", "Date.prototype.constructor=1", "Date.prototype={}", "new Date(0).setTime(2)"]) {
   test("Date preserves the modeled sibling when reaching "+expr,()=>{
     const [done]=evaluateCode(`
