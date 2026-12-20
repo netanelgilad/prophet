@@ -1296,3 +1296,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P189](agent-tasks/P189-promise-proxy/task.md) Check string iterator lookup in the intrinsic table.
 
 [P190](agent-tasks/P190-string-iterators/task.md) Check the intentionally caught null property read in get-intrinsic.
+
+[P191](agent-tasks/P191-nullish-read/task.md) Confirm package resolution of the first newly reached ES module.

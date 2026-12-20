@@ -3539,3 +3539,9 @@ No stable gap closes.
 LIB-001, OBJ-001 and TEST-001 retain next, generic receiver conversion, replaced boxed conversion, custom symbols and the remaining corpus. See the [survey](agent-tasks/P190-string-iterators/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P190-string-iterators/test262-inventory.json).
 No stable gap closes.
+
+## P191 reconciliation — Nullish member read exceptions
+
+LANG-003, OBJ-001, SYM-004 and TEST-001 retain unknown diagnostic text, stack and reflective access, unsupported non-null key conversion and inactive upstream files. See the [survey](agent-tasks/P191-nullish-read/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P191-nullish-read/test262-inventory.json).
+No stable gap closes.

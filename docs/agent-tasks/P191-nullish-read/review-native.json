@@ -1,0 +1,2114 @@
+[
+  {
+    "base": "null",
+    "key": "string",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "string",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "string",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "string",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "string",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "string",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "number",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "undefined",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "boolean",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "read",
+    "calls": "bk",
+    "message": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "call",
+    "calls": "bk",
+    "message": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "construct",
+    "calls": "bk",
+    "message": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'Symbol(Symbol.iterator)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'Symbol(Symbol.iterator)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "update",
+    "calls": "bk",
+    "message": "getKey is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "getKey is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "symbol",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "object",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of null (setting '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of null (setting '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "null",
+    "key": "function",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of null (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of null (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "string",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'p')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'p')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '42')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '42')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "number",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '0')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '0')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'null')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'null')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "undefined",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'undefined')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'undefined')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'true')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'true')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "boolean",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'false')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'false')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "read",
+    "calls": "bk",
+    "message": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "call",
+    "calls": "bk",
+    "message": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "construct",
+    "calls": "bk",
+    "message": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'Symbol(Symbol.iterator)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'Symbol(Symbol.iterator)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "update",
+    "calls": "bk",
+    "message": "getKey is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "getKey is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "undefined is not iterable (cannot read property Symbol(Symbol.iterator))",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "symbol",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading 'Symbol(s)')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading 'Symbol(s)')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "object",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '#<Object>')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '#<Object>')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "read",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "call",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "construct",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "assign",
+    "calls": "bka",
+    "message": "Cannot set properties of undefined (setting '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot set properties of undefined (setting '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "update",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  },
+  {
+    "base": "undefined",
+    "key": "function",
+    "op": "typeof",
+    "calls": "bk",
+    "message": "Cannot read properties of undefined (reading '()=>{}')",
+    "proto": true,
+    "name": "TypeError",
+    "instance": true,
+    "descriptor": {
+      "value": "Cannot read properties of undefined (reading '()=>{}')",
+      "writable": true,
+      "enumerable": false,
+      "configurable": true
+    }
+  }
+]

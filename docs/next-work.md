@@ -1,8 +1,8 @@
-# Next work after P190
+# Next work after P191
 
 ## Current checkpoint
 
-Check the intentionally caught null property read in get-intrinsic.
+Confirm package resolution of the first newly reached ES module.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

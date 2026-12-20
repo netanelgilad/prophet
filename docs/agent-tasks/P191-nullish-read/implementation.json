@@ -1,0 +1,253 @@
+{
+  "task": "P191",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "440082755daafc100c1e83ea41dd5ec56c634099",
+  "head": "aa9ce2959e65546252b47cae6041783a6f38f464",
+  "verified": "aa9ce2959e65546252b47cae6041783a6f38f464",
+  "before": {
+    "src/ASTResolvers.ts": "9ab425085bcf76481cd1c64a18f26942db78210702bc7c87af44d2517a373deb",
+    "src/error/Error.ts": "00164adc8cf596e91449bef02a81ffe4f1427fae04f67a9f06e920bf0a95f4e1",
+    "test/nullish-member-read.spec.ts": "bbc7bba9d289fb1edcd8306197b128bf9b28eb08807a5043344bf48c8028a7c6",
+    "test/test262.spec.ts": "3c5838a68876abc5fd16f7e0d4c36623830f9d2bd8aa2fbfe1473b511718aa4b"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9ab425085bcf76481cd1c64a18f26942db78210702bc7c87af44d2517a373deb",
+    "src/error/Error.ts": "00164adc8cf596e91449bef02a81ffe4f1427fae04f67a9f06e920bf0a95f4e1",
+    "test/nullish-member-read.spec.ts": "bbc7bba9d289fb1edcd8306197b128bf9b28eb08807a5043344bf48c8028a7c6",
+    "test/test262.spec.ts": "3c5838a68876abc5fd16f7e0d4c36623830f9d2bd8aa2fbfe1473b511718aa4b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "21 red tests before the initial change. Four further failures on conditional and deeply nested keys before the second change. 26 final tests for nullish and unknown bases, retained effects and branches, TypeError identity, skipped coercions and method arguments. tsc --noEmit and 724/724 in 21 focused suites including six extra independent conditional cases, package observation and coded Node error guards.",
+    "Locked whole Test262 language/expressions/call and property-accessors baseline 43 green (11 selected). Final 46 selected including 3 newly passing and 32 inherited passes. 117 files surveyed, 205 attempted Prophet modes, 11 metadata blocked. 89/89 selected modes passed in both Prophet and pinned Node. Native survey 205/221 modes passed. The unselected failures are eval-spread.js and ten TCO files including four cross-realm cases.",
+    "Pinned get-intrinsic 1.3.1: 71 files and 15 packages match P176 lock-verified provenance, 46 visited sources including async-function/package.json. Pinned Node returns true. Prophet now gets beyond null.error and stops on loading the module-sync ES module."
+  ],
+  "red": {
+    "head": "440082755daafc100c1e83ea41dd5ec56c634099",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 117,
+    "modes": 205,
+    "green": 43,
+    "metadataBlocked": 11,
+    "active": 11,
+    "inactiveGreen": [
+      "language/expressions/call/S11.2.3_A1.js",
+      "language/expressions/call/S11.2.3_A2.js",
+      "language/expressions/call/S11.2.4_A1.1_T1.js",
+      "language/expressions/call/S11.2.4_A1.1_T2.js",
+      "language/expressions/call/S11.2.4_A1.2_T1.js",
+      "language/expressions/call/S11.2.4_A1.3_T1.js",
+      "language/expressions/call/S11.2.4_A1.4_T1.js",
+      "language/expressions/call/S11.2.4_A1.4_T2.js",
+      "language/expressions/call/eval-err-args.js",
+      "language/expressions/call/eval-first-arg.js",
+      "language/expressions/call/eval-no-args.js",
+      "language/expressions/call/eval-strictness-inherit-strict.js",
+      "language/expressions/call/scope-lex-close.js",
+      "language/expressions/call/scope-lex-open.js",
+      "language/expressions/call/scope-var-close.js",
+      "language/expressions/call/scope-var-open.js",
+      "language/expressions/call/spread-err-mult-err-unresolvable.js",
+      "language/expressions/call/spread-err-sngl-err-unresolvable.js",
+      "language/expressions/call/spread-mult-empty.js",
+      "language/expressions/call/spread-mult-expr.js",
+      "language/expressions/call/spread-mult-literal.js",
+      "language/expressions/call/spread-sngl-empty.js",
+      "language/expressions/call/spread-sngl-expr.js",
+      "language/expressions/call/spread-sngl-literal.js",
+      "language/expressions/call/trailing-comma.js",
+      "language/expressions/property-accessors/S11.2.1_A2.js",
+      "language/expressions/property-accessors/S11.2.1_A4_T1.js",
+      "language/expressions/property-accessors/S11.2.1_A4_T2.js",
+      "language/expressions/property-accessors/S8.12.3_A1.js",
+      "language/expressions/property-accessors/S8.12.3_A2.js",
+      "language/expressions/property-accessors/S8.12.3_A3.js",
+      "language/expressions/property-accessors/non-identifier-name.js"
+    ],
+    "activeRed": []
+  },
+  "newGreen": [
+    "language/expressions/call/11.2.3-3_3.js",
+    "language/expressions/property-accessors/S11.2.1_A3_T4.js",
+    "language/expressions/property-accessors/S11.2.1_A3_T5.js"
+  ],
+  "priorInactiveActivated": [
+    "language/expressions/call/S11.2.3_A1.js",
+    "language/expressions/call/S11.2.3_A2.js",
+    "language/expressions/call/S11.2.4_A1.1_T1.js",
+    "language/expressions/call/S11.2.4_A1.1_T2.js",
+    "language/expressions/call/S11.2.4_A1.2_T1.js",
+    "language/expressions/call/S11.2.4_A1.3_T1.js",
+    "language/expressions/call/S11.2.4_A1.4_T1.js",
+    "language/expressions/call/S11.2.4_A1.4_T2.js",
+    "language/expressions/call/eval-err-args.js",
+    "language/expressions/call/eval-first-arg.js",
+    "language/expressions/call/eval-no-args.js",
+    "language/expressions/call/eval-strictness-inherit-strict.js",
+    "language/expressions/call/scope-lex-close.js",
+    "language/expressions/call/scope-lex-open.js",
+    "language/expressions/call/scope-var-close.js",
+    "language/expressions/call/scope-var-open.js",
+    "language/expressions/call/spread-err-mult-err-unresolvable.js",
+    "language/expressions/call/spread-err-sngl-err-unresolvable.js",
+    "language/expressions/call/spread-mult-empty.js",
+    "language/expressions/call/spread-mult-expr.js",
+    "language/expressions/call/spread-mult-literal.js",
+    "language/expressions/call/spread-sngl-empty.js",
+    "language/expressions/call/spread-sngl-expr.js",
+    "language/expressions/call/spread-sngl-literal.js",
+    "language/expressions/call/trailing-comma.js",
+    "language/expressions/property-accessors/S11.2.1_A2.js",
+    "language/expressions/property-accessors/S11.2.1_A4_T1.js",
+    "language/expressions/property-accessors/S11.2.1_A4_T2.js",
+    "language/expressions/property-accessors/S8.12.3_A1.js",
+    "language/expressions/property-accessors/S8.12.3_A2.js",
+    "language/expressions/property-accessors/S8.12.3_A3.js",
+    "language/expressions/property-accessors/non-identifier-name.js"
+  ],
+  "survey": {
+    "head": "aa9ce2959e65546252b47cae6041783a6f38f464",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 117,
+    "modes": 205,
+    "green": 46,
+    "metadataBlocked": 11,
+    "active": 46,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 117,
+    "modes": 221,
+    "failed": [
+      {
+        "file": "language/expressions/call/eval-spread.js",
+        "sha256": "00323d72969c804b8093dbe36a8772af23c57d881ca9621f639edf15849af028",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected SameValue(\u00ablocal\u00bb, \u00ab1\u00bb) to be true",
+          "strict Test262Error: Expected SameValue(\u00ablocal\u00bb, \u00ab1\u00bb) to be true"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-call-args.js",
+        "sha256": "a04125ba26381cfe00cdd5cccb4c0b511267742629d19e2dc4c75efbc4deba1c",
+        "variants": [
+          "strict"
+        ],
+        "errors": [
+          "strict RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-cross-realm-class-construct.js",
+        "sha256": "e7782e782c3cab48bc667c1ef8e51bead1224af4456c6dcdc6da29a639483983",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError but got a TypeError",
+          "strict Test262Error: Expected a TypeError but got a TypeError"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-cross-realm-class-derived-construct.js",
+        "sha256": "3479c21900c931efcc0e3bab3ef78dd78b1bc02d39ecb244506d8780ab248e64",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError but got a TypeError",
+          "strict Test262Error: Expected a TypeError but got a TypeError"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-cross-realm-fun-call.js",
+        "sha256": "60181c9484670ac7f67b8bf7dddf41996ba6e2f322a9a0a5d34df095cf37a6b0",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError but got a TypeError",
+          "strict Test262Error: Expected a TypeError but got a TypeError"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-cross-realm-fun-construct.js",
+        "sha256": "d90c6fb9d98c4b5a78841d286915f602fcd64a374785cea0864a76082a962f61",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError but got a TypeError",
+          "strict Test262Error: Expected a TypeError but got a TypeError"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-member-args.js",
+        "sha256": "f5c5906b1c713cdd22560c7872438fe2c7119011d6a96cf47675ce1ca26a92e0",
+        "variants": [
+          "strict"
+        ],
+        "errors": [
+          "strict RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-non-eval-function-dynamic.js",
+        "sha256": "8d381595908fa414b6aaa027f3386bf922220738e1902b16037f08f836b1c803",
+        "variants": [
+          "sloppy"
+        ],
+        "errors": [
+          "sloppy RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-non-eval-function.js",
+        "sha256": "d87d82ebfe86486a7b96a1fec941feb15f6a106ee21014576d1c8e5829c66e4c",
+        "variants": [
+          "sloppy"
+        ],
+        "errors": [
+          "sloppy RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-non-eval-global.js",
+        "sha256": "f94189f89e34ede682bb5745abb28cb8dd75b60e1d5011037bfbc49b737d1cce",
+        "variants": [
+          "sloppy"
+        ],
+        "errors": [
+          "sloppy RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      {
+        "file": "language/expressions/call/tco-non-eval-with.js",
+        "sha256": "d50ebf30dfa315ea5ba57fe555176a0ecbd393fe4515fcaf7ae52e8f256eebec",
+        "variants": [
+          "sloppy"
+        ],
+        "errors": [
+          "sloppy RangeError: Maximum call stack size exceeded"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Exact standard prototype for this TypeError only. Message text is an unknown string. Host coded errors preserve their prior guard. Existing assignment, update, delete, general key coercion and non-callable invocation limits remain. Non-null single receiver unresolved keys retain prior assertions.",
+    "No ESM support or complete get-intrinsic import claimed. Parent owns Express migration and full tests."
+  ]
+}

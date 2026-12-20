@@ -1,0 +1,60 @@
+{
+  "task": "P191 nullish property and method reads",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "132 direct Node traces for null and undefined keys, calls, typeof, construction, update and assignment. Base then key, no key coercion, RHS only for plain assignment. Fresh TypeError reflection and message flags.",
+    "Independent extra controls verify abrupt key precedence, special keys, ordinary receiver binding and conditional sibling, stack and descriptor typed gaps. 6 mixed key controls failed on bc9a6fa then passed after correction. Message descriptor flags verified through persistent heap, not through unsupported guest descriptor lookup.",
+    "Full 117-file locked property-accessors and call survey. 46 green including 3 newly green and 32 previously green newly activated; all green cases passed independently in pinned Node. 11 native failures confined to inactive TCO and eval-spread cases. 132 native traces separate from Test262.",
+    "Typecheck and git diff --check passed",
+    "P191 changed files identical to original candidate; only P190 string iterator correction differs. Independent suites and complete survey repeated on replay."
+  ],
+  "limitations": [
+    "Guest TypeError has unknown string message; exact diagnostic rendering, stack reads and guest own descriptor reflection remain unsupported. No new plain assignment or general non-null key coercion claim. No full suite or push."
+  ],
+  "findings": [],
+  "verified": "4c69ae378055e4a4b28e2ef366c6106df49d38d5",
+  "base": "c5cbd5553e0684859ef1e473683e45914bd77708",
+  "before": {
+    "src/ASTResolvers.ts": "9ab425085bcf76481cd1c64a18f26942db78210702bc7c87af44d2517a373deb",
+    "src/error/Error.ts": "00164adc8cf596e91449bef02a81ffe4f1427fae04f67a9f06e920bf0a95f4e1",
+    "test/nullish-member-read.spec.ts": "bbc7bba9d289fb1edcd8306197b128bf9b28eb08807a5043344bf48c8028a7c6",
+    "test/test262.spec.ts": "3c5838a68876abc5fd16f7e0d4c36623830f9d2bd8aa2fbfe1473b511718aa4b"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "9ab425085bcf76481cd1c64a18f26942db78210702bc7c87af44d2517a373deb",
+    "src/error/Error.ts": "00164adc8cf596e91449bef02a81ffe4f1427fae04f67a9f06e920bf0a95f4e1",
+    "test/nullish-member-read.spec.ts": "bbc7bba9d289fb1edcd8306197b128bf9b28eb08807a5043344bf48c8028a7c6",
+    "test/test262.spec.ts": "3c5838a68876abc5fd16f7e0d4c36623830f9d2bd8aa2fbfe1473b511718aa4b"
+  },
+  "counts": {
+    "extra": "64",
+    "focused": "210",
+    "active": "89"
+  },
+  "exits": {
+    "extra": 0,
+    "focused": 0,
+    "types": 0,
+    "active": 0
+  },
+  "survey": {
+    "head": "4c69ae378055e4a4b28e2ef366c6106df49d38d5",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 117,
+    "modes": 205,
+    "green": 46,
+    "metadataBlocked": 11,
+    "active": 46,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "language/expressions/call/11.2.3-3_3.js",
+    "language/expressions/property-accessors/S11.2.1_A3_T4.js",
+    "language/expressions/property-accessors/S11.2.1_A3_T5.js"
+  ],
+  "equivalent": "aa9ce2959e65546252b47cae6041783a6f38f464"
+}

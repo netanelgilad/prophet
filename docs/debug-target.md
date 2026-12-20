@@ -342,3 +342,7 @@ Promise and Proxy expose name, arity and constructor identities. Their ordinary 
 ## String iterator identity
 
 String iterator lookup creates fresh opaque objects with the shared iterator ancestor. No string elements are consumed.
+
+## Nullish member read exceptions
+
+The intentional null read in get-intrinsic now enters its own catch block and recovers the native Error prototype through two parent reads. The exact diagnostic text remains unknown.

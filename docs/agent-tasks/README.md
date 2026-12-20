@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P191 Nullish member read exceptions
+
+[Task](P191-nullish-read/task.md), [review](P191-nullish-read/review.md)
+and [validation](P191-nullish-read/evidence.json). Codex exec_review implemented nullish member and call failures. Review prompted a correction for mixed receivers with unsupported keys.
+Codex lookahead_review independently reviewed the change.
+
 ## P190 String iterator identity
 
 [Task](P190-string-iterators/task.md), [review](P190-string-iterators/review.md)

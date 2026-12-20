@@ -316,3 +316,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P189 Guarded Promise and Proxy identities](../agent-tasks/P189-promise-proxy/task.md) — Constructibility cannot be inferred from the presence of a public prototype property.
 
 - [P190 String iterator identity](../agent-tasks/P190-string-iterators/task.md) — Primitive strings do not consult a replaced toString when allocating an iterator. A boxed receiver can.
+
+- [P191 Nullish member read exceptions](../agent-tasks/P191-nullish-read/task.md) — A nullish property read can be an intentional way to discover an intrinsic prototype. Guest exceptions must remain catchable.

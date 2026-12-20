@@ -1,0 +1,1221 @@
+[
+  {
+    "file": "language/expressions/call/11.2.3-3_1.js",
+    "sha256": "62bc97affa9256ccbb6a15ef49b831bc2cbce4baf11112384ecdcfc9706cfd22",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_2.js",
+    "sha256": "1ea0d7d980f22fe9c158833f641db36877340b9fd4c562b9779d9f5f5cef3872",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_3.js",
+    "sha256": "ff3895be9fccb06b11b023fd37fdb20ff44dc5442cbacb8b50248b677cce825d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_4.js",
+    "sha256": "796487642efa3b7d8ae32f10966b71e6b8010c25e39f90019a96db8955821877",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_5.js",
+    "sha256": "f7719a296512c5cb2f723ee1296295c6a9131aab7df483300b0cece6e3b4410e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception",
+      "strict Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_6.js",
+    "sha256": "c213077dc7bdfe8ba5886a7437c581f6b5912dbd456b3273488aef9f347e7acb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_7.js",
+    "sha256": "d16a6b8eaa71cc6a26c3d2c993aebc49f81153d6a6f1aa8b103ed4b92367ff1e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/11.2.3-3_8.js",
+    "sha256": "cd54c258bc55f8d233a27346f2ebcb7b4c0f313f3bbc1230fc68a6bc714f57f6",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws expected an exception"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A1.js",
+    "sha256": "7f90f4420be319c69efd613f1b729a2f414df992d44b42d68be3ee6c42370ae8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A2.js",
+    "sha256": "70e2d3d6c2a545a2819e912d9b604ca966beb329c14eac26ab14546d742d59e3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A3_T1.js",
+    "sha256": "88432b77b7ed8ff4e2591a45d33a4477cd9b7173bf7387ba9a4d7836e891c980",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A3_T2.js",
+    "sha256": "0719d07b6d33ea8818ef354837de1866ad1cffe88b3410e59c1414490a56afd8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A3_T3.js",
+    "sha256": "9e384f115d229fd01e4a4c2542e8f61fef7902eec2a604481c1c5ab3cb94b768",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A3_T4.js",
+    "sha256": "0834109a78e26402b791a72b00828ad8f6e14af3e87affc6d8c246d5b4ec30ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A3_T5.js",
+    "sha256": "dfb8294ca8061aef7d3b03d88fb239cbc60fc8f85db37f1568597f90e8fb86a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A4_T1.js",
+    "sha256": "e15b4292b6bdc6caf3038cee75e8e2513b6765789b583185c42b93e7fcd9caeb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Boolean wrapper construction is not yet supported",
+      "strict Error: Boolean wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A4_T2.js",
+    "sha256": "7218721c43214bd5eb5dab6f91e7c0d8c65eacefd749bde4857436ce9873da04",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Number wrapper construction is not yet supported",
+      "strict Error: Number wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A4_T3.js",
+    "sha256": "6f72f127bfc4fc437fed844252d10ac4ea58e6d00873457917a17729a99213d6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: String wrapper construction is not yet supported",
+      "strict Error: String wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A4_T4.js",
+    "sha256": "2cfca51dd91735c6df63962ba02e561fba6484689f0e49261ef56dbaeb1a17b7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.3_A4_T5.js",
+    "sha256": "ed4779cb08cce691bec8cf24bbb3a9b2fc7072c4e212ca48c807dff2556f4bef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.1_T1.js",
+    "sha256": "9a033def7eea664d9572ee5d641d444ee42c470ed0ca0125ff2e17585b311c8d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.1_T2.js",
+    "sha256": "6c8ede71a068d2feccb404e62da0e5fc517623965cec43c708485dcb41c05b14",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.2_T1.js",
+    "sha256": "a33c3aec39d6a8e9e7ef616da4d2247f769133c065d58dc04f8b1e33ca973889",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.2_T2.js",
+    "sha256": "01289868aee01fea73792811420ab948a64e834c0a7c40e85dfe169e51c4f7ba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.3_T1.js",
+    "sha256": "570a06813202cbb888e85a9a112434866f05402cf09c1804bb19e6f07066a81b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.4_T1.js",
+    "sha256": "93dc675dcc289c8b718b6dd73f7e85563cec0d6683555adc2d8bbf3f5ddc4e2f",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.4_T2.js",
+    "sha256": "77ac1047042aceff4b95f2197ff34b5025524b054f81c1dd92fe53ac001a8cf4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.4_T3.js",
+    "sha256": "3b441539685ef78170c0e4ff9827355816a3f8eacefd59dd7541bad29ccdd477",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/S11.2.4_A1.4_T4.js",
+    "sha256": "d5802e6377da7ab09d4f94000891a29ec7b84dab869eaa3e47cc3e64a67f18aa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/eval-err-args.js",
+    "sha256": "18b6654d706e02ecd0f680010e3323c2158894c769165411e8855289d6983634",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/eval-first-arg.js",
+    "sha256": "2cb4e1591f3b531c57a14ba612e60c9b68ff9af1aa3dc139a3120314b1ed7541",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/eval-no-args.js",
+    "sha256": "125fce4f6333708484486d6718827dde9352fdb46b428d88d6d7a5773228e976",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/eval-realm-indirect.js",
+    "sha256": "6d68d9c5a8b02855d5826939693196344f8a1c16c5aafd07b230f8329d5466c6",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-spread-empty-leading.js",
+    "sha256": "cf5223e3010a7abea82fe7f0b24c8b2746fce1bcabdd27b1777382fd5afd8b38",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-spread-empty-trailing.js",
+    "sha256": "2b450001e579ddec3ce1a038c0616895b08946a48a515bde58ac1e4208ebc4d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-spread-empty.js",
+    "sha256": "9579caf22073a998b319be2aca4398330e6b13cfd807f89318f84c06905a9294",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-spread.js",
+    "sha256": "00323d72969c804b8093dbe36a8772af23c57d881ca9621f639edf15849af028",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-strictness-inherit-non-strict.js",
+    "sha256": "63b5239cd80d095dcf86b080b1db5db3f02d81a9e74a3a8fa44419e5904218ae",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/eval-strictness-inherit-strict.js",
+    "sha256": "3e1871cc9932837097d14d3e8e0e0c9faad89e096587c6138dbce3a4dc5d7f93",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/scope-lex-close.js",
+    "sha256": "63c8b615fff429734f02835b1828606a7944cf91f58ec9588b7a8bd267643b6e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/scope-lex-open.js",
+    "sha256": "91313a050d7d0a9bcd1c17f4f03828b3b079de2d45001d3b91d7ad286061fad6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/scope-var-close.js",
+    "sha256": "ff46c072e1dcf55fcae269c47c3faeec36a4c2fa42f941cd77b44060d7868b5c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/scope-var-open.js",
+    "sha256": "20baa13b2cfb6ae67d172111ce7f41da91ccf2e223dd76a70722ea96426c5740",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-expr-throws.js",
+    "sha256": "533843cd4750035aec364e01d00362bfb94970a20acf284ca2c2b5a2a78ca65d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Generator functions are not yet supported",
+      "strict Error: Generator functions are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-iter-get-value.js",
+    "sha256": "bd19501b0b29ee91a801ebddf697518b66d94a4b60329957fea264ab186550f7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-itr-get-call.js",
+    "sha256": "2a1207c8bd288d7f593c94e8704da7d10b772c583f9368ed5f50ef63e5b25a37",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-itr-get-get.js",
+    "sha256": "2d5b97e5c73bfe8cffd0ea68e0456007536ea119ae53731ba851b455bbf2ddb4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-itr-step.js",
+    "sha256": "0f3be547e81a994dc381cd007b0fb2c456c1aca0532b068292083f1fac6d85d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-itr-value.js",
+    "sha256": "657d5ddfbd856004ffe2a4ade2bdfbe963c0ab48e992ecd41f9cc94447e6616a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-obj-unresolvable.js",
+    "sha256": "bf99b90992d67dcf6492d8af1b4871bda5fe723f64c86123aba29c906116eead",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-err-mult-err-unresolvable.js",
+    "sha256": "92b41d01f31fe5330fc29733d1d6f08b36d2875fe14ac9210ed3a6e548ccff2e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-expr-throws.js",
+    "sha256": "b314c941e546e70e2f289b8af210e4dc19ddbbae7df6a16a48ca4acae21563e6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Generator functions are not yet supported",
+      "strict Error: Generator functions are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-itr-get-call.js",
+    "sha256": "588e12fffe1b60bbae298c11b8b3bf255055de995aea46e64a6c804afcba1845",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-itr-get-get.js",
+    "sha256": "0853578332b6e36cb972ebb4b7f78a5087d08cac88205c39986db54cf072bf80",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-itr-get-value.js",
+    "sha256": "a75729d49a62e7afd8315a788eb64d3f0eeebc710a0046a0b0d5140d70acf079",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-itr-step.js",
+    "sha256": "c72f89d5541018ed82a6a822be6d46aa69625c96e21d06e2c30539177bf54821",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-itr-value.js",
+    "sha256": "1364abd66610de5731ba0ccd371fbef8bc556e7367b81218d6d52d31c18dec24",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-obj-unresolvable.js",
+    "sha256": "60778b560ff34bac2871bf21c9b0677ad279396ab6ad8a374592f8deaccf979f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-err-sngl-err-unresolvable.js",
+    "sha256": "373bdc607add9f243f36ee9877bd97839f49d9a4ce60e404ba27c4727e044d44",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-mult-empty.js",
+    "sha256": "71b3dee505765a21fcd4ff6de73c4d56459e996ab935d7e2d1ce9a0262202b5f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-mult-expr.js",
+    "sha256": "1c91dea4845d402e049c584a20c9c5cbf91c3a1cc027d70106cc02cf8e04f97d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-mult-iter.js",
+    "sha256": "62f808a2e7f8cb9be3d0ae856ffc44504d0342203d6f7da6f95e0f8f53ce80cf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-mult-literal.js",
+    "sha256": "f621572305eba358dfbdc6a8d8ec227b3bf53bb960e792fe57797a917d7014c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-mult-obj-ident.js",
+    "sha256": "1ae81a3f462ed542cdbcb69fdef51dfe81bc1e13c5a9629a9ca532b5cca58dc8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-mult-obj-null.js",
+    "sha256": "2bc69c9ae872381e74f871f943138d9ca014bce62698d666af36722d42275453",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-mult-obj-undefined.js",
+    "sha256": "03bfab611073583f7225203959715edbef533ac37c20dacd5840ca53b40a4c34",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-getter-descriptor.js",
+    "sha256": "86fa169e345664725a25f66d8fbc0be1a7b2a527dabae2f9366f80285b23bade",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-getter-init.js",
+    "sha256": "eefc3645a0e741792cd737a8c0e4d9a198e15d0e035aaabcc9b015c0c7db114f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Object literal accessors are not yet supported",
+      "strict Error: Object literal accessors are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-manipulate-outter-obj-in-getter.js",
+    "sha256": "5bb1606a05f6a4d0a43e9a2e0110794f76a71402dd594957b3bfa8152380281a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Object literal accessors are not yet supported",
+      "strict Error: Object literal accessors are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-mult-spread-getter.js",
+    "sha256": "7db7cc87043d07824985aa5fa6c510249a3b24be022b4f3aafabef15ce48e72a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Object literal accessors are not yet supported",
+      "strict Error: Object literal accessors are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-mult-spread.js",
+    "sha256": "7b0635fe533a009e65c0f7f86c99053d79c2e168b1003365d3d6d69965379682",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-null.js",
+    "sha256": "b54064b1eef4609e895eb596ddb7607c794544f74dd0e08fc33bb23ffc5ced47",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-override-immutable.js",
+    "sha256": "3f7534195d93b120ee0341de6e406e708e2d69b1ec5e41ac7a073dfab734bd01",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-overrides-prev-properties.js",
+    "sha256": "75167cc41d2d07681620701359fbf7166f5bd8da2add937fa33affa4e240e7b9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-skip-non-enumerable.js",
+    "sha256": "875f68cf610fdd26a1e1af9ef3c1eee04bcfbb7d4a72d6e698b768c837703f53",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-spread-order.js",
+    "sha256": "8cab5d03cefe489a149ce47219ba1b5dde958793c23cee3bbe8f24455071c948",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: compareArray.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-symbol-property.js",
+    "sha256": "81a2cba4429b22dbef0dc3e243ecef468ff27b879ec54618737ec4f2984c5567",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-obj-undefined.js",
+    "sha256": "6dc9860ad2d60514561bf9c50f95ac3688380144385779bd151961072a1552a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-obj-with-overrides.js",
+    "sha256": "8d6869f39c8baca17c15d2ce1fbcaf8f59e1d208b8739773bc288d7d7800e663",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-sngl-empty.js",
+    "sha256": "32c9a6c55fdd2cd081ed1aa61b6f1291bb615b12aa5a48f73c5c5b3c39027bd7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-sngl-expr.js",
+    "sha256": "f3c617bb836d37313c838d87401fb9467d17d544f0a9424f07c776c1537346a1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-sngl-iter.js",
+    "sha256": "55668ca55ed7b93e5c98df121bb50fa92c2acf4e44e10937acd73729acbab658",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/spread-sngl-literal.js",
+    "sha256": "523f658bc8d1b063c39865bfc7b47951abf1d11a0db3b17fd16a24d3fd91459d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/spread-sngl-obj-ident.js",
+    "sha256": "fc5ba031da68250fd444caea69c7b0c4c483036d45bd37bc5665d4a5cc59a33e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-call-args.js",
+    "sha256": "a04125ba26381cfe00cdd5cccb4c0b511267742629d19e2dc4c75efbc4deba1c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-cross-realm-class-construct.js",
+    "sha256": "e7782e782c3cab48bc667c1ef8e51bead1224af4456c6dcdc6da29a639483983",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-cross-realm-class-derived-construct.js",
+    "sha256": "3479c21900c931efcc0e3bab3ef78dd78b1bc02d39ecb244506d8780ab248e64",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-cross-realm-fun-call.js",
+    "sha256": "60181c9484670ac7f67b8bf7dddf41996ba6e2f322a9a0a5d34df095cf37a6b0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-cross-realm-fun-construct.js",
+    "sha256": "d90c6fb9d98c4b5a78841d286915f602fcd64a374785cea0864a76082a962f61",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-member-args.js",
+    "sha256": "f5c5906b1c713cdd22560c7872438fe2c7119011d6a96cf47675ce1ca26a92e0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-non-eval-function-dynamic.js",
+    "sha256": "8d381595908fa414b6aaa027f3386bf922220738e1902b16037f08f836b1c803",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-non-eval-function.js",
+    "sha256": "d87d82ebfe86486a7b96a1fec941feb15f6a106ee21014576d1c8e5829c66e4c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-non-eval-global.js",
+    "sha256": "f94189f89e34ede682bb5745abb28cb8dd75b60e1d5011037bfbc49b737d1cce",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/tco-non-eval-with.js",
+    "sha256": "d50ebf30dfa315ea5ba57fe555176a0ecbd393fe4515fcaf7ae52e8f256eebec",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: tcoHelper.js"
+    ]
+  },
+  {
+    "file": "language/expressions/call/trailing-comma.js",
+    "sha256": "bc103101fe556e6fea6db1cf1556e602177f47a3dd38bd1c94b247bfee3b48ad",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/call/with-base-obj.js",
+    "sha256": "4505b4baa15ca5604c38ddd89483af09874fe4aca5bea70113dee71ac6f6671c",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": [
+      "sloppy Error: Object literal accessors are not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A1.1.js",
+    "sha256": "c3233facaeb2236478cdb4e999e570197c2736fe96961ba5074c0b7f8815cdf0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API",
+      "strict Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A1.2.js",
+    "sha256": "7c984a90e66d05b9fa06c9310da70994ea0a9060097e7d0e0d55b57a34c65343",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API",
+      "strict Error: Unmodeled host property 'POSITIVE_INFINITY': Number constructor API"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A2.js",
+    "sha256": "a9496ed902c283c5635cdf9213c0cb211d1844b7bd0614a4587da12ee0b7d78c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A3_T1.js",
+    "sha256": "88352a75cec1279ce52148a7763f2c14b90e732037677843adbbb27049aa716d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A3_T2.js",
+    "sha256": "aba060138ec2cd05250963660c2ba3e5f3b8121f32794d5a39402dfc2f9ea315",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A3_T3.js",
+    "sha256": "3dd052b9ba143f84761ff589a3080b19c5f1420a8f9d2d78cb2c1648f256d2ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: String wrapper construction is not yet supported",
+      "strict Error: String wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A3_T4.js",
+    "sha256": "484111fe9b0c25425ae630cf4178c0ba8454117a0f337e755e0e06810b758197",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A3_T5.js",
+    "sha256": "c2d88d1c29f45a893d5827b91110c4605f7ce801f29d34aa19b80e14e113b15d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Cannot read a property of null or undefined",
+      "strict Error: Cannot read a property of null or undefined"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T1.js",
+    "sha256": "7f8f0c1622aef0aaf6dc6d03081c2eadac5cdb411be6959fb0f69d33a2bb70b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T2.js",
+    "sha256": "41a01b12dcaaaa4f23efe1232576b78acf02fdbe6eeed97d6bef5533e7e8defd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T3.js",
+    "sha256": "892bb5bb39a3b542889121adc82a687885f2f2794e21535fc3cabe9716e236e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #5: typeof Function.prototype.length === \"number\". Actual: undefined",
+      "strict Error: #5: typeof Function.prototype.length === \"number\". Actual: undefined"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T4.js",
+    "sha256": "1a75725448dc92c0fea02fd0a0d461d958a3046f49facbb152235d793a08c9fd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T5.js",
+    "sha256": "765c9c5a93f4c7640e2d2c2322438df0f96791bdd3018533658d2395d7940131",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #3: typeof String.fromCharCode === \"function\". Actual: undefined",
+      "strict Error: #3: typeof String.fromCharCode === \"function\". Actual: undefined"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T6.js",
+    "sha256": "8f5c879943bac9b622ac6bcb0c986d29d681b38cecf6849de28748a731ee0a7a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T7.js",
+    "sha256": "13a58ba0d0b9cd1433c6fdac27ab5396d702dc4b3856b16e2c8f45bf37464abe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unmodeled host property 'MAX_VALUE': Number constructor API",
+      "strict Error: Unmodeled host property 'MAX_VALUE': Number constructor API"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T8.js",
+    "sha256": "f6100a38533fe54c0d76d49fdf4f27a73db414807d5ed9ed52da21473cad08b6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S11.2.1_A4_T9.js",
+    "sha256": "b52ca8fa972a53ac8ee2e7573c802f6cf40d8ba8524e28f393e2b9fc53a78100",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/property-accessors/S8.12.3_A1.js",
+    "sha256": "bb4536e229e73ac6620010b9afc214c68d56d10256e7eeb8fe5ef66838c37c45",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/S8.12.3_A2.js",
+    "sha256": "568c130f4dd5353f6de42c29b10b25a657272a5133ff09407be79ce9fd3d2234",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/S8.12.3_A3.js",
+    "sha256": "bdc95572cb6c597a4342c8151b913f01e800bf38e5623d8446f07cd8c98a9fa7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/property-accessors/non-identifier-name.js",
+    "sha256": "23034ebff688ae34f4ffec27278e57ede599cbf7c45ebdac6a50c9fe8f6b0d7e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]
