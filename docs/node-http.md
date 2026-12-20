@@ -597,3 +597,7 @@ Public data descriptors include the nonenumerable constructor, initial state fie
 ## First borrowed listener registration on functions
 
 A first borrowed on or addListener call can initialize verified ordinary function fields. The model stores the listener on a fresh null-prototype table, updates the count and returns the same function. Delivery is a separate operation.
+
+## Preserve the emitter initialization diagnostic
+
+A receiver attached in a later execution state or in another model cannot be used to emit in an earlier state. The unsupported error retains the original diagnostic.

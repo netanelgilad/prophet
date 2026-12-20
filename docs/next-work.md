@@ -1,8 +1,8 @@
-# Next work after P262
+# Next work after P263
 
 ## Current checkpoint
 
-Recheck registration through the unchanged query middleware.
+Keep lifecycle error checks alongside the application route checks.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

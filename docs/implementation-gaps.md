@@ -3971,3 +3971,9 @@ No stable gap closes.
 LIB-001 and TARGET-001 retain changed functions and prototype chains, unverified metadata, arbitrary enumeration and separate spread semantics. This applies only to the verified empty for-in case. See the [survey](agent-tasks/P262-function-for-in/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P262-function-for-in/test262-inventory.json).
 No stable gap closes.
+
+## P263 reconciliation — Preserve the emitter initialization diagnostic
+
+HTTP-005 retains rejection before initialization and across emitter models. This diagnostic correction grants no new emitter operations.
+TEST-001 retains [46 historical skips](agent-tasks/P263-emitter-diagnostic/test262-inventory.json).
+No stable gap closes.

@@ -1,0 +1,27 @@
+{
+  "task": "P263",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "5679606ea51fbf2f2da58616024f58d5f02651bc",
+  "head": "5679606ea51fbf2f2da58616024f58d5f02651bc",
+  "base": "bedb17893b52f41982eaa735c8584f5f78f6f41b",
+  "before": {
+    "src/node/events.ts": "3a816c3a020ebfd364314c23ffbc7c69c626009f6adc0d3488173c922b41696e",
+    "test/host-slots-graph.spec.ts": "2386b26befd8d1993aa49f02eafee9f79cf472a1257dedbf6b4192f044ad86dc"
+  },
+  "after": {
+    "src/node/events.ts": "3a816c3a020ebfd364314c23ffbc7c69c626009f6adc0d3488173c922b41696e",
+    "test/host-slots-graph.spec.ts": "2386b26befd8d1993aa49f02eafee9f79cf472a1257dedbf6b4192f044ad86dc"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "Matched exact pre-P255 wording (73a8110) while retaining UnsupportedAnalysisError from ab041c0. Runtime guard and initialization logic unchanged.",
+    "Reproduced p261fixed/root-full.log mismatch against bedb178 with final assertions (1 failure of 5 host slot checks). Final 199 tests passed across seven suites including both earlier snapshot and wrong-model error classes and successful attached emit."
+  ],
+  "findings": [],
+  "limitations": [
+    "Focused checks only. No change to supported EventEmitter behavior."
+  ]
+}
