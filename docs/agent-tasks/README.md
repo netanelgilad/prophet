@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P196 Express reaches an async function expression
+
+[Task](P196-express-forwarding/task.md), [review](P196-express-forwarding/review.md)
+and [validation](P196-express-forwarding/evidence.json). Codex root extended the unchanged Express integration checks for the selected wrapper and its dependency.
+Codex uppercase_review independently reviewed the change.
+
 ## P195 Conditional async and generator boundaries
 
 [Task](P195-function-boundaries/task.md), [review](P195-function-boundaries/review.md)

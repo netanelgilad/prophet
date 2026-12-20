@@ -3569,3 +3569,9 @@ No stable gap closes.
 LANG-005, TEST-001 and REPORT-001 retain unmodeled function creation and invocation, including promises, suspension, iterator protocols and async scheduling. A typed stop supplies no result for the function itself.
 TEST-001 retains [46 historical skips](agent-tasks/P195-function-boundaries/test262-inventory.json).
 No stable gap closes.
+
+## P196 reconciliation — Express reaches an async function expression
+
+CJS-004, LANG-005 and REPORT-001 retain broader ES modules, async function semantics and unresolved histories. Reaching the expression supplies no evidence that the full Express import or server completes.
+TEST-001 retains [46 historical skips](agent-tasks/P196-express-forwarding/test262-inventory.json).
+No stable gap closes.

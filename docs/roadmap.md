@@ -1316,3 +1316,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P194](agent-tasks/P194-module-forwarding/task.md) Trace the selected wrappers through the JavaScript function constructors they import.
 
 [P195](agent-tasks/P195-function-boundaries/task.md) Model the callable identity and constructor chain before interpreting suspension.
+
+[P196](agent-tasks/P196-express-forwarding/task.md) Support async function creation and constructor identity, with explicit boundaries on unmodeled invocation.

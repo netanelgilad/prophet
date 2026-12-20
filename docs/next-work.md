@@ -1,8 +1,8 @@
-# Next work after P195
+# Next work after P196
 
 ## Current checkpoint
 
-Model the callable identity and constructor chain before interpreting suspension.
+Support async function creation and constructor identity, with explicit boundaries on unmodeled invocation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

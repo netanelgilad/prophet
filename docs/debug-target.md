@@ -362,3 +362,7 @@ The loader follows exact synchronous default imports forwarded to module.exports
 ## Conditional async and generator boundaries
 
 Unsupported async and generator creation preserves earlier effects and sibling completions. Function bodies remain unevaluated.
+
+## Express reaches an async function expression
+
+The selected async-function wrapper reaches index.js line 4, line 5 in the CommonJS wrapper. The branch that skips Express still completes.
