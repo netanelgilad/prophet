@@ -257,6 +257,11 @@ for (const body of [
       expect(effectPaths(context.value.effects)[0].events).toHaveLength(0);
       return;
     }
+    if (body === 'fs.statSync("index.txt").isDirectory.call({});') {
+      expect(load(body).value).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+        message:"Stats methods borrowed by an unmodeled receiver"});
+      return;
+    }
     if (body === 'fs.statSync("nested").size;') {
       const {value: done} = load(body);expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:"Unmodeled host property 'size': Node Stats fields"});
       return;

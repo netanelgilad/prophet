@@ -5,12 +5,15 @@ import { createHostFunction, HostModel } from "../effects";
 import { createError } from "../error/Error";
 import { ExecutionContext, TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
-import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { captureExecutionBoundary, ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { getArrayElements, getProperties, ownPropertyPresence, writeProperty } from "../execution-context/Heap";
 import { ESObject, isESObject, TESObject } from "../Object";
 import { invoke, readMember } from "../ASTResolvers";
 import { bindNormal } from "../evaluate";
 import { createEventEmitterModel } from "./events";
+import { opaqueReference } from "../execution-context/opaque-reference";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { getFunctionPrototype } from "../Function/prototype";
 import { createOpaqueHostFunction } from "./opaque";
 import { getObjectPrototype, hasProperty } from "../Object/prototype";
 import { ESString } from "../string/String";
@@ -316,21 +319,46 @@ export function createFileSystemModel(options: { root: Any; cwd?: string; fileDe
   initializingCwd = false;
 
   const statsKinds = new WeakMap<object, "directory" | "file">();
-  const statsPrototype = Object.assign(ESObject(), {
+  // In pinned Node the deprecated public wrapper and the original Stats
+  // constructor share a prototype. Only the original is its constructor.
+  const methods = ["isDirectory", "isFile"];
+  const statsBase = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(), {
+    modeledPrototype: true, unknownProperties: "Node StatsBase prototype API",
+    unmodeledOwnPropertyInspection: "Node StatsBase prototype descriptors",
+    unmodeledPropertyWrites: ["constructor", ...methods]
+  })));
+  const statsPrototype = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(), {
+    prototype: statsBase, modeledPrototype: true, modeledInheritedProperties: methods,
     unknownProperties: "Node Stats prototype API", unmodeledOwnPropertyInspection: "Node Stats prototype descriptors",
-    unmodeledPropertyReads: ["_checkModeProperty"], unmodeledPropertyWrites: ["_checkModeProperty"]
-  });
-  for (const name of ["isDirectory", "isFile"]) statsPrototype.properties[name] =
+    unmodeledPropertyWrites: ["constructor", ...methods]
+  })));
+  function statsConstructor(operation: string, name: string, length: number, parent: Any, prototype: TESObject) {
+    const ctor = Object.assign(createOpaqueHostFunction(operation), {
+      prototype: parent, modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
+      unmodeledPropertyWrites: ["call", "name", "length", "prototype"]
+    });
+    Object.assign(ctor.properties, { name: ESString(name), length: ESNumber(length), prototype });
+    return ctor;
+  }
+  const base = statsConstructor("fs.StatsBase", "StatsBase", 10, getFunctionPrototype(), statsBase);
+  const original = statsConstructor("fs.Stats.prototype.constructor", "Stats", 14, base, statsPrototype);
+  const Stats = statsConstructor("fs.Stats", "deprecated", 14, original, statsPrototype);
+  Object.assign(statsBase.properties, { constructor: base });
+  Object.assign(statsPrototype.properties, { constructor: original });
+  for (const name of methods) statsBase.properties[name] = opaqueReference(markUnsupportedBoundaryObject(Object.assign(
     operation(`Stats.${name}`, 0, (call, context) => withValue(call.receiver, context, (receiver, branch) => {
       const kind = statsKinds.get(receiver);
-      if (!kind) return unsupported("Stats methods borrowed by an unmodeled receiver");
+      if (!kind) return captureExecutionBoundary(branch, () => {
+        throw new UnsupportedAnalysisError("Stats methods borrowed by an unmodeled receiver");
+      });
       return [ESBoolean(kind === (name === "isDirectory" ? "directory" : "file")), branch];
-    }), "");
+    }), ""), { unmodeledPropertyWrites: ["name", "length", "caller", "arguments", "call"] }
+  )));
   const stats = (node: TESObject) => {
     // Marked so reached unmodeled Stats fields stop as retained typed
     // boundaries beside their siblings, never as host failures losing state.
-    const result = markUnsupportedBoundaryObject(Object.assign(ESObject(), { prototype: statsPrototype,
-      unknownProperties: "Node Stats fields", modeledInheritedProperties: ["isDirectory", "isFile"],
+    const result = markUnsupportedBoundaryObject(Object.assign(ESObject(), { prototype: statsPrototype, modeledPrototype: true,
+      unknownProperties: "Node Stats fields", modeledInheritedProperties: ["constructor", ...methods],
       unmodeledOwnPropertyInspection: "Node Stats descriptors",
       unmodeledPropertyReads: ["mode", "_checkModeProperty"], unmodeledPropertyWrites: ["mode", "_checkModeProperty", "__proto__"],
       // Only classify absent current own size. Supplied data properties use
@@ -360,7 +388,7 @@ export function createFileSystemModel(options: { root: Any; cwd?: string; fileDe
       }, write(): undefined { return undefined; } }
     }));
     statsKinds.set(result, entries.get(node)!);
-    return result;
+    return opaqueReference(result);
   };
   const withPath = (value: Any, context: TExecutionContext,
     next: (path: string, branch: TExecutionContext) => BranchResult,
@@ -373,12 +401,12 @@ export function createFileSystemModel(options: { root: Any; cwd?: string; fileDe
   // Node exposes ReadStream through a replaceable accessor. Only its
   // initial callable identity is known, independent of createReadStream.
   const module = markUnsupportedBoundaryObject(Object.assign(ESObject({
-    ReadStream: createOpaqueHostFunction("fs.ReadStream")
+    Stats, ReadStream: createOpaqueHostFunction("fs.ReadStream")
   }), {
     unknownProperties: "Node filesystem API", unmodeledOwnPropertyInspection: "Node filesystem module descriptors",
     // Default readFileSync calls the current exported helpers. Those APIs and
     // their replacement effects require a descriptor/FD model; never ignore it.
-    unmodeledPropertyWrites: ["ReadStream", "openSync", "fstatSync", "readSync", "closeSync"]
+    unmodeledPropertyWrites: ["Stats", "ReadStream", "openSync", "fstatSync", "readSync", "closeSync"]
   }));
   // A complete list of names is a separate fact from the acquired child table.
   // In particular, listing an open directory neither stats children nor reads files.
