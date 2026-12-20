@@ -298,3 +298,26 @@ test("a throwing callback preserves a successful sibling and does not visit late
   expect(value).toBe(Undefined);
   expect(context.value.scope.proof).toMatchObject({value:true});
 });
+
+test("numeric searches still consult inherited Symbol.replace before fallback", () => {
+  const { getObjectPrototype } = require("../src/Object/prototype");
+  const { replaceSymbol } = require("../src/Object/wellKnownSymbols");
+  expect(native(`(() => {
+    if (Object.hasOwn(Number.prototype, Symbol.replace)) return false;
+    Object.prototype[Symbol.replace] = function () { return "hook"; };
+    return "a1c".replace(1, "-") === "hook";
+  })()`)).toBe(true);
+  const prototype = getObjectPrototype();
+  const previous = prototype.wellKnownSymbols;
+  try {
+    const { context } = run('function hook(){return "hook";}');
+    prototype.wellKnownSymbols = new Map(previous).set(replaceSymbol, context.value.scope.hook);
+    expect(run('"a1c".replace(1, "-")').value).toMatchObject({
+      type: "ExecutionBoundary", kind: "unsupported",
+      message: "String.replace custom Symbol.replace dispatch is not yet supported"
+    });
+  } finally {
+    if (previous) prototype.wellKnownSymbols = previous;
+    else delete prototype.wellKnownSymbols;
+  }
+});

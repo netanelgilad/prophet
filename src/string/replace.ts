@@ -68,7 +68,11 @@ export const stringReplace: FunctionImplementation = function*(self, args, conte
         if (seen.includes(holder)) throw new UnsupportedAnalysisError("Cyclic String.replace symbol lookup is not yet supported");
         const model = holder as WithProperties;
         if (model.wellKnownSymbols && model.wellKnownSymbols.has(replaceSymbol)) throw new UnsupportedAnalysisError("String.replace custom Symbol.replace dispatch is not yet supported");
-        if (model.propertyAccess || (model.unknownProperties && !isRegExp(search))) throw new UnsupportedAnalysisError("String.replace unknown Symbol.replace dispatch is not yet supported");
+        const absent = model.knownAbsentOwnSymbols && model.knownAbsentOwnSymbols.includes(replaceSymbol);
+        if (model.propertyAccess || model.unmodeledPrototype ||
+            model.unknownProperties && !isRegExp(search) && !(absent && model.modeledPrototype)) {
+          throw new UnsupportedAnalysisError("String.replace unknown Symbol.replace dispatch is not yet supported");
+        }
         return withValue(prototypeOf(holder, current), current, (parent, after) =>
           visit(parent, after, seen.concat([holder])));
       };
