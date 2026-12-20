@@ -64,6 +64,9 @@ function native(env:Record<string,string>={}) {
         const classes=errors && Object.keys(errors.exports).filter(k=>/^[45][0-9][0-9]$/.test(k));
         const hierarchy=errors && Object.getPrototypeOf(errors.exports.HttpError.prototype)===Error.prototype &&
           classes.every(k=>Object.getPrototypeOf(errors.exports[k].prototype)===errors.exports.HttpError.prototype);
+        const descriptor=value.request && Object.getOwnPropertyDescriptor(value.request,"protocol");
+        const protocol=descriptor && Object.getPrototypeOf(value.request)===require("http").IncomingMessage.prototype &&
+          descriptor.enumerable && descriptor.configurable && typeof descriptor.get==="function" && !descriptor.set;
         const body=cached.exports;
         const names=Object.keys(body);
         const descriptors=names.every(name=>{
@@ -74,7 +77,7 @@ function native(env:Record<string,string>={}) {
         const same=value===body ? "body" : loaded.length===1 ? value===body[loaded[0]]
           : loaded.length===names.length && names.every(name=>value[name]===body[name]);
         process.stdout.write(JSON.stringify({type:typeof value,arity:value.length,exportName:loaded.length===1?value.name:undefined,
-          bodyType:typeof body,names,descriptors,loaded,same,hierarchy,classes:classes && classes.length}));
+          protocol,bodyType:typeof body,names,descriptors,loaded,same,hierarchy,classes:classes && classes.length}));
       }
     `],{env,cwd:directory,encoding:"utf8",timeout:10000}));
 }
@@ -212,19 +215,21 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads send and reaches the request prototype",()=>{
+test("Express builds the request prototype and reaches the protocol getter definition",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
-  expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
+  expect(native()).toEqual({type:"function",arity:0,protocol:true,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'IncomingMessage': Node HTTP module API");
+  expect(result.diagnostic).toBe("Object.defineProperty accessor descriptors");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the HTTP prototype lookup boundary");
+    if(!isExecutionBoundary(done))throw Error("Expected the protocol getter definition boundary");
     expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/request.js"),
-      node:{type:"MemberExpression",loc:{start:{line:32,column:24}}}});
+      node:{type:"CallExpression",loc:{start:{line:521,column:2}}}});
+    expect(done.frames[2]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/request.js"),
+      node:{type:"CallExpression",loc:{start:{line:307,column:0}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -301,20 +306,20 @@ test("Express loads send and reaches the request prototype",()=>{
       ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks,
       ...Array(1069).fill("process.env.get"),"util.inherits",
       ...Array(8).fill("Error.captureStackTrace"),...deprecationChecks,
-      "Error.captureStackTrace",...deprecationChecks]);
+      "Error.captureStackTrace",...deprecationChecks,...Array(3).fill("Error.captureStackTrace")]);
     const mimeReads=callsIn(ctx).slice(70,1139);
     expect(mimeReads.every(call=>(call.args[0] as {value?:string}).value==="DEBUG_MIME")).toBe(true);
   }
 },300000);
 
-test("a skipped Express import completes alongside an unsupported HTTP prototype lookup",()=>{
+test("a skipped Express import completes alongside an unsupported request getter definition",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'IncomingMessage': Node HTTP module API";
+  const diagnostic="Object.defineProperty accessor descriptors";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -327,7 +332,7 @@ test("a skipped Express import completes alongside an unsupported HTTP prototype
     expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
     expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(17);
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(20);
   }
 },300000);
 
