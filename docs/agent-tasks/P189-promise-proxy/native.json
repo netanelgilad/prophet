@@ -1,0 +1,449 @@
+[
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A1.1_T1.js",
+    "sha256": "d341066162ac32ccced09eab54ffc0de86231f480f12f65fd71af4d873e0ee1f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.1_T1.js",
+    "sha256": "d3e14db36c2ff33835a239b68fe1419f3a3c63e640eeda7dfa7b783f747fc703",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.2_T1.js",
+    "sha256": "f0921d1e79b3edb552394deb0eeb06f71369253620102372c1097d1c30ee2d54",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A3.1_T1.js",
+    "sha256": "2db6fa74accf9f5f43abe4b272d3cde2cc399956146c7de597e7b964da416a19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/exec-args.js",
+    "sha256": "db93107b1fd4f1d15fe4168c47627d046d1bcc754032465a2659aa58b9d90552",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/executor-function-extensible.js",
+    "sha256": "6f675017ae76ea52e674fe03c6d90d2676c8c3680f3f7f55efdd5181760b421f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/executor-function-length.js",
+    "sha256": "f42e0f593e95363faee87e64f1d196b5d4e3664a38d515a0997279e5c96a0fbf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/executor-function-name.js",
+    "sha256": "82dd3b0621691af91c7856d9f063a6ddd108a4e033f97c88f2b0378b60c0137a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected SameValue(«true», «false») to be true",
+      "strict Test262Error: Expected SameValue(«true», «false») to be true"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-nonconstructor.js",
+    "sha256": "288422dc4710b64ebd119a0cc60d85d49eeef9d9bcabcd75541014975d86f4d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/executor-function-prototype.js",
+    "sha256": "13ac79a3d58567ca67b02ff2999dc0eac4eb25d03e00e2c2c52c2fdf740410a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/length.js",
+    "sha256": "78aa992d17dad083ef75a1aabc61129701cb3703b1a0367db01532b8fbee6819",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/name.js",
+    "sha256": "1a83242a3efe6d74997a158a58d73074c00c836c84aaa65e7999b8e3dd710745",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/proto-from-ctor-realm.js",
+    "sha256": "8ed63d56241a0cbea54eb07efb0db53794766b4a449e5c08e302d4b131d0375f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/reject-function-extensible.js",
+    "sha256": "95be739d364daffa6b730087b44d2e60322d9fa5103b320bae47b4a2483fab91",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/reject-function-length.js",
+    "sha256": "945a2ba2f7650c594c9cf26ba93fd26f0df229bbb1ffe4852e6eed76be13e82d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/reject-function-name.js",
+    "sha256": "3e1a02db5db061ed8a50d30e3f470f9de1e0a7e6703cd5526bda311352a71950",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected SameValue(«true», «false») to be true",
+      "strict Test262Error: Expected SameValue(«true», «false») to be true"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-nonconstructor.js",
+    "sha256": "965e9b1ce5010796dab2a2040ce019677b8507031959fa2cb9de2659a51b3ec6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/reject-function-prototype.js",
+    "sha256": "89ddcca7802b6db9c49bb4d95a5ed0b4ac55c52ac56683e20d5711d013974ea9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-extensible.js",
+    "sha256": "8a7ffa4db2694fed1475ae5ce734b7f3493ea348f132712d451122a7a343cbf7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-length.js",
+    "sha256": "6b06cd4e84d448a347e2b7c2461088306be459656aac5be513d67965698c4e7f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-name.js",
+    "sha256": "2b4b862b56bd677315f98335b84068e06b6c607ccfeee65a5ef39e37a74d9ff3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected SameValue(«true», «false») to be true",
+      "strict Test262Error: Expected SameValue(«true», «false») to be true"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-nonconstructor.js",
+    "sha256": "c6149f9c79be8632c0ea8c02a1b9b5d936bb3c229ca0dd232b0285cd7570c294",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-prototype.js",
+    "sha256": "6a856f7ddb9344e8a26bf1f23b870fd377cf352a6bb837c49fd5ca0cf0f96248",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/constructor.js",
+    "sha256": "55c6f82241064ff05ba38ef138ff88675160dac2f3318e39462345b2402364c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-is-revoked-proxy.js",
+    "sha256": "5dfbc7e8d61ba327e8460975912864629805746df040244c5b0937e28f79dfa3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+      "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-boolean.js",
+    "sha256": "a4dfd271a6771d47bac9c265a43daa4a9f2efd61195f81639f71b45588219815",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-null.js",
+    "sha256": "8abf8b8469207acd2290a66ac78fcbfe6e0277dc9adc314c6c102268f2556a07",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-number.js",
+    "sha256": "a4a4360c056abce71cd13d8ec9a3c370c4d7f9d4e10ac6d977a3e5a8ddcc1366",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-string.js",
+    "sha256": "113a2ba4359654e60d34cc56f970b19242b74c636da2786f1eceec9a348ffdef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-symbol.js",
+    "sha256": "8a9baa6e5fc4795e54bc07fba6aa0b562c9d9b78301a45384d15e0c6f5719632",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-undefined.js",
+    "sha256": "41e0f8991e3bda0383cd093bd9d89525ff4c2f2b0286ca76a4c94222479c5822",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-not-callable.js",
+    "sha256": "7c5a9107eb1f7e0dba89b84b87e285aa20c2f257a4d9239fa72457bbaab9baba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-not-constructor.js",
+    "sha256": "4ee5e71577eab9b8d47c0d08ee85ba9dc0b41bfdfebc5d8e92f5a8cb3dcbd720",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-revoked-proxy.js",
+    "sha256": "b80de79f383958b005c69a2858d57c228767772a1758e9409d97d6ce5c03902c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+      "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-boolean.js",
+    "sha256": "6fc71bb1f09cd2fd2b41fb00ca1d7ca85052c1f3bb39c8915664ee01af06966c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-null.js",
+    "sha256": "8e3c84a9464a2d18d1a538f2500ee0b39eb8f7c53d510e683b7e6b7c344c8658",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-number.js",
+    "sha256": "86a8e3fc8cb183e4022fcbb2692a6b0785c125f4ceee0908c4de9c09d8713dc0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-string.js",
+    "sha256": "75a2f5715fee7d3cbeaba7c0429b42d9a2ecc334dadd71c2689fe5647614818b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-symbol.js",
+    "sha256": "2d2ee5f241a093e81110a4c07194839f753c819cf504a1745a33fb8e67615e00",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-undefined.js",
+    "sha256": "afcac416158e7a2ed7b95139a393767c65f650c495d99d0adca22e865f7977e0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/function-prototype.js",
+    "sha256": "0f8f0a500541ee9c0fbfae4d0f145424ecc65e759de3309b9590ebd1acd0d21f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/get-fn-realm.js",
+    "sha256": "680dce7bd79ac261df5f8a62a77a70c17c54c52829ced7bfc012f1d17a34cd9f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/length.js",
+    "sha256": "fb149735a3ccceb8982929a2da53ee33f5098c140c084acff9c6b890d99f61a9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/name.js",
+    "sha256": "cfffe756e78a336dc0d7b29f18eef8cd6c14845c8017877912b0b3c1c141ecb7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/proxy-newtarget.js",
+    "sha256": "f7a2af6c9392ff717e2bece447b3baba6de9f800fbdacff5dd6ed07ff3f82866",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/proxy-no-prototype.js",
+    "sha256": "7982aff01b757e4fcbbc551a435f543431464dbb04949c931af8e8d4e02949e2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/proxy-undefined-newtarget.js",
+    "sha256": "a4348a18bd845eac197f0240fa33973ffb2ee4b140cb5c95b08eb503ed41c1c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Proxy/proxy.js",
+    "sha256": "c25ef63c8f374b44050c6f7fc80324468e75f6f98dca09948f8dd1938be38023",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

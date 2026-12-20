@@ -3527,3 +3527,9 @@ No stable gap closes.
 LIB-001, SYM-004 and TEST-001 retain unresolved text, special conversion protocols, wrapper inputs, finite choice and conversion budgets. See the [survey](agent-tasks/P188-parse-float/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P188-parse-float/test262-inventory.json).
 No stable gap closes.
+
+## P189 reconciliation — Guarded Promise and Proxy identities
+
+LIB-001, OBJ-001 and TEST-001 retain construction, executor scheduling, proxy traps, asynchronous tests and historical version differences. See the [survey](agent-tasks/P189-promise-proxy/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P189-promise-proxy/test262-inventory.json).
+No stable gap closes.

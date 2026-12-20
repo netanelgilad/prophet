@@ -1,0 +1,778 @@
+[
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A1.1_T1.js",
+    "sha256": "d341066162ac32ccced09eab54ffc0de86231f480f12f65fd71af4d873e0ee1f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.1_T1.js",
+    "sha256": "d3e14db36c2ff33835a239b68fe1419f3a3c63e640eeda7dfa7b783f747fc703",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.2_T1.js",
+    "sha256": "f0921d1e79b3edb552394deb0eeb06f71369253620102372c1097d1c30ee2d54",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.3_T1.js",
+    "sha256": "a6a1e4db77b1c5ce851cf0ead3867b8b59ae832e05545a275567439611bf8aa5",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/S25.4.3.1_A2.3_T1.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A2.4_T1.js",
+    "sha256": "6ab1a592abbce707a75d24cc3dc9f5f1dec787903e224ba6bbc5c24cfd73a9c8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/S25.4.3.1_A2.4_T1.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A3.1_T1.js",
+    "sha256": "2db6fa74accf9f5f43abe4b272d3cde2cc399956146c7de597e7b964da416a19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A4.1_T1.js",
+    "sha256": "289dcbbe5d496220bcf923e04f6bd825f732443d9ba7d939c05944e1f07c6216",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/S25.4.3.1_A4.1_T1.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A5.1_T1.js",
+    "sha256": "03e50f1cb10ed1127be526274a77b3caccf81f2c39561cee15598de8205e2df8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/S25.4.3.1_A5.1_T1.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/S25.4.3.1_A5.1_T2.js",
+    "sha256": "13f041643cb1a833504c349645048b02fc367424ba400e6520119b6def314cb3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/S25.4.3.1_A5.1_T2.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/exception-after-resolve-in-executor.js",
+    "sha256": "eed42ef4fbd75c2ef9b78c89843d191b325cbea7cf525c0cddbd2a0a679c9504",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/exception-after-resolve-in-executor.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/exception-after-resolve-in-thenable-job.js",
+    "sha256": "1784eed01fdff8fb98583a653e13c9bd31e573d71028d4ce8a5375db7df84a7c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/exception-after-resolve-in-thenable-job.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/exec-args.js",
+    "sha256": "db93107b1fd4f1d15fe4168c47627d046d1bcc754032465a2659aa58b9d90552",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-extensible.js",
+    "sha256": "6f675017ae76ea52e674fe03c6d90d2676c8c3680f3f7f55efdd5181760b421f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-length.js",
+    "sha256": "f42e0f593e95363faee87e64f1d196b5d4e3664a38d515a0997279e5c96a0fbf",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-name.js",
+    "sha256": "82dd3b0621691af91c7856d9f063a6ddd108a4e033f97c88f2b0378b60c0137a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-nonconstructor.js",
+    "sha256": "288422dc4710b64ebd119a0cc60d85d49eeef9d9bcabcd75541014975d86f4d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/executor-function-prototype.js",
+    "sha256": "13ac79a3d58567ca67b02ff2999dc0eac4eb25d03e00e2c2c52c2fdf740410a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/length.js",
+    "sha256": "78aa992d17dad083ef75a1aabc61129701cb3703b1a0367db01532b8fbee6819",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/name.js",
+    "sha256": "1a83242a3efe6d74997a158a58d73074c00c836c84aaa65e7999b8e3dd710745",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/proto-from-ctor-realm.js",
+    "sha256": "8ed63d56241a0cbea54eb07efb0db53794766b4a449e5c08e302d4b131d0375f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-extensible.js",
+    "sha256": "95be739d364daffa6b730087b44d2e60322d9fa5103b320bae47b4a2483fab91",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-length.js",
+    "sha256": "945a2ba2f7650c594c9cf26ba93fd26f0df229bbb1ffe4852e6eed76be13e82d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-name.js",
+    "sha256": "3e1a02db5db061ed8a50d30e3f470f9de1e0a7e6703cd5526bda311352a71950",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-nonconstructor.js",
+    "sha256": "965e9b1ce5010796dab2a2040ce019677b8507031959fa2cb9de2659a51b3ec6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-function-prototype.js",
+    "sha256": "89ddcca7802b6db9c49bb4d95a5ed0b4ac55c52ac56683e20d5711d013974ea9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-ignored-via-abrupt.js",
+    "sha256": "0b49fe82fb3b20c9cb85e066a6670586d2988465b7a9dcc170edce03f4954d08",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-ignored-via-abrupt.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-ignored-via-fn-deferred.js",
+    "sha256": "a486dbfb64e62e2f7b45d0d2bd6166c8a4896d158300b7d3fb9a2fa2bd10707c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-ignored-via-fn-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-ignored-via-fn-immed.js",
+    "sha256": "921ec4ed1d25392c39f5fa06910ce5385091c9e68a1c59870b5f5a18b1493dca",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-ignored-via-fn-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-abrupt-queue.js",
+    "sha256": "4ce9933704dc6b393186c22201037d1939e94fe5c17686b179292bd6164268b7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-abrupt-queue.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-abrupt.js",
+    "sha256": "d1841ee40f0d05bf46af4742be05bddb73f1eb1a439c9d35d3d84ba03cd4d6df",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-abrupt.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-fn-deferred-queue.js",
+    "sha256": "1f94db0a2fc9b6512d739cb098646044fb81243312bab9551395b26d790c8ac8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-fn-deferred-queue.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-fn-deferred.js",
+    "sha256": "40f87efac8574c7fd563ef29978722e1c723e3bebc350ffbc3377226ee26fa5e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-fn-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-fn-immed-queue.js",
+    "sha256": "3af0c3a7a0318cf461985156233cf8f6447b63355d559784d2360dca63021597",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-fn-immed-queue.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/reject-via-fn-immed.js",
+    "sha256": "883777281e02f8c000a1a2d1bdb90bfae1efc5eb4005fd7fb7f7341f2bc673e7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/reject-via-fn-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-extensible.js",
+    "sha256": "8a7ffa4db2694fed1475ae5ce734b7f3493ea348f132712d451122a7a343cbf7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-length.js",
+    "sha256": "6b06cd4e84d448a347e2b7c2461088306be459656aac5be513d67965698c4e7f",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-name.js",
+    "sha256": "2b4b862b56bd677315f98335b84068e06b6c607ccfeee65a5ef39e37a74d9ff3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-nonconstructor.js",
+    "sha256": "c6149f9c79be8632c0ea8c02a1b9b5d936bb3c229ca0dd232b0285cd7570c294",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-function-prototype.js",
+    "sha256": "6a856f7ddb9344e8a26bf1f23b870fd377cf352a6bb837c49fd5ca0cf0f96248",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-ignored-via-fn-deferred.js",
+    "sha256": "2c2df4a2a03a659d58e5456f2baed16e06f108a51cd753fd023e621cdcf9c374",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-ignored-via-fn-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-ignored-via-fn-immed.js",
+    "sha256": "1166419d4787567eed13f2731dec8c06a05c01b02fe26e486478a08cc8ed8cb0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-ignored-via-fn-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-non-obj-deferred.js",
+    "sha256": "9d731e11bd5a7dfbb964d6aae60f52b28689665e01132796fdbca9d3a7c8883c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-non-obj-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-non-obj-immed.js",
+    "sha256": "93c1b85de9c3d074659c172045964eac98095e1844908cdc068de5292b8adfe3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-non-obj-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-non-thenable-deferred.js",
+    "sha256": "59e66902a2f272125c7d7d5bdcd7238f2aea9c211e751547a8926e025d71e3c8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-non-thenable-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-non-thenable-immed.js",
+    "sha256": "081816b6c754fefb10324d9bac8549fd5ee21df996af7929839745b5ee514be4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-non-thenable-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-poisoned-then-deferred.js",
+    "sha256": "290c1b4d5b40e379657f6b49f98b25fca1ad99b8dae2babc334734719a5f1861",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-poisoned-then-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-poisoned-then-immed.js",
+    "sha256": "4c4dd4aa62d013af62afa9603c706a19cfc9bf9cb1991acb0437f25fde3e7929",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-poisoned-then-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-prms-cstm-then-deferred.js",
+    "sha256": "f9c41b39cd6d322a4dc7a6a5d22e464a713234364347b1d2e0652b632925118a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-prms-cstm-then-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-prms-cstm-then-immed.js",
+    "sha256": "2107f325e088e277ba7579b420e068f3f5bfc4e4e3fe6aa5339a0cce58c6a3cb",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-prms-cstm-then-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-self.js",
+    "sha256": "d2829fda2621136fbeadd978d63dae3338faf5ddc80a169ab7b7feb160fb28bf",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-self.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-thenable-deferred.js",
+    "sha256": "d143f92feec2e76415c9eff2d4c67abda3f3c7ece35b730298303aa68ae76b2a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-thenable-deferred.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Promise/resolve-thenable-immed.js",
+    "sha256": "03aef1ebe1f777c7edb326a4e8fe9d14b614ab3df141d5b4ea27942d633ac7e8",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (built-ins/Promise/resolve-thenable-immed.js)"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/constructor.js",
+    "sha256": "55c6f82241064ff05ba38ef138ff88675160dac2f3318e39462345b2402364c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Test262 assert.sameValue failed",
+      "strict Error: Test262 assert.sameValue failed"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-is-revoked-proxy.js",
+    "sha256": "5dfbc7e8d61ba327e8460975912864629805746df040244c5b0937e28f79dfa3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-boolean.js",
+    "sha256": "a4dfd271a6771d47bac9c265a43daa4a9f2efd61195f81639f71b45588219815",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-null.js",
+    "sha256": "8abf8b8469207acd2290a66ac78fcbfe6e0277dc9adc314c6c102268f2556a07",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-number.js",
+    "sha256": "a4a4360c056abce71cd13d8ec9a3c370c4d7f9d4e10ac6d977a3e5a8ddcc1366",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-string.js",
+    "sha256": "113a2ba4359654e60d34cc56f970b19242b74c636da2786f1eceec9a348ffdef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-symbol.js",
+    "sha256": "8a9baa6e5fc4795e54bc07fba6aa0b562c9d9b78301a45384d15e0c6f5719632",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-handler-not-object-throw-undefined.js",
+    "sha256": "41e0f8991e3bda0383cd093bd9d89525ff4c2f2b0286ca76a4c94222479c5822",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-not-callable.js",
+    "sha256": "7c5a9107eb1f7e0dba89b84b87e285aa20c2f257a4d9239fa72457bbaab9baba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-not-constructor.js",
+    "sha256": "4ee5e71577eab9b8d47c0d08ee85ba9dc0b41bfdfebc5d8e92f5a8cb3dcbd720",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-is-revoked-proxy.js",
+    "sha256": "b80de79f383958b005c69a2858d57c228767772a1758e9409d97d6ce5c03902c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-boolean.js",
+    "sha256": "6fc71bb1f09cd2fd2b41fb00ca1d7ca85052c1f3bb39c8915664ee01af06966c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-null.js",
+    "sha256": "8e3c84a9464a2d18d1a538f2500ee0b39eb8f7c53d510e683b7e6b7c344c8658",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-number.js",
+    "sha256": "86a8e3fc8cb183e4022fcbb2692a6b0785c125f4ceee0908c4de9c09d8713dc0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-string.js",
+    "sha256": "75a2f5715fee7d3cbeaba7c0429b42d9a2ecc334dadd71c2689fe5647614818b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-symbol.js",
+    "sha256": "2d2ee5f241a093e81110a4c07194839f753c819cf504a1745a33fb8e67615e00",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/create-target-not-object-throw-undefined.js",
+    "sha256": "afcac416158e7a2ed7b95139a393767c65f650c495d99d0adca22e865f7977e0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/function-prototype.js",
+    "sha256": "0f8f0a500541ee9c0fbfae4d0f145424ecc65e759de3309b9590ebd1acd0d21f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/get-fn-realm.js",
+    "sha256": "680dce7bd79ac261df5f8a62a77a70c17c54c52829ced7bfc012f1d17a34cd9f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/length.js",
+    "sha256": "fb149735a3ccceb8982929a2da53ee33f5098c140c084acff9c6b890d99f61a9",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/name.js",
+    "sha256": "cfffe756e78a336dc0d7b29f18eef8cd6c14845c8017877912b0b3c1c141ecb7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/proxy-newtarget.js",
+    "sha256": "f7a2af6c9392ff717e2bece447b3baba6de9f800fbdacff5dd6ed07ff3f82866",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/proxy-no-prototype.js",
+    "sha256": "7982aff01b757e4fcbbc551a435f543431464dbb04949c931af8e8d4e02949e2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/proxy-undefined-newtarget.js",
+    "sha256": "a4348a18bd845eac197f0240fa33973ffb2ee4b140cb5c95b08eb503ed41c1c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: assert.throws received the wrong exception constructor",
+      "strict Error: assert.throws received the wrong exception constructor"
+    ]
+  },
+  {
+    "file": "built-ins/Proxy/proxy.js",
+    "sha256": "c25ef63c8f374b44050c6f7fc80324468e75f6f98dca09948f8dd1938be38023",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  }
+]

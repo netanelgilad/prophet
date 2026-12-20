@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P189 Guarded Promise and Proxy identities
+
+[Task](P189-promise-proxy/task.md), [review](P189-promise-proxy/review.md)
+and [validation](P189-promise-proxy/evidence.json). Codex root extended the guarded constructor factory.
+Codex exec_review independently reviewed the change.
+
 ## P188 Decimal prefix conversion
 
 [Task](P188-parse-float/task.md), [review](P188-parse-float/review.md)

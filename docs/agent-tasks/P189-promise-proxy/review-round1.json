@@ -1,0 +1,128 @@
+{
+  "task": "P189",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "98ae049d01b0ef9f26ed3407661ca4565e89a887",
+  "head": "9037e40654472960dcd1a43a694b288d09bc3086",
+  "verified": "9037e40654472960dcd1a43a694b288d09bc3086",
+  "before": {
+    "src/Function/guarded-constructor.ts": "97625270122eae99bb7d418334dd82b6263ed987f4cb0907d67c9fc517d846b0",
+    "src/execution-context/ESInitialGlobal.ts": "6aef8fb5dddaf4ca07085404d3669921810773aa67222ad6acdec020ef9f3689",
+    "test/guarded-constructors.spec.ts": "d6ad041b21147636bcc886b0079164d66dd728addc9d2049956fa3ea8559e4f6",
+    "test/test262.spec.ts": "22b8efcabf0829e9751995ffbfa6fdfa4f6c398b54b4d14b541684c9dc3beee9"
+  },
+  "after": {
+    "src/Function/guarded-constructor.ts": "97625270122eae99bb7d418334dd82b6263ed987f4cb0907d67c9fc517d846b0",
+    "src/execution-context/ESInitialGlobal.ts": "6aef8fb5dddaf4ca07085404d3669921810773aa67222ad6acdec020ef9f3689",
+    "test/guarded-constructors.spec.ts": "d6ad041b21147636bcc886b0079164d66dd728addc9d2049956fa3ea8559e4f6",
+    "test/test262.spec.ts": "22b8efcabf0829e9751995ffbfa6fdfa4f6c398b54b4d14b541684c9dc3beee9"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Fresh git archive and tsc --noEmit passed",
+    "266/266 focused across seven suites and 25/25 independent controls for Proxy missing own prototype, inherited Function.prototype.prototype mutation, descendant writes, conditional instanceof TypeError vs false, call effects, unexecuted callbacks, opaque descriptor and sibling retention. Stable patch ID d9136926f9eb3d06a6067f9b8632c43c520d7530.",
+    "Fresh before/after locked survey 77 direct files, 80 modes, 5 newly passing whole files, no regressions. Active Promise/Proxy 10/10 modes, all confirmed pinned Node. Native 86/96 synchronous modes."
+  ],
+  "findings": [],
+  "red": {
+    "head": "98ae049d01b0ef9f26ed3407661ca4565e89a887",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 77,
+    "modes": 80,
+    "green": 0,
+    "metadataBlocked": 37,
+    "active": 0,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/Promise/S25.4.3.1_A1.1_T1.js",
+    "built-ins/Promise/S25.4.3.1_A2.1_T1.js",
+    "built-ins/Proxy/constructor.js",
+    "built-ins/Proxy/function-prototype.js",
+    "built-ins/Proxy/proxy-undefined-newtarget.js"
+  ],
+  "survey": {
+    "head": "9037e40654472960dcd1a43a694b288d09bc3086",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 77,
+    "modes": 80,
+    "green": 5,
+    "metadataBlocked": 37,
+    "active": 5,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 48,
+    "modes": 96,
+    "failed": [
+      {
+        "file": "built-ins/Promise/executor-function-name.js",
+        "sha256": "82dd3b0621691af91c7856d9f063a6ddd108a4e033f97c88f2b0378b60c0137a",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true",
+          "strict Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+        ]
+      },
+      {
+        "file": "built-ins/Promise/reject-function-name.js",
+        "sha256": "3e1a02db5db061ed8a50d30e3f470f9de1e0a7e6703cd5526bda311352a71950",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true",
+          "strict Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+        ]
+      },
+      {
+        "file": "built-ins/Promise/resolve-function-name.js",
+        "sha256": "2b4b862b56bd677315f98335b84068e06b6c607ccfeee65a5ef39e37a74d9ff3",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true",
+          "strict Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+        ]
+      },
+      {
+        "file": "built-ins/Proxy/create-handler-is-revoked-proxy.js",
+        "sha256": "5dfbc7e8d61ba327e8460975912864629805746df040244c5b0937e28f79dfa3",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+          "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+        ]
+      },
+      {
+        "file": "built-ins/Proxy/create-target-is-revoked-proxy.js",
+        "sha256": "b80de79f383958b005c69a2858d57c228767772a1758e9409d97d6ce5c03902c",
+        "variants": [
+          "sloppy",
+          "strict"
+        ],
+        "errors": [
+          "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+          "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Identity and ordinary call errors only. No allocation, Promise scheduling or Proxy handler traps.",
+    "37 files blocked by runner metadata. 29 async files omitted from native sync runner. Five inactive historical files differ on Node 24 (Promise function names and revoked Proxy target or handler)."
+  ]
+}

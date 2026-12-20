@@ -1292,3 +1292,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P187](agent-tasks/P187-empty-collections/task.md) Follow parseFloat in get-intrinsic and check Set on its own.
 
 [P188](agent-tasks/P188-parse-float/task.md) Check the Promise and Proxy probes.
+
+[P189](agent-tasks/P189-promise-proxy/task.md) Check string iterator lookup in the intrinsic table.

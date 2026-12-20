@@ -334,3 +334,7 @@ A fresh empty Map or Set now retains a branded identity, its zero size and guard
 ## Decimal prefix conversion
 
 The decimal parser recognizes numeric prefixes and uses ordered guest string conversion. The two bindings share one function.
+
+## Guarded Promise and Proxy identities
+
+Promise and Proxy expose name, arity and constructor identities. Their ordinary calls produce TypeError. Instantiation remains an explicit boundary.
