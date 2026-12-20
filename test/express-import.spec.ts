@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the qs hexadecimal table and reaches the date serializer",()=>{
+test("Express loads nested qs and reaches view path operations",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'toISOString': Date prototype API");
+  expect(result.diagnostic).toBe("Unmodeled host property 'dirname': Node POSIX path API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the date serializer boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/qs/lib/stringify.js"),
-      node:{type:"MemberExpression",loc:{start:{line:28,column:12}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the path lookup boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/view.js"),
+      node:{type:"MemberExpression",loc:{start:{line:26,column:14}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -265,7 +265,8 @@ test("Express loads the qs hexadecimal table and reaches the date serializer",()
     "async-generator-function/package.json","async-generator-function/require.mjs","async-generator-function/index.js",
     "hasown/package.json","hasown/index.js","call-bound/package.json","call-bound/index.js",
     "side-channel-weakmap/package.json","side-channel-weakmap/index.js",
-    "express/node_modules/qs/lib/utils.js","express/node_modules/qs/lib/formats.js"].map(file=>"node_modules/"+file);
+    "express/node_modules/qs/lib/utils.js","express/node_modules/qs/lib/formats.js",
+    "express/node_modules/qs/lib/parse.js","express/lib/view.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -274,14 +275,14 @@ test("Express loads the qs hexadecimal table and reaches the date serializer",()
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported date serializer lookup",()=>{
+test("a skipped Express import completes alongside an unsupported path lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'toISOString': Date prototype API";
+  const diagnostic="Unmodeled host property 'dirname': Node POSIX path API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -465,6 +466,22 @@ for (const pkg of ["side-channel-weakmap","side-channel"]) {
     for(const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
   },30000);
 }
+
+test("nested qs serializes a date or a string under one key",()=>{
+  writeFileSync(join(directory,entry),`
+    const qs=require("./node_modules/express/node_modules/qs");
+    const date=process.env.TYPE==="date";
+    const query=date?qs.stringify({q:new Date(0)}):qs.stringify({q:"a /&"});
+    module.exports=date?query==="q=1970-01-01T00%3A00%3A00.000Z":query==="q=a%20%2F%26";
+  `);
+  for(const TYPE of ["date","string"])expect(native({TYPE})).toEqual({value:true,cached:false});
+  const result=analyze({TYPE:{select:{condition:{symbolic:"boolean"},then:"date",else:"string"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBe(true);
+  }
+},30000);
 
 test("nested qs marks only the chosen object and percent-encodes the selected text",()=>{
   writeFileSync(join(directory,entry),`
