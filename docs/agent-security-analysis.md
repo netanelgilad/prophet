@@ -320,3 +320,7 @@ The runtime CLI/state representation is the immediate product priority. The
 security objective remains durable alongside debugging, correctness and
 performance uses. Filesystem, transport and other existing gaps stay open and
 advance when an execution scenario or shared semantic correctness requires them.
+
+## Conditional HTTP client invocation histories
+
+The CLI preserves dependency-attributed http.get, http.request, https.get and https.request calls with their arguments. Each reaches a typed boundary before validation and transport. A caller that never invokes the function can still complete. Destination policy belongs to the consumer.

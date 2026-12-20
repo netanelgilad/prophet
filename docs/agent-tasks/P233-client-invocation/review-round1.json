@@ -1,0 +1,27 @@
+{
+  "task": "P233",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "169d5e4745d21cf6f26da8681a9180732be7a84d",
+  "head": "abc429d6bf50a5f5112d421ebab6e2092636b835",
+  "verified": "abc429d6bf50a5f5112d421ebab6e2092636b835",
+  "before": {
+    "src/cli/runtime.ts": "4934ab5279b8d6235b728c4aa8a40d2a1d49deb90b3ef9a561c4ae3072de3214",
+    "src/node/http.ts": "39d9de263cecde4e66743bddf506bf7fdc5e75f0ec6fb7d91d08c0f465f2abc8",
+    "test/cli-imports.spec.ts": "e3a349e7a96cb31e2cf0ed5301440e088f724978e84f1568fb14784705106094"
+  },
+  "after": {
+    "src/cli/runtime.ts": "4934ab5279b8d6235b728c4aa8a40d2a1d49deb90b3ef9a561c4ae3072de3214",
+    "src/node/http.ts": "39d9de263cecde4e66743bddf506bf7fdc5e75f0ec6fb7d91d08c0f465f2abc8",
+    "test/cli-imports.spec.ts": "e3a349e7a96cb31e2cf0ed5301440e088f724978e84f1568fb14784705106094"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc and 371 checks across 17 suites, finite/open destination aliases and graph identity, conditional successful skip vs only attempted call attributed to nested transport dependency. Native export inspection confirms all four own writable/configurable/enumerable data descriptors with node: aliases, no native requests made.",
+    "Review-only 35 controls including four explicit options and callback attribution checks, a native HTTP/HTTPS/net/tls/dns invocation trap, and manual inspection of 30 probe outputs. Verified HTTP replacement (including conditional) and saved-alias behavior; HTTPS replacement, constructors and descriptors guarded."
+  ],
+  "limitations": [
+    "Only call attempt. No validation, request object, resolver, connection, callback or delivery inference. Existing unknown HTTP module property lacks retained sibling in conditional read (reproduced on baseline 169d5e4). HTTP writable, HTTPS still guards writes."
+  ]
+}

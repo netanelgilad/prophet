@@ -400,3 +400,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P231 Bounded own key enumeration of ordinary arrays](../agent-tasks/P231-array-keys/task.md) — Array length need not equal the number of enumerable own slots. A hole and an own undefined value contribute different keys.
 
 - [P232 Retain ordinary writes without duplicate metadata](../agent-tasks/P232-heap-metadata/task.md) — A missing override on a complete ordinary table has a defined fallback. Reuse that representation while retaining separate heap versions.
+
+- [P233 Conditional HTTP client invocation histories](../agent-tasks/P233-client-invocation/task.md) — A call event gives the consumer the reached public API and original values. It cannot show that Node accepted them or made a connection.

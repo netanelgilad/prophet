@@ -3791,3 +3791,9 @@ No stable gap closes.
 REPORT-001 and SYM-001 retain quadratic growth of properties and heap maps. Measurements are local to the pinned fixture. Arrays and objects with explicit presence or ordering retain their own metadata.
 TEST-001 retains [46 historical skips](agent-tasks/P232-heap-metadata/test262-inventory.json).
 No stable gap closes.
+
+## P233 reconciliation — Conditional HTTP client invocation histories
+
+HTTP-005, HOST-002 and REPORT-001 retain validation, actual network attempts, request creation, TLS, bytes, transport outcomes and later callbacks. HTTPS export replacement stays guarded. Unclassified HTTP module reads are addressed in P235.
+TEST-001 retains [46 historical skips](agent-tasks/P233-client-invocation/test262-inventory.json).
+No stable gap closes.

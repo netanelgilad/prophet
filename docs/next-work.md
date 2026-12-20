@@ -1,8 +1,8 @@
-# Next work after P232
+# Next work after P233
 
 ## Current checkpoint
 
-Track graph cost on other packages and keep alias checks in performance work.
+Relate the original parsed query to the invocation through the public graph.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

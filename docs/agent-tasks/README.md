@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P233 Conditional HTTP client invocation histories
+
+[Task](P233-client-invocation/task.md), [review](P233-client-invocation/review.md)
+and [validation](P233-client-invocation/evidence.json). Codex root exposed the four client entry points through the shared host call trace.
+Codex exec_review independently reviewed the change.
+
 ## P232 Retain ordinary writes without duplicate metadata
 
 [Task](P232-heap-metadata/task.md), [review](P232-heap-metadata/review.md)

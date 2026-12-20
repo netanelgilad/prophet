@@ -1394,3 +1394,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P231](agent-tasks/P231-array-keys/task.md) Use repeated values to check branch-local effects.
 
 [P232](agent-tasks/P232-heap-metadata/task.md) Track graph cost on other packages and keep alias checks in performance work.
+
+[P233](agent-tasks/P233-client-invocation/task.md) Relate the original parsed query to the invocation through the public graph.

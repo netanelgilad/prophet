@@ -1,0 +1,28 @@
+{
+  "task": "P233",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "3b10e984e347e1ee776d6dd4af7202e2a549fe52",
+  "head": "051065b8178a78dc2f28a3af6059724de6f170df",
+  "verified": "051065b8178a78dc2f28a3af6059724de6f170df",
+  "before": {
+    "src/cli/runtime.ts": "4934ab5279b8d6235b728c4aa8a40d2a1d49deb90b3ef9a561c4ae3072de3214",
+    "src/node/http.ts": "39d9de263cecde4e66743bddf506bf7fdc5e75f0ec6fb7d91d08c0f465f2abc8",
+    "test/cli-imports.spec.ts": "d1e9a547d4058c011151262778d9bdbbb699b29dbbf1b3f101008e29483aa21f"
+  },
+  "after": {
+    "src/cli/runtime.ts": "4934ab5279b8d6235b728c4aa8a40d2a1d49deb90b3ef9a561c4ae3072de3214",
+    "src/node/http.ts": "39d9de263cecde4e66743bddf506bf7fdc5e75f0ec6fb7d91d08c0f465f2abc8",
+    "test/cli-imports.spec.ts": "d1e9a547d4058c011151262778d9bdbbb699b29dbbf1b3f101008e29483aa21f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc and 371 checks across 17 suites, finite/open destination aliases and graph identity, conditional successful skip vs only attempted call attributed to nested transport dependency. Native export inspection confirms all four own writable/configurable/enumerable data descriptors with node: aliases, no native requests made.",
+    "Review-only 35 controls including four explicit options and callback attribution checks, a native HTTP/HTTPS/net/tls/dns invocation trap, and manual inspection of 30 probe outputs. Verified HTTP replacement (including conditional) and saved-alias behavior; HTTPS replacement, constructors and descriptors guarded.",
+    "Integrated replay over existing Stream changes. Identical production hashes, only earlier stream assertions updated in shared file. Repeated tsc and 137 checks including all CLI imports and independent controls. All probe results identical."
+  ],
+  "limitations": [
+    "Only call attempt. No validation, request object, resolver, connection, callback or delivery inference. Existing unknown HTTP module property lacks retained sibling in conditional read (reproduced on baseline 169d5e4). HTTP writable, HTTPS still guards writes."
+  ]
+}
