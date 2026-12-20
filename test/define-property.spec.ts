@@ -114,11 +114,11 @@ test("conditional creation and symbolic enumerable/writable fields preserve both
   expect(after.value.scope.proof).toMatchObject({value:true});
 });
 
-test("unsupported redefinition retains the alternative and prior effects", () => {
+test("unsupported non-configurable redefinition retains the alternative and prior effects", () => {
   const flag=ESBoolean();
   const [done]=run(`
     const o={};let n=0;
-    if(flag)o.k=3;
+    if(flag)Object.defineProperty(o,"k",{value:3});
     Object.defineProperty(o,"k",{value:(n=1)});
     n=2;
   `,{flag});

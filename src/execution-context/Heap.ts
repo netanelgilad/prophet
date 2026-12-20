@@ -234,6 +234,24 @@ export function writeProperty(
   }, context);
 }
 
+// A redefinition checks configurability, not writability. The caller has
+// selected an existing ordinary data slot after descriptor conversion.
+// Preserve key order and presence, including the surrounding conditional heap.
+export function replaceConfigurableData(
+  value: WithProperties, name: string, assigned: Any, descriptor: DataAttributes, context: TExecutionContext
+): TExecutionContext {
+  const prior = context.value.heap && context.value.heap.get(value);
+  const attributes = new Map<string, DataAttributes>(prior && prior.attributes || []);
+  const old = attributes.get(name);
+  if (resolveBoolean(ownPropertyPresence(value, name, context), context.value.knowledge) !== true ||
+      old && resolveBoolean(old.configurable, context.value.knowledge) !== true) {
+    throw new UnsupportedAnalysisError("Data redefinition requires a configurable own property");
+  }
+  attributes.set(name, descriptor);
+  const properties = { ...getProperties(value, context), [name]: assigned };
+  return writeEntry(value, { ...prior, properties, attributes }, context);
+}
+
 // The caller has proved own absence. Keep the immutable key order and value
 // update from ordinary storage, then attach the new attributes in this heap.
 export function defineDataProperty(

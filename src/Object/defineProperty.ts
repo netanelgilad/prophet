@@ -1,3 +1,6 @@
+import { isStackAccessor } from "../error/stack-accessor";
+import { choiceOf } from "../symbolic";
+import { isGetterSlot } from "./getter";
 import { readMember } from "../ASTResolvers";
 import { ESBoolean, coerceToBoolean } from "../boolean/ESBoolean";
 import { isObjectValue, withValue } from "../conversion/toString";
@@ -11,7 +14,7 @@ import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { checkCreationChain } from "./prototype";
 import { ordinaryPrototype, originalInstancePrototype } from "./setPrototypeOf";
 import { withKeyOrder } from "./enumeration";
-import { DataAttributes, dataAttributes, getProperties, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
+import { DataAttributes, replaceConfigurableData, dataAttributes, getProperties, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
 import { inOperator, propertyKey } from "../operators/hasProperty";
 import { ESString } from "../string/String";
@@ -59,6 +62,33 @@ function defineErrorData(target: WithProperties, name: string, fields: Any[], ha
     present => apply(true, present), absent => apply(false, absent));
 }
 
+// Called only after all descriptor field reads and a positive own-presence
+// test. Inspect the stored slot without invoking any old getter or lazy stack.
+function redefineData(target: WithProperties, name: string, fields: Any[], hasValue: boolean,
+  context: TExecutionContext): BranchResult {
+  const table = dataAttributes(target, context);
+  const prior = table && table.get(name);
+  const flag = (index: number, key: keyof DataAttributes): TESBoolean =>
+    isUndefined(fields[index]) ? (prior ? prior[key] : ESBoolean(true)) : fields[index] as TESBoolean;
+  const attributes = {
+    enumerable: flag(0, "enumerable"),
+    configurable: flag(1, "configurable"),
+    writable: flag(3, "writable")
+  };
+  let remaining = 256;
+  const replace = (slot: Any, branch: TExecutionContext, depth: number): BranchResult => {
+    if (--remaining < 0 || depth > 32) throw new ExecutionBudgetError("Data redefinition exceeds prior slot choice budget");
+    const choice = choiceOf(slot);
+    if (choice) return evaluateBranches(choice.condition, branch,
+      yes => replace(choice.consequent, yes, depth + 1), no => replace(choice.alternate, no, depth + 1));
+    if (isGetterSlot(slot) || isStackAccessor(slot)) return unsupported("redefinition of an accessor");
+    return [target, replaceConfigurableData(target, name, hasValue ? fields[2] : slot, attributes, branch)];
+  };
+  const install = (branch: TExecutionContext) => replace(getProperties(target, branch)[name], branch, 0);
+  return prior ? evaluateBranches(prior.configurable, context, install,
+    () => unsupported("redefinition of non-configurable data")) : install(context);
+}
+
 // ToPropertyDescriptor examines inherited fields too. Keep the specified
 // HasProperty/Get order and don't treat an explicit undefined accessor as absent.
 const fields = ["enumerable", "configurable", "value", "writable", "get", "set"];
@@ -67,7 +97,9 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
   defer?: (entry: Definition, context: TExecutionContext) => BranchResult): BranchResult {
   if (isPrimitive(source)) return typeError(context);
   if (!isObjectValue(source)) return unsupported("unclassified descriptor");
-  if (callable && name !== "name") checkCreationChain(source, context, false, "Object.defineProperty");
+  if (!defer && !isConstructedError(target) && (!callable || name !== "name")) {
+    checkCreationChain(source, context, false, "Object.defineProperty");
+  }
   if (isConstructedError(target)) {
     if (!ordinaryPrototype(source)) return unsupported("requires an ordinary Error descriptor source");
     checkCreationChain(source, context, false, "Object.defineProperty");
@@ -114,7 +146,10 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
       };
       if (defer) return defer({ name, value: stored, attributes }, current);
       return evaluateBranches(ownPropertyPresence(target, name, current), current,
-        () => unsupported("redefinition of an existing property"),
+        present => {
+          if (callable || accessor) return unsupported("redefinition of an existing property");
+          return redefineData(target, name, values, hasValue, present);
+        },
         ready => [target, defineDataProperty(target, name, stored, attributes, ready)]);
     }
     const key = fields[index];
