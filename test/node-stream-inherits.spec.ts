@@ -5,7 +5,7 @@ import { execFileSync } from "child_process";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ESNumber } from "../src/types";
 import { getObjectPrototype } from "../src/Object/prototype";
-import { defineDataProperty, getProperties } from "../src/execution-context/Heap";
+import { defineDataProperty, getProperties, writeProperty } from "../src/execution-context/Heap";
 import { prototypeOf } from "../src/Object/prototype";
 import { createOpaqueHostFunction, createStreamModule } from "../src/node/opaque";
 import { createUtilModule } from "../src/node/util";
@@ -60,7 +60,13 @@ for(const op of [
   "inherits(C,S.Transform)", "inherits(S,C)", "C.prototype={};inherits(C,S)",
   "S.prototype=1", "S.prototype.constructor=1", "S.prototype.pipe=1", "S.prototype.x=1",
   "Object.getPrototypeOf(S.prototype)", "Object.keys(S.prototype)", "Object.getOwnPropertyDescriptor(S,'prototype')",
-  "inherits(C,S);C.prototype.pipe", "inherits(C,S);C.prototype.on", "inherits(C,S);'x' in C.prototype",
+  "inherits(C,S);C.prototype.pipe", "inherits(C,S);C.prototype.on", "inherits(C,S);'pipe' in C.prototype",
+  "inherits(C,S);C.prototype._events", "inherits(C,S);C.prototype._eventsCount", "S.prototype.emit",
+  "S.prototype.__proto__", "S.prototype.__lookupGetter__", "S.prototype.toLocaleString",
+  "S.prototype[Symbol.iterator]", "Object.getOwnPropertyDescriptor(S.prototype,'absent')",
+  "S.Transform.prototype.extra", "inherits(C,S);C.prototype.isPrototypeOf",
+  "S.prototype.hasOwnProperty('label')", "S.prototype.propertyIsEnumerable('label')",
+  "S.prototype.toString()", "S.prototype.__defineSetter__", "'_maxListeners' in S.prototype",
   "inherits(C,S);C.prototype.__proto__=null", "inherits(C,S);S.call({})", "inherits(C,S);new S()"
 ])test("unmodeled stream paths stay separate "+op,()=>{
   withModuleGraphFixture({"entry.cjs":prelude+'if(Math.random()<0.5){'+op+';}else{inherits(C,S);module.exports=C.super_===S && Object.getPrototypeOf(C.prototype)===S.prototype;}'},(_,directory)=>{
@@ -85,7 +91,7 @@ test("copies and unrelated opaque functions cannot masquerade as a registered pa
 
 test("live non-writable Object fields block unknown shadows but not a nearer writable Stream method",()=>{
   const source='"use strict";'+prelude+'inherits(C,S);C.prototype.pipe=2;let denied=false;'+
-    'try{C.prototype.blocked=2;}catch(e){denied=e instanceof TypeError;}module.exports=denied&&C.prototype.pipe===2;';
+    'try{C.prototype.blocked=2;}catch(e){denied=e instanceof TypeError;}module.exports=denied&&C.prototype.pipe===2&&C.prototype.blocked===1&&("blocked" in C.prototype);';
   const native='require("stream");require("util");const script=Function('+JSON.stringify(source.replace("module.exports=","return "))+');'+
     'Object.defineProperty(Object.prototype,"blocked",{value:1});Object.defineProperty(Object.prototype,"pipe",{value:1});'+
     'process.stdout.write(String(script()));';
@@ -128,4 +134,61 @@ test("a replaced public constructor field cannot forge the original instance pro
     if(result.status!=="evaluated")throw Error(result.diagnostic);
     expect((result.completion as any).value).toBe(true);
   });
+});
+
+for (const example of [
+  'const p=S.prototype;module.exports=p.toString===Object.prototype.toString && p.valueOf()===p && "hasOwnProperty" in p;',
+  'inherits(C,S);const x=new C();x.key=1;module.exports=x.hasOwnProperty("key") && x.propertyIsEnumerable("key") && !x.hasOwnProperty("absent");',
+  'const p=S.prototype;module.exports=p===require("node:stream").Stream.prototype && p.marker===undefined && !("marker" in p);',
+  'inherits(C,S);const x=new C();module.exports=!("x" in C.prototype) && !("_private" in x) && x._private===undefined && x[0]===undefined;',
+  'inherits(C,S);function D(){}inherits(D,C);const x=new D();Object.prototype.extra=3;'+
+    'module.exports=x.extra===3 && S.prototype.extra===3 && "extra" in x && "extra" in S.prototype;',
+  'inherits(C,S);const x=new C();Object.prototype.readMark=function(){return this.mark;};x.mark=4;module.exports=x.readMark()===4;',
+  'inherits(C,S);const x=new C();Object.prototype.tag=3;x.tag=7;const local=x.tag===7;delete x.tag;module.exports=local && x.tag===3;',
+  'inherits(C,S);const x=new C();C.prototype.extra=undefined;module.exports="extra" in x && x.extra===undefined && !("extra" in S.prototype);',
+  'inherits(C,S);const x=new C();x.pipe=1;x.on=2;x._events=3;module.exports=x.pipe===1 && x.on===2 && x._events===3;'
+]) test("Stream native string misses and shadowing "+example, () => {
+  withModuleGraphFixture({"entry.cjs":prelude+example},(_,directory)=>{
+    expect(nodeModuleObservation(directory+"/entry.cjs")).toEqual({kind:"return",value:{type:"boolean",value:true}});
+    const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000},directory);
+    if (result.status!=="evaluated") throw Error(result.diagnostic);
+    expect(result.completion).toMatchObject({type:"boolean",value:true});
+  });
+});
+
+test("a conditional local Stream extension shadows a live inherited value only on its selected branch", () => {
+  const body='inherits(C,S);const x=new C();Object.prototype.tag=3;if(flag){x.tag=4;x.marker=undefined;}'+
+    'module.exports=flag ? x.tag===4 && "marker" in x : x.tag===3 && !("marker" in x);';
+  for(const flag of [false,true])withModuleGraphFixture({"entry.cjs":prelude+"const flag="+flag+";"+body},(_,directory)=>{
+    expect(nodeModuleObservation(directory+"/entry.cjs")).toEqual({kind:"return",value:{type:"boolean",value:true}});
+  });
+  withModuleGraphFixture({"entry.cjs":prelude+"const flag=Math.random()<0.5;"+body},(_,directory)=>{
+    const result=runFile({script:"entry.cjs",args:[],runtime:"node@24.21.0",maxSteps:100000},directory);
+    if(result.status!=="evaluated")throw Error(result.diagnostic);
+    expect(result.completion).toMatchObject({type:"boolean",value:true});
+  });
+});
+
+for (const expr of ["S.prototype.absent", "'absent' in S.prototype"]) {
+  test("a changed native Stream prototype invalidates absence for "+expr,()=>{
+    const stream=createStreamModule();
+    const initial=writeProperty(stream.properties.prototype as WithProperties,"extra",ESNumber(1),nodeInitialExecutionContext);
+    const [done]=createCommonJSLoader({"/app/main.cjs":prelude+expr+";"},
+      {builtins:{stream,util:createUtilModule()}}).load("/app/main.cjs",initial);
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:"Modified opaque prototype chain"});
+  });
+}
+
+test("sloppy inherited read-only assignments evaluate the operand and keep the live descriptor",()=>{
+  const body=prelude+'inherits(C,S);const x=new C();let calls=0;x.tag=++calls;'+
+    'module.exports=calls===1&&x.tag===3&&"tag" in x&&!x.hasOwnProperty("tag");';
+  withModuleGraphFixture({"entry.cjs":'Object.defineProperty(Object.prototype,"tag",{value:3});'+body},(_,directory)=>{
+    expect(nodeModuleObservation(directory+"/entry.cjs")).toEqual({kind:"return",value:{type:"boolean",value:true}});
+  });
+  const initial=defineDataProperty(getObjectPrototype(),"tag",ESNumber(3),{
+    writable:ESBoolean(false),enumerable:ESBoolean(false),configurable:ESBoolean(false)
+  },nodeInitialExecutionContext);
+  const [done]=createCommonJSLoader({"/app/main.cjs":body},
+    {builtins:{stream:createStreamModule(),util:createUtilModule()}}).load("/app/main.cjs",initial);
+  expect(done).toMatchObject({type:"boolean",value:true});
 });

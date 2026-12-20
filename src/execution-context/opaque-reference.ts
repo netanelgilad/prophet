@@ -49,7 +49,12 @@ export function opaquePrototypeWrites(value: object): ReadonlySet<string> | unde
 // It does not expose the intermediate links, symbols or property values.
 const dataParents = new WeakSet<object>();
 export function registerOpaqueDataChain(value: object, names: ReadonlyArray<string>): void {
-  registerOpaquePrototype(value, names);
+  // Ordinary misses resume on the live Object.prototype. Keep its legacy
+  // accessor and methods absent from the VM's property table guarded: the
+  // native prefix alone cannot supply the missing receiver or values.
+  const reserved = new Set([...names, "__proto__", "isPrototypeOf", "toLocaleString",
+    "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"]);
+  registerOpaquePrototype(value, names, name => !reserved.has(name));
   dataParents.add(value);
 }
 export function hasOpaqueDataChain(value: object): boolean {
