@@ -67,7 +67,7 @@ for (const operation of [
   "get.length=2", "get.call=null", "Map.prototype.forEach.apply=null",
   "Object.defineProperty(Map.prototype,'size',{value:0})", "delete Set.prototype.size",
   "Object.create(Set.prototype)", "Object.setPrototypeOf({},Map.prototype)",
-  "Object.keys(Map.prototype)", "read(Map.prototype,'get')", "read(Set,'size')",
+  "Object.keys(Map.prototype)", "read(Map.prototype,'clear')", "read(Set,'size')",
   "get.call(partial)", "read(partial,'size')", "get.call(opaque)", "Map.prototype.forEach.call(opaque,callback)",
   "F.prototype=Map.prototype; const x=new F(); x.size=2",
   "F.prototype=Set; const x=new F(); x.prototype=2",

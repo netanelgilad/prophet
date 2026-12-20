@@ -56,3 +56,15 @@ for(const code of [
   const [result]=evaluateCode(code,nodeInitialExecutionContext);
   expect((result as any).kind).toBe("unsupported");
 });
+
+test("read methods through descriptors and call them on a branded collection",()=>{
+  expect(compareModule(`
+    const p=Map.prototype, map=new Map(), read=Object.getOwnPropertyDescriptor;
+    const get=read(p,"get"), set=read(p,"set"), size=read(p,"size").get;
+    const key={};
+    set.value.call(map,key,31);
+    module.exports=get.value===p.get && get.writable && get.configurable && !get.enumerable &&
+      size.call(map)===1 && get.value.call(map,key)===31 &&
+      read(p,"has").value.call(map,key) && read(p,"delete").value.call(map,key) && size.call(map)===0;
+  `).loaded).toMatchObject({value:true});
+});
