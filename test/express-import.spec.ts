@@ -215,19 +215,16 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express defines request getters and reaches the response prototype",()=>{
+test("Express exports the application factory after loading both HTTP prototypes",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,protocol:true,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'ServerResponse': Node HTTP module API");
-  const cli=transport(result.diagnostic);
+  expect(result.status).toBe("evaluated");
+  expect(result.diagnostic).toBeUndefined();
+  const cli=transport();
   for(const done of [result.completion,cli.completion]){
-    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the response prototype boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/response.js"),
-      node:{type:"MemberExpression",loc:{start:{line:44,column:24}}}});
+    expect(done).toMatchObject({type:"function",properties:{name:{value:"createApplication"},length:{value:0}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -297,7 +294,25 @@ test("Express defines request getters and reaches the response prototype",()=>{
     "media-typer/package.json","media-typer/index.js",
     "type-is/node_modules/mime-types/package.json","type-is/node_modules/mime-types/index.js",
     "express/lib/response.js","cookie-signature/package.json","cookie-signature/index.js",
-    "cookie/package.json","cookie/index.js","vary/package.json","vary/index.js"].map(file=>"node_modules/"+file);
+    "cookie/package.json","cookie/index.js","vary/package.json","vary/index.js",
+    "body-parser/lib/types/json.js",
+    "bytes/package.json",
+    "bytes/index.js",
+    "body-parser/lib/read.js",
+    "raw-body/package.json",
+    "raw-body/index.js",
+    "iconv-lite/package.json",
+    "iconv-lite/lib/index.js",
+    "safer-buffer/package.json",
+    "safer-buffer/safer.js",
+    "iconv-lite/lib/bom-handling.js",
+    "iconv-lite/lib/streams.js",
+    "iconv-lite/lib/extend-node.js",
+    "body-parser/lib/types/raw.js",
+    "serve-static/package.json",
+    "serve-static/index.js",
+    "body-parser/lib/types/text.js",
+    "body-parser/lib/types/urlencoded.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -306,33 +321,51 @@ test("Express defines request getters and reaches the response prototype",()=>{
       ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks,
       ...Array(1069).fill("process.env.get"),"util.inherits",
       ...Array(8).fill("Error.captureStackTrace"),...deprecationChecks,
-      "Error.captureStackTrace",...deprecationChecks,...Array(4).fill("Error.captureStackTrace"),...deprecationChecks]);
+      "Error.captureStackTrace",...deprecationChecks,...Array(4).fill("Error.captureStackTrace"),...deprecationChecks,
+      "Error.captureStackTrace",...Array(4).fill("tty.isatty"),...deprecationChecks]);
     const mimeReads=callsIn(ctx).slice(70,1139);
     expect(mimeReads.every(call=>(call.args[0] as {value?:string}).value==="DEBUG_MIME")).toBe(true);
   }
 },300000);
 
-test("a skipped Express import completes alongside an unsupported response prototype lookup",()=>{
+test("a skipped Express import has no package effects alongside the exported factory",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
-  expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'ServerResponse': Node HTTP module API";
-  for(const {completion} of [result,transport(diagnostic)]){
-    if(!isForkedCompletion(completion))throw Error("Expected both import paths");
-    expect(completion.state).toBe("partial");
-    expect(resolveBoolean(completion.condition,completion.base.value.knowledge)).toBeUndefined();
-    const [stop,active]=completion.consequent;
-    const [value,skipped]=completion.alternate;
-    expect(stop).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:diagnostic});
-    expect(value).toMatchObject({value:false});
-    expect(resolveBoolean(completion.condition,active.value.knowledge)).toBe(true);
-    expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
-    expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
-    expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(22);
+  expect(result.status).toBe("evaluated");
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    const output=completion && choiceOf(completion);
+    if(!output)throw Error("Expected a conditional export");
+    const paths=effectPaths(current.value.effects,current.value.knowledge);
+    expect(paths.length).toBe(2);
+    const observed=paths.map(path=>{
+      const first=path.events[1];
+      if(!first || first.kind!=="return")throw Error("Expected a returned LOAD choice");
+      expect(first.call.operation).toBe("process.env.get");
+      expect(first.call.args[0]).toMatchObject({value:"LOAD"});
+      const input=choiceOf(first.value);
+      if(!input)throw Error("Expected symbolic LOAD");
+      const load=resolveBoolean(input.condition,path.knowledge);
+      const branch=resolveBoolean(output.condition,path.knowledge);
+      expect(load).toBeDefined();
+      expect(branch).toBeDefined();
+      const active=((load?input.consequent:input.alternate) as {value?:string}).value==="yes";
+      const value=branch?output.consequent:output.alternate;
+      const calls=path.events.filter(e=>e.kind==="call");
+      if(active){
+        expect(value).toMatchObject({type:"function",properties:{name:{value:"createApplication"}}});
+        expect(calls.length).toBe(1171);
+        expect(calls.filter(e=>e.call.operation==="Error.captureStackTrace").length).toBe(24);
+      }else{
+        expect(value).toMatchObject({value:false});
+        expect(path.events.length).toBe(2);
+      }
+      return active;
+    });
+    expect(observed.sort()).toEqual([false,true]);
   }
 },300000);
 
