@@ -82,7 +82,7 @@ export function getObjectPrototype(): TESObject {
         if (isUndefined(self) || isESNull(self)) return [ThrownValue(createError("TypeError", ESString("Cannot convert null or undefined to object"))), branch];
         if ((self as Type<string>).type === "symbol") throw new UnsupportedAnalysisError("Symbol boxing");
         if (!isObjectValue(self)) throw new Error("Primitive receiver boxing is not yet supported for hasOwnProperty");
-        if (typeof (name as TESString).value !== "string") throw new Error("Property keys require a concrete string");
+        if (typeof (name as TESString).value !== "string") throw new UnsupportedAnalysisError("Property keys require a concrete string");
         const field = collectionField(self, (name as TESString).value as string, branch);
         if (field !== undefined) return [ESBoolean(field !== null), branch];
         const listed = opaqueStrings(self);
