@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P199 Shared CommonJS snapshots across ES module wrappers
+
+[Task](P199-shared-exports/task.md), [review](P199-shared-exports/review.md)
+and [validation](P199-shared-exports/evidence.json). Codex root implemented preloaded exports and shared wrappers. Codex exec_review independently compared Node and symbolic histories.
+Codex exec_review independently reviewed the change.
+
 ## P198 Generator and async generator identities
 
 [Task](P198-generator-identities/task.md), [review](P198-generator-identities/review.md)

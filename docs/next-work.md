@@ -1,8 +1,8 @@
-# Next work after P198
+# Next work after P199
 
 ## Current checkpoint
 
-Check constructor lookups through all three unmodified forwarding modules.
+Compare cyclic evaluation and failure propagation with pinned Node before widening linking.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

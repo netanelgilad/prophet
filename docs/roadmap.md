@@ -1319,3 +1319,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P197](agent-tasks/P197-async-expression/task.md) Model generator function identities and their distinct prototype objects.
 
 [P198](agent-tasks/P198-generator-identities/task.md) Check constructor lookups through all three unmodified forwarding modules.
+
+[P199](agent-tasks/P199-shared-exports/task.md) Compare cyclic evaluation and failure propagation with pinned Node before widening linking.

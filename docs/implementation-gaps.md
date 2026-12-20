@@ -3587,3 +3587,9 @@ No stable gap closes.
 LANG-005 and TEST-001 retain declarations, invocation, iteration, yield, suspension, nonempty bodies and parameters. Prototype mutation and unmodeled reflection remain explicit. See the [survey](agent-tasks/P198-generator-identities/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P198-generator-identities/test262-inventory.json).
 No stable gap closes.
+
+## P199 reconciliation — Shared CommonJS snapshots across ES module wrappers
+
+CJS-004 and REPORT-001 retain cycles, a second wrapper after failed ESM initialization, asynchronous jobs, complex URLs, namespaces and general module linking. The closed loader has no guest cache invalidation API.
+TEST-001 retains [46 historical skips](agent-tasks/P199-shared-exports/test262-inventory.json).
+No stable gap closes.

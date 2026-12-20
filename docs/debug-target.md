@@ -374,3 +374,7 @@ Empty parameterless async function expressions expose the shared constructor thr
 ## Generator and async generator identities
 
 Empty generator expressions have separate function and iterator prototype chains. No iterator advancement or async body execution is inferred.
+
+## Shared CommonJS snapshots across ES module wrappers
+
+Preloaded children and shared successful aliases preserve the original ESM value per path, even after direct CommonJS replacement.
