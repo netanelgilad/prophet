@@ -1,0 +1,30 @@
+{
+  "task": "P225",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "b27fe2432c29613ad04c036d01b619f87eeb739b",
+  "head": "b27fe2432c29613ad04c036d01b619f87eeb739b",
+  "base": "c4c3719307947dae7034512409126be9dcdbc459",
+  "before": {
+    "src/cli/filesystem-capture.ts": "1e8c100ffabd710cae02e7798d9e826be4925baf601ca0f6a389a9c8b039e6eb",
+    "src/node/filesystem.ts": "8275e4a197ebc7f1dc334598960735ce3c98a90efa4d4800de46176ab958899d",
+    "test/node-filesystem.spec.ts": "f13a647f73055c92eeff59b639c246ddded9ef0b391cce6418258560aca751df",
+    "test/node-fs-stats-reference.spec.ts": "6e7ec9b2baa1ef13f45c305c94f310b9da79839c3dc5640fbb0a81847ef657c9"
+  },
+  "after": {
+    "src/cli/filesystem-capture.ts": "1e8c100ffabd710cae02e7798d9e826be4925baf601ca0f6a389a9c8b039e6eb",
+    "src/node/filesystem.ts": "8275e4a197ebc7f1dc334598960735ce3c98a90efa4d4800de46176ab958899d",
+    "test/node-filesystem.spec.ts": "f13a647f73055c92eeff59b639c246ddded9ef0b391cce6418258560aca751df",
+    "test/node-fs-stats-reference.spec.ts": "6e7ec9b2baa1ef13f45c305c94f310b9da79839c3dc5640fbb0a81847ef657c9"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "393/393 focused tests (21 suites), tsc --noEmit and diff check passed. Includes etag 1.8.1 hash checks, real weak tag oracle vs CLI, sibling retention and argument effects.",
+    "32/32 extra isolated controls. Verified CLI mtime.getTime against pinned Node across 10 independently set nanosecond timestamps including -1700000000000.75ms, -2.75, -1.5, -0.75, -0.5, -0.000001, 0, 0.499999, 0.5, 0.75ms. E.g. -2.75 gives -3, -0.5 gives 0 and +0.5 gives 1. Capture uses observed Date while acquisition consistency still compares raw fractional mtimeMs and ctimeMs.",
+    "5 extra native identity, metadata and borrowed method controls, 17 additional VM guarded sibling, prototype, reflection and write cases. No tracked edits."
+  ],
+  "limitations": [
+    "Only observed Stats.mtime supplied for regular files. No inferred directory timestamps, native mtimeMs field or general metadata support. Explicit embedding dates still use ECMAScript TimeClip. Public deprecated constructor operations and unsupported mutations, hooks and receivers remain guarded. Host API outside Test262."
+  ]
+}

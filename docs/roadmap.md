@@ -1375,3 +1375,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P223](agent-tasks/P223-buffer-aliases/task.md) Continue through etag, checking builtin identity and unsupported operations independently.
 
 [P224](agent-tasks/P224-crypto-import/task.md) Check constructor identity for file statistics reached by etag.
+
+[P225](agent-tasks/P225-stats-identity/task.md) Check downstream import identity and guarded input alternatives.

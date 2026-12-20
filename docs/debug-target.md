@@ -478,3 +478,7 @@ Both nested safe-buffer copies resolve to the same native module. Express reache
 ## Opaque Node crypto module imports
 
 The crypto import is shared by both builtin spellings. Operations remain unresolved.
+
+## Filesystem Stats identity and Date observations
+
+File stats retain the wrapper prototype and the native modification Date. The etag file path can use the captured Date.

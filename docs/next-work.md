@@ -1,8 +1,8 @@
-# Next work after P224
+# Next work after P225
 
 ## Current checkpoint
 
-Check constructor identity for file statistics reached by etag.
+Check downstream import identity and guarded input alternatives.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

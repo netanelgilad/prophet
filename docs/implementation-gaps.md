@@ -3743,3 +3743,9 @@ No stable gap closes.
 LIB-001 retains every method, descriptor and operation on this module. Loading an object establishes no operation result.
 TEST-001 retains [46 historical skips](agent-tasks/P224-crypto-import/test262-inventory.json).
 No stable gap closes.
+
+## P225 reconciliation — Filesystem Stats identity and Date observations
+
+FS-001 and LIB-001 retain direct Stats construction, unmodeled fields including raw mtimeMs and non-file overloads. Explicitly declared file facts retain their earlier contract. Acquisition is limited to the observed filesystem snapshot.
+TEST-001 retains [46 historical skips](agent-tasks/P225-stats-identity/test262-inventory.json).
+No stable gap closes.

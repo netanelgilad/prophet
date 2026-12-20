@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P225 Filesystem Stats identity and Date observations
+
+[Task](P225-stats-identity/task.md), [review](P225-stats-identity/review.md)
+and [validation](P225-stats-identity/evidence.json). Codex exec_review added the Stats wrapper and corrected native modification time acquisition.
+Codex uppercase_review independently reviewed the change.
+
 ## P224 Opaque Node crypto module imports
 
 [Task](P224-crypto-import/task.md), [review](P224-crypto-import/review.md)

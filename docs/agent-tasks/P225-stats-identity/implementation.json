@@ -1,0 +1,36 @@
+{
+  "task": "P225",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "c4c3719307947dae7034512409126be9dcdbc459",
+  "head": "b27fe2432c29613ad04c036d01b619f87eeb739b",
+  "verified": "b27fe2432c29613ad04c036d01b619f87eeb739b",
+  "before": {
+    "src/cli/filesystem-capture.ts": "1e8c100ffabd710cae02e7798d9e826be4925baf601ca0f6a389a9c8b039e6eb",
+    "src/node/filesystem.ts": "8275e4a197ebc7f1dc334598960735ce3c98a90efa4d4800de46176ab958899d",
+    "test/node-filesystem.spec.ts": "f13a647f73055c92eeff59b639c246ddded9ef0b391cce6418258560aca751df",
+    "test/node-fs-stats-reference.spec.ts": "6e7ec9b2baa1ef13f45c305c94f310b9da79839c3dc5640fbb0a81847ef657c9"
+  },
+  "after": {
+    "src/cli/filesystem-capture.ts": "1e8c100ffabd710cae02e7798d9e826be4925baf601ca0f6a389a9c8b039e6eb",
+    "src/node/filesystem.ts": "8275e4a197ebc7f1dc334598960735ce3c98a90efa4d4800de46176ab958899d",
+    "test/node-filesystem.spec.ts": "f13a647f73055c92eeff59b639c246ddded9ef0b391cce6418258560aca751df",
+    "test/node-fs-stats-reference.spec.ts": "6e7ec9b2baa1ef13f45c305c94f310b9da79839c3dc5640fbb0a81847ef657c9"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "commits": [
+    "df6a5a8f0c7e6b22a29c30d11d037bd21c2d38e4",
+    "b27fe2432c29613ad04c036d01b619f87eeb739b"
+  ],
+  "checks": [
+    "red.log: 20 initially missing identity and guarded tests. Pinned Node wrapper vs original and base chains, stat results and methods, symbolic lookalike, skipped sibling and argument effect controls. Whole millisecond etag verified at df6a5a8.",
+    "capture-red.log: unchanged etag 1.8.1 yields 1 ms low tag on .75ms before correction, pinned native fractional observations rounding.log. capture-green.log 39 passed including whole and low / high fractional milliseconds and prior explicit date cases.",
+    "Frozen tsc clean, 324 focused checks in 17 suites plus 72 in 5 capture and integration suites. Fresh CLI etag from captured fs.statSync(__filename) matched Node on .75 ms in check/compare.log.",
+    "Complete etag package entry and package.json pinned by SHA256 in spec. Host feature outside Test262. No locked Node upstream individual Stats test targeted."
+  ],
+  "limitations": [
+    "Synchronous normal statSync results only, no bigint or options. Constructor, borrowed receiver without a known Stats kind, replacing shared metadata, and other unmodeled fields and descriptors stop explicitly. No crypto behavior.",
+    "Explicit declared mtimeMs is the requested Date input and still uses TimeClip. CLI now declares actual Stats.mtime.getTime(), keeping fractional native metadata for consistency checks. Public mtimeMs itself remains unsupported. No full suite, docs or push."
+  ]
+}
