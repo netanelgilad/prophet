@@ -866,3 +866,7 @@ identity. In a separate direct-call probe with plain objects, Express reached
 its initialization middleware and stopped when changing the request prototype
 at express/lib/middleware/init.js line 35. No complete Express HTTP dispatch
 or network behavior follows from these checks.
+
+## Persistent ordinary prototype reassignment
+
+Ordinary prototype reassignment now preserves prior and branch-local links. The VM checks cycles along the chosen path. Exotic targets and unsupported chains remain explicit boundaries.

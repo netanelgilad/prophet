@@ -464,3 +464,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P263 Preserve the emitter initialization diagnostic](../agent-tasks/P263-emitter-diagnostic/task.md) — Both a reported failure and its classification can be part of callers’ expectations.
 
 - [P264 Register a route on the returned Express application](../agent-tasks/P264-express-get/task.md) — A registered handler has identity and order before it has any observed request effects.
+
+- [P265 Persistent ordinary prototype reassignment](../agent-tasks/P265-ordinary-prototype/task.md) — Prototype identity is part of the execution state. Updating the original object would corrupt prior aliases and alternative paths.

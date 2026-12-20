@@ -1,23 +1,8 @@
-# Next work after P264
+# Next work after P265
 
 ## Current checkpoint
 
-Two unmodified packages now provide useful regression checks.
-
-| Fixture | What Prophet can show | What remains open |
-| --- | --- | --- |
-| [Express 4.22.1](../test/express-import.spec.ts) | Import, application creation, one mount listener and GET registration with the original callback | Request initialization stops at a prototype change in a separate direct invocation probe |
-| [form-data 2.3.3](../test/form-data-import.spec.ts) | Conditional HTTP or HTTPS client invocation with the matching host, path and symbolic multipart header | Client validation, network activity and delivery |
-
-1. Check persistent prototype reassignment on plain objects. Preserve alias
-   identity, original snapshots and branch-specific inherited reads. Compare
-   cycle failures and unchanged-link behavior with pinned Node.
-2. Resume the direct Express probe at express/lib/middleware/init.js line 35.
-   Compare a matching GET, a missed route and the request/response links.
-3. Move those checks to a modeled server with explicit bind and event outcomes.
-   Registration alone cannot establish callback behavior.
-4. On the client side, compare invalid request options with a supported
-   invocation before considering DNS, transfer or response completion.
+Check certified request and response prototype tails before attempting direct Express dispatch.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,101 @@
+[
+  {
+    "file": "built-ins/Object/setPrototypeOf/bigint.js",
+    "sha256": "3118f2cac75dd63a72e243db649afa3a154aafd09170c38ca61d2c9054e8e38a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/length.js",
+    "sha256": "a48e64d63fa54d8b52b33770247ade4b89221cccabaef962475af8f953ec4e7d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/name.js",
+    "sha256": "d6c61e6de7afff407a60790d37a485664ae27695db7506ccc54e1490b0fd5aa0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/o-not-obj-coercible.js",
+    "sha256": "ee211eac6f8878956c51b55c06be224b81a9057a11f5b55e5b713f98b3d5fdc5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/o-not-obj.js",
+    "sha256": "9287af70a381ae85a78d3832b780c3c1ffd1fe88fab4d08c59c59adb4405138f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/property-descriptor.js",
+    "sha256": "edd59e8c47ac3409d1d51225ae29d2d79d7ba75e6cd63099cea099d154bc4aab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/proto-not-obj.js",
+    "sha256": "ab134165a6b00403e7796b85078637ca4244f5915388b98d150805ca395598ba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/set-error.js",
+    "sha256": "a3036635bade2a06df9fd7bbfa81579fa9232735b3f9e74fbe37f5a42dfc0760",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/set-failure-cycle.js",
+    "sha256": "3f0a04373ef2cd4684f03a65aadd3f92926cfe4f7b405e997db50039f608dbe9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/set-failure-non-extensible.js",
+    "sha256": "aaf8f18e02750e91acd40d24aab0a6ec073e14321ab888bc12fca5b243f69e33",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Object/setPrototypeOf/success.js",
+    "sha256": "472660c3c20bde3fa1191369f72d42198b480b7ecef411ecbfeaf990f388a0f4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

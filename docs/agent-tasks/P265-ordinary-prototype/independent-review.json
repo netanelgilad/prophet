@@ -1,0 +1,39 @@
+{
+  "task": "P265",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "d91cf8f6be194cd1c90f50e9fb4e66306129f9f2",
+  "head": "4f040b20653e60543da86c831b895687934be0ce",
+  "verified": "4f040b20653e60543da86c831b895687934be0ce",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "6449ad2077a088be9a1f11686ba112432b313d2b1b9b98687f7a3b6176ad7393",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "6449ad2077a088be9a1f11686ba112432b313d2b1b9b98687f7a3b6176ad7393",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Source review across ordinary links, aliases and heap ordering, raw guards on Error.captureStackTrace, Url and EventEmitter, metadata descriptors, expression and fact traversal.",
+    "Clean archive tsc --noEmit, 162 checks across four suites with repeated ordinary-parent tests in the augmented suite. Includes all 7 previous independent metadata failures now passing, conditional cycle and branch recovery, protected constructor guards, concrete Object.create restriction. See review-final.txt and review-facts.txt, host-check.txt and review-final.log.",
+    "11 locked Object.setPrototypeOf files verified, pinned native 22 modes passed. 16 VM modes across 8 files attempted. 5 whole green, including 3 newly green. 10 active modes green, no inactive green or active failures."
+  ],
+  "limitations": [
+    "3 metadata-blocked and 3 attempted non-green files. Guarded 128-link, 4096 work limit and expression caps, collection-specific fact records unsupported. Object.create using a joined parent remains explicitly guarded. No HTTP dispatch inference.",
+    "This review covers d91cf8f..4f040b2 independently of P266. No full suite replay by reviewer."
+  ]
+}

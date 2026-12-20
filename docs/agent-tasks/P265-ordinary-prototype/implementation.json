@@ -1,0 +1,42 @@
+{
+  "task": "P265",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "d91cf8f6be194cd1c90f50e9fb4e66306129f9f2",
+  "head": "4f040b20653e60543da86c831b895687934be0ce",
+  "verified": "4f040b20653e60543da86c831b895687934be0ce",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "6449ad2077a088be9a1f11686ba112432b313d2b1b9b98687f7a3b6176ad7393",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "6449ad2077a088be9a1f11686ba112432b313d2b1b9b98687f7a3b6176ad7393",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "122a3e7f2f68ed1ccd46fc23845fc10630b9f4ff2a3a902974367a3bde862950",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Object.setPrototypeOf on extensible ordinary objects with known ordinary or null proposed ancestry. Reuses the existing internal heap link and join semantics, preserving defaults, aliases, prior snapshots, own attributes, order and inherited getter receiver. Cycle checks are path-sensitive. Symbols validated as primitive operands. Initial raw host checks now also inspect live parent links."
+  ],
+  "checks": [
+    "22 initial failures on d91cf8f, followed by 5 additional failures for malformed links and stack sibling preservation before initial activation. Ten more malformed supplied Boolean and numeric guard controls failed before the correction on f9be10f and now stop explicitly, with a live numeric guard proof retained. Eleven additional supplied local fact controls failed before the final correction on 297a7f3. Math.random bounded fact proof retained. {'green': ['Test Suites: 2 passed, 2 total', 'Tests:       81 passed, 81 total'], 'related': ['Test Suites: 36 passed, 36 total', 'Tests:       1116 passed, 1116 total'], 'test262': ['Test Suites: 1 passed, 1 total', 'Tests:       5830 skipped, 1296 passed, 7126 total'], 'host-check': ['Test Suites: 1 passed, 1 total', 'Tests:       2 passed, 2 total'], 'recheck': ['Test Suites: 2 passed, 2 total', 'Tests:       81 passed, 81 total']}. Unmodified setprototypeof@1.2.0 and pinned Node differential assertions include inherited getters, strict and sloppy writes, conditional throw and in/instanceof/for-in, two symbolic targets and retained unknowns. Additional supplied receiver checks in host-check.txt.",
+    "Locked complete built-ins/Object/setPrototypeOf directory 11 whole files, 22 native variants passed. Installation, revision, lock checksum, harness and file hashes verified. 16 runnable VM modes, three metadata-blocked files. 2 to 5 passing whole files all active, no losses, three activations: ['built-ins/Object/setPrototypeOf/o-not-obj.js', 'built-ins/Object/setPrototypeOf/proto-not-obj.js', 'built-ins/Object/setPrototypeOf/success.js']",
+    "217 runtime modules cold-loaded in isolated checks, CLI help and tsc --noEmit passed. No Express fixture changes."
+  ],
+  "limitations": [
+    "Ordinary prototype changes only. Protected HTTP tails, arbitrary exotic or opaque proposed links, non-extensible objects, proxies, legacy __proto__ setter, dynamic host initialization and chain-specific operations that cannot inspect joined links remain unsupported. No ordinary reassignment to callable, Error or original constructor prototypes. Existing separate target rules retained.",
+    "At most 128 non-null links per walk and 4096 charged link/metadata visits, expression guard at depth 32 and 1024 nodes. Only scalar order, integer, finite, notNaN and truth fact records on supplied prototype link guards, not collection regions. Only ordinary supported wrappers and a well-formed VM heap are modeled. No promise for arbitrary native proxy traps, malformed input outside the guards (e.g. arbitrary custom fact records), or branch explosion beyond the budget. Test262 gaps include metadata helpers, BigInt, proxy and nonextensibility. No direct Express dispatch or HTTP delivery claimed. Parent owns integration, documentation, full checks and push."
+  ]
+}

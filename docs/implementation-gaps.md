@@ -3983,3 +3983,9 @@ No stable gap closes.
 TARGET-001 and HTTP-005 retain direct invocation and incoming dispatch. A separate direct invocation probe stops at Object.setPrototypeOf in express/lib/middleware/init.js line 35. A stored callback is not an executed request.
 TEST-001 retains [46 historical skips](agent-tasks/P264-express-get/test262-inventory.json).
 No stable gap closes.
+
+## P265 reconciliation — Persistent ordinary prototype reassignment
+
+LIB-001 and SYM-001 retain opaque and exotic chains, supplied collection-region facts, bounds on prototype traversal and concrete-chain requirements for some consumers. Unresolved links cannot establish that a cycle is absent. See the [survey](agent-tasks/P265-ordinary-prototype/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P265-ordinary-prototype/test262-inventory.json).
+No stable gap closes.

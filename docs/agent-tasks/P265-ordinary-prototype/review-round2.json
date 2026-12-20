@@ -1,0 +1,37 @@
+{
+  "task": "P265",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "d91cf8f6be194cd1c90f50e9fb4e66306129f9f2",
+  "head": "297a7f313cf4d6fc6e4c3056693d4af0bcac0541",
+  "verified": "297a7f313cf4d6fc6e4c3056693d4af0bcac0541",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "4e1c482ee9e89110c36ecc0d57d9f68dc251a76721eaf9f3d55ddcdc8434af81",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "c31ffbb03319897ff55ed03afe26823d8f154a4bdabba6176e2a7f7c8323469e",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "4e1c482ee9e89110c36ecc0d57d9f68dc251a76721eaf9f3d55ddcdc8434af81",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "c31ffbb03319897ff55ed03afe26823d8f154a4bdabba6176e2a7f7c8323469e",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "133 focused passed including all previous reds, TS clean, active 10 Test262 green, full survey matches",
+    "review-facts.txt two failures as recorded review-facts.log"
+  ],
+  "issues": [
+    "getter on numeric compare operand.knowledge[0] and operand.knowledge[0].kind invoked in affine normalize"
+  ]
+}

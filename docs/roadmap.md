@@ -1486,3 +1486,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P263](agent-tasks/P263-emitter-diagnostic/task.md) Keep lifecycle error checks alongside the application route checks.
 
 [P264](agent-tasks/P264-express-get/task.md) Implement persistent prototype changes and verify aliases in historical contexts before dispatching a request.
+
+[P265](agent-tasks/P265-ordinary-prototype/task.md) Check certified request and response prototype tails before attempting direct Express dispatch.

@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P265 Persistent ordinary prototype reassignment
+
+[Task](P265-ordinary-prototype/task.md), [review](P265-ordinary-prototype/review.md)
+and [validation](P265-ordinary-prototype/evidence.json). Codex lookahead_review implemented ordinary prototype updates and corrected two sets of supplied metadata hazards.
+Codex exec_review independently reviewed the change.
+
 ## P264 Register a route on the returned Express application
 
 [Task](P264-express-get/task.md), [review](P264-express-get/review.md)

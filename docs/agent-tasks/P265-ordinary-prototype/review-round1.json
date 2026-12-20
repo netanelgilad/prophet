@@ -1,0 +1,39 @@
+{
+  "task": "P265",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "d91cf8f6be194cd1c90f50e9fb4e66306129f9f2",
+  "head": "f9be10f44824fb0e5125893972a783fc35e08429",
+  "verified": "f9be10f44824fb0e5125893972a783fc35e08429",
+  "before": {
+    "src/Object/setPrototypeOf.ts": "c52d732462c03d4cdba483f73e61ace3f0edd0b165349dd0381636f3af2d6dfc",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "5163fdf8d73dc51db384cef7e5d49b02d5d4eee3a71a3f2dd1ff987d76644115",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "after": {
+    "src/Object/setPrototypeOf.ts": "c52d732462c03d4cdba483f73e61ace3f0edd0b165349dd0381636f3af2d6dfc",
+    "src/execution-context/Heap.ts": "593fd2ebc7663ccdcbbcb23a07a2654ab2833250883e808ba9a99424e6dc611a",
+    "src/node/error-stack.ts": "a48e6111bf3958833834b9c997ff05880cd08e9643e9ae158f45752a4e308b62",
+    "src/node/events.ts": "48d7afa799620386ffc05e53ec4ca9a078badad635d460dfa1be7e5cb4a9aef6",
+    "src/node/url.ts": "229c293fb6bafa01b6b6b5cd285d5b7c5d2476fba9785defc0d3e163fe04437a",
+    "test/object-set-prototype-of.spec.ts": "146b38449096c9e53a1f4dcb1d33e11443ed3b6b0db7e520ed88537be0a33de5",
+    "test/ordinary-parent.spec.ts": "5163fdf8d73dc51db384cef7e5d49b02d5d4eee3a71a3f2dd1ff987d76644115",
+    "test/test262.spec.ts": "061f838cf7ee3a5df5eb177d472a775573e763bd3ed336b31c832e1be2bfcbe8"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "58 focused green, typecheck",
+    "5 active whole files, 10 active modes green, 22 native green",
+    "review-extra.txt, review-host and review-extra.log"
+  ],
+  "issues": [
+    "getter on condition.value triggered by VM when following supplied prototype",
+    "condition.value=123 and select of numeric leaves accepted as a boolean"
+  ]
+}
