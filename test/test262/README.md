@@ -721,3 +721,16 @@ records nine variants that differ from pinned Node.
 [P220 survey](../../docs/agent-tasks/P220-buffer-parent/candidates.json) — 93 of 315 complete files pass. The active corpus grows by 3 files and 6 variants.
 
 [P222 survey](../../docs/agent-tasks/P222-pattern-characters/candidates.json) — 707 of 1850 complete files pass. The active corpus grows by 5 files and 10 variants.
+
+P214 covers signed right shift, bitwise AND, their compound assignments and
+ordered conversions for left shift and bitwise OR. Across the five complete
+directories, 160 of 550 files pass. The active corpus gains 79 files and 134
+variants, including 54 newly passing files and 25 earlier passes.
+
+Six of the added variants differ from Node 24.21.0. Prophet follows the
+pinned compound assignment tests, preserving the original reference.
+In `S11.13.2_A6.7_T1` and `S11.13.2_A6.9_T1`, direct eval introduces a local
+`x` initialized to 2. Node assigns 4 or 1 to that local binding. Prophet
+updates the outer binding and leaves the local value at 2. In both modes of
+`S11.13.2_A7.7_T4` and `S11.13.2_A7.9_T4`, Node converts the computed
+property key twice. Prophet uses the key captured on the first read.

@@ -690,3 +690,34 @@ dependency files plus the entry and stops at `i.toString(16)` in nested
 `qs@6.14.2/lib/utils.js` (line 33, wrapper line 34). The skipped load
 still returns false after reading only LOAD. The stop leaves the active
 import unresolved.
+
+## Express query serialization
+
+The complete installed Express tree remains pinned at 74 package copies and
+689 files. The checks in `test/express-import.spec.ts` import the nested
+`qs` implementation directly as well as reaching it inside Express. Pinned
+Node 24.21.0 checks each concrete input. The VM and decoded CLI graph retain
+the symbolic choice.
+
+| Caller input | Observed output |
+| --- | --- |
+| A date at the Unix epoch under q | `q=1970-01-01T00%3A00%3A00.000Z` |
+| Text under q containing a space, slash and ampersand | `q=a%20%2F%26` |
+| A rocket emoji under q | `q=%F0%9F%9A%80` |
+| An accented e and euro sign under q | `q=%C3%A9%E2%82%AC` |
+
+The first two and last two rows are separate pairs of guarded calls.
+Passing the ASCII choice into one utility call also proves the expected
+pair and refutes the swapped pair. The two Unicode strings each occupy
+two UTF-16 code units. One emits a single array element and the other emits
+two. Merging the input before that loop leaves an unresolved layout at P223.
+The join stops explicitly because a missing element can hide a conversion
+or an exception. No arbitrary Unicode or nested query proof follows.
+
+At P223 the full Express load reaches 144 dependency files plus the entry.
+Both nested copies of `safe-buffer` export the shared builtin. The graph
+retains 70 calls before the first unsupported import in `etag/index.js`
+at physical line 21 (wrapper line 22). The alternative that skips the
+load still returns false after a single LOAD read. This checkpoint covers
+module initialization and the separate encoder calls. Application creation
+and request dispatch are still open.

@@ -2,7 +2,12 @@
 
 ## Current checkpoint
 
-Continue through etag, checking builtin identity and unsupported operations independently.
+At P223 Express reaches the crypto import in etag after 144 dependency
+files and 70 observed calls. Check the crypto alias and fs.Stats identity
+next. For the separate query middleware test, compare the exact sequence of
+caller reads under a pair of URLs. Preserve incomplete branches when request
+parsing or a conditional array length is unsupported. See the
+[current roadmap](roadmap.md#current-package-milestone).
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -33,18 +33,20 @@ nested and duplicate property values for two valid texts through unchanged
 package code. The [middleware check](real-world-target.md#express-imports)
 proves a conditional charset error before any body bytes are consumed.
 
-The [constructor lookup check](real-world-target.md#conditional-constructor-lookup)
-covers three names. The [collection checks](real-world-target.md#conditional-collection-effects)
-now show how deleting a key changes later reads. Express passes the
-descriptor lookup in `call-bound` and loads the side-channel packages.
-Its nested `qs` stops while constructing a hexadecimal lookup table.
+The [collection checks](real-world-target.md#conditional-collection-effects)
+show how deleting a key changes later reads. The [query serialization checks](real-world-target.md#express-query-serialization)
+trace conditional values through the complete nested `qs` import and encoder.
+Express loads both copies of `safe-buffer` and reaches `etag` through `send`.
+At P223 its active branch stops on the `crypto` import. The skipped load returns false.
 
-1. Check numeric radix conversion through the complete table and follow
-   query encoding and parsing through the unchanged package.
-2. Check application creation, middleware registration and request delivery
-   separately once Express imports complete.
-3. Extend function execution beyond identity. Check suspension, promises
-   and iteration against Node before claiming effects from those bodies.
+1. Check builtin identity and the filesystem type used by `etag`. Retain
+   explicit stops for unsupported API use. Compare file metadata to Node.
+2. Exercise Express query middleware with two URLs. Prove which input
+   triggers a second caller read. Check nested keys separately.
+3. Recover finite array lengths in the Unicode query example. Preserve
+   throws, holes and object conversion effects under each guard.
+4. Continue through application creation, middleware registration and
+   request dispatch. Keep the input domain explicit at each step.
 
 ## What can be checked today
 
@@ -56,6 +58,7 @@ first unfinished operation for each unresolved path.
 
 | Question | Evidence | Remaining limit |
 | --- | --- | --- |
+| What does the query encoder emit? | [Nested qs](real-world-target.md#express-query-serialization) preserves conditional date and text serialization and rejects swapped ASCII expectations. | A choice changing the encoding loop count stops at array joining. |
 | Can deleting a key prevent a later environment read? | [side-channel-map](real-world-target.md#conditional-collection-effects) preserves both histories. Only the surviving key triggers the caller’s second read. | Two deletion choices and one object key. |
 | Which input selects a file read? | [sirv](sirv-target.md#p060-one-symbolic-get) distinguishes a 404 with no stream from a 200 with an HTML read. | Two unrestricted URL paths remain unresolved. |
 | Which event order reads an environment variable? | [Express Router](real-world-target.md#express-router-over-two-events) isolates GET then POST. | One route, two methods and at most two parsed events. |
