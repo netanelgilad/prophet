@@ -41,6 +41,12 @@ Published [P229 through P236](P236-instance-enumeration/publication.json) togeth
 
 Published [P237 through P240](P240-express-protocol/publication.json) together on master at `4f722d8` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50567737407).
 
+## P253 EventEmitter prototype name order
+
+[Task](P253-protected-names/task.md), [review](P253-protected-names/review.md)
+and [validation](P253-protected-names/evidence.json). Codex lookahead_review recorded protected names and corrected raw storage checks.
+Codex exec_review independently reviewed the change.
+
 ## P252 Conditional client calls in unchanged form-data
 
 [Task](P252-form-data-client/task.md), [review](P252-form-data-client/review.md)

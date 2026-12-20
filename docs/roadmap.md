@@ -1449,3 +1449,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P251](agent-tasks/P251-symbolic-digit/task.md) Validate the multipart header in a real package before and after CLI transport.
 
 [P252](agent-tasks/P252-form-data-client/task.md) Track additional symbolic inputs through request options and preserve failures before delivery.
+
+[P253](agent-tasks/P253-protected-names/task.md) Verify descriptor flags and native method identities.

@@ -1,0 +1,39 @@
+{
+  "task": "P253",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "head": "73a8110e36d0d453be0f302fb774f43ad711d28e",
+  "verified": "73a8110e36d0d453be0f302fb774f43ad711d28e",
+  "base": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "before": {
+    "src/Object/own-names.ts": "955f9aa8aafd65d5e5fcbc5b96b3a20ff046d27b67a4f6ed07253c0e7784bc50",
+    "src/execution-context/protected-names.ts": "819050554860d5ea3eed645861dd6748d120fdf2df2664f05c5a32440a6ba1c9",
+    "src/node/event-fields.ts": "bf9e878e3b304bd153a3147f16cb7f9dd244ccccb81b0b2593a4fb0cbce89c75",
+    "src/node/events.ts": "b074088efb9e858ee3cb439a1e5ef671d853d283574798fdd850bb7cb56f4dea",
+    "src/node/opaque.ts": "31a71e1f4154b64dddd257795ea4aec89966d2e74e53124dfb3b02aa0936c6cf",
+    "test/node-events.spec.ts": "f62b7fb260b33296684f33f1d8f5c66fbf6f042ef2132307efd1ce06346f3a31",
+    "test/own-names.spec.ts": "8eed0ddc66995d6101c2fc5a7975f8ae5b013a2e31f88d907a744115da78fb60"
+  },
+  "after": {
+    "src/Object/own-names.ts": "955f9aa8aafd65d5e5fcbc5b96b3a20ff046d27b67a4f6ed07253c0e7784bc50",
+    "src/execution-context/protected-names.ts": "819050554860d5ea3eed645861dd6748d120fdf2df2664f05c5a32440a6ba1c9",
+    "src/node/event-fields.ts": "bf9e878e3b304bd153a3147f16cb7f9dd244ccccb81b0b2593a4fb0cbce89c75",
+    "src/node/events.ts": "b074088efb9e858ee3cb439a1e5ef671d853d283574798fdd850bb7cb56f4dea",
+    "src/node/opaque.ts": "31a71e1f4154b64dddd257795ea4aec89966d2e74e53124dfb3b02aa0936c6cf",
+    "test/node-events.spec.ts": "f62b7fb260b33296684f33f1d8f5c66fbf6f042ef2132307efd1ce06346f3a31",
+    "test/own-names.spec.ts": "8eed0ddc66995d6101c2fc5a7975f8ae5b013a2e31f88d907a744115da78fb60"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Exact identity of registered Node EventEmitter.prototype, complete string names including non-enumerable constructor. Shared with Stream inheritance. No descriptor, symbol or listener authority added."
+  ],
+  "checks": [
+    "Native order and aliases, independent snapshots, 19 names in native.json. 12 failures before implementation, 4 raw slot and 1 wrapper flags red before correction. 107 focused green. 846 related across 32 suites including stream inheritance, form-data, HTTP listeners, partial descriptors, siblings, clones, changed raw tables, host getters and heap overlays. Typecheck clean.",
+    "216 runtime files cold loaded. Pinned 689-file Express tree. Native factory succeeds. VM maxSteps=300000 maxEvents=0 reaches descriptor request in merge-descriptors/index.js wrapper 56:21 from express/lib/express.js 43:2, 1170 calls 205 sources.",
+    "Node host shape only. No applicable unmodified Test262 changes. Shared names handling checked in own-names.spec.ts."
+  ],
+  "limitations": [
+    "Registration requires original object, original table, captured slot identities and no heap entry. Changed heap remains unknown even if equivalent. Instances and constructor, symbols, descriptors and unsupported method reads remain guarded. No factory completion claimed. Full suite and publication left to parent."
+  ]
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "constructor",
+    "enumerable": false,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "_events",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "undefined"
+  },
+  {
+    "name": "_eventsCount",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "number"
+  },
+  {
+    "name": "_maxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "undefined"
+  },
+  {
+    "name": "setMaxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "getMaxListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "emit",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "addListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "on",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "prependListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "once",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "prependOnceListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "removeListener",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "off",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "removeAllListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "listeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "rawListeners",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "listenerCount",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  },
+  {
+    "name": "eventNames",
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "kind": "function"
+  }
+]

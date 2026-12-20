@@ -3911,3 +3911,9 @@ No stable gap closes.
 HTTP-005, TARGET-001 and REPORT-001 retain client validation, DNS, delivery, bytes and completion. No external transfer or malicious intent is established. The fixture uses an empty form and two fixed destinations with a symbolic SEND choice.
 TEST-001 retains [46 historical skips](agent-tasks/P252-form-data-client/test262-inventory.json).
 No stable gap closes.
+
+## P253 reconciliation — EventEmitter prototype name order
+
+LIB-001 and HTTP-005 retain symbol enumeration and uncertified native keys. Changes to supplied storage invalidate a name certificate.
+TEST-001 retains [46 historical skips](agent-tasks/P253-protected-names/test262-inventory.json).
+No stable gap closes.

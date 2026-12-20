@@ -1,0 +1,34 @@
+{
+  "task": "P253",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "head": "d209fce52998d3765c05a5bedad44cdf10e06e7c",
+  "verified": "d209fce52998d3765c05a5bedad44cdf10e06e7c",
+  "before": {
+    "src/Object/own-names.ts": "955f9aa8aafd65d5e5fcbc5b96b3a20ff046d27b67a4f6ed07253c0e7784bc50",
+    "src/execution-context/protected-names.ts": "670e9ba7c4928ffc11f6612af437406156f463498e714d60d29190cc9365039a",
+    "src/node/event-fields.ts": "bf9e878e3b304bd153a3147f16cb7f9dd244ccccb81b0b2593a4fb0cbce89c75",
+    "src/node/events.ts": "b074088efb9e858ee3cb439a1e5ef671d853d283574798fdd850bb7cb56f4dea",
+    "src/node/opaque.ts": "31a71e1f4154b64dddd257795ea4aec89966d2e74e53124dfb3b02aa0936c6cf",
+    "test/node-events.spec.ts": "eea1c252cdfd39f1b7cb0d660387d55a5a5dcc6175b9f7f45f79480fe8824425",
+    "test/own-names.spec.ts": "8eed0ddc66995d6101c2fc5a7975f8ae5b013a2e31f88d907a744115da78fb60"
+  },
+  "after": {
+    "src/Object/own-names.ts": "955f9aa8aafd65d5e5fcbc5b96b3a20ff046d27b67a4f6ed07253c0e7784bc50",
+    "src/execution-context/protected-names.ts": "670e9ba7c4928ffc11f6612af437406156f463498e714d60d29190cc9365039a",
+    "src/node/event-fields.ts": "bf9e878e3b304bd153a3147f16cb7f9dd244ccccb81b0b2593a4fb0cbce89c75",
+    "src/node/events.ts": "b074088efb9e858ee3cb439a1e5ef671d853d283574798fdd850bb7cb56f4dea",
+    "src/node/opaque.ts": "31a71e1f4154b64dddd257795ea4aec89966d2e74e53124dfb3b02aa0936c6cf",
+    "test/node-events.spec.ts": "eea1c252cdfd39f1b7cb0d660387d55a5a5dcc6175b9f7f45f79480fe8824425",
+    "test/own-names.spec.ts": "8eed0ddc66995d6101c2fc5a7975f8ae5b013a2e31f88d907a744115da78fb60"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen typecheck and 227 focused passed. 13/15 adversarial controls passed including host table getter, setter, missing slot, hidden field, heap entry, copy, ordinary child, shared identities, native checks."
+  ],
+  "limitations": [
+    "Reordering a raw slot via delete/reinsert of same value bypasses protectedNames checks. Changing raw descriptor writable flag also passes. Changes restricted to directly supplied host state, normal guest mutation guards hold."
+  ]
+}

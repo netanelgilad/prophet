@@ -440,3 +440,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P251 Single-digit rendering and exact string lengths](../agent-tasks/P251-symbolic-digit/task.md) — An unknown digit has a known length. Its identity does not settle equality with another draw.
 
 - [P252 Conditional client calls in unchanged form-data](../agent-tasks/P252-form-data-client/task.md) — The operation belongs to the dependency. Its caller supplies both the destination and the condition. Unknown header digits need not obscure either fact.
+
+- [P253 EventEmitter prototype name order](../agent-tasks/P253-protected-names/task.md) — A complete name inventory can exist before individual descriptors are available.

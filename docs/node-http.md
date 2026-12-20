@@ -585,3 +585,7 @@ Delivered requests and responses have distinct public constructor identities. In
 ## Stream inherited lookup through verified data keys
 
 Stream extension reads and membership checks continue past proven missing native keys. Observed native properties and unresolved changes keep their previous guards.
+
+## EventEmitter prototype name order
+
+The protected EventEmitter prototype now exposes the ordered 19 own string names from pinned Node when the underlying storage remains intact.
