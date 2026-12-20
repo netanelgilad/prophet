@@ -13,6 +13,8 @@ import {
 // (47bf9d1db9f6e7632120ac1b1946ad092e6c214e). This deliberately small corpus
 // is an active conformance baseline, not a claim of full compliance.
 const activeCorpus = [
+  "built-ins/String/prototype/Symbol.iterator/this-val-non-obj-coercible.js",
+  "built-ins/StringIteratorPrototype/ancestry.js",
   "built-ins/Date/TimeClip_negative_zero.js",
   "built-ins/Date/prototype/getTime/this-value-valid-date.js",
   "built-ins/Array/prototype/values/returns-iterator.js",
