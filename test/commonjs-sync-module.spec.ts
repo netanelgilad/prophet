@@ -78,13 +78,78 @@ for(const [name,source] of [
   expect(done.alternate[0]).toMatchObject({value:42});
 });
 
-for(const scenario of ["preloaded","cycle","second wrapper"])test("unmodeled "+scenario+" cannot look like success",()=>{
-  const [result]=createCommonJSLoader({
-    "/entry.cjs":(scenario==="preloaded"?'require("./impl.cjs");':scenario==="second wrapper"?'require("./other.mjs");':'')+'require("./bridge.mjs");',
-    "/bridge.mjs":forwarding,"/other.mjs":forwarding,
-    "/impl.cjs":scenario==="cycle"?'require("./bridge.mjs");':'module.exports=1;'
+for (const entry of ["./bridge.mjs", "./impl.cjs"]) {
+  test("a cycle involving a wrapper stays unresolved from " + entry, () => {
+    const [result] = createCommonJSLoader({
+      "/entry.cjs": 'require("' + entry + '");',
+      "/bridge.mjs": forwarding,
+      "/impl.cjs": 'require("./bridge.mjs");'
+    }).load("/entry.cjs", nodeInitialExecutionContext);
+    expect(result).toMatchObject({kind:"unsupported", message:expect.stringMatching(/cycle/)});
+  });
+}
+
+for (const ext of [".js", ".cjs"]) {
+  for (const direct of [true, false]) {
+    test("wrappers share the first completed export for " + ext + " direct first " + direct, () => {
+      const child = "./impl" + ext;
+      const source = forwarding.replace("./impl.cjs", child);
+      expect(compareModuleGraph({
+        "entry.cjs": `
+          const initial = require("${direct ? child : "./bridge.mjs"}");
+          initial.change();
+          const next = require("./other.mjs");
+          module.exports = next === initial && next.changed === true &&
+            require("./bridge.mjs") === initial && require("${child}") === 42;
+        `,
+        "bridge.mjs": source, "other.mjs": source,
+        ["impl" + ext]: "module.exports={change:function(){this.changed=true;module.exports=42;}};"
+      }).loaded).toMatchObject({value:true});
+    });
+  }
+}
+
+for (const value of ["undefined", "null", "false", "0"]) {
+  test("preloaded primitive " + value + " is a completed snapshot", () => {
+    expect(compareModuleGraph({
+      "entry.cjs": `
+        const initial = require("./impl.cjs");
+        module.exports = initial === ${value} && require("./bridge.mjs") === initial;
+      `,
+      "bridge.mjs": forwarding,
+      "impl.cjs": "module.exports=" + value + ";"
+    }).loaded).toMatchObject({value:true});
+  });
+}
+
+test("a second wrapper after failure stays unresolved even after successful direct retry", () => {
+  const [result] = createCommonJSLoader({
+    "/entry.cjs": `
+      try { require("./bridge.mjs"); } catch (e) {}
+      require("./impl.cjs");
+      require("./other.mjs");
+    `,
+    "/bridge.mjs": forwarding, "/other.mjs": forwarding,
+    "/state.cjs": "module.exports={first:true};",
+    "/impl.cjs": 'const state=require("./state.cjs");if(state.first){state.first=false;throw 1;}module.exports=42;'
   }).load("/entry.cjs",nodeInitialExecutionContext);
-  expect(result).toMatchObject({kind:"unsupported",message:expect.stringMatching(/cycle|preloaded|wrapper/)});
+  expect(result).toMatchObject({kind:"unsupported", message:expect.stringMatching(/wrapper/)});
+});
+
+test("a conditional preload snapshots the original object only on its branch", () => {
+  const [result] = createCommonJSLoader({
+    "/entry.cjs": `
+      const first = flag ? require("./impl.cjs") : null;
+      if (flag) first.change();
+      const forwarded = require("./bridge.mjs");
+      const direct = require("./impl.cjs");
+      module.exports = flag ? forwarded === first && direct === 42 : forwarded === direct;
+    `,
+    "/bridge.mjs": forwarding,
+    "/impl.cjs": "module.exports={change:function(){module.exports=42;}};"
+  }).load("/entry.cjs",ExecutionContext({...nodeInitialExecutionContext.value,
+    global:ESObject({...nodeInitialExecutionContext.value.global.properties,flag:ESBoolean()})}));
+  expect(result).toMatchObject({value:true});
 });
 
 test("a conditional first import shares the snapshot only on the initialized path",()=>{
