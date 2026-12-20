@@ -504,6 +504,12 @@ test("module-sync resolution keeps the skipped sibling and stops before executin
     "env.json": JSON.stringify({version:1,values:{},process:{envComplete:true,
       env:{LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}}}})
   });
+  write({
+    "yes.cjs": 'process.env.LOAD="yes";require("./entry.cjs");',
+    "no.cjs": 'process.env.LOAD="no";require("./entry.cjs");'
+  });
+  expect(nativeOutput("yes.cjs")).toBe("before\nexecuted\n");
+  expect(nativeOutput("no.cjs")).toBe("");
   const result=runFile({script:"entry.cjs",args:[],maxSteps:100000,runtime:"node@24.21.0",environment:"env.json"},directory);
   if (!isForkedCompletion(result.completion)) throw Error("Expected a partial module-sync import");
   const {state,consequent,alternate}=result.completion;
