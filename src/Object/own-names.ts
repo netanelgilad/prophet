@@ -1,4 +1,5 @@
 import { Array as ESArray, ArrayValue } from "../array/Array";
+import { assertJoinedExpression } from "../array/joined-write";
 import { arrayOwnKeys } from "../array/own-keys";
 import { withValue } from "../conversion/toString";
 import { withKeyObservation } from "../effects";
@@ -34,7 +35,7 @@ function ordinaryNames(target: WithProperties, context: TExecutionContext): Bran
       if (--work < 0) throw new ExecutionBudgetError("Object.getOwnPropertyNames exceeds storage budget");
     }
     const table = getProperties(target, started);
-    if (!table) return incomplete();
+    if (!table || typeof table !== "object") return incomplete();
     const stored = Object.getOwnPropertyNames(table);
     for (const key of stored) {
       charge();
@@ -48,16 +49,21 @@ function ordinaryNames(target: WithProperties, context: TExecutionContext): Bran
         charge();
         const present = Object.getOwnPropertyDescriptor(entry.presence, key)!.value;
         if (!present || !isESBoolean(present)) return incomplete();
+        assertJoinedExpression(present, charge, incomplete);
         if (!Object.prototype.hasOwnProperty.call(table, key) &&
             resolveBoolean(present, started.value.knowledge) !== false) return incomplete();
       }
     }
     function visit(order: PropertyKeys, current: TExecutionContext, depth: number): BranchResult {
+      if (!order) return incomplete();
       if (order.kind === "choice") {
+        if (!order.condition || !isESBoolean(order.condition)) return incomplete();
+        assertJoinedExpression(order.condition, charge, incomplete);
         if (depth >= 16 || --forks < 0) throw new ExecutionBudgetError("Object.getOwnPropertyNames exceeds order budget");
         return evaluateBranches(order.condition, current,
           yes => visit(order.consequent, yes, depth + 1), no => visit(order.alternate, no, depth + 1));
       }
+      if (order.kind !== "keys" || !Array.isArray(order.keys)) return incomplete();
       const seen = new Set<string>();
       let last = -1;
       for (const key of order.keys) {

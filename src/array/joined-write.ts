@@ -84,14 +84,16 @@ function assertOrdinaryDestination(name: string, context: TExecutionContext): vo
   }
 }
 
-export function assertJoinedExpression(input: Any, charge?: () => void): void {
+export function assertJoinedExpression(input: Any, charge?: () => void,
+  reject: (detail: string) => never = arrayBoundary): void {
   // The solver consults the guard expression, including comparison refinements.
   let expressionVisits = 0;
   const expressions = new Set<Any>();
   const verifyExpression = (value: Any, depth: number): void => {
     if (charge) charge();
+    if (!value || typeof value !== "object") return reject("unclassified expression");
     if (++expressionVisits > 1024 || depth > 32 || expressions.has(value)) {
-      return arrayBoundary('joined array expressions exceed the supported work limit');
+      return reject('joined array expressions exceed the supported work limit');
     }
     const expression = (value as { expression?: Expression }).expression;
     if (!expression) return;
@@ -104,7 +106,7 @@ export function assertJoinedExpression(input: Any, charge?: () => void): void {
       case 'not': case 'typeof': case 'truthy': case 'unary': child(expression.operand); break;
       case 'indexed-element': child(expression.index); break;
       case 'string-slice': child(expression.operand); child(expression.start); if (expression.end) child(expression.end); break;
-      default: return arrayBoundary('unmodeled joined array expression');
+      default: return reject('unmodeled joined array expression');
     }
     expressions.delete(value);
   };

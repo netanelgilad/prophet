@@ -9,7 +9,7 @@ import { PropertyKeys } from "../execution-context/PropertyKeys";
 import { withKeyOrder } from "../Object/enumeration";
 import { ESString } from "../string/String";
 import { choiceOf, resolveBoolean } from "../symbolic";
-import { isESNumber } from "../types";
+import { isESBoolean, isESNumber } from "../types";
 import { Array as ESArray, ArrayValue, getArrayPrototype } from "./Array";
 import { assertJoinedExpression } from "./joined-write";
 
@@ -22,9 +22,10 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext,
     throw new UnsupportedAnalysisError(operation + " requires complete ordinary array storage");
   }
   return withKeyObservation(array, context, (started, finish) => {
+    const initialLength = array.properties && Object.getOwnPropertyDescriptor(array.properties, "length");
     if (isOpaqueReference(array) || !array.shape || array.shape.kind !== "elements" ||
-        !Array.isArray(array.value) || !array.properties || !array.properties.length ||
-        array.properties.length.value !== array.value.length || !array.modeledPrototype ||
+        !Array.isArray(array.value) || !initialLength || !initialLength.value ||
+        initialLength.value.value !== array.value.length || !array.modeledPrototype ||
         array.prototype !== getArrayPrototype() || array.ownPropertyModel !== "unmodeled" ||
         array.propertyAccess || array.hostSlots || array.unknownProperties || array.unmodeledPrototype ||
         array.unmodeledOwnPropertyInspection || array.unmodeledPropertyReads && array.unmodeledPropertyReads.length ||
@@ -39,23 +40,24 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext,
     const properties = getProperties(array, started);
     const elements = getArrayElements(array, started);
     if (!properties || !Object.prototype.hasOwnProperty.call(properties, "length") ||
-        !properties.length || entry && entry.symbolicArray || elements && !Array.isArray(elements) ||
+        entry && entry.symbolicArray || elements && !Array.isArray(elements) ||
         !elements && !(entry && entry.keyOrder && entry.presence)) return unsupported();
-    // Bound stored keys, never the length or the number of holes.
-    const stored: string[] = [];
-    for (const name in properties) if (Object.prototype.hasOwnProperty.call(properties, name)) {
+    // The VM stores slots as ordinary data in a table. Never evaluate a
+    // host getter in supplied storage or silently skip a hidden field.
+    const stored = Object.getOwnPropertyNames(properties);
+    for (const name of stored) {
       charge();
-      if (!Object.getOwnPropertyDescriptor(properties, name)!.value) return unsupported();
-      stored.push(name);
+      const descriptor = Object.getOwnPropertyDescriptor(properties, name)!;
+      if (!descriptor.enumerable || !descriptor.value) return unsupported();
     }
-    // A supplied heap may claim an extra own key without its value slot.
     const presence = entry && entry.presence;
-    if (presence) for (const name in presence) if (Object.prototype.hasOwnProperty.call(presence, name)) {
+    if (presence) for (const name of Object.getOwnPropertyNames(presence)) {
       charge();
+      const bit = Object.getOwnPropertyDescriptor(presence, name)!.value;
+      if (!bit || !isESBoolean(bit)) return unsupported();
       if (!Object.prototype.hasOwnProperty.call(properties, name)) {
-        if (!presence[name]) return unsupported();
-        assertJoinedExpression(presence[name], charge);
-        if (resolveBoolean(presence[name], started.value.knowledge) !== false) return unsupported();
+        assertJoinedExpression(bit, charge);
+        if (resolveBoolean(bit, started.value.knowledge) !== false) return unsupported();
       }
     }
     if (elements) {
@@ -67,7 +69,9 @@ export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext,
     const order = getPropertyKeys(array, started);
     let choices = 128;
     function verify(node: PropertyKeys, depth: number): void {
-      if (node.kind === "keys") return;
+      if (!node) return unsupported();
+      if (node.kind === "keys" && Array.isArray(node.keys)) return;
+      if (node.kind !== "choice" || !node.condition || !isESBoolean(node.condition)) return unsupported();
       if (depth >= 16 || --choices < 0) throw new ExecutionBudgetError(operation + " exceeds array order budget");
       assertJoinedExpression(node.condition, charge);
       verify(node.consequent, depth + 1);

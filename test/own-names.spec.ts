@@ -1,3 +1,4 @@
+import { Array as ESArray } from "../src/array/Array";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -179,3 +180,40 @@ test("open character contents and oversized string snapshots are distinct limits
     setVariablesInScope(nodeInitialExecutionContext,{input:ESString("x".repeat(65536))}));
   expect((result as any).kind).toBe("budget");
 });
+
+test("a supplied cyclic condition cannot escape through the key order or presence solver",()=>{
+  const source=ESObject({x:ESNumber(1)});
+  const condition:any=ESBoolean();
+  condition.expression={kind:"not",operand:condition};
+  const leaf={kind:"keys",keys:["x"]};
+  for(const override of [{presence:{x:condition}},{keyOrder:{kind:"choice",condition,consequent:leaf,alternate:leaf}}]){
+    const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[source,{
+      properties:source.properties,...override
+    } as any]])});
+    const [done]=evaluateCode("Object.getOwnPropertyNames(source);",setVariablesInScope(ctx,{source}));
+    expect(hasExecutionBoundary(done)).toBe(true);
+  }
+});
+
+for (const array of [false,true]) {
+  for (const problem of ["property getter","presence getter","hidden host field","bad order","number presence"]) {
+    test("unverified "+(array?"array":"object")+" metadata: "+problem,()=>{
+      const target=array?ESArray([]):ESObject();
+      let reads=0;
+      const properties:any=array?{length:ESNumber(0),x:ESNumber(1)}:{x:ESNumber(1)};
+      const presence:any={};
+      const keyOrder={kind:problem==="bad order"?"bad":"keys",keys:Object.keys(properties)};
+      function trap(){reads++;throw Error("must not execute host getters");}
+      if(problem==="property getter")Object.defineProperty(properties,array?"length":"x",{get:trap,enumerable:true});
+      if(problem==="presence getter")Object.defineProperty(presence,"x",{get:trap,enumerable:true});
+      if(problem==="hidden host field")Object.defineProperty(properties,"hidden",{value:ESNumber(3)});
+      if(problem==="number presence")presence.x=ESNumber(1);
+      const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[target,{
+        properties,presence,keyOrder,...array&&{elements:[]}
+      } as any]])});
+      const [done]=evaluateCode("Object.getOwnPropertyNames(target);",setVariablesInScope(ctx,{target}));
+      expect(reads).toBe(0);
+      expect((done as any).kind).toBe("unsupported");
+    });
+  }
+}
