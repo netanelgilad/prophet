@@ -1,0 +1,29 @@
+{
+  "task": "P268",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "543d3a4090fe5b93770bd26d9488ae5d942b7a42",
+  "head": "770c1564d1c487d2f2c32005ade49588b8cd2c38",
+  "verified": "770c1564d1c487d2f2c32005ade49588b8cd2c38",
+  "before": {
+    "src/node/http.ts": "83e17fc8c35be4e8351e4b3e2216d1e783ffec065179cedcd39c7df3832d5b3b",
+    "test/node-http-apply.spec.ts": "01c45ef20c4dc18d5c010a8ba10c2bf8fb1f0f6e2d8a1825eafa11b79f683762",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "24db1be836d56266a3ccc775b9f235c387ea3bacb2543bcca7342f43ff77d0e0"
+  },
+  "after": {
+    "src/node/http.ts": "83e17fc8c35be4e8351e4b3e2216d1e783ffec065179cedcd39c7df3832d5b3b",
+    "test/node-http-apply.spec.ts": "01c45ef20c4dc18d5c010a8ba10c2bf8fb1f0f6e2d8a1825eafa11b79f683762",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "24db1be836d56266a3ccc775b9f235c387ea3bacb2543bcca7342f43ff77d0e0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "65 passed in 3 changed suites, clean tsc. 36/37 augmented apply controls green using Object.defineProperty to avoid unrelated inherited accessor syntax limitation.",
+    "See review-corrected.txt and review-corrected.log. Mixed receiver and argument alternatives, prior getter ordering, alias and typed metadata and constructor checks passed."
+  ],
+  "issues": [
+    "Pending loopback lookup followed by second listen.apply during unresolved flag branch leaks raw host Error from requireState, losing supported sibling."
+  ]
+}

@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P268 Inherited apply for HTTP server setup
+
+[Task](P268-http-apply/task.md), [review](P268-http-apply/review.md)
+and [validation](P268-http-apply/evidence.json). Codex uppercase_review used the shared function prototype and fixed a dropped branch during overlapping startup after review.
+Codex exec_review independently reviewed the change.
+
 ## P267 Conditional GET handler effects through the Express application
 
 [Task](P267-express-handler/task.md), [review](P267-express-handler/review.md)

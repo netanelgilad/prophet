@@ -1,0 +1,33 @@
+{
+  "task": "P268",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "543d3a4090fe5b93770bd26d9488ae5d942b7a42",
+  "head": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "verified": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "before": {
+    "src/node/http.ts": "4463be2e36f1cac870c2b9461ced29708d434de4f602b9eb7b2f0686e83fd92f",
+    "test/node-http-apply.spec.ts": "6b5325d14cf6e6488cacbbfe1bb9650f5e3b1903fc3da2b436091c0ba9c5ec9f",
+    "test/node-http-binding.spec.ts": "7c794f29f625dc8e5fc5408eaaf983d71d80d5bd3400efd0885b532f1d8c1b98",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "f5f07afe3792586586e831210b629da0342454c0eceb2c6d35c95bcb153d29fa"
+  },
+  "after": {
+    "src/node/http.ts": "4463be2e36f1cac870c2b9461ced29708d434de4f602b9eb7b2f0686e83fd92f",
+    "test/node-http-apply.spec.ts": "6b5325d14cf6e6488cacbbfe1bb9650f5e3b1903fc3da2b436091c0ba9c5ec9f",
+    "test/node-http-binding.spec.ts": "7c794f29f625dc8e5fc5408eaaf983d71d80d5bd3400efd0885b532f1d8c1b98",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "f5f07afe3792586586e831210b629da0342454c0eceb2c6d35c95bcb153d29fa"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Reviewed source of startup operation inheritance, server identity lookup, explicit unsupported forms, live apply and call ordering, plus lifecycle/listen diagnostic migrations. Fresh archive typecheck passed.",
+    "187 tests across eight suites pass, including 32 extra controls in review-corrected.txt and review-addendum.txt. Pending explicit-host lookup repeated listen now preserves the supported sibling, including invalid second port.",
+    "Pinned v24.21.0 loopback ephemeral listener from tracked specs closed on listening. Four additional native comparisons used invalid port, alias identity, live method mutation, indexed getter throw without binding. Tested mixed alternatives, wrong/foreign receivers, prototype tampering, overload and descriptor stops."
+  ],
+  "limitations": [
+    "Explicit successful bind used for implicit-host VM probes. No production traffic or general network outcome inferred. Unsupported pending repeated listens are guarded, not modeled.",
+    "Object literal getters remain unavailable. Independent probe used equivalent Object.defineProperty getter installation. Node-only change, no Test262 claims."
+  ]
+}

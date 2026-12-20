@@ -4001,3 +4001,9 @@ No stable gap closes.
 TARGET-001 and HTTP-005 retain caller-provided plain objects, two matching URLs, a simple header recorder, zero incoming events and no server binding. This is direct application invocation. HTTP listener delivery, misses and arbitrary query values remain open.
 TEST-001 retains [46 historical skips](agent-tasks/P267-express-handler/test262-inventory.json).
 No stable gap closes.
+
+## P268 reconciliation — Inherited apply for HTTP server setup
+
+HTTP-005 and LIB-001 retain response method metadata, unsupported overloads, lookup scheduling and construction limits. Startup results remain conditional on binding.
+TEST-001 retains [46 historical skips](agent-tasks/P268-http-apply/test262-inventory.json).
+No stable gap closes.

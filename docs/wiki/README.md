@@ -470,3 +470,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P266 Cycle checks on protected HTTP message prototypes](../agent-tasks/P266-http-prototype-tail/task.md) — Knowing that a particular receiver is absent from a hidden prototype chain says nothing about native member values.
 
 - [P267 Conditional GET handler effects through the Express application](../agent-tasks/P267-express-handler/task.md) — A caller can supply a label to a handler even when the package supplies the routing and query parsing. Both the environment read and the response depend on the same input.
+
+- [P268 Inherited apply for HTTP server setup](../agent-tasks/P268-http-apply/task.md) — The receiver supplied to apply and the function that provided the method can differ. Inspect both before changing server state.

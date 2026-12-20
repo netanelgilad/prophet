@@ -605,3 +605,7 @@ A receiver attached in a later execution state or in another model cannot be use
 ## Cycle checks on protected HTTP message prototypes
 
 The prototype cycle check recognizes verified HTTP request and response prototype prefixes. Property lookup, mutation and invocation retain their own separate restrictions.
+
+## Inherited apply for HTTP server setup
+
+The modeled createServer and server.listen operations resolve inherited apply. Unsupported receiver and startup states preserve completed alternatives. This adds no new socket or response method behavior.

@@ -1,0 +1,34 @@
+{
+  "task": "P268",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "head": "69c997acfd39cc252081aeac2297f36a9470ced3",
+  "base": "543d3a4090fe5b93770bd26d9488ae5d942b7a42",
+  "before": {
+    "src/node/http.ts": "4463be2e36f1cac870c2b9461ced29708d434de4f602b9eb7b2f0686e83fd92f",
+    "test/node-http-apply.spec.ts": "6b5325d14cf6e6488cacbbfe1bb9650f5e3b1903fc3da2b436091c0ba9c5ec9f",
+    "test/node-http-binding.spec.ts": "7c794f29f625dc8e5fc5408eaaf983d71d80d5bd3400efd0885b532f1d8c1b98",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "f5f07afe3792586586e831210b629da0342454c0eceb2c6d35c95bcb153d29fa"
+  },
+  "after": {
+    "src/node/http.ts": "4463be2e36f1cac870c2b9461ced29708d434de4f602b9eb7b2f0686e83fd92f",
+    "test/node-http-apply.spec.ts": "6b5325d14cf6e6488cacbbfe1bb9650f5e3b1903fc3da2b436091c0ba9c5ec9f",
+    "test/node-http-binding.spec.ts": "7c794f29f625dc8e5fc5408eaaf983d71d80d5bd3400efd0885b532f1d8c1b98",
+    "test/node-http-lifecycle.spec.ts": "334de5559eafe75d68a6c952f64889fb4bd835369d0f9ad59da14b21bd37cfc3",
+    "test/node-http-listen.spec.ts": "f5f07afe3792586586e831210b629da0342454c0eceb2c6d35c95bcb153d29fa"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "13 new spec-first red controls on 543d3a4 for metadata and inherited apply. Final 142 checks passed in eight focused suites plus tsc --noEmit, git diff --check.",
+    "Pinned v24.21.0 actual explicit 127.0.0.1 port zero setup closed on listening with deferred callback, strict arguments and borrowed receiver; detached TypeError, invalid port and live Function.prototype.apply replacement. Implicit-host success VM-only with supplied bind, no public native socket in new checks. Guarded wrong receivers and metadata preserve siblings.",
+    "Scratch unchanged Express app.listen(0) VM setup returned evaluated ForkedCompletion without diagnostic, success path bind/listening notification; see probe.log. No tracked Express fixture changes.",
+    "Reviewer correction: 2 red controls for pending lookup (pending-red.log), migrated queued bind failure retry expectation too. Final 143 tests and types green on aggregate in pending-green.log and pending-types.log."
+  ],
+  "findings": [],
+  "limitations": [
+    "Public server.listen and http.createServer functions only. Response methods, host client APIs, construction and other metadata remain out of scope. Existing unsupported port and callback domains retained. Node-only property exposure, no Test262 activation or real external traffic."
+  ]
+}
