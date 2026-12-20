@@ -353,3 +353,13 @@ The P254 check lets DESTINATION vary independently of SEND. Each destination
 determines the matching client, hostname and path. Skipping submission also
 skips the environment read of DESTINATION. Reversing both inputs and changing
 both URLs in review preserved those relationships.
+
+## Input-dependent reads through an application
+
+The [Express handler check](../test/express-import.spec.ts) keeps the
+application and framework code separate. The supplied caller registers a
+handler. Express parses the query and routes the request. The handler reads
+LABEL only for an open ticket and returns that value to the supplied end
+method. This is a direct call, with two selected URLs and no socket. A
+consumer can attribute the read to the handler and display the condition.
+It cannot conclude that the value crossed a network boundary.

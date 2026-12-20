@@ -2,7 +2,18 @@
 
 ## Current checkpoint
 
-Follow server.listen.apply before delivering the same GET through a modeled HTTP event.
+| Fixture | Verified result | Boundary |
+| --- | --- | --- |
+| [Express 4.22.1](../test/express-import.spec.ts) | The unchanged app parses two ticket URLs and the registered handler reads LABEL only for the open ticket | Direct call with plain request and response objects |
+| [form-data 2.3.3](../test/form-data-import.spec.ts) | The submit flag and selected URL determine the outgoing client call, method, host and path | Invocation before validation, connection and delivery |
+
+1. Probe app.listen(0) through the original server.listen.apply call.
+   Verify the actual listener, waiting state, bind error and effect order.
+2. Deliver one modeled GET. Check the request prototype, response header,
+   handler input, environment reads and end result in the decoded graph.
+3. Compare no match, a second request and unfinished event histories.
+4. Keep testing client option rejection with offline native controls before
+   making claims about delivery.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

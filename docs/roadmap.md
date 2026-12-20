@@ -65,13 +65,16 @@ The [GET registration check](real-world-target.md#register-a-route-on-the-return
 retains the original handler after Express creates the query, initialization
 and dispatch layers. The handler has not run.
 
-1. Support persistent prototype changes for ordinary objects. A direct
-   request probe reaches Object.setPrototypeOf in Express initialization.
-   Verify the changed receiver and all aliases on that path while preserving
-   the earlier state and the alternative that skips the change.
-2. Check matching and nonmatching requests against Node with explicit
-   request and response objects. Then deliver real modeled incoming events
-   through the shared queue. Keep direct calls and server dispatch separate.
+The [direct application check](real-world-target.md#conditional-get-handler-effects-through-the-express-application)
+then calls the returned app with two matching URL choices. Only the open ticket
+reads LABEL. This is a direct call with plain request and response objects.
+
+1. Follow Express app.listen(0) through server.listen.apply. Check the
+   listener identity and preserve bind failures and the waiting server
+   separately. Treat startup and incoming events as distinct stages.
+2. Deliver the same two GET choices through a modeled HTTP request. Check
+   native initialization, headers, conditional reads and response completion.
+   Include a missing route and explicit scheduling bounds.
 3. Compare client argument validation with offline native controls. Preserve
    synchronous errors separately from successful calls and later delivery.
 4. Measure runtime, graph size and uncertainty for these same fixtures as
