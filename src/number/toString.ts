@@ -14,7 +14,7 @@ import { checkCreationChain } from "../Object/prototype";
 import { ordinaryPrototype } from "../Object/setPrototypeOf";
 import { readSymbolProtocol } from "../Object/symbol-protocol";
 import { symbolDescription } from "../Object/symbol-value";
-import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
+import { matchSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
 import { choiceOf } from "../symbolic";
 import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
@@ -109,6 +109,9 @@ export function installNumberToString(prototype: WithProperties) {
   registerOrdinaryNames(prototype, key => !reserved.has(key), false);
   Object.assign(prototype.properties, { toString: method });
   markUnsupportedBoundaryObject(Object.assign(prototype, {
+    // Number.prototype has no own @@match. Primitive patterns still need to
+    // follow the current prototype chain before falling back to RegExpCreate.
+    modeledPrototype: true, knownAbsentOwnSymbols: [matchSymbol],
     unknownProperties: "Number prototype API", unmodeledPropertyWrites: ["toString"]
   }));
 }

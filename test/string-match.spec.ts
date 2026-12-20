@@ -1,13 +1,14 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
-import { getProperties } from "../src/execution-context/Heap";
+import { getProperties, writeFunctionPrototype } from "../src/execution-context/Heap";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { sloppyBoxPrototypes } from "../src/Function/boxing";
 import { ESObject } from "../src/Object";
 import { matchSymbol } from "../src/Object/wellKnownSymbols";
 import { createRegExpLiteral, getRegExpPrototype } from "../src/regexp/RegExp";
 import { ESString } from "../src/string/String";
 import { resolveBoolean } from "../src/symbolic";
-import { TESBoolean, Undefined } from "../src/types";
+import { ESNumber, TESBoolean, Undefined } from "../src/types";
 import { assertPinnedNode, compareModule } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
@@ -127,4 +128,47 @@ for(const flags of ["g","gy","y"])test("guard lastIndex after string conversion 
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.consequent[1].value.scope.seen).toMatchObject({value:1});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("numeric patterns use primitive text after looking up the match protocol",()=>{
+  expect(compareModule(`
+    const p=Object.getPrototypeOf(3), r="1234567890".match(3);
+    const tag="0".match(-0), decimal="1x5".match(1.5);
+    module.exports=p===Number.prototype && Object.getPrototypeOf(p)===Object.prototype &&
+      r[0]==="3" && r.index===2 && r.input==="1234567890" && r.length===1 &&
+      tag[0]==="0" && decimal[0]==="1x5" && "abc".match(7)===null;
+  `).loaded).toMatchObject({value:true});
+});
+
+test("a finite numeric pattern retains hit and miss, while an open pattern stops after receiver coercion",()=>{
+  const [done,ctx]=run(`
+    const hit="abc3".match(flag?3:7)!==null;
+    const proof=flag?hit:!hit;
+  `);
+  if(done!==Undefined)throw Error("Expected numeric pattern completion");
+  expect(ctx.value.scope.proof).toMatchObject({value:true});
+  expect(resolveBoolean(ctx.value.scope.hit as TESBoolean)).toBeUndefined();
+  const [fork]=evaluateCode(`
+    let n=0;
+    const r=String.prototype.match.call({toString(){n++;return "abc3";}}, flag?open:3);
+    const ok=r.index===3 && n===1;
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),open:ESNumber()}));
+  if(!isForkedCompletion(fork))throw Error("Expected a guarded numeric pattern");
+  expect(fork.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(fork.consequent[1].value.scope.n).toMatchObject({value:1});
+  expect(fork.alternate[1].value.scope.ok).toMatchObject({value:true});
+});
+
+test("numeric pattern lookup respects inherited match hooks before converting the receiver",()=>{
+  const parent=ESObject();
+  parent.wellKnownSymbols=new Map([[matchSymbol,ESBoolean(false)]]);
+  const context=writeFunctionPrototype(sloppyBoxPrototypes.number!,parent,nodeInitialExecutionContext);
+  const [done,after]=evaluateCode(`
+    let converted=false,caught=false;
+    try{String.prototype.match.call({toString(){converted=true;return "3";}},3);}
+    catch(e){caught=e instanceof TypeError;}
+    const proof=caught && !converted;
+  `,context);
+  if(done!==Undefined)throw Error("Expected numeric pattern completion");
+  expect(after.value.scope.proof).toMatchObject({value:true});
 });
