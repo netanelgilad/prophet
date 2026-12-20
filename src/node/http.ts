@@ -668,7 +668,9 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       });
       markUnsupportedBoundaryObject(request);
       registerOrdinaryNames(request, isRequestExtension, true);
-      const response = Object.assign(ESObject({ statusCode: ESNumber(200), statusMessage: Undefined,
+      // ServerResponse owns a writable link to this arrival's request.
+      // Rebinding it must not change the method captured for HEAD below.
+      const response = Object.assign(ESObject({ req: request, statusCode: ESNumber(200), statusMessage: Undefined,
         writableEnded: ESBoolean(false), writableFinished: ESBoolean(false),
         headersSent: ESBoolean(false), writeHead, write, end,
         getHeader, setHeader, getHeaderNames, getHeaders, hasHeader, removeHeader
