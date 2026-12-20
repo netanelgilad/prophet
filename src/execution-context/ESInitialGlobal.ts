@@ -14,6 +14,7 @@ import { NumberConstructor } from "../number/Number";
 import { ESBooleanConstructor } from "../boolean/ESBoolean";
 import { ObjectConstructor } from "../Object/ObjectConstructor";
 import { ESNumber, Undefined } from "../types";
+import { boundedStringBuiltin } from "../conversion/bounded-string";
 import { parseIntGlobal } from "../number/parse-int";
 import { encodeURIComponentGlobal, encodeURIGlobal } from "../string/encode-uri";
 import { createGlobalNumberPredicate } from "../number/global-isnan";
@@ -41,6 +42,11 @@ Object.assign(NumberConstructor, { unmodeledPropertyWrites: ["prototype", "name"
 Object.assign(ESBooleanConstructor, { unmodeledPropertyWrites: ["prototype"] });
 installBooleanValueOf();
 
+// Only bounded primitive text reaches the native decimal prefix parser.
+// These two writable properties initially reference the same built-in.
+const parseFloatGlobal = boundedStringBuiltin("parseFloat", text => ESNumber(Number.parseFloat(text)));
+Object.assign(NumberConstructor.properties, { parseFloat: parseFloatGlobal });
+
 const symbols = createSymbolRealm();
 export const createSymbolPrimitive = symbols.make;
 
@@ -48,6 +54,7 @@ export const ESInitialGlobal = ESObject({
   undefined: Undefined,
   NaN: ESNumber(NaN),
   parseInt: parseIntGlobal,
+  parseFloat: parseFloatGlobal,
   isNaN: createGlobalNumberPredicate("isNaN"),
   isFinite: createGlobalNumberPredicate("isFinite"),
   decodeURI: decodeURIGlobal,
