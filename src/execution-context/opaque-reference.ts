@@ -33,3 +33,16 @@ export function registerOpaquePrototype(value: object, shadowable: ReadonlyArray
 export function opaquePrototypeWrites(value: object): ReadonlySet<string> | undefined {
   return prototypes.get(value);
 }
+
+// Some protected native chains contain only writable data properties for
+// string keys up to (but excluding) Object.prototype. This stronger contract
+// needs a complete key set. A miss resumes lookup on the live Object.prototype.
+// It does not expose the intermediate links, symbols or property values.
+const dataParents = new WeakSet<object>();
+export function registerOpaqueDataChain(value: object, names: ReadonlyArray<string>): void {
+  registerOpaquePrototype(value, names);
+  dataParents.add(value);
+}
+export function hasOpaqueDataChain(value: object): boolean {
+  return dataParents.has(value);
+}

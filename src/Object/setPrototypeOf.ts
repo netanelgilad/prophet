@@ -57,7 +57,7 @@ function setFunctionParent(target: Any & WithProperties, parent: Any, context: T
 // https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.setprototypeof
 // The interpreter allocates this pair before any guest writes. Replacing
 // either public property in the heap cannot forge an original identity.
-function originalInstancePrototype(link: Any): boolean {
+export function originalInstancePrototype(link: Any): boolean {
   if (!isESObject(link) || link.ownPropertyModel !== "unmodeled" ||
       link.propertyAccess || link.hostSlots || link.unknownProperties || link.unmodeledPrototype ||
       link.unmodeledOwnPropertyInspection || link.unmodeledPropertyReads ||

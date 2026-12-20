@@ -1,4 +1,4 @@
-import { opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
+import { registerOpaqueDataChain, opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { createHostFunction } from "../effects";
 import { captureExecutionBoundary, UnsupportedAnalysisError, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -36,6 +36,13 @@ export function createOpaqueHostFunction(operation: string) {
   })));
 }
 
+// Only the original constructor/prototype pair is a trusted native parent.
+// Neither metadata nor a copy of the public properties confers this identity.
+const parents = new WeakMap<object, TESObject>();
+export function opaqueParentPrototype(ctor: object): TESObject | undefined {
+  return parents.get(ctor);
+}
+
 /** The stream module exports its own Stream constructor. Keep this cycle
  * visible to aliases and graph consumers without granting constructor behavior. */
 export function createStreamModule() {
@@ -54,7 +61,21 @@ export function createStreamModule() {
   registerOpaquePrototype(prototype, ["_transform", "_flush", "collect"]);
   Object.assign(transform.properties, { prototype });
   transform.unmodeledPropertyWrites.push("prototype");
-  Object.assign(stream.properties, { Stream: stream, Transform: transform });
-  stream.unmodeledPropertyWrites.push("Stream", "Transform");
+  const base = opaqueReference(markUnsupportedBoundaryObject(Object.assign(
+    ESObject({ constructor: stream }, "unmodeled"), {
+      unknownProperties: "stream.Stream prototype API",
+      unmodeledOwnPropertyInspection: "stream.Stream prototype descriptors",
+      unmodeledPropertyWrites: ["constructor"]
+    })));
+  // Node 24.21.0 Stream.prototype and EventEmitter.prototype, excluding
+  // Object.prototype. All own string descriptors at both levels are writable data.
+  registerOpaqueDataChain(base, [
+    "_events", "_eventsCount", "_maxListeners", "addListener", "constructor", "emit", "eventNames",
+    "getMaxListeners", "listenerCount", "listeners", "off", "on", "once", "pipe", "prependListener",
+    "prependOnceListener", "rawListeners", "removeAllListeners", "removeListener", "setMaxListeners"
+  ]);
+  parents.set(stream, base);
+  Object.assign(stream.properties, { Stream: stream, Transform: transform, prototype: base });
+  stream.unmodeledPropertyWrites.push("Stream", "Transform", "prototype");
   return stream;
 }

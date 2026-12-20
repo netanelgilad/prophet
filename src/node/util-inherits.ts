@@ -10,10 +10,12 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { dataAttributes, defineDataProperty, ownPropertyPresence, writeFunctionPrototype, writeProperty } from "../execution-context/Heap";
 import { functionDefinition } from "../Function/definition";
 import { isESObject } from "../Object";
-import { withInternalPrototype } from "../Object/prototype";
+import { getObjectPrototype, withInternalPrototype } from "../Object/prototype";
 import { ESString } from "../string/String";
 import { resolveBoolean } from "../symbolic";
 import { Any, ESNumber, isESNull, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
+import { hasOpaqueDataChain } from "../execution-context/opaque-reference";
+import { opaqueParentPrototype } from "./opaque";
 import { invalidType } from "./arguments";
 
 function unsupported(detail: string): never {
@@ -45,6 +47,12 @@ function link(child: WithProperties, parent: WithProperties, context: TExecution
     if (current === child) return [ThrownValue(createError("TypeError", ESString("Cyclic __proto__ value"))), branch];
     if (isESNull(current)) return [Undefined, writeFunctionPrototype(child, parent, branch)];
     if (depth >= 128) throw new ExecutionBudgetError("util.inherits exceeds 128 prototype links");
+    // Protected native links cannot point back to a guest child. Continue
+    // checking the shared tail without claiming intermediate API knowledge.
+    if (hasOpaqueDataChain(current)) {
+      if (branch.value.heap && branch.value.heap.has(current)) return unsupported("modified parent prototype");
+      return visit(getObjectPrototype(), branch, depth + 1);
+    }
     return withInternalPrototype(current, branch, (next, after) => visit(next, after, depth + 1));
   };
   return withInternalPrototype(child, context, (current, branch) =>
@@ -80,9 +88,16 @@ function inherits(args: ReadonlyArray<Any>, context: TExecutionContext): BranchR
     return withValue(args[1] || Undefined, branch, (parent, ready) => {
       if (isUndefined(parent) || isESNull(parent)) return invalidType(ESString(
         'The "superCtor" argument must be of type function. Received ' + (isESNull(parent) ? "null" : "undefined")), ready);
-      if (parent !== getErrorConstructor("Error") && !ordinary(parent)) return unsupported("parent constructor");
+      const registered = opaqueParentPrototype(parent);
+      if (!registered && parent !== getErrorConstructor("Error") && !ordinary(parent)) return unsupported("parent constructor");
       return bindNormal(readMember(parent, "prototype", ready, { operation: "util.inherits" }), (value, after) =>
         withValue(value, after, (proto, selected) => {
+          if (registered) {
+            if (proto !== registered || selected.value.heap && selected.value.heap.has(parent)) {
+              return unsupported("modified parent constructor");
+            }
+            return install(ctor, parent, registered, selected);
+          }
           if (isUndefined(proto)) return invalidType(ESString(
             'The "superCtor.prototype" property must be of type object. Received undefined'), selected);
           if (!original(parent as WithProperties, proto)) return unsupported("requires the original parent prototype");

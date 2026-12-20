@@ -1,7 +1,7 @@
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
-import { isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
+import { hasOpaqueDataChain, isOpaqueReference, opaquePrototypeWrites, opaqueStrings } from "../execution-context/opaque-reference";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
@@ -194,7 +194,14 @@ export function withDataWrite(
     }
     const shadows = opaquePrototypeWrites(holder);
     if (shadows) {
-      if (holder !== receiver && shadows.has(name)) return write(current);
+      if (holder !== receiver) {
+        const complete = hasOpaqueDataChain(holder);
+        if (complete && current.value.heap && current.value.heap.has(holder)) {
+          throw new UnsupportedAnalysisError("Modified opaque prototype chain");
+        }
+        if (shadows.has(name)) return write(current);
+        if (complete && name !== "__proto__") return visit(getObjectPrototype(), current, depth + 1);
+      }
       throw new UnsupportedAnalysisError("Unmodeled prototype write '" + name + "'");
     }
     const attributes = dataAttributes(holder, current);

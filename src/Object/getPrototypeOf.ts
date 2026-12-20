@@ -11,7 +11,7 @@ import { ESObject } from "../Object";
 import { ESString } from "../string/String";
 import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
 import { withInternalPrototype } from "./prototype";
-import { ordinaryPrototype } from "./setPrototypeOf";
+import { ordinaryPrototype, originalInstancePrototype } from "./setPrototypeOf";
 import { symbolDescription } from "./symbol-value";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -29,7 +29,7 @@ function readPrototype(value: Any, context: TExecutionContext, box: boolean) {
     const model = target as WithProperties;
     if (!isObjectValue(target) || model.unmodeledPrototype ||
         (!model.modeledPrototype && (isOpaqueReference(target) || model.unknownProperties ||
-          (!ordinaryPrototype(target) && !isConstructedError(target) && !isErrorPrototype(target) &&
+          (!ordinaryPrototype(target) && !originalInstancePrototype(target) && !isConstructedError(target) && !isErrorPrototype(target) &&
             !functionDefinition(target) && target !== getFunctionPrototype())))) {
       throw new UnsupportedAnalysisError("getPrototypeOf requires a known prototype link");
     }

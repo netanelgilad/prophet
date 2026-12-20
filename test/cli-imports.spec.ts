@@ -351,6 +351,7 @@ test("the CLI shares stream and zlib exports across modules and canonical aliase
     "entry.cjs": `
       const S=require("stream"), Z=require("node:zlib"), other=require("./alias");
       module.exports=typeof S==="function" && S===other.S && S===S.Stream && "Stream" in S &&
+        S.prototype===other.S.prototype && S.prototype.constructor===S &&
         typeof Z==="object" && Z!==null && Z===other.Z && Z!==S;
       console.log(module.exports ? "ok" : "wrong");
     `,
@@ -363,7 +364,7 @@ test("the CLI shares stream and zlib exports across modules and canonical aliase
 });
 
 for (const expression of [
-  "S(arg())", "S.Stream.call(null,arg())", "new S(arg())", "S.prototype", "S.name",
+  "S(arg())", "S.Stream.call(null,arg())", "new S(arg())", "S.prototype=arg()", "S.name",
   "({}) instanceof S", "S instanceof Function", "S.Readable", "'Writable' in S",
   "S.Stream=arg()", "delete S.Stream", "S.call=arg()", "S.other=arg()", "Object.keys(S)",
   "Object.defineProperty(S,'Stream',{value:1})", "Object.getOwnPropertyDescriptor(S,'Stream')",
