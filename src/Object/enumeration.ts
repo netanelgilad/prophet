@@ -110,14 +110,25 @@ export function withEnumerableOwnProperties(source: Any, context: TExecutionCont
 // CopyDataProperties snapshots keys once, checks current own presence, reads
 // through the VM, and creates target data fields without consulting a setter.
 export function copyDataProperties(target: WithProperties, source: Any, context: TExecutionContext): BranchResult {
-  return withEnumerableOwnProperties(source, context, (object, keys, initial) => {
+  return withOwnDataKeys(source, context, (object, keys, initial) => {
+    let remainingForks = 128;
     const copy = (index: number, current: TExecutionContext): BranchResult => {
       if (index === keys.length) return [Undefined, current];
       const key = keys[index];
-      return evaluateBranches(ownPropertyPresence(object, key, current), current,
-        branch => bindNormal(readMember(object, key, branch), (value, after) =>
-          copy(index + 1, writeProperty(target, key, value, after))),
-        branch => copy(index + 1, branch));
+      const skip = (branch: TExecutionContext) => copy(index + 1, branch);
+      const read = (branch: TExecutionContext) => bindNormal(readMember(object, key, branch), (value, after) =>
+        copy(index + 1, writeProperty(target, key, value, after)));
+      return evaluateBranches(ownPropertyPresence(object, key, current), current, branch => {
+        // An earlier getter can delete and redefine a later key, changing
+        // its enumerability in either direction without changing the snapshot.
+        const table = dataAttributes(object, branch);
+        const descriptor = table && table.get(key);
+        if (!descriptor) return read(branch);
+        if (resolveBoolean(descriptor.enumerable, branch.value.knowledge) === undefined && --remainingForks < 0) {
+          throw new ExecutionBudgetError("Own enumeration exceeds 128 unresolved visibility checks");
+        }
+        return evaluateBranches(descriptor.enumerable, branch, read, skip);
+      }, skip);
     };
     return copy(0, initial);
   });

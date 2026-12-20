@@ -9,7 +9,7 @@ import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { functionDefinition } from "../Function/definition";
 import { isOpaqueReference } from "../execution-context/opaque-reference";
 import { checkCreationChain } from "./prototype";
-import { ordinaryPrototype } from "./setPrototypeOf";
+import { ordinaryPrototype, originalInstancePrototype } from "./setPrototypeOf";
 import { withKeyOrder } from "./enumeration";
 import { DataAttributes, dataAttributes, getProperties, getPropertyKeys, writeProperty, isArrayIndex, defineDataProperty, ownPropertyPresence } from "../execution-context/Heap";
 import { isESObject } from "../Object";
@@ -98,6 +98,7 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
         };
         return keep(0, current);
       }
+      if (!accessor && originalInstancePrototype(target)) return unsupported("instance prototype data descriptors");
       if (callable && !accessor) return unsupported("function data descriptors");
       if (accessor && !isUndefined(values[5])) return unsupported("setter descriptors");
       // Store the getter itself in an internal slot. Absence of a setter
@@ -116,7 +117,9 @@ function descriptor(target: WithProperties, name: string, source: Any, context: 
     const key = fields[index];
     return bindNormal(inOperator(ESString(key), source, current), (exists, after) =>
       evaluateBranches(coerceToBoolean(exists, after.value.knowledge), after, present => {
-        if (!callable && (key === "get" || key === "set")) return unsupported("accessor descriptors");
+        if ((defer || isConstructedError(target)) && (key === "get" || key === "set")) {
+          return unsupported("accessor descriptors");
+        }
         return bindNormal(readMember(source, key, present, {operation:"Object.defineProperty"}),
           (value, next) => {
             if (key === "get" || key === "set") {
@@ -181,10 +184,10 @@ function define(args: Any[], context: TExecutionContext): BranchResult {
               model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name.value)) {
             return unsupported("requires a modeled Error data property");
           }
-        } else if (!callable && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
+        } else if (!callable && (isOpaqueReference(target) || !originalInstancePrototype(target) && (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || target.unknownProperties ||
             target.propertyAccess || target.unmodeledOwnPropertyInspection || target.unmodeledPrototype ||
             target.unmodeledPropertyReads || target.unmodeledPropertyWrites || target.hostSlots ||
-            target.wellKnownSymbols)) return unsupported("requires an ordinary data target");
+            target.wellKnownSymbols))) return unsupported("requires an ordinary data target");
         const field = name.value;
         return withValue(args[2] || Undefined, after, (source, ready) => descriptor(target as WithProperties, field, source, ready, callable));
       }));

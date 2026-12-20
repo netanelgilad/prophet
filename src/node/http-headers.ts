@@ -1,3 +1,4 @@
+import { guardGetterStorage } from "../Object/getter";
 import { readMember } from "../ASTResolvers";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
@@ -117,6 +118,8 @@ export function overlayRawHeaders(stored: WithProperties, input: Any, context: T
   set: (key: string, value: Any, context: TExecutionContext) => BranchResult): BranchResult {
   return withValue(input, context, (value, selected) => {
     if (!isObjectValue(value)) return [stored, selected];
+    // This path currently re-reads the argument during serialization.
+    guardGetterStorage(value as WithProperties, selected, "HTTP header overlay");
     return withEnumerableOwnProperties(value, selected, (source, keys, branch) => {
       const overlay = (index: number, current: TExecutionContext): BranchResult => {
         if (index === keys.length) return [stored, current];

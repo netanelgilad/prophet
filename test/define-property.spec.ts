@@ -130,9 +130,9 @@ test("unsupported redefinition retains the alternative and prior effects", () =>
   }
 });
 
-test("accessors, open keys, exotic targets and unknown descriptor reads stay unsupported", () => {
+test("setters, open keys, exotic targets and unknown descriptor reads stay unsupported", () => {
   for(const source of [
-    'Object.defineProperty({},"x",{get(){return 1;}});',
+    'Object.defineProperty({},"x",{set(value){}});',
     'Object.defineProperty({},key,{});',
     'Object.defineProperty([],"x",{});',
     'Object.defineProperty(Object.prototype,"x",{});',

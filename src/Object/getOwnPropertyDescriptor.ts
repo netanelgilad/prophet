@@ -1,3 +1,5 @@
+import { originalInstancePrototype } from "./setPrototypeOf";
+import { isGetterSlot } from "./getter";
 import { hasIntrinsicMethod } from "./intrinsic-methods";
 import { symbolDescription } from "./symbol-value";
 import { calleeDescriptor } from "../Function/arguments-callee";
@@ -65,7 +67,8 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
   }
   if (hasIntrinsicMethod(model, name)) return intrinsicMethodDescriptor(model, name, context);
   if (isArray(target) && name === "length") return arrayLengthDescriptor(target as ArrayValue, context);
-  if (fn ? name === "prototype" : !isESObject(target) || model.ownPropertyModel !== "enumerable-data") {
+  const original = originalInstancePrototype(target) && !isOpaqueReference(target);
+  if (fn ? name === "prototype" : !original && (!isESObject(target) || model.ownPropertyModel !== "enumerable-data")) {
     return unsupported("requires a modeled own descriptor");
   }
   return evaluateBranches(ownPropertyPresence(model, name, context), context, present =>
@@ -78,10 +81,10 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
       const attributes = table && table.get(name);
       const enumerable = attributes ? attributes.enumerable : ESBoolean(true);
       const configurable = attributes ? attributes.configurable : ESBoolean(true);
-      const slot = value as {type: string; get: Any};
-      if (slot.type === "function-getter") {
-        return [ESObject({ get: slot.get, set: Undefined, enumerable, configurable }), ready];
+      if (attributes && isGetterSlot(value)) {
+        return [ESObject({ get: value.get, set: Undefined, enumerable, configurable }), ready];
       }
+      if (original) return unsupported("requires a modeled instance prototype descriptor");
       const writable = attributes ? attributes.writable : ESBoolean(true);
       return [ESObject({ value, writable, enumerable, configurable }), ready];
     }), absent => [Undefined, absent]);

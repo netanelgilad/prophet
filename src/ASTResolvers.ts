@@ -10,7 +10,7 @@ import { ESString, TESString } from "./string/String";
 import { stringIteratorMethod } from "./string/iterator";
 import { calleeAccessor } from "./Function/arguments-callee";
 import { createEmptyAsyncFunction, createEmptyGeneratorFunction } from "./Function/async-identity";
-import { functionDefinition } from "./Function/definition";
+import { isGetterSlot } from "./Object/getter";
 import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import {
   WithProperties, isFunction, Any, Undefined, FunctionBinding, isThrownValue,
@@ -357,23 +357,20 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
   if (!lookup) assertModeledProperty(object, name, properties);
   return evaluateBranches(ownPropertyPresence(object as WithProperties, name, context), context, branch => {
     const property = properties[name];
-    if (functionDefinition(object)) {
-      const attributes = dataAttributes(object as WithProperties, branch);
-      if (attributes && attributes.has(name)) {
-        return withValue(property, branch, (value, ready) => {
-          const slot = value as { type: string; get: Any };
-          if (slot.type !== "function-getter") return [value, ready];
+    const attributes = dataAttributes(object as WithProperties, branch);
+    if (attributes && attributes.has(name) && (isGetterSlot(property) || choiceOf(property)) ||
+        name === "stack" && (isStackAccessor(property) || choiceOf(property))) {
+      // A join can combine ordinary data, a getter and a lazy stack.
+      // Select the stored slot only after determining own presence.
+      return withValue(property, branch, (slot, ready) => {
+        if (isGetterSlot(slot)) {
           if (isUndefined(slot.get)) return [Undefined, ready];
           if (activeGetters >= 16) throw new ExecutionBudgetError("Getter nesting exceeds 16 calls");
           activeGetters++;
           try { return invoke(slot.get, [], ready, receiver); }
           finally { activeGetters--; }
-        });
-      }
-    }
-    if (name === "stack" && (isStackAccessor(property) || choiceOf(property))) {
-      return withValue(property, branch, (slot, ready) => {
-        if (!isStackAccessor(slot)) return [slot, ready];
+        }
+        if (name !== "stack" || !isStackAccessor(slot)) return [slot, ready];
         if (inherited) throw new UnsupportedAnalysisError("Unsupported inherited stack accessor read");
         return readStackAccessor(object as WithProperties, slot, ready);
       });
