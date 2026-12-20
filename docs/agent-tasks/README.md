@@ -39,6 +39,12 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+## P249 Conditional own string names and reflection limits
+
+[Task](P249-own-names/task.md), [review](P249-own-names/review.md)
+and [validation](P249-own-names/evidence.json). Codex lookahead_review implemented reflection and corrected malformed supplied storage after independent review.
+Codex exec_review independently reviewed the change.
+
 ## P248 Stream inherited lookup through verified data keys
 
 [Task](P248-stream-misses/task.md), [review](P248-stream-misses/review.md)

@@ -1,0 +1,40 @@
+{
+  "task": "P249",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "verified": "24519d6402cb72a67d214c5f391317adb940b002",
+  "head": "24519d6402cb72a67d214c5f391317adb940b002",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dacf5878a6306611ccb4a113d5aeb9ee25cfdfcc2c7adb8006e68255b78186e7",
+    "src/array/joined-write.ts": "e3dc4b93070e159394cc2b0902144a4e93dbd6b60d4a9a0fc335e1e5a7cc6747",
+    "src/array/own-keys.ts": "d164f93bd6fd9ee5e78257dd587e009170abf1f9c200733fba2ae6e8c728fc0a",
+    "test/own-names.spec.ts": "4d417dbcbe0889cae67fd067e1b77a4be61b7cda70348034963c1c6fd39079cc",
+    "test/test262.spec.ts": "2bbb84a20f0cacee9c59da1d25b154b71b584039a3506badc713bf828e03356c"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dacf5878a6306611ccb4a113d5aeb9ee25cfdfcc2c7adb8006e68255b78186e7",
+    "src/array/joined-write.ts": "e3dc4b93070e159394cc2b0902144a4e93dbd6b60d4a9a0fc335e1e5a7cc6747",
+    "src/array/own-keys.ts": "d164f93bd6fd9ee5e78257dd587e009170abf1f9c200733fba2ae6e8c728fc0a",
+    "test/own-names.spec.ts": "4d417dbcbe0889cae67fd067e1b77a4be61b7cda70348034963c1c6fd39079cc",
+    "test/test262.spec.ts": "2bbb84a20f0cacee9c59da1d25b154b71b584039a3506badc713bf828e03356c"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Object.getOwnPropertyNames for ordinary guest objects with complete own string-key storage. No getter evaluation or inheritance traversal. Hidden keys, getter names, conditional presence, integer-index sorting and observed creation order retained. Independent fresh arrays. Nullish TypeError and primitive string UTF-16 indexing. Trusted primitive symbols, Boolean and Number yield no own string names.",
+    "Shared array key verifier retains length in own-name results and omits it for Object.keys. It validates order, presence and base slots. Opaque references and unknown host descriptors never establish a complete list."
+  ],
+  "checks": [
+    "Initial red log syntax corrected to supported Babel syntax, red2.log 21 failed / one passing before runtime. Guard controls cyclic-red.log and guard-red.log 6 failed on fa68be2; 79 core controls passed after correction. Independent reviewer identified malformed array getter and table controls. tsc --noEmit passed.",
+    "archive.json compares locked 47bf9d1db9f6e7632120ac1b1946ad092e6c214e and checksum to yarn.lock and installed bytes. All 37 files in built-ins/Object/getOwnPropertyNames. 74 native modes passed. VM 64 runnable variants and 5 metadata-blocked files. 16 newly green whole files activated and no losses. verified-candidates.json confirms exact final tree.",
+    "Focused checks {'core-final': ['Test Suites: 4 passed, 4 total', 'Tests:       79 passed, 79 total'], 'related': ['Test Suites: 29 passed, 29 total', 'Tests:       709 passed, 709 total'], 'test262': ['Test Suites: 1 passed, 1 total', 'Tests:       4564 skipped, 2528 passed, 7092 total'], 'probe': ['Test Suites: 2 passed, 2 total', 'Tests:       2 passed, 2 total']}. 214 runtime files cold loaded. form-data import, request proxy and CLI regressions included.",
+    "Pinned 689-file Express fixture. Native app creation succeeds. VM with 300000 steps and zero events reaches precise typed partial-own-key boundary on EventEmitter.prototype in merge-descriptors/index.js wrapper 49:2 from express/lib/express.js wrapper 43:2. No Express fixture edits. See factory.json."
+  ],
+  "limitations": [
+    "Unmodeled descriptor tables, partial host prototypes and interpreted function instances with incomplete own-key metadata, symbolic-length strings and exotic array storage remain unsupported. String and array snapshots bounded by 65536 names. Ordinary storage work budget 262144, at most 16 levels of conditional key order and 128 combined order/presence forks. Supplied nested expressions guarded at 32 depth and 1024 visits. Array-length and shape domain inherited from Object.keys.",
+    "Remaining 21 directory cases include five unsupported harness includes plus unmodeled wrappers, builtins, array descriptors, globals, deletes and enumeration. No application factory completion claimed. Full integration, documentation, complete suite and publication owned by parent."
+  ]
+}

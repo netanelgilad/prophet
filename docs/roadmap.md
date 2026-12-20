@@ -1439,3 +1439,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P247](agent-tasks/P247-form-data-destinations/task.md) Check absent data keys on a verified Stream prefix with a live Object.prototype.
 
 [P248](agent-tasks/P248-stream-misses/task.md) Preserve the actual symbolic number used to build multipart headers.
+
+[P249](agent-tasks/P249-own-names/task.md) Reconcile actual EventEmitter own names and descriptors with native Node.

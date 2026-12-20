@@ -1,0 +1,28 @@
+{
+  "task": "P249",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "head": "fa68be25a40383505bd47cfe0acd3ec730b93937",
+  "verified": "fa68be25a40383505bd47cfe0acd3ec730b93937",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dcb649fabe79906cae35408660e79b46322c8ce2787d3890807b90c9c931ce55",
+    "src/array/own-keys.ts": "0d587427ff01c2549ac5415710b8a7a79527cde0642e3f3bef0dc5a5974314e3",
+    "test/own-names.spec.ts": "8dbf46e471b31f25d66ac1d74275956bf76397b60cc81e3e83d908eb8e35582f"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dcb649fabe79906cae35408660e79b46322c8ce2787d3890807b90c9c931ce55",
+    "src/array/own-keys.ts": "0d587427ff01c2549ac5415710b8a7a79527cde0642e3f3bef0dc5a5974314e3",
+    "test/own-names.spec.ts": "8dbf46e471b31f25d66ac1d74275956bf76397b60cc81e3e83d908eb8e35582f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "759 focused tests, tsc, native 37/37 files and 74/74 modes. Four failures on adversarial storage checks documented in review-extra.log and review-adversarial.txt."
+  ],
+  "limitations": [
+    "Supplied array length or presence accessor invokes raw getter, omitted hidden key, invalid order.kind throws host TypeError."
+  ]
+}

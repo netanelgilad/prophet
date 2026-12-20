@@ -819,3 +819,7 @@ Express 4.22.1 exports createApplication after loading 204 dependency files and 
 ## HTTP and HTTPS destinations before multipart generation
 
 For each selected uploads.invalid destination, form-data receives a parsed URL with the correct protocol, host and path. The next stop is the _boundary read at physical line 309 of form_data.js. A skipped submission performs only the SEND read.
+
+## Conditional own string names and reflection limits
+
+The Express application factory now stops explicitly because EventEmitter.prototype lacks a complete own-name inventory. The earlier non-callable result was a modeling gap. The import still completes.

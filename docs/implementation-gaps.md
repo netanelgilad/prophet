@@ -3887,3 +3887,9 @@ No stable gap closes.
 LIB-001 and HTTP-005 retain unknown native methods, mutation and hidden state. Only the verified data-chain key set certifies absence.
 TEST-001 retains [46 historical skips](agent-tasks/P248-stream-misses/test262-inventory.json).
 No stable gap closes.
+
+## P249 reconciliation — Conditional own string names and reflection limits
+
+LIB-001 and TARGET-001 retain partial host key sets, bounds and incomplete EventEmitter prototype names. Application creation reaches an explicit stop at merge-descriptors/index.js physical line 48. See the [survey](agent-tasks/P249-own-names/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P249-own-names/test262-inventory.json).
+No stable gap closes.

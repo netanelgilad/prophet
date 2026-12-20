@@ -1,0 +1,33 @@
+{
+  "task": "P249",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "head": "24519d6402cb72a67d214c5f391317adb940b002",
+  "verified": "24519d6402cb72a67d214c5f391317adb940b002",
+  "before": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dacf5878a6306611ccb4a113d5aeb9ee25cfdfcc2c7adb8006e68255b78186e7",
+    "src/array/joined-write.ts": "e3dc4b93070e159394cc2b0902144a4e93dbd6b60d4a9a0fc335e1e5a7cc6747",
+    "src/array/own-keys.ts": "d164f93bd6fd9ee5e78257dd587e009170abf1f9c200733fba2ae6e8c728fc0a",
+    "test/own-names.spec.ts": "4d417dbcbe0889cae67fd067e1b77a4be61b7cda70348034963c1c6fd39079cc",
+    "test/test262.spec.ts": "2bbb84a20f0cacee9c59da1d25b154b71b584039a3506badc713bf828e03356c"
+  },
+  "after": {
+    "src/Object/ObjectConstructor.ts": "562db5541549b31d5a32a00d31c7b882c560cec29c89c93cf40c2368abe25cb6",
+    "src/Object/own-names.ts": "dacf5878a6306611ccb4a113d5aeb9ee25cfdfcc2c7adb8006e68255b78186e7",
+    "src/array/joined-write.ts": "e3dc4b93070e159394cc2b0902144a4e93dbd6b60d4a9a0fc335e1e5a7cc6747",
+    "src/array/own-keys.ts": "d164f93bd6fd9ee5e78257dd587e009170abf1f9c200733fba2ae6e8c728fc0a",
+    "test/own-names.spec.ts": "4d417dbcbe0889cae67fd067e1b77a4be61b7cda70348034963c1c6fd39079cc",
+    "test/test262.spec.ts": "2bbb84a20f0cacee9c59da1d25b154b71b584039a3506badc713bf828e03356c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Independent archive corrected candidate typecheck, 770 tests in 32 suites. 25 extra checks and 32 active upstream modes passed. Removed duplicate scratch ESArray import after candidate added its own. Four original array failures now stop without invoking getters. Extra cases exercise array length and presence, invalid order, hidden storage, sparse index, null-prototype deletion and reinsertion, symbol, getter, code units and unknown class boundaries.",
+    "Replayed locked directory via isolated survey runner. 37 files, 16 passing and active, 64 VM modes attempted, 5 files blocked by metadata. Native pinned hash verification and 74/74 modes pass."
+  ],
+  "limitations": [
+    "21 upstream files still inactive. Unsupported exotic objects, partial host descriptors, uncertain storage or non-finite keys remain explicit. Focused checks only."
+  ]
+}

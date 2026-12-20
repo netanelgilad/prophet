@@ -1,8 +1,8 @@
-# Next work after P248
+# Next work after P249
 
 ## Current checkpoint
 
-Preserve the actual symbolic number used to build multipart headers.
+Reconcile actual EventEmitter own names and descriptors with native Node.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

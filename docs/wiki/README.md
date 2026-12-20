@@ -432,3 +432,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P247 HTTP and HTTPS destinations before multipart generation](../agent-tasks/P247-form-data-destinations/task.md) — A complete URL parse can coexist with an unresolved upload.
 
 - [P248 Stream inherited lookup through verified data keys](../agent-tasks/P248-stream-misses/task.md) — A missing own Stream property can still resolve on the live Object prototype.
+
+- [P249 Conditional own string names and reflection limits](../agent-tasks/P249-own-names/task.md) — Enumerating names requires complete key metadata. Reading an accessor is a different operation.
