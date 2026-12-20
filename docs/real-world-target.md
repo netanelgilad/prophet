@@ -835,3 +835,7 @@ With independent SEND and DESTINATION choices, the form-data fixture keeps the s
 ## Fresh function data descriptors
 
 The unmodified merge-descriptors package can define fresh ordinary data on an interpreted function. Enumeration of arbitrary function properties remains incomplete.
+
+## Express application settings initialization
+
+At P257 the factory copies the EventEmitter and application methods, enters default configuration and reads NODE_ENV. It stops when Express redefines the trust proxy default at application.js line 89. Native Node completes the factory and exposes the expected application links.

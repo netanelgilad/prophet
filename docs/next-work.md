@@ -1,8 +1,8 @@
-# Next work after P256
+# Next work after P257
 
 ## Current checkpoint
 
-Run the application factory past the original mixin.
+Support configurable data updates while preserving omitted attributes and original snapshots.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

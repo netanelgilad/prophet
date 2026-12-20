@@ -3935,3 +3935,9 @@ No stable gap closes.
 LIB-001 retains protected built-in function properties, indexed keys, deletion, redefinition, enumeration and spread. Object.create with a function parent remains incomplete. See the [survey](agent-tasks/P256-function-data/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P256-function-data/test262-inventory.json).
 No stable gap closes.
+
+## P257 reconciliation — Express application settings initialization
+
+TARGET-001 and LIB-001 retain redefinition at application.js physical line 89, further setup and dispatch. NODE_ENV is absent in the primary fixture. The comparison uses 300000 steps and zero delivered events.
+TEST-001 retains [46 historical skips](agent-tasks/P257-express-settings/test262-inventory.json).
+No stable gap closes.

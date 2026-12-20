@@ -1,0 +1,23 @@
+{
+  "task": "P257",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "5861692b472eb6bf00d2d0d8ac961d57b63d868d",
+  "head": "9be3cb4a59eacbb15d454b669637caecfe84a13e",
+  "verified": "9be3cb4a59eacbb15d454b669637caecfe84a13e",
+  "before": {
+    "test/express-import.spec.ts": "184fa39cd714daa9dd646fe58cc03268b2473cd31d8fd02f50b69755e1990c5f"
+  },
+  "after": {
+    "test/express-import.spec.ts": "184fa39cd714daa9dd646fe58cc03268b2473cd31d8fd02f50b69755e1990c5f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen typecheck and exact factory test passed in VM and decoded CLI graph. Native default app observed. Matched application.js physical 78 NODE_ENV and physical 89/wrapped 90:2 Object.defineProperty after trust proxy setting.",
+    "Independent conditional replay with P255 7c771fc correction in separate frozen archive. Inverted MAKE then no else yes and NODE_ENV production. Output partial with 1172 calls on selected arm versus 1171 skipped, shared MAKE call, active production return correctly paired, skipped normal string. Native instrumented descriptor order absent to false then false to true (configurable), no settings writes if skipped."
+  ],
+  "limitations": [
+    "Factory currently stops on redefinition; no successful app construction or listener dispatch established by Prophet. Focused tests only."
+  ]
+}

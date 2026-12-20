@@ -448,3 +448,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P255 Protected EventEmitter descriptors and method identity](../agent-tasks/P255-emitter-descriptors/task.md) — A partial host API needs guarded assignment as well as guarded invocation.
 
 - [P256 Fresh function data descriptors](../agent-tasks/P256-function-data/task.md) — Copying a descriptor must preserve attribute flags and alias identity even on a callable target.
+
+- [P257 Express application settings initialization](../agent-tasks/P257-express-settings/task.md) — The first additional host effect belongs to the factory invocation. Loading the package alone cannot establish that effect.

@@ -1457,3 +1457,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P255](agent-tasks/P255-emitter-descriptors/task.md) Check copying each verified descriptor to an ordinary application function.
 
 [P256](agent-tasks/P256-function-data/task.md) Run the application factory past the original mixin.
+
+[P257](agent-tasks/P257-express-settings/task.md) Support configurable data updates while preserving omitted attributes and original snapshots.
