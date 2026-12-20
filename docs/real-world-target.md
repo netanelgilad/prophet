@@ -822,7 +822,7 @@ At P247, for each selected uploads.invalid destination, form-data receives a par
 
 ## Conditional own string names and reflection limits
 
-The Express application factory now stops explicitly because EventEmitter.prototype lacks a complete own-name inventory. The earlier non-callable result was a modeling gap. The import still completes.
+At P249 the Express application factory stops explicitly because EventEmitter.prototype lacks a complete own-name inventory. The earlier non-callable result was a modeling gap. The import still completes.
 
 ## Conditional client calls in unchanged form-data
 

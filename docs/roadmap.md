@@ -56,15 +56,21 @@ The [destination selection check](real-world-target.md#conditional-form-submissi
 now combines two possible URLs with an independent SEND choice. Both client
 calls retain the matching host and path. The skipped path never reads a URL.
 
-1. Follow the [Express settings update](real-world-target.md#express-application-settings-initialization).
-   Verify configurable data redefinition and the subsequent registration
-   of the mount listener on a callable receiver.
-2. Capture validation errors on real dependency client calls. Keep the
-   invocation, any failure, and possible network delivery distinct.
-3. Keep measuring memory and evaluation time on unchanged imports. Repeated
-   property updates still copy large tables even after the metadata reduction.
-4. Check application creation, middleware registration and bounded request
-   dispatch separately. Capture a concrete replay for each new condition.
+The [Express application check](real-world-target.md#express-application-creation-through-the-cli)
+now calls the returned factory. The result links the request and response
+prototypes to the app, initializes default settings and holds one mount
+listener. It has not received a request.
+
+1. Register a GET route. The first probe of this code reaches a for-in loop
+   in utils-merge while Express configures its query middleware. Verify own
+   and inherited enumerable function keys before continuing.
+2. Exercise matching and nonmatching paths with a declared request and
+   response. Treat this direct call separately from a modeled incoming
+   HTTP event. Then check binding and real dispatch through the shared queue.
+3. Compare client argument validation with offline native controls. Preserve
+   synchronous errors separately from successful calls and later delivery.
+4. Measure runtime, graph size and uncertainty for these same fixtures as
+   the supported package and request domains expand.
 
 ## What can be checked today
 
