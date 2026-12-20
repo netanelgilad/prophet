@@ -1,0 +1,23 @@
+{
+  "task": "P252",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "4d11b9937656a910cd6051f460c614f1c96c2b18",
+  "head": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "verified": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "before": {
+    "test/form-data-import.spec.ts": "eacd94e195be697e056f05c414baff3268ef78666cd45976a3d1af1dad9cb7db"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "eacd94e195be697e056f05c414baff3268ef78666cd45976a3d1af1dad9cb7db"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen typecheck, four affected form-data cases, pinned source inventory and hash, paired inheritance and parse calls, HTTP/HTTPS request origins and exact wrapped frames. Final request call pending without return. Both VM and CLI graph preserve skipped and active histories and 24 distinct draw operands.",
+    "Independent variants both passed. Reversed SEND raw condition confirmed on active and skipped branch knowledge. Changed destination to probe.invalid:8081/alternate?k=v and verified parse host/path plus client host, explicit port and pathname without query. Alternated native Math.random between 0 and 0.9999999999999999 and verified exact 24 draws and 09 repeating multipart suffix. Transport tripwires with request factory interception preclude network."
+  ],
+  "limitations": [
+    "Demonstrates attempted package-originated invocations only. No request return, transmitted body, server observation, transfer or network success. Focused tests only."
+  ]
+}

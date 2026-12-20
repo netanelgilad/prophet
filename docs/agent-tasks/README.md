@@ -39,6 +39,12 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+## P252 Conditional client calls in unchanged form-data
+
+[Task](P252-form-data-client/task.md), [review](P252-form-data-client/review.md)
+and [validation](P252-form-data-client/evidence.json). Codex root verified the parsed destination, host invocation and multipart header in both runtime and CLI histories.
+Codex exec_review independently reviewed the change.
+
 ## P251 Single-digit rendering and exact string lengths
 
 [Task](P251-symbolic-digit/task.md), [review](P251-symbolic-digit/review.md)

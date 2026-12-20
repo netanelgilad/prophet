@@ -1,8 +1,8 @@
-# Next work after P251
+# Next work after P252
 
 ## Current checkpoint
 
-Validate the multipart header in a real package before and after CLI transport.
+Track additional symbolic inputs through request options and preserve failures before delivery.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

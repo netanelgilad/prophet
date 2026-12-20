@@ -1445,3 +1445,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P250](agent-tasks/P250-bounded-floor/task.md) Render a single provable radix digit without enumerating every possible value.
 
 [P251](agent-tasks/P251-symbolic-digit/task.md) Validate the multipart header in a real package before and after CLI transport.
+
+[P252](agent-tasks/P252-form-data-client/task.md) Track additional symbolic inputs through request options and preserve failures before delivery.

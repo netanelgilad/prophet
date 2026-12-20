@@ -823,3 +823,7 @@ For each selected uploads.invalid destination, form-data receives a parsed URL w
 ## Conditional own string names and reflection limits
 
 The Express application factory now stops explicitly because EventEmitter.prototype lacks a complete own-name inventory. The earlier non-callable result was a modeling gap. The import still completes.
+
+## Conditional client calls in unchanged form-data
+
+At P252 form-data 2.3.3 reaches http.request or https.request itself with a POST to uploads.invalid/test. The fixture selects submission using SEND. Skipping reads only SEND. The 50-character multipart boundary contains 26 dashes and 24 symbolic decimal digits. The pending invocation retains its package file, arguments and order. No connection or delivery has been established.

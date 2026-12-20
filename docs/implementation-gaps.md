@@ -3905,3 +3905,9 @@ No stable gap closes.
 SYM-001 and LIB-001 retain open radix, negative or multiple-digit domains, character extraction and unknown lengths. The rule requires an explicit integer fact and a nonnegative range below the radix.
 TEST-001 retains [46 historical skips](agent-tasks/P251-symbolic-digit/test262-inventory.json).
 No stable gap closes.
+
+## P252 reconciliation — Conditional client calls in unchanged form-data
+
+HTTP-005, TARGET-001 and REPORT-001 retain client validation, DNS, delivery, bytes and completion. No external transfer or malicious intent is established. The fixture uses an empty form and two fixed destinations with a symbolic SEND choice.
+TEST-001 retains [46 historical skips](agent-tasks/P252-form-data-client/test262-inventory.json).
+No stable gap closes.

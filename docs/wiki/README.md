@@ -438,3 +438,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P250 Symbolic floor and representable endpoints](../agent-tasks/P250-bounded-floor/task.md) — An open real bound can become an attained floating-point result after rounding. Use representable operands and closed output bounds.
 
 - [P251 Single-digit rendering and exact string lengths](../agent-tasks/P251-symbolic-digit/task.md) — An unknown digit has a known length. Its identity does not settle equality with another draw.
+
+- [P252 Conditional client calls in unchanged form-data](../agent-tasks/P252-form-data-client/task.md) — The operation belongs to the dependency. Its caller supplies both the destination and the condition. Unknown header digits need not obscure either fact.
