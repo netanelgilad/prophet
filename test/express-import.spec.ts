@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads both nested safe-buffer copies and reaches etag",()=>{
+test("Express loads etag and reaches stream inheritance in send",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("CommonJS builtin loading is not yet supported: no model registered for 'crypto'");
+  expect(result.diagnostic).toBe("util.inherits parent constructor");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the builtin import boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/etag/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:22,column:13}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the inheritance boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/send/index.js"),
+      node:{type:"CallExpression",loc:{start:{line:174,column:0}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -276,24 +276,29 @@ test("Express loads both nested safe-buffer copies and reaches etag",()=>{
     "http-errors/node_modules/inherits/package.json","http-errors/node_modules/inherits/inherits.js",
     "toidentifier/package.json","toidentifier/index.js",
     "destroy/package.json","destroy/index.js",
-    "etag/package.json","etag/index.js"].map(file=>"node_modules/"+file);
+    "etag/package.json","etag/index.js","fresh/package.json","fresh/index.js",
+    "mime/package.json","mime/mime.js","mime/types.json","send/node_modules/ms/package.json",
+    "send/node_modules/ms/index.js","range-parser/package.json","range-parser/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
     expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,...debugStartup,
       "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks,"tty.isatty","tty.isatty",
-      ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks]);
+      ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks,
+      ...Array(1069).fill("process.env.get"),"util.inherits"]);
+    const mimeReads=callsIn(ctx).slice(70,-1);
+    expect(mimeReads.every(call=>(call.args[0] as {value?:string}).value==="DEBUG_MIME")).toBe(true);
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported builtin import",()=>{
+test("a skipped Express import completes alongside unsupported stream inheritance",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="CommonJS builtin loading is not yet supported: no model registered for 'crypto'";
+  const diagnostic="util.inherits parent constructor";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
