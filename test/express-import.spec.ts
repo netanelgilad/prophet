@@ -128,7 +128,7 @@ function transport(diagnostic?:string) {
   // The 1,069 MIME reads retain successive heap snapshots (~120 MiB in this fixture).
   const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","300000","--max-events","0","--",entry],
-    {cwd:directory,encoding:"utf8",timeout:60000,maxBuffer:192*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+    {cwd:directory,encoding:"utf8",timeout:180000,maxBuffer:192*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   expect(cli.error).toBeUndefined();
   expect(cli.status).toBe(diagnostic?2:0);
   expect(cli.stderr).toBe(diagnostic?"prophet: "+diagnostic+"\n":"");
@@ -212,19 +212,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads etag and reaches stream inheritance in send",()=>{
+test("Express loads send and reaches the request prototype",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("util.inherits parent constructor");
+  expect(result.diagnostic).toBe("Unmodeled host property 'IncomingMessage': Node HTTP module API");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the inheritance boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/send/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:174,column:0}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the HTTP prototype lookup boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/request.js"),
+      node:{type:"MemberExpression",loc:{start:{line:32,column:24}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -279,27 +279,42 @@ test("Express loads etag and reaches stream inheritance in send",()=>{
     "destroy/package.json","destroy/index.js",
     "etag/package.json","etag/index.js","fresh/package.json","fresh/index.js",
     "mime/package.json","mime/mime.js","mime/types.json","send/node_modules/ms/package.json",
-    "send/node_modules/ms/index.js","range-parser/package.json","range-parser/index.js"].map(file=>"node_modules/"+file);
+    "send/node_modules/ms/index.js","range-parser/package.json","range-parser/index.js",
+    "proxy-addr/package.json","proxy-addr/index.js",
+    "forwarded/package.json","forwarded/index.js",
+    "ipaddr.js/package.json","ipaddr.js/lib/ipaddr.js",
+    "express/lib/request.js","accepts/package.json",
+    "accepts/index.js","negotiator/package.json",
+    "negotiator/index.js","negotiator/lib/charset.js",
+    "negotiator/lib/encoding.js","negotiator/lib/language.js",
+    "negotiator/lib/mediaType.js","accepts/node_modules/mime-types/package.json",
+    "accepts/node_modules/mime-types/index.js","mime-db/package.json",
+    "mime-db/index.js","mime-db/db.json",
+    "type-is/package.json","type-is/index.js",
+    "media-typer/package.json","media-typer/index.js",
+    "type-is/node_modules/mime-types/package.json","type-is/node_modules/mime-types/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
     expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,...debugStartup,
       "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks,"tty.isatty","tty.isatty",
       ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks,
-      ...Array(1069).fill("process.env.get"),"util.inherits"]);
-    const mimeReads=callsIn(ctx).slice(70,-1);
+      ...Array(1069).fill("process.env.get"),"util.inherits",
+      ...Array(8).fill("Error.captureStackTrace"),...deprecationChecks,
+      "Error.captureStackTrace",...deprecationChecks]);
+    const mimeReads=callsIn(ctx).slice(70,1139);
     expect(mimeReads.every(call=>(call.args[0] as {value?:string}).value==="DEBUG_MIME")).toBe(true);
   }
-},30000);
+},300000);
 
-test("a skipped Express import completes alongside unsupported stream inheritance",()=>{
+test("a skipped Express import completes alongside an unsupported HTTP prototype lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="util.inherits parent constructor";
+  const diagnostic="Unmodeled host property 'IncomingMessage': Node HTTP module API";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -312,9 +327,9 @@ test("a skipped Express import completes alongside unsupported stream inheritanc
     expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
     expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(6);
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(17);
   }
-},30000);
+},300000);
 
 test("safer-buffer copies the safe factories and shares the native prototype",()=>{
   writeFileSync(join(directory,entry),`

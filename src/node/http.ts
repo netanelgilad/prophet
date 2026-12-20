@@ -682,7 +682,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
   ].map(name => ESString(name)));
 
   return {
-    module: Object.assign(ESObject({ createServer, ...clientExports("http"), METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" }),
+    module: markUnsupportedBoundaryObject(Object.assign(ESObject({ createServer, ...clientExports("http"),
+      METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" })),
     eventsModule: events.module,
     completeListen,
     deliverRequest,

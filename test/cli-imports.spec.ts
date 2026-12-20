@@ -693,3 +693,13 @@ for(const domain of ["finite","open"])test("CLI preserves "+domain+" URL input a
     expect([endpoints.consequent,endpoints.alternate].map(v=>(v as {value?:string}).value)).toEqual(urls);
   }
 },30000);
+
+test("an unsupported HTTP export retains a completed sibling before invocation",()=>{
+  const result=run({"entry.cjs":`
+    const http=require("node:http");
+    module.exports=Math.random()<0.5?http.IncomingMessage:42;
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected a guarded HTTP lookup");
+  expect(result.completion.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(result.completion.alternate[0]).toMatchObject({value:42});
+});
