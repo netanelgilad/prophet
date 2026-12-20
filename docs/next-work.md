@@ -1,8 +1,8 @@
-# Next work after P221
+# Next work after P222
 
 ## Current checkpoint
 
-Exercise additional package expressions against the shared matcher.
+Use the complete query parser from the Express middleware.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

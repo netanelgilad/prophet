@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P222 Extended non-Unicode pattern characters
+
+[Task](P222-pattern-characters/task.md), [review](P222-pattern-characters/review.md)
+and [validation](P222-pattern-characters/evidence.json). Codex lookahead_review implemented non-Unicode pattern character recognition and syntax checks.
+Codex root independently reviewed the change.
+
 ## P221 First-import string matcher execution
 
 [Task](P221-cold-match/task.md), [review](P221-cold-match/review.md)

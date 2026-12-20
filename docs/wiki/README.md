@@ -378,3 +378,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P220 Guarded inheritance from Buffer.prototype](../agent-tasks/P220-buffer-parent/task.md) — A known prototype identity permits a new link without establishing arbitrary inherited data or effects.
 
 - [P221 First-import string matcher execution](../agent-tasks/P221-cold-match/task.md) — Successful imports alone do not show that stored method implementations are callable.
+
+- [P222 Extended non-Unicode pattern characters](../agent-tasks/P222-pattern-characters/task.md) — Check for a complete quantifier before applying repetition limits to the digits that follow a brace.

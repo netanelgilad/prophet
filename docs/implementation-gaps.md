@@ -3725,3 +3725,9 @@ No stable gap closes.
 LIB-001 retains other intrinsic bootstrap cycles outside verified entry orders. No new regex language semantics are inferred from this initialization fix.
 TEST-001 retains [46 historical skips](agent-tasks/P221-cold-match/test262-inventory.json).
 No stable gap closes.
+
+## P222 reconciliation — Extended non-Unicode pattern characters
+
+LIB-001 retains unsupported legacy syntax and Unicode modes. Existing repetition and matching budgets remain in force. See the [survey](agent-tasks/P222-pattern-characters/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P222-pattern-characters/test262-inventory.json).
+No stable gap closes.

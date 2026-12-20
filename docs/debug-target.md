@@ -466,3 +466,7 @@ Object.create can retain a verified Buffer prototype link. Unsupported descripto
 ## First-import string matcher execution
 
 String matching is verified by execution after cold initialization.
+
+## Extended non-Unicode pattern characters
+
+The nested parser can now recognize query key delimiters with an unescaped closing bracket.

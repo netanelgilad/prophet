@@ -1,0 +1,29 @@
+{
+  "task": "P222",
+  "implementer": "Codex lookahead_review",
+  "status": "implemented",
+  "base": "8b14d0898593dfadcbcbbd0bd64dfb7807cfc7ff",
+  "verified": "7e6302d086863a6d527fff723f16e8f15618898f",
+  "head": "7e6302d086863a6d527fff723f16e8f15618898f",
+  "before": {
+    "src/regexp/matcher.ts": "fb654d50735ea4ee5d975970c7b5dd30442ff027c3cac2f3ea729947f62b5ac2",
+    "test/regexp-pattern-characters.spec.ts": "da2de63fc2bcc342c18cb6bd90d2588fa39f44378d16b7668ad0fa6f6a293af6",
+    "test/test262.spec.ts": "4952a534420342d4529c64196662b9fd116a851ae260fd42ad9a13dc587b87f8"
+  },
+  "after": {
+    "src/regexp/matcher.ts": "fb654d50735ea4ee5d975970c7b5dd30442ff027c3cac2f3ea729947f62b5ac2",
+    "test/regexp-pattern-characters.spec.ts": "da2de63fc2bcc342c18cb6bd90d2588fa39f44378d16b7668ad0fa6f6a293af6",
+    "test/test262.spec.ts": "4952a534420342d4529c64196662b9fd116a851ae260fd42ad9a13dc587b87f8"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first: 11 failures, 10 passing on base, excerpt red.log. 21 focused green, including bounded sticky/native comparisons, input choices, lastIndex, Unicode rejection and repetition budgets. Diff check and typecheck clean.",
+    "1850-file complete neighborhood, VM 2674 modes, 706\u2192707 whole greens, zero losses. 77 target files all active with 154 modes. Activated extended-pattern-char and four previously passing invalid syntax negatives. Native 3696 modes, no failures in focus, 176 files with failures outside focus. Final survey and candidate survey identical.",
+    "Combined with 01b0aef in scratch, native/CLI unchanged nested qs bracket parse now reaches pop in utils.js at wrapper line 42. No claim of parse completion."
+  ],
+  "limitations": [
+    "Legacy characters only in existing non-Unicode matcher. Unicode matching remains unsupported. Existing size, nesting, repetition, and state budgets unchanged.",
+    "Separate Number.protocol regressions predate this matcher. Existing numeric String.replace assertion in broad suites (502/503 without P219, 505/506 with P219) assigned separately. Prior active match/S15.5.4.10_A2_T1.js fails on unchanged base, P219 handled separately."
+  ]
+}
