@@ -112,10 +112,13 @@ for(const expr of ["x++","++x","x()","a.length=x","x-1","x*2","x>1","+x","-x"]){
   });
 }
 
-test("a join with a mixed symbol element stays an explicit boundary",()=>{
-  const [done]=evaluateCode('let proof=false; if(run){const x=flag?Symbol.iterator:2; [x].join();}else{proof=true;}',
+test("mixed join isolates the symbol stop from the numeric and skipped branches",()=>{
+  const [done]=evaluateCode('let proof=false; if(run){const x=flag?Symbol.iterator:2; proof=[x].join()==="2";}else{proof=true;}',
     setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),run:ESBoolean()}));
-  if(!isForkedCompletion(done))throw Error("Expected unsupported join");
-  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  if(!isForkedCompletion(done))throw Error("Expected the run choice");
+  const joined=done.consequent[0];
+  if(!isForkedCompletion(joined))throw Error("Expected a separate element choice");
+  expect(joined.consequent[0]).toMatchObject({kind:"unsupported",message:"Array.join symbol conversion"});
+  expect(joined.alternate[1].value.scope.proof).toMatchObject({value:true});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
