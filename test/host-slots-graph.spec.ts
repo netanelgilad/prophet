@@ -1,4 +1,5 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { UnsupportedAnalysisError } from "../src/execution-context/analysis-failure";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { encodeGraph, EncodedGraph, EncodedValue, GraphNode } from "../src/cli/graph";
 import { setVariablesInScope, TExecutionContext } from "../src/execution-context/ExecutionContext";
@@ -134,8 +135,11 @@ test("published identity metadata neither initializes an earlier context nor aut
   const state = emitter.hostSlots!["node.events"] as TESObject;
   expect(getProperties(state, before).initialized).toBeUndefined();
   expect(getProperties(state, attached).initialized).toMatchObject({ type: "boolean", value: true });
+  expect(() => model.emit(emitter, "ready", [], before)).toThrow(UnsupportedAnalysisError);
   expect(() => model.emit(emitter, "ready", [], before)).toThrow(/initialized emitter/);
-  expect(() => createEventEmitterModel().emit(emitter, "ready", [], attached)).toThrow(/initialized emitter/);
+  const other = createEventEmitterModel();
+  expect(() => other.emit(emitter, "ready", [], attached)).toThrow(UnsupportedAnalysisError);
+  expect(() => other.emit(emitter, "ready", [], attached)).toThrow(/initialized emitter/);
   expect(model.emit(emitter, "ready", [], attached)[0]).toMatchObject({ type: "boolean", value: false });
 });
 

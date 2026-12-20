@@ -41,7 +41,7 @@ export function createEventEmitterModel() {
     const record = states.get(target);
     if (!record || resolveBoolean(getProperties(record.state, context).initialized as TESBoolean ||
       ESBoolean(false), context.value.knowledge) !== true) {
-      throw new UnsupportedAnalysisError("EventEmitter receiver is not initialized in this execution state");
+      throw new UnsupportedAnalysisError("EventEmitter analysis is not yet supported: receiver is not an initialized emitter in this execution state");
     }
     return record;
   };
