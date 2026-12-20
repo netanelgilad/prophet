@@ -398,3 +398,7 @@ Repeated constructor lookup through get-intrinsic succeeds for all three declare
 ## String method descriptors at call-bound startup
 
 call-bound resolves String.prototype.indexOf from its own property descriptor and applies the method to an explicit string.
+
+## Persistent finite Map entries
+
+Map stores keys and values together across conditional updates and returns the current size for each path.

@@ -1332,3 +1332,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P203](agent-tasks/P203-intrinsic-lookup/task.md) Model ordinary intrinsic method descriptors under explicit mutation guards.
 
 [P204](agent-tasks/P204-intrinsic-methods/task.md) Check constructor ownership and accessors used by side-channel-map.
+
+[P205](agent-tasks/P205-map-entries/task.md) Check these methods when retrieved through intrinsic reflection and invoked through bound helpers.

@@ -1,8 +1,8 @@
-# Next work after P204
+# Next work after P205
 
 ## Current checkpoint
 
-Check constructor ownership and accessors used by side-channel-map.
+Check these methods when retrieved through intrinsic reflection and invoked through bound helpers.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

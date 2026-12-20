@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P205 Persistent finite Map entries
+
+[Task](P205-map-entries/task.md), [review](P205-map-entries/review.md)
+and [validation](P205-map-entries/evidence.json). Codex uppercase_review implemented the storage and activated whole upstream cases.
+Codex lookahead_review independently reviewed the change.
+
 ## P204 String method descriptors at call-bound startup
 
 [Task](P204-intrinsic-methods/task.md), [review](P204-intrinsic-methods/review.md)

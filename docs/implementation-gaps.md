@@ -3623,3 +3623,9 @@ No stable gap closes.
 LIB-001 and TEST-001 retain deletion, descriptor redefinition, partial intrinsic layouts and nonregistered methods. Registration applies only to known standard method attributes. See the [survey](agent-tasks/P204-intrinsic-methods/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P204-intrinsic-methods/test262-inventory.json).
 No stable gap closes.
+
+## P205 reconciliation — Persistent finite Map entries
+
+LIB-001, SYM-001 and TEST-001 retain iterable construction, nonempty iteration, clear, callbacks, open numeric and string keys, and limits of 256 entries, 32 branch levels and 256 visits per operation. See the [survey](agent-tasks/P205-map-entries/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P205-map-entries/test262-inventory.json).
+No stable gap closes.

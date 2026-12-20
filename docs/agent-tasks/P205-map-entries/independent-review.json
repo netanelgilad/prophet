@@ -1,0 +1,41 @@
+{
+  "task": "P205",
+  "reviewer": "Codex lookahead_review",
+  "base": "a3e9d01e564f651bfd335e02637af259fe0c203a",
+  "verified": "0ba0478b052f95351aa80bc01581469b32633196",
+  "head": "0ba0478b052f95351aa80bc01581469b32633196",
+  "status": "approved",
+  "before": {
+    "src/collection/intrinsics.ts": "c48ddf319cbb0c54912677b7f4ca56dcd2dc0dfaa1216d2bcd918fc11660c742",
+    "src/collection/map-data.ts": "b9a85eabf31af2edee65022b9c89a00bef7d1ede2aec105fd06aa9c1abfb6268",
+    "src/collection/map.ts": "d0efed1382e9304b2e0b2104f1c5906fbe3f8170c1c4d336057bb454b18b0de9",
+    "src/execution-context/Heap.ts": "75ae62aa12466c4e0a6800c122fd84e9ddbc9e3289d55619950b0c97b9de93d2",
+    "src/execution-context/branches.ts": "d05bb8b2f81e3c00951461698b5afe5d40e1978149202d1564dcfaa6f88eddda",
+    "test/collection-probes.spec.ts": "2d31573e2aaa21fee097464849a4a6457a377902892cba148474c946665feca2",
+    "test/empty-collections.spec.ts": "4e0afa4c0b60052151ae41fc923d2096266574e7e1543ed09f5b2120fbc68e11",
+    "test/map-entries.spec.ts": "8bb8d22d544cc6e6b024cd07e799bef6a26c29ab356f447f5b3c8cbf053aabc5",
+    "test/test262.spec.ts": "44540efada73377232fefc78e307d63db29d599176624d26bebd7b537bfa81b4"
+  },
+  "after": {
+    "src/collection/intrinsics.ts": "c48ddf319cbb0c54912677b7f4ca56dcd2dc0dfaa1216d2bcd918fc11660c742",
+    "src/collection/map-data.ts": "b9a85eabf31af2edee65022b9c89a00bef7d1ede2aec105fd06aa9c1abfb6268",
+    "src/collection/map.ts": "d0efed1382e9304b2e0b2104f1c5906fbe3f8170c1c4d336057bb454b18b0de9",
+    "src/execution-context/Heap.ts": "75ae62aa12466c4e0a6800c122fd84e9ddbc9e3289d55619950b0c97b9de93d2",
+    "src/execution-context/branches.ts": "d05bb8b2f81e3c00951461698b5afe5d40e1978149202d1564dcfaa6f88eddda",
+    "test/collection-probes.spec.ts": "2d31573e2aaa21fee097464849a4a6457a377902892cba148474c946665feca2",
+    "test/empty-collections.spec.ts": "4e0afa4c0b60052151ae41fc923d2096266574e7e1543ed09f5b2120fbc68e11",
+    "test/map-entries.spec.ts": "8bb8d22d544cc6e6b024cd07e799bef6a26c29ab356f447f5b3c8cbf053aabc5",
+    "test/test262.spec.ts": "44540efada73377232fefc78e307d63db29d599176624d26bebd7b537bfa81b4"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Nine frozen hashes over replay verified against git archive before and after. Typecheck and git diff --check clean. 304 focused checks, 158 active upstream modes.",
+    "Repeated 385-file survey matched candidate results exactly on combined branch. Verified hashes against pinned archive and lock. 581 runnable modes and 79 passing whole files active including 37 newly passing. Native 757/757 modes passed.",
+    "review-controls-final.log 27 independent cases including 10 proofs with both symbolic inputs compared against 4 concrete assignments on pinned Node. SameValueZero, identity, deletes and overwrite after join, aliasing, conditional receiver, read-through, TypeError order, and opacity of pre-mutation iterators tested. Graph serialization and actual CLI preserve nested Map self references, distinct alternate key canonicalized to positive zero, present undefined and exact condition references.",
+    "review-budget.log extra case with eight conditionally distinct keys confirms operation budget and unaffected outer sibling. Existing 256-key entry guard passed separately."
+  ],
+  "limitations": [
+    "Finite explicit key alternatives only. Iterators do not model next or invalidation behavior. Iterator creation on nonempty Maps and active traversal through previously created iterators remain stopped. No iteration progress or resumed graph claim. 88 metadata blocks and 218 further incomplete VM files. Full integration owned by root."
+  ]
+}

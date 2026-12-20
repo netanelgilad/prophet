@@ -344,3 +344,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P203 Conditional constructor lookup through get-intrinsic](../agent-tasks/P203-intrinsic-lookup/task.md) — A helper returning the correct constructor and the consumer finding it by a parsed property path are separate checks.
 
 - [P204 String method descriptors at call-bound startup](../agent-tasks/P204-intrinsic-methods/task.md) — Keep current values separate from installation-time evidence for descriptor attributes.
+
+- [P205 Persistent finite Map entries](../agent-tasks/P205-map-entries/task.md) — A missing key and a present key whose value is undefined must remain distinct across joins.
