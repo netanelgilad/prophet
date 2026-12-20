@@ -424,8 +424,13 @@ describe("local module resolution analysis boundaries", () => {
         "package.json": packageSource,
         [filename]: source
       }, (files, directory) => {
-        expect(() => createCommonJSLoader(files).load(join(directory, "entry.cjs"), nodeInitialExecutionContext))
-          .toThrow(/unmodeled|unsupported|not yet supported/i);
+        const load = () => createCommonJSLoader(files).load(join(directory, "entry.cjs"), nodeInitialExecutionContext);
+        if (filename.endsWith(".mjs") || packageSource.includes('"type":"module"')) {
+          expect(load()[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",
+            message:expect.stringContaining("ES modules")});
+        } else {
+          expect(load).toThrow(/unmodeled|unsupported|not yet supported/i);
+        }
       });
     });
   }

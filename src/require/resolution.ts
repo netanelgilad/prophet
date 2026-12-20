@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { basename, dirname, extname, isAbsolute, join, normalize, resolve, sep } from "path";
 import { readPackageConfig } from "./package-config";
 import { resolvePackageExport } from "./package-exports";
@@ -172,13 +173,13 @@ export function createModuleResolverFromSource(source: ModuleSource): ModuleReso
     // reaches that default handler and must not be parsed as JSON data.
     if (filename.endsWith(".cjs")) return "commonjs";
     if (extension === ".json") return "json";
-    if (filename.endsWith(".mjs")) throw new Error("CommonJS loading of ES modules is not yet supported");
+    if (filename.endsWith(".mjs")) throw new UnsupportedAnalysisError("CommonJS loading of ES modules is not yet supported");
     if (filename.endsWith(".js")) {
       // The pinned Node package-scope search stops at node_modules and before
       // the filesystem root. A nearer manifest shadows all ancestor manifests.
       const scope = nearestPackage(filename);
       if (scope) {
-        if (scope.config.type === "module") throw new Error("CommonJS loading of ES modules is not yet supported");
+        if (scope.config.type === "module") throw new UnsupportedAnalysisError("CommonJS loading of ES modules is not yet supported");
         return scope.config.type === "commonjs" ? "commonjs" : "ambiguous";
       }
       return "ambiguous";

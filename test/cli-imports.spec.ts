@@ -217,7 +217,8 @@ test.each([
     "esm/package.json": `{"type":"module"}`
   });
   expect(result.status).toBe("analysis-stop");
-  expect(result.completion).toBeUndefined();
+  if (name.endsWith(".node")) expect(result.completion).toBeUndefined();
+  else expect(result.completion).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
   expect(result.diagnostic).toMatch(name.endsWith(".node") ? /\.node|native/i : /ES module|ESM/i);
   expect(outputs(result.current)).toEqual([["before\n"]]);
 });
@@ -486,4 +487,29 @@ test("Buffer prototype retrieval and alias identity agree with pinned Node",()=>
   `});
   expect(result.completion).toMatchObject({value:true});
   expect(outputs(result.current)[0].join("")).toBe(nativeOutput());
+});
+
+test("module-sync resolution keeps the skipped sibling and stops before executing ESM", () => {
+  write({
+    "entry.cjs": `
+      if(process.env.LOAD==="yes"){
+        console.log("before");
+        try { require("choice"); } catch(e) { console.log("caught"); }
+      }
+      module.exports=42;
+    `,
+    "node_modules/choice/package.json": JSON.stringify({exports:{".":{"module-sync":"./entry.mjs",default:"./other.cjs"}}}),
+    "node_modules/choice/entry.mjs": 'console.log("executed"); export default 1;',
+    "node_modules/choice/other.cjs": 'console.log("fallback");',
+    "env.json": JSON.stringify({version:1,values:{},process:{envComplete:true,
+      env:{LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}}}})
+  });
+  const result=runFile({script:"entry.cjs",args:[],maxSteps:100000,runtime:"node@24.21.0",environment:"env.json"},directory);
+  if (!isForkedCompletion(result.completion)) throw Error("Expected a partial module-sync import");
+  const {state,consequent,alternate}=result.completion;
+  expect(state).toBe("partial");
+  expect(consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:expect.stringContaining("ES modules")});
+  expect(alternate[0]).toMatchObject({value:42});
+  expect(outputs(consequent[1])).toEqual([["before\n"]]);
+  expect(outputs(alternate[1])).toEqual([[]]);
 });
