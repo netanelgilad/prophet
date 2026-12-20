@@ -39,6 +39,8 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+Published [P237 through P240](P240-express-protocol/publication.json) together on master at `4f722d8` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50567737407).
+
 ## P252 Conditional client calls in unchanged form-data
 
 [Task](P252-form-data-client/task.md), [review](P252-form-data-client/review.md)

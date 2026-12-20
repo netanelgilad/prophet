@@ -44,19 +44,21 @@ retains the calling module and argument identity. Transport remains unresolved.
 
 The [Express request getter check](real-world-target.md#inherited-protocol-and-secure-getters-in-express)
 tracks a caller read through two inherited getters on a declared connection.
-The [form-data fixture](real-world-target.md#formdata-construction-and-conditional-url-parsing)
-constructs an empty form and reaches a conditional URL parse.
+The [form-data fixture](real-world-target.md#conditional-client-calls-in-unchanged-form-data)
+constructs an empty form. When SEND selects submission, the dependency
+parses the URL, creates a symbolic multipart header and calls the HTTP or
+HTTPS client. The other path skips loading the package.
 
 The [complete Express import](real-world-target.md#complete-express-import-under-a-declared-environment)
 now returns the exported factory. The alternate path skips every package call.
 
-1. Follow the first factory invocation through merge-descriptors. Verify
-   own string names and EventEmitter descriptors with pinned Node. The
-   current evaluator reports a non-callable value where Node supports
-   Object.getOwnPropertyNames. Treat this as an incomplete model.
-2. Check a complete dependency that calls a client method itself. Preserve
-   validation errors and distinguish a public invocation from an actual
-   network attempt before modeling DNS, sockets or transfer.
+1. Resolve the incomplete EventEmitter.prototype key inventory encountered
+   by Object.getOwnPropertyNames during Express application creation. Check
+   descriptors, order and changes to those properties against pinned Node.
+2. Vary the form-data destination independently of the submission decision.
+   Check that each invocation retains the correct protocol, hostname and
+   path. Then preserve failures during validation before modeling DNS,
+   sockets or transfer.
 3. Keep measuring memory and evaluation time on unchanged imports. Repeated
    property updates still copy large tables even after the metadata reduction.
 4. Check application creation, middleware registration and bounded request

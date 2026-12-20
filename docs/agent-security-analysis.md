@@ -331,3 +331,20 @@ The CLI preserves dependency-attributed http.get, http.request, https.get and ht
 ## Conditional HTTPS invocation after repeated query parsing
 
 The caller of real Express middleware reads a destination and invokes HTTPS only when the second ticket is open. Reversing the two values skips both. The test observes an API invocation and excludes any claim about DNS or delivery.
+
+## A request initiated by a dependency
+
+The [form-data fixture](../test/form-data-import.spec.ts) exercises the
+unchanged package on Node 24.21.0 and Prophet. In two separate cases the
+caller supplies an HTTP or HTTPS destination and reads a symbolic SEND
+flag. When SEND is yes, form-data itself calls the matching client with
+method post, host uploads.invalid, path /test and a multipart content type.
+The invocation location is inside form-data. The skipped branch reads only
+SEND. Both the load condition and the call arguments survive graph decoding.
+
+The 24 random digits in the multipart boundary remain unknown. Each digit
+retains its own draw, scale, floor and radix expression. This does not
+establish random independence, uniqueness or the actual bytes sent.
+Native controls intercept requests before transport. Prophet ends the
+active path at the public API call. A consumer can report the invocation
+and its condition while leaving connection, transfer and response unknown.

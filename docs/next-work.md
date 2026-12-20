@@ -2,7 +2,14 @@
 
 ## Current checkpoint
 
-Track additional symbolic inputs through request options and preserve failures before delivery.
+1. For form-data, use independent SEND and destination choices. The only
+   valid outcomes should be a skipped import, an HTTP call with its own
+   host and path, or an HTTPS call with the other host and path. Check that
+   no values from different choices get mixed.
+2. For Express, verify the complete list of EventEmitter prototype names
+   and descriptors before following the factory into application setup.
+3. Compare client argument validation against offline Node controls. Preserve
+   invocation, possible rejection and any later delivery as separate events.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

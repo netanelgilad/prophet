@@ -9,7 +9,31 @@
     "test/math-floor.spec.ts": "6ce54ac481c561052940b86d2f5fce435077bef12a0fe9502897497936bff184"
   },
   "review": "independent-review.json",
-  "validation": null,
+  "validation": [
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "test",
+        "--runInBand"
+      ],
+      "head": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/root-full.log",
+      "sha256": "f1f58ff23e4b1ff5b613bb90d30367b3c6d88fc57b538c603865e773d3215a99"
+    },
+    {
+      "argv": [
+        "/Users/netanelgilad/.codex/prophet-validation/bin/node",
+        ".yarn/releases/yarn-3.1.1.cjs",
+        "typecheck"
+      ],
+      "head": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+      "exitCode": 0,
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/root-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
   "audit": [
     {
       "name": "guards",
@@ -81,5 +105,81 @@
       "log": "/Users/netanelgilad/.codex/prophet-validation/p250/audit-boundaries.log"
     }
   ],
-  "integration": "Router dependency integration. Frozen hashes identify this reviewed step. The complete suite and typecheck cover the integrated tree recorded in validation."
+  "integration": "Router dependency integration. Frozen hashes identify this reviewed step. The complete suite and typecheck cover the integrated tree recorded in validation.",
+  "summary": [
+    "Test Suites: 375 passed, 375 total",
+    "Tests:       46 skipped, 16070 passed, 16116 total",
+    "Time:        683.766s, estimated 742s"
+  ],
+  "integrationAudit": [
+    {
+      "name": "guards",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "throw new|unsupported|unmodeled|TODO|FIXME|not supported|not implemented",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1637,
+      "sha256": "f5513a3bb01d5fde9d57b8d1cee0cac4ad2e863fa3176ea915628028810f42df",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/audit-guards.log"
+    },
+    {
+      "name": "assertions",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "assert\\(|unimplemented\\(",
+        "src",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 17,
+      "sha256": "a5ae1d234e090fb5a755ae6a56ff732b4db0dd7022734c991cacda725ee0d364",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/audit-assertions.log"
+    },
+    {
+      "name": "skips",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "\\b(test|it|describe)\\.(skip|todo)\\s*\\(",
+        "test",
+        "--glob",
+        "*.ts"
+      ],
+      "exitCode": 0,
+      "lines": 1,
+      "sha256": "9ef4f0ea770f336cbdddb5ef15d8f6dd1e169238a5a06d69ff15527762fd00b2",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/audit-skips.log"
+    },
+    {
+      "name": "boundaries",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "gap|unsupported|assum|remain|limit|not yet|not modeled",
+        "README.md",
+        "docs",
+        "test/commonjs/README.md",
+        "test/test262/README.md"
+      ],
+      "exitCode": 0,
+      "lines": 14701,
+      "sha256": "5eba179cfd41523314b86b853e670ac27fd1ae340c3e48c4297a7eab3e6a60e1",
+      "log": "/Users/netanelgilad/.codex/prophet-validation/p252fixed/audit-boundaries.log"
+    }
+  ]
 }
