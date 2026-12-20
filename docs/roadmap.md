@@ -1352,3 +1352,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P213](agent-tasks/P213-date-iso/task.md) Exercise the default date serializer through unchanged qs.stringify.
 
 [P214](agent-tasks/P214-bitwise/task.md) Check the three multibyte encoder branches in the pinned query package.
+
+[P215](agent-tasks/P215-qs-stringify/task.md) Extend the merged input and path component checks.

@@ -3683,3 +3683,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain BigInt, exotic conversion and open word precision. TEST-001 keeps the recorded Node differences in test/test262/README.md. See the [survey](agent-tasks/P214-bitwise/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P214-bitwise/test262-inventory.json).
 No stable gap closes.
+
+## P215 reconciliation — Conditional query serialization with dates
+
+LIB-001 retains the View path calls at this step. SYM-001 retains inputs merged before encoding. No parsing behavior is inferred from a successful import.
+TEST-001 retains [46 historical skips](agent-tasks/P215-qs-stringify/test262-inventory.json).
+No stable gap closes.

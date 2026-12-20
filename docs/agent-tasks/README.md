@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P215 Conditional query serialization with dates
+
+[Task](P215-qs-stringify/task.md), [review](P215-qs-stringify/review.md)
+and [validation](P215-qs-stringify/evidence.json). Codex root checked complete nested qs imports and default serialization.
+Codex lookahead_review independently reviewed the change.
+
 ## P214 Ordered right shift and bitwise AND
 
 [Task](P214-bitwise/task.md), [review](P214-bitwise/review.md)

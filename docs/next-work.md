@@ -1,8 +1,8 @@
-# Next work after P214
+# Next work after P215
 
 ## Current checkpoint
 
-Check the three multibyte encoder branches in the pinned query package.
+Extend the merged input and path component checks.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

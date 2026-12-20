@@ -1,0 +1,44 @@
+{
+  "task": "P215",
+  "reviewer": "Codex lookahead_review",
+  "base": "b4336bbecead6bba3225622b301d700c072aea6f",
+  "verified": "b86e8cc0317c090f80aca45e65d054ad945c65cc",
+  "head": "b86e8cc0317c090f80aca45e65d054ad945c65cc",
+  "status": "approved",
+  "before": {
+    "test/express-import.spec.ts": "0e9327391b06f7cefd15955c90d57c0c3e7322d0544bc81f50a13ab72faf57ab"
+  },
+  "after": {
+    "test/express-import.spec.ts": "0e9327391b06f7cefd15955c90d57c0c3e7322d0544bc81f50a13ab72faf57ab"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/express/package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+    "node_modules/express/index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140",
+    "node_modules/express/lib/view.js": "ec627880c1b43aee5887164ac2e9c58f01e4ee8086e23a829eddf1af3858c021",
+    "node_modules/call-bound/package.json": "dcc8abb3c4ad3774234272149020cb36d7b1a3d377a419454d1e7adb368dd9c3",
+    "node_modules/call-bound/index.js": "aaf524d09b5a4f8f732a516aa1c81e6e8c5d65ae3d01bce392e8fc1ac55c14ff",
+    "node_modules/side-channel/package.json": "14da3b013c3762da85cfd8b173290285394dfa41870bc4a1e8243aaa38316f2a",
+    "node_modules/side-channel/index.js": "54f0fec2ecb069f39b17455cc77a86e5ad135138a6e6ab5f7b33dc44ed157e86",
+    "node_modules/side-channel-map/package.json": "914a8bd732b82523d95bb697eec3e6d95badc5eb13b196fb0772e59354a3ab25",
+    "node_modules/side-channel-map/index.js": "0d3a0ec34cd376a23fa4a2a159913f527f990b5541fbd513212615e910ae2ba7",
+    "node_modules/side-channel-weakmap/package.json": "8c11f0a1c6cfa549588d991a5cb1b04d62953277ed29f47463d415d5946388a8",
+    "node_modules/side-channel-weakmap/index.js": "4421d4533c6e1585d01da3ad592c53dd427b0367f81474c59590b6153f119010",
+    "node_modules/get-intrinsic/package.json": "4024f3aaa666a7fbb8fb240b940da0eed54713a194aa711c03bd49ecd083ee58",
+    "node_modules/get-intrinsic/index.js": "9d7ffea461b855b2425a1bc0c15058ebc8c6af545f7fec4afbe062fa38c0fd47",
+    "node_modules/express/node_modules/qs/lib/stringify.js": "4573ecea7b9d556ecff13cb9db249d88b39235b742553d27296ad853338b0a5a",
+    "node_modules/express/node_modules/qs/lib/parse.js": "8ce98dda1b27600cdd4ebdf86a7d712f02de843679a89023d08156434f00aa76",
+    "node_modules/express/node_modules/qs/package.json": "044da82330f7dd2c812f511288fe99e5a4d908ca8a6881583822114a119e6a64",
+    "node_modules/express/node_modules/qs/lib/index.js": "8f4e02eef6ccc43f2b7448c18ae209281c8e9af9807cad491df67450e3817a95",
+    "node_modules/express/node_modules/qs/lib/utils.js": "5075acbf3fd44c1f12f79cfbf28d11879912c3b340cbae041c04e2ad19288127",
+    "node_modules/express/node_modules/qs/lib/formats.js": "d4e3de8b5a4c94865d8acd6f1c7538144732d466769661160bc0bf6ec9db3f4f"
+  },
+  "checks": [
+    "Five targeted cases via node, VM and CLI, tsc clean. Rechecked pinned archive hashes and complete 689-file fixture digest.",
+    "Two independent controls in review-controls.txt verify both raw strings against Node and correlated TYPE on merged VM and CLI graphs. Independently checked skipped Express branch and active path.dirname AST span, final two tty.isatty effects."
+  ],
+  "limitations": [
+    "ASCII and epoch only. Full Express import remains unsupported at view.js physical line 25."
+  ]
+}

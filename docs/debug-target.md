@@ -438,3 +438,7 @@ A numeric Date can reach the ISO formatter through the saved prototype method. P
 ## Ordered right shift and bitwise AND
 
 Bitwise operations used in UTF-8 encoding now preserve signed shifts, mask bounds and conversion order.
+
+## Conditional query serialization with dates
+
+The complete qs import reaches Express View and a conditional date or string can be serialized under a single key.

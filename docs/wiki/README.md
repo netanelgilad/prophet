@@ -364,3 +364,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P213 Numeric Date slots and ISO serialization](../agent-tasks/P213-date-iso/task.md) — Numeric construction can retain an invalid Date. Reading its time and producing an ISO string have different outcomes.
 
 - [P214 Ordered right shift and bitwise AND](../agent-tasks/P214-bitwise/task.md) — Symbol errors must respect both operand evaluations and earlier conversion hooks. A right symbol cannot skip the conversion on the left.
+
+- [P215 Conditional query serialization with dates](../agent-tasks/P215-qs-stringify/task.md) — The default serializer calls a captured method on a Date. Getter and method lookup alone do not exercise its receiver.
