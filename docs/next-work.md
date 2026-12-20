@@ -1,8 +1,8 @@
-# Next work after P226
+# Next work after P227
 
 ## Current checkpoint
 
-Exercise middleware query parsing and its downstream caller effects.
+Follow a nested key through the same parser and measure retained graph cost.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

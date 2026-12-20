@@ -486,3 +486,7 @@ File stats retain the wrapper prototype and the native modification Date. The et
 ## Finite conditional array layouts in joins
 
 The merged Unicode example proves both expected values and refutes the swapped pair. Different loop counts need distinct layouts.
+
+## Query middleware conditions and transitive import history
+
+Pinned query middleware makes one additional caller read feasible only for the open ticket. The module import separately reaches send.

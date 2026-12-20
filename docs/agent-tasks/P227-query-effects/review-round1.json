@@ -1,0 +1,22 @@
+{
+  "task": "P227",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "b36d90d7ed14491820b4667fcf90baf6f69c46e3",
+  "head": "e8a00d1731e2f25e702a9f5849e65694e47249ef",
+  "verified": "e8a00d1731e2f25e702a9f5849e65694e47249ef",
+  "before": {
+    "test/express-import.spec.ts": "568cf686473d50ff55b0f24e1daed48a7a3d65517dba271948ddba3d18150d1a"
+  },
+  "after": {
+    "test/express-import.spec.ts": "568cf686473d50ff55b0f24e1daed48a7a3d65517dba271948ddba3d18150d1a"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Pinned Express 4.22.1 689-file fixture; tsc and direct query middleware passed. Independent pinned native process.env proxy counted 1069 DEBUG_MIME accesses before util.inherits(SendStream,Stream), matching exact number of extensions in mime/types.json. VM emitted 1069 paired get calls returning undefined, then the attempted util.inherits. Reversed query condition and changed label preserved exact branch-specific native and VM read order and values."
+  ],
+  "limitations": [
+    "Two CLI comparisons failed in review-focused.log with ENOBUFS at child process capture limit 32 MiB."
+  ]
+}

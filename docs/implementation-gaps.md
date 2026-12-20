@@ -3755,3 +3755,9 @@ No stable gap closes.
 SYM-001 and LIB-001 retain unclassified arrays, unknown inherited slots, conversion hooks and unbounded layout sizes. Reconstruction requires known storage with at most 65536 positions and shares the existing join budgets. See the [survey](agent-tasks/P226-join-layouts/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P226-join-layouts/test262-inventory.json).
 No stable gap closes.
+
+## P227 reconciliation — Query middleware conditions and transitive import history
+
+LIB-001 and REPORT-001 retain incomplete stream inheritance and large graph storage. This is direct middleware invocation under two URL choices with no request transport. Repeated property snapshots can dominate output size.
+TEST-001 retains [46 historical skips](agent-tasks/P227-query-effects/test262-inventory.json).
+No stable gap closes.

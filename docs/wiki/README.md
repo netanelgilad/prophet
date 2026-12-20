@@ -388,3 +388,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P225 Filesystem Stats identity and Date observations](../agent-tasks/P225-stats-identity/task.md) — The underlying timestamp is useful for checking capture consistency. Reading the Date as Node exposes it avoids truncating away a rounding difference.
 
 - [P226 Finite conditional array layouts in joins](../agent-tasks/P226-join-layouts/task.md) — Use current presence, length and stored values under each branch. Reconstructing an impossible dense array can drop effects.
+
+- [P227 Query middleware conditions and transitive import history](../agent-tasks/P227-query-effects/task.md) — Correlate the input, read history and returned label on each path. A set of possible strings alone loses that relation.

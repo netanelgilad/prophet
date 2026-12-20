@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P227 Query middleware conditions and transitive import history
+
+[Task](P227-query-effects/task.md), [review](P227-query-effects/review.md)
+and [validation](P227-query-effects/evidence.json). Codex root checked the caller effect sequence and raised the CLI test buffer after measuring complete graph output.
+Codex exec_review independently reviewed the change.
+
 ## P226 Finite conditional array layouts in joins
 
 [Task](P226-join-layouts/task.md), [review](P226-join-layouts/review.md)
