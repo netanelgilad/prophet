@@ -368,7 +368,7 @@ test("finite alternatives retain the selected prototype and instanceof result",(
 
 for(const op of [
   "x.length", "x[0]", "x.toString()", "x.missing", "x.parent", "x.length=5", "x[0]=2", "x.missing=1",
-  "x.toString=1", "x.parent=2", "x.__proto__=null", "'length' in x", "Object.keys(p)",
+  "x.constructor=1", "x.parent=2", "x.__proto__=null", "'length' in x", "Object.keys(p)",
   "Object.getOwnPropertyDescriptor(p,'toString')", "p.toString=1", "Object.create(copy)", "Object.create(bytes)",
   "Object.create(Object.getPrototypeOf(p))", "Object.create(p,bytes)", "Object.create(null,{test:p})"
 ])test("Buffer prototype admission preserves sibling guards for "+op,()=>{
@@ -382,4 +382,14 @@ for(const op of [
   if(!isForkedCompletion(done))throw Error("Expected a guarded Buffer branch");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("a Buffer prototype child may shadow the known writable toString data method",()=>{
+  const body=`
+    const p=Buffer.prototype, method=p.toString, first=Object.create(p), second=Object.create(p);
+    first.toString=function(){return "child";};
+    module.exports=first.toString()==="child" && second.toString===method && p.toString===method;
+  `;
+  expect(native(body)).toBe(true);
+  expect(load(body,{Buffer:createBufferModule().Buffer}).value).toMatchObject({value:true});
 });

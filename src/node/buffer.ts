@@ -1,5 +1,5 @@
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError, captureExecutionBoundary } from "../execution-context/analysis-failure";
-import { opaqueReference } from "../execution-context/opaque-reference";
+import { opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -108,7 +108,12 @@ export function getBufferPrototype(): TESObject {
     unknownProperties: "Buffer and Uint8Array prototype API",
     unmodeledPropertyWrites: ["toString"], unmodeledOwnPropertyInspection: "Buffer prototype descriptors"
   });
-  return opaqueReference(markUnsupportedBoundaryObject(bufferPrototype));
+  opaqueReference(markUnsupportedBoundaryObject(bufferPrototype));
+  // Object.create can retain this identity without reading any descriptors.
+  // Node 24.21.0 has a writable toString data method here. A child may
+  // shadow that key without assuming anything else about the typed array chain.
+  registerOpaquePrototype(bufferPrototype, ["toString"]);
+  return bufferPrototype;
 }
 
 /** Embedding input: fresh Buffer identity with copied, concrete unsigned bytes.
