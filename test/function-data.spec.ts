@@ -1,3 +1,5 @@
+import { createHash } from "crypto";
+import { readFileSync } from "fs";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
@@ -5,7 +7,7 @@ import { opaqueReference } from "../src/execution-context/opaque-reference";
 import { ESObject } from "../src/Object";
 import { resolveBoolean } from "../src/symbolic";
 import { TESBoolean, Undefined } from "../src/types";
-import { assertPinnedNode, compareModule } from "./commonjs/oracle";
+import { assertPinnedNode, compareModule, compareModuleGraph } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
 
@@ -131,4 +133,29 @@ test("opaque descriptor sources and augmented function targets do not become ord
   }
   opaqueReference(initial.value.scope.f);
   expect(evaluateCode('Object.defineProperty(f,"x",{value:1});',initial)[0]).toMatchObject({kind:"unsupported"});
+});
+
+test("merge-descriptors 1.0.3 copies fresh data to an ordinary function and skips existing fields",()=>{
+  const files:{[file:string]:string}={"entry.cjs":`
+    const merge=require("merge-descriptors");
+    function app(){return 42;}
+    app.label="original";
+    const data={label:"replacement",constructor:function Base(){},on:function(){return this;},_events:undefined};
+    Object.defineProperty(data,"hidden",{value:3});
+    const same=merge(app,data,false);
+    const d=Object.getOwnPropertyDescriptor(app,"hidden");
+    module.exports=same===app && app()===42 && app.label==="original" && app.constructor===data.constructor &&
+      app.on()===app && app.hasOwnProperty("_events") && app._events===undefined &&
+      d.value===3 && !d.writable && !d.enumerable && !d.configurable;
+  `};
+  for(const [name,hash] of [
+    ["package.json","6321e7d658510186de8976bd577ef59a1dcc4f1371d238ce2e676e484d1ebbed"],
+    ["index.js","5e15ebd1a4719ebe9c54b07ec135a60e18b070218ff2858e14baf0761271ffda"]
+  ]){
+    const file="node_modules/merge-descriptors/"+name;
+    const content=readFileSync(file);
+    expect(createHash("sha256").update(content).digest("hex")).toBe(hash);
+    files[file]=content.toString();
+  }
+  expect(compareModuleGraph(files).loaded).toMatchObject({value:true});
 });

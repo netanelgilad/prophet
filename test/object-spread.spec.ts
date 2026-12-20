@@ -362,7 +362,14 @@ test("array keys are known independently of object spread", () => {
   expect(ctx.value.scope.result).toMatchObject({value:true});
 });
 
-for (const source of ["function() {}", "Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
+for (const code of ["const copy = {...(function() {})};", "Object.keys(function() {});"]) {
+  test("function metadata enumeration stays explicitly unsupported: " + code, () => {
+    expect(evaluateCode(code, nodeInitialExecutionContext)[0])
+      .toMatchObject({ type: "ExecutionBoundary", kind: "unsupported", message: expect.stringMatching(/enumeration/) });
+  });
+}
+
+for (const source of ["Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
   test(`unmodeled descriptor layouts cannot be guessed from a VM property dictionary: ${source}`, () => {
     expect(() => evaluateCode(`const copy = { ...(${source}) };`, nodeInitialExecutionContext))
       .toThrow(/enumerat|spread|propert/i);
