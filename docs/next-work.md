@@ -1,8 +1,8 @@
-# Next work after P213
+# Next work after P214
 
 ## Current checkpoint
 
-Exercise the default date serializer through unchanged qs.stringify.
+Check the three multibyte encoder branches in the pinned query package.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

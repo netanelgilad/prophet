@@ -1,0 +1,33 @@
+{
+  "task": "P214",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "b4336bbecead6bba3225622b301d700c072aea6f",
+  "head": "f7ef73e7435408a13133e97ee7f78d055ecfcfa5",
+  "verified": "f7ef73e7435408a13133e97ee7f78d055ecfcfa5",
+  "before": {
+    "src/ASTResolvers.ts": "44f9fa74e5ddae8b6a74dd1c4e4b8fae89f4f84d5157608bfdc3ae7bb86467fe",
+    "src/conversion/classifiedNumber.ts": "f706d88ca0f86d01524b1694db2c4b7e2c53832b18e521b5986fd723b701617f",
+    "src/number/bitwise-binary.ts": "84e8692fdffea973b8b6f7e9201a8362cd447b0181db5d620236bc9c1633439f",
+    "src/operators.ts": "835a9c42c903702b076ea7279ad8bf2fe1c6787f57383a4434f1321159cab1b3",
+    "test/bitwise-binary.spec.ts": "cf53fdd258545cb22d32819076205b3e081c2b38775c150edc938d3cb71bbd88",
+    "test/test262.spec.ts": "4e67fb62269a724670ac939674908a7ba8c029ab7c5ffc775994badfff0ea2af",
+    "test/test262/README.md": "ee61ac17aa74cd3b06a29d25403195ec723f0edd0807a0193674367aff65490f"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "44f9fa74e5ddae8b6a74dd1c4e4b8fae89f4f84d5157608bfdc3ae7bb86467fe",
+    "src/conversion/classifiedNumber.ts": "f706d88ca0f86d01524b1694db2c4b7e2c53832b18e521b5986fd723b701617f",
+    "src/number/bitwise-binary.ts": "84e8692fdffea973b8b6f7e9201a8362cd447b0181db5d620236bc9c1633439f",
+    "src/operators.ts": "835a9c42c903702b076ea7279ad8bf2fe1c6787f57383a4434f1321159cab1b3",
+    "test/bitwise-binary.spec.ts": "cf53fdd258545cb22d32819076205b3e081c2b38775c150edc938d3cb71bbd88",
+    "test/test262.spec.ts": "4e67fb62269a724670ac939674908a7ba8c029ab7c5ffc775994badfff0ea2af",
+    "test/test262/README.md": "ee61ac17aa74cd3b06a29d25403195ec723f0edd0807a0193674367aff65490f"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed concrete shift masking, sign bounds, known mask bounds, left-to-right conversion and symbolic compound writes. Passed 256 additional mixed compound assignment controls in pinned Node. The combined run passed both targeted suites and caught two Test262 String.match failures independently traced to the earlier numeric prototype change. P219 correction required before publication."
+  ],
+  "limitations": [
+    "BigInt and unclassified conversion boundaries remain. Keep the documented Node differences for compound assignments. This approval covers the operator changes only."
+  ]
+}

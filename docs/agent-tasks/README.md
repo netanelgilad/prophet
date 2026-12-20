@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P214 Ordered right shift and bitwise AND
+
+[Task](P214-bitwise/task.md), [review](P214-bitwise/review.md)
+and [validation](P214-bitwise/evidence.json). Codex lookahead_review implemented signed right shift, bitwise AND and their compound assignments.
+Codex root independently reviewed the change.
+
 ## P213 Numeric Date slots and ISO serialization
 
 [Task](P213-date-iso/task.md), [review](P213-date-iso/review.md)

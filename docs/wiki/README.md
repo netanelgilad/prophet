@@ -362,3 +362,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P212 Conditional overflow markers and percent encoding](../agent-tasks/P212-qs-overflow/task.md) — Two equivalent caller expressions can expose different precision in the VM. Keep the merged form as a regression target.
 
 - [P213 Numeric Date slots and ISO serialization](../agent-tasks/P213-date-iso/task.md) — Numeric construction can retain an invalid Date. Reading its time and producing an ISO string have different outcomes.
+
+- [P214 Ordered right shift and bitwise AND](../agent-tasks/P214-bitwise/task.md) — Symbol errors must respect both operand evaluations and earlier conversion hooks. A right symbol cannot skip the conversion on the left.

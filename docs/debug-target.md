@@ -434,3 +434,7 @@ The hexadecimal table completes. The independent marker and encoding checks expo
 ## Numeric Date slots and ISO serialization
 
 A numeric Date can reach the ISO formatter through the saved prototype method. Private identity and invalid date behavior matter even when no clock is read.
+
+## Ordered right shift and bitwise AND
+
+Bitwise operations used in UTF-8 encoding now preserve signed shifts, mask bounds and conversion order.

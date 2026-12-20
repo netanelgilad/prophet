@@ -3677,3 +3677,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain clock access, date parsing, local time and component constructors, mutations and unknown receiver brands. File observations still require finite timestamps within range. See the [survey](agent-tasks/P213-date-iso/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P213-date-iso/test262-inventory.json).
 No stable gap closes.
+
+## P214 reconciliation — Ordered right shift and bitwise AND
+
+LIB-001 and SYM-001 retain BigInt, exotic conversion and open word precision. TEST-001 keeps the recorded Node differences in test/test262/README.md. See the [survey](agent-tasks/P214-bitwise/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P214-bitwise/test262-inventory.json).
+No stable gap closes.

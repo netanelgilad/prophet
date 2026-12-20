@@ -1350,3 +1350,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P212](agent-tasks/P212-qs-overflow/task.md) Model the missing date serializer and recover finite choices inside join.
 
 [P213](agent-tasks/P213-date-iso/task.md) Exercise the default date serializer through unchanged qs.stringify.
+
+[P214](agent-tasks/P214-bitwise/task.md) Check the three multibyte encoder branches in the pinned query package.
