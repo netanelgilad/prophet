@@ -3863,3 +3863,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain native construction, hidden stream prototypes and unsupported request methods. This does not establish arbitrary stream or listener behavior.
 TEST-001 retains [46 historical skips](agent-tasks/P244-server-response/test262-inventory.json).
 No stable gap closes.
+
+## P245 reconciliation — Legacy HTTP and HTTPS URL parsing
+
+HTTP-005 and LIB-001 retain credentials, IPv6, internationalized hosts and unusual URL forms. A parsed port does not prove a valid connection. Initialization with read-only or uncertain inherited fields may stop.
+TEST-001 retains [46 historical skips](agent-tasks/P245-http-url/test262-inventory.json).
+No stable gap closes.

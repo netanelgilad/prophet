@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P245 Legacy HTTP and HTTPS URL parsing
+
+[Task](P245-http-url/task.md), [review](P245-http-url/review.md)
+and [validation](P245-http-url/evidence.json). Codex uppercase_review modeled bounded HTTP authorities and corrected inherited writes after Codex lookahead_review found a mismatch.
+Codex lookahead_review independently reviewed the change.
+
 ## P244 Response prototype identity and protected message chains
 
 [Task](P244-server-response/task.md), [review](P244-server-response/review.md)

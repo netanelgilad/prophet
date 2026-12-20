@@ -1,0 +1,30 @@
+{
+  "task": "P245",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "head": "a8387b831ce8b36e03f56cfc48ba1c20e933f98d",
+  "verified": "a8387b831ce8b36e03f56cfc48ba1c20e933f98d",
+  "base": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "before": {
+    "src/node/url.ts": "7fcee9ba51a4a659ab1351fab5944283fa9fd9ad7238a195df00f18e358d1caf",
+    "test/node-url.spec.ts": "2660517a55be89f46c82f5b769816de821aab0b2e9da0ad4b30c382ffe110b71"
+  },
+  "after": {
+    "src/node/url.ts": "7fcee9ba51a4a659ab1351fab5944283fa9fd9ad7238a195df00f18e358d1caf",
+    "test/node-url.spec.ts": "2660517a55be89f46c82f5b769816de821aab0b2e9da0ad4b30c382ffe110b71"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Checked independent archive of frozen source, no tracked edits. All 1133 admitted HTTP(S) numeric host, mixed case, 255-character, port and suffix cases matched all twelve parsed fields and own order against pinned Node v24.21.0, both values of slashesDenoteHost.",
+    "Nine sibling controls exercising reserved native methods, inherited legacy names, extension mutation, keys, descriptors and String.prototype.toLowerCase replacement retained typed unknowns alongside a completed sibling.",
+    "Injected nonwritable Object.prototype.reviewTag controls vs native strict/sloppy behavior. Direct and overridden parse and new url.Url() with nonwritable inherited host/protocol/slashes.",
+    "Test Suites: 9 passed, 9 total",
+    "Tests:       274 passed, 274 total",
+    "Typecheck passed. Updated descriptor checks and strict/sloppy outcomes retained."
+  ],
+  "limitations": [
+    "Legacy Node URL parsing only. No URL transport, DNS, IDNA, credentials, unusual authorities, query-object parsing or broader URL methods asserted.",
+    "Joined intrinsic mutations can conservatively stop a full joined checkpoint, as with charCodeAt. Native comparisons are finite. Unmodified form-data integration owned by parent and outside these checks."
+  ]
+}

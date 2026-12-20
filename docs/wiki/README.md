@@ -424,3 +424,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P243 Inherited protocol and secure getters in Express](../agent-tasks/P243-express-secure/task.md) — A caller's conditional read can depend on two getters in a dependency. Both must see the supplied receiver.
 
 - [P244 Response prototype identity and protected message chains](../agent-tasks/P244-server-response/task.md) — Reusing a method dictionary as prototype storage can overwrite an unrelated host constructor.
+
+- [P245 Legacy HTTP and HTTPS URL parsing](../agent-tasks/P245-http-url/task.md) — A parsed URL remains an object with a live prototype. Native initialization cannot safely bypass inherited constraints.

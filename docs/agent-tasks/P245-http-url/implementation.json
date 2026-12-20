@@ -1,0 +1,33 @@
+{
+  "task": "P245",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "a8387b831ce8b36e03f56cfc48ba1c20e933f98d",
+  "head": "a8387b831ce8b36e03f56cfc48ba1c20e933f98d",
+  "base": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "parser": "39191ab270ea1a1a153456f9af167589ff63acb1",
+  "before": {
+    "src/node/url.ts": "7fcee9ba51a4a659ab1351fab5944283fa9fd9ad7238a195df00f18e358d1caf",
+    "test/node-url.spec.ts": "2660517a55be89f46c82f5b769816de821aab0b2e9da0ad4b30c382ffe110b71"
+  },
+  "after": {
+    "src/node/url.ts": "7fcee9ba51a4a659ab1351fab5944283fa9fd9ad7238a195df00f18e358d1caf",
+    "test/node-url.spec.ts": "2660517a55be89f46c82f5b769816de821aab0b2e9da0ad4b30c382ffe110b71"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Protocol cases first in spec-first.patch. 12 failed on a184395, including eight complete field checks against pinned Node, both warning locations, symbolic correlation and unsupported/accepted alternative. Original http://example.test/path rejection replaced with full result. Expanded parser checks subsequently passed.",
+    "Legacy Url ordinary-name extension spec first in spec-first-chain.patch on 39191ab, two failed. Shared registerOrdinaryNames allows reads of proven missing names to continue to the live Object.prototype. Controls compare exact prototype key inventories and writability in pinned Node. Removal of a new own extension restores inherited value. Deleting Object.prototype data remains a separate unsupported control.",
+    "Frozen candidate 270 focused tests in eight suites passed with pinned Node v24.21.0. Includes all legacy URL checks, path, host boundaries, warning jobs, stream inheritance, HTTP listen, IncomingMessage and request proxy tests. Typecheck, CLI --help and git diff --check clean.",
+    "Unmodified form-data-import spec probes on both parser-only and aggregate trees completed import/construction. Two old submit stop assertions fail as expected on both. Parser-only reaches Url headers, aggregate reaches stream.Stream.prototype _boundary for both HTTP and HTTPS. Native request calls remain intercepted by existing fixture, no transport.",
+    "Reviewer correction. Two strict/sloppy inherited non-writable extensions and six Object/Url prototype field denials were reproduced against pinned Node on ccd4535. All eight regressions now pass. Additional writable and symbolic writability control verifies the direct initialization guard. See red-correction.log, green-correction.log, frozen-correction.log."
+  ],
+  "limitations": [
+    "Case-insensitive HTTP(S) with //, printable ASCII only, no trim/backslash changes, 1-255 byte alphanumeric/hyphen dot-separated host labels (1-63 chars, no edge hyphen or xn--), optional 1-5 decimal port digits preserved verbatim. No claim of DNS or port validity, actual request success or coverage of credentials, IDNA, IPv6, unusual authority, other protocols or object query output.",
+    "Unmodeled native methods, Object legacy names, prototype extensions and descriptor operations remain guarded. Shared guards protect observable parser hooks and String.prototype methods; direct stateful receiver parsing not added.",
+    "Node API change outside Test262. Complete upstream candidates in docs/node-url.md still need broader auth/IDNA, query objects, resolve/format and Node test harness. No activation claimed. Parent owns separate form-data expectation migration and docs.",
+    "Denied or uncertain inherited initialization field descriptors stop explicitly. No exact native TypeError for that embedding configuration, and no inference past a blocked descriptor. Non-initialization writes obey the ordinary VM descriptor semantics."
+  ],
+  "initialCandidate": "ccd453533616d3906bb191fded2457f4a4f65fa5"
+}

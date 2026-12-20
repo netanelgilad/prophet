@@ -807,3 +807,7 @@ Unchanged form-data 2.3.3 loads and constructs an empty form. On the selected st
 ## Inherited protocol and secure getters in Express
 
 The unmodified Express request module computes secure via protocol. With proxy trust disabled, a caller reads LABEL only for the supplied encrypted connection. The complete import reaches express/lib/response.js line 43 after 186 dependency files and 1162 calls. It stops at the ServerResponse lookup and still returns false when loading is skipped.
+
+## Legacy HTTP and HTTPS URL parsing
+
+The legacy parser accepts a bounded printable ASCII HTTP and HTTPS domain with ordinary host labels, optional numeric port and supported suffixes. Protocol and hostname normalize while the original port digits remain observable. Unsupported authority forms stop explicitly.

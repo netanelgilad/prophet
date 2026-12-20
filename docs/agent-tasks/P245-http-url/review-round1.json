@@ -1,0 +1,28 @@
+{
+  "task": "P245",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes requested",
+  "head": "ccd453533616d3906bb191fded2457f4a4f65fa5",
+  "verified": "ccd453533616d3906bb191fded2457f4a4f65fa5",
+  "base": "a18439540879260ff665b9e7d0732e74e9366ecf",
+  "before": {
+    "src/node/url.ts": "877304a4083e7755f4dd0b2a2b94633246e7c1983820f5959eada8dc49d5441a",
+    "test/node-url.spec.ts": "a0877137d929d0c64ffca3973dc924d12568e41c00f428c37eb9f31fa7314a44"
+  },
+  "after": {
+    "src/node/url.ts": "877304a4083e7755f4dd0b2a2b94633246e7c1983820f5959eada8dc49d5441a",
+    "test/node-url.spec.ts": "a0877137d929d0c64ffca3973dc924d12568e41c00f428c37eb9f31fa7314a44"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Checked independent archive of frozen source, no tracked edits. All 1133 admitted HTTP(S) numeric host, mixed case, 255-character, port and suffix cases matched all twelve parsed fields and own order against pinned Node v24.21.0, both values of slashesDenoteHost.",
+    "Nine sibling controls exercising reserved native methods, inherited legacy names, extension mutation, keys, descriptors and String.prototype.toLowerCase replacement retained typed unknowns alongside a completed sibling.",
+    "Injected nonwritable Object.prototype.reviewTag controls vs native strict/sloppy behavior. Direct and overridden parse and new url.Url() with nonwritable inherited host/protocol/slashes.",
+    "Eight focused suites 261 passed and tsc passed. Independent nonwritable inheritance and initialization controls failed. Address both implicit missing Object.prototype link on writes and raw initialization bypass."
+  ],
+  "limitations": [
+    "Legacy Node URL parsing only. No URL transport, DNS, IDNA, credentials, unusual authorities, query-object parsing or broader URL methods asserted.",
+    "Joined intrinsic mutations can conservatively stop a full joined checkpoint, as with charCodeAt. Native comparisons are finite. Unmodified form-data integration owned by parent and outside these checks."
+  ]
+}
