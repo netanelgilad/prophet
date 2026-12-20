@@ -3899,3 +3899,9 @@ No stable gap closes.
 SYM-001 retains nonfinite and open rounding, unsupported arithmetic and distributional uncertainty. Strict endpoints are adjusted before the rounded operation. No probability claim follows. See the [survey](agent-tasks/P250-bounded-floor/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P250-bounded-floor/test262-inventory.json).
 No stable gap closes.
+
+## P251 reconciliation — Single-digit rendering and exact string lengths
+
+SYM-001 and LIB-001 retain open radix, negative or multiple-digit domains, character extraction and unknown lengths. The rule requires an explicit integer fact and a nonnegative range below the radix.
+TEST-001 retains [46 historical skips](agent-tasks/P251-symbolic-digit/test262-inventory.json).
+No stable gap closes.

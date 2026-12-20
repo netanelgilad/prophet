@@ -530,3 +530,7 @@ Fresh ordinary getters run with their original receiver on each read. Later spre
 ## Symbolic floor and representable endpoints
 
 Math.floor on a finite bounded input retains a unary expression and integer bounds. A distinct operand is preserved for each random draw.
+
+## Single-digit rendering and exact string lengths
+
+An explicitly bounded nonnegative integer below the normalized radix yields a one-unit string expression. Safe concrete lengths add exactly even with symbolic contents.

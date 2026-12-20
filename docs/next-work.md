@@ -1,8 +1,8 @@
-# Next work after P250
+# Next work after P251
 
 ## Current checkpoint
 
-Render a single provable radix digit without enumerating every possible value.
+Validate the multipart header in a real package before and after CLI transport.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,30 @@
+{
+  "task": "P251",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "head": "48434dcbeb2488581d28625ec47c9091c2020dcf",
+  "verified": "48434dcbeb2488581d28625ec47c9091c2020dcf",
+  "before": {
+    "src/boolean/ESBoolean.ts": "8615a1a2bf5f4c746e3d1889c41b7565ffa264403d13c1b5ac1666469f744625",
+    "src/number/toString.ts": "5c944bdef73956fb10f8a95283a591b213196aa58c956a2dffd874785a0a5930",
+    "src/string/concat.ts": "41246bb29f97c2a45ee6ab8d269b8bc0655df7f0349bd876178c7fbb01ef1a2d",
+    "test/symbolic-digit.spec.ts": "44f9a5773517d82bcbab13149a3cd252948a0e51c123f9fa1a1946a3e3a0d290"
+  },
+  "after": {
+    "src/boolean/ESBoolean.ts": "8615a1a2bf5f4c746e3d1889c41b7565ffa264403d13c1b5ac1666469f744625",
+    "src/number/toString.ts": "5c944bdef73956fb10f8a95283a591b213196aa58c956a2dffd874785a0a5930",
+    "src/string/concat.ts": "41246bb29f97c2a45ee6ab8d269b8bc0655df7f0349bd876178c7fbb01ef1a2d",
+    "test/symbolic-digit.spec.ts": "44f9a5773517d82bcbab13149a3cd252948a0e51c123f9fa1a1946a3e3a0d290"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Clean frozen typecheck and 187 focused tests including 14 additional checks and repeated authored controls. Symbolic strings/numbers, concat, Number.toString, booleans, receiver and radix coercion.",
+    "Pinned native all digits incl -0 in bases 2, 3, 8, 10, 16 and 36 with fractional radix truncation. VM symbolic digits concatenate with numbers in both directions and adjacent digits, truthiness exact but equality to a literal remains unknown. Open string truthiness remains unresolved, lengths 0 and 1 resolve independently.",
+    "Unsupported negative, crossing radix, fractional, missing and unbounded cases retain skipped branch and preserve only evaluated operand effects. TypeError for invalid receiver precedes radix effects, RangeError after coercion."
+  ],
+  "limitations": [
+    "P250 independent. Does not infer arbitrary radix rendering, multi-digit or negative formatting. No full suite or real package dispatch claim."
+  ]
+}

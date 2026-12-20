@@ -436,3 +436,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P249 Conditional own string names and reflection limits](../agent-tasks/P249-own-names/task.md) — Enumerating names requires complete key metadata. Reading an accessor is a different operation.
 
 - [P250 Symbolic floor and representable endpoints](../agent-tasks/P250-bounded-floor/task.md) — An open real bound can become an attained floating-point result after rounding. Use representable operands and closed output bounds.
+
+- [P251 Single-digit rendering and exact string lengths](../agent-tasks/P251-symbolic-digit/task.md) — An unknown digit has a known length. Its identity does not settle equality with another draw.

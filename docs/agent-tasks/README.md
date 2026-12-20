@@ -39,6 +39,12 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+## P251 Single-digit rendering and exact string lengths
+
+[Task](P251-symbolic-digit/task.md), [review](P251-symbolic-digit/review.md)
+and [validation](P251-symbolic-digit/evidence.json). Codex root preserved source expressions through bounded radix conversions and concatenation.
+Codex exec_review independently reviewed the change.
+
 ## P250 Symbolic floor and representable endpoints
 
 [Task](P250-bounded-floor/task.md), [review](P250-bounded-floor/review.md)
