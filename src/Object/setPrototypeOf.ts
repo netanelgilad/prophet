@@ -108,6 +108,38 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
     if (!("value" in d) || !d.enumerable) return unsupported();
     return d.value;
   }
+  // Knowledge can refer back to its subject. Validate scalar fact operands
+  // iteratively; walking through that cycle recursively would never terminate.
+  const checkedFacts = new Set<object>();
+  const pending: Any[] = [];
+  function verifyFacts(facts: unknown) {
+    if (facts === undefined) return;
+    if (!Array.isArray(facts) || Object.getPrototypeOf(facts) !== Array.prototype ||
+        Reflect.ownKeys(facts).length !== facts.length + 1) return unsupported();
+    if (checkedFacts.has(facts)) return;
+    checkedFacts.add(facts);
+    for (let i = 0; i < facts.length; i++) {
+      charge();
+      const fact = data(facts, String(i));
+      if (!fact || typeof fact !== "object" || Object.getPrototypeOf(fact) !== Object.prototype) return unsupported();
+      const operand = (name: string, type = "number") => {
+        const item = data(fact, name);
+        if (data(item, "type") !== type) return unsupported();
+        pending.push(item);
+      };
+      switch (data(fact, "kind")) {
+        case "finite": case "notNaN": case "integer": operand("subject"); break;
+        case "order":
+          if (typeof data(fact, "strict") !== "boolean") return unsupported();
+          operand("left"); operand("right"); break;
+        case "truth":
+          if (typeof data(fact, "truth") !== "boolean") return unsupported();
+          operand("condition", "boolean"); break;
+        // No validated collection region model in this internal-link walk.
+        default: return unsupported();
+      }
+    }
+  }
   function verify(value: Any) {
     const kind = data(value, "type");
     if (typeof kind !== "string") return unsupported();
@@ -117,9 +149,7 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
     const scalar = data(value, "value");
     if (kind === "boolean" && scalar !== undefined && typeof scalar !== "boolean" ||
         kind === "number" && scalar !== undefined && typeof scalar !== "number") return unsupported();
-    const facts = data(value, "knowledge");
-    if (facts !== undefined && (!Array.isArray(facts) || Object.getPrototypeOf(facts) !== Array.prototype ||
-        Object.prototype.hasOwnProperty.call(facts, "forEach"))) return unsupported();
+    verifyFacts(data(value, "knowledge"));
     const expression = data(value, "expression");
     if (expression === undefined) {
       if (kind === "choice") return unsupported();
@@ -175,6 +205,7 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
     }
     const link = prototypeOf(value, branch);
     assertJoinedExpression(link, charge, unsupported, verify);
+    while (pending.length) assertJoinedExpression(pending.pop()!, charge, unsupported, verify);
     return link;
   };
   const visit = (link: Any, branch: TExecutionContext, seen: Any[]): BranchResult => {

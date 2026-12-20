@@ -176,3 +176,46 @@ test("a guarded numeric comparison still selects a live ordinary link",()=>{
   expect(done).toBe(Undefined);
   expect(current.value.scope.proof).toMatchObject({value:true});
 });
+
+for(const mode of ["array entry","flag array","iterator","array method","fact getter","subject getter",
+  "subject value","order endpoint","order strict","bad subject","missing fact"]){
+  test("supplied prototype guard facts use ordinary records: "+mode,()=>{
+    let reads=0;
+    function trap(){reads++;throw Error("unexpected fact read");}
+    const operand=ESNumber(),flag=ESBoolean(),parent=ESObject();
+    const subject=ESNumber(),fact:any={kind:"finite",subject},facts=[fact];
+    if(mode==="array entry"||mode==="flag array")Object.defineProperty(facts,"0",{get:trap});
+    if(mode==="iterator")Object.defineProperty(facts,Symbol.iterator,{get:trap});
+    if(mode==="array method")Object.defineProperty(facts,"some",{get:trap});
+    if(mode==="fact getter")Object.defineProperty(fact,"kind",{get:trap});
+    if(mode==="subject getter")Object.defineProperty(fact,"subject",{get:trap});
+    if(mode==="subject value")Object.defineProperty(subject,"value",{get:trap});
+    if(mode==="bad subject")fact.subject=ESBoolean();
+    if(mode==="missing fact")delete facts[0];
+    if(mode.startsWith("order")){
+      Object.assign(fact,{kind:"order",left:operand,right:subject,strict:true});
+      Object.defineProperty(fact,mode==="order strict"?"strict":"right",{get:trap});
+    }
+    if(mode==="flag array")flag.knowledge=facts;else operand.knowledge=facts;
+    flag.expression={kind:"compare",operator:"<",left:operand,right:ESNumber(7)};
+    const entry:any={properties:parent.properties,functionPrototype:{type:"choice",expression:{
+      kind:"select",condition:flag,consequent:ESObject(),alternate:ESNull}}};
+    const context=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[parent,entry]])});
+    const [done]=evaluateCode("Object.setPrototypeOf({},parent);",setVariablesInScope(context,{parent}));
+    expect(reads).toBe(0);
+    expect(done).toMatchObject({kind:"unsupported"});
+  });
+}
+
+test("bounded numeric facts on joined links do not rule out either side",()=>{
+  const [done,after]=evaluateCode(`
+    const n=Math.random(),a={},b={},p={x:1};
+    if(n<0.5)Object.setPrototypeOf(a,p);
+    Object.setPrototypeOf(b,a);
+    const changed=b.x===1;
+    const proof=n<0.5?changed:!changed;
+  `,nodeInitialExecutionContext);
+  expect(done).toBe(Undefined);
+  expect(after.value.scope.proof).toMatchObject({value:true});
+  expect(resolveBoolean(after.value.scope.changed as TESBoolean,after.value.knowledge)).toBeUndefined();
+});
