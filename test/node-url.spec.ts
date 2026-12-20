@@ -41,9 +41,9 @@ function compare(body: string, expected: string | boolean) {
   return result;
 }
 
-function compareFields(input: string, expected: { [name: string]: string | null }, flags = "") {
+function compareFields(input: string, expected: { [name: string]: string | boolean | null }, flags = "") {
   const body = `module.exports = url.parse(${JSON.stringify(input)}${flags});`;
-  const complete: { [name: string]: string | null } = {};
+  const complete: { [name: string]: string | boolean | null } = {};
   for (const field of fields) complete[field] = null;
   Object.assign(complete, expected);
   withModuleFixture(source(body), filename => {
@@ -55,7 +55,7 @@ function compareFields(input: string, expected: { [name: string]: string | null 
   const properties = getProperties(result.value, result.context);
   expect(Object.keys(properties)).toEqual(fields);
   for (const field of fields) expect(properties[field]).toMatchObject(complete[field] === null ?
-    { type: "null" } : { type: "string", value: complete[field] });
+    { type: "null" } : { type: typeof complete[field], value: complete[field] });
   const pending = result.model.warnings.inspectPending(result.context);
   expect(pending).toHaveLength(1);
   expect(pending[0].warnings).toHaveLength(1);
@@ -216,7 +216,7 @@ test("a call without source metadata cannot invent warning eligibility", () => {
 });
 
 for (const body of [
-  'url.parse("http://example.test/path");', 'url.parse("mailto:user@example.test");',
+  'url.parse("mailto:user@example.test");',
   'url.parse("//host/path", false, true);', 'url.parse("//user@host/path");',
   'url.parse("/path?x=1", true);',
   'url.parse("/path").format();', 'url.parse("/path").parse("/other");',
@@ -427,4 +427,99 @@ test("callback dispatch sees three arguments, ignores a fourth and shares ordina
     };
     module.exports = url.parse("/x").query && url.parse("/x",undefined,undefined,4).query;
   `, true);
+});
+
+for (const [input, protocol, hostname, port, pathname, search, hash] of [
+  ["http://example.test/path", "http:", "example.test", null, "/path", null, null],
+  ["https://uploads.invalid/test", "https:", "uploads.invalid", null, "/test", null, null],
+  ["https://localhost", "https:", "localhost", null, "/", null, null],
+  ["http://127.0.0.1:80?x", "http:", "127.0.0.1", "80", "/", "?x", null],
+  ["HTTP://AA-2.Example:0#?", "http:", "aa-2.example", "0", "/", null, "#?"],
+  ["HtTpS://ONE.TEST:00443/a b?x=#z", "https:", "one.test", "00443", "/a%20b", "?x=", "#z"],
+  ["https://a:65536//b/../c%2f@d?#", "https:", "a", "65536", "//b/../c%2f@d", "?", "#"],
+  ["https://two.test:443/'?p=<x>#a b", "https:", "two.test", "443", "/%27", "?p=%3Cx%3E", "#a%20b"]
+] as Array<[string, string, string, string | null, string, string | null, string | null]>) {
+  test("legacy HTTP URL keeps authority and string fields for " + input, () => {
+    const host = hostname + (port === null ? "" : ":" + port);
+    const path = pathname + (search || "");
+    compareFields(input, { protocol, slashes: true, hostname, port, host, pathname, search,
+      query: search === null ? null : search.slice(1), hash, path, href: protocol + "//" + host + path + (hash || "") });
+  });
+}
+
+test("HTTP URL parsing preserves protocol, port and query correlation for symbolic input", () => {
+  const body = `
+    const p = url.parse(selected ? "https://a.invalid?token" : "http://b.invalid:8080/send", false, true);
+    module.exports = { proved: p instanceof url.Url && p.slashes === true && p.auth === null &&
+      (selected ? p.hostname === "a.invalid" && p.port === null && p.path === "/?token" :
+        p.host === "b.invalid:8080" && p.port === "8080" && p.query === null),
+      uncertain: p.protocol === "https:", swapped: selected ? p.protocol === "http:" : p.protocol === "https:" };
+  `;
+  for (const choice of [true, false]) {
+    compare(`const selected = ${choice};${body}module.exports = module.exports.proved && !module.exports.swapped;`, true);
+  }
+  const { value, context } = load(body, { selected: ESBoolean() });
+  if (!isESObject(value)) throw new Error("Expected proof object");
+  const properties = getProperties(value, context);
+  for (const [field, expected] of [["proved", true], ["uncertain", undefined], ["swapped", false]] as Array<[string, boolean | undefined]>) {
+    expect(resolveBoolean(properties[field] as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBe(expected);
+  }
+});
+
+for (const input of ["http:/a", "http:abc", "http:///x", "http://a:b@host", "https://user@test",
+  "http://[::1]/", "https://é.test", "http://xn--a.example", "https://a%20b", "http://a:",
+  "https://a:foo", "http://a:123456", "http://a..b", "http://a./", "http://a\\b", "https://a/a\tb",
+  "http://" + "a".repeat(64), "http://" + "x.".repeat(130) + "test", "http://a/é"]) {
+  test("unmodeled HTTP URL remains explicit for " + input, () => {
+    expect(load(`url.parse(${JSON.stringify(input)});`).value)
+      .toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  });
+}
+
+for (const target of ["String.prototype.toLowerCase", "url.Url.prototype.parseHost", "url.Url.prototype.format",
+  "RegExp.prototype.exec", "RegExp.prototype.test"]) {
+  test("legacy HTTP URL stops for a changed " + target, () => {
+    expect(load(target + ' = function() { throw "changed"; }; url.parse("http://example.test/path");').value)
+      .toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  });
+}
+
+for (const dependency of [false, true]) {
+  test("HTTP URL warnings respect source and remain once-only in dependency=" + dependency, () => {
+    const body = 'url.parse("https://a.test"); url.parse("http://b.test"); module.exports = true;';
+    expect(nativeWarnings(body, dependency)).toEqual({ immediate: 0, warnings: dependency ? [] :
+      [{ name: "DeprecationWarning", code: "DEP0169" }] });
+    const { value, model, context } = load(body, {}, dependency ? "/app/node_modules/pkg/index.js" : "/app/url.cjs");
+    expect(value).toMatchObject({ type: "boolean", value: true });
+    expect(model.warnings.inspectPending(context)[0].warnings).toHaveLength(dependency ? 0 : 1);
+  });
+}
+
+test("unknown authority leaves the ordinary HTTP URL branch and warning intact", () => {
+  const model = createLegacyURLModel();
+  const initial = ExecutionContext({ ...nodeInitialExecutionContext.value,
+    global: ESObject({ ...nodeInitialExecutionContext.value.global.properties, flag: ESBoolean() }) });
+  const file = "/app/url.cjs";
+  const [done] = createCommonJSLoader({ [file]: source(`
+    module.exports = url.parse(flag ? "https://a:bad" : "http://ok.test").host;
+  `) }, { builtins: { url: model.module } }).load(file, initial);
+  if (!isForkedCompletion(done)) throw Error("Expected conditional URL boundary");
+  expect(done.consequent[0]).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  expect(done.alternate[0]).toMatchObject({ type: "string", value: "ok.test" });
+  for (const [, branch] of [done.consequent, done.alternate]) {
+    expect(model.warnings.inspectPending(branch)[0].warnings).toHaveLength(1);
+  }
+});
+
+test("legacy URL path-only parsing does not consult toLowerCase", () => {
+  compare('String.prototype.toLowerCase = function(){throw "changed";}; module.exports = url.parse("/ONE").path;', "/ONE");
+});
+
+test("HTTP parsing keeps literal escaped delimiters and escapes ASCII in all suffix fields", () => {
+  const raw = " !\"$%&'()*+,-./:;<=>@[]^_`{|}~%3F%23";
+  const escaped = "%20!%22$%&%27()*+,-./:;%3C=%3E@[]%5E_%60%7B%7C%7D~%3F%23";
+  compareFields("http://a/" + raw + "?" + raw + "#" + raw,
+    { protocol: "http:", slashes: true, host: "a", hostname: "a", pathname: "/" + escaped,
+      search: "?" + escaped, query: escaped, hash: "#" + escaped, path: "/" + escaped + "?" + escaped,
+      href: "http://a/" + escaped + "?" + escaped + "#" + escaped });
 });

@@ -41,10 +41,28 @@ function callable(value: Any) {
 const fieldNames = ["protocol", "slashes", "auth", "host", "port", "hostname",
   "hash", "search", "query", "pathname", "path", "href"];
 
-// This is the path-only subset of pinned Node's legacy algorithm, not WHATWG
+// Recognize a bounded authority syntax, without claiming DNS, port validity,
+// or transport availability. Preserve the port text even for default ports.
+// Leave credentials, IDNA, unusual delimiters and host repair to a later model.
+function httpAuthority(input: string) {
+  if (/[^\x20-\x7e]|\\/.test(input)) return unsupported("HTTP URL characters");
+  const match = /^(https?:)\/\/([a-z0-9.-]{1,255})(?::([0-9]{1,5}))?(?=[/?#]|$)/i.exec(input);
+  if (!match) return unsupported("HTTP URL authority");
+  const hostname = match[2].toLowerCase();
+  for (const label of hostname.split(".")) {
+    if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label) || label.startsWith("xn--")) {
+      return unsupported("HTTP URL host label");
+    }
+  }
+  const port = match[3] || null;
+  return { protocol: match[1].toLowerCase(), hostname, port, host: hostname + (port ? ":" + port : ""),
+    suffix: input.slice(match[0].length) };
+}
+
+// This is a subset of pinned Node's legacy algorithm, not WHATWG
 // URL parsing. In particular its fast path skips escaping, while its slow path
 // escapes a fixed ASCII set, preserving percent sequences and UTF-16 units.
-function parsePath(input: string, slashesDenoteHost: boolean) {
+function parseLegacyURL(input: string, slashesDenoteHost: boolean) {
   const whitespace = (index: number) => input.charCodeAt(index) < 33 ||
     input.charCodeAt(index) === 0xa0 || input.charCodeAt(index) === 0xfeff;
   let first = 0, last = input.length;
@@ -67,8 +85,19 @@ function parsePath(input: string, slashesDenoteHost: boolean) {
       return fields;
     }
   }
-  if (/^[a-z0-9.+-]+:/i.test(rest)) return unsupported("protocol URLs");
-  if ((slashesDenoteHost || /^\/\/[^@/]+@[^@/]+/.test(rest)) && rest.slice(0, 2) === "//") {
+  let prefix = "";
+  if (/^https?:/i.test(rest)) {
+    if (rest !== input) return unsupported("HTTP URL normalization");
+    const authority = httpAuthority(rest);
+    fields.protocol = authority.protocol;
+    fields.hostname = authority.hostname;
+    fields.port = authority.port;
+    fields.host = authority.host;
+    prefix = authority.protocol + "//" + authority.host;
+    rest = authority.suffix;
+  } else if (/^[a-z0-9.+-]+:/i.test(rest)) {
+    return unsupported("protocol URLs");
+  } else if ((slashesDenoteHost || /^\/\/[^@/]+@[^@/]+/.test(rest)) && rest.slice(0, 2) === "//") {
     return unsupported("authority URLs");
   }
   const escapes: { [character: string]: string } = {
@@ -84,9 +113,9 @@ function parsePath(input: string, slashesDenoteHost: boolean) {
     fields.search = rest.slice(question); fields.query = rest.slice(question + 1);
     rest = rest.slice(0, question);
   }
-  if (rest) fields.pathname = rest;
+  if (rest || prefix) fields.pathname = rest || "/";
   if (fields.pathname || fields.search) fields.path = (fields.pathname || "") + (fields.search || "");
-  fields.href = (fields.path || "") + (fields.hash || "");
+  fields.href = prefix + (fields.path || "") + (fields.hash || "");
   return fields;
 }
 
@@ -181,10 +210,19 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
         if (resolveBoolean(strictEquality(slice, getStringPrototype().properties.slice), afterRead.value.knowledge) !== true) {
           return unsupported("modified String.prototype.slice");
         }
-        const fields = parsePath(input, host);
+        const fields = parseLegacyURL(input, host);
         const properties: { [name: string]: Any } = {};
         fieldNames.forEach(name => { properties[name] = fields[name] === null ? ESNull : ESString(fields[name]!); });
-        return [Object.assign(ESObject(properties), { prototype }), afterRead];
+        if (fields.protocol) properties.slashes = ESBoolean(true);
+        const result = Object.assign(ESObject(properties), { prototype });
+        if (!fields.protocol) return [result, afterRead];
+        // Node lowercases both the protocol and hostname with this method.
+        return bindNormal(readMember(getStringPrototype(), "toLowerCase", afterRead), (lower, afterLower) => {
+          if (resolveBoolean(strictEquality(lower, getStringPrototype().properties.toLowerCase), afterLower.value.knowledge) !== true) {
+            return unsupported("modified String.prototype.toLowerCase");
+          }
+          return [result, afterLower];
+        });
       });
     });
   };
