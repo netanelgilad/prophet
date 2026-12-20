@@ -98,7 +98,7 @@ for(const op of ['app.on("mount",listener)','app.once("x",listener)','app.emit("
   });
 }
 
-for(const change of ["getter","missing","absent","nonwritable","order","unknown","presence","missing descriptor","hidden","unrelated getter","bad order","bad presence"]){
+for(const change of ["getter","missing","absent","nonwritable","order","unknown","presence","missing descriptor","hidden","unrelated getter","bad order","bad presence","bad-wrapper","symbol-accessor","flags-getter","bad-order-complete","nonbool-flag","nested getter","wrong select","wrapped order","empty key","fake attributes"]){
   test("refuse malformed or incomplete supplied "+change,()=>{
     const [target,ctx]=run("module.exports=app;");
     const prior=ctx.value.heap!.get(target!)!;
@@ -119,11 +119,26 @@ for(const change of ["getter","missing","absent","nonwritable","order","unknown"
     if(change==="unknown")properties._eventsCount={};
     if(change==="presence")Object.defineProperty(presence,"_eventsCount",{get(){reads++;throw Error("raw presence");}});
     const heap=new Map(ctx.value.heap!);
-    heap.set(target!,{...prior,properties,attributes,presence,keyOrder});
+    const live={...prior,properties,attributes,presence,keyOrder};
+    if(change==="bad-wrapper")Object.defineProperty(live,"properties",{get(){reads++;throw Error("raw properties wrapper");}});
+    if(change==="symbol-accessor")Object.defineProperty(properties,Symbol("x"),{enumerable:true,get(){reads++;throw Error("host symbol");}});
+    if(change==="flags-getter")Object.defineProperty(attributes.get("_events")!,"writable",{get(){reads++;throw Error("host flag");}});
+    if(change==="bad-order-complete")live.keyOrder={kind:"keys",keys:["_events","_eventsCount"]};
+    if(change==="nonbool-flag")attributes.set("_events",{...attributes.get("_events")!,writable:{...ESBoolean(true),value:1} as any});
+    if(change==="nested getter")properties._eventsCount={type:"number",expression:{
+      kind:"select",condition:ESBoolean(true),consequent:{type:"number",value:0,get expression(){reads++;throw Error("bad branch");}},alternate:{type:"number",value:0}
+    }};
+    if(change==="wrong select")properties._eventsCount={type:"number",expression:{
+      kind:"select",condition:{type:"number",value:1},consequent:{type:"number",value:0},alternate:{type:"number",value:0}
+    }};
+    if(change==="wrapped order")Object.defineProperty(live,"keyOrder",{get(){reads++;throw Error("key order");}});
+    if(change==="empty key")live.keyOrder={kind:"keys",keys:["_events","_eventsCount",""]};
+    if(change==="fake attributes")live.attributes=Object.create(Map.prototype);
+    heap.set(target!,live);
     const initial=ExecutionContext({...ctx.value,heap});
     const [result]=evaluateCode('on.call(target,"x",function(){});',setVariablesInScope(initial,{target:target!,on:properties.on}));
     expect(reads).toBe(0);
-    expect(result).toMatchObject({kind:"unsupported"});
+    expect((result as any).kind).toBe("unsupported");
   });
 }
 
