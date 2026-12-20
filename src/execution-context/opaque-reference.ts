@@ -60,3 +60,31 @@ export function registerOpaqueDataChain(value: object, names: ReadonlyArray<stri
 export function hasOpaqueDataChain(value: object): boolean {
   return dataParents.has(value);
 }
+
+// Cycle detection only. A pinned native prefix can exclude ordinary objects
+// without revealing its hidden parents or certifying any property behavior.
+// Bind the proof to the original records, never a guest constructor name.
+const fixedPrefixes = new WeakMap<object, () => number>();
+export function registerFixedOpaquePrefix(value: object, depth: number, records: object[]): void {
+  if (!prototypes.has(value) || !Number.isSafeInteger(depth) || depth < 1) {
+    throw new Error("Expected a registered native prototype prefix");
+  }
+  const unchanged = [value, ...records].map(record => {
+    const proto = Object.getPrototypeOf(record);
+    const fields = Reflect.ownKeys(record).map(key => {
+      const descriptor = Object.getOwnPropertyDescriptor(record, key)!;
+      if (!("value" in descriptor)) throw new Error("Expected native data records");
+      return { key, original: descriptor.value };
+    });
+    return () => Object.getPrototypeOf(record) === proto && Reflect.ownKeys(record).length === fields.length &&
+      fields.every(({key, original}) => {
+        const current = Object.getOwnPropertyDescriptor(record, key);
+        return current && "value" in current && current.value === original;
+      });
+  });
+  fixedPrefixes.set(value, () => unchanged.every(check => check()) ? depth : 0);
+}
+export function fixedOpaquePrefixDepth(value: object): number {
+  const check = fixedPrefixes.get(value);
+  return check ? check() : 0;
+}

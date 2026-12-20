@@ -1,12 +1,12 @@
 import { isObjectValue, withValue } from "../conversion/toString";
-import { isOpaqueReference } from "../execution-context/opaque-reference";
+import { fixedOpaquePrefixDepth, isOpaqueReference } from "../execution-context/opaque-reference";
 import { createError, isConstructedError, isErrorPrototype } from "../error/Error";
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { BranchResult } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { isESObject } from "../Object";
 import { ESString } from "../string/String";
-import { Any, WithProperties, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
+import { Any, WithProperties, ESNull, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 import { functionDefinition } from "../Function/definition";
 import { getFunctionPrototype } from "../Function/prototype";
 import { writeFunctionPrototype, writeInternalPrototype } from "../execution-context/Heap";
@@ -215,6 +215,16 @@ function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecut
       if (seen.length >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
       if (link === target) return typeError(branch);
       if (!isESObject(link) || seen.includes(link)) return unsupported();
+      if (isOpaqueReference(link)) {
+        const depth = fixedOpaquePrefixDepth(link);
+        if (!depth || branch.value.heap && branch.value.heap.has(link)) return unsupported();
+        // Hidden links are all native identities, so none can equal this
+        // ordinary target. Count the full prefix and verify its live tail.
+        if (seen.length + depth >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
+        const tail = getObjectPrototype();
+        if (seen.includes(tail) || linkOf(tail, branch) !== ESNull) return unsupported();
+        break;
+      }
       seen.push(link);
       link = linkOf(link, branch);
     }

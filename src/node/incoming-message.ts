@@ -1,5 +1,5 @@
 import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
-import { opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
+import { opaqueReference, registerFixedOpaquePrefix, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
 import { hasInstanceSymbol, registerInheritedSymbols } from "../Object/wellKnownSymbols";
@@ -23,6 +23,9 @@ function createHTTPMessage(name: "IncomingMessage" | "ServerResponse") {
       unmodeledPropertyWrites: ["constructor"]
     })));
   registerOpaquePrototype(prototype, ["constructor"], incoming ? isRequestExtension : isResponseExtension);
+  // [IncomingMessage, Readable] or [ServerResponse, OutgoingMessage],
+  // then Stream and EventEmitter, ending at the live Object.prototype.
+  registerFixedOpaquePrefix(prototype, 4, [prototype.properties, prototype.unmodeledPropertyWrites]);
   Object.assign(constructor.properties, { prototype });
   constructor.unmodeledPropertyWrites.push("prototype");
   // The same hidden constructor levels inherit the ordinary @@hasInstance.
