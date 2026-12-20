@@ -1463,3 +1463,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P257](agent-tasks/P257-express-settings/task.md) Support configurable data updates while preserving omitted attributes and original snapshots.
 
 [P258](agent-tasks/P258-configurable-data/task.md) Follow the application settings update into listener setup.
+
+[P259](agent-tasks/P259-express-mount/task.md) Check first registration on a callable receiver with copied data properties.

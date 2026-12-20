@@ -1,8 +1,8 @@
-# Next work after P258
+# Next work after P259
 
 ## Current checkpoint
 
-Follow the application settings update into listener setup.
+Check first registration on a callable receiver with copied data properties.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

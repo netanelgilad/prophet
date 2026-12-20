@@ -452,3 +452,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P257 Express application settings initialization](../agent-tasks/P257-express-settings/task.md) — The first additional host effect belongs to the factory invocation. Loading the package alone cannot establish that effect.
 
 - [P258 Configurable ordinary data updates](../agent-tasks/P258-configurable-data/task.md) — Omission retains an existing attribute. Explicit false changes it. A later state cannot retroactively change an earlier descriptor.
+
+- [P259 Conditional application listener registration](../agent-tasks/P259-express-mount/task.md) — The last recorded call can be incomplete even after the settings have been updated.

@@ -843,3 +843,7 @@ At P257 the factory copies the EventEmitter and application methods, enters defa
 ## Configurable ordinary data updates
 
 Configurable ordinary data can be updated after descriptor conversion with omitted fields preserved. The Express trust proxy default can change from false to true without becoming writable.
+
+## Conditional application listener registration
+
+At P259 the factory reaches the mount listener after reading NODE_ENV and updating its settings. At this checkpoint the on call has no return event.

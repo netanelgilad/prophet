@@ -3947,3 +3947,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain prior accessor and non-configurable slots, exotic targets, 256 prior-choice visits, depth 32 and bounded storage checks. Missing backing data, invalid flags and nested accessors cannot justify redefinition. See the [survey](agent-tasks/P258-configurable-data/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P258-configurable-data/test262-inventory.json).
 No stable gap closes.
+
+## P259 reconciliation — Conditional application listener registration
+
+HTTP-005 and TARGET-001 retain a callable receiver without initialized native state. A pending events.on does not establish registration or dispatch.
+TEST-001 retains [46 historical skips](agent-tasks/P259-express-mount/test262-inventory.json).
+No stable gap closes.

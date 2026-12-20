@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P259 Conditional application listener registration
+
+[Task](P259-express-mount/task.md), [review](P259-express-mount/review.md)
+and [validation](P259-express-mount/evidence.json). Codex root recorded the next observable host call during factory execution.
+Codex lookahead_review independently reviewed the change.
+
 ## P258 Configurable ordinary data updates
 
 [Task](P258-configurable-data/task.md), [review](P258-configurable-data/review.md)
