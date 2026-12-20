@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P203 Conditional constructor lookup through get-intrinsic
+
+[Task](P203-intrinsic-lookup/task.md), [review](P203-intrinsic-lookup/review.md)
+and [validation](P203-intrinsic-lookup/evidence.json). Codex root extended the pinned Express integration spec and CLI comparisons. Codex root also revised two outdated regex rejection assertions identified during full validation.
+Codex exec_review independently reviewed the change.
+
 ## P202 Positive lookahead and decimal backreferences
 
 [Task](P202-assertion-captures/task.md), [review](P202-assertion-captures/review.md)

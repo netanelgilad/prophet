@@ -340,3 +340,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P201 Dense array splice with persistent mutations](../agent-tasks/P201-array-splice/task.md) — A property read and the vector entry for the same selected index must agree before a bulk mutation can return a value.
 
 - [P202 Positive lookahead and decimal backreferences](../agent-tasks/P202-assertion-captures/task.md) — A successful positive assertion discards its internal alternatives while exposing its chosen captures at the original position.
+
+- [P203 Conditional constructor lookup through get-intrinsic](../agent-tasks/P203-intrinsic-lookup/task.md) — A helper returning the correct constructor and the consumer finding it by a parsed property path are separate checks.

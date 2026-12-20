@@ -390,3 +390,7 @@ Dense ordinary arrays now support bounded splice with separate deleted entries a
 ## Positive lookahead and decimal backreferences
 
 The ordered matcher handles positive lookahead and decimal backreferences. The Boolean path uses that matcher when assertion priority or capture text matters.
+
+## Conditional constructor lookup through get-intrinsic
+
+Repeated constructor lookup through get-intrinsic succeeds for all three declared names. Express now enters call-bound and stops at descriptor inspection.

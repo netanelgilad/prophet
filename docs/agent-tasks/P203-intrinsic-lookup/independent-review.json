@@ -1,0 +1,27 @@
+{
+  "task": "P203",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "836552a7990b5adbfcef691f49c5a0e721d95705",
+  "head": "365839780547abe33b0a28dca6e25c8e4cde4a67",
+  "verified": "365839780547abe33b0a28dca6e25c8e4cde4a67",
+  "before": {
+    "test/express-import.spec.ts": "c28f0157de597b82e0fa9aa3a3579d228f15c0c0f954164eb62cb15b08a44554",
+    "test/p007-independent-review.spec.ts": "da573197631b07b4ac94df30fc0febe73c79ce6190404aab3a90099e8c822e4b"
+  },
+  "after": {
+    "test/express-import.spec.ts": "c28f0157de597b82e0fa9aa3a3579d228f15c0c0f954164eb62cb15b08a44554",
+    "test/p007-independent-review.spec.ts": "da573197631b07b4ac94df30fc0febe73c79ce6190404aab3a90099e8c822e4b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive typecheck, all 37 P007 tests, 4 Express and constructor scenarios (9 other Express scenarios tested in round 1 on identical spec), 4 extra ordered controls and 3 extra conditional controls passed. Exact two-file diff.",
+    "Pinned Node 24.21.0 and CLI replay on 689-digest-pinned-file Express tree. Source sequence and hash checks pass through call-bound/package.json and index.js after hasown. side-channel-map line 4 requires call-bound before Map use, call-bound line 9 resolves String.prototype.indexOf. get-intrinsic physical line 347 calls $gOPD (wrapped VM line 348). One startup effect path including 3 Error.captureStackTrace calls. Skipped import retains only LOAD read and false completion.",
+    "3 independent frozen archive controls (review-extra.ts) compared 6 pinned Node observations with VM and CLI. Opposite generator and async-generator lookup orders preserve identity and distinctness on repeated reads. Direct String.prototype.indexOf intrinsic lookup and call-bound import each stop with unsupported descriptor on the selected branch only, retaining complementary generator result and a single OPTION read on both paths.",
+    "P007 replacement uses successful lookahead and unused valid backreference with native trace si. Lookbehind and out-of-range decimal escape remain typed unsupported with conversion effects retained. Independent ordered controls forced evaluation of lookahead and valid backreference on both match and miss. Verified trace si, pinned native answers and unchanged non-global lastIndex identity."
+  ],
+  "limitations": [
+    "Native Node loads the complete application dependency module. Prophet still stops on the descriptor and proves only bounded import and lookup controls. Identity equality does not separately prove the internals of the private cache. No request handling or full suite tested here."
+  ]
+}

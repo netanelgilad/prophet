@@ -1327,3 +1327,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P201](agent-tasks/P201-array-splice/task.md) Check the paths that consume the splice function in unchanged dependencies.
 
 [P202](agent-tasks/P202-assertion-captures/task.md) Check the package-level property path consumer using the unmodified dependency tree.
+
+[P203](agent-tasks/P203-intrinsic-lookup/task.md) Model ordinary intrinsic method descriptors under explicit mutation guards.

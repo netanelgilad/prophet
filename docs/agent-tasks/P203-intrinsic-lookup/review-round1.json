@@ -1,0 +1,24 @@
+{
+  "task": "P203",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "8fd39a9b59f48f94c2790465420f436d6429806f",
+  "head": "c766d2b6ee4211f6cf0538c2c3473e4c6a821761",
+  "verified": "c766d2b6ee4211f6cf0538c2c3473e4c6a821761",
+  "before": {
+    "test/express-import.spec.ts": "c28f0157de597b82e0fa9aa3a3579d228f15c0c0f954164eb62cb15b08a44554"
+  },
+  "after": {
+    "test/express-import.spec.ts": "c28f0157de597b82e0fa9aa3a3579d228f15c0c0f954164eb62cb15b08a44554"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive typecheck, all 13 express-import scenarios including both Express imports and both constructor controls passed. Inspected one-file diff, three tests changed and unchanged three-wrapper scenario retained as control.",
+    "Pinned Node 24.21.0 and CLI replay on 689-digest-pinned-file Express tree. Source sequence and hash checks pass through call-bound/package.json and index.js after hasown. side-channel-map line 4 requires call-bound before Map use, call-bound line 9 resolves String.prototype.indexOf. get-intrinsic physical line 347 calls $gOPD (wrapped VM line 348). One startup effect path including 3 Error.captureStackTrace calls. Skipped import retains only LOAD read and false completion.",
+    "3 independent frozen archive controls (review-extra.ts) compared 6 pinned Node observations with VM and CLI. Opposite generator and async-generator lookup orders preserve identity and distinctness on repeated reads. Direct String.prototype.indexOf intrinsic lookup and call-bound import each stop with unsupported descriptor on the selected branch only, retaining complementary generator result and a single OPTION read on both paths."
+  ],
+  "limitations": [
+    "Native Node loads the complete application dependency module. Prophet still stops on the descriptor and proves only bounded import and lookup controls. Identity equality does not separately prove the internals of the private cache. No request handling or full suite tested here."
+  ]
+}

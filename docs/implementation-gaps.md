@@ -3611,3 +3611,9 @@ No stable gap closes.
 REGEXP-001 and TEST-001 retain named captures, lookbehind, legacy numeric escapes, unsupported flags, non-ASCII case folding and open inputs. Existing work, depth, source, capture and input budgets apply. Each compared reference unit consumes work. See the [survey](agent-tasks/P202-assertion-captures/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P202-assertion-captures/test262-inventory.json).
 No stable gap closes.
+
+## P203 reconciliation — Conditional constructor lookup through get-intrinsic
+
+LIB-001, REPORT-001 and TEST-001 retain incomplete intrinsic descriptors, unresolved paths and unknown inputs. The three constructor names form the entire declared domain. Other lookup paths and Express startup remain unresolved.
+TEST-001 retains [46 historical skips](agent-tasks/P203-intrinsic-lookup/test262-inventory.json).
+No stable gap closes.

@@ -1,8 +1,8 @@
-# Next work after P202
+# Next work after P203
 
 ## Current checkpoint
 
-Check the package-level property path consumer using the unmodified dependency tree.
+Model ordinary intrinsic method descriptors under explicit mutation guards.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
