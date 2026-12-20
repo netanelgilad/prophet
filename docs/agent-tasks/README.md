@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P204 String method descriptors at call-bound startup
+
+[Task](P204-intrinsic-methods/task.md), [review](P204-intrinsic-methods/review.md)
+and [validation](P204-intrinsic-methods/evidence.json). Codex exec_review implemented the registry and activated 14 complete upstream files.
+Codex lookahead_review independently reviewed the change.
+
 ## P203 Conditional constructor lookup through get-intrinsic
 
 [Task](P203-intrinsic-lookup/task.md), [review](P203-intrinsic-lookup/review.md)

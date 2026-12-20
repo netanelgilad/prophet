@@ -394,3 +394,7 @@ The ordered matcher handles positive lookahead and decimal backreferences. The B
 ## Conditional constructor lookup through get-intrinsic
 
 Repeated constructor lookup through get-intrinsic succeeds for all three declared names. Express now enters call-bound and stops at descriptor inspection.
+
+## String method descriptors at call-bound startup
+
+call-bound resolves String.prototype.indexOf from its own property descriptor and applies the method to an explicit string.

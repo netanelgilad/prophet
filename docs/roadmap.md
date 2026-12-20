@@ -1330,3 +1330,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P202](agent-tasks/P202-assertion-captures/task.md) Check the package-level property path consumer using the unmodified dependency tree.
 
 [P203](agent-tasks/P203-intrinsic-lookup/task.md) Model ordinary intrinsic method descriptors under explicit mutation guards.
+
+[P204](agent-tasks/P204-intrinsic-methods/task.md) Check constructor ownership and accessors used by side-channel-map.

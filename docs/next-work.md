@@ -1,8 +1,8 @@
-# Next work after P203
+# Next work after P204
 
 ## Current checkpoint
 
-Model ordinary intrinsic method descriptors under explicit mutation guards.
+Check constructor ownership and accessors used by side-channel-map.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

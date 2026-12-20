@@ -3617,3 +3617,9 @@ No stable gap closes.
 LIB-001, REPORT-001 and TEST-001 retain incomplete intrinsic descriptors, unresolved paths and unknown inputs. The three constructor names form the entire declared domain. Other lookup paths and Express startup remain unresolved.
 TEST-001 retains [46 historical skips](agent-tasks/P203-intrinsic-lookup/test262-inventory.json).
 No stable gap closes.
+
+## P204 reconciliation — String method descriptors at call-bound startup
+
+LIB-001 and TEST-001 retain deletion, descriptor redefinition, partial intrinsic layouts and nonregistered methods. Registration applies only to known standard method attributes. See the [survey](agent-tasks/P204-intrinsic-methods/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P204-intrinsic-methods/test262-inventory.json).
+No stable gap closes.

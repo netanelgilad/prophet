@@ -1,0 +1,78 @@
+{
+  "task": "P204",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "fe3ded53f668613c836d868f38f35a2f45f8df0c",
+  "head": "a3e9d01e564f651bfd335e02637af259fe0c203a",
+  "verified": "a3e9d01e564f651bfd335e02637af259fe0c203a",
+  "before": {
+    "src/Object/getOwnPropertyDescriptor.ts": "902237093bc1c9cc1cf5cad651e9a72cf5b74242d4ac79fab682920ef7be67cb",
+    "src/Object/intrinsic-methods.ts": "ff7f35ab636bba49eb7ab5cb5a96195bd62cd41ca41f5db60e8eeeb8c9fe6600",
+    "src/string/String.ts": "5ec056e80c7610fb82a454802481fcef5d7aa5c8810b5503cbc590f60e386967",
+    "test/string-method-descriptors.spec.ts": "cf75a73d939e476846364c301d0e9f252620b500b2c30331aab425ea97c7806f",
+    "test/test262.spec.ts": "85e88b210a03b86e1bd32a6fda8633faca649008df867403fcadd2f85ec9d71b"
+  },
+  "after": {
+    "src/Object/getOwnPropertyDescriptor.ts": "902237093bc1c9cc1cf5cad651e9a72cf5b74242d4ac79fab682920ef7be67cb",
+    "src/Object/intrinsic-methods.ts": "ff7f35ab636bba49eb7ab5cb5a96195bd62cd41ca41f5db60e8eeeb8c9fe6600",
+    "src/string/String.ts": "5ec056e80c7610fb82a454802481fcef5d7aa5c8810b5503cbc590f60e386967",
+    "test/string-method-descriptors.spec.ts": "cf75a73d939e476846364c301d0e9f252620b500b2c30331aab425ea97c7806f",
+    "test/test262.spec.ts": "85e88b210a03b86e1bd32a6fda8633faca649008df867403fcadd2f85ec9d71b"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "30 failing controls and one already guarded before implementation. 31/31 green including 18 pinned native comparisons. Frozen archive tsc --noEmit and 1490/1490 in 32 suites passed.",
+    "Surveyed 307 complete locked Object/getOwnPropertyDescriptor files plus 12 String/prototype files directly checking own descriptors via descriptor and propertyHelper calls. 612 attempted modes, 13 metadata blocked, 14 newly green whole files all active. Jest selection 182/182 green. Pinned native 638/638 modes green.",
+    "34 pinned native entries true on unchanged 79 files in 18 locked dependencies, exact same hashes as p201. Prophet resolves String.prototype.indexOf through get-intrinsic and call-bound and evaluates search of b in abc to 1. Side-channel-map import stops on Map descriptors. Independently checked Express reaches this same frontier in both direct VM and CLI, get-intrinsic/index.js VM line 364 (physical line 363)."
+  ],
+  "red": {
+    "head": "fe3ded53f668613c836d868f38f35a2f45f8df0c",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 319,
+    "modes": 612,
+    "green": 77,
+    "metadataBlocked": 13,
+    "active": 77,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "newGreen": [
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-63.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-64.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-65.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-66.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-67.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-68.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-69.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-71.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-73.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-75.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-76.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-77.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-78.js",
+    "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-82.js"
+  ],
+  "survey": {
+    "head": "a3e9d01e564f651bfd335e02637af259fe0c203a",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 319,
+    "modes": 612,
+    "green": 91,
+    "metadataBlocked": 13,
+    "active": 91,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 319,
+    "modes": 638,
+    "failed": []
+  },
+  "limitations": [
+    "Only registered own string-keyed intrinsic method slots. Currently 17 String.prototype methods. Ordinary assignments and replacements retain original flags. No descriptor claims for methods on deferred names, custom own properties, symbol slots, constructor, length, method metadata or copied owners. Reconfiguration, deletion, unknown own presence and accessor records unsupported. 13 metadata-blocked upstream files including legacy property helper checks.",
+    "Express import remains blocked on hasOwn(Map, prototype). Parent owns Express marker migration and full suite."
+  ]
+}
