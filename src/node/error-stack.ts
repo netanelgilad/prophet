@@ -5,7 +5,7 @@ import { ESBoolean } from "../boolean/ESBoolean";
 import { stackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
 import { isESObject, TESObject } from "../Object";
-import { getObjectPrototype } from "../Object/prototype";
+import { getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { resolveBoolean } from "../symbolic";
 import { withValue } from "../conversion/toString";
 import { createHostFunction } from "../effects";
@@ -124,7 +124,7 @@ export function installErrorStackHooks(context: TExecutionContext): TExecutionCo
               throw new UnsupportedAnalysisError("Error.captureStackTrace exceeds known synchronous source sites: " + prefix.tail);
             }
             if (call.args.length !== 1 || !isESObject(target) || target.ownPropertyModel !== "enumerable-data" ||
-                target.prototype || target.propertyAccess || target.unknownProperties || target.unmodeledPrototype ||
+                target.prototype || prototypeOf(target, ready) !== getObjectPrototype() || target.propertyAccess || target.unknownProperties || target.unmodeledPrototype ||
                 target.hostSlots || target.wellKnownSymbols || target.unmodeledPropertyReads ||
                 target.unmodeledPropertyWrites || target.unmodeledOwnPropertyInspection) {
               throw new UnsupportedAnalysisError("Error.captureStackTrace requires an ordinary target and no constructor filter");

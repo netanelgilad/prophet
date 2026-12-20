@@ -111,14 +111,17 @@ export function writeMapData(target: WithProperties, mapData: MapData, context: 
   return writeEntry(target, { ...prior, properties: getProperties(target, context), mapData }, context);
 }
 
-// For interpreted functions, their instance prototypes and native Errors. The
+// For ordinary objects, interpreted functions, their prototypes and native Errors. The
 // caller checks admission and cycles on this path before setting the link.
-export function writeFunctionPrototype(
+export function writeInternalPrototype(
   target: WithProperties, parent: Any, context: TExecutionContext
 ): TExecutionContext {
   const prior = context.value.heap && context.value.heap.get(target);
   return writeEntry(target, { ...prior, properties: getProperties(target, context), functionPrototype: parent }, context);
 }
+
+// Keep the original internal name for existing constructor and Error callers.
+export const writeFunctionPrototype = writeInternalPrototype;
 
 export const maxArrayVectorLength = 65536;
 

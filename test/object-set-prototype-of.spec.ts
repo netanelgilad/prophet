@@ -96,8 +96,8 @@ test("unknown primitive targets retain their identity",()=>{
   }
 });
 
-for(const args of ["target,flag?{}:Object.prototype","flag?opaque:target,Object.prototype",
-  "flag?[]:target,Object.prototype","flag?target:5,null","target,flag?opaque:Object.prototype"]) {
+for(const args of ["target,flag?[]:Object.prototype","flag?opaque:target,Object.prototype",
+  "flag?[]:target,Object.prototype","flag?function(){}:5,null","target,flag?opaque:Object.prototype"]) {
   test("Object.setPrototypeOf retains the normal path beside "+args,()=>{
     const target=ESObject();
     const [done]=run(`
@@ -126,8 +126,8 @@ test("setprototypeof 1.2.0 selects the actual intrinsic instead of its fallback"
   const files: Record<string,string> = {
     "entry.cjs":`
       const set=require("setprototypeof");
-      const dict=Object.create(null);
-      module.exports=set===Object.setPrototypeOf && set(dict,null)===dict;
+      const dict=Object.create(null),parent={live:3};
+      module.exports=set===Object.setPrototypeOf && set(dict,null)===dict && set(dict,parent)===dict && dict.live===3;
     `
   };
   for (const [file,digest] of [

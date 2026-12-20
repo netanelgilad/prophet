@@ -1,3 +1,4 @@
+import { prototypeOf } from "../Object/prototype";
 import { firstFunctionListener } from "./function-listener";
 import { functionDefinition } from "../Function/definition";
 import { createOpaqueHostFunction } from "./opaque";
@@ -243,7 +244,7 @@ export function createEventEmitterModel() {
   const EventEmitter = Object.assign(createHostFunction("events.EventEmitter", (call, context) => {
     if (call.args.some(argument => !isUndefined(argument))) return unsupported("EventEmitter constructor options");
     const receiver = call.receiver as TESObject;
-    if (receiver.type !== "object" || receiver.prototype !== prototype) {
+    if (receiver.type !== "object" || receiver.prototype !== prototype || prototypeOf(receiver, context) !== prototype) {
       throw new UnsupportedAnalysisError("EventEmitter calls without new or custom receivers");
     }
     markUnsupportedBoundaryObject(receiver);

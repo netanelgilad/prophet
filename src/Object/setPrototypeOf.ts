@@ -9,7 +9,10 @@ import { ESString } from "../string/String";
 import { Any, WithProperties, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined } from "../types";
 import { functionDefinition } from "../Function/definition";
 import { getFunctionPrototype } from "../Function/prototype";
-import { writeFunctionPrototype } from "../execution-context/Heap";
+import { writeFunctionPrototype, writeInternalPrototype } from "../execution-context/Heap";
+import { symbolDescription } from "./symbol-value";
+import { assertJoinedExpression } from "../array/joined-write";
+import { choiceOf } from "../symbolic";
 import { getObjectPrototype, prototypeOf, withInternalPrototype } from "./prototype";
 
 // Only these links are complete ordinary prototype models. In particular,
@@ -27,7 +30,7 @@ function typeError(context: TExecutionContext): BranchResult {
 }
 
 function primitive(value: Any) {
-  return isESNumber(value) || isESBoolean(value) || isESString(value);
+  return isESNumber(value) || isESBoolean(value) || isESString(value) || symbolDescription(value) !== undefined;
 }
 
 // Restrict mutable links to ordinary interpreted constructors. In particular,
@@ -87,6 +90,78 @@ function setErrorParent(target: WithProperties, parent: Any, context: TExecution
     prior === parent || (isESNull(prior) && isESNull(parent)) ? [target, branch] : visit(parent, branch, 0));
 }
 
+// OrdinarySetPrototypeOf inspects internal links only. An embedding may
+// supply those links, so reject accessors before reading any heap overrides.
+// Never follow a guest property called "prototype" or invoke a guest getter.
+function setOrdinaryParent(target: WithProperties, parent: Any, context: TExecutionContext): BranchResult {
+  const unsupported = (): never => {
+    throw new UnsupportedAnalysisError("Object.setPrototypeOf requires ordinary prototype links");
+  };
+  let remaining = 4096;
+  const charge = () => {
+    if (--remaining < 0) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds link selection budget");
+  };
+  function data(record: object, key: string) {
+    if (!record || typeof record !== "object") return unsupported();
+    const d = Object.getOwnPropertyDescriptor(record, key);
+    if (!d) return key in record ? unsupported() : undefined;
+    if (!("value" in d) || !d.enumerable) return unsupported();
+    return d.value;
+  }
+  function verify(value: Any) {
+    const kind = data(value, "type");
+    if (typeof kind !== "string") return unsupported();
+    const expression = data(value, "expression");
+    if (!expression) {
+      if (kind === "choice") return unsupported();
+      return;
+    }
+    if (typeof expression !== "object") return unsupported();
+    for (const key of Object.getOwnPropertyNames(expression)) { charge(); data(expression, key); }
+    if (data(expression, "kind") === "select" && data(data(expression, "condition"), "type") !== "boolean") return unsupported();
+  }
+  const linkOf = (value: WithProperties, branch: TExecutionContext) => {
+    charge();
+    if (isOpaqueReference(value)) return unsupported();
+    for (const key of ["ownPropertyModel","unknownProperties","propertyAccess","hostSlots","unmodeledPrototype",
+      "unmodeledOwnPropertyInspection","unmodeledPropertyReads","unmodeledPropertyWrites","wellKnownSymbols","prototype"]) {
+      data(value, key);
+    }
+    if (!ordinaryPrototype(value)) return unsupported();
+    const heap = branch.value.heap;
+    const entry = heap && heap.get(value);
+    if (entry) {
+      // writeInternalPrototype preserves the whole record by shallow copy.
+      if (Object.getPrototypeOf(entry) !== Object.prototype || Object.getOwnPropertySymbols(entry).length) return unsupported();
+      for (const key of Object.getOwnPropertyNames(entry)) { charge(); data(entry,key); }
+      if (entry.elements || entry.mapData || entry.symbolicArray) return unsupported();
+    }
+    const properties = data(entry || value, "properties");
+    if (!properties || typeof properties !== "object") return unsupported();
+    const link = prototypeOf(value, branch);
+    assertJoinedExpression(link, charge, unsupported, verify);
+    return link;
+  };
+  const visit = (link: Any, branch: TExecutionContext, seen: Any[]): BranchResult => {
+    while (!isESNull(link)) {
+      charge();
+      if (choiceOf(link)) return withValue(link, branch, (selected, ready) => visit(selected, ready, seen.slice()));
+      if (seen.length >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
+      if (link === target) return typeError(branch);
+      if (!isESObject(link) || seen.includes(link)) return unsupported();
+      seen.push(link);
+      link = linkOf(link, branch);
+    }
+    return [target, writeInternalPrototype(target, parent, branch)];
+  };
+  return withValue(linkOf(target, context), context, (prior, branch) => {
+    if (prior === target || (!isESNull(prior) && !isObjectValue(prior))) return unsupported();
+    if (prior === parent || (isESNull(prior) && isESNull(parent))) return [target, branch];
+    if (target === getObjectPrototype()) return typeError(branch);
+    return visit(parent, branch, []);
+  });
+}
+
 // Validate the prototype even when the target is a non-null primitive.
 export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchResult {
   return withValue(args[0] || Undefined, context, (target, branch) => {
@@ -99,27 +174,8 @@ export function setPrototypeOf(args: Any[], context: TExecutionContext): BranchR
       if (primitive(target)) return [target, ready];
       if (isConstructedError(target) && !isOpaqueReference(target)) return setErrorParent(target as WithProperties, proto, ready);
       if (interpretedConstructor(target)) return setFunctionParent(target, proto, ready);
-      if (!ordinaryPrototype(target)) {
-        throw new UnsupportedAnalysisError("Object.setPrototypeOf requires an ordinary target");
-      }
-      return withValue(prototypeOf(target, ready), ready, (current, selected) => {
-        if (current === proto || (isESNull(current) && isESNull(proto))) return [target, selected];
-        if (target === getObjectPrototype()) return typeError(selected);
-        // OrdinarySetPrototypeOf cannot introduce a cycle. Inspect only
-        // internal links and never read a user field named "prototype".
-        const seen = new Set<Any>();
-        for (let link = proto; !isESNull(link); link = prototypeOf(link, selected)) {
-          if (seen.size >= 128) throw new ExecutionBudgetError("Object.setPrototypeOf exceeds 128 prototype objects");
-          if (link === target) return typeError(selected);
-          if (!ordinaryPrototype(link) || seen.has(link)) {
-            throw new UnsupportedAnalysisError("Object.setPrototypeOf cannot classify the proposed prototype chain");
-          }
-          seen.add(link);
-        }
-        // Ordinary objects still share their initial prototype between contexts.
-        // Mutating it in place would rewrite aliases on unrelated paths.
-        throw new UnsupportedAnalysisError("Object.setPrototypeOf requires persistent prototype reassignment");
-      });
+      if (!isESObject(target)) throw new UnsupportedAnalysisError("Object.setPrototypeOf requires an ordinary target");
+      return setOrdinaryParent(target, proto, ready);
     });
   });
 }

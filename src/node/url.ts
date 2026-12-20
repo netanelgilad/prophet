@@ -11,7 +11,7 @@ import { dataAttributes, getProperties, writeProperty } from "../execution-conte
 import { isESFunction } from "../Function/Function";
 import { instanceOf } from "../Function/instanceof";
 import { ESObject, isESObject, TESObject } from "../Object";
-import { getObjectPrototype } from "../Object/prototype";
+import { getObjectPrototype, prototypeOf } from "../Object/prototype";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
 import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { createOpaqueHostFunction } from "./opaque";
@@ -170,7 +170,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
     }
     // Ordinary construction provides a fresh receiver. Do not initialize
     // arbitrary caller-supplied objects without modeling their setters.
-    if (!isESObject(receiver) || receiver.prototype !== prototype || receiver.ownPropertyModel !== "enumerable-data" ||
+    if (!isESObject(receiver) || receiver.prototype !== prototype || prototypeOf(receiver, current) !== prototype || receiver.ownPropertyModel !== "enumerable-data" ||
         receiver.propertyAccess || receiver.unknownProperties || Object.keys(getProperties(receiver, current)).length) {
       return unsupported("Url initialization on a non-fresh receiver");
     }

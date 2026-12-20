@@ -1,0 +1,109 @@
+import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { ESBoolean } from "../src/boolean/ESBoolean";
+import { ExecutionContext, setVariablesInScope } from "../src/execution-context/ExecutionContext";
+import { opaqueReference } from "../src/execution-context/opaque-reference";
+import { getObjectPrototype, prototypeOf } from "../src/Object/prototype";
+import { ESObject } from "../src/Object";
+import { installErrorStackHooks } from "../src/node/error-stack";
+import { resolveBoolean } from "../src/symbolic";
+import { ESNumber, ESNull, TESBoolean, Undefined } from "../src/types";
+import { assertPinnedNode, compareModule } from "./commonjs/oracle";
+beforeAll(assertPinnedNode);
+
+for(const source of [
+  `const x={k:1}, alias=x, p={n:7}, c=Object.create(x), b=Object.create(null);
+    const r=Object.setPrototypeOf(alias,p);
+    p.n=9;
+    const linked=c.n===9&&"n" in x&&!x.hasOwnProperty("n")&&Object.getPrototypeOf(alias)===p;
+    Object.setPrototypeOf(x,b);b.n=4;
+    const proof=linked&&r===x&&c.n===4&&alias.k===1&&!(x instanceof Object)&&Reflect.getPrototypeOf(x)===b;`,
+  `const a={x:4},b={};
+    Object.defineProperty(b,"y",{get:function(){return this.x+1;}});
+    Object.defineProperty(b,"locked",{value:1});
+    Object.setPrototypeOf(a,b);a.locked=2;let caught=false;
+    try{(function(){"use strict";a.locked=3;})();}catch(e){caught=e instanceof TypeError;}
+    const proof=a.y===5&&a.locked===1&&caught&&a.__proto__===b;`,
+  `const o={tag:1},p={x:3,tag:2};
+    Object.setPrototypeOf(o,p);o.local=7;delete o.local;
+    Object.defineProperty(o,"newKey",{value:2,configurable:true});
+    Object.defineProperty(o,"newKey",{value:4});
+    let names="";for(const k in o)names+=k;
+    const proof=o.x===3&&o.newKey===4&&names==="tagx"&&Object.getOwnPropertyNames(o).join(",")==="tag,newKey";`,
+  `function C(){}const p={};C.prototype=p;
+    const x={};Object.setPrototypeOf(x,p);const was=x instanceof C;
+    Object.setPrototypeOf(x,null);x.__proto__=9;
+    const proof=was&&!(x instanceof C)&&Object.getPrototypeOf(x)===null&&x.__proto__===9&&!('toString' in x);`,
+  `const o={},x={};Object.setPrototypeOf(o,x);let n=0;
+    try{Object.setPrototypeOf(x,o);}catch(e){if(e instanceof TypeError)n++;}
+    Object.setPrototypeOf(o,null);Object.setPrototypeOf(x,o);
+    const proof=n===1&&Object.getPrototypeOf(o)===null&&Object.getPrototypeOf(x)===o;`,
+  `let n=0;const x=Symbol();try{Object.setPrototypeOf({},x);}catch(e){if(e instanceof TypeError)n++;}
+    const proof=Object.setPrototypeOf(x,{})===x&&n===1;`
+])test("ordinary parent changes "+source,()=>{
+  expect(compareModule(source+"module.exports=proof;").loaded).toMatchObject({value:true});
+});
+
+for(const source of [
+  `const old={x:1},o=Object.create(old),p={x:2},c=Object.create(o);
+    if(g)Object.setPrototypeOf(o,p);
+    o.k=4;delete o.k;
+    const changed=Object.getPrototypeOf(o)===p;
+    const proof=g?changed&&c.x===2:!changed&&c.x===1;`,
+  `const a={},b={},c={};if(g)Object.setPrototypeOf(a,b);else Object.setPrototypeOf(b,c);
+    let changed=false;try{Object.setPrototypeOf(b,a);}catch(e){changed=e instanceof TypeError;}
+    const proof=g?changed&&Object.getPrototypeOf(b)===Object.prototype:!changed&&Object.getPrototypeOf(b)===a;`,
+  `const a={},b={},x={};Object.defineProperty(b,"v",{value:43});Object.setPrototypeOf(x,g?a:b);
+    x.v=2;const changed=x.hasOwnProperty("v");const proof=g?changed&&x.v===2:!changed&&x.v===43;`,
+  `const a={},b={},p={n:1};Object.setPrototypeOf(g?a:b,p);
+    const changed="n" in a;const proof=g?changed&&!("n" in b):!changed&&("n" in b);`,
+  `const x={},p={a:3};Object.setPrototypeOf(x,g?p:null);let keys="";
+    for(const key in x)keys+=key;
+    const changed=x instanceof Object;const proof=g?changed&&keys==="a":!changed&&keys==="";`
+])test("correlated ordinary links "+source,()=>{
+  for(const g of [true,false])expect(compareModule("const g="+g+";"+source+"module.exports=proof;").loaded).toMatchObject({value:true});
+  const [done,ctx]=evaluateCode(source,setVariablesInScope(nodeInitialExecutionContext,{g:ESBoolean()}));
+  expect(done).toBe(Undefined);
+  expect(resolveBoolean(ctx.value.scope.proof as TESBoolean,ctx.value.knowledge)).toBe(true);
+  expect(resolveBoolean(ctx.value.scope.changed as TESBoolean,ctx.value.knowledge)).toBeUndefined();
+});
+
+test("prior and later internal links survive across independent continuations",()=>{
+  const o=ESObject(),p=ESObject();
+  const initial=setVariablesInScope(nodeInitialExecutionContext,{o,p});
+  const [done,after]=evaluateCode("Object.setPrototypeOf(o,p);",initial);
+  const [reset,last]=evaluateCode("Object.setPrototypeOf(o,null);",after);
+  expect(done).toBe(Undefined);expect(reset).toBe(Undefined);
+  expect(prototypeOf(o,last)).toBe(ESNull);
+  expect(prototypeOf(o,after)).toBe(p);
+  expect(prototypeOf(o,initial)).toBe(getObjectPrototype());
+  expect(o.prototype).toBeUndefined();
+});
+
+for(const mode of ["opaque","opaque parent","partial ancestor","malformed ancestor","prototype getter","entry getter","cyclic link","bad condition"]){
+  test("unverified "+mode+" keeps the ordinary sibling",()=>{
+    const o=ESObject(),p=ESObject(),q=ESObject(),entry:any={properties:p.properties};
+    let reads=0;
+    function trap(){reads++;throw Error("host accessor");}
+    if(mode==="opaque")opaqueReference(o);
+    if(mode==="opaque parent")opaqueReference(p);
+    if(mode==="partial ancestor")p.prototype=opaqueReference(ESObject());
+    if(mode==="malformed ancestor")p.prototype=ESNumber(7);
+    if(mode==="prototype getter")Object.defineProperty(p,"prototype",{get:trap});
+    if(mode==="entry getter")Object.defineProperty(entry,"functionPrototype",{get:trap});
+    if(mode==="cyclic link")p.prototype=p;
+    if(mode==="bad condition")entry.functionPrototype={type:"choice",expression:{kind:"select",consequent:p,alternate:ESNull}};
+    const context=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[p,entry]])});
+    const [done]=evaluateCode(`if(g)Object.setPrototypeOf(o,p);else Object.setPrototypeOf(q,{});const proof=Object.getPrototypeOf(q)!==Object.prototype;`,
+      setVariablesInScope(context,{o,p,q,g:ESBoolean()}));
+    expect(reads).toBe(0);
+    if(!isForkedCompletion(done))throw Error("no guarded stop");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+}
+
+test("stack capture cannot assume the initial ordinary parent after reassignment",()=>{
+  const [done]=evaluateCode(`const o={};Error.stackTraceLimit=0;Object.setPrototypeOf(o,{});
+    Error.captureStackTrace(o);`,installErrorStackHooks(nodeInitialExecutionContext));
+  expect(done).toMatchObject({kind:"unsupported",message:expect.stringContaining("Error.captureStackTrace")});
+});
