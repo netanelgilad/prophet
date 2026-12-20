@@ -593,3 +593,7 @@ The protected EventEmitter prototype now exposes the ordered 19 own string names
 ## Protected EventEmitter descriptors and method identity
 
 Public data descriptors include the nonenumerable constructor, initial state fields and aliased methods. Opaque native operations retain their uncertainty when copied.
+
+## First borrowed listener registration on functions
+
+A first borrowed on or addListener call can initialize verified ordinary function fields. The model stores the listener on a fresh null-prototype table, updates the count and returns the same function. Delivery is a separate operation.

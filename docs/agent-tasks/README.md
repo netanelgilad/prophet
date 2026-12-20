@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P260 First borrowed listener registration on functions
+
+[Task](P260-function-listener/task.md), [review](P260-function-listener/review.md)
+and [validation](P260-function-listener/evidence.json). Codex exec_review modeled the first borrowed registration. Codex uppercase_review caught a supplied iterator hazard and verified its correction.
+Codex uppercase_review independently reviewed the change.
+
 ## P259 Conditional application listener registration
 
 [Task](P259-express-mount/task.md), [review](P259-express-mount/review.md)

@@ -454,3 +454,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P258 Configurable ordinary data updates](../agent-tasks/P258-configurable-data/task.md) — Omission retains an existing attribute. Explicit false changes it. A later state cannot retroactively change an earlier descriptor.
 
 - [P259 Conditional application listener registration](../agent-tasks/P259-express-mount/task.md) — The last recorded call can be incomplete even after the settings have been updated.
+
+- [P260 First borrowed listener registration on functions](../agent-tasks/P260-function-listener/task.md) — The application function owns public listener state. Reusing a mutable host record across branches could make an unregistered listener appear present.

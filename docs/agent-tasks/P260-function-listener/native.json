@@ -1,0 +1,1 @@
+{"node":"v24.21.0","trace":[["get","_events",null],["set","_events","object",[]],["set","_eventsCount",0,[]],["get","_eventsCount",["mount"]],["set","_eventsCount",1,["mount"]]]}

@@ -1,0 +1,29 @@
+{
+  "task": "P260",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "3785ba4351c3f4287372fab03fb407c7a2655e0a",
+  "head": "3785ba4351c3f4287372fab03fb407c7a2655e0a",
+  "base": "546e14a329aea2968c2b71f4b5e53fb2dda7e2d2",
+  "before": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "5d2de0da3cf36701a68528191431ef7dd1fc47597508dd49ae33962357789612",
+    "test/node-borrowed-events.spec.ts": "47a91bff167078d66b8b3f245f2e79d060c93cbc2acdfcef24d6b3c83846a745"
+  },
+  "after": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "5d2de0da3cf36701a68528191431ef7dd1fc47597508dd49ae33962357789612",
+    "test/node-borrowed-events.spec.ts": "47a91bff167078d66b8b3f245f2e79d060c93cbc2acdfcef24d6b3c83846a745"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "595 focused checks across 26 suites incl pinned native comparisons",
+    "23/23 independent controls passed incl 10 names and four conditional receiver/return/alias/update checks compared to pinned Node. All nine malformed storage checks passed. Round one failures in review/round1-independent.log."
+  ],
+  "findings": [],
+  "limitations": [
+    "First registration only, no subsequent dispatch, open names, special listener events, or broad host heap validation. Integration spec owned separately by root."
+  ]
+}

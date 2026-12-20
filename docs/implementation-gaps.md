@@ -3953,3 +3953,9 @@ No stable gap closes.
 HTTP-005 and TARGET-001 retain a callable receiver without initialized native state. A pending events.on does not establish registration or dispatch.
 TEST-001 retains [46 historical skips](agent-tasks/P259-express-mount/test262-inventory.json).
 No stable gap closes.
+
+## P260 reconciliation — First borrowed listener registration on functions
+
+HTTP-005 and LIB-001 retain repeated registrations, emission and other methods on this receiver. Only certified fresh ordinary state, known event strings and supported listener shapes are admitted. Key-order depth 16, expression depth 32 and storage budget 65536 remain explicit limits.
+TEST-001 retains [46 historical skips](agent-tasks/P260-function-listener/test262-inventory.json).
+No stable gap closes.

@@ -1465,3 +1465,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P258](agent-tasks/P258-configurable-data/task.md) Follow the application settings update into listener setup.
 
 [P259](agent-tasks/P259-express-mount/task.md) Check first registration on a callable receiver with copied data properties.
+
+[P260](agent-tasks/P260-function-listener/task.md) Validate the returned application and its historical registration snapshots.

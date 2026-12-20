@@ -1,0 +1,31 @@
+{
+  "task": "P260",
+  "reviewer": "Codex uppercase_review",
+  "status": "changes requested",
+  "verified": "47065f3799b2ce530fc2c9868dee3a9ba06714bd",
+  "head": "47065f3799b2ce530fc2c9868dee3a9ba06714bd",
+  "base": "546e14a329aea2968c2b71f4b5e53fb2dda7e2d2",
+  "before": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "424b984d630b094e4ab5ed2d671485c558ae1816f0dae470ffac888b114c41d5",
+    "test/node-borrowed-events.spec.ts": "edd112c815f32533272c8429e58ab5d5c4bd37c509fe79df935fe8a0d804c848"
+  },
+  "after": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "424b984d630b094e4ab5ed2d671485c558ae1816f0dae470ffac888b114c41d5",
+    "test/node-borrowed-events.spec.ts": "edd112c815f32533272c8429e58ab5d5c4bd37c509fe79df935fe8a0d804c848"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "git diff --check and isolated archive tsc --noEmit passed",
+    "589 focused checks across 26 suites incl pinned native comparisons",
+    "21/23 independent controls passed incl 10 names and four conditional dispatch/return/alias/update checks compared to pinned Node. Two failures recorded in review/independent.log"
+  ],
+  "findings": [
+    "Supplied keyOrder.keys own Symbol.iterator getter can be invoked in new Set(ordered), causing an uncaught host exception. Guard metadata array before use. Own attributes Symbol.iterator case also failed, check its disposition."
+  ],
+  "limitations": [
+    "First registration only, no subsequent dispatch, open names, special listener events, or broad host heap validation. Integration spec owned separately by root."
+  ]
+}

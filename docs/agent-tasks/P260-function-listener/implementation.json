@@ -1,0 +1,29 @@
+{
+  "task": "P260",
+  "status": "verified",
+  "implementer": "Codex exec_review",
+  "base": "546e14a329aea2968c2b71f4b5e53fb2dda7e2d2",
+  "head": "3785ba4351c3f4287372fab03fb407c7a2655e0a",
+  "verified": "3785ba4351c3f4287372fab03fb407c7a2655e0a",
+  "before": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "5d2de0da3cf36701a68528191431ef7dd1fc47597508dd49ae33962357789612",
+    "test/node-borrowed-events.spec.ts": "47a91bff167078d66b8b3f245f2e79d060c93cbc2acdfcef24d6b3c83846a745"
+  },
+  "after": {
+    "src/node/events.ts": "1925b7780334d124a4f21af674413de9d2ead67bd0166a418e21b4c83aaa734a",
+    "src/node/function-listener.ts": "5d2de0da3cf36701a68528191431ef7dd1fc47597508dd49ae33962357789612",
+    "test/node-borrowed-events.spec.ts": "47a91bff167078d66b8b3f245f2e79d060c93cbc2acdfcef24d6b3c83846a745"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Base 13/21 red, then malformed storage red controls. Independent review found iterator hooks. Added six further cases, five red plus prior indexed getter control. Final 49 focused, frozen 508 passed in 20 suites and typecheck clean. See iterator-red.log, iterator-green.log, iterator-verified.log, iterator-final-types.log.",
+    "Node host API. Pinned native comparisons in Jest plus independent Proxy order oracle native.json. _events starts undefined and receives a zero-key null-prototype object. _eventsCount is set to zero, event key receives the exact function, count becomes one. No callback dispatch.",
+    "Unchanged pinned Express factory scratch check passed. Returns app function, _eventsCount 1, only mount. 1174 calls ending in NODE_ENV read, mount registration, views path resolution, process.cwd. Tracked Express integration update belongs to root. Reran scratch on final SHA, see iterator-factory.log."
+  ],
+  "limitations": [
+    "Only first on/addListener on interpreted functions with writable enumerable configurable own _events===undefined and _eventsCount===0. No meta event names, symbols, open names, subsequent registrations, emit, once, off or count support on these receivers. Public fields only, no private state or automatic callback execution.",
+    "Raw storage checks limited to ordinary VM storage and supplied metadata. Field/order budget 65536, order depth 16 and expression depth 32 with joined expression guard limits. Explicit stops retain supported siblings. No Test262 change for Node-only host operation, full suite or push."
+  ]
+}

@@ -1,8 +1,8 @@
-# Next work after P259
+# Next work after P260
 
 ## Current checkpoint
 
-Check first registration on a callable receiver with copied data properties.
+Validate the returned application and its historical registration snapshots.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
