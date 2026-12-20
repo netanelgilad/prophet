@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and follows the module-sync wrapper to an async function expression",()=>{
+test("Express loads the Router and reaches the splice lookup after all three module-sync wrappers",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Async functions are not yet supported");
+  expect(result.diagnostic).toBe("Unmodeled property read 'splice'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the async function boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/async-function/index.js"),
-      node:{type:"FunctionExpression",loc:{start:{line:5}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the splice lookup boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/get-intrinsic/index.js"),
+      node:{type:"MemberExpression",loc:{start:{line:242}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -260,7 +260,10 @@ test("Express loads the Router and follows the module-sync wrapper to an async f
     "function-bind/index.js","function-bind/implementation.js",
     "call-bind-apply-helpers/functionCall.js","call-bind-apply-helpers/actualApply.js",
     "call-bind-apply-helpers/functionApply.js","call-bind-apply-helpers/reflectApply.js",
-    "async-function/package.json","async-function/require.mjs","async-function/index.js"].map(file=>"node_modules/"+file);
+    "async-function/package.json","async-function/require.mjs","async-function/index.js",
+    "generator-function/package.json","generator-function/require.mjs","generator-function/index.js",
+    "async-generator-function/package.json","async-generator-function/require.mjs","async-generator-function/index.js",
+    "hasown/package.json","hasown/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -269,14 +272,14 @@ test("Express loads the Router and follows the module-sync wrapper to an async f
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported async function expression",()=>{
+test("a skipped Express import completes alongside an unsupported splice lookup",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Async functions are not yet supported";
+  const diagnostic="Unmodeled property read 'splice'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -345,7 +348,24 @@ test("JSON middleware reports an unsupported charset only for matching content",
   for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
 },90000);
 
-test("get-intrinsic resolves constructor choices across unchanged synchronous wrappers",()=>{
+test("constructor choices across three unchanged synchronous wrappers",()=>{
+  writeFileSync(join(directory,entry),`
+    const get = selected => selected === "async" ? require("async-function") :
+      selected === "generator" ? require("generator-function") : require("async-generator-function");
+    const selected = process.env.KIND;
+    const actual = get(selected)();
+    const expected = selected === "async" ? (async function(){}).constructor :
+      selected === "generator" ? (function*(){}).constructor : (async function*(){}).constructor;
+    module.exports = actual === expected && actual === get(selected)() && actual !== Function;
+  `);
+  for (const KIND of ["async","generator","both"]) expect(native({KIND})).toEqual({value:true,cached:false});
+  const result=analyze({KIND:{select:{condition:{symbolic:"boolean"},then:"async",else:
+    {select:{condition:{symbolic:"boolean"},then:"generator",else:"both"}}}}});
+  expect(result.diagnostic).toBeUndefined();
+  for (const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+},30000);
+
+test("get-intrinsic stops at splice before it can resolve the same constructor choices",()=>{
   writeFileSync(join(directory,entry),`
     const get = require("get-intrinsic");
     const selected = process.env.KIND;
@@ -359,6 +379,6 @@ test("get-intrinsic resolves constructor choices across unchanged synchronous wr
   for (const KIND of ["async","generator","both"]) expect(native({KIND})).toEqual({value:true,cached:false});
   const result=analyze({KIND:{select:{condition:{symbolic:"boolean"},then:"async",else:
     {select:{condition:{symbolic:"boolean"},then:"generator",else:"both"}}}}});
-  expect(result.diagnostic).toBeUndefined();
-  for (const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+  expect(result.diagnostic).toBe("Unmodeled property read 'splice'");
+  for (const {completion} of [result,transport(result.diagnostic)]) expect(completion).toMatchObject({kind:"unsupported"});
 },30000);
