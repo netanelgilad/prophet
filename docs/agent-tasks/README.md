@@ -27,6 +27,10 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+Published [P187 through P192](P192-module-format/publication.json) together on master at `75ad954` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50558766960).
+
+Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
+
 ## P203 Conditional constructor lookup through get-intrinsic
 
 [Task](P203-intrinsic-lookup/task.md), [review](P203-intrinsic-lookup/review.md)

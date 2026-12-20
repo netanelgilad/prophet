@@ -38,7 +38,11 @@ exception even if a later direct require replaces the child's exports
 or retries initialization. See the [Node comparisons](../test/commonjs-sync-module.spec.ts).
 
 The loader stops on unsupported module syntax, a missing sibling, cycles
-through the wrapper, a preloaded child or another wrapper for that child.
+through the wrapper or a second wrapper after failed initialization.
+Successful aliases share the first ES module result. A preloaded child's
+initial CommonJS export supplies that result unless it was `undefined`.
+In that case the first wrapper reads the current export. Later replacements
+leave the ES module result unchanged.
 Entry `.mjs` files and `.js` under `"type":"module"` remain unsupported.
 An ambiguous JavaScript file that fails CommonJS parsing also stops.
 A conditional load retains earlier effects and the completed alternative.

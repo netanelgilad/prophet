@@ -621,7 +621,7 @@ one default import and exposes it as both the default and the quoted
 retains source offsets. [Loader checks](../test/commonjs-sync-module.spec.ts)
 compare export identity, replacement and failure caching with Node.
 
-Node completes the import. Prophet stops when creating the async function
+Node completes the import. At P196 Prophet stopped when creating the async function
 on line 4 of `async-function/index.js` (wrapper line 5). The package reads
 the function's constructor without calling the function. This makes
 identity and prototype lookup the next step. Neither a promise result
@@ -633,3 +633,36 @@ uses a module with a top-level logging call outside the supported syntax.
 Node prints the pre-import line and the selected module's line. Prophet
 retains the pre-import output on the stopped path. The guest catch block
 never runs for an analysis limit.
+
+## Conditional constructor lookup
+
+The [Express integration spec](../test/express-import.spec.ts) checks
+two programs against the same pinned dependency tree. Both receive a
+symbolic `KIND` with exactly three alternatives. Node runs each alternative
+in a fresh process. Prophet analyzes the three choices together through
+the runtime and the CLI graph.
+
+| KIND | Helper package | Name passed to get-intrinsic |
+| --- | --- | --- |
+| async | async-function | `%AsyncFunction%` |
+| generator | generator-function | `%GeneratorFunction%` |
+| both | async-generator-function | `%AsyncGeneratorFunction%` |
+
+The first program requires the selected helper and calls its export.
+The second calls `get-intrinsic` with the selected name. In both programs
+the result equals the constructor of the corresponding empty function
+expression, differs from `Function` and stays identical across a second
+lookup. The proof covers all three inputs. The helpers inspect function
+objects without invoking the async or generator bodies.
+
+The consumer uses a bound splice method and a property-path regular
+expression. The [matcher checks](../test/regexp-assertion-captures.spec.ts)
+also isolate quoted keys, numeric subscripts and empty components from
+the pinned pattern. This evidence does not establish that arbitrary
+intrinsic names or property paths are supported.
+
+At P203 the Express load reaches 117 dependency files plus the entry.
+`call-bound` requests `%String.prototype.indexOf%`. Reading its descriptor
+stops in `get-intrinsic/index.js` on line 347 (wrapper line 348). The
+alternative that skips Express still returns false after one environment
+read. An incomplete import supplies no result for application creation.

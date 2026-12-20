@@ -33,19 +33,19 @@ nested and duplicate property values for two valid texts through unchanged
 package code. The [middleware check](real-world-target.md#express-imports)
 proves a conditional charset error before any body bytes are consumed.
 
-The [full Express import](real-world-target.md#express-module-format)
-passes the Map, Set and string iterator probes and follows the selected
-ES module into its CommonJS child. It stops at the async function
-expression in `async-function/index.js`. The skipped import completes.
-Next, model the function's identity and constructor chain separately
-from invocation and promise scheduling.
+The [constructor lookup check](real-world-target.md#conditional-constructor-lookup)
+now proves that the unchanged `get-intrinsic` package returns the correct
+constructor for three choices of name and repeats the lookup consistently.
+The [Express import](real-world-target.md#express-module-format) reaches
+`call-bound` and stops on a descriptor read. The skipped import completes.
 
-1. Check async, generator and async generator constructor identities
-   against Node. Preserve an explicit boundary on unmodeled calls.
-2. Resume the full Express import. Check application creation, middleware
+1. Model the descriptor of `String.prototype.indexOf` and check how
+   `call-bound` uses it. Preserve uncertainty when a property can change.
+2. Continue through `side-channel-map` with explicit tests for each
+   reached collection operation. Check application creation, middleware
    registration and request delivery separately.
-3. Expand module linking beyond the current single import. Check cycles,
-   shared dependencies and asynchronous graphs against pinned Node.
+3. Extend function execution beyond identity. Check suspension, promises
+   and iteration against Node before claiming effects from those bodies.
 
 ## What can be checked today
 
@@ -61,6 +61,7 @@ first unfinished operation for each unresolved path.
 | Which event order reads an environment variable? | [Express Router](real-world-target.md#express-router-over-two-events) isolates GET then POST. | One route, two methods and at most two parsed events. |
 | Which request leads to a 415 error? | [body-parser](real-world-target.md#express-imports) distinguishes two content types with the same charset. | This observes the next callback before body consumption. |
 | Can an assertion about parsed data be proved or disproved? | [json-parse-better-errors](real-world-target.md#conditional-json-data) produces true, false or a result dependent on the chosen input. | Two valid texts. The error formatter is untested. |
+| Can a dependency find the right constructor by name? | [get-intrinsic](real-world-target.md#conditional-constructor-lookup) resolves three alternatives and repeats each lookup. | This check never calls the returned constructors. |
 | Does the full Express entry load? | [The import spec](../test/express-import.spec.ts) records the last reached operation and a successful skipped import. | The load path remains unfinished. |
 
 Track a package by entry point and outcome. Count an import, a factory
