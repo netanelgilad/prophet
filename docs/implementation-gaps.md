@@ -3809,3 +3809,9 @@ No stable gap closes.
 HTTP-005, TARGET-001 and REPORT-001 retain direct middleware invocation, two selected queries, pre-validation client stops and the HTTP prototype lookup. The Express fixture uses 300000 steps, a 180-second CLI timeout, a 192 MiB capture limit and 300-second whole-import test timeouts. Completion beyond this budget remains open.
 TEST-001 retains [46 historical skips](agent-tasks/P235-query-client/test262-inventory.json).
 No stable gap closes.
+
+## P236 reconciliation — Guarded original prototype enumeration
+
+LIB-001 and SYM-001 retain unknown instance descriptors, spread visibility and inherited enumeration. This increment preserves uncertainty. See the [survey](agent-tasks/P236-instance-enumeration/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P236-instance-enumeration/test262-inventory.json).
+No stable gap closes.

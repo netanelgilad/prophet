@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P236 Guarded original prototype enumeration
+
+[Task](P236-instance-enumeration/task.md), [review](P236-instance-enumeration/review.md)
+and [validation](P236-instance-enumeration/evidence.json). Codex uppercase_review retained unresolved enumeration as a branch-local stop.
+Codex root independently reviewed the change.
+
 ## P235 Conditional HTTPS invocation after repeated query parsing
 
 [Task](P235-query-client/task.md), [review](P235-query-client/review.md)

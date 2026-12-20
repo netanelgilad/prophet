@@ -514,3 +514,7 @@ A measured Express import used about 44 percent less space for graph nodes when 
 ## Node IP address classification
 
 Request setup reaches the HTTP request prototype after loading the Node network address predicates.
+
+## Guarded original prototype enumeration
+
+An unknown constructor prototype enumeration now preserves the completed sibling branch.

@@ -1400,3 +1400,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P234](agent-tasks/P234-net-addresses/task.md) Verify the full Express startup prefix and conditional caller history.
 
 [P235](agent-tasks/P235-query-client/task.md) Continue through the public request prototype while retaining unsupported members.
+
+[P236](agent-tasks/P236-instance-enumeration/task.md) Preserve guarded writes and reads on host request prototypes.

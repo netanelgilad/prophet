@@ -1,0 +1,32 @@
+{
+  "task": "P236",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "450031972b5c5d66ca20bdb2f02608b2ba0da7c9",
+  "head": "450031972b5c5d66ca20bdb2f02608b2ba0da7c9",
+  "base": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "before": {
+    "src/Object/enumeration.ts": "6e5e5bd31bbfc8c84363443f376ca9473ff915ed107e44d5430f996d7ca1b94e",
+    "test/for-in.spec.ts": "1ee144917302f474d529eaeadc44a30c3428daaed94a4809e3257bf4ec1e578f",
+    "test/instance-prototype-enumeration.spec.ts": "c8312f841746034237d64afc5f828c413cb1d4b48fb58378799d8c41c242dd1c",
+    "test/node-util-inherits.spec.ts": "a48765624263fc1caf0c5dccff6fff98d636176c05c9341c649a4e508f1aa88b"
+  },
+  "after": {
+    "src/Object/enumeration.ts": "6e5e5bd31bbfc8c84363443f376ca9473ff915ed107e44d5430f996d7ca1b94e",
+    "test/for-in.spec.ts": "1ee144917302f474d529eaeadc44a30c3428daaed94a4809e3257bf4ec1e578f",
+    "test/instance-prototype-enumeration.spec.ts": "c8312f841746034237d64afc5f828c413cb1d4b48fb58378799d8c41c242dd1c",
+    "test/node-util-inherits.spec.ts": "a48765624263fc1caf0c5dccff6fff98d636176c05c9341c649a4e508f1aa88b"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Two stale expectations and six new controls reproduced raw original-instance-prototype failure. Full final new spec against 050a683 independently red on 7 cases, 1 ordinary replacement control already green.",
+    "355/355 focused across 15 suites, including direct keys, object spread, for-in through inherited descriptors, selected receiver, retained effects and pinned Node controls. tsc --noEmit, CLI cold --help and diff check passed.",
+    "Additional scratch replay with acc4b30 P229 EventEmitter correction overlaid passed 76/76 including all 40 independent P229 probes, P236 and corrected stream inheritance tests.",
+    "52 whole Object/keys cases matched archive and installed bytes at 47bf9d1db9f6e7632120ac1b1946ad092e6c214e. No language scope expansion. 15 whole greens, 30 active modes passed. 37 remain inactive including two metadata blocks. Pinned Node passed 104/104."
+  ],
+  "limitations": [
+    "Only the validated original instance prototype in the unmodeled enumeration branch changes from raw diagnostic to typed stop. Constructor and other descriptors, inherited for-in, spread and Object.keys on original prototypes remain unsupported. Other unclassified models unchanged. No full suite by implementer."
+  ],
+  "nativeMismatches": []
+}

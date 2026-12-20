@@ -1,0 +1,27 @@
+{
+  "task": "P236",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "050a683e367193e8eec4e830cae2337e7c5f92f9",
+  "head": "450031972b5c5d66ca20bdb2f02608b2ba0da7c9",
+  "verified": "450031972b5c5d66ca20bdb2f02608b2ba0da7c9",
+  "before": {
+    "src/Object/enumeration.ts": "6e5e5bd31bbfc8c84363443f376ca9473ff915ed107e44d5430f996d7ca1b94e",
+    "test/for-in.spec.ts": "1ee144917302f474d529eaeadc44a30c3428daaed94a4809e3257bf4ec1e578f",
+    "test/instance-prototype-enumeration.spec.ts": "c8312f841746034237d64afc5f828c413cb1d4b48fb58378799d8c41c242dd1c",
+    "test/node-util-inherits.spec.ts": "a48765624263fc1caf0c5dccff6fff98d636176c05c9341c649a4e508f1aa88b"
+  },
+  "after": {
+    "src/Object/enumeration.ts": "6e5e5bd31bbfc8c84363443f376ca9473ff915ed107e44d5430f996d7ca1b94e",
+    "test/for-in.spec.ts": "1ee144917302f474d529eaeadc44a30c3428daaed94a4809e3257bf4ec1e578f",
+    "test/instance-prototype-enumeration.spec.ts": "c8312f841746034237d64afc5f828c413cb1d4b48fb58378799d8c41c242dd1c",
+    "test/node-util-inherits.spec.ts": "a48765624263fc1caf0c5dccff6fff98d636176c05c9341c649a4e508f1aa88b"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed the guard for the interpreter's original constructor prototype, which retains unknown descriptors. Passed 102 focused checks in five suites. Three independent reversed controls preserve the earlier mark before object keys, spread and a lookup through a fresh instance."
+  ],
+  "limitations": [
+    "This keeps the unfinished branch explicit. It does not implement enumeration of partial prototypes."
+  ]
+}

@@ -1,8 +1,8 @@
-# Next work after P235
+# Next work after P236
 
 ## Current checkpoint
 
-Continue through the public request prototype while retaining unsupported members.
+Preserve guarded writes and reads on host request prototypes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
