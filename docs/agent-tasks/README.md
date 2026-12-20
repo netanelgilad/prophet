@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P197 Async function identity without invocation
+
+[Task](P197-async-expression/task.md), [review](P197-async-expression/review.md)
+and [validation](P197-async-expression/evidence.json). Codex lookahead_review implemented the identity model and Test262 activations. Codex root independently checked the final changes.
+Codex root independent of lookahead_review independently reviewed the change.
+
 ## P196 Express reaches an async function expression
 
 [Task](P196-express-forwarding/task.md), [review](P196-express-forwarding/review.md)

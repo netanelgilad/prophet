@@ -328,3 +328,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P195 Conditional async and generator boundaries](../agent-tasks/P195-function-boundaries/task.md) — Preserving a completed alternative gives a useful partial answer even before the selected function kind can be created.
 
 - [P196 Express reaches an async function expression](../agent-tasks/P196-express-forwarding/task.md) — Track the first unfinished expression inside a dependency alongside all of the sources actually reached.
+
+- [P197 Async function identity without invocation](../agent-tasks/P197-async-expression/task.md) — A package can read a function constructor without scheduling a single asynchronous operation.

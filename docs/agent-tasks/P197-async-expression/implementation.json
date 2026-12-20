@@ -1,0 +1,39 @@
+{
+  "task": "P197 fresh empty async function expressions and shared AsyncFunction intrinsic identity",
+  "implementer": "Codex lookahead_review",
+  "status": "ready for independent review",
+  "verified": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "head": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "base": "f6a0e61a1535203c659b84214dd315dd1a87fb8d",
+  "before": {
+    "src/ASTResolvers.ts": "bd22e4ed7c912697787ee7c6ca5c930568a09558807ee944a3b029dae14b049d",
+    "src/Function/async-identity.ts": "03fa4095ae9a02027ee0118ed0b110d555976ced9d2589943b6fda0c67e2ac8a",
+    "src/Function/prototype.ts": "0c0b5e4f6859d67f729c7b224addfebe3c521b26cf72763742229b9c66e88f03",
+    "test/async-function-identity.spec.ts": "9b20616d60b550286938346655b27fcef66b9609f3db66e94bb21f5bb53265bf",
+    "test/test262.spec.ts": "a8f630098dcf2e956bc4f9a5325061677a948fb017e9f0e4da46a75225e55d23"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "bd22e4ed7c912697787ee7c6ca5c930568a09558807ee944a3b029dae14b049d",
+    "src/Function/async-identity.ts": "03fa4095ae9a02027ee0118ed0b110d555976ced9d2589943b6fda0c67e2ac8a",
+    "src/Function/prototype.ts": "0c0b5e4f6859d67f729c7b224addfebe3c521b26cf72763742229b9c66e88f03",
+    "test/async-function-identity.spec.ts": "9b20616d60b550286938346655b27fcef66b9609f3db66e94bb21f5bb53265bf",
+    "test/test262.spec.ts": "a8f630098dcf2e956bc4f9a5325061677a948fb017e9f0e4da46a75225e55d23"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first red.log 25 failed and 6 supported prior boundaries, source-red.log 2 failures on borrowed source conversion",
+    "focused.log 488 passes across 8 suites including 34 identity/guard/unchanged package checks",
+    "active.log 57 variants passed from 30 active files, 5942 tests filtered by name",
+    "types.log tsc --noEmit passed, git diff --check clean",
+    "archive.json full pinned built-ins/AsyncFunction and language/expressions/async-function byte comparison and Test262 archive SHA512 verified against lock",
+    "red-candidates.json vs final-candidates.json 73 files, 75 runnable variants, 27 to 30 green files, 3 newly passing and 26 earlier passing activated. No lost greens or inactive passes.",
+    "native.json direct probes, native-cases.json 141/143 modes pass including all activated. Pin expects parse ReferenceError for not-simple-assignment-target but Node emits SyntaxError both modes.",
+    "verified-package.json unchanged get-intrinsic closure confirms native true and Prophet reaches generator-function/index.js:5:60 via runFile"
+  ],
+  "limitations": [
+    "Parameterized and nonempty async expressions, declarations, arrows, concise methods and generators remain unsupported. No invocation, promise flow or dynamic compilation.",
+    "Opaque reference only, source, descriptor, mutation and brand guards remain. No ordinary synchronous function definitions fabricated.",
+    "34 Test262 files metadata blocked, 9 other inactive failures. No all-path, full Test262, Express or CLI claim. Root owns integration, docs and full run."
+  ]
+}

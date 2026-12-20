@@ -366,3 +366,7 @@ Unsupported async and generator creation preserves earlier effects and sibling c
 ## Express reaches an async function expression
 
 The selected async-function wrapper reaches index.js line 4, line 5 in the CommonJS wrapper. The branch that skips Express still completes.
+
+## Async function identity without invocation
+
+Empty parameterless async function expressions expose the shared constructor through their real prototype chain. Invoking one still stops analysis.

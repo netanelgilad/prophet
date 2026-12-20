@@ -3575,3 +3575,9 @@ No stable gap closes.
 CJS-004, LANG-005 and REPORT-001 retain broader ES modules, async function semantics and unresolved histories. Reaching the expression supplies no evidence that the full Express import or server completes.
 TEST-001 retains [46 historical skips](agent-tasks/P196-express-forwarding/test262-inventory.json).
 No stable gap closes.
+
+## P197 reconciliation — Async function identity without invocation
+
+LANG-005, REPORT-001 and TEST-001 retain async declarations, arrows, methods, parameters, nonempty bodies, invocation, dynamic compilation, promise scheduling, descriptor inspection, mutation and source conversion. Ordinary construction of the expression throws a guest TypeError after argument evaluation. See the [survey](agent-tasks/P197-async-expression/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P197-async-expression/test262-inventory.json).
+No stable gap closes.

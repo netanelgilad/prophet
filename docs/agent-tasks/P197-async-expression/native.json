@@ -1,0 +1,96 @@
+{
+  "node": "v24.21.0",
+  "global": false,
+  "fresh": true,
+  "sameCtor": true,
+  "cNotFunction": true,
+  "pNotFunction": true,
+  "functionCtorAncestor": true,
+  "prototypeAncestor": true,
+  "instanceAncestor": true,
+  "prototypeCtor": true,
+  "instanceCtor": true,
+  "inherited": true,
+  "types": [
+    "function",
+    "function",
+    "object"
+  ],
+  "instanceof": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "ownKeys": [
+    [
+      {
+        "name": "length",
+        "type": "number",
+        "value": 0,
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "value": "f",
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      }
+    ],
+    [
+      {
+        "name": "length",
+        "type": "number",
+        "value": 1,
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "value": "AsyncFunction",
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      },
+      {
+        "name": "prototype",
+        "type": "object",
+        "writable": false,
+        "enumerable": false,
+        "configurable": false
+      }
+    ],
+    [
+      {
+        "name": "constructor",
+        "type": "function",
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      },
+      {
+        "name": "Symbol(Symbol.toStringTag)",
+        "type": "string",
+        "value": "AsyncFunction",
+        "writable": false,
+        "enumerable": false,
+        "configurable": true
+      }
+    ]
+  ],
+  "construct": {
+    "calls": 1,
+    "thrown": true
+  },
+  "tags": [
+    "[object AsyncFunction]",
+    "[object Function]",
+    "[object AsyncFunction]"
+  ]
+}

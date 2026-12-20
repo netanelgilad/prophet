@@ -1,8 +1,8 @@
-# Next work after P196
+# Next work after P197
 
 ## Current checkpoint
 
-Support async function creation and constructor identity, with explicit boundaries on unmodeled invocation.
+Model generator function identities and their distinct prototype objects.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

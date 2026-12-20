@@ -1,0 +1,647 @@
+[
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-construct.js",
+    "sha256": "05d58bcd1a04544754f589990620fa1193d754b3b5e50d27953d897f0b3d9ca2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-is-extensible.js",
+    "sha256": "283b56473dff99815e60b49067514bf105a1d498d3f38c8b645b15e76641b446",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-is-subclass.js",
+    "sha256": "8007dcefff45bfca251ae938d14dba82056bae9118e19f94223746652b37afe0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-length.js",
+    "sha256": "4f70ae486ef0c88a4ac350535d7e8f7343694f616c833d5db0aa1276a61ccee0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-name.js",
+    "sha256": "8b93a0c0a783943adcdd2684a969b4e2b405177d38890600e65c14a8d36a452d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction-prototype.js",
+    "sha256": "d6ea8f2ffbe00b457e6f5cf007781fd817c8ec33471fae617358c0c95a29ae41",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunction.js",
+    "sha256": "42c96e1047994485fa89dc8f2399b6ab38f1a40af9a23d1ae03f91d890a849c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunctionPrototype-is-extensible.js",
+    "sha256": "94e20fedc60a25e56ae399302dfaee860daa90b05a49f9586f1ed29c223d7e07",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunctionPrototype-prototype.js",
+    "sha256": "e8a91ff6b2fbb1ba99c8a24bc60cee85063f6d2515741bf6fa25a7b77a0b66c3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/AsyncFunction/AsyncFunctionPrototype-to-string.js",
+    "sha256": "9c0dc99aba790d92aae4a7e42ab4c76b46c95202c37357b29bc704970a31c766",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/instance-construct-throws.js",
+    "sha256": "161800399dce7892436558c37e5c0e9ea4356d7247f0e3ad0bb1040768ecaea5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/instance-has-name.js",
+    "sha256": "16465bee48baaf0608719ad204ef3532b0b4bea275bdcafd11b704b269a35b4e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/instance-length.js",
+    "sha256": "10c8ce0aa3c990b3aa8c669e384253c057195a65e97d6e9ffa26ba3a1b8d8080",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/instance-prototype-property.js",
+    "sha256": "d47e3b6732c974a07e1e6588abc8df98cba07de982e00b38178870b56840d686",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/AsyncFunction/is-not-a-global.js",
+    "sha256": "7d0d18a0ea93d8249f0e57beb39dc3587c2260f0656cdbb1842928aa016a863b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-binding-identifier-escaped.js",
+    "sha256": "5fa4541b1f14aae7a3a7dedf6697a075f4560757a475d2bc53d7d897f4f51143",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-binding-identifier.js",
+    "sha256": "6280c31423f6ad8ded9bf4d15a30528258b847306c92d7a4170df3608223bfd2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-identifier-reference-escaped.js",
+    "sha256": "608298ca5adca68cf076d424cdcb0670ae5f7cb93b055ef429f44e5976dd81c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-identifier-reference.js",
+    "sha256": "88236b7af2a4c2dc5eb5c48f01029820a3112f1e663195af2004b0048c3ff4b5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-label-identifier-escaped.js",
+    "sha256": "787a4189f0094143c98d217f881fe1aa3fa94e8ebc01218db4a8b34f24fd04d5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/await-as-label-identifier.js",
+    "sha256": "0790f441406b15eb57387167dbd37fe03e05e6ae187aad460f8b3ecb95e4f217",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-NSPL-with-USD.js",
+    "sha256": "ba4c36e511fb34c03b8e010195dd5ab5bc910eb880b089cb7169913c7451d030",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-binding-identifier-arguments.js",
+    "sha256": "d188ca6d64e9dc3698d35c02601a2ef54aa2753481a948274a6f4a7c53eb6a87",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-binding-identifier-eval.js",
+    "sha256": "955acc5cc13e6fe10b57ab3e9d7e22e03883bc9351dcdf3910869e4d44e50d80",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-body-contains-super-call.js",
+    "sha256": "f48045a9b8b53def83972df04c45b3868f8dda1f7d9c4724d9df2ef6123b5d9f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-body-contains-super-property.js",
+    "sha256": "716012e02cd7699f5aad15494b7e5b3238c5e46a04c5136bd07db6907947b9b0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-eval-in-formal-parameters.js",
+    "sha256": "6be1a212f90b6779f9319551c21830b5bccae6d76ef702fec8776478306a5caf",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-formals-body-duplicate.js",
+    "sha256": "1d78ad8a116130999d5f0f9207c442c4b924ae0e0eefd748168b8ac1f7643675",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-formals-contains-super-call.js",
+    "sha256": "b3ea512e4d7380a51a47a377f805ad7cb72d17acc91f8750e020cedb66cfe8ea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-formals-contains-super-property.js",
+    "sha256": "1da9399ea46a5c45733b8db06002bbff24100ae682c26a575b5116e9fb757cc1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/early-errors-expression-not-simple-assignment-target.js",
+    "sha256": "645ea60819fba183e7d472d987d5fa3b8702e9b2975795742aa1a3d49565f1f6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 negative: parse/ReferenceError"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/escaped-async.js",
+    "sha256": "ddb47da1b6db593d07095f572de182485f0ef27db0fe3ee121481d636f538f54",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/expression-returns-promise.js",
+    "sha256": "dc25606ba498f839af9b840f3914cd6467faa33870ad0639b611dee1fc0b22fc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-binding-identifier-escaped.js",
+    "sha256": "083661f6902ceaaa95217696d4e2337d6bbdf0064b9af6656c8127551724f4f1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-binding-identifier.js",
+    "sha256": "14a5b4ace4b0df0d0ef7e98ec8d85a9f8cd17fcab3fb3c25931c03242c284d9c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-identifier-reference-escaped.js",
+    "sha256": "b961d563b821ebf31df2fac7e265d234f1c04e7ccbd80bf1a573494d72ff4f1e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-identifier-reference.js",
+    "sha256": "91d47942f7eca86411a36757d84840d44b27c6843fd9c06fa687d89f77c03272",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-label-identifier-escaped.js",
+    "sha256": "7d71a50ea9073dc7b8d3c40085dd381538ae7cadfd8511b4d54e99fc5793adf9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-await-as-label-identifier.js",
+    "sha256": "0be6ff79f0e1d32bce21072738a5fb4629711395b7cb23b6268ebd828d613264",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-abrupt.js",
+    "sha256": "83cfc0760bebaa15404347cfca39bed18beec417bcc3f25deb8e00ff21b3bc0b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-abrupt.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-arg-val-not-undefined.js",
+    "sha256": "1419bcb5be0e9af006dbce4f374d35cad14417a3907b56a14e1148deff103ed7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-arg-val-not-undefined.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-arg-val-undefined.js",
+    "sha256": "c0c5fac162083c79a202183a0b32a1cfaa0d5c6542fa655f7fd13be9bef0acd4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-arg-val-undefined.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-duplicates.js",
+    "sha256": "bc55d222fdf7b6553f8b4cf870fd8fb2b88e47a47e48a50556f7f6433cd0b873",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Expected Test262 parse SyntaxError, but parsing succeeded"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-ref-later.js",
+    "sha256": "caa662dd6d27bc44a5bb2862521e553b284f3dd8e0b0edb5c37c3ab758da5bcd",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-ref-later.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-ref-prior.js",
+    "sha256": "10a10d6f2d04188630ab308299a16d393d443f55564dc5b7a439412d9837161c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-ref-prior.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-ref-self.js",
+    "sha256": "79fd060913f88f870154b1dc98a7cd8093ce19d664432dd89ab194c824ca1f00",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-ref-self.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-rest.js",
+    "sha256": "5c0f7445ee82cd08e6ff8c700ff663f49d08df2023c8c1462b528895f6ddd37b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/named-dflt-params-trailing-comma.js",
+    "sha256": "6e01d4ec7dd49649a808190f04b25c16c7656bfc27ab284ab1dca15bf88d68b3",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-dflt-params-trailing-comma.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-params-trailing-comma-multiple.js",
+    "sha256": "3fd912f5acad4f7c41031895d95929c248c7de87f3d2f241b7c3ec58b5ea1fed",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-params-trailing-comma-multiple.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-params-trailing-comma-single.js",
+    "sha256": "b770bf7a5054399d4f0d3fd0dd3414d50bb4a9043ac2df84deea4e0e68865435",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/named-params-trailing-comma-single.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/named-rest-params-trailing-comma-early-error.js",
+    "sha256": "cd9d9da17283e7c8a4203bc5fe1c0e75d0a7fa5f8ac926134d1160c6537184df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-abrupt.js",
+    "sha256": "ddf4b00a33ee88b5594c1f67c16cd57d077ce0f3ca97ae24394db18c7729fda0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-abrupt.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-arg-val-not-undefined.js",
+    "sha256": "359a51a1a2e3f2e98cbbd09b69408c5fdf82a40ee3c0a8ac4565b53af5f95f68",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-arg-val-not-undefined.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-arg-val-undefined.js",
+    "sha256": "ecb2bb309a2fb1e3f8a3e589a490fcdeac86869a378ddc381df75884eb1160e1",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-arg-val-undefined.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-duplicates.js",
+    "sha256": "a16a4dd50ef5688e6ceb202f68152f1ecebc6f7c51b8cf00575fba134d21571d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Expected Test262 parse SyntaxError, but parsing succeeded"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-ref-later.js",
+    "sha256": "bb91358ad5da5b923d2bce5801c0745cbe1b61c86a15eec3b1ceff75a7995038",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-ref-later.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-ref-prior.js",
+    "sha256": "7e848d2f7ba86a462df3e4e227a48f467fc858b4429e588f5ec70162af40de03",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-ref-prior.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-ref-self.js",
+    "sha256": "344f903c0c5572dccde0ce1fce80c8d80d90a5240d762e9d063660f670086926",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-ref-self.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-rest.js",
+    "sha256": "722a22c60c85f3316929237f03e8e55ee2465d59438edb412c20e72512bc7391",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/nameless-dflt-params-trailing-comma.js",
+    "sha256": "4fdfaf4df86334a9c27dfbfea281fee11c8782fc3830c3e172a1d373169d23f7",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-dflt-params-trailing-comma.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-params-trailing-comma-multiple.js",
+    "sha256": "8fbd900f2be72fb7ff5477c2e65befa4379bfc830b07cb4abbdb1bae36528f4e",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-params-trailing-comma-multiple.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-params-trailing-comma-single.js",
+    "sha256": "71227a54e8c1aa2f9db632baaeb386f45008fcaec2ee98bf1d09e475fc342a8a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/nameless-params-trailing-comma-single.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/nameless-rest-params-trailing-comma-early-error.js",
+    "sha256": "ccf43c7af913a3fb37a8ab3b1f8f79e9798ab24f13a0d80285cc05e2edc3d29f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/syntax-expression-is-PrimaryExpression.js",
+    "sha256": "2492bbcd1dff3cfd673d51688b486920ae82e7b17a0c0d2afb3b1105a74d9d42",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/expressions/async-function/try-reject-finally-reject.js",
+    "sha256": "d697da21b088ff44d13ad14afcc4226df806c944fa62e4ba03a9eb6828e01541",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-reject-finally-reject.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-reject-finally-return.js",
+    "sha256": "c01a2bc517dfd9ca640e9e45c25d327b932a0231e5908f097d32c9997b0ceb5d",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-reject-finally-return.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-reject-finally-throw.js",
+    "sha256": "20e410451361124e744a7df2e7dab1c3cc09208bb61c3df44cb2b115f415784c",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-reject-finally-throw.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-return-finally-reject.js",
+    "sha256": "e7e8636e8b049d5a4a9be834081ce58a4092fe38ed99cb776e4e3afe82eaf657",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-return-finally-reject.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-return-finally-return.js",
+    "sha256": "0cb322b74c89b0cd3abf9b889336f4af06004322393d3ab70a3c3ac5d030b5be",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-return-finally-return.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-return-finally-throw.js",
+    "sha256": "51c3a695cb84dfb5cdbcc8c430e30218a107489704f127dff4d4841fa8e9fdab",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-return-finally-throw.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-throw-finally-reject.js",
+    "sha256": "55fb95b21bb34ec640de76a017881a9fcbc05557f85e9b4f944f8d2d1f75907a",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-throw-finally-reject.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-throw-finally-return.js",
+    "sha256": "68b9c74d969182f8edb46d91630431573de0d8f1e446695143a324d93f4f94ba",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-throw-finally-return.js)"
+    ]
+  },
+  {
+    "file": "language/expressions/async-function/try-throw-finally-throw.js",
+    "sha256": "0b7f12aff21eb10f4cbd6da481646a6bd2d75a3fc2c81e454ef3ac43130bec9b",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 flag: async (language/expressions/async-function/try-throw-finally-throw.js)"
+    ]
+  }
+]

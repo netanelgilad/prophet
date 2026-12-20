@@ -1,0 +1,30 @@
+{
+  "task": "P197",
+  "reviewer": "Codex root independent of lookahead_review",
+  "status": "approved",
+  "base": "f6a0e61a1535203c659b84214dd315dd1a87fb8d",
+  "head": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "verified": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "before": {
+    "src/ASTResolvers.ts": "bd22e4ed7c912697787ee7c6ca5c930568a09558807ee944a3b029dae14b049d",
+    "src/Function/async-identity.ts": "03fa4095ae9a02027ee0118ed0b110d555976ced9d2589943b6fda0c67e2ac8a",
+    "src/Function/prototype.ts": "0c0b5e4f6859d67f729c7b224addfebe3c521b26cf72763742229b9c66e88f03",
+    "test/async-function-identity.spec.ts": "9b20616d60b550286938346655b27fcef66b9609f3db66e94bb21f5bb53265bf",
+    "test/test262.spec.ts": "a8f630098dcf2e956bc4f9a5325061677a948fb017e9f0e4da46a75225e55d23"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "bd22e4ed7c912697787ee7c6ca5c930568a09558807ee944a3b029dae14b049d",
+    "src/Function/async-identity.ts": "03fa4095ae9a02027ee0118ed0b110d555976ced9d2589943b6fda0c67e2ac8a",
+    "src/Function/prototype.ts": "0c0b5e4f6859d67f729c7b224addfebe3c521b26cf72763742229b9c66e88f03",
+    "test/async-function-identity.spec.ts": "9b20616d60b550286938346655b27fcef66b9609f3db66e94bb21f5bb53265bf",
+    "test/test262.spec.ts": "a8f630098dcf2e956bc4f9a5325061677a948fb017e9f0e4da46a75225e55d23"
+  },
+  "checks": [
+    "111 focused including 16 independent controls for repeated creation, inferred and shadowed names, prototype chains, argument effects and unsupported operations",
+    "2345 passing in a separate filtered run including Test262, 3765 filtered out",
+    "Typecheck and diff check clean"
+  ],
+  "limitations": [
+    "Empty parameterless expressions only. Async invocation and ordinary source conversion remain unsupported."
+  ]
+}
