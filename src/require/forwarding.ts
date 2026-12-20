@@ -33,7 +33,7 @@ function targetFor(source: string, filename: string, resolver: ModuleResolver) {
   // A relative ESM URL must not pick up extension or index lookup from require.
   if (!/^\.\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.c?js$/.test(specifier)) return stop("unsupported import URL");
   const path = join(dirname(filename), specifier);
-  if (resolver.resolve(specifier, filename) !== path) return stop("expected an exact sibling file");
+  if (!resolver.isFile(path)) return stop("expected an exact sibling file");
   return path;
 }
 

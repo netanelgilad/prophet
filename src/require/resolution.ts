@@ -30,6 +30,7 @@ export type ModuleSource = {
 };
 
 export type ModuleResolver = {
+  isFile(filename: string): boolean;
   resolve(request: string, parent?: string): string | undefined;
   format(filename: string): ModuleFormat;
   readSource(filename: string): string;
@@ -187,7 +188,7 @@ export function createModuleResolverFromSource(source: ModuleSource): ModuleReso
     if (extension === "") return "ambiguous";
     throw new Error(`CommonJS loading of '${extension}' files is not yet supported`);
   };
-  return { resolve: resolveRequest, format, readSource: filename => {
+  return { resolve: resolveRequest, isFile: filename => source.isFile(filename), format, readSource: filename => {
     const text = source.readFile(filename);
     if (text === undefined) throw new Error("Resolved CommonJS source was not captured");
     return text;

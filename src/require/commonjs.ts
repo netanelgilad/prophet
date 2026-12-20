@@ -1,3 +1,4 @@
+import { UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { registerModuleSites } from "../execution-context/source-sites";
 import { dirname, isAbsolute, normalize } from "path";
 import { ESTree } from "cherow";
@@ -70,7 +71,7 @@ export function executeCommonJS(
   } catch (error) {
     if (error.name !== "SyntaxError") throw error;
     if (detectModuleSyntax) {
-      throw new Error("CommonJS syntax detection after wrapper parsing fails is not yet supported");
+      throw new UnsupportedAnalysisError("CommonJS syntax detection after wrapper parsing fails is not yet supported");
     }
     return [bindingError("SyntaxError", error.message), caller];
   }
