@@ -83,6 +83,8 @@ export const ESInitialGlobal = ESObject({
   ArrayBuffer: createGuardedConstructor("ArrayBuffer"),
   DataView: createGuardedConstructor("DataView"),
   SharedArrayBuffer: createGuardedConstructor("SharedArrayBuffer"),
+  Promise: createGuardedConstructor("Promise"),
+  Proxy: createGuardedConstructor("Proxy"),
   FinalizationRegistry: createGuardedConstructor("FinalizationRegistry"),
   Atomics: createAtomics(),
   ...createTypedArrayConstructors(),

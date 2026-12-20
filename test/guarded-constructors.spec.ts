@@ -8,6 +8,7 @@ import { assertPinnedNode, compareModule } from "./commonjs/oracle";
 beforeAll(assertPinnedNode);
 
 const cases: [string, string[]][] = [
+  ["Promise", ["new C(function executor(){ n++; })", "C.resolve", "C.reject", "p.then", "p.catch"]],
   ["DataView", ["new C(buffer, ++n)", "p.buffer", "p.byteOffset", "p.getInt8", "p.setUint8"]],
   ["SharedArrayBuffer", ["new C(0, {maxByteLength: ++n})", "p.byteLength", "p.slice", "p.growable", "p.grow"]],
   ["FinalizationRegistry", ["new C(function cleanup(){ n++; })", "p.register", "p.unregister"]]
@@ -68,5 +69,31 @@ for (const [name, operations] of cases) {
     expect(done.consequent[1].value.scope.n).toMatchObject({value: operation.includes("++n") ? 1 : 0});
     expect(done.alternate[0]).toBe(Undefined);
     expect(done.alternate[1].value.scope.n).toMatchObject({value: 4});
+  });
+}
+
+test("Proxy has no prototype property and requires new", () => {
+  const source = `
+    let count=0, n=0;
+    const P=Proxy;
+    try { P(++n, {}); } catch(e) { if(e instanceof TypeError) count++; }
+    try { P.call(null, {}, ++n); } catch(e) { if(e instanceof TypeError) count++; }
+    module.exports=typeof P==="function" && P!==Promise && P.name==="Proxy" && P.length===2 &&
+      P.prototype===undefined && Object.getPrototypeOf(P)===Function.prototype &&
+      P instanceof Function && count===2 && n===2;
+  `;
+  expect(compareModule(source).loaded).toMatchObject({value:true});
+});
+
+for(const expression of ["new Proxy({}, {})", "new Proxy(null, {})", "Proxy.revocable",
+  "Proxy.prototype={}", "Proxy.extra", "Proxy.name=1", "Proxy.length=1", "Object.keys(Proxy)"]) {
+  test("Proxy keeps the sibling when encountering "+expression,()=>{
+    const [done] = evaluateCode(`
+      let ok=false;
+      if(flag){ ${expression}; }else ok=Proxy.prototype===undefined;
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+    if(!isForkedCompletion(done)) throw Error("Expected a guarded branch");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[1].value.scope.ok).toMatchObject({value:true});
   });
 }

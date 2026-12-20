@@ -7,26 +7,28 @@ import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
 import { ESNumber, ThrownValue } from "../types";
 
-type ConstructorName = "ArrayBuffer" | "DataView" | "SharedArrayBuffer" | "FinalizationRegistry";
+type ConstructorName = "Promise" | "Proxy" | "ArrayBuffer" | "DataView" | "SharedArrayBuffer" | "FinalizationRegistry";
 
-// These arity-one built-ins require new before inspecting their arguments.
+// These built-ins require new before inspecting their arguments.
 // Construction needs internal slots and effects beyond the identity model.
 export function createGuardedConstructor(name: ConstructorName) {
   const ctor = ESFunction(function*(_self, _args, context) {
     return tuple(ThrownValue(createError("TypeError", ESString())), context);
   });
-  opaqueReference(markUnsupportedBoundaryObject(Object.assign(ctor.properties.prototype, {
+  // Proxy is constructible but has no own prototype property.
+  if (name === "Proxy") delete ctor.properties.prototype;
+  else opaqueReference(markUnsupportedBoundaryObject(Object.assign(ctor.properties.prototype, {
     modeledPrototype: true,
     unknownProperties: name + ".prototype API",
     unmodeledPropertyWrites: ["constructor"],
     unmodeledOwnPropertyInspection: name + ".prototype descriptors"
   })));
-  Object.assign(ctor.properties, { name: ESString(name), length: ESNumber(1) });
+  Object.assign(ctor.properties, { name: ESString(name), length: ESNumber(name === "Proxy" ? 2 : 1) });
   return opaqueReference(markUnsupportedBoundaryObject(Object.assign(ctor, {
     modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
     unmodeledConstruct: name + " allocation",
     unknownProperties: name + " API",
-    modeledInheritedProperties: ["call", "apply"],
+    modeledInheritedProperties: name === "Proxy" ? ["call", "apply", "prototype"] : ["call", "apply"],
     unmodeledPropertyWrites: ["prototype", "name", "length", "call", "apply"],
     unmodeledOwnPropertyInspection: name + " descriptors"
   })));
