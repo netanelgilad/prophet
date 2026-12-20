@@ -271,7 +271,7 @@ test("Express loads nested qs and reaches view path operations",()=>{
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
     expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,...debugStartup,
-      "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks]);
+      "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks,"tty.isatty","tty.isatty"]);
   }
 },30000);
 
