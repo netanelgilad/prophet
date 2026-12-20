@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads View and reaches the nested safe-buffer prototype",()=>{
+test("Express loads both nested safe-buffer copies and reaches etag",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Object.create requires a null or ordinary prototype");
+  expect(result.diagnostic).toBe("CommonJS builtin loading is not yet supported: no model registered for 'crypto'");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the prototype creation boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/safe-buffer/index.js"),
-      node:{type:"CallExpression",loc:{start:{line:25,column:23}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the builtin import boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/etag/index.js"),
+      node:{type:"CallExpression",loc:{start:{line:22,column:13}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -267,23 +267,33 @@ test("Express loads View and reaches the nested safe-buffer prototype",()=>{
     "side-channel-weakmap/package.json","side-channel-weakmap/index.js",
     "express/node_modules/qs/lib/utils.js","express/node_modules/qs/lib/formats.js",
     "express/node_modules/qs/lib/parse.js","express/lib/view.js","express/lib/utils.js",
-    "express/node_modules/safe-buffer/package.json","express/node_modules/safe-buffer/index.js"].map(file=>"node_modules/"+file);
+    "express/node_modules/safe-buffer/package.json","express/node_modules/safe-buffer/index.js",
+    "content-disposition/package.json","content-disposition/index.js",
+    "content-disposition/node_modules/safe-buffer/package.json","content-disposition/node_modules/safe-buffer/index.js",
+    "content-type/package.json","content-type/index.js",
+    "send/package.json","send/index.js",
+    "http-errors/package.json","http-errors/index.js",
+    "http-errors/node_modules/inherits/package.json","http-errors/node_modules/inherits/inherits.js",
+    "toidentifier/package.json","toidentifier/index.js",
+    "destroy/package.json","destroy/index.js",
+    "etag/package.json","etag/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
     expect(callsIn(ctx).map(c=>c.operation)).toEqual([...startup,...debugStartup,
-      "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks,"tty.isatty","tty.isatty"]);
+      "tty.isatty","tty.isatty","tty.isatty",...deprecationChecks,"tty.isatty","tty.isatty",
+      ...deprecationChecks,...errorStartup,"tty.isatty",...deprecationChecks]);
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported prototype creation",()=>{
+test("a skipped Express import completes alongside an unsupported builtin import",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Object.create requires a null or ordinary prototype";
+  const diagnostic="CommonJS builtin loading is not yet supported: no model registered for 'crypto'";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -296,7 +306,7 @@ test("a skipped Express import completes alongside an unsupported prototype crea
     expect(resolveBoolean(completion.condition,skipped.value.knowledge)).toBe(false);
     expect(callsIn(skipped).map(c=>c.operation)).toEqual(["process.env.get"]);
     expect(callsIn(skipped)[0].args[0]).toMatchObject({value:"LOAD"});
-    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(3);
+    expect(callsIn(active).filter(c=>c.operation==="Error.captureStackTrace")).toHaveLength(6);
   }
 },30000);
 
@@ -552,4 +562,16 @@ test("nested qs stops when one choice changes the encoder loop count",()=>{
     expect(completion.kind).toBe("unsupported");
     expect(completion.frames[0].sourceFile).toBe(join(directory,"node_modules/express/node_modules/qs/lib/utils.js"));
   }
+},30000);
+
+test("nested safe-buffer copies export the same builtin despite distinct sources",()=>{
+  writeFileSync(join(directory,entry),`
+    const first=require("./node_modules/express/node_modules/safe-buffer");
+    const second=require("./node_modules/content-disposition/node_modules/safe-buffer");
+    module.exports=first===require("node:buffer") && second===first && second.Buffer===Buffer;
+  `);
+  expect(native()).toEqual({value:true,cached:false});
+  const result=analyze();
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion} of [result,transport()])expect((completion as any).value).toBe(true);
 },30000);
