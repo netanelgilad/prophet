@@ -124,7 +124,7 @@ test("unsupported numeric domains and open property names are explicit analysis 
 // ECMA-262 §6.2.5 GetValue stores the converted key on the reference.
 // Pinned Node instead converts again in PutValue. Record both outcomes
 // explicitly, including which property receives the result.
-for (const [operator, value] of [["|=", 5], ["<<=", 16], ["+=", 5]]) {
+for (const [operator, value] of [["|=", 5], ["<<=", 16], [">>=", 0], ["&=", 0], ["+=", 5]]) {
   test(operator + " captures the key once despite the pinned Node difference", () => {
     const source = `
       let trace=""; const o={a:1,b:2};
@@ -168,3 +168,95 @@ test("late unsupported conversion keeps effects and cannot be caught as a guest 
   expect(after.value.scope.trace).toMatchObject({value:"ev"});
   expect(after.value.scope.x).toMatchObject({value:3});
 });
+
+test("signed shifts and intersections match Node for wrapped operands and masked counts", () => {
+  const values = ["-Infinity", "-4294967297.75", "-2147483648", "-33", "-1.9", "-0", "0", "1.9",
+    "31", "32", "33", "2147483647", "4294967295", "4294967298.25", "Infinity", "NaN",
+    "null", "true", "undefined", "' 0x3f '", "'bad'"];
+  const pairs: string[] = [];
+  for (const left of values) for (const right of values) {
+    pairs.push(left + " >> " + right, left + " & " + right);
+  }
+  const native: number[] = JSON.parse(execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    ["--no-global-search-paths", "-e", "process.stdout.write(JSON.stringify([" + pairs.join(",") + "]));"],
+    { encoding: "utf8", timeout: 10000 }));
+  for (let i = 0; i < pairs.length; i++) {
+    const [done, ctx] = run("const n = " + pairs[i] + ";");
+    expect(done).toBe(Undefined);
+    expect((ctx.value.scope.n as {value:number}).value).toBe(native[i]);
+  }
+});
+
+for (const op of [">>", "&", "<<", "|"]) {
+  test(op + " converts in order and throws guest TypeError for direct and returned symbols", () => {
+    const source = `
+      let trace="", caught=0;
+      const a={valueOf(){trace+="a";return 0;}}, b={valueOf(){trace+="b";return Symbol();}};
+      try{(trace+="L",a) ${op} (trace+="R",b);}catch(e){if(e instanceof TypeError)caught++;}
+      try{b ${op} a;}catch(e){if(e instanceof TypeError)caught++;}
+      try{a ${op} Symbol();}catch(e){if(e instanceof TypeError)caught++;}
+      try{Symbol() ${op} a;}catch(e){if(e instanceof TypeError)caught++;}
+      const proof=trace==="LRabba" && caught===4;
+    `;
+    const expected = execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+      ["--no-global-search-paths", "-e", source + ";process.stdout.write(String(proof));"],
+      { encoding:"utf8", timeout:10000 });
+    expect(expected).toBe("true");
+    prove(source);
+  });
+}
+
+test("signed shifts and masks keep finite choices correlated through compound writes", () => {
+  const scope = prove(`
+    const a={x:-129}, b={y:192}, target=flag?a:b;
+    let n=0;
+    const high=(target[flag?"x":"y"]>>={valueOf(){n++;return flag?6:7;}});
+    const low=(target[flag?"x":"y"]&=63);
+    const proof=n===1 && (flag?high===-3 && low===61 && a.x===61 && b.y===192:
+      high===1 && low===1 && a.x===-129 && b.y===1);
+    const uncertain=low===1;
+  `, {flag:ESBoolean()});
+  expect(scope.uncertain).toMatchObject({value:undefined});
+});
+
+test("open Number results retain signed and mask bounds without inventing low bits", () => {
+  const scope = prove(`
+    const sign=x>>31, byte=text&255, high=0x80000000&x, y=-8>>count, z=x>>count;
+    const proof=sign>=-1 && sign<=0 && byte>=0 && byte<=255 && high>=-2147483648 && high<=0 &&
+      y>=-8 && y<=-1 && z>=-2147483648 && z<=2147483647 &&
+      (-1>>count)===-1 && (4294967296>>count)===0 && (x&0)===0 && (NaN&x)===0;
+    const unknownSign=sign===0, unknownByte=byte===255, unknownHigh=high===0, unknownShift=z===0;
+  `, {x:ESNumber(), count:ESNumber(), text:ESString()});
+  for (const name of ["unknownSign","unknownByte","unknownHigh","unknownShift"]) {
+    expect(scope[name]).toMatchObject({value:undefined});
+  }
+  expect(scope.sign).toMatchObject({expression:{kind:"binary",operator:">>"}});
+  expect(scope.byte).toMatchObject({expression:{kind:"binary",operator:"&"}});
+});
+
+for (const op of [">>", "&"]) {
+  test(op + " retains unsupported conversion effects and skips the compound write", () => {
+    const [done] = run(`
+      let n=0, value=0;
+      try{value ${op}= {valueOf(){n++;return flag?opaque:3;}};}catch(e){n=10;}
+      const proof=value===0 && n===1;
+    `, {flag:ESBoolean(), opaque:{type:"bigint"}});
+    if (!isForkedCompletion(done)) throw Error("Expected a guarded conversion");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.consequent[1].value.scope.n).toMatchObject({value:1});
+    expect(done.consequent[1].value.scope.value).toMatchObject({value:0});
+    expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+  });
+
+  test(op + " preserves the abrupt branch and leaves unsupported primitives explicit", () => {
+    prove(`
+      let calls=0,caught=false; const prior={valueOf(){calls++; if(flag)throw 1; return 8;}};
+      let v=prior;
+      try{v ${op}= {valueOf(){calls++;return 2;}};}catch(e){caught=e===1;}
+      const proof=flag?caught && calls===1 && v===prior:!caught && calls===2 && v===${op===">>"?2:0};
+    `, {flag:ESBoolean()});
+    for (const code of ["1n "+op+" 2n", "1 "+op+" []", "x "+op+" 0", "1 "+op+" fake"]) {
+      expect(run(code, {x:{},fake:{type:"symbol"}})[0]).toMatchObject({kind:"unsupported"});
+    }
+  });
+}

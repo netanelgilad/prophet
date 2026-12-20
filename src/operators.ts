@@ -242,11 +242,17 @@ function compareAbstract(operator: BinaryOperatorResolver) {
       withValue(right, afterLeft, (b, branch) => [operator(a, b, branch), branch]));
 }
 
+// Bitwise ToNumeric handles symbols at each conversion, including symbols
+// returned by valueOf. A right-hand symbol cannot bypass left-hand hooks.
+export const BitwiseOperatorResolvers = new Map<string, ReturnType<typeof bitwiseBinary>>([
+  ["<<", bitwiseBinary("<<", symbolTypeError)], [">>", bitwiseBinary(">>", symbolTypeError)],
+  ["|", bitwiseBinary("|", symbolTypeError)], ["&", bitwiseBinary("&", symbolTypeError)]
+]);
+
 // Operators with observable lookup/calls can fork or throw and return state.
 // Keep these continuations out of the pure symbolic arithmetic lifting above.
 export const EffectfulBinaryOperatorResolvers = new Map<string,
   (left: Any, right: Any, context: TExecutionContext) => BranchResult>([
-  ["<<", bitwiseBinary("<<")], ["|", bitwiseBinary("|")],
   ["instanceof", instanceOf], ["in", inOperator], ["+", addValues],
   ["==", compareAbstract(equal)], ["!=", compareAbstract(notEqual)]
 ]);

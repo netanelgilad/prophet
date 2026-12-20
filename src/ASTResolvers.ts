@@ -23,7 +23,7 @@ import { deleteMember } from "./operators/delete";
 import { deleteHostProperty, writeHostProperty, withPropertyObservation } from "./effects";
 import { evaluate, evaluateThrowableIterator, evaluateStatements, mapCompletions, bindNormal } from "./evaluate";
 import {
-  BinaryOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers,
+  BinaryOperatorResolvers, BitwiseOperatorResolvers, EffectfulBinaryOperatorResolvers, LogicalOperatorResolvers,
   UnaryOperatorResolvers, EffectfulUnaryOperatorResolvers, plus, minus,
   hasSymbolAlternative, isSymbolOperand, numericOperators, symbolBinaryFailure, symbolTypeError
 } from "./operators";
@@ -516,6 +516,8 @@ function withNumericOperand(value: Any, context: TExecutionContext,
 }
 
 function resolveBinary(operator: string, left: Any, right: Any, context: TExecutionContext): BranchResult {
+  const bitwise = BitwiseOperatorResolvers.get(operator);
+  if (bitwise) return bitwise(left, right, context);
   const apply = (a: Any, b: Any, branch: TExecutionContext): BranchResult => {
     const effectful = EffectfulBinaryOperatorResolvers.get(operator);
     if (effectful) return effectful(a, b, branch);
@@ -565,7 +567,7 @@ export const BlockStatementResolver: ASTResolver<ESTree.BlockStatement> = (ast, 
 };
 
 export const AssignmentExpressionResolver: ASTResolver<ESTree.AssignmentExpression> = (ast, context) => {
-  if (ast.operator === "+=" || ast.operator === "<<=" || ast.operator === "|=") {
+  if (ast.operator === "+=" || BitwiseOperatorResolvers.has(ast.operator.slice(0, -1))) {
     const operator = ast.operator.slice(0, -1);
     const operation = ast.operator === "+=" ? "Addition assignment" : ast.operator + " assignment";
     const computeAndWrite = (old: Any, afterRead: TExecutionContext,
