@@ -1,7 +1,7 @@
 import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 
-// Boolean UTF-16 matching without flags, or ASCII matching with i only. No captures, backreferences or lookaround
-// can observe path priority, so an epsilon NFA computes the same existence result
+// Boolean UTF-16 matching without flags, or ASCII matching with i only.
+// When path priority is unobservable, an epsilon NFA computes the same existence result
 // as ordered ECMAScript backtracking. It must NOT be reused for exec or g/y.
 // Bounds are checked before parsing/expansion/allocation; epsilon closure and
 // matching are iterative. Work counts compiler visits (including empty nodes),
@@ -19,14 +19,18 @@ type AtomSet = { parts: SetPart[]; invert: boolean };
 type Node = { kind: "set"; set: AtomSet } | { kind: "start" | "end" } |
   { kind: "sequence" | "alternative"; children: Node[] } |
   { kind: "capture"; child: Node; slot: number } |
-  { kind: "negativeLookahead"; child: Node } |
+  { kind: "negativeLookahead" | "positiveLookahead"; child: Node } |
+  { kind: "reference"; slot: number } |
   { kind: "repeat"; child: Node; min: number; max: number; lazy: boolean; firstSlot: number; pastSlot: number };
 const singleton = (code: number): SetPart => ({ ranges: [[code, code]], invert: false });
 const digit = (c: string) => c >= "0" && c <= "9";
 const whitespace: Range[] = [[9, 13], [32, 32], [160, 160], [5760, 5760],
   [8192, 8202], [8232, 8233], [8239, 8239], [8287, 8287], [12288, 12288], [65279, 65279]];
 
+class NeedsOrderedMatching extends Error {}
+
 class Parser {
+  private highestReference = 0;
   private index = 0;
   captureCount = 0;
   constructor(private source: string, private ignoreCase: boolean,
@@ -38,6 +42,9 @@ class Parser {
   parse(): Node {
     const node = this.disjunction(0);
     if (this.index !== this.source.length) return this.boundary("pattern syntax");
+    // Decimal escapes above the final capture count have Annex B
+    // interpretations. Never truncate them to a shorter reference.
+    if (this.highestReference > this.captureCount) return this.boundary("legacy decimal escapes");
     return node;
   }
   private disjunction(depth: number): Node {
@@ -87,12 +94,15 @@ class Parser {
     const c = this.source[this.index++];
     if (c === "(") {
       let slot: number | undefined;
-      let negative = false;
+      let assertion: "negativeLookahead" | "positiveLookahead" | undefined;
       if (this.peek() === "?") {
         this.index++;
         const marker = this.source[this.index++];
         // Only the ordered matcher can discard assertion-local alternatives.
-        if (marker === "!" && this.mode !== "boolean") negative = true;
+        if (marker === "!" || marker === "=") {
+          if (this.mode === "boolean") throw new NeedsOrderedMatching();
+          assertion = marker === "!" ? "negativeLookahead" : "positiveLookahead";
+        }
         else if (marker !== ":") return this.boundary("lookaround or named groups");
       } else if (this.mode === "length") return this.boundary("capturing groups");
       else if (this.mode === "captures") {
@@ -101,8 +111,19 @@ class Parser {
       }
       const child = this.disjunction(depth + 1);
       if (this.source[this.index++] !== ")") return this.boundary("group syntax");
-      if (negative) return { kind: "negativeLookahead", child };
+      if (assertion) return { kind: assertion, child };
       return slot === undefined ? child : { kind: "capture", child, slot };
+    }
+    if (c === "\\" && digit(this.peek()) && this.peek() !== "0") {
+      if (this.mode === "boolean") throw new NeedsOrderedMatching();
+      if (this.mode === "length") return this.boundary("backreferences without captures");
+      let number = 0;
+      while (digit(this.peek())) {
+        number = number * 10 + Number(this.source[this.index++]);
+        if (number > 32) return this.boundary("legacy or oversized decimal references");
+      }
+      this.highestReference = Math.max(this.highestReference, number);
+      return { kind: "reference", slot: number - 1 };
     }
     if (c === "^") return { kind: "start" };
     if (c === "$") return { kind: "end" };
@@ -188,7 +209,17 @@ export function matches(source: string, input: string, ignoreCase = false): bool
   if (ignoreCase) for (let i = 0; i < input.length; i++) {
     if (input.charCodeAt(i) > 127) return regexpBoundary("ignoreCase non-ASCII input characters");
   }
-  const tree = new Parser(source, ignoreCase).parse();
+  let tree: Node;
+  try {
+    tree = new Parser(source, ignoreCase).parse();
+  } catch (error) {
+    if (!(error instanceof NeedsOrderedMatching)) throw error;
+    const match = orderedCaptureMatcher(source, input, ignoreCase);
+    for (let position = 0; position <= input.length; position++) {
+      if (match(position)) return true;
+    }
+    return false;
+  }
   let remaining = limits.work;
   const tick = () => { if (--remaining < 0) budget("work"); };
   const states: State[] = [];
@@ -317,6 +348,26 @@ function ordered(source: string, input: string, ignoreCase: boolean, mode: "leng
         if (index === node.children.length) push(() => next(position, values));
         else push(() => visit(node.children[index], position, values, (end, updated) =>
           visit(node, end, updated, next, index + 1)));
+      } else if (node.kind === "reference") {
+        const span = values[node.slot];
+        // Forward and nonparticipating references consume the empty string.
+        const size = span ? span[1] - span[0] : 0;
+        if (position + size > input.length) return;
+        if (span) for (let i = 0; i < size; i++) {
+          tick();
+          const left = input.charCodeAt(span[0] + i), right = input.charCodeAt(position + i);
+          if (left === right) continue;
+          if (!ignoreCase || (left | 32) < 97 || (left | 32) > 122 || (left | 32) !== (right | 32)) return;
+        }
+        push(() => next(position + size, values));
+      } else if (node.kind === "positiveLookahead") {
+        // Commit the first assertion success, keeping its captures but
+        // discarding its pending alternatives and restoring the cursor.
+        const outer = stack.length;
+        push(() => visit(node.child, position, values, (_end, updated) => {
+          stack.length = outer;
+          push(() => next(position, updated));
+        }));
       } else if (node.kind === "negativeLookahead") {
         // Resume with the original position and registers only after every
         // child path fails. A single match cancels that continuation and all
