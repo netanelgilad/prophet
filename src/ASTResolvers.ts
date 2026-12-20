@@ -69,7 +69,7 @@ import { toString, withValue } from "./conversion/toString";
 import { concatenateStrings } from "./string/concat";
 import { staticPropertyName } from "./Object/static-key";
 import { createRegExpLiteral } from "./regexp/RegExp";
-import { createError } from "./error/Error";
+import { createError, nullishReadError } from "./error/Error";
 import { legacyPrototypeAccessor } from "./Object/getPrototypeOf";
 
 export type ASTResolver<TAST extends ESTree.Node> = (
@@ -209,18 +209,9 @@ function withMemberOperands(ast: ESTree.MemberExpression, context: TExecutionCon
 export function withMemberReference(
   ast: ESTree.MemberExpression, context: TExecutionContext,
   continuation: (object: Any, name: string, context: TExecutionContext) => BranchResult,
-  symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult,
-  iteratorRead?: (receiver: Any, method: Any, context: TExecutionContext) => BranchResult
+  symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult
 ): BranchResult {
   return withMemberOperands(ast, context, (object, key, branch) => {
-    if (iteratorRead && iteratorKeys.has(key)) {
-      return withValue(object, branch, (receiver, selected) => {
-        const method = collectionIteratorMethod(receiver, selected) || stringIteratorMethod(receiver, selected);
-        if (method) return iteratorRead(receiver, method, selected);
-        checkValuesReceiver(receiver, selected);
-        return iteratorRead(receiver, getArrayValuesMethod(), selected);
-      });
-    }
     if (symbolicRead && isESNumber(key) && key.value === undefined &&
         (getSymbolicArrayShape(object, branch) || choiceOf(object))) {
       return symbolicRead(object, key, branch);
@@ -229,8 +220,32 @@ export function withMemberReference(
   });
 }
 
+// GetValue checks the evaluated base after the key expression but before
+// ToPropertyKey or call arguments. Assignment has a different RHS order.
+function withMemberRead(ast: ESTree.MemberExpression, context: TExecutionContext,
+  call?: (callee: Any, context: TExecutionContext, receiver: Any) => BranchResult): BranchResult {
+  return withMemberOperands(ast, context, (object, key, branch) =>
+    withValue(object, branch, (receiver, selected) => {
+      if (isUndefined(receiver) || isESNull(receiver)) return nullishReadError(selected);
+      if (iteratorKeys.has(key)) {
+        let method = collectionIteratorMethod(receiver, selected) || stringIteratorMethod(receiver, selected);
+        if (!method) {
+          checkValuesReceiver(receiver, selected);
+          method = getArrayValuesMethod();
+        }
+        return call ? call(method, selected, receiver) : [method, selected];
+      }
+      if (!call && isESNumber(key) && key.value === undefined &&
+          (getSymbolicArrayShape(receiver, selected) || choiceOf(object))) {
+        return readSymbolicMember(receiver, key, selected);
+      }
+      const read = readMember(receiver, propertyName(key), selected);
+      return call ? bindNormal(read, (callee, after) => call(callee, after, receiver)) : read;
+    }));
+}
+
 export const MemberExpressionResolver: ASTResolver<ESTree.MemberExpression> = (ast, context) =>
-  withMemberReference(ast, context, readMember, readSymbolicMember, (_self, method, branch) => [method, branch]);
+  withMemberRead(ast, context);
 
 function readSymbolicMember(object: Any, index: TESNumber,
   context: TExecutionContext): BranchResult {
@@ -317,7 +332,7 @@ function readSelectedMember(object: Any, name: string, context: TExecutionContex
   }
   const properties = getProperties(unsafeCast<WithProperties>(object), context);
   if (lookup && !properties) throw new UnsupportedAnalysisError(lookup.operation + " lookup has unmodeled own properties");
-  assert(properties, "Cannot read a property of null or undefined");
+  if (!properties) throw new UnsupportedAnalysisError("Property read requires modeled receiver properties");
   if ((object as WithProperties).unmodeledPropertyReads &&
       (object as WithProperties).unmodeledPropertyReads!.includes(name)) {
     if (lookup) throw new UnsupportedAnalysisError(lookup.operation + ` has an unmodeled property read '${name}'`);
@@ -449,9 +464,7 @@ export const CallExpressionResolver: ASTResolver<ESTree.CallExpression> = (ast, 
     withArguments(ast.arguments, afterCallee, (args, afterArgs) => invoke(callee, args, afterArgs, receiver,
       ast.callee.type === "Identifier" && ast.callee.name === "eval", ast));
   if (ast.callee.type === "MemberExpression") {
-    return withMemberReference(ast.callee, context, (receiver, name, afterReference) =>
-      bindNormal(readMember(receiver, name, afterReference), (callee, afterRead) => call(callee, afterRead, receiver)),
-      undefined, (receiver, method, branch) => call(method, branch, receiver));
+    return withMemberRead(ast.callee, context, call);
   }
   return bindNormal(evaluate(ast.callee, context), (callee, after) => call(callee, after));
 };

@@ -81,25 +81,30 @@ function* errorToString(self: Any, _args: Any[], context: TExecutionContext) {
           formatError(name, message, afterMessageString)))));
 }
 
+// Standard errors have an exact prototype link, unlike coded Node errors.
+// Register the individual identity before symbolic alternatives can rejoin.
+function standardError(name: ErrorName, context: TExecutionContext, message?: Any): BranchResult {
+  const instance = createError(name, message);
+  constructedErrors.add(instance);
+  if (message === undefined) return [instance, context];
+  return [instance, defineDataProperty(instance, "message", message, {
+    writable: ESBoolean(true), configurable: ESBoolean(true), enumerable: ESBoolean(false)
+  }, context)];
+}
+
+export function nullishReadError(context: TExecutionContext): BranchResult {
+  // Diagnostic text can depend on the expression and key. Do not coerce it.
+  const [error, after] = standardError("TypeError", context, ESString());
+  return [ThrownValue(error), after];
+}
+
 export function getErrorConstructor(name: ErrorName) {
   const existing = constructors.get(name);
   if (existing) return existing;
-  // Register each fresh instance before a message conversion can rejoin
-  // different constructor results into a symbolic choice.
-  function construct(context: TExecutionContext, message?: Any): BranchResult {
-    const instance = createError(name, message);
-    constructedErrors.add(instance);
-    if (message === undefined) return [instance, context];
-    // A constructor message differs from an ordinary assignment. Retain
-    // this descriptor even when only one branch later changes visibility.
-    return [instance, defineDataProperty(instance, "message", message, {
-      writable: ESBoolean(true), configurable: ESBoolean(true), enumerable: ESBoolean(false)
-    }, context)];
-  }
   const constructor = ESFunction(function*(_self, args, context) {
     return bindNormal(withValue(args[0] || Undefined, context, (message, branch) =>
-      isUndefined(message) ? construct(branch) :
-        bindNormal(toString(message, branch), (text, after) => construct(after, text))), (error, afterMessage) =>
+      isUndefined(message) ? standardError(name, branch) :
+        bindNormal(toString(message, branch), (text, after) => standardError(name, after, text))), (error, afterMessage) =>
       withValue(args[1] || Undefined, afterMessage, (options, after) => {
         if (isObjectValue(options)) throw new Error("Error cause options are not yet supported");
         return [error, after];
