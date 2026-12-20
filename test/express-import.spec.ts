@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads nested qs and reaches view path operations",()=>{
+test("Express loads View and reaches the nested safe-buffer prototype",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled host property 'dirname': Node POSIX path API");
+  expect(result.diagnostic).toBe("Object.create requires a null or ordinary prototype");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the path lookup boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/lib/view.js"),
-      node:{type:"MemberExpression",loc:{start:{line:26,column:14}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the prototype creation boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/safe-buffer/index.js"),
+      node:{type:"CallExpression",loc:{start:{line:25,column:23}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -266,7 +266,8 @@ test("Express loads nested qs and reaches view path operations",()=>{
     "hasown/package.json","hasown/index.js","call-bound/package.json","call-bound/index.js",
     "side-channel-weakmap/package.json","side-channel-weakmap/index.js",
     "express/node_modules/qs/lib/utils.js","express/node_modules/qs/lib/formats.js",
-    "express/node_modules/qs/lib/parse.js","express/lib/view.js"].map(file=>"node_modules/"+file);
+    "express/node_modules/qs/lib/parse.js","express/lib/view.js","express/lib/utils.js",
+    "express/node_modules/safe-buffer/package.json","express/node_modules/safe-buffer/index.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -275,14 +276,14 @@ test("Express loads nested qs and reaches view path operations",()=>{
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported path lookup",()=>{
+test("a skipped Express import completes alongside an unsupported prototype creation",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled host property 'dirname': Node POSIX path API";
+  const diagnostic="Object.create requires a null or ordinary prototype";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -516,5 +517,37 @@ for(const swapped of [false,true])test("nested qs encodes a merged string with s
   for(const {completion,current} of [result,transport()]){
     if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
     expect(resolveBoolean(completion,current.value.knowledge)).toBe(!swapped);
+  }
+},30000);
+
+test("nested qs percent-encodes multibyte text and surrogate pairs",()=>{
+  writeFileSync(join(directory,entry),`
+    const qs=require("./node_modules/express/node_modules/qs");
+    const pair=process.env.TEXT==="pair";
+    const query=pair?qs.stringify({q:"🚀"}):qs.stringify({q:"é€"});
+    module.exports=pair?query==="q=%F0%9F%9A%80":query==="q=%C3%A9%E2%82%AC";
+  `);
+  for(const TEXT of ["pair","bmp"])expect(native({TEXT})).toEqual({value:true,cached:false});
+  const result=analyze({TEXT:{select:{condition:{symbolic:"boolean"},then:"pair",else:"bmp"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBe(true);
+  }
+},30000);
+
+test("nested qs retains uncertainty when one choice changes the encoder loop count",()=>{
+  writeFileSync(join(directory,entry),`
+    const qs=require("./node_modules/express/node_modules/qs");
+    const pair=process.env.TEXT==="pair";
+    const query=qs.stringify({q:pair?"🚀":"é€"});
+    module.exports=pair?query==="q=%F0%9F%9A%80":query==="q=%C3%A9%E2%82%AC";
+  `);
+  for(const TEXT of ["pair","bmp"])expect(native({TEXT})).toEqual({value:true,cached:false});
+  const result=analyze({TEXT:{select:{condition:{symbolic:"boolean"},then:"pair",else:"bmp"}}});
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion || completion.type!=="boolean")throw Error("Expected a boolean result");
+    expect(resolveBoolean(completion,current.value.knowledge)).toBeUndefined();
   }
 },30000);
