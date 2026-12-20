@@ -136,7 +136,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       os: createOpaqueBuiltinModule("os"), async_hooks: createOpaqueBuiltinModule("async_hooks"),
       tty: createTTYModule(environment && environment.pipes), util: createUtilModule(),
       url: url.module, path: path.module, "path/posix": path.module, process: processModel.process,
-      querystring: createOpaqueBuiltinModule("querystring")
+      querystring: createOpaqueBuiltinModule("querystring"), crypto: createOpaqueBuiltinModule("crypto")
     } });
     // The evaluator consumes its budget in place. Keep that runner bookkeeping
     // separate so the retained initial state still records the initial budget.

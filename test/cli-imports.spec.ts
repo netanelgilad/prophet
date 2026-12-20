@@ -519,3 +519,62 @@ test("module-sync resolution keeps the skipped sibling and stops before executin
   expect(outputs(consequent[1])).toEqual([["before\n"]]);
   expect(outputs(alternate[1])).toEqual([[]]);
 });
+
+test("crypto is the same opaque object across modules and both builtin spellings",()=>{
+  const result=run({
+    "entry.cjs":`
+      const c=require("crypto"), alias=require("./alias");
+      module.exports=typeof c==="object" && c!==null && alias===c &&
+        c===require("node:crypto") && c!==require("zlib");
+      console.log(module.exports?"same":"different");
+    `,
+    "alias.js":'module.exports=require("node:crypto");',
+    "node_modules/crypto/index.js":'throw "package must not replace built-in";'
+  });
+  expect(nativeOutput()).toBe("same\n");
+  expect(result.status).toBe("evaluated");
+  expect(result.completion).toMatchObject({value:true});
+  expect(outputs(result.current)).toEqual([["same\n"]]);
+  expect(Array.from(result.input.sources.keys())).toEqual([join(directory,"entry.cjs"),join(directory,"alias.js")]);
+});
+
+for(const expression of [
+  "c.createHash(arg())", "c.createHash", "c.createHash=arg()", "delete c.createHash", "c.unknown",
+  "'createHash' in c", "Object.keys(c)", "Object.getOwnPropertyDescriptor(c,'createHash')",
+  "Object.getPrototypeOf(c)", "Object.create(c)", "Object.defineProperty(c,'x',{value:1})"
+])test("unmodeled crypto access stops in order beside a completed import "+expression,()=>{
+  const result=run({"entry.cjs":`
+    const c=require("node:crypto");
+    function arg(){console.log("operand");return 1;}
+    console.log("before");
+    if(Math.random()<0.5){
+      try{${expression};}catch(e){console.log("caught");}
+      console.log("after");
+    }else module.exports=c===require("crypto");
+  `});
+  if(!isForkedCompletion(result.completion))throw Error("Expected a partial import: "+result.diagnostic);
+  const [stop,ctx]=result.completion.consequent;
+  expect(stop).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(outputs(ctx)).toEqual([expression==="c.createHash=arg()"?["before\n","operand\n"]:["before\n"]]);
+  expect(result.completion.alternate[0]).toMatchObject({value:true});
+  expect(outputs(result.completion.alternate[1])).toEqual([["before\n"]]);
+});
+
+test("crypto member lookup stops before call arguments in the public CLI graph",()=>{
+  write({"entry.cjs":`
+    const a=require("crypto"), b=require("node:crypto");
+    if(Math.random()<0.5)a.createHash(console.log("argument"));
+    else module.exports=a===b;
+  `});
+  const child=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--",join(directory,"entry.cjs")],
+    {encoding:"utf8",timeout:30000,maxBuffer:8*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(child.error).toBeUndefined();
+  expect(child.status).toBe(2);
+  expect(child.stderr).toContain("Unimplemented Node crypto API");
+  const {completion}=decodeGraph(JSON.parse(child.stdout));
+  if(!isForkedCompletion(completion))throw Error("Expected both paths in CLI output");
+  expect(completion.consequent[0]).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  expect(outputs(completion.consequent[1])).toEqual([[]]);
+  expect(completion.alternate[0]).toMatchObject({value:true});
+},40000);

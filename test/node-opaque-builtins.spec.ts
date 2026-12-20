@@ -11,7 +11,7 @@ beforeAll(assertPinnedNode);
 // These public Node modules have object exports. This list is not a claim
 // that every builtin exports an object, or that any of their APIs are modeled.
 const modules = [
-  ["async_hooks","AsyncResource"], ["https", "createServer"], ["fs", "readFileSync"],
+  ["crypto","createHash"], ["async_hooks","AsyncResource"], ["https", "createServer"], ["fs", "readFileSync"],
   ["url", "parse"], ["path", "join"], ["querystring", "parse"]
 ];
 
