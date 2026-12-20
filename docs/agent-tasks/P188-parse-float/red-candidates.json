@@ -1,0 +1,686 @@
+[
+  {
+    "file": "built-ins/Number/parseFloat.js",
+    "sha256": "28024b38c09138b9e09603cb4be24e985df72b505d8dd810262062caf690d9d4",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/15.1.2.3-2-1.js",
+    "sha256": "87abcb0e0cf238ae21b9b001811a8f7aa6aa13fac64e4b00385ea060395bdb47",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T1.js",
+    "sha256": "a348e9fc869b8c8efb96e3a2344ac906b7138604c0bdd3eb68ebd3887f91bf59",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T2.js",
+    "sha256": "228f82d436833e2dd7989e7692ce229e720554097b0a48cd036c575bd48e9f85",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T3.js",
+    "sha256": "c3c672bf1e702569f0a87d48559a1e53775bf1c37b7e5b09aa917a83e793d03c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T4.js",
+    "sha256": "a37858bb22b0ac30fb81163c55730bb60b6d63d9032f13867c5c1964abb76080",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T5.js",
+    "sha256": "74f83f9a7aed3ac1204593ecced42a517f3588c1008f0779a534423a0e9392ea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T6.js",
+    "sha256": "9263e4d7cc17adfa1efb0dafa2172346fef4b43a120f15c23f3407316ccb6498",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A1_T7.js",
+    "sha256": "09712f3e3e174d0c1a9a7d75b1c0ef46efedf72d100212979f469f9dac0e7567",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T1.js",
+    "sha256": "8fdb489ec362281aef12a6ade06e84b624c50641e092f1e5ea4611076e6bf154",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T10.js",
+    "sha256": "14fde963729552310406032bbf84be8cda33c7f30fd4e4aa8dfca8e1a5e12987",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T10_U180E.js",
+    "sha256": "5c4840affca097aade2c8b62530d0f73ab9edd768cf63ccbf1e0f570f09362f9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T2.js",
+    "sha256": "0f62c3f5f958c13dacf974a132098ae505a617a8939ca35801ec2fa9f8b6fcd6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T3.js",
+    "sha256": "1966d9fe8ddc1ab6ca660516e0934feae7d21e82b5b925680e9807144d52dbe8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T4.js",
+    "sha256": "ffa0d5fcaa6cf86f832894c50da6e100bf20c2622feee8122d1795dc8c776bc3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T5.js",
+    "sha256": "185bc62b2b8b009ed15825faed2fb814650a580dbb7c3ccdeef3b41e0ca75a5b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T6.js",
+    "sha256": "2ff0c943376d9417d68fcf560a6ccf4673a401144750b807a119746055586ba4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T7.js",
+    "sha256": "a5e65ba8d8500a75decede58573d470c9ec227b39fb2bfbbe49314281843fcc2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T8.js",
+    "sha256": "880b3a3f507639a43e79a6245f9b2492e4369c849b48d2af6544fcbc74824a80",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A2_T9.js",
+    "sha256": "c2128e8e06228b16b325b990e468cd47bdd26e0f975da50ef7693fcd5622dbee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A3_T1.js",
+    "sha256": "c8f500f205d36e0da1d1c2f878fc041644542b8e40afeccac81e73c251da983b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A3_T2.js",
+    "sha256": "4cd0f92b8b6ae87de1d449c20e2b85430c076fd6bed7970db6e946d672a5ac50",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A3_T3.js",
+    "sha256": "22a4a493fb354e4aa33f940c17e5776fdbe28afae164a22fcced4bbbd1be0568",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T1.js",
+    "sha256": "cc4349866952d2bac34c22ed28e7c2316050d05e413ec6ba2bc843928ae5434d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T2.js",
+    "sha256": "9daefad23cf89332f8ee89b3f3cea77311a616b1759a99e44f10731f25a2c8ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T3.js",
+    "sha256": "7f2a528a8a18477d33ac5e585c8261aa150fa7088d12193356a97fae6c8fedbd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T4.js",
+    "sha256": "31172593e151f6e169e0400079c7b9bcf4c579992c38412677c0ed3be0ac0e44",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T5.js",
+    "sha256": "52aa604069fe0e4351679c53e6e1e4aaab6670c4c90a4319a6f0ca646210cf98",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T6.js",
+    "sha256": "3284406a4ad00f742aecfc0cfc95de7d8bb7646130baeee75b08d6a9de9fdfd3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A4_T7.js",
+    "sha256": "51f1260755742a45600f85a8b2f285a5ee8c92a48714a6709fa7a46c42087ffc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A5_T1.js",
+    "sha256": "e17a50af3a13afd0ed387333e25a90633bb78fcd8db7157e793e6373b267eb5a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A5_T2.js",
+    "sha256": "544bd3abc098dff882929f768fef7d0f98a779f3f0d7df32dba48533b4ed5715",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A5_T3.js",
+    "sha256": "751fac79bbd5c39e7bc748656bf8aba7ef733e11870bcaa3f5af09ec82412259",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A5_T4.js",
+    "sha256": "2916f80716612e541f84a414f17cc879f1d17e213d663e5dc8b909bfa9038458",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A6.js",
+    "sha256": "aea98004d448bd63aa44d13e84c07cd84b2cfa5889e763b544b8e329b9f9bb74",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.1.js",
+    "sha256": "aae6317f137188a127dece28fbb9f0281cb720a8a5f95fe43431ae23c98a4cea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.2.js",
+    "sha256": "e6860c83a2e7c45a4889a10a5353a897ced42d2142e960efb19ef64ef09a97b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.3.js",
+    "sha256": "9712a9101799947cc7646a838ff0a122d97c84edfba8255431e93b228ca01bf6",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.4.js",
+    "sha256": "3f175e7acff44bd8d8fba3410c426d63db950b54b831dd98ca40877da91afea2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.5.js",
+    "sha256": "6fa11c297562de4f1bad2a3284695cbb9e4f7f98359cb9eb06c626b067f709ef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.6.js",
+    "sha256": "539067b992c9a86b8077feb8488317b63d851827a88c01c150524be9ecc441e0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/S15.1.2.3_A7.7.js",
+    "sha256": "c7a0ae3654ce16a901b5b9481a4c744f65b8d7767d1f2b11745ae7cd82a59fcf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: #1.2: new parseFloat() throw TypeError. Actual: ReferenceError: parseFloat is not defined",
+      "strict Error: #1.2: new parseFloat() throw TypeError. Actual: ReferenceError: parseFloat is not defined"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/name.js",
+    "sha256": "40ab3cc3326bd34934eaa0719954982281995c022e50280aac75fafbfbb47ba2",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dd-dot-dd-ep-sign-minus-dd-nsl-dd.js",
+    "sha256": "5c1fb92d0bcbb3141accfa38578f5417a5d85f393f3afe32a6cce6f53c8bf0e0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dd-dot-dd-ep-sign-minus-dds-nsl-dd.js",
+    "sha256": "f15a33f5673e849bb9f9e0c39d1aa08dd7cbcc2f25dff03c8bd25cd682d27d38",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dd-dot-dd-ep-sign-plus-dd-nsl-dd.js",
+    "sha256": "3696de8359d6ce5589d398841ce9012792e4635f814f282ab5d1f86be024fb47",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dd-dot-dd-ep-sign-plus-dds-nsl-dd.js",
+    "sha256": "ceac570a1e16ee42c5f77743cee23ace1e87779bf379db5b824794a11681ce09",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dd-nsl-dd-one-of.js",
+    "sha256": "13d7d2faaf3bc0b11e5c4c1faf60011024ce024ff392f44b99728e15147d1fa1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dds-dot-dd-nsl-dd-ep-dd.js",
+    "sha256": "da87ff9dc93ba85a1a596e328be466f5b5d93277654a4762267d906931b6d22b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dds-nsl-dd.js",
+    "sha256": "649671341b46aa2bf217dafcd2eedc0846cc76a1bfa86ad430ff48a1784356d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dot-dd-nsl-dd-ep.js",
+    "sha256": "95829f823f981f887f3e4fea18545229f985cd53f36933ea49eb4f3234491950",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dot-dd-nsl-dds-ep.js",
+    "sha256": "eeea0d1d8ca679047e48c4e96ba6b0a70d7306cd8c7609d5e85ccf019f604324",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dot-dds-nsl-dd-ep.js",
+    "sha256": "4d2638defcf3d5340d6261762922553465492b6f421bc6c96cab5761cb10bb40",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-dot-dds-nsl-dds-ep.js",
+    "sha256": "ebce9e8512175759a3eb8b583b56409ac548610ddb0dd586cf9f915a450365bc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+    "sha256": "5a0320d77f82016c6fcf5f8bf77213d19f3a323691108e02c01413018a2c70cb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-nzd-nsl-dd.js",
+    "sha256": "5e6ea722710677b3e0a03ace7e91bfc171283c1055854716f292ce244b3c6074",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-nzd-nsl-dds.js",
+    "sha256": "49f7e0cdf65edded85e193c5bd9c0f04e09b2689477e47a1fe2bbe7917a50459",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/parseFloat/tonumber-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+    "sha256": "ab7d09e61cf5e3e43256125b02a20065e437e4f3b05068cb41264e2626a697b0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unhandled throw in Test262 test",
+      "strict Error: Unhandled throw in Test262 test"
+    ]
+  }
+]

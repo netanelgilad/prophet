@@ -330,3 +330,7 @@ The unchanged json-parse-better-errors 1.0.2 package parses two known text alter
 ## Empty Map and Set construction
 
 A fresh empty Map or Set now retains a branded identity, its zero size and guarded iterator factory. The dependency reaches parseFloat after the Map probe.
+
+## Decimal prefix conversion
+
+The decimal parser recognizes numeric prefixes and uses ordered guest string conversion. The two bindings share one function.

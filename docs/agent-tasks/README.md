@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P188 Decimal prefix conversion
+
+[Task](P188-parse-float/task.md), [review](P188-parse-float/review.md)
+and [validation](P188-parse-float/evidence.json). Codex lookahead_review implemented parseFloat and shared bounded conversion with the URI encoders.
+Codex uppercase_review independently reviewed the change.
+
 ## P187 Empty Map and Set construction
 
 [Task](P187-empty-collections/task.md), [review](P187-empty-collections/review.md)

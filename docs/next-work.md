@@ -1,8 +1,8 @@
-# Next work after P187
+# Next work after P188
 
 ## Current checkpoint
 
-Follow parseFloat in get-intrinsic and check Set on its own.
+Check the Promise and Proxy probes.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

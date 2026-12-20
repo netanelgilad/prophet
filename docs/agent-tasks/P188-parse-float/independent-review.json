@@ -1,0 +1,34 @@
+{
+  "task": "P188",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "950a8f7b2743bd70c0819d2b60eb40131fb23372",
+  "head": "2645a76e4eb4961871336d10b7ae975773eb732a",
+  "verified": "2645a76e4eb4961871336d10b7ae975773eb732a",
+  "before": {
+    "src/conversion/bounded-string.ts": "f142e87a0aaaf90968956d9b02788e8e28f2e58ec28670cd40fbcb2f93621f4a",
+    "src/execution-context/ESInitialGlobal.ts": "325219d6647a431339fee24fa38d13c0be14737f6cb4b37bcc5804768ca57bcc",
+    "src/string/encode-uri.ts": "7913931b21d3ae6bd0849eaa3c50c8e749bc00b590e93001aef69ae08bbebfc3",
+    "test/parse-float.spec.ts": "e34ba8d001c4e9536e085ceea2130a4ada00dbccefe8ce0ef47921c581586da6",
+    "test/test262.spec.ts": "3a5d1999ec808c0c706263fac220799ca6ddddd47c133a8c7458c3be5fc7b511"
+  },
+  "after": {
+    "src/conversion/bounded-string.ts": "f142e87a0aaaf90968956d9b02788e8e28f2e58ec28670cd40fbcb2f93621f4a",
+    "src/execution-context/ESInitialGlobal.ts": "325219d6647a431339fee24fa38d13c0be14737f6cb4b37bcc5804768ca57bcc",
+    "src/string/encode-uri.ts": "7913931b21d3ae6bd0849eaa3c50c8e749bc00b590e93001aef69ae08bbebfc3",
+    "test/parse-float.spec.ts": "e34ba8d001c4e9536e085ceea2130a4ada00dbccefe8ce0ef47921c581586da6",
+    "test/test262.spec.ts": "3a5d1999ec808c0c706263fac220799ca6ddddd47c133a8c7458c3be5fc7b511"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Fresh frozen git archive, matching SHA256 maps for five files, tsc --noEmit and diff --check clean. 242 checks in 10 focused suites. All 142 selected Test262 modes passed including both URI encoders.",
+    "1,512 concrete decimal prefixes compared to pinned Node with Object.is, plus method replacement during coercion, mixed URI/parseFloat recursive budget and recovery, repeated exhaustive URI scalar and malformed surrogate tests. Shared helper preserves earlier URI runtime behavior and does not pass guest objects to host conversion.",
+    "58-file locked Test262 archive plus harness verified. Independent final 110-mode VM replay byte matched author. 45 whole green files active, 3 metadata-blocked files. Pinned native all 116 variants passed.",
+    "Verified get-intrinsic and locked dependency sources. Native parseFloat identity true. VM advances beyond Map and parseFloat to Promise on line 106."
+  ],
+  "limitations": [
+    "Host decimal parsing after bounded concrete guest ToString. 65536 UTF-16 units and 16 active nested conversions. Unclassified, open, exotic or opaque inputs remain unsupported."
+  ],
+  "findings": []
+}

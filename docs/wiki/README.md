@@ -310,3 +310,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P186 Conditional JSON data through a real dependency](../agent-tasks/P186-json-package/task.md) — A useful package proof should change when only one branch or both branches violate the assertion.
 
 - [P187 Empty Map and Set construction](../agent-tasks/P187-empty-collections/task.md) — An inherited size getter needs the original branded receiver. Copied object metadata cannot establish that identity.
+
+- [P188 Decimal prefix conversion](../agent-tasks/P188-parse-float/task.md) — A shared function must preserve its identity across bindings as well as its numeric behavior.
