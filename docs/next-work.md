@@ -1,8 +1,8 @@
-# Next work after P238
+# Next work after P239
 
 ## Current checkpoint
 
-Model fresh getter definitions and recheck both transport choices.
+Profile parameter setup independently before changing calls.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

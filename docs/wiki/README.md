@@ -412,3 +412,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P237 IncomingMessage identity and inherited property checks](../agent-tasks/P237-incoming-message/task.md) — Inherited write permissions depend on the current descriptor. An embedding can replace it before evaluation.
 
 - [P238 Conditional form-data import and offline submission controls](../agent-tasks/P238-form-data-import/task.md) — The import path can encounter stream prototype accessors before a caller creates a form.
+
+- [P239 Batch creation of hoisted variable bindings](../agent-tasks/P239-var-instantiation/task.md) — A group of absent bindings can be published before observable initializers run. Existing arguments and parameters keep their bindings.

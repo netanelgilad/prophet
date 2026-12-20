@@ -1,0 +1,26 @@
+{
+  "task": "P239",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "head": "0726f2b9376b036e0a87a72adfb570b4c58a06e1",
+  "verified": "0726f2b9376b036e0a87a72adfb570b4c58a06e1",
+  "before": {
+    "src/Function/instantiate.ts": "adbdfc229764770e060312661214894891ef6a44e59b99c27b5e7f611794cc2c",
+    "test/var-instantiation.spec.ts": "f2f96033b0719e635f429bfd3b1e9381e030d4d2d1f6404cf365b3a118fb2ed0"
+  },
+  "after": {
+    "src/Function/instantiate.ts": "adbdfc229764770e060312661214894891ef6a44e59b99c27b5e7f611794cc2c",
+    "test/var-instantiation.spec.ts": "f2f96033b0719e635f429bfd3b1e9381e030d4d2d1f6404cf365b3a118fb2ed0"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Red: observed 6 outer map copies in hoisting fixture. Green 1 outer map copy; 10/10 including no-change sharing, earlier snapshot and unmodified records, argument and parameter conflicts, lexical target, eval, closures, thrown and unsupported initializer state.",
+    "Frozen tsc clean, 515 tests across 29 suites plus 159 selected Test262 modes, no changes to corpus or runner.",
+    "Pinned unmodified Express import CPU sample via isolated Jest spec profile.ts: 33146ms before vs 28655ms after. Both stop at the same http.IncomingMessage lookup with 14904 environment entries and 485 heap entries. No wall-clock threshold asserted."
+  ],
+  "limitations": [
+    "One sample per SHA under varying concurrent load, not a performance guarantee. Only the var-name declaration pass is batched. Remaining parameter and assignment writes continue to copy entire stores. No scope pruning, environment identity merging, schema changes, full suite, or push."
+  ]
+}

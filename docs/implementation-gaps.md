@@ -3827,3 +3827,9 @@ No stable gap closes.
 TARGET-001, LIB-001 and HTTP-005 retain the delayed-stream readable accessor, subsequent submission and client behavior. Both transport choices were intercepted in native controls. Prophet has yet to reach submission.
 TEST-001 retains [46 historical skips](agent-tasks/P238-form-data-import/test262-inventory.json).
 No stable gap closes.
+
+## P239 reconciliation — Batch creation of hoisted variable bindings
+
+SYM-001 retains larger startup costs and incomplete parameter environments. A destructured default with a closure and a colliding var triggers a preexisting assertion in both revisions.
+TEST-001 retains [46 historical skips](agent-tasks/P239-var-instantiation/test262-inventory.json).
+No stable gap closes.

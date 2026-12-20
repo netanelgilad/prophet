@@ -35,6 +35,12 @@ Published [P197 through P203](P203-intrinsic-lookup/publication.json) together o
 
 Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
 
+## P239 Batch creation of hoisted variable bindings
+
+[Task](P239-var-instantiation/task.md), [review](P239-var-instantiation/review.md)
+and [validation](P239-var-instantiation/evidence.json). Codex exec_review grouped missing bindings before initializer evaluation.
+Codex uppercase_review independently reviewed the change.
+
 ## P238 Conditional form-data import and offline submission controls
 
 [Task](P238-form-data-import/task.md), [review](P238-form-data-import/review.md)

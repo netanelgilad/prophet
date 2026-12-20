@@ -518,3 +518,7 @@ Request setup reaches the HTTP request prototype after loading the Node network 
 ## Guarded original prototype enumeration
 
 An unknown constructor prototype enumeration now preserves the completed sibling branch.
+
+## Batch creation of hoisted variable bindings
+
+Creating missing var bindings together reduces environment copying on startup. This leaves initializer evaluation and existing bindings in place.

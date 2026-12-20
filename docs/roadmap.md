@@ -1410,3 +1410,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P237](agent-tasks/P237-incoming-message/task.md) Keep the protected request chain intact when defining ordinary getters.
 
 [P238](agent-tasks/P238-form-data-import/task.md) Model fresh getter definitions and recheck both transport choices.
+
+[P239](agent-tasks/P239-var-instantiation/task.md) Profile parameter setup independently before changing calls.

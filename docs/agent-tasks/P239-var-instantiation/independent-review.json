@@ -1,0 +1,26 @@
+{
+  "task": "P239",
+  "reviewer": "Codex uppercase_review",
+  "status": "approved",
+  "verified": "0726f2b9376b036e0a87a72adfb570b4c58a06e1",
+  "head": "0726f2b9376b036e0a87a72adfb570b4c58a06e1",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "before": {
+    "src/Function/instantiate.ts": "adbdfc229764770e060312661214894891ef6a44e59b99c27b5e7f611794cc2c",
+    "test/var-instantiation.spec.ts": "f2f96033b0719e635f429bfd3b1e9381e030d4d2d1f6404cf365b3a118fb2ed0"
+  },
+  "after": {
+    "src/Function/instantiate.ts": "adbdfc229764770e060312661214894891ef6a44e59b99c27b5e7f611794cc2c",
+    "test/var-instantiation.spec.ts": "f2f96033b0719e635f429bfd3b1e9381e030d4d2d1f6404cf365b3a118fb2ed0"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "572/572 focused tests in 24 suites, including var instantiation, eval, lexical environments, parameters, arguments, branches and CommonJS. Typecheck and diff clean.",
+    "14/14 independent controls in isolated archive. Compared against pinned Node for strict and sloppy eval, collisions, special binding names, closures, non-simple default environments, nested abrupt initializers and catch scope. Direct identity differential against sequential declareVar preserves old records, existing lexical and uninitialized cells, key order, shadowed bindings, no-op store and target environment. Symbolic abrupt branch retained.",
+    "384-name declaration-only sample, median over 5 in-process runs, sequential declareVar 7.43ms and patched instantiation 1.14ms. Full records matched. No timing assertion. Existing copy-count test verifies one environment store copy, none when declarations already exist."
+  ],
+  "limitations": [
+    "Prior raw assertion for non-simple parameter function f({a=2}={},read=()=>a) reproduced on both f84ed57 and 0726f2b before these changes take effect. Recorded as a negative control. No new syntax support or application-level speed claim."
+  ]
+}
