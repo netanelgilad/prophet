@@ -11,7 +11,7 @@ import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
 import { TESNumber } from "../src/types";
 import { TESString } from "../src/string/String";
-import { numberBounds, resolveBoolean } from "../src/symbolic";
+import { choiceOf, numberBounds, resolveBoolean } from "../src/symbolic";
 import { decodeGraph } from "./decode-cli-graph";
 import { assertPinnedNode } from "./commonjs/oracle";
 
@@ -41,11 +41,11 @@ beforeAll(()=>{
 
 afterAll(()=>{if(directory)removeSync(directory);});
 
-function analyze(source:string) {
+function analyze(source:string, extraEnv:object={}) {
   writeFileSync(join(directory,entry),source);
   const environment=join(directory,"env.json");
   writeFileSync(environment,JSON.stringify({version:1,values:{},
-    process:{env:{SEND:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}},envComplete:true,stdout:"pipe",stderr:"pipe"}}));
+    process:{env:{...extraEnv,SEND:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}},envComplete:true,stdout:"pipe",stderr:"pipe"}}));
   return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:300000,maxEvents:0,environment},directory);
 }
 
@@ -69,7 +69,7 @@ function checkSources(sources:Map<string,{sha256:string}>) {
 // The reference process intercepts both request factories before loading any
 // dependency. Throw at dispatch so no ClientRequest, upload or response occurs.
 // Lower-level tripwires also fail the test on any unexpected transport attempt.
-function native(SEND="no") {
+function native(SEND="no", DESTINATION?:string) {
   return JSON.parse(execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
     ["--no-global-search-paths","-e",`
       const http=require("node:http"), https=require("node:https"), net=require("node:net");
@@ -104,10 +104,22 @@ function native(SEND="no") {
       if(transportAttempts || attempts!==(process.env.SEND==="yes"?1:0))throw Error("Unexpected request history");
       if(Object.keys(require.cache).some(path=>!path.startsWith(process.cwd()+"/")))throw Error("Unexpected module source");
       process.stdout.write(JSON.stringify({result,loaded}));
-    `],{cwd:directory,encoding:"utf8",timeout:10000,env:{NODE_OPTIONS:"",NODE_PATH:"",SEND}}));
+    `],{cwd:directory,encoding:"utf8",timeout:10000,env:{NODE_OPTIONS:"",NODE_PATH:"",SEND,DESTINATION}}));
 }
 
-function checkEffects(ctx:TExecutionContext,url?:string) {
+function transport(diagnostic:string){
+  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","300000","--max-events","0","--",entry],
+    {cwd:directory,encoding:"utf8",timeout:40000,maxBuffer:48*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(cli.error).toBeUndefined();
+  expect(cli.status).toBe(2);
+  expect(cli.stderr).toBe("prophet: "+diagnostic+"\n");
+  const graph=JSON.parse(cli.stdout);
+  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
+  return decodeGraph(graph);
+}
+
+function checkEffects(ctx:TExecutionContext,url?:string,conditional=false) {
   const paths=effectPaths(ctx.value.effects,ctx.value.knowledge);
   expect(paths.length).toBe(1);
   const events=paths[0].events;
@@ -115,6 +127,7 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
   expect(events.map(e=>e.kind+" "+e.call.operation)).toEqual([
     ...(url?pair("process.env.get"):[]),
     ...pair("util.inherits"),...pair("util.inherits"),...pair("util.inherits"),
+    ...(conditional?pair("process.env.get"):[]),
     ...(url?[...pair("url.parse"),"call "+url.split(":")[0]+".request"]:[])
   ]);
   const links=[delayed,combined,formData].map((file,i)=>{
@@ -134,15 +147,26 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
     const returned=events[events.length-2];
     if(returned.kind!=="return")throw Error("Expected a parsed URL");
     expect(returned.call===parse).toBe(true);
-    const parsed=getProperties(returned.value as WithProperties,effectContext(returned,ctx));
-    expect(parsed).toMatchObject({protocol:{value:url.split("/")[0]},host:{value:"uploads.invalid"},
-      pathname:{value:"/test"},path:{value:"/test"},href:{value:url}});
+    const selected=(value:Any)=>{
+      const choice=choiceOf(value);
+      if(!choice||!conditional)return value;
+      const active=resolveBoolean(choice.condition,ctx.value.knowledge);
+      if(active===undefined)throw Error("Unresolved target field");
+      return active?choice.consequent:choice.alternate;
+    };
+    const {protocol,host,pathname}=new URL(url);
+    const parsed=getProperties(selected(returned.value) as WithProperties,effectContext(returned,ctx));
+    for(const [key,expected] of Object.entries({protocol,host,hostname:host,pathname,path:pathname,href:url})){
+      expect(selected(parsed[key])).toMatchObject({type:"string",value:expected});
+    }
     const request=events[events.length-1];
     expect(request.call.origin.sourceFile).toBe(join(directory,formData));
     const snapshot=effectContext(request,ctx);
     const options=getProperties(request.call.args[0] as WithProperties,snapshot);
-    expect(options).toMatchObject({protocol:{value:url.split("/")[0]},host:{value:"uploads.invalid"},
-      path:{value:"/test"},method:{value:"post"},port:{type:"null"}});
+    for(const [key,expected] of Object.entries({protocol,host,path:pathname,method:"post"})){
+      expect(selected(options[key])).toMatchObject({type:"string",value:expected});
+    }
+    expect(selected(options.port)).toMatchObject({type:"null"});
     const headers=getProperties(options.headers as WithProperties,snapshot);
     const header=headers["content-type"] as TESString;
     const prefix="multipart/form-data; boundary=";
@@ -152,7 +176,8 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
     expect(joined.left).toMatchObject({value:prefix});
     checkBoundary(joined.right as TESString);
     expect(parse.origin.sourceFile).toBe(join(directory,formData));
-    expect(parse.args).toMatchObject([{type:"string",value:url}]);
+    expect(parse.args.length).toBe(1);
+    expect(selected(parse.args[0])).toMatchObject({type:"string",value:url});
   }
   return links[2].child;
 }
@@ -182,7 +207,7 @@ function checkBoundary(boundary:TESString){
   expect(node.value).toBe("-".repeat(26));
 }
 
-function checkStop(stop:Any|undefined,ctx:TExecutionContext,url:string) {
+function checkStop(stop:Any|undefined,ctx:TExecutionContext,url:string,conditional=false) {
   if (!isExecutionBoundary(stop)) throw Error("Expected a pending client invocation");
   expect(stop.kind).toBe("unsupported");
   const client=url.split(":")[0];
@@ -191,7 +216,7 @@ function checkStop(stop:Any|undefined,ctx:TExecutionContext,url:string) {
   expect(stop.frames[0].sourceFile).toBe(join(directory,formData));
   expect(stop.frames[0].node.type).toBe("CallExpression");
   expect(stop.frames[0].node.loc!.start).toEqual({line:client==="https"?423:425,column:14});
-  checkEffects(ctx,url);
+  checkEffects(ctx,url,conditional);
 }
 
 for(const [stage,source] of [
@@ -235,15 +260,7 @@ for(const client of ["http","https"])test("a skipped "+client+" submission compl
   expect(result.status).toBe("analysis-stop");
   const diagnostic="Unimplemented host operation '"+client+".request'";
   expect(result.diagnostic).toBe(diagnostic);
-  const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-    [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","300000","--max-events","0","--",entry],
-    {cwd:directory,encoding:"utf8",timeout:40000,maxBuffer:48*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
-  expect(cli.error).toBeUndefined();
-  expect(cli.status).toBe(2);
-  expect(cli.stderr).toBe("prophet: "+diagnostic+"\n");
-  const graph=JSON.parse(cli.stdout);
-  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
-  const transported=decodeGraph(graph);
+  const transported=transport(diagnostic);
   checkSources(result.input.sources);
   checkSources(transported.program.sources);
   for(const {completion} of [result,transported]){
@@ -266,3 +283,83 @@ for(const client of ["http","https"])test("a skipped "+client+" submission compl
     expect(activeEvents[0].call===events[0].call && activeEvents[1].call===events[1].call).toBe(true);
   }
 },60000);
+
+test("independent send and destination choices reach exactly their selected multipart client",()=>{
+  const destinations=[
+    {url:"https://secure.invalid/receipt",client:"https",host:"secure.invalid",path:"/receipt"},
+    {url:"http://archive.invalid/upload",client:"http",host:"archive.invalid",path:"/upload"}
+  ];
+  const result=analyze(`
+    if(process.env.SEND==="yes"){
+      const FormData=require("form-data");
+      const form=new FormData();
+      form.submit(process.env.DESTINATION);
+    }else module.exports="skipped";
+  `,{DESTINATION:{select:{condition:{symbolic:"boolean"},then:destinations[0].url,else:destinations[1].url}}});
+  for(const {url,client,host,path} of destinations){
+    expect(native("no",url)).toEqual({result:{value:"skipped"},loaded:false});
+    expect(native("yes",url)).toEqual({result:{client,protocol:client+":",method:"post",host,path,multipart:true},loaded:true});
+  }
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic!.split("; ").sort()).toEqual([
+    "Unimplemented host operation 'http.request'", "Unimplemented host operation 'https.request'"
+  ]);
+  const transported=transport(result.diagnostic!);
+  checkSources(result.input.sources);
+  checkSources(transported.program.sources);
+  for(const {completion} of [result,transported]){
+    if(!isForkedCompletion(completion))throw Error("Expected conditional submission");
+    const [submitted]=completion.consequent;
+    const [value,skipped]=completion.alternate;
+    expect(completion.state).toBe("partial");
+    expect(value).toMatchObject({type:"string",value:"skipped"});
+    const paths=effectPaths(skipped.value.effects,skipped.value.knowledge);
+    expect(paths.length).toBe(1);
+    const skip=paths[0].events;
+    expect(skip.map(e=>e.kind+" "+e.call.operation)).toEqual(["call process.env.get","return process.env.get"]);
+    expect(skip[0].call.args[0]).toMatchObject({value:"SEND"});
+    const read=skip[1];
+    expect(skip[0].call===read.call).toBe(true);
+    if(read.kind!=="return")throw Error("Expected SEND input");
+    const send=choiceOf(read.value);
+    if(!send)throw Error("Expected both SEND choices");
+    expect(send.consequent).toMatchObject({value:"yes"});
+    expect(send.alternate).toMatchObject({value:"no"});
+    expect(resolveBoolean(send.condition,completion.base.value.knowledge)).toBeUndefined();
+    expect(resolveBoolean(send.condition,skipped.value.knowledge)).toBe(false);
+    if(!isForkedCompletion(submitted))throw Error("Expected two client calls");
+    expect(submitted.state).toBe("partial");
+    const seen:string[]=[];
+    const targetReads=new Set();
+    const parses=new Set();
+    for(const [stop,ctx] of [submitted.consequent,submitted.alternate]){
+      const events=effectPaths(ctx.value.effects,ctx.value.knowledge)[0].events;
+      expect(events[0].call===read.call && events[1].call===read.call).toBe(true);
+      expect(resolveBoolean(send.condition,ctx.value.knowledge)).toBe(true);
+      // Destination is read once before entering form-data's own parser.
+      const input=events[events.length-4];
+      if(input.kind!=="return")throw Error("Expected DESTINATION input");
+      expect(input.call===events[events.length-5].call).toBe(true);
+      targetReads.add(input.call);
+      expect(input.call.origin.sourceFile).toBe(join(directory,entry));
+      const parse=events[events.length-3].call;
+      parses.add(parse);
+      expect(parse.args[0]===input.value).toBe(true);
+      expect(input.call.args[0]).toMatchObject({value:"DESTINATION"});
+      const target=choiceOf(input.value);
+      if(!target)throw Error("Expected two destination choices");
+      expect(target.consequent).toMatchObject({value:destinations[0].url});
+      expect(target.alternate).toMatchObject({value:destinations[1].url});
+      expect(resolveBoolean(target.condition,skipped.value.knowledge)).toBeUndefined();
+      expect(resolveBoolean(target.condition,submitted.base.value.knowledge)).toBeUndefined();
+      const secure=resolveBoolean(target.condition,ctx.value.knowledge);
+      if(secure===undefined)throw Error("Client does not determine the selected URL");
+      const expected=destinations[secure?0:1];
+      checkStop(stop,ctx,expected.url,true);
+      seen.push(expected.client);
+    }
+    expect(targetReads.size).toBe(1);
+    expect(parses.size).toBe(1);
+    expect(seen.sort()).toEqual(["http","https"]);
+  }
+},90000);
