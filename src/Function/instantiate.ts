@@ -1,7 +1,8 @@
 import { ESTree } from "cherow";
 import assert from "assert";
-import { TExecutionContext, declareBinding, putBinding, setEnvironment } from "../execution-context/ExecutionContext";
-import { bindingError, declareVar } from "../execution-context/bindings";
+import { ExecutionContext, TExecutionContext, declareBinding, putBinding, setEnvironment } from "../execution-context/ExecutionContext";
+import { Undefined } from "../types";
+import { bindingError } from "../execution-context/bindings";
 import { boundNames } from "./binding-patterns";
 import { createFunction } from "./Function";
 
@@ -82,8 +83,22 @@ export function instantiateDeclarations(
   let context = initial;
   if (variableScope) {
     const variableContext = setEnvironment(context, variableEnvironment);
+    // No initializer or guest callback runs between these declarations.
+    // Copy the record on the first missing name and publish it once before
+    // lexical declarations or closures can observe the variable environment.
+    const existing = variableContext.value.environments.get(variableEnvironment)!;
+    let record = existing;
+    for (const name of variableNames(statements)) {
+      if (record.has(name)) continue;
+      if (record === existing) record = new Map(existing);
+      record.set(name, { kind: "var", mutable: true, initialized: true, value: Undefined });
+    }
     let declared = variableContext;
-    variableNames(statements).forEach(name => { declared = declareVar(declared, name); });
+    if (record !== existing) {
+      const environments = new Map(variableContext.value.environments);
+      environments.set(variableEnvironment, record);
+      declared = ExecutionContext({ ...variableContext.value, environments });
+    }
     context = setEnvironment(declared, initial.value.environment);
   }
   for (const statement of statements) {
