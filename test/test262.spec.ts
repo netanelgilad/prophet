@@ -2000,6 +2000,16 @@ const activeCorpus = [
   "built-ins/Object/defineProperty/15.2.3.6-4-4.js",
   "built-ins/Object/getOwnPropertyDescriptor/15.2.3.3-4-187.js",
   // P155 complete prototype reflection cases.
+  // P229 previously passing Object.getPrototypeOf cases.
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-11.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-12.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-13.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-14.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-15.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-16.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-17.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-18.js",
+  "built-ins/Object/getPrototypeOf/15.2.3.2-2-9.js",
   "built-ins/Object/getPrototypeOf/15.2.3.2-0-1.js",
   "built-ins/Object/getPrototypeOf/15.2.3.2-0-2.js",
   "built-ins/Object/getPrototypeOf/15.2.3.2-0-3.js",
