@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P258 Configurable ordinary data updates
+
+[Task](P258-configurable-data/task.md), [review](P258-configurable-data/review.md)
+and [validation](P258-configurable-data/evidence.json). Codex uppercase_review implemented redefinition and hardened supplied heap checks after two rounds of independent review.
+Codex lookahead_review independently reviewed the change.
+
 ## P257 Express application settings initialization
 
 [Task](P257-express-settings/task.md), [review](P257-express-settings/review.md)

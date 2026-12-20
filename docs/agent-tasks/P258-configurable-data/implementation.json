@@ -1,0 +1,40 @@
+{
+  "task": "P258",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "65525d9d5c8696a1df3f251001b5e84d26a02632",
+  "head": "65525d9d5c8696a1df3f251001b5e84d26a02632",
+  "base": "5861692b472eb6bf00d2d0d8ac961d57b63d868d",
+  "before": {
+    "src/Object/defineProperty.ts": "4fa863a0f6cc2bd47eb2919c3483c93174eaeaa5f2deb3d67e447f5e60ec59c4",
+    "src/array/joined-write.ts": "b4d2c23104b94ae13033304611c0718cbb58c2f548a6a68e4e7646281fec5f99",
+    "src/execution-context/Heap.ts": "c60f15673fda5c4538b6cd231ab4c192341586268665b4b5287fba2d3d819956",
+    "test/data-redefinition.spec.ts": "79da9aa3ab5aab7d8132d2c9bf5407e8aed0afc0c93c75264bda9724e7a0f3c7",
+    "test/define-property.spec.ts": "da718f526b6f16217f2fb5acc629f6412a875f4981d102465e381418cde87ba3",
+    "test/test262.spec.ts": "340babdbee7a5d9ffac4808b1ecd87f285c8958b5903f27e138cea6a9d44d159"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "4fa863a0f6cc2bd47eb2919c3483c93174eaeaa5f2deb3d67e447f5e60ec59c4",
+    "src/array/joined-write.ts": "b4d2c23104b94ae13033304611c0718cbb58c2f548a6a68e4e7646281fec5f99",
+    "src/execution-context/Heap.ts": "c60f15673fda5c4538b6cd231ab4c192341586268665b4b5287fba2d3d819956",
+    "test/data-redefinition.spec.ts": "79da9aa3ab5aab7d8132d2c9bf5407e8aed0afc0c93c75264bda9724e7a0f3c7",
+    "test/define-property.spec.ts": "da718f526b6f16217f2fb5acc629f6412a875f4981d102465e381418cde87ba3",
+    "test/test262.spec.ts": "340babdbee7a5d9ffac4808b1ecd87f285c8958b5903f27e138cea6a9d44d159"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "15 failing controls before implementation. Configurable own ordinary data-to-data redefinitions run after descriptor field conversions. Nonconfigurable data, getter and lazy stack slots retain conditional unsupported outcomes. Existing configurable read-only fields can be redefined but ordinary assignment remains restricted. Key order and prior snapshots preserved.",
+    "Pinned Node 24.21.0 primitive/omitted/supplied fields, inherited descriptor flags, ordinary and null prototypes, conversion effects and branch alternatives. 449 checks across 19 focused suites. Typecheck, CLI startup, integrity and diff checks clean.",
+    "1792 complete locked Test262 files for Object/defineProperty, getOwnPropertyDescriptor, create and keys, 2762 VM modes before/after. 524 to 537 green fully active with 13 new whole files and no regressions. 1074 active checks and 3572 pinned native modes passed. Initial descriptor-source guard was too broad for some fresh definitions and is now scoped to the redefinition branch.",
+    "First review corrected supplied storage. Twelve red malformed controls before changes, plus primitive flags and cyclic condition controls. Reverified 464 focused checks, 1074 active modes, complete 1792 file survey and all 3572 pinned native modes. Explicit unsupported before reading raw accessor storage, absent backing, hidden fields or malformed descriptor metadata.",
+    "Second review correction. Eight red then green supplied malformed select records, nested accessors, and Map lookalike. Optional callback for checking expression records before traversing child edges. 472 focused checks, 1074 active modes, complete 1792-file survey with no losses, typecheck and CLI help clean."
+  ],
+  "limitations": [
+    "Existing function/instance prototype data, accessor-to-data, data-to-accessor and non-configurable redefinition remain explicit boundaries, including compatible non-configurable cases. Special Error and function name rules remain separate. No setter handling added. No changes to fresh definition coverage.",
+    "Prior slot selection bounded at 256 visits and depth 32. No claimed completion of current Express construction. Root owns integration and fixture migration.",
+    "Ordinary direct data definition checks up to 262144 storage and expression visits, with the existing bounded expression guard on presence and flags. Supplied tables must be ordinary data records. Does not claim validation of arbitrary untrusted JavaScript proxies or arbitrary imported VM graphs."
+  ],
+  "initialCandidate": "aba5938b8e0f22409fc21437f926475c097cd6f3",
+  "previousCandidate": "347503029d9e5a50329a60c6a6e7ea20602d7d89"
+}

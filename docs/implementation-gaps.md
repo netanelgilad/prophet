@@ -3941,3 +3941,9 @@ No stable gap closes.
 TARGET-001 and LIB-001 retain redefinition at application.js physical line 89, further setup and dispatch. NODE_ENV is absent in the primary fixture. The comparison uses 300000 steps and zero delivered events.
 TEST-001 retains [46 historical skips](agent-tasks/P257-express-settings/test262-inventory.json).
 No stable gap closes.
+
+## P258 reconciliation — Configurable ordinary data updates
+
+LIB-001 and SYM-001 retain prior accessor and non-configurable slots, exotic targets, 256 prior-choice visits, depth 32 and bounded storage checks. Missing backing data, invalid flags and nested accessors cannot justify redefinition. See the [survey](agent-tasks/P258-configurable-data/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P258-configurable-data/test262-inventory.json).
+No stable gap closes.

@@ -1,0 +1,35 @@
+{
+  "task": "P258",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes-requested",
+  "base": "5861692b472eb6bf00d2d0d8ac961d57b63d868d",
+  "head": "aba5938b8e0f22409fc21437f926475c097cd6f3",
+  "verified": "aba5938b8e0f22409fc21437f926475c097cd6f3",
+  "before": {
+    "src/Object/defineProperty.ts": "c28b03e805bf52d0954aa6d23b11d8d7cf4ab6a19602e9b68423919a22d9bd5d",
+    "src/execution-context/Heap.ts": "c60f15673fda5c4538b6cd231ab4c192341586268665b4b5287fba2d3d819956",
+    "test/data-redefinition.spec.ts": "8bb1114c9e1be39aad24abed6c22e3e417176df432b52d86c734cff8408b2ea3",
+    "test/define-property.spec.ts": "da718f526b6f16217f2fb5acc629f6412a875f4981d102465e381418cde87ba3",
+    "test/test262.spec.ts": "340babdbee7a5d9ffac4808b1ecd87f285c8958b5903f27e138cea6a9d44d159"
+  },
+  "after": {
+    "src/Object/defineProperty.ts": "c28b03e805bf52d0954aa6d23b11d8d7cf4ab6a19602e9b68423919a22d9bd5d",
+    "src/execution-context/Heap.ts": "c60f15673fda5c4538b6cd231ab4c192341586268665b4b5287fba2d3d819956",
+    "test/data-redefinition.spec.ts": "8bb1114c9e1be39aad24abed6c22e3e417176df432b52d86c734cff8408b2ea3",
+    "test/define-property.spec.ts": "da718f526b6f16217f2fb5acc629f6412a875f4981d102465e381418cde87ba3",
+    "test/test262.spec.ts": "340babdbee7a5d9ffac4808b1ecd87f285c8958b5903f27e138cea6a9d44d159"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Independent git archive hash agreement before/after and with implementation record. Typecheck passed. {'focused': ['Test Suites: 19 passed, 19 total', 'Tests:       449 passed, 449 total'], 'active': ['Test Suites: 1 passed, 1 total', 'Tests:       6044 skipped, 1074 passed, 7118 total'], 'sequences': ['Test Suites: 1 passed, 1 total', 'Tests:       11 passed, 11 total']}",
+    "432 native configurable data combinations varying omitted and supplied flags and values with repeated immutable input snapshot checks. Six independent comparisons of effects during descriptor getters, reentrant definitions, deletion/reinsertion, method and self identity, read-only strict writes and descriptor snapshot preservation. Four further finite conditional proofs checked against both native alternatives.",
+    "Verified 1792 complete installed Test262 files against implementation archive, native and VM tables. Checked differential mode results for all 13 newly green whole files. Survey summary 3572 pinned native modes passed and 537 VM whole files active. Reran 1074 selected modes. No full Test262 claim."
+  ],
+  "findings": [
+    "Unbacked presence or malformed current slot caused host TypeError. Current or unrelated enumerable host getters invoked, hidden fields dropped in table spread. Presence getters invoked, malformed attributes crash and malformed numeric presence accepted. See review-malformed.txt and review-malformed.log."
+  ],
+  "limitations": [
+    "Non-configurable and accessor redefinitions still explicitly unsupported. Existing interpreted function data and original prototype slots are separate boundaries. Native and VM survey tables checked independently, full survey not rerun in review."
+  ]
+}

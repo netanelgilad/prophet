@@ -839,3 +839,7 @@ The unmodified merge-descriptors package can define fresh ordinary data on an in
 ## Express application settings initialization
 
 At P257 the factory copies the EventEmitter and application methods, enters default configuration and reads NODE_ENV. It stops when Express redefines the trust proxy default at application.js line 89. Native Node completes the factory and exposes the expected application links.
+
+## Configurable ordinary data updates
+
+Configurable ordinary data can be updated after descriptor conversion with omitted fields preserved. The Express trust proxy default can change from false to true without becoming writable.

@@ -7,7 +7,7 @@ files from the installed Test262 package. `yarn.lock` pins that package to commi
 `47bf9d1db9f6e7632120ac1b1946ad092e6c214e`. It is a small conformance baseline;
 the remaining historical selections are explicitly skipped.
 
-The active corpus contains **3588 complete files / 7046 strictness variants**,
+The active corpus contains **3601 complete files / 7072 strictness variants**,
 including 322 parse-negative files / 595 variants. The 46 historical skipped files
 remain unchanged. The installed pinned `test/` tree contains 36,091 `.js` files,
 or **35,960 after excluding names ending `_FIXTURE.js`**: 19,328 under language,
@@ -752,3 +752,5 @@ property key twice. Prophet uses the key captured on the first read.
 [P250 survey](../../docs/agent-tasks/P250-bounded-floor/candidates.json) — 6 of 10 complete files pass. The active corpus grows by 0 files and 0 variants.
 
 [P256 survey](../../docs/agent-tasks/P256-function-data/candidates.json) — 524 of 1792 complete files pass. The active corpus grows by 0 files and 0 variants.
+
+[P258 survey](../../docs/agent-tasks/P258-configurable-data/candidates.json) — 537 of 1792 complete files pass. The active corpus grows by 13 files and 26 variants.
