@@ -10,6 +10,7 @@ import { Any, ESNumber, FunctionBinding, isArray, isESNumber, ThrownValue, Undef
 import { ESString } from '../string/String';
 import { Array as ESArray, ArrayValue, TArray } from './Array';
 import { push } from './push';
+import { splice } from './splice';
 import { unshift } from './unshift';
 import { concat } from './concat';
 import { forEach } from './forEach';
@@ -58,7 +59,7 @@ export function arrayBoundary(detail: string): never {
 const deferred = ['at', 'copyWithin', 'entries', 'fill',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
   'includes', 'keys', 'lastIndexOf', 'pop', 'reduceRight',
-  'shift', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted',
+  'shift', 'sort', 'toLocaleString', 'toReversed', 'toSorted',
   'toSpliced', 'toString', 'with'];
 
 function method(name: string, length: number, implementation: Parameters<typeof ESBuiltinFunction>[0]) {
@@ -94,6 +95,7 @@ export function getArrayPrototype(): ArrayValue {
       ...valuesMethod.unmodeledPropertyWrites, "call", "apply", "prototype", "constructor"
     ]}),
     push: method('push', 1, function*(self, args, context) { return push(self, args, context); }),
+    splice: method('splice', 2, function*(self, args, context) { return splice(self, args, context); }),
     unshift: method('unshift', 1, function*(self, args, context) { return unshift(self, args, context); }),
     reverse: method('reverse', 0, function*(self, args, context) {
       if (self === prototype) return arrayBoundary('Array.prototype mutation');

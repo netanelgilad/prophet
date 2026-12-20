@@ -54,12 +54,13 @@ export function unshift(receiver: Any, args: Any[], context: TExecutionContext):
   });
 }
 
-function assertOrdinaryNewDestinations(first: number, end: number, context: TExecutionContext): void {
+export function assertOrdinaryNewDestinations(first: number, end: number, context: TExecutionContext,
+  method: 'unshift' | 'splice' = 'unshift'): void {
   const arrayPrototype = getArrayPrototype(), objectPrototype = getObjectPrototype();
   if (prototypeOf(arrayPrototype, context) !== objectPrototype || !isESNull(prototypeOf(objectPrototype, context)) ||
     !hasDefaultArrayPrototypeIndexedLookup(arrayPrototype) ||
     !hasDefaultArrayPrototypeIndexedWrite(arrayPrototype) || objectPrototype.propertyAccess) {
-    return arrayBoundary('custom inherited destination hooks in unshift receivers');
+    return arrayBoundary('custom inherited destination hooks in ' + method + ' receivers');
   }
   // Existing dense own indices hide inherited descriptors. Newly created target
   // indices do not: prove the shared prototype chain has no unresolved setters,
@@ -68,13 +69,13 @@ function assertOrdinaryNewDestinations(first: number, end: number, context: TExe
   for (const link of [arrayPrototype, objectPrototype]) {
     const model = link as WithProperties;
     if (model.unknownProperties || model.unmodeledPrototype) {
-      return arrayBoundary('unresolved inherited destination state in unshift receivers');
+      return arrayBoundary('unresolved inherited destination state in ' + method + ' receivers');
     }
     for (let index = first; index < end; index++) {
       const name = String(index);
       if ((model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name)) ||
         (model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name))) {
-        return arrayBoundary('unresolved inherited destination descriptor in unshift receivers');
+        return arrayBoundary('unresolved inherited destination descriptor in ' + method + ' receivers');
       }
     }
   }

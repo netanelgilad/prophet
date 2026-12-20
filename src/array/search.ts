@@ -27,7 +27,7 @@ export function isSearchValue(v: Any) {
   return isObjectValue(v) || isESNumber(v) || isESString(v) || isUndefined(v) || isESNull(v) || isESBoolean(v);
 }
 
-export function integer(method: Search["method"], value: Any, context: TExecutionContext,
+export function integer(method: Search["method"] | "splice", value: Any, context: TExecutionContext,
   next: (number: number, after: TExecutionContext) => BranchResult): BranchResult {
   return bindNormal(classifiedNumber(value, context, "Array." + method, detail => arrayBoundary(method + " " + detail)), (number, after) =>
     withValue(number, after, (n, ready) => {
