@@ -85,12 +85,28 @@ function checkDataStorage(target: WithProperties, name: string, context: TExecut
     if (proto !== Object.prototype && proto !== null || Object.getOwnPropertySymbols(object).length) return invalid();
     return Object.getOwnPropertyNames(object);
   }
-  function boolean(value: TESBoolean) {
-    if (!value || data(value, "type") !== "boolean") return invalid();
+  // Validate a supplied expression record using descriptors before the
+  // bounded expression walker reads its discriminant or follows its edges.
+  function inspect(value: Any) {
+    const type = data(value, "type");
+    if (typeof type !== "string") return invalid();
+    data(value, "id");
     const bit = data(value, "value");
-    if (bit !== undefined && typeof bit !== "boolean") return invalid();
-    data(value, "expression");
-    assertJoinedExpression(value, charge, invalid);
+    if (type === "boolean" && bit !== undefined && typeof bit !== "boolean") return invalid();
+    const expression = data(value, "expression");
+    if (expression === undefined) {
+      if (type === "choice") return invalid();
+      return false;
+    }
+    for (const key of keys(expression)) { charge(); data(expression, key); }
+    const selected = data(expression, "kind") === "select";
+    if (type === "choice" && !selected) return invalid();
+    if (selected && data(data(expression, "condition"), "type") !== "boolean") return invalid();
+    return selected;
+  }
+  function boolean(value: TESBoolean) {
+    if (data(value, "type") !== "boolean") return invalid();
+    assertJoinedExpression(value, charge, invalid, inspect);
   }
   const entry = context.value.heap && context.value.heap.get(target);
   if (entry) for (const key of keys(entry)) data(entry, key);
@@ -99,10 +115,7 @@ function checkDataStorage(target: WithProperties, name: string, context: TExecut
     charge();
     const slot = data(table, key);
     if (!slot || typeof slot !== "object") return invalid();
-    if (key === name) {
-      if (typeof data(slot, "type") !== "string") return invalid();
-      data(slot, "expression");
-    }
+    if (key === name && inspect(slot)) assertJoinedExpression(slot, charge, invalid, inspect);
   }
   if (!entry) return;
   if (entry.presence !== undefined) for (const key of keys(entry.presence)) {
@@ -115,7 +128,11 @@ function checkDataStorage(target: WithProperties, name: string, context: TExecut
   const attributes = entry.attributes;
   if (attributes !== undefined) {
     if (!attributes || Object.getPrototypeOf(attributes) !== Map.prototype || Reflect.ownKeys(attributes).length) return invalid();
-    if (attributes.has(name)) {
+    // A plain object can inherit Map.prototype without a Map internal slot.
+    let present: boolean;
+    try { present = Map.prototype.has.call(attributes, name); }
+    catch { return invalid(); }
+    if (present) {
       const flags = attributes.get(name);
       if (!flags) return invalid();
       boolean(data(flags, "configurable"));

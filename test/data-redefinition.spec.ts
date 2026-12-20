@@ -194,3 +194,26 @@ test("malformed cyclic presence and attribute conditions cannot reach descriptor
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
   }
 });
+
+for(const problem of ["Map lookalike","missing condition","missing branch","wrong condition","nested getter",
+  "kind getter","branch getter","guard operand getter"]){
+  test("prior choice and descriptor tables are checked without host access: "+problem,()=>{
+    let reads=0;
+    const trap=()=>{reads++;throw Error("Unexpected host getter")};
+    const target=ESObject();
+    const expression:any={kind:"select",condition:ESBoolean(),consequent:ESNumber(1),alternate:ESNumber(2)};
+    if(problem==="missing condition")delete expression.condition;
+    if(problem==="missing branch")delete expression.consequent;
+    if(problem==="wrong condition")expression.condition=ESNumber(2);
+    if(problem==="nested getter")Object.defineProperty(expression.alternate,"expression",{get:trap});
+    if(problem==="kind getter")Object.defineProperty(expression,"kind",{get:trap});
+    if(problem==="branch getter")Object.defineProperty(expression,"alternate",{get:trap});
+    if(problem==="guard operand getter")expression.condition.expression={kind:"not",get operand(){return trap();}};
+    const properties={x:{type:"choice",expression}};
+    const attributes=problem==="Map lookalike"?Object.create(Map.prototype):new Map();
+    const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[target,{properties,attributes}]])});
+    const [done]=evaluateCode('Object.defineProperty(target,"x",{value:3});',setVariablesInScope(ctx,{target}));
+    expect(reads).toBe(0);
+    expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported"});
+  });
+}

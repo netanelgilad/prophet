@@ -85,7 +85,7 @@ function assertOrdinaryDestination(name: string, context: TExecutionContext): vo
 }
 
 export function assertJoinedExpression(input: Any, charge?: () => void,
-  reject: (detail: string) => never = arrayBoundary): void {
+  reject: (detail: string) => never = arrayBoundary, inspect?: (value: Any) => void): void {
   // The solver consults the guard expression, including comparison refinements.
   let expressionVisits = 0;
   const expressions = new Set<Any>();
@@ -95,6 +95,8 @@ export function assertJoinedExpression(input: Any, charge?: () => void,
     if (++expressionVisits > 1024 || depth > 32 || expressions.has(value)) {
       return reject('joined array expressions exceed the supported work limit');
     }
+    // Supplied storage may require validation before even reading a node.
+    if (inspect) inspect(value);
     const expression = (value as { expression?: Expression }).expression;
     if (!expression) return;
     expressions.add(value);
