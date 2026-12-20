@@ -346,3 +346,7 @@ String iterator lookup creates fresh opaque objects with the shared iterator anc
 ## Nullish member read exceptions
 
 The intentional null read in get-intrinsic now enters its own catch block and recovers the native Error prototype through two parent reads. The exact diagnostic text remains unknown.
+
+## Conditional ES module boundary
+
+The selected module-sync branch now retains a typed unsupported completion. No ES module entry point is executed by this change.

@@ -1,0 +1,40 @@
+{
+  "task": "P192",
+  "status": "approved",
+  "reviewer": "Codex uppercase_review",
+  "base": "4c69ae378055e4a4b28e2ef366c6106df49d38d5",
+  "head": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "verified": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "before": {
+    "src/require/resolution.ts": "56f3e2bf5032f2e25202c06b37e1983b81a70cd50b6710c35bd2c54bf5208d63",
+    "test/cli-imports.spec.ts": "2402ccbf23cc48f4d8cce83e10fb2e4c54af02e4a0671482d8c923d99bbf786c",
+    "test/commonjs-resolution-compat.spec.ts": "8a1c0ad895a550493cbb4d06d3151606b623505c8f762370cc738e7c2a1c27b1",
+    "test/express-import.spec.ts": "93ae9317a585d210177828665a208491d62e0f0d60abdf4952095510329a81d9"
+  },
+  "after": {
+    "src/require/resolution.ts": "56f3e2bf5032f2e25202c06b37e1983b81a70cd50b6710c35bd2c54bf5208d63",
+    "test/cli-imports.spec.ts": "2402ccbf23cc48f4d8cce83e10fb2e4c54af02e4a0671482d8c923d99bbf786c",
+    "test/commonjs-resolution-compat.spec.ts": "8a1c0ad895a550493cbb4d06d3151606b623505c8f762370cc738e7c2a1c27b1",
+    "test/express-import.spec.ts": "93ae9317a585d210177828665a208491d62e0f0d60abdf4952095510329a81d9"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/async-function/package.json": "b4ba11bf2c4ab7d34d64b74a6b549e813d793693eb1364d9c48c63660b06c75f",
+    "node_modules/async-function/require.mjs": "fa1d9e12af2f3e4c1a0cff3362b2c28dc18680d3298c3e1931cd881e3d24c202",
+    "node_modules/async-function/index.js": "8167d703cbd274159fa63ea8609000abc3bf9c2cfeafddde0a880047bc5403db",
+    "node_modules/get-intrinsic/package.json": "4024f3aaa666a7fbb8fb240b940da0eed54713a194aa711c03bd49ecd083ee58",
+    "node_modules/get-intrinsic/index.js": "9d7ffea461b855b2425a1bc0c15058ebc8c6af545f7fec4afbe062fa38c0fd47",
+    "node_modules/express/package.json": "c8c3c3159737c9747b5f77f0a5312a890a416563250cf5a12e3d09032f02e91b",
+    "node_modules/express/index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140"
+  },
+  "checks": [
+    "Fresh archive with matching hashes of four files. tsc --noEmit and git diff --check clean. 158 passing checks in CLI imports, Express imports and resolution. Separate CLI runtime plus resolution run 99 passed with overlap. Three independent controls passed.",
+    "Independent nested require selected via symbolic env: explicit .mjs and .js under type module both yield typed unsupported with correct nested call frame, no source execution, no guest catch/finally, preserving earlier console output. Untaken sibling completes. Actual CLI decoded graph and runtime agree. Native loads both, preserves output order. .cjs and JSON under module plus nearer commonjs package override work.",
+    "Verified locked package sources. Pinned Node createRequire resolves async-function/require.mjs. Express fixture verifies complete 689-file closure digest, native parser identities, VM and CLI source order through async-function/package.json, get-intrinsic/index.js wrapper frame 155 (physical line 154), skipped and active histories distinct."
+  ],
+  "limitations": [
+    "ESM evaluation remains unsupported by the CommonJS model. No entrypoint ESM, ambiguous syntax detection or native addon expansion. Console control uses String(number) because direct numeric formatting is outside the model."
+  ],
+  "findings": []
+}

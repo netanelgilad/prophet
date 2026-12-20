@@ -1,8 +1,8 @@
-# Next work after P191
+# Next work after P192
 
 ## Current checkpoint
 
-Confirm package resolution of the first newly reached ES module.
+Model synchronous ES module linking and evaluation with explicit cycle and asynchronous boundaries.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

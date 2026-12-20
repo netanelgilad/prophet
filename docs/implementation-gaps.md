@@ -3545,3 +3545,9 @@ No stable gap closes.
 LANG-003, OBJ-001, SYM-004 and TEST-001 retain unknown diagnostic text, stack and reflective access, unsupported non-null key conversion and inactive upstream files. See the [survey](agent-tasks/P191-nullish-read/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P191-nullish-read/test262-inventory.json).
 No stable gap closes.
+
+## P192 reconciliation — Conditional ES module boundary
+
+CJS-004, REPORT-001 and TEST-001 retain actual ES module loading, linking, evaluation, async module behavior and other legacy format failures. This change covers the .mjs suffix and scoped .js files declared as modules.
+TEST-001 retains [46 historical skips](agent-tasks/P192-module-format/test262-inventory.json).
+No stable gap closes.

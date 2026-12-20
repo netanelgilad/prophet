@@ -318,3 +318,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P190 String iterator identity](../agent-tasks/P190-string-iterators/task.md) — Primitive strings do not consult a replaced toString when allocating an iterator. A boxed receiver can.
 
 - [P191 Nullish member read exceptions](../agent-tasks/P191-nullish-read/task.md) — A nullish property read can be an intentional way to discover an intrinsic prototype. Guest exceptions must remain catchable.
+
+- [P192 Conditional ES module boundary](../agent-tasks/P192-module-format/task.md) — A chosen file format is an observation. An unsupported loader cannot silently substitute another export condition.

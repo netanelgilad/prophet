@@ -25,6 +25,12 @@ Published [P164 through P168](P168-middleware-skips/publication.json) together o
 
 Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
 
+## P192 Conditional ES module boundary
+
+[Task](P192-module-format/task.md), [review](P192-module-format/review.md)
+and [validation](P192-module-format/evidence.json). Codex root changed explicit ES module format stops to typed unsupported completions.
+Codex uppercase_review independently reviewed the change.
+
 ## P191 Nullish member read exceptions
 
 [Task](P191-nullish-read/task.md), [review](P191-nullish-read/review.md)
