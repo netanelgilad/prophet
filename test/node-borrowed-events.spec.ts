@@ -98,7 +98,13 @@ for(const op of ['app.on("mount",listener)','app.once("x",listener)','app.emit("
   });
 }
 
-for(const change of ["getter","missing","absent","nonwritable","order","unknown","presence","missing descriptor","hidden","unrelated getter","bad order","bad presence","bad-wrapper","symbol-accessor","flags-getter","bad-order-complete","nonbool-flag","nested getter","wrong select","wrapped order","empty key","fake attributes"]){
+for(const change of [
+  "getter","missing","absent","nonwritable","order","unknown","presence","missing descriptor",
+  "hidden","unrelated getter","bad order","bad presence","bad-wrapper","symbol-accessor",
+  "flags-getter","bad-order-complete","nonbool-flag","nested getter","wrong select","wrapped order",
+  "empty key","fake attributes","order iterator","attributes iterator","order includes","order prototype",
+  "order unknown symbol","order index"
+]){
   test("refuse malformed or incomplete supplied "+change,()=>{
     const [target,ctx]=run("module.exports=app;");
     const prior=ctx.value.heap!.get(target!)!;
@@ -134,6 +140,17 @@ for(const change of ["getter","missing","absent","nonwritable","order","unknown"
     if(change==="wrapped order")Object.defineProperty(live,"keyOrder",{get(){reads++;throw Error("key order");}});
     if(change==="empty key")live.keyOrder={kind:"keys",keys:["_events","_eventsCount",""]};
     if(change==="fake attributes")live.attributes=Object.create(Map.prototype);
+    const trap=()=>{reads++;throw Error("unexpected storage access");};
+    if(change==="attributes iterator")Object.defineProperty(attributes,Symbol.iterator,{get:trap});
+    if(change.startsWith("order ")){
+      const keys=Object.keys(properties);
+      if(change==="order iterator")Object.defineProperty(keys,Symbol.iterator,{get:trap});
+      if(change==="order includes")Object.defineProperty(keys,"includes",{get:trap});
+      if(change==="order prototype")Object.setPrototypeOf(keys,Object.create(Array.prototype));
+      if(change==="order unknown symbol")Object.defineProperty(keys,Symbol("tag"),{value:1});
+      if(change==="order index")Object.defineProperty(keys,"0",{get:trap});
+      live.keyOrder={kind:"keys",keys};
+    }
     heap.set(target!,live);
     const initial=ExecutionContext({...ctx.value,heap});
     const [result]=evaluateCode('on.call(target,"x",function(){});',setVariablesInScope(initial,{target:target!,on:properties.on}));

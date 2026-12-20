@@ -70,7 +70,7 @@ export function firstFunctionListener(target: WithProperties, event: Any, listen
   for (const key of keys(entry)) data(entry,key);
   if (!entry.properties || entry.elements || entry.symbolicArray || entry.mapData ||
       entry.attributes && (Object.getPrototypeOf(entry.attributes) !== Map.prototype ||
-        Object.getOwnPropertyNames(entry.attributes).length)) return unsupported();
+        Reflect.ownKeys(entry.attributes).length)) return unsupported();
   if (entry.attributes) {
     // A bare Object.create(Map.prototype) lacks Map internal slots.
     try { Map.prototype.has.call(entry.attributes, "_events"); }
@@ -90,6 +90,10 @@ export function firstFunctionListener(target: WithProperties, event: Any, listen
     if (depth > 16 || !node) return unsupported();
     for (const key of keys(node)) data(node,key);
     if (node.kind === "keys" && Array.isArray(node.keys)) {
+      // appendPropertyKey and Set consume the supplied array through its
+      // methods and iterator. Require only dense own indices and length.
+      if (Object.getPrototypeOf(node.keys) !== Array.prototype ||
+          Reflect.ownKeys(node.keys).length !== node.keys.length + 1) return unsupported();
       const names = new Set<string>();
       for (let i=0; i<node.keys.length; i++) {
         const name = data(node.keys,String(i));
