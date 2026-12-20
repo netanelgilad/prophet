@@ -1,0 +1,50 @@
+{
+  "task": "P229",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "d374028cc2d04e0e52fe931e352aea247764226f",
+  "verified": "acc4b30515d97750abbf91d82399c7f9f165e135",
+  "head": "acc4b30515d97750abbf91d82399c7f9f165e135",
+  "before": {
+    "src/Object/getPrototypeOf.ts": "a600f822215de6a0884a9047a1722f17b8b1fd6dba253f1168a287b9b9bff90a",
+    "src/Object/prototype.ts": "e84fbb86b1f2f2ce7afd0a6d69505a8fe4b03fae2df1b1a488a4c6973e597659",
+    "src/Object/setPrototypeOf.ts": "599b902b9d6cb7e3dd7b7b5012be9b05f54bfe2d5903a9cf9488318d8c33e627",
+    "src/execution-context/opaque-reference.ts": "44d5700ae67075f05abd205ab775e618d7e8bb5b3c8a64d99e618477ee415bb6",
+    "src/node/events.ts": "ef4a4182d2aadf882b904965099117e862a483f999bb62ffa3c889b4546713ea",
+    "src/node/opaque.ts": "cde0811c7110d764e74ada5643cbb9ed97561c9b6f4b8c03b77d8d56d0f9940f",
+    "src/node/util-inherits.ts": "922289db5de88444c14ee6aecdbe820eef3893177d65731017594a0292f4102f",
+    "test/cli-imports.spec.ts": "260bfefa5e35ab199b15b64efc85eb85c1aa15e1d96abdb28d6dc96d88326462",
+    "test/node-stream-inherits.spec.ts": "ff2c80c18468e0cdf9fa28c7716bd226ce05e72b55e898c7f2f3eebeadd0ead0",
+    "test/test262.spec.ts": "4299d6e45e0a782c4d69b5accdeb723df118a04c25755b5850a699612ce81dfa"
+  },
+  "after": {
+    "src/Object/getPrototypeOf.ts": "a600f822215de6a0884a9047a1722f17b8b1fd6dba253f1168a287b9b9bff90a",
+    "src/Object/prototype.ts": "e84fbb86b1f2f2ce7afd0a6d69505a8fe4b03fae2df1b1a488a4c6973e597659",
+    "src/Object/setPrototypeOf.ts": "599b902b9d6cb7e3dd7b7b5012be9b05f54bfe2d5903a9cf9488318d8c33e627",
+    "src/execution-context/opaque-reference.ts": "44d5700ae67075f05abd205ab775e618d7e8bb5b3c8a64d99e618477ee415bb6",
+    "src/node/events.ts": "ef4a4182d2aadf882b904965099117e862a483f999bb62ffa3c889b4546713ea",
+    "src/node/opaque.ts": "cde0811c7110d764e74ada5643cbb9ed97561c9b6f4b8c03b77d8d56d0f9940f",
+    "src/node/util-inherits.ts": "922289db5de88444c14ee6aecdbe820eef3893177d65731017594a0292f4102f",
+    "test/cli-imports.spec.ts": "260bfefa5e35ab199b15b64efc85eb85c1aa15e1d96abdb28d6dc96d88326462",
+    "test/node-stream-inherits.spec.ts": "ff2c80c18468e0cdf9fa28c7716bd226ce05e72b55e898c7f2f3eebeadd0ead0",
+    "test/test262.spec.ts": "4299d6e45e0a782c4d69b5accdeb723df118a04c25755b5850a699612ce81dfa"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/send/index.js": "614d9bdd1944cc51663785b0e74c245296830f014a6f8c6c48cdc6a26b56c01e",
+    "node_modules/send/package.json": "2d511afc0dc9965be1f1a5b4b7966cad2e02b95be6e5ff962baabebc12739385"
+  },
+  "archiveSha512": "f9e11b718b48dbea72daa6a80e36e5a00fb6d01b1a6cfda8b3135c9ca9db84257738283da23371f437148ccd8f400e6171cd2a3642fb43fda462da407d9d30c0",
+  "checks": [
+    "Spec first b27fe24: 22 failing and 2 passing red-final.log. Pinned Node verified exact writable data string key union of Stream and EventEmitter prototype levels. Native aliases, repeated links, cycle failures, inherited nonwritable fields and conditional guards tested.",
+    "Frozen joined replay d374028: 349 tests across 12 suites, 208 cold orders, tsc and diff checks clean. Initial eight files unchanged. Complete 47-file Object and Reflect getPrototypeOf survey from pinned archive: VM 86 modes, 4 blocked, 29 green files, no losses. 9 preexisting whole greens activated, 58 active modes passed. Pinned Node 94 modes passed.",
+    "send@0.19.2 verified in Yarn lock and installed sources. Complete 689-file closure. Unchanged import confirms function export on Node, VM and CLI with 100000 step cap and 128MiB transport after original 32MiB buffer failed. send.log and send.txt.",
+    "After review two failing EventEmitter Symbol.hasInstance cases now retain a typed unsupported branch beside the skipped path. Rerun on acc4b30: 428 tests across 15 suites, 208 cold orders, TypeScript and complete 47-file survey passed or unchanged. Earlier send and Express probes refer to 8f6812f."
+  ],
+  "limitations": [
+    "Opaque native parent exact pair only, no actual calls, construction, stream IO, descriptor inspection or implicit EventEmitter behavior. Live Object.prototype descriptor tail remains authoritative for keys absent on both protected native levels.",
+    "At 100000 evaluations Express stops in mime-types initialization. At 300000 it reaches the unsupported net.isIP read in express/lib/request.js (wrapped line 19, column 11). The joined-probe.log also verifies send in the actual CLI with that higher cap. No full-suite, HTTP or full-application claim.",
+    "Object.keys on ordinary constructor prototypes remains a separate legacy guard. No new EventEmitter execution claims."
+  ]
+}

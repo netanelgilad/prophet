@@ -1,0 +1,43 @@
+{
+  "task": "P229",
+  "reviewer": "Codex uppercase_review",
+  "status": "changes requested",
+  "verified": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "head": "8f6812fb78610d924adfe1e6fe2094d6f3e83f40",
+  "base": "d374028cc2d04e0e52fe931e352aea247764226f",
+  "before": {
+    "src/Object/getPrototypeOf.ts": "a600f822215de6a0884a9047a1722f17b8b1fd6dba253f1168a287b9b9bff90a",
+    "src/Object/prototype.ts": "e84fbb86b1f2f2ce7afd0a6d69505a8fe4b03fae2df1b1a488a4c6973e597659",
+    "src/Object/setPrototypeOf.ts": "599b902b9d6cb7e3dd7b7b5012be9b05f54bfe2d5903a9cf9488318d8c33e627",
+    "src/execution-context/opaque-reference.ts": "44d5700ae67075f05abd205ab775e618d7e8bb5b3c8a64d99e618477ee415bb6",
+    "src/node/opaque.ts": "cde0811c7110d764e74ada5643cbb9ed97561c9b6f4b8c03b77d8d56d0f9940f",
+    "src/node/util-inherits.ts": "922289db5de88444c14ee6aecdbe820eef3893177d65731017594a0292f4102f",
+    "test/cli-imports.spec.ts": "260bfefa5e35ab199b15b64efc85eb85c1aa15e1d96abdb28d6dc96d88326462",
+    "test/node-stream-inherits.spec.ts": "a0b7543ee4878cdd7e09dea342dd1a0185fe476b1cc7df359ed2ef9a15275e14",
+    "test/test262.spec.ts": "4299d6e45e0a782c4d69b5accdeb723df118a04c25755b5850a699612ce81dfa"
+  },
+  "after": {
+    "src/Object/getPrototypeOf.ts": "a600f822215de6a0884a9047a1722f17b8b1fd6dba253f1168a287b9b9bff90a",
+    "src/Object/prototype.ts": "e84fbb86b1f2f2ce7afd0a6d69505a8fe4b03fae2df1b1a488a4c6973e597659",
+    "src/Object/setPrototypeOf.ts": "599b902b9d6cb7e3dd7b7b5012be9b05f54bfe2d5903a9cf9488318d8c33e627",
+    "src/execution-context/opaque-reference.ts": "44d5700ae67075f05abd205ab775e618d7e8bb5b3c8a64d99e618477ee415bb6",
+    "src/node/opaque.ts": "cde0811c7110d764e74ada5643cbb9ed97561c9b6f4b8c03b77d8d56d0f9940f",
+    "src/node/util-inherits.ts": "922289db5de88444c14ee6aecdbe820eef3893177d65731017594a0292f4102f",
+    "test/cli-imports.spec.ts": "260bfefa5e35ab199b15b64efc85eb85c1aa15e1d96abdb28d6dc96d88326462",
+    "test/node-stream-inherits.spec.ts": "a0b7543ee4878cdd7e09dea342dd1a0185fe476b1cc7df359ed2ef9a15275e14",
+    "test/test262.spec.ts": "4299d6e45e0a782c4d69b5accdeb723df118a04c25755b5850a699612ce81dfa"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "481/481 focused tests including stream constructor and aliasing, events, inherited mutation and reflection, tsc --noEmit and diff check passed.",
+    "27/29 extra isolated controls passed. Seven alias, metadata and inherited write controls checked against pinned Node. Twenty guarded sibling checks passed. Two failed at the EventEmitter static API Symbol.hasInstance guard.",
+    "Independently matched installed Test262, yarn.lock and upstream archive content. Full 47-file Object and Reflect getPrototypeOf survey, 86 VM modes with 4 metadata blocks, 29 complete passing files activated (9 formerly inactive). Node 94/94 modes passed, VM active 58/58."
+  ],
+  "findings": [
+    "New sibling regression. if(Math.random()<0.5){require(\"stream\").prototype instanceof require(\"events\");}else{module.exports=42;} retained the alternate in d374028 and now discards it due to raw unsupportedPropertyError on EventEmitter. ({} instanceof require(\"events\")) has the same issue on both revisions. Reproducer and logs in review/extra-full.ts, review/extra-full.log and review/prior.log. Recommend classifying the EventEmitter constructor as an unsupported boundary object."
+  ],
+  "limitations": [
+    "Only stream module public parent identity for util.inherits, writable string shadows and explicit prototype identity. Native calls, inherited APIs, custom descriptors, unknown constructor targets remain unsupported."
+  ]
+}

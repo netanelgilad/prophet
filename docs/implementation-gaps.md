@@ -3767,3 +3767,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain unsupported borrowed receivers, malformed storage, indexed accessors, symbolic or oversized layouts and inherited index uncertainty. See the [survey](agent-tasks/P228-array-pop/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P228-array-pop/test262-inventory.json).
 No stable gap closes.
+
+## P229 reconciliation — Verified stream inheritance and prototype identity
+
+LIB-001 and HOST-002 retain stream operations, descriptor reflection, construction and unclassified parents. Inherited writes require verified keys and live tail checks. Prototype enumeration is tracked in P236. See the [survey](agent-tasks/P229-stream-parent/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P229-stream-parent/test262-inventory.json).
+No stable gap closes.

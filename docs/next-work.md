@@ -1,12 +1,8 @@
-# Next work after P228
+# Next work after P229
 
 ## Current checkpoint
 
-The direct Express query middleware check preserves both caller histories.
-The full module import reaches stream inheritance in send. Continue through
-the prototype chain and check nested query keys independently. Keep the
-large output case as a performance regression target. The [roadmap](roadmap.md#current-package-milestone)
-records the limits of each claim.
+Check the middleware with encoded nested keys and the network classifier imported by request.js.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

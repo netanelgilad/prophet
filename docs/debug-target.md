@@ -494,3 +494,7 @@ Pinned query middleware makes one additional caller read feasible only for the o
 ## Ordinary array pop and query compaction
 
 The query parser can compact a nested value using ordinary pop. Untrusted or incomplete array layouts still need validation.
+
+## Verified stream inheritance and prototype identity
+
+The send import can link its interpreted constructor to the original Stream prototype. No transport or event callback has run.

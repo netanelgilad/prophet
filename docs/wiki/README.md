@@ -392,3 +392,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P227 Query middleware conditions and transitive import history](../agent-tasks/P227-query-effects/task.md) — Correlate the input, read history and returned label on each path. A set of possible strings alone loses that relation.
 
 - [P228 Ordinary array pop and query compaction](../agent-tasks/P228-array-pop/task.md) — Validate backing slots before treating an element as absent. Presence and storage can disagree in a supplied state.
+
+- [P229 Verified stream inheritance and prototype identity](../agent-tasks/P229-stream-parent/task.md) — An inherited key can be shadowed when the actual chain permits it. Unknown parent descriptors cannot establish writability.

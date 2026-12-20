@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P229 Verified stream inheritance and prototype identity
+
+[Task](P229-stream-parent/task.md), [review](P229-stream-parent/review.md)
+and [validation](P229-stream-parent/evidence.json). Codex lookahead_review implemented stream links and corrected the EventEmitter symbol guard after review.
+Codex uppercase_review independently reviewed the change.
+
 ## P228 Ordinary array pop and query compaction
 
 [Task](P228-array-pop/task.md), [review](P228-array-pop/review.md)
