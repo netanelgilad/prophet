@@ -1,5 +1,5 @@
 import { ESObject, TESObject } from "../Object";
-import { ESString, TESString } from "../string/String";
+import { TESString } from "../string/String";
 import { ExecutionBudgetError, UnsupportedAnalysisError, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
 import { Any, ESNumber } from "../types";
 
@@ -19,7 +19,9 @@ export const sloppyBoxPrototypes: { number?: TESObject; string?: TESObject; bool
 const boxedPrimitives = new WeakMap<object, Any>();
 export function boxedPrimitive(value: Any): Any | undefined { return boxedPrimitives.get(value); }
 
-export function boxSloppyReceiver(self: Any): TESObject | undefined {
+// The string module registers its prototype here during initialization.
+// Receive it at call time to keep boxing independent of intrinsic initialization.
+export function boxSloppyReceiver(self: Any, makeString: (text: string) => TESString): TESObject | undefined {
   const kind = (self as { type: string }).type;
   const prototype = kind === "number" ? sloppyBoxPrototypes.number
     : kind === "string" ? sloppyBoxPrototypes.string
@@ -44,7 +46,7 @@ export function boxSloppyReceiver(self: Any): TESObject | undefined {
       } }
     });
     result.properties.length = typeof text === "string" ? ESNumber(text.length) : (self as TESString).properties.length;
-    if (typeof text === "string") for (let index = 0; index < text.length; index++) result.properties[index] = ESString(text[index]);
+    if (typeof text === "string") for (let index = 0; index < text.length; index++) result.properties[index] = makeString(text[index]);
     markUnsupportedBoundaryObject(result);
   }
   return result;

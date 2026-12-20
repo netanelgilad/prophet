@@ -116,7 +116,7 @@ export function createFunction(
         if (isUndefined(self) || isESNull(self)) thisValue = creationContext.value.global;
         else if (!isObjectValue(self)) {
           if (choiceOf(self)) throw new UnsupportedAnalysisError("Sloppy receiver boxing is not yet supported for symbolic receivers");
-          const boxed = boxSloppyReceiver(self);
+          const boxed = boxSloppyReceiver(self, ESString);
           if (!boxed) throw new UnsupportedAnalysisError(
             "Sloppy receiver boxing is not yet supported for " + (self as { type: string }).type + " receivers");
           thisValue = boxed;

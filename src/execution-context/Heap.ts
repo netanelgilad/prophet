@@ -1,3 +1,5 @@
+// String initialization can register a partial intrinsic while the heap is loading.
+import { markUnsupportedBoundaryObject, unsupportedPropertyError, UnsupportedAnalysisError } from "./analysis-failure";
 import { MapData } from "../collection/map-data";
 import { Any, WithProperties, ESNumber, TESBoolean, isArray } from "../types";
 import { ESBoolean } from "../boolean/ESBoolean";
@@ -7,7 +9,6 @@ import { ExecutionContext, TExecutionContext } from "./ExecutionContext";
 import assert from "assert";
 import { resolveBoolean } from "../symbolic";
 import { PropertyKeys, appendPropertyKey, isArrayIndex } from "./PropertyKeys";
-import { markUnsupportedBoundaryObject, unsupportedPropertyError, UnsupportedAnalysisError } from "./analysis-failure";
 export { isArrayIndex } from "./PropertyKeys";
 
 // Only explicitly defined ordinary data properties need an override.
