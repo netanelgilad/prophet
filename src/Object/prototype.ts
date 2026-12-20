@@ -6,7 +6,7 @@ import { hasOrdinaryName } from "../Object/ordinary-names";
 import { unsupportedPropertyError, UnsupportedAnalysisError, ExecutionBudgetError } from "../execution-context/analysis-failure";
 import { ESObject, TESObject } from "../Object";
 import { ESBuiltinFunction } from "../Function/Function";
-import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESBoolean, isESNull, isUndefined } from "../types";
+import { Any, ESNull, Undefined, Type, ThrownValue, WithProperties, TESBoolean, isESBoolean, isESNumber, isESNull, isUndefined } from "../types";
 import { ESString, TESString } from "../string/String";
 import { isStackAccessor } from "../error/stack-accessor";
 import { bindNormal } from "../evaluate";
@@ -33,9 +33,9 @@ function withModeledStringTag(
     // prototype chain cannot establish that the property is absent.
     if (seen.length >= 256) throw new ExecutionBudgetError("Object.prototype.toString symbol tag lookup exceeds 256 prototype objects");
     const unknown = (object as WithProperties).unknownProperties;
-    // The Boolean intrinsic has no own @@toStringTag. Its remaining
+    // The Boolean and Number intrinsics have no own @@toStringTag. Their remaining
     // unmodeled string methods do not prevent a walk to Object.prototype.
-    if (unknown && (object !== sloppyBoxPrototypes.boolean || (object as WithProperties).wellKnownSymbols)) {
+    if (unknown && ((object !== sloppyBoxPrototypes.boolean && object !== sloppyBoxPrototypes.number) || (object as WithProperties).wellKnownSymbols)) {
       throw new UnsupportedAnalysisError(`Unmodeled host Symbol.toStringTag read: ${unknown}`);
     }
     if (seen.includes(object)) throw new UnsupportedAnalysisError("Cyclic prototype graphs are not yet supported");
@@ -61,6 +61,7 @@ export function getObjectPrototype(): TESObject {
       if (type === "symbol") throw new UnsupportedAnalysisError("Unclassified symbol tag");
       const slot = boxedPrimitive(value);
       const tag = value === sloppyBoxPrototypes.boolean || (slot && isESBoolean(slot)) ? "Boolean" :
+        value === sloppyBoxPrototypes.number || (slot && isESNumber(slot)) ? "Number" :
         (value as { argumentsData?: boolean }).argumentsData ? "Arguments" :
         (value as { errorData?: boolean }).errorData ? "Error" :
         (value as { stringData?: boolean }).stringData ? "String" :
@@ -113,6 +114,7 @@ export function prototypeOf(value: Any, context: TExecutionContext): Any {
   const explicit = (value as WithProperties).prototype;
   if (explicit) return explicit;
   const type = (value as Type<string>).type;
+  if (type === "number" && sloppyBoxPrototypes.number) return sloppyBoxPrototypes.number;
   if (type === "boolean" && sloppyBoxPrototypes.boolean) return sloppyBoxPrototypes.boolean;
   return type === "function" ? getFunctionPrototype() : type === "object" ? getObjectPrototype() : ESNull;
 }

@@ -6,6 +6,7 @@ import { ESString } from "../string/String";
 import { tuple } from "@deaven/tuple";
 import { sloppyBoxPrototypes } from "../Function/boxing";
 import { TESObject } from "../Object";
+import { installNumberToString } from "./toString";
 import { createNumberIsNaN } from "./isNaN";
 
 // A valueOf or toString method can itself call Number. Bound only active
@@ -36,9 +37,7 @@ export const NumberConstructor = Object.assign(ESFunction(function*(
 
 Object.assign(NumberConstructor.properties, { name: ESString("Number"), length: ESNumber(1), isNaN: createNumberIsNaN() });
 
-// The constructor link is available, but this is not yet a Number wrapper
-// carrying [[NumberData]]. Do not inherit Object's methods as numeric methods.
-Object.assign(NumberConstructor.properties.prototype, { unknownProperties: "Number prototype API" });
+installNumberToString(NumberConstructor.properties.prototype);
 
 // The original intrinsic prototype boxes sloppy primitive receivers (ToObject).
 sloppyBoxPrototypes.number = NumberConstructor.properties.prototype as TESObject;
