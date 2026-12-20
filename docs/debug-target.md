@@ -446,3 +446,7 @@ The complete qs import reaches Express View and a conditional date or string can
 ## Finite primitive choices in array joins
 
 The same ASCII text choice now survives one call into the encoder. Swapping the expected strings returns false.
+
+## POSIX directory and base name operations
+
+Express View now reads both component operations. POSIX-only behavior remains explicit.

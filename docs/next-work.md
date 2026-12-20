@@ -1,8 +1,8 @@
-# Next work after P216
+# Next work after P217
 
 ## Current checkpoint
 
-Follow differing array lengths through the real multibyte encoder.
+Follow the unchanged Express View import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

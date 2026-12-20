@@ -368,3 +368,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P215 Conditional query serialization with dates](../agent-tasks/P215-qs-stringify/task.md) — The default serializer calls a captured method on a Date. Getter and method lookup alone do not exercise its receiver.
 
 - [P216 Finite primitive choices in array joins](../agent-tasks/P216-join-choices/task.md) — A missing element vector can represent a conditional write. Losing the vector does not establish an empty array or effect-free conversion.
+
+- [P217 POSIX directory and base name operations](../agent-tasks/P217-path-components/task.md) — The basename suffix is validated before the path. A suffix matching the component can behave differently from one matching the full path.

@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P217 POSIX directory and base name operations
+
+[Task](P217-path-components/task.md), [review](P217-path-components/review.md)
+and [validation](P217-path-components/evidence.json). Codex exec_review implemented the path component operations and ordered suffix checks.
+Codex root independently reviewed the change.
+
 ## P216 Finite primitive choices in array joins
 
 [Task](P216-join-choices/task.md), [review](P216-join-choices/review.md)

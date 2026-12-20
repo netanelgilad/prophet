@@ -1,0 +1,23 @@
+{
+  "task": "P217",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "b4336bbecead6bba3225622b301d700c072aea6f",
+  "head": "ee4d7de9fd620e1307faa48a377c2d1ca7ebed7c",
+  "verified": "ee4d7de9fd620e1307faa48a377c2d1ca7ebed7c",
+  "before": {
+    "src/node/path.ts": "39272ca36d465051791dd472f72ed2d38e8865dac1af00f23876c89bca6b0256",
+    "test/node-path-components.spec.ts": "96b276beba5bf6687f16c59fadc4616ee603231e5ed1a92241a7d6977cf6973b"
+  },
+  "after": {
+    "src/node/path.ts": "39272ca36d465051791dd472f72ed2d38e8865dac1af00f23876c89bca6b0256",
+    "test/node-path-components.spec.ts": "96b276beba5bf6687f16c59fadc4616ee603231e5ed1a92241a7d6977cf6973b"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "254 checks across five path suites passed. Independently compared 700 dirname and basename pairs including repeated separators and isolated surrogate code units to pinned Node. Reviewed suffix validation before path and retention of typed boundaries."
+  ],
+  "limitations": [
+    "POSIX only. Open strings and side-effectful invalid argument formatting remain unsupported."
+  ]
+}
