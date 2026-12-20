@@ -2,7 +2,10 @@
 
 ## Current checkpoint
 
-Check absent data keys on a verified Stream prefix with a live Object.prototype.
+Express imports successfully. Creating an application still requires
+Object.getOwnPropertyNames and the actual EventEmitter prototype descriptors.
+The next form-data step is to check missing keys on the Stream prototype
+against a live Object.prototype before reasoning about multipart generation.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

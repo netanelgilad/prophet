@@ -37,6 +37,8 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
+
 ## P247 HTTP and HTTPS destinations before multipart generation
 
 [Task](P247-form-data-destinations/task.md), [review](P247-form-data-destinations/review.md)

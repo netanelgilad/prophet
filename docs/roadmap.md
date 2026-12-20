@@ -47,8 +47,13 @@ tracks a caller read through two inherited getters on a declared connection.
 The [form-data fixture](real-world-target.md#formdata-construction-and-conditional-url-parsing)
 constructs an empty form and reaches a conditional URL parse.
 
-1. Resolve the ServerResponse prototype in the complete Express import.
-   Independently verify exported identity and the branch that skips loading.
+The [complete Express import](real-world-target.md#complete-express-import-under-a-declared-environment)
+now returns the exported factory. The alternate path skips every package call.
+
+1. Follow the first factory invocation through merge-descriptors. Verify
+   own string names and EventEmitter descriptors with pinned Node. The
+   current evaluator reports a non-callable value where Node supports
+   Object.getOwnPropertyNames. Treat this as an incomplete model.
 2. Check a complete dependency that calls a client method itself. Preserve
    validation errors and distinguish a public invocation from an actual
    network attempt before modeling DNS, sockets or transfer.
