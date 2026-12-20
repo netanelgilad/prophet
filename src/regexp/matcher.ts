@@ -56,7 +56,7 @@ class Parser {
         const firstSlot = this.captureCount;
         const atom = this.atom(depth);
         const c = this.peek();
-        if (c === "*" || c === "+" || c === "?" || c === "{") {
+        if (c === "*" || c === "+" || c === "?" || c === "{" && this.bracedQuantifier(this.index)) {
           if (atom.kind === "start" || atom.kind === "end") return this.boundary("quantified assertion");
           this.index++;
           let min = c === "+" ? 1 : 0, max = c === "?" ? 1 : Infinity;
@@ -81,6 +81,19 @@ class Parser {
     return { kind: "alternative", children: choices };
   }
   private peek(): string { return this.source[this.index] || ""; }
+  // The matcher accepts only non-Unicode patterns. Annex B treats { as a
+  // literal unless a complete {n}, {n,} or {n,m} starts here. Recognize the
+  // shape before applying numeric budgets, even for long literal digit runs.
+  private bracedQuantifier(at: number): boolean {
+    let index = at + 1;
+    if (!digit(this.source[index])) return false;
+    while (digit(this.source[index])) index++;
+    if (this.source[index] === ",") {
+      index++;
+      while (digit(this.source[index])) index++;
+    }
+    return this.source[index] === "}";
+  }
   private integer(): number {
     if (!digit(this.peek())) return this.boundary("repetition syntax");
     let value = 0;
@@ -146,7 +159,9 @@ class Parser {
       if (this.source[this.index++] !== "]") return this.boundary("character-class syntax");
       return { kind: "set", set: { parts, invert } };
     }
-    if ("*+?{}]".includes(c)) return this.boundary("legacy or unsupported pattern syntax");
+    if ("*+?".includes(c) || c === "{" && this.bracedQuantifier(this.index - 1)) {
+      return this.boundary("quantifier syntax without an atom");
+    }
     return { kind: "set", set: { parts: [c === "\\" ? this.escape(false) : this.character(c.charCodeAt(0))], invert: false } };
   }
   private classPart(): SetPart {
