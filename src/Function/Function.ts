@@ -85,9 +85,9 @@ export function createFunction(
 ) {
   // These kinds change invocation even when their bodies contain no await or
   // yield. Until modeled, never silently create an ordinary synchronous call.
-  if (kind.async && kind.generator) throw new Error("Async generator functions are not yet supported");
-  if (kind.async) throw new Error("Async functions are not yet supported");
-  if (kind.generator) throw new Error("Generator functions are not yet supported");
+  if (kind.async && kind.generator) throw new UnsupportedAnalysisError("Async generator functions are not yet supported");
+  if (kind.async) throw new UnsupportedAnalysisError("Async functions are not yet supported");
+  if (kind.generator) throw new UnsupportedAnalysisError("Generator functions are not yet supported");
   const environment = creationContext.value.environment;
   const lexicalThis = creationContext.value.thisValue;
   const sourceFile = creationContext.value.sourceFile;
