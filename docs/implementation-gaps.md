@@ -3647,3 +3647,9 @@ No stable gap closes.
 LIB-001, SYM-001 and TEST-001 retain collector and lifetime effects, unsupported symbol provenance, iterable construction, arbitrary key domains and bounded storage. The graph marks weak associations without claiming that the key remains reachable after collection. See the [survey](agent-tasks/P208-weak-map/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P208-weak-map/test262-inventory.json).
 No stable gap closes.
+
+## P209 reconciliation — Conditional weak and strong side-channel keys
+
+LIB-001, SYM-001 and REPORT-001 retain arbitrary keys, collector effects, primitive numeric method lookup and complete Express startup. The generic not-callable diagnostic here is an analysis stop.
+TEST-001 retains [46 historical skips](agent-tasks/P209-weak-channel/test262-inventory.json).
+No stable gap closes.

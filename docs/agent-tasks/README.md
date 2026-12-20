@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P209 Conditional weak and strong side-channel keys
+
+[Task](P209-weak-channel/task.md), [review](P209-weak-channel/review.md)
+and [validation](P209-weak-channel/evidence.json). Codex root checked both side-channel-weakmap and side-channel through the CLI.
+Codex lookahead_review independently reviewed the change.
+
 ## P208 Live-key WeakMap operations
 
 [Task](P208-weak-map/task.md), [review](P208-weak-map/review.md)

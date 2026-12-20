@@ -1340,3 +1340,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P207](agent-tasks/P207-channel-effect/task.md) Check how the generic channel selects weak and strong stores for different key types.
 
 [P208](agent-tasks/P208-weak-map/task.md) Compare removal of object and string keys through the real package wrappers.
+
+[P209](agent-tasks/P209-weak-channel/task.md) Implement Number.prototype.toString radix conversion and verify the 256-entry table.

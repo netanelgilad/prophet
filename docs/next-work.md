@@ -1,8 +1,8 @@
-# Next work after P208
+# Next work after P209
 
 ## Current checkpoint
 
-Compare removal of object and string keys through the real package wrappers.
+Implement Number.prototype.toString radix conversion and verify the 256-entry table.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

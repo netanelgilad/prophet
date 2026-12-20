@@ -352,3 +352,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P207 Conditional side-channel membership and caller effects](../agent-tasks/P207-channel-effect/task.md) — The caller decides how to use a membership result. Its next effect can remain conditional after the library returns.
 
 - [P208 Live-key WeakMap operations](../agent-tasks/P208-weak-map/task.md) — A weak entry cannot silently acquire strong reachability when histories join.
+
+- [P209 Conditional weak and strong side-channel keys](../agent-tasks/P209-weak-channel/task.md) — The selected key controls the collection used internally. Testing both choices detects accidental sharing or deletion across stores.

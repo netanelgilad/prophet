@@ -414,3 +414,7 @@ One path returns removed. The other reads TICKET_LABEL and returns issued. Both 
 ## Live-key WeakMap operations
 
 WeakMap get, set, has and delete operate on live keys under explicit eligibility and storage bounds.
+
+## Conditional weak and strong side-channel keys
+
+The unchanged side-channel packages keep object and string keys independent. The next incomplete Express step is the call to i.toString(16) in qs.
