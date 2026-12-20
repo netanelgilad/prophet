@@ -3881,3 +3881,9 @@ No stable gap closes.
 HTTP-005 and TARGET-001 retain the inherited Stream _boundary lookup, multipart generation and downstream client call. No network attempt is inferred.
 TEST-001 retains [46 historical skips](agent-tasks/P247-form-data-destinations/test262-inventory.json).
 No stable gap closes.
+
+## P248 reconciliation — Stream inherited lookup through verified data keys
+
+LIB-001 and HTTP-005 retain unknown native methods, mutation and hidden state. Only the verified data-chain key set certifies absence.
+TEST-001 retains [46 historical skips](agent-tasks/P248-stream-misses/test262-inventory.json).
+No stable gap closes.

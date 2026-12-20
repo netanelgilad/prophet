@@ -430,3 +430,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P246 Complete Express import under a declared environment](../agent-tasks/P246-express-import/task.md) — Importing the callable, invoking it and delivering events are separate proof obligations.
 
 - [P247 HTTP and HTTPS destinations before multipart generation](../agent-tasks/P247-form-data-destinations/task.md) — A complete URL parse can coexist with an unresolved upload.
+
+- [P248 Stream inherited lookup through verified data keys](../agent-tasks/P248-stream-misses/task.md) — A missing own Stream property can still resolve on the live Object prototype.

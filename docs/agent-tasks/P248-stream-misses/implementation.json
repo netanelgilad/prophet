@@ -1,0 +1,28 @@
+{
+  "task": "P248",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "10afeaeaa31bbb3be7890423e677d49891b5253b",
+  "head": "10afeaeaa31bbb3be7890423e677d49891b5253b",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "before": {
+    "src/execution-context/opaque-reference.ts": "900e78c621d5cdebc85321fe32aca62ae50da5b1e085824f5a0817f31e966f22",
+    "test/node-stream-inherits.spec.ts": "f79be0224d0e60cf54e204a2375dc8c4e4fed6644d8296f74ba368b995ff05f7"
+  },
+  "after": {
+    "src/execution-context/opaque-reference.ts": "900e78c621d5cdebc85321fe32aca62ae50da5b1e085824f5a0817f31e966f22",
+    "test/node-stream-inherits.spec.ts": "f79be0224d0e60cf54e204a2375dc8c4e4fed6644d8296f74ba368b995ff05f7"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "10 failing controls before runtime changes, then all 48 stream tests passing. Replaced the stale rejection for x in C.prototype with proven absence, retained guarded native methods and tested altered prototype snapshots and additional sibling controls.",
+    "Pinned Node v24.21.0 compared both native levels (Stream and EventEmitter) up to Object.prototype against complete string inventory and writable data descriptors. Cross-checked aliases, fresh child, inherited method receiver, shadowing, deletion, both sides of symbolic choices, skipped arms and strict/sloppy read-only inherited properties.",
+    "Frozen aggregate passed 399 focused cases in eight suites plus 25 selected stream CLI import tests. Typecheck, fresh CLI --help, source integrity and diff --check clean.",
+    "Unchanged form-data-import.spec.ts confirms import and construction plus native offline HTTP/HTTPS controls. Only both stale submit expectations fail. New VM diagnostic Math.floor open symbolic Number rounding is not yet supported. No live network or native transport."
+  ],
+  "limitations": [
+    "Only registered complete writable data prefixes use the new miss rule. Stream and EventEmitter string inventory pinned, no new EventEmitter links exposed. Known native API values, descriptors, symbol keys, hidden parent identities, legacy Object.prototype names and Stream construction remain guarded. No support inferred for Transform or other opaque models.",
+    "Host-only behavior reusing existing VM lookup, presence and inherited-write operations. No new ECMAScript syntax or Test262 activation. No Node full Stream test claimed. Parent owns the form-data expectation migration."
+  ]
+}

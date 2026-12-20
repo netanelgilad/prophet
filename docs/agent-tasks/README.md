@@ -39,6 +39,12 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+## P248 Stream inherited lookup through verified data keys
+
+[Task](P248-stream-misses/task.md), [review](P248-stream-misses/review.md)
+and [validation](P248-stream-misses/evidence.json). Codex uppercase_review extended protected Stream lookup.
+Codex exec_review independently reviewed the change.
+
 ## P247 HTTP and HTTPS destinations before multipart generation
 
 [Task](P247-form-data-destinations/task.md), [review](P247-form-data-destinations/review.md)

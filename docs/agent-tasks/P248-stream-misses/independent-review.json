@@ -1,0 +1,25 @@
+{
+  "task": "P248",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "head": "10afeaeaa31bbb3be7890423e677d49891b5253b",
+  "verified": "10afeaeaa31bbb3be7890423e677d49891b5253b",
+  "before": {
+    "src/execution-context/opaque-reference.ts": "900e78c621d5cdebc85321fe32aca62ae50da5b1e085824f5a0817f31e966f22",
+    "test/node-stream-inherits.spec.ts": "f79be0224d0e60cf54e204a2375dc8c4e4fed6644d8296f74ba368b995ff05f7"
+  },
+  "after": {
+    "src/execution-context/opaque-reference.ts": "900e78c621d5cdebc85321fe32aca62ae50da5b1e085824f5a0817f31e966f22",
+    "test/node-stream-inherits.spec.ts": "f79be0224d0e60cf54e204a2375dc8c4e4fed6644d8296f74ba368b995ff05f7"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc, 160 tests covering Stream/Transform, EventEmitter and util.inherits including native complete protected key manifest. Extra numeric, private and inherited key checks and native miss receiver binding. EventEmitter prototype mutation, Object.prototype deletion, legacy methods and hidden stream members conservatively unsupported. Initial scratch expected Object.prototype deletion support and was corrected after observing a typed stop.",
+    "HTTP and HTTPS skipped/active form submissions advance to Math.floor open symbolic Number rounding in boundary generation. Scratch retest checks the new diagnostic together with native request interceptors only."
+  ],
+  "limitations": [
+    "Existing form-data integration rejection markers for the older Stream _boundary stop require migration by root prior to integration. Constructor bodies, hidden member values and symbols remain guarded. No full suite."
+  ]
+}

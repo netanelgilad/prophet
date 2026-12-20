@@ -581,3 +581,7 @@ The HTTP module exposes IncomingMessage identity. Proven extension misses resume
 ## Response prototype identity and protected message chains
 
 Delivered requests and responses have distinct public constructor identities. Installing event methods preserves them. Only proven extension misses can continue through a hidden native prefix.
+
+## Stream inherited lookup through verified data keys
+
+Stream extension reads and membership checks continue past proven missing native keys. Observed native properties and unresolved changes keep their previous guards.
