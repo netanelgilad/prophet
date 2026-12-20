@@ -1800,6 +1800,10 @@ const activeCorpus = [
   "built-ins/Object/keys/15.2.3.14-3-5.js",
   "built-ins/Object/keys/15.2.3.14-3-6.js",
   "built-ins/Object/keys/15.2.3.14-5-1.js",
+  // P220 existing green whole Object.create cases.
+  "built-ins/Object/create/15.2.3.5-4-145.js",
+  "built-ins/Object/create/15.2.3.5-4-224.js",
+  "built-ins/Object/create/15.2.3.5-4-92.js",
   // Object.create with null and ordinary prototypes, and invalid arguments.
   "built-ins/Object/create/15.2.3.5-0-1.js",
   "built-ins/Object/create/15.2.3.5-0-2.js",
