@@ -811,3 +811,7 @@ The unmodified Express request module computes secure via protocol. With proxy t
 ## Legacy HTTP and HTTPS URL parsing
 
 The legacy parser accepts a bounded printable ASCII HTTP and HTTPS domain with ordinary host labels, optional numeric port and supported suffixes. Protocol and hostname normalize while the original port digits remain observable. Unsupported authority forms stop explicitly.
+
+## Complete Express import under a declared environment
+
+Express 4.22.1 exports createApplication after loading 204 dependency files and the entry. The original source tree has 689 files across 74 installed packages. With environment keys absent and output pipes declared, the VM and CLI record 1170 calls. A symbolic LOAD adds one read. Choosing no skips every package effect and returns false. Creating an app still reaches an unsupported reflection operation.

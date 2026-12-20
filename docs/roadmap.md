@@ -1428,3 +1428,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P244](agent-tasks/P244-server-response/task.md) Separate importing the response module from constructing an Express application.
 
 [P245](agent-tasks/P245-http-url/task.md) Follow the parsed destination through unchanged form-data code.
+
+[P246](agent-tasks/P246-express-import/task.md) Verify Object.getOwnPropertyNames ordering and descriptors on EventEmitter.prototype before exercising the factory again.

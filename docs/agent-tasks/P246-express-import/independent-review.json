@@ -1,0 +1,24 @@
+{
+  "task": "P246",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "82a965215058373bd49614ce46754f6b07f4ce4e",
+  "head": "75858e0d9c3b4bd648722870279f8ee8552afafd",
+  "verified": "75858e0d9c3b4bd648722870279f8ee8552afafd",
+  "merged": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "before": {
+    "test/express-import.spec.ts": "a91835c2ebdac08980becb0b9b57593f355a64f6a5397a50ff8b34a558277387"
+  },
+  "after": {
+    "test/express-import.spec.ts": "a91835c2ebdac08980becb0b9b57593f355a64f6a5397a50ff8b34a558277387"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Original ef6698e passed both affected VM and CLI checks. Unused import TS6133 reported and removed by 75858e0. Exact P246 file hash verified on merged 54df7ae. Merged archive passed typecheck and both affected tests including conditional LOAD and exact ordered sources/effects.",
+    "Extra reversed LOAD and inverted ternary on original candidate passed both VM and CLI, checking shared selector call identity and exact 1069 DEBUG_MIME reads on active path. Native check independently verified cached createApplication name, length, request/response prototype identities, four body parser exports and serve-static."
+  ],
+  "limitations": [
+    "Express import only. No application factory invocation, dispatch or full suite."
+  ]
+}

@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P246 Complete Express import under a declared environment
+
+[Task](P246-express-import/task.md), [review](P246-express-import/review.md)
+and [validation](P246-express-import/evidence.json). Codex root verified the complete and conditional imports and removed the unused stop predicate after review.
+Codex exec_review independently reviewed the change.
+
 ## P245 Legacy HTTP and HTTPS URL parsing
 
 [Task](P245-http-url/task.md), [review](P245-http-url/review.md)

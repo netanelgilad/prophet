@@ -1,8 +1,8 @@
-# Next work after P245
+# Next work after P246
 
 ## Current checkpoint
 
-Follow the parsed destination through unchanged form-data code.
+Verify Object.getOwnPropertyNames ordering and descriptors on EventEmitter.prototype before exercising the factory again.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

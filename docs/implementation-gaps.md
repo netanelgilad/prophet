@@ -3869,3 +3869,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain credentials, IPv6, internationalized hosts and unusual URL forms. A parsed port does not prove a valid connection. Initialization with read-only or uncertain inherited fields may stop.
 TEST-001 retains [46 historical skips](agent-tasks/P245-http-url/test262-inventory.json).
 No stable gap closes.
+
+## P246 reconciliation — Complete Express import under a declared environment
+
+TARGET-001 and HTTP-005 retain factory invocation, binding, dispatch, other environments and initialization beyond the 300000 step and zero event horizon. A separate factory probe reaches Object.getOwnPropertyNames in merge-descriptors, where the missing operation is reported as a non-callable value. That is an analysis limitation.
+TEST-001 retains [46 historical skips](agent-tasks/P246-express-import/test262-inventory.json).
+No stable gap closes.

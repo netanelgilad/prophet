@@ -426,3 +426,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P244 Response prototype identity and protected message chains](../agent-tasks/P244-server-response/task.md) — Reusing a method dictionary as prototype storage can overwrite an unrelated host constructor.
 
 - [P245 Legacy HTTP and HTTPS URL parsing](../agent-tasks/P245-http-url/task.md) — A parsed URL remains an object with a live prototype. Native initialization cannot safely bypass inherited constraints.
+
+- [P246 Complete Express import under a declared environment](../agent-tasks/P246-express-import/task.md) — Importing the callable, invoking it and delivering events are separate proof obligations.
