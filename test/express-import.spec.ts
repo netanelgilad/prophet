@@ -83,7 +83,7 @@ function analyze(env:object={}) {
   const environment=join(directory,"env.json");
   writeFileSync(environment,JSON.stringify({version:1,values:{},
     process:{env,envComplete:true,stdout:"pipe",stderr:"pipe"}}));
-  return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:100000,maxEvents:0,environment},directory);
+  return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:300000,maxEvents:0,environment},directory);
 }
 
 const bodySources=["node_modules/body-parser/package.json","node_modules/body-parser/index.js",
@@ -127,7 +127,7 @@ function checkParser(value:Any|undefined,parser:string) {
 function transport(diagnostic?:string) {
   // The 1,069 MIME reads retain successive heap snapshots (~120 MiB in this fixture).
   const cli=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
-    [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","100000","--max-events","0","--",entry],
+    [resolve("bin/prophet.js"),"--environment","env.json","--max-steps","300000","--max-events","0","--",entry],
     {cwd:directory,encoding:"utf8",timeout:60000,maxBuffer:192*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
   expect(cli.error).toBeUndefined();
   expect(cli.status).toBe(diagnostic?2:0);
@@ -584,6 +584,7 @@ test("nested safe-buffer copies export the same builtin despite distinct sources
 for(const [name,field,openURL,closedURL] of [
   ["flat","ticket","/t?ticket=open","/t?ticket=closed"],
   ["nested","ticket.state","/t?ticket%5Bstate%5D=open","/t?ticket[state]=closed"],
+  ["duplicate","ticket[1]","/t?ticket=closed&ticket=open","/t?ticket=open&ticket=closed"]
 ])test("Express query middleware gates the caller's label read on a "+name+" query",()=>{
   writeFileSync(join(directory,entry),`
     const query=require("express/lib/middleware/query")();
@@ -623,5 +624,64 @@ for(const [name,field,openURL,closedURL] of [
       return url;
     });
     expect(urls.sort()).toEqual([closedURL,openURL].sort());
+  }
+},30000);
+
+test("a repeated query key gates a later HTTPS invocation in the caller",()=>{
+  const open="/t?ticket=closed&ticket=open",closed="/t?ticket=open&ticket=closed";
+  const endpoints=["https://first.invalid/info","https://second.invalid/info"];
+  writeFileSync(join(directory,entry),`
+    const query=require("express/lib/middleware/query")();
+    const req={url:process.env.URL};
+    query(req,{},function next(){
+      if(req.query.ticket[1]==="open")require("node:https").get(process.env.ENDPOINT);
+      module.exports="done";
+    });
+  `);
+  // Only observe the public call boundary in Node. Never start a real request.
+  for(const URL of [open,closed])for(const ENDPOINT of endpoints){
+    const observed=execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+      ["--no-global-search-paths","-e",`
+        const calls=[];
+        require("node:https").get=url=>{calls.push(url);};
+        require("./entry.cjs");
+        process.stdout.write(JSON.stringify(calls));
+      `],{cwd:directory,env:{URL,ENDPOINT},encoding:"utf8",timeout:10000});
+    expect(JSON.parse(observed)).toEqual(URL===open?[ENDPOINT]:[]);
+  }
+  const result=analyze({
+    URL:{select:{condition:{symbolic:"boolean"},then:open,else:closed}},
+    ENDPOINT:{select:{condition:{symbolic:"boolean"},then:endpoints[0],else:endpoints[1]}}
+  });
+  const diagnostic="Unimplemented host operation 'https.get'";
+  expect(result.diagnostic).toBe(diagnostic);
+  for(const {completion} of [result,transport(diagnostic)]){
+    if(!isForkedCompletion(completion))throw Error("Expected a conditional client invocation");
+    const [[stop,active],[done,skipped]]=[completion.consequent,completion.alternate];
+    expect(stop).toMatchObject({kind:"unsupported",message:diagnostic});
+    expect(done).toMatchObject({value:"done"});
+    for(const [ctx,called] of [[active,true],[skipped,false]] as [TExecutionContext,boolean][]){
+      const paths=effectPaths(ctx.value.effects,ctx.value.knowledge);
+      expect(paths).toHaveLength(1);
+      const {events,knowledge}=paths[0];
+      const reads=events.filter(e=>e.kind==="return" && e.call.operation==="process.env.get");
+      expect(reads.map(e=>(e.call.args[0] as {value?:string}).value)).toEqual(called?["URL","ENDPOINT"]:["URL"]);
+      const input=reads[0].kind==="return" && choiceOf(reads[0].value);
+      if(!input)throw Error("Expected the URL selector");
+      expect(resolveBoolean(input.condition,knowledge)).toBe(called);
+      const requests=events.filter(e=>e.call.operation==="https.get");
+      expect(requests.map(e=>e.kind)).toEqual(called?["call"]:[]);
+      if(called){
+        const last=events[events.length-1];
+        expect(last.call.operation).toBe("https.get");
+        expect(last.call.origin.sourceFile).toBe(join(directory,entry));
+        if(reads[1].kind!=="return")throw Error("Expected endpoint read");
+        expect(last.call.args[0]).toBe(reads[1].value);
+        const url=choiceOf(last.call.args[0]);
+        if(!url)throw Error("Expected both destinations");
+        expect(resolveBoolean(url.condition,knowledge)).toBeUndefined();
+        expect([url.consequent,url.alternate].map(v=>(v as {value?:string}).value)).toEqual(endpoints);
+      }
+    }
   }
 },30000);
