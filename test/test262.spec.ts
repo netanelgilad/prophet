@@ -1803,6 +1803,7 @@ const activeCorpus = [
   "built-ins/Object/keys/15.2.3.14-2-2.js",
   "built-ins/Object/keys/15.2.3.14-2-3.js",
   "built-ins/Object/keys/15.2.3.14-3-1.js",
+  "built-ins/Object/keys/15.2.3.14-3-3.js",
   "built-ins/Object/keys/15.2.3.14-3-5.js",
   "built-ins/Object/keys/15.2.3.14-3-6.js",
   "built-ins/Object/keys/15.2.3.14-5-1.js",
