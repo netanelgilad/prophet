@@ -42,9 +42,9 @@ follows flat, nested and repeated keys through real package code. A
 can skip an HTTPS call or reach it with one of two possible URLs. The graph
 retains the calling module and argument identity. Transport remains unresolved.
 
-1. Continue the full Express import from the request prototype lookup at
-   `express/lib/request.js` line 31. Check live request identity, inherited
-   accessors, writes and descriptor guards against Node.
+1. Follow fresh getter definitions through Express and form-data. Verify
+   receiver identity, delayed effects and repeated reads against Node. The
+   two packages currently stop at the protocol and readable definitions.
 2. Check a complete dependency that calls a client method itself. Preserve
    validation errors and distinguish a public invocation from an actual
    network attempt before modeling DNS, sockets or transfer.

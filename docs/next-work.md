@@ -2,7 +2,10 @@
 
 ## Current checkpoint
 
-Evaluate fresh getter descriptors with inherited receivers.
+The Express request prototype and delayed-stream both need fresh getters.
+Check how an inherited getter reads its receiver, what it does on each
+access and whether a skipped call leaves any effect. Then rerun both full
+imports before interpreting a client invocation as reachable.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

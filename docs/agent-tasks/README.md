@@ -35,6 +35,8 @@ Published [P197 through P203](P203-intrinsic-lookup/publication.json) together o
 
 Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
 
+Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
+
 ## P240 Protocol getter definition in unchanged Express
 
 [Task](P240-express-protocol/task.md), [review](P240-express-protocol/review.md)
