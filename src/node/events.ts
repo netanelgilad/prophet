@@ -7,7 +7,7 @@ import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
-import { captureExecutionBoundary, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { captureExecutionBoundary, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { getArrayElements, getProperties, writeProperty } from "../execution-context/Heap";
 import { isESFunction } from "../Function/Function";
 import { getFunctionPrototype } from "../Function/prototype";
@@ -227,6 +227,7 @@ export function createEventEmitterModel() {
       "captureRejectionSymbol", "errorMonitor"],
     unmodeledOwnPropertyInspection: "Node EventEmitter constructor descriptors"
   });
+  markUnsupportedBoundaryObject(EventEmitter);
   Object.assign(EventEmitter.properties, { prototype, EventEmitter });
   Object.assign(prototype.properties, { constructor: EventEmitter });
   return {

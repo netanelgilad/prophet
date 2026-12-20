@@ -56,6 +56,7 @@ for(const source of [
 });
 
 for(const op of [
+  'S.prototype instanceof require("events")', '({}) instanceof require("node:events")',
   "inherits(C,S.Transform)", "inherits(S,C)", "C.prototype={};inherits(C,S)",
   "S.prototype=1", "S.prototype.constructor=1", "S.prototype.pipe=1", "S.prototype.x=1",
   "Object.getPrototypeOf(S.prototype)", "Object.keys(S.prototype)", "Object.getOwnPropertyDescriptor(S,'prototype')",
