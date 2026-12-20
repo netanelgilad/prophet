@@ -344,3 +344,21 @@ test("JSON middleware reports an unsupported charset only for matching content",
   expect(result.diagnostic).toBeUndefined();
   for(const {completion} of [result,transport()])expect(completion).toMatchObject({value:true});
 },90000);
+
+test("get-intrinsic resolves constructor choices across unchanged synchronous wrappers",()=>{
+  writeFileSync(join(directory,entry),`
+    const get = require("get-intrinsic");
+    const selected = process.env.KIND;
+    const name = selected === "async" ? "%AsyncFunction%" :
+      selected === "generator" ? "%GeneratorFunction%" : "%AsyncGeneratorFunction%";
+    const actual = get(name);
+    const expected = selected === "async" ? (async function(){}).constructor :
+      selected === "generator" ? (function*(){}).constructor : (async function*(){}).constructor;
+    module.exports = actual === expected && actual === get(name) && actual !== Function;
+  `);
+  for (const KIND of ["async","generator","both"]) expect(native({KIND})).toEqual({value:true,cached:false});
+  const result=analyze({KIND:{select:{condition:{symbolic:"boolean"},then:"async",else:
+    {select:{condition:{symbolic:"boolean"},then:"generator",else:"both"}}}}});
+  expect(result.diagnostic).toBeUndefined();
+  for (const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+},30000);
