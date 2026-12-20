@@ -1,0 +1,33 @@
+{
+  "task": "P262",
+  "reviewer": "Codex lookahead_review",
+  "status": "changes-requested",
+  "base": "bedb17893b52f41982eaa735c8584f5f78f6f41b",
+  "head": "bc31abd2a302eb2812f0f4e8b5a6b32f74ca01d3",
+  "verified": "bc31abd2a302eb2812f0f4e8b5a6b32f74ca01d3",
+  "before": {
+    "src/Function/definition.ts": "d704870199ca1b530d9e6eeee485dad937930073b5a65c354da72ca82bd704fe",
+    "src/loops/for-in.ts": "60516d2a7c830e2625d8d98ccaad778c79c32754f2412a50c83950546a83a18f",
+    "test/for-in-function.spec.ts": "07ce3bb86a5bf982f275af501b62be6519be83bdb698caf870a69341c9ad6ea9",
+    "test/test262.spec.ts": "de1c80e72861dfd19a814859120aee6a71964d566c6c55cd9b301353846eff78"
+  },
+  "after": {
+    "src/Function/definition.ts": "d704870199ca1b530d9e6eeee485dad937930073b5a65c354da72ca82bd704fe",
+    "src/loops/for-in.ts": "60516d2a7c830e2625d8d98ccaad778c79c32754f2412a50c83950546a83a18f",
+    "test/for-in-function.spec.ts": "07ce3bb86a5bf982f275af501b62be6519be83bdb698caf870a69341c9ad6ea9",
+    "test/test262.spec.ts": "de1c80e72861dfd19a814859120aee6a71964d566c6c55cd9b301353846eff78"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Clean source via git archive, all SHA256 before/after matched git. Typecheck passed. {'focused': ['Test Suites: 16 passed, 16 total', 'Tests:       352 passed, 352 total'], 'selected': ['Test Suites: 1 passed, 1 total', 'Tests:       7118 skipped, 2 passed, 7120 total'], 'extra': ['Test Suites: 1 failed, 1 total', 'Tests:       12 failed, 11 passed, 23 total']}",
+    "Five pinned native and guest loop controls (side-effectful RHS, empty member-expression head, prototype field, var, ordinary and arrow). Six ordinary unsupported changes retain a valid sibling. 12 supplied state controls inspect original and intrinsic tables, existing slots and unknown property hooks.",
+    "Pinned Node new arrow prototype assignment enumerates prototype (review-native-arrow.log). Four selected source files byte-checked against archive manifest and pre/post/native tables. Two newly passing complete unmodified files rerun. Broader for-in Test262 filter selected no active modes."
+  ],
+  "findings": [
+    "Supplied enumerable prototype on an arrow proves zero iterations, unknown property hooks executed as host getters, unclassified or empty intrinsic tables accepted. See review-extra.txt and review-extra.log."
+  ],
+  "limitations": [
+    "Empty interpreted function chains only. No general function metadata enumeration or full corpus conformance claim. Native survey table checked from implementation and direct native comparison run separately."
+  ]
+}

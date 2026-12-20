@@ -1,21 +1,8 @@
-# Next work after P261
+# Next work after P262
 
 ## Current checkpoint
 
-The unmodified Express 4.22.1 factory returns the application, its settings
-and one pending mount listener in the decoded CLI graph. See the
-[factory check](../test/express-import.spec.ts) and the
-[conditional destination check](../test/form-data-import.spec.ts).
-
-1. Enable verified function key enumeration for the query parser encountered
-   during GET route setup. In the first probe, utils-merge/index.js line 18
-   stops before registration finishes.
-2. Verify that registering a handler does not call it. Compare matching
-   and missing requests against Node using an explicit response object.
-3. Move the same check to a modeled incoming event. Keep the absence of
-   dispatch evidence explicit until that event is actually delivered.
-4. On the client side, compare invalid request options, accepted calls and
-   pre-transport errors without initiating an external transfer.
+Recheck registration through the unchanged query middleware.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

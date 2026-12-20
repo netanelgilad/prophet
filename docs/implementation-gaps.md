@@ -3965,3 +3965,9 @@ No stable gap closes.
 TARGET-001, HTTP-005 and REPORT-001 retain the absent NODE_ENV assumption, zero-event horizon, further listeners, route setup, incoming dispatch, sockets and delivery. The native oracle does not bind a server.
 TEST-001 retains [46 historical skips](agent-tasks/P261-express-application/test262-inventory.json).
 No stable gap closes.
+
+## P262 reconciliation — Verified empty enumeration of interpreted functions
+
+LIB-001 and TARGET-001 retain changed functions and prototype chains, unverified metadata, arbitrary enumeration and separate spread semantics. This applies only to the verified empty for-in case. See the [survey](agent-tasks/P262-function-for-in/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P262-function-for-in/test262-inventory.json).
+No stable gap closes.

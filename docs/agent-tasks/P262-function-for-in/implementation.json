@@ -1,0 +1,30 @@
+{
+  "task": "P262",
+  "status": "verified",
+  "implementer": "Codex exec_review",
+  "base": "bedb17893b52f41982eaa735c8584f5f78f6f41b",
+  "head": "af4372af32a6fc8c99024826bdd234beb1456847",
+  "verified": "af4372af32a6fc8c99024826bdd234beb1456847",
+  "before": {
+    "src/Function/definition.ts": "397baccaa8056be6aaf9710460ec9ecc116468da54a5cc8b989d6c6b3c0b6425",
+    "src/loops/for-in.ts": "7fec1db7c267d8c959b12a1666092801a1bfda5c5894c3be7b0ebd936424ad7e",
+    "test/for-in-function.spec.ts": "f3d16ad0068985b80d17fdec4aa518766c1ab7865df9a79c0a6f779784067448",
+    "test/test262.spec.ts": "de1c80e72861dfd19a814859120aee6a71964d566c6c55cd9b301353846eff78"
+  },
+  "after": {
+    "src/Function/definition.ts": "397baccaa8056be6aaf9710460ec9ecc116468da54a5cc8b989d6c6b3c0b6425",
+    "src/loops/for-in.ts": "7fec1db7c267d8c959b12a1666092801a1bfda5c5894c3be7b0ebd936424ad7e",
+    "test/for-in-function.spec.ts": "f3d16ad0068985b80d17fdec4aa518766c1ab7865df9a79c0a6f779784067448",
+    "test/test262.spec.ts": "de1c80e72861dfd19a814859120aee6a71964d566c6c55cd9b301353846eff78"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec-first 13 red, 6 passed including new Test262 entries. Additional four malformed-input controls red before hardening original metadata and prototype checks. Frozen archive tsc and 333/333 focused across 15 suites plus two whole Test262 cases passed. Correction after review: 12 new and 12 independent red controls, 57/57 combined green including temporary metadata diagnostic. Final frozen typecheck and 345/345 across 15 suites plus two active cases. Reran all four survey cases, native modes and both route probes on corrected SHA.",
+    "Targeted scan of locked files with direct function identifier for-in heads. Four candidates with declaration/expression-function assignments. Excluded arguments-object returned by invoked function. 6/6 native modes passed. Activated language/statements/function/13.2-23-s and 13.2-27-s. Two defineProperty cases on changed Function.prototype remain unsupported. See archive.json, summary.json, red-candidates.json, candidates.json, native-summary.json.",
+    "Frozen probe on unchanged pinned Express. Direct app.get(\"/ticket\",handler) returns same app, handler count zero, 2348 events. Separate plain GET request direct invocation stops at express/lib/middleware/init.js wrapped 36:4 Object.setPrototypeOf cannot classify the proposed prototype chain. Pinned native direct call invokes handler once with response end ticket and no next. No network, HTTP dispatch or symbolic route delivery claimed."
+  ],
+  "limitations": [
+    "Admits unchanged interpreted functions only with initial source metadata, pristine intrinsic prototypes, no heap mutations or partial fields. Added fields, changed metadata/prototype and custom attributes remain guarded. Does not grant Object.keys, spread or descriptor access. Targeted direct for-in Test262 survey only. No full suite, tracked Express edits or push."
+  ]
+}

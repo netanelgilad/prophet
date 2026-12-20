@@ -1,0 +1,42 @@
+[
+  {
+    "file": "built-ins/Object/defineProperty/15.2.3.6-4-406.js",
+    "sha256": "cc8a509512043d0d0c579e8daa18309cb276a8c0bcf990ee8a1876a73ce6350b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/Object/defineProperty/15.2.3.6-4-582.js",
+    "sha256": "dd8d745c152c960be7abd49ac11a40280adf6bf22a7d7ad5d332ca30d22e8b20",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "language/statements/function/13.2-23-s.js",
+    "sha256": "f4b98499acc82dbbeb08277a30fbb31e838056e731dc5fc657835921df88a66c",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "language/statements/function/13.2-27-s.js",
+    "sha256": "9c934153ddea5b8edd1b03b52cbc01622af5d3b3cf592111f2bf6650bf8f2812",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  }
+]

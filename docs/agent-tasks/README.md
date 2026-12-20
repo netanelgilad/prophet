@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P262 Verified empty enumeration of interpreted functions
+
+[Task](P262-function-for-in/task.md), [review](P262-function-for-in/review.md)
+and [validation](P262-function-for-in/evidence.json). Codex exec_review certified unchanged function metadata and corrected malformed or changed metadata checks after review.
+Codex lookahead_review independently reviewed the change.
+
 ## P261 Express application creation through the CLI
 
 [Task](P261-express-application/task.md), [review](P261-express-application/review.md)

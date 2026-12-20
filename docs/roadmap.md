@@ -1475,3 +1475,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P260](agent-tasks/P260-function-listener/task.md) Validate the returned application and its historical registration snapshots.
 
 [P261](agent-tasks/P261-express-application/task.md) Register a real route and compare native behavior before dispatching a modeled request.
+
+[P262](agent-tasks/P262-function-for-in/task.md) Recheck registration through the unchanged query middleware.
