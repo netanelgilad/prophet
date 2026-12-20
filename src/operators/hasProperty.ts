@@ -1,4 +1,3 @@
-import { collectionField } from "../collection/reflection";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { withPropertyObservation } from "../effects";
 import { classifiedMethod } from "../conversion/classifiedNumber";
@@ -20,6 +19,7 @@ import { toPrimitiveSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
 import { Any, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined,
   ThrownValue, WithProperties } from "../types";
+import { collectionField } from "../collection/reflection";
 
 function primitive(value: Any) {
   return isESBoolean(value) || isESNull(value) || isESNumber(value) || isESString(value) || isUndefined(value);

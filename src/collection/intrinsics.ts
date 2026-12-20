@@ -1,7 +1,6 @@
 import { functionDefinition } from "../Function/definition";
 import { symbolDescription } from "../Object/symbol-value";
 import { mapOperation } from "./map";
-import { registerCollectionFields } from "./reflection";
 import { withValue } from "../conversion/toString";
 import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
 import { createIterator } from "../iterator";
@@ -16,6 +15,7 @@ import { ESObject } from "../Object";
 import { ordinaryPrototype } from "../Object/setPrototypeOf";
 import { ESString } from "../string/String";
 import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
+import { registerCollectionFields } from "./reflection";
 
 // Only these identities have the trusted immutable model. A shape match or
 // inherited constructor reference cannot establish an intrinsic descriptor.

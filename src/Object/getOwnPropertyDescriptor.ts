@@ -1,4 +1,3 @@
-import { collectionField } from "../collection/reflection";
 import { hasIntrinsicMethod } from "./intrinsic-methods";
 import { symbolDescription } from "./symbol-value";
 import { calleeDescriptor } from "../Function/arguments-callee";
@@ -23,6 +22,7 @@ import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, 
   ThrownValue, Undefined, WithProperties } from "../types";
 import { legacyPrototypeDescriptor } from "./getPrototypeOf";
 import { getObjectPrototype } from "./prototype";
+import { collectionField } from "../collection/reflection";
 
 function unsupported(reason: string): never {
   throw new UnsupportedAnalysisError("Object.getOwnPropertyDescriptor " + reason);

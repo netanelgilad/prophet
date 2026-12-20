@@ -1,4 +1,3 @@
-import { collectionField } from "../collection/reflection";
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
@@ -21,6 +20,7 @@ import { choiceOf, resolveBoolean, selectValue } from "../symbolic";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { legacyPrototypeAccessor } from "./getPrototypeOf";
+import { collectionField } from "../collection/reflection";
 
 let objectPrototype: TESObject | undefined;
 
