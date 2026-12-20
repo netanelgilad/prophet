@@ -721,3 +721,32 @@ at physical line 21 (wrapper line 22). The alternative that skips the
 load still returns false after a single LOAD read. This checkpoint covers
 module initialization and the separate encoder calls. Application creation
 and request dispatch are still open.
+
+## Conditional query reads
+
+At P228 the unchanged Express query middleware runs directly with a request
+object whose URL is selected by one symbolic Boolean. After the middleware
+populates the query, the caller's continuation checks the ticket value. The
+decoded graph relates each output to the original URL selector.
+
+| URL | Caller reads | Output |
+| --- | --- | --- |
+| `/t?ticket=open` | URL, TICKET_LABEL | issued |
+| `/t?ticket=closed` | URL | closed |
+
+The caller supplies the request and reads the environment. These controls
+exercise the actual middleware and its nested parser. They omit server
+creation, HTTP parsing and routing. The merged Unicode serialization case
+above now resolves both possibilities and refutes the swapped answers.
+Array joining reconstructs only bounded layouts with known slot storage.
+
+Separately, Express reaches 153 dependency files plus entry. Loading `etag`
+now preserves the crypto module identity and filesystem Stats prototype.
+The `mime` dependency reads DEBUG_MIME 1,069 times. The active branch
+then stops on `util.inherits(SendStream, Stream)` in `send/index.js`
+at line 173 (wrapper line 174). The skipped branch still completes.
+
+The direct CLI graph for that load measured about 120 MiB locally. The
+test's 192 MiB capture limit leaves room for the entire graph. Heap versions
+and repeated property metadata contribute to this cost. Future changes must
+retain intermediate values, identity, caller origins and branch order.

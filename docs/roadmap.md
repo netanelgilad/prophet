@@ -36,15 +36,17 @@ proves a conditional charset error before any body bytes are consumed.
 The [collection checks](real-world-target.md#conditional-collection-effects)
 show how deleting a key changes later reads. The [query serialization checks](real-world-target.md#express-query-serialization)
 trace conditional values through the complete nested `qs` import and encoder.
-Express loads both copies of `safe-buffer` and reaches `etag` through `send`.
-At P223 its active branch stops on the `crypto` import. The skipped load returns false.
+The [middleware check](real-world-target.md#conditional-query-reads) follows
+one URL choice into a second caller read. Both merged Unicode inputs now
+yield exact results with bounded array layout reconstruction. The Express
+import passes `etag` and reaches stream inheritance in `send`.
 
-1. Check builtin identity and the filesystem type used by `etag`. Retain
-   explicit stops for unsupported API use. Compare file metadata to Node.
-2. Exercise Express query middleware with two URLs. Prove which input
-   triggers a second caller read. Check nested keys separately.
-3. Recover finite array lengths in the Unicode query example. Preserve
-   throws, holes and object conversion effects under each guard.
+1. Model the stream prototype chain needed by `util.inherits` without
+   assuming stream construction, I/O or callbacks have run.
+2. Check nested and repeated query keys through the unchanged parser.
+   Exercise the downstream caller on both a skipped and a selected effect.
+3. Measure the cost of retained histories as tables grow. Preserve the
+   identity and order of observations while reducing redundant metadata.
 4. Continue through application creation, middleware registration and
    request dispatch. Keep the input domain explicit at each step.
 
@@ -58,7 +60,8 @@ first unfinished operation for each unresolved path.
 
 | Question | Evidence | Remaining limit |
 | --- | --- | --- |
-| What does the query encoder emit? | [Nested qs](real-world-target.md#express-query-serialization) preserves conditional date and text serialization and rejects swapped ASCII expectations. | A choice changing the encoding loop count stops at array joining. |
+| What does the query encoder emit? | [Nested qs](real-world-target.md#express-query-serialization) preserves conditional date and text serialization and rejects swapped ASCII expectations. | Bounded ordinary layouts only. Unknown conversions can stop. |
+| Which parsed query triggers a second caller read? | [Express query middleware](real-world-target.md#conditional-query-reads) selects the label only for the open ticket. | Direct middleware invocation over two URLs. |
 | Can deleting a key prevent a later environment read? | [side-channel-map](real-world-target.md#conditional-collection-effects) preserves both histories. Only the surviving key triggers the caller’s second read. | Two deletion choices and one object key. |
 | Which input selects a file read? | [sirv](sirv-target.md#p060-one-symbolic-get) distinguishes a 404 with no stream from a 200 with an HTML read. | Two unrestricted URL paths remain unresolved. |
 | Which event order reads an environment variable? | [Express Router](real-world-target.md#express-router-over-two-events) isolates GET then POST. | One route, two methods and at most two parsed events. |
