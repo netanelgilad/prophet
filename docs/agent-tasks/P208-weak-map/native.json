@@ -1,0 +1,4249 @@
+[
+  {
+    "file": "built-ins/ArrayIteratorPrototype/Symbol.toStringTag/property-descriptor.js",
+    "sha256": "02f18127688a63c448292c16b042b0b9b03822d3e99c3404a22284b008af277d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/Symbol.toStringTag/value-direct.js",
+    "sha256": "04f1c91527cb53611d4c96eac49ade1d1e4c116d372c3484e01c5849707b1212",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/Symbol.toStringTag/value-from-to-string.js",
+    "sha256": "79dee0f39a24ee2dc877659253565208cc13c1ca2cb7a45fc6d69d893a2e08e7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Float32Array.js",
+    "sha256": "7ccea7b7dab83e70b5c5a91a7e694836979588ce5bd6182adfa3cb7cd7d09376",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Float64Array.js",
+    "sha256": "5d1c7094f2db61a0d53ef84cff80051f63750867ccbbb6684b1068c96c120d8b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Int16Array.js",
+    "sha256": "59929af2d335a2d44a57924da3611e04349109ddccf20c0b8715d4db40d8460f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Int32Array.js",
+    "sha256": "d8f007d4fd4ef42eca8d9e6ea7f83c6d392156c756a0821858f0e6ee6b8f756b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Int8Array.js",
+    "sha256": "2d5e56f0dad7577172283466be830a1f84989b35d5c893212d23041f3340b1d6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Uint16Array.js",
+    "sha256": "f952d54378c89959ed37564d0c82dd829c1e1741551ce007765ad8034d16ef3f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Uint32Array.js",
+    "sha256": "600acdf33fc10569ebfcd283785b17ea9f8b4b9e70672dbf69337542c16a4532",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Uint8Array.js",
+    "sha256": "9d1673a56cdb587bdbac2dfa1201e38cc37a06a792f99a15673f1c70f028e62f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/Uint8ClampedArray.js",
+    "sha256": "8cec094f83d93d0e3c5c4158b6a122dbb8084cac171826fc09d29db856f168f1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-mapped-expansion-after-exhaustion.js",
+    "sha256": "eb61d4d2d0dabe72d716e968765c22ea26b491ef3ddeaff34d28ec9c44d83a99",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-mapped-expansion-before-exhaustion.js",
+    "sha256": "b1745d9220305a634dee7ae0919d50135964e4bc0311ca1e602bba0840ea03ae",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-mapped-iteration.js",
+    "sha256": "a0289eda674f1d1e88cdf1786578724b20e6eaff0e5359e4d62528cc4cedf192",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-mapped-truncation-before-exhaustion.js",
+    "sha256": "7a70b56298ffd4110ecd4bcf514dd4be60f5b78a1180f9831c17424f677643b1",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-unmapped-expansion-after-exhaustion.js",
+    "sha256": "faeae0dd5cb5ee1c43510be5fdf314fbd6658d11ea862b59fd78f835088c9875",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-unmapped-expansion-before-exhaustion.js",
+    "sha256": "024b8e7756218a001a6ea972d6e1c931479639f6f320d5036893f08478f35fb6",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-unmapped-iteration.js",
+    "sha256": "0d0e1265ea33578c2e422115c25b1570a6bc36f219290eb3503f2096ce79da8e",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/args-unmapped-truncation-before-exhaustion.js",
+    "sha256": "ea356f1d7739e5b5fc963b5b34bf5b22d113f833920b10d81a674dd4190aa1e0",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/detach-typedarray-in-progress.js",
+    "sha256": "e8111c8c8117b18a677b4fd34faeea151c3ac1337dd09f54c4e1a7a91b95d690",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/iteration-mutable.js",
+    "sha256": "c59f204dd4803de923e28dc166c0f5b2a2b6530882739b8f14910dbe7edfd8d9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/iteration.js",
+    "sha256": "32b2ac8ecf82ff469427d947d09a3d398d4d70f3e8e0f8a846d6b6c9cce679cb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/length.js",
+    "sha256": "a60923194d112382935f3e44e773139f7df767115606586e7f5e2dba27a8e7a6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/name.js",
+    "sha256": "ce18d9c1c5750d49e1476a0937028a1ba46a0066ac3f77afe6589eb6bd1d8cee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/non-own-slots.js",
+    "sha256": "dcc0c429e372acbabdabdd0596454fbf0828fe1f4e5074f77570bbd615e14c3b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/ArrayIteratorPrototype/next/property-descriptor.js",
+    "sha256": "cb90b7d90a54f71fe5aadba05d52ccc89e9269a5edd32208d53fd4890a8aaa73",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/IteratorPrototype/Symbol.iterator/length.js",
+    "sha256": "d4944b9f16eee96fd1d41191749c38dbf2a1714aed05879374ce8151674e8c9b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/IteratorPrototype/Symbol.iterator/name.js",
+    "sha256": "abf0612fb51c39ee0349a9f1a8d238950e0f21d9bea2903ed34e72dbca075e89",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/IteratorPrototype/Symbol.iterator/prop-desc.js",
+    "sha256": "9fce8b447d4fbb90232f4427a652461d0a41e13263361ee50e6bd0f0b45a07f9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/IteratorPrototype/Symbol.iterator/return-val.js",
+    "sha256": "af47b9a0f471dfb7b46cfe2faeb6969c6a51384e3df39df05d76b247dd909428",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/Symbol.species/length.js",
+    "sha256": "1a4a38a288910f072ec2f34424bbd920323aaee52718ba089bc2e2127615a0ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/Symbol.species/return-value.js",
+    "sha256": "b5e5c3f0ebc9b60ad29ca20d913e09545f423293d051a09bc1e7a6e4694ee4a7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/Symbol.species/symbol-species-name.js",
+    "sha256": "5552db38ba1a9ecb8cdad2d2fd7921831026151d3e1676fc4ac058e82cf0e0b0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/Symbol.species/symbol-species.js",
+    "sha256": "d8724de075cfbc62520a905fa7df5d225f89f39d93d758e9cb6ba867a4797c43",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/constructor.js",
+    "sha256": "5f5817e54b2ed0c545d65be83c2e78dbc3dec8e6b4b08c31616cf41c006b92a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/does-not-throw-when-set-is-not-callable.js",
+    "sha256": "4314e5219eb9ae6f460ad9218595388b64b08e5b6349fa995bc70f8f0d189f11",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/get-set-method-failure.js",
+    "sha256": "596477c8ac46a74c53b1907e290ffbfc3280068f49f209ea5a084692c3d44c6b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterable-calls-set.js",
+    "sha256": "1cffb2b030537c9b115366b1f2d1850a9be4b2aea6fb5870ff67ebfbd428d4dd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-close-after-set-failure.js",
+    "sha256": "bf915a4dfe0df11a35576522b3f2a9f069039785797da8a790381bc71e7cfb9d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-is-undefined-throws.js",
+    "sha256": "8ae44ff1e146c6528ad081646d8d8a6b641b8edbe42a2046eb53ea26a3a85173",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-item-first-entry-returns-abrupt.js",
+    "sha256": "82bd815d8d8d303bea584f9ca5cf728e58fb98825af8f22e903109559138a05c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-item-second-entry-returns-abrupt.js",
+    "sha256": "4b805b408d97573eca1ac970548cee3f7e3a3464a4d7056b9887b970e69f6452",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-items-are-not-object-close-iterator.js",
+    "sha256": "3b627067f8b48261fe116884cec5c4f6e5c34ec60bba2f4c4c0d7fe067b53475",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-items-are-not-object.js",
+    "sha256": "06a89920f478552c4eddf295a4be2a6e357149b0870e0173d4e00d24f26510f7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-next-failure.js",
+    "sha256": "9a600db1f2b5207bae042c73efeb169cfd394c95d0b43654dcc3d929c20d359c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/iterator-value-failure.js",
+    "sha256": "83f0f189549c669142c54873c0afefe20b3adb6ce32e1e18580230da50d6963e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/length.js",
+    "sha256": "34e0e8610273289738007448618d27d1ff24369393406adb47e2384a48018cb5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map-iterable-empty-does-not-call-set.js",
+    "sha256": "a15c84ceb8d6b9056a3d56df90b45ea19e80acc04a59df9e3061e188a216d47f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map-iterable-throws-when-set-is-not-callable.js",
+    "sha256": "91b10a35cfb8627cfd7f330ab7988a17ca8a3197428b314b919194efc778a3b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map-iterable.js",
+    "sha256": "b0692395052273a5a0004dbeaaa03ebcef2b35a2986f97ed2a68970e16711cff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map-no-iterable-does-not-call-set.js",
+    "sha256": "6a0ea783a44d60ef794447732f5cb6bf145b748ef25817197b2abe080a36173f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map-no-iterable.js",
+    "sha256": "44d9c9395f989db1ef469e8b75cb64e80c91ace11339526ff6ea1452e87799b0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/map.js",
+    "sha256": "b8188d73b7869abb0987038ebf0c706c5f226f6ee6b93f5e016bfe0d7e8143ff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/name.js",
+    "sha256": "7e1ec0b9de3908d30d947435bfecca7aeff9198332d87e0b923559fc913e7cb3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/newtarget.js",
+    "sha256": "327f014e3743f4585a8a393cc3149094e1fe41653aa2bf1afbdb3f0b1a49ebac",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/properties-of-map-instances.js",
+    "sha256": "4c7fc918d218dbda1cbd73805db26329e1fc03edfb7a10f5b9f68ed6346977b2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/properties-of-the-map-prototype-object.js",
+    "sha256": "078c0d8b539365a3093138fb1a5b41338de42e41eb34b4b743a59585d9ef8ca4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/proto-from-ctor-realm.js",
+    "sha256": "c79eb20ea1334660a25f9fe37b058ed1bc8cc5d46992bef00ce27b258741ff91",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype-of-map.js",
+    "sha256": "40da55a79793686cb76aba64f1a264263f0c6294c0f638323137e145c2660230",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/Symbol.iterator.js",
+    "sha256": "b61b626b41c7c590b9bbe90f09301695c9cb0f92f5e10defb83e794626f7d361",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/Symbol.toStringTag.js",
+    "sha256": "ae4ff954fe578678cfab799fbc32ea92cf767ebda8700e8b3b056548cac3340e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/clear-map.js",
+    "sha256": "e1be36ed700dfa496c19db97db25f5317ba79a95c1863d486a339685005a89a1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/clear.js",
+    "sha256": "2bcdfc3c2a260412649abd79e9e9facfda8ffca9fb754352dde5607aaf27a274",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/context-is-not-map-object.js",
+    "sha256": "aaf012bf1a536a7e3ca17f4d925a3570126ccf01596104bcbfeae9265d87d713",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/context-is-not-object.js",
+    "sha256": "2a53a0606544d7ef4612b3e38726dff4b86474764a847a36b705e3e934ac1b6c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/context-is-set-object-throws.js",
+    "sha256": "5de7caf1cea85a732bbe5f24421acb9376e0831699faf377e74e092a95eca3ce",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/context-is-weakmap-object-throws.js",
+    "sha256": "5a3d3a6f7e97e40cc311c8f4e85e146b2ed745161fb3a290c993a4bcaa80c070",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/length.js",
+    "sha256": "efc4532459dd239c074a5f3d782362369f9e9a359afabe89b325d69899d640c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/map-data-list-is-preserved.js",
+    "sha256": "63d9f4c8571c2b61ff92a9da18e318a7295f02ad09bdc0267cf1e97e1c55f5d1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/name.js",
+    "sha256": "7490ac4292a7b55848b07bf11d1d28d96976cbd8d0173243b66e971316ad7c18",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/clear/returns-undefined.js",
+    "sha256": "77bf858278c345c76b0f2b114b17aa5c37705e3925190c35f46f04b8ab688b19",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/constructor.js",
+    "sha256": "b55cd3f112204d1fef08618e4ec8b281b4ad141a2801a2e895630d5c05e250ab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/context-is-not-map-object.js",
+    "sha256": "54a0c598d6366a2b666e302c6828cefe234c4486265ed28cc914e2d285cb235b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/context-is-not-object.js",
+    "sha256": "0334555891ce2e055020870c0c50fd0dc08550f9b036394dedf44a749ca0b8fe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/context-is-set-object-throws.js",
+    "sha256": "2d4b1fc2428e0f7067f1cd2f0d058ac1110050f37db41cfab06b6df72a5e87db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/context-is-weakmap-object-throws.js",
+    "sha256": "1df5f7eb6097abf31d8c57ee7a32ddf4a254d6f78c78daec5a31235befbee417",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/delete.js",
+    "sha256": "1fd8cbe3198fb806e65369034a69932daf3cb868d12e20e33893898077d772ea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/does-not-break-iterators.js",
+    "sha256": "736500ab7a7d48bfe030c7245eaa0a02c3ae2732389ab193e70589e42edbe879",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/length.js",
+    "sha256": "6c8f342e4ed6f66f3d09e2f41e20e197321b22fff5f37381b05e0ae50f1af762",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/name.js",
+    "sha256": "0a0d51f1a9a07bd56ce48f0abe968393a117f48f909fb2920711a072eeee1c08",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/returns-false.js",
+    "sha256": "50ae85d46a0c9fa35949f7166ea0131971024b4532979afcaa68794770d1f4bc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/delete/returns-true-for-deleted-entry.js",
+    "sha256": "0fba0b55b95f2592648d0eb1819fc9c77697f8b1f689f25ef10a1250811a5f58",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/descriptor.js",
+    "sha256": "ca15daa609484e75b28330743a99ab42ec6e54a1733d3c5ec0f931e86fc641ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "f866ce8fd954b430974c66075e8bd63eee1f0cd14cb7f5e22aa347566cdc6665",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "10c0cc01346f4d0c24ba3304a48051c934f7c3fd58bf79b7e985dc08f3a594b7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/does-not-have-mapdata-internal-slot.js",
+    "sha256": "dc95746cefab109e8d5ca526672aa1ad18c37198f236fda5b30cca7da330c2c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/entries.js",
+    "sha256": "c391e245c7795eefb3103ae6e6aa76d6ca447800f976ebb5d0df2aa7fb68280b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/length.js",
+    "sha256": "95a24e983bbe619c715fe07b2a38aa289e57a6970b3e4c7c845cb87f3946d4ad",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/name.js",
+    "sha256": "ea4d9df80fb82e3687e5feb76e45a2bbe200b7b0bc6f7960a36b28bee189cca6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/returns-iterator-empty.js",
+    "sha256": "91b4660828fe0fd0a382b4b5cef82b333070a4998bb152a84ebd33176c50051e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/returns-iterator.js",
+    "sha256": "19d38c3e77826659187f09b3d6ca0dcbc72982ea7bb7962677582ad33f9e66d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/entries/this-not-object-throw.js",
+    "sha256": "61522b52672bdf29705267d1da630b5235437992c54e2214fda543d5a4e29916",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/callback-parameters.js",
+    "sha256": "37d51179a3254b84e09f931b24ee4532cc9deae14564e3f0a6780687f92b0289",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/callback-result-is-abrupt.js",
+    "sha256": "f417e62a5a5c83bdb47982d8056744fe7e324a0418452195331e383eb71097bd",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/callback-this-non-strict.js",
+    "sha256": "61d735f620073e5d9533c8c141e3be7bd6164d0e669caf2157a935567fe7f19d",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/callback-this-strict.js",
+    "sha256": "eb7fc4193c8c8c24825c1a14bfa3dd8b0ce58e4b767342acdb179b41d7302fd2",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/deleted-values-during-foreach.js",
+    "sha256": "f351196837438f473e13d55e14fe02fe1176e7d0c00c5ea6fab5ffb18d55e50e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "4ceb5b77f9e11b154f1dad85f43c1d0c452cbf06390057e2b99793b6b828016f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "ef14f950a1750675b39cb194cdcd2448e080812148fea441d76c1176e906207f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/does-not-have-mapdata-internal-slot.js",
+    "sha256": "aabac04307e2db4e2c6fd2d05d725681254e847d4f1a7d650df5278ee01dda4d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/first-argument-is-not-callable.js",
+    "sha256": "e4d63d8faf3bb42ff15d2ce7a3648b2dd1a33f7fa2c4850d4a8351554d085f89",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/forEach.js",
+    "sha256": "d468dff261b1e05f5e623cb5ae9a31bc1eaef1adce969f367be395666613ed93",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/iterates-in-key-insertion-order.js",
+    "sha256": "a108de7f4e42eda38904d6a2aaf7746eb77ab00986565cf48b1e4736d302b078",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/iterates-values-added-after-foreach-begins.js",
+    "sha256": "66bd6f5cc2c1dca5ef90bd81e16dd9b0fe74128c7a6ec1e79e9e2813c1159fef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/iterates-values-deleted-then-readded.js",
+    "sha256": "3908603b9920672b447c8c40e5d90e11c0c2963cff24f0d59800d34d0715934f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/length.js",
+    "sha256": "a18809579c2de18aa087d3655324521a4fbc27b3fecbc84221108eb31199d2fb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/name.js",
+    "sha256": "a2e84080a975b0fc93925406bb02868d66f3b9a215b81b86dfe618d470a740dd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/return-undefined.js",
+    "sha256": "72fa5fbe1c863ef3469108cee0377d4ee0292a026e92c21cafe8d4ff1c59c66a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/second-parameter-as-callback-context.js",
+    "sha256": "a6237fef2dda2f32b3442067085f150998b0f2b23401b28d0ade93c8ab3c74c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/forEach/this-not-object-throw.js",
+    "sha256": "ba23dba522c4773b9aa4544987285dd08fb6da5fca2ec13e36b4b8f25008e4f8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "dbda4d538e645b8903bfdbe0cfc92fdf3abc9972885422c7ec83eed1a60690db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "74901e81c4c009b1bb3e73a541b54d499fcb15e26a8b03a025fafc58837626a0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/does-not-have-mapdata-internal-slot.js",
+    "sha256": "301062574b0f17c9d9cdd057aeec53ba0188a218e68a59f86a816aec89d1d315",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/get.js",
+    "sha256": "f7fedbd21b023d98c922a641b7564e5585a29a41b24272438868ed0c3e3e8d61",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/length.js",
+    "sha256": "15421ea1169bbb58addd117c22c154b1e3203055eb371af9ac079ed91ee67cf8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/name.js",
+    "sha256": "ffc5b7e69735657f375477ebbdb12c89a496920743b997542fde22a663b0e0b3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/returns-undefined.js",
+    "sha256": "ba42bf050a15555b01d6a4471253a67eba0d84d396447f420274b804d9366fc4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/returns-value-different-key-types.js",
+    "sha256": "b4e7f4e913db527af203ed7953efc553226ce26b7a6a214f08a6bba4d29bc8f9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/returns-value-normalized-zero-key.js",
+    "sha256": "471bd7075995b6abc566e1f1162a85650842cb1ff905eb9429937087304df51d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/get/this-not-object-throw.js",
+    "sha256": "f70483bde67a50fd0e5a5b9d8097c436439332567ef04bec84c6d5bdb48c0ac4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "8c6d480f193ba7d91f3907a9b8859bb3816e73bbfcd65f5b6f613dc1c37ea967",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "7807ac49c32ec339c390c660c38d05328af2c94e3963f3231c2f4822b03cbeeb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/does-not-have-mapdata-internal-slot.js",
+    "sha256": "0d50bb41504e4147460cda0144d7137979a5758af08e7e362ee786ec5405c091",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/has.js",
+    "sha256": "8de772cdf8f432bc578ab97f534c3485bb82f81a1669660b009254c69dad80b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/length.js",
+    "sha256": "3890dc9432c3967e1467e1c201a1a8fa52e1e648c5f75aded7fd9e9a212162e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/name.js",
+    "sha256": "8b8f6038bc92b1b05f9fc08cc18c8934c2ee17591580a747ce540c2a4b6801e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/normalizes-zero-key.js",
+    "sha256": "f9e4353a51e48ffcf1c8527bd23bd9b60f576ce7f4b4cdd4099046a629eaa195",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/return-false-different-key-types.js",
+    "sha256": "915c7935e5271c81904d7472552f47c4d5e0920714cd74bc345e57fe61325e8d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/return-true-different-key-types.js",
+    "sha256": "f2fde72cef0e6606498706dbc358e25bfd1f82d78c10582304bb016dc5ff736e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/has/this-not-object-throw.js",
+    "sha256": "58cedad961da89991d951fdabb02e6f0a5902109864be49553be5ee32208604c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "eb5c3d90ba905ce73bb0271d9a298d96eee105ca33264ffff566a14cd93dacff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "c357428ab5b247a1a19a000b530a44f75f127107575f88ddbc2155d8803b9db9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/does-not-have-mapdata-internal-slot.js",
+    "sha256": "818b32573ba6f6ef639c4d7e07cec941e568734e4abd92816ebba96f158294c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/keys.js",
+    "sha256": "a2e7294fb05eefed688a12ecc3822306726647e619d9c6692f508776e9b6d6d5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/length.js",
+    "sha256": "3488b568b89f4bd143bea5159d8f3fa134e1eb9a0f0801347e5e83c0ee617b13",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/name.js",
+    "sha256": "a3fa9fd12309f832e74b897c3f047fcf892dd342a5c28e49e0a193b262152241",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/returns-iterator-empty.js",
+    "sha256": "0f060731f152a36ea85aefa227684736e5bee88126a7dd22c9e3275248c5f0c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/returns-iterator.js",
+    "sha256": "da9e7ee61c210d733fdfaae865f6862d8f230868d10b1eecb8afd59ecb46522b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/keys/this-not-object-throw.js",
+    "sha256": "752c758a55bd91fa4a78c14dacce5da8dc73205f4399159695d4daafdf936350",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/append-new-values-normalizes-zero-key.js",
+    "sha256": "696d7d26b537dcb3e8b8d6a409131936fda7030801447e0b69b02b3da94a2882",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/append-new-values-return-map.js",
+    "sha256": "fd6a40155d56080211fb68d72feb204cb4096e12652cc5ffa6f33e5da47a15e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/append-new-values.js",
+    "sha256": "06adc0dc9745566e42d68ff2e907661eec2ebddc60bc9847b7e49922ac8cf856",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "821765928ef00f3685134ccff96f73e347eaae6af95d5faf36ffd21d1a63d5f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "87ca5b85d106f4517eecb60d193b428113b1d4592d8cda97ad9378b2d9071561",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/does-not-have-mapdata-internal-slot.js",
+    "sha256": "1f33815c5209435e29d0517e38db80b2939a23bf2839a994d2eacfe1ffe7c2d1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/length.js",
+    "sha256": "8762abf12a243e0db249f6a0fa7c6eb6cd48478025adbb7cbd92921222e90739",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/name.js",
+    "sha256": "205b011999bb4631c64b00a68f77f26d71ffbe09750f02425db3c08b5c05a73c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/replaces-a-value-normalizes-zero-key.js",
+    "sha256": "ab5941f04bd3b9394dc384a4b0b7f01922918a8f8c44cff40cf3c2aac5c62f63",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/replaces-a-value-returns-map.js",
+    "sha256": "12a1f4fadc0dbb2eba2583e926deaf3e17b777feade0be40ce622f8c97721fea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/replaces-a-value.js",
+    "sha256": "1061f9216b7c3d52f0bfe7f9db5f4205972f41d80f9422c402479a016882ae1c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/set.js",
+    "sha256": "84f50bcb0b995b4b1a588891190328fedbb47dcfb06519652038a54e316f07fd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/set/this-not-object-throw.js",
+    "sha256": "90d156d2a9a9cb2fdadf462ab5d1669d22849d05808f42908479a961f48078b1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "1cb451ecd603a5b1333c5caa6e2ca09d6e778bc3d5df71c963966bd2155ae324",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "f7b831bb0b4f4bc7ce34d3692b57d111c873df3a0c68c6f612a67c2e17837571",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/does-not-have-mapdata-internal-slot.js",
+    "sha256": "b557bb96856c1000ce8702b1800ad361ff99958270cafef61929ec8cc0270ab1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/length.js",
+    "sha256": "5749828f00b0c55ea551aabda041ffe3bfae032b827deabebdc53c4493505069",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/name.js",
+    "sha256": "c5b8341725e79a03006eb9f014436484a8fcb3ee593a9759c59cb8f860e6a53d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/returns-count-of-present-values-before-after-set-clear.js",
+    "sha256": "0a72674dc5ef87e0146c97668b8d134d32e4ad864b9071f51443797593937d11",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/returns-count-of-present-values-before-after-set-delete.js",
+    "sha256": "d5f4e9795e1a5088a1a9d6a55f1166e2ff1b41bddad7d8f23c92ebc407b8944e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/returns-count-of-present-values-by-insertion.js",
+    "sha256": "a1f4dfee251d224d807c83d2f53c71ff9e7f42fab33096f4f3836a91b7455fd3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/returns-count-of-present-values-by-iterable.js",
+    "sha256": "bf686018a685522a9caa7d0dad14b57074659e9cec2877975b1d565821a5d7e4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/size.js",
+    "sha256": "4953ce24d19f60a696457b2fd9c95d84702fd28ea2502c16db82249fd65659ba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/size/this-not-object-throw.js",
+    "sha256": "86b932ee8dbcf6a9d79ac283ad4a17737490f2a2a262f5b279a54e272aab371a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/does-not-have-mapdata-internal-slot-set.js",
+    "sha256": "a2482b1bf003e66fa312fde7b5f8dca47e4ced4496122aea4e706f0cf3ee057f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/does-not-have-mapdata-internal-slot-weakmap.js",
+    "sha256": "81e11ac3a6d54e997b555e9bad7a0f98c47e83fdbb6baa92369e851aadac4fbe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/does-not-have-mapdata-internal-slot.js",
+    "sha256": "77281df6b36e90e31a328143008c9bf0dae776d1c4f8e198a852c0c18c9c69de",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/length.js",
+    "sha256": "e1162dc3bb8b333f9a119a30ff18f54abfd45baa08ce68bef84d0b50ab4441ff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/name.js",
+    "sha256": "1b41c1f60cb548badbe234bf3f915d612962e04106eb99403b7a473f4d20d113",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/returns-iterator-empty.js",
+    "sha256": "44fd90a30ec9e6679c4343b209ac0bec2d3ebc345549068d4bbd59b7aae4eb75",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/returns-iterator.js",
+    "sha256": "74c44874bebd139c7a21e292abc2a043c4340d7636132c6516bd8f0b2e58f2a3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/this-not-object-throw.js",
+    "sha256": "9e784a2b2fc3af6630f64332b451284f621c1fa8fa1e9fb1ee45121d86b64fcf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/prototype/values/values.js",
+    "sha256": "1395ca0cdeba04676b53638c20530eec4818e5adbb895010433add5bd627c648",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/symbol-as-entry-key.js",
+    "sha256": "d342bd645b679b0d7d7a04fd13b581e210a0aa70b6dce7a11de14055d4e53b26",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Map/undefined-newtarget.js",
+    "sha256": "1dccc37663a083c77e370b958b584f657b1a37f75e64118365c41146ab902009",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/Symbol.toStringTag.js",
+    "sha256": "eba38a7f4f74812b2ebabbef8c401f095ecb444ff78baf903e12abafe8309f94",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/does-not-have-mapiterator-internal-slots-map.js",
+    "sha256": "4737c3a2bb4a11d129050f537052354192926aaca1f0ae053672844ea209f3c6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/does-not-have-mapiterator-internal-slots.js",
+    "sha256": "40efa006996ed43f54592a7aa7207f661dea601efcd01af96c5dd5868dad56ca",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/iteration-mutable.js",
+    "sha256": "57ad86c8854a6a89dde6a0192d3394e7217c1801e217bfca87ffdc500e8c9178",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/iteration.js",
+    "sha256": "6a387cbc7b865a78fdd8b571dc3341890627115e905f06c00d951b197346ee77",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/length.js",
+    "sha256": "fb7bb158a42157efbb3abd4956aed693f12b6818e73c0acd1e4f484f723d41d9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/name.js",
+    "sha256": "7e51fb8dab19e1527694e1335b0f757c470acbbaeb7e61542232e56717895723",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/this-not-object-throw-entries.js",
+    "sha256": "b89e55676b05e305f6c005ba23e98e784083746905ac6bf326377b9a49e9c257",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/this-not-object-throw-keys.js",
+    "sha256": "7976c6db64258a863646d575ac3f0cb42d583980dd70f061c6f71af81b3c6a09",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/this-not-object-throw-prototype-iterator.js",
+    "sha256": "addff623b47affbad0fc8dab733bec278c681ce91b1c7e05a544cf96a2257d82",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/MapIteratorPrototype/next/this-not-object-throw-values.js",
+    "sha256": "751326ea96514f388d098f5013b5a98bc67086c275130136a734c507f5cfaafa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/Symbol.species/length.js",
+    "sha256": "b3b6dff442d7a15bd8faea7164b06f110f58acf6ea4d6771b7929769bebbe420",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/Symbol.species/return-value.js",
+    "sha256": "246e3a09baea5bf3fe7626aab098f896d3a5e413075d30028a436c82fc3a7128",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/Symbol.species/symbol-species-name.js",
+    "sha256": "46933a2e57050220093c2a230db790babad0f436e2a5acd637bebf0de5d90db2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/Symbol.species/symbol-species.js",
+    "sha256": "ea32e19af95ad6989d841e89a2be65f59df220f11838196c11825da9a2caf8a0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/constructor.js",
+    "sha256": "d11ec636e5accfeaa949e89a60e61004b24a6fc093b7ce03760a07fa92c527eb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/length.js",
+    "sha256": "b5de70ec3ed3699ad2c519941e9ffd09528feed9b0e386ca3733c32c01f39969",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/name.js",
+    "sha256": "b83347dba6d751d525029bb9482abea300a736c7ccff72ec6f34b2068d5fce41",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/properties-of-the-set-prototype-object.js",
+    "sha256": "d846ae724337ad0758556c17afabf752513af72f15435faf6b46f97927cf2fd0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/proto-from-ctor-realm.js",
+    "sha256": "b0fd81243bfc37d6db86f7ee5942645615c5a1954956a49bd0e5926263aa7ccd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype-of-set.js",
+    "sha256": "54e5c81e2758db28bde145c74eb17fc5b8a71e3132790ea8d0d66f05a1853822",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/Symbol.iterator.js",
+    "sha256": "da5c07dbf22c2428d9173a734e372b3862b10d3da84e1739fd21bef14814601f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/Symbol.toStringTag.js",
+    "sha256": "8c14116431354a86ae0c323e8eab5c88e2d4a58a7b6bacccab0941f955adb0ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/Symbol.toStringTag/property-descriptor.js",
+    "sha256": "e30c028fcb214a497a8bb7d51910fd34c9a739156c56d1b1253e5d8c971dad1d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/add.js",
+    "sha256": "e3becc9e4db9170f80df69fb8fd12a53201c642b92fc638a3c08f26133054f87",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "30922ec3014ba55480905ea69ee048aad57d73f2f9cf288dd1edc57ecd5d801a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "2099b8be8f9c979ded16aeaed6f09c154ad6cf5abb910ad6011483ed978e52d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "e6603c04287ff98b1d4835633e5868da47c5b8dd712cff7101bbf6ad0b879ba6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "40e431698a6378e08b633a1f49da895446126f9c914773afc519f6417759341f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "49aca6ef14d8d1cd48ec3c81d70c76410b97a30366413a1f1ed8526dc849c96d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/length.js",
+    "sha256": "8e7c49782c6cc1c825e64ba167294e60bac2a3a52a37da6339a244475b93632b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/name.js",
+    "sha256": "10c1f5484856cb66e53189c7644643bc23b2b8d252717369b670882a0b61efcc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/preserves-insertion-order.js",
+    "sha256": "288cf23b2b5e853dd3dc806d75bd5cbcd963e05a42a49a69c31fd2e73564881d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/returns-this-when-ignoring-duplicate.js",
+    "sha256": "f1299affccbdb1d2c58da1650e1f1172b245b96d07860c3f40ed2b43796d352a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/returns-this.js",
+    "sha256": "2980f032801a14d3f7f86e96658c8d708c5816b26b9a7931ae29d4f46c5c0c0f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-boolean.js",
+    "sha256": "a69ef8e3e18fec0fe0ea38255f41b52ee2ee1440466afb9494a03527151e897d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-null.js",
+    "sha256": "c247a5afaec48a1095e246ddbc2a988c15a3ef559c8b2479396bc5f0a9ae2ec1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-number.js",
+    "sha256": "6c3edab060f761e7428fabf58a54466545979c9bf57df828e6e6fb726be2fd9a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-string.js",
+    "sha256": "4e9d5655f1e6e94786dccfc194a58f05ffefa68fa56e1fa28d591e4436a91f68",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-symbol.js",
+    "sha256": "ef852e514521d548d8f6f10354c88d7cbe8f58133e2c296cbb793a10a445bd6e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/this-not-object-throw-undefined.js",
+    "sha256": "d60eb412469b82b7408deef66621d4ca97aec3de3d444cc9542db1d98bb2d2cd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/will-not-add-duplicate-entry-initial-iterable.js",
+    "sha256": "db15b067316e474082a0ecf32e074dc46af11a9adeafeafceac1bd8121280cfd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/will-not-add-duplicate-entry-normalizes-zero.js",
+    "sha256": "7e27e9af5acb6452c12f33a6cfcc4ecff64075c663924b6b5bea80b36061bcf8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/add/will-not-add-duplicate-entry.js",
+    "sha256": "14b008027747adb7e1311b4e2f884de0b4dcaac41ee063e2200e2f5797cc0e14",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/clear.js",
+    "sha256": "6d2ebeaf1f6d2ee2f50e972ae7340b7be9664978a8a84967554dce18413ab432",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/clears-all-contents-from-iterable.js",
+    "sha256": "d5617ee6d2f419ad33298926f230af2848e8b764fab077563855caf677c0a8df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/clears-all-contents.js",
+    "sha256": "ec82915747b760d2261e93908cc5f736840d28454c569d3dc33415323c3e6d6f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/clears-an-empty-set.js",
+    "sha256": "a6738ad687dce49833497a27b5c2afd45f351b9bb55ab9cbd71b4e079630ef16",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "9cca254f8098cc85262c5ee92d41c7515506f72c57c2893d9756f48d92cffe12",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "101d334ddd5f68211095e6bc3956cae8ce290ef57e2abadee76b5fcc04e75947",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "154a76910e401781d23db83fe034f2da3521cadf1e27b21fbe2373a3855c5e76",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/does-not-have-setdata-internal-slot-set.prototype.js",
+    "sha256": "f5c39aa6dc689d73a6e38d3010a3944046891f58713ac28982eb3859dc7dcbea",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "425232b63817d8c6b0fcd7fbd408b47ed09e8a2d6736fef281bf21cbe1f1e93d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/length.js",
+    "sha256": "17f2708ef852e9fcf1b793c04afc6f22e766a02fee48f87bf7957fe60d59d2e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/name.js",
+    "sha256": "f959beaacb22ae179e7f25ac8e8ae2143964d12733b8b039654db7a7d6079de3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/returns-undefined.js",
+    "sha256": "2ff7e000ae6ac68aaa8b74bfb7384d991ebe0020da60b02782fcab19041715b9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-boolean.js",
+    "sha256": "2512165ed72a4ce45a5e0ffc28cbea5a5a9907cc61523f35b40ad3318c8e092b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-null.js",
+    "sha256": "7c5548ce4290343e394e9fbdb73b64d1860d68a8b7ff63fe959f3cb559413be3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-number.js",
+    "sha256": "965f4857a334db42b08ef6d88b40726e2c3fd5fd70f5a06a0315a6a2e576c7d7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-string.js",
+    "sha256": "78b2b424eea1c76b265d315a2b43f349625cb0ff80146891d4e17c3cd74d7b60",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-symbol.js",
+    "sha256": "429465125fab8d77f27f0384fafe6599e07cf51288c1492229c9f855a2988ffa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/clear/this-not-object-throw-undefined.js",
+    "sha256": "316b3a9f6b81d0445955b9dd52ba1b20ad737e37a892cf666e14e725cc8806d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/constructor/set-prototype-constructor-intrinsic.js",
+    "sha256": "16bb844192cb9653ab209c17d6980370cb839227747922e6d157130314bf3e1f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/constructor/set-prototype-constructor.js",
+    "sha256": "786d1fbee07ac9c12ff0fa0dc5516f6f437b436437cdc1e1c7f6098de0e371d2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/delete-entry-initial-iterable.js",
+    "sha256": "4aab24582d62751711f2a77556abaf57e4b2c4ecb563b0ccc34120dd86e1fc74",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/delete-entry-normalizes-zero.js",
+    "sha256": "8dab6dc120bc30ec6e0cbebfff1b3ce4804776998a2d8091e592281e1ad75819",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/delete-entry.js",
+    "sha256": "1b039389fadb66badac802b1354822361ab1daba9b2836fc23dfb05f49840e31",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/delete.js",
+    "sha256": "3607750db765c3069e02fe59e24a7c5304633be0c40f9282337052f25bbdfd76",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "628df66e49c1588270d125df1d89813fd3fc70b3d74225340838b4fcf2db52ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "1caec9bcef58d2ff69ab0d904086323913bea2135a31855c8d864542a1504d02",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "69b9836813aae0409727a05ffdf7a56842c16875e1c333e60a76c704f5af4982",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "09509d6001caef591cbddf7b5d984308ee59189b0c59c024e8f318dad54988df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "d5fb514d08db444ba6f16d94eadebe2589a7a945d74f16754f34096331248c02",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/length.js",
+    "sha256": "916484dd088ade742269ed01b312890bfc72a2c7b2a13baa4ab7f61c4810bdf0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/name.js",
+    "sha256": "c81bea81eb588369ac9d8644d629c5f2d535ef8f85b3a894907c7c0734fe6a0d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/returns-false-when-delete-is-noop.js",
+    "sha256": "ecfa0cf5fcc2feca8f23bb34dba205f00a6511e62368bde1f5caaff6076abff0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/returns-true-when-delete-operation-occurs.js",
+    "sha256": "7c61a41d72625d391b5c6883e1ca0f4ba48774525994d99dcf2f5285b1aea016",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-boolean.js",
+    "sha256": "79e7d49390cf50e5bbdfaf3363fe63454d57d657a75bbe43d9edb1c70330a5ae",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-null.js",
+    "sha256": "296d4da5b9e9d665689c83d9c536645a4fdc2a2c07bd9c198a478569824c595f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-number.js",
+    "sha256": "aaf9cf6b0b8059ab72acfcc2f30bd5b35f9f74ac9d1fea2998f98bee678d0837",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-string.js",
+    "sha256": "d2363b0842d2add0f577075543d1892bd26db19a3198cc42048f623c1acdc3fb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-symbol.js",
+    "sha256": "35079724981cfeaafc77141107dfaee523594eb8c63f1e29151f93cf24f9adeb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/delete/this-not-object-throw-undefined.js",
+    "sha256": "f4cc4e62d0f3c0b7e33726cfb2fe0832f36431ac918d01766e7ced2973c70e86",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "1ccf1b6b110b4c2d53bd0725fc384fde7a109e964e7284581b33c22c85523b3f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "9ebd53111b629272391d95c87f47e2ee80a4c4f9530f6be5e2c4528af48ed4e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "37b4f6bb46503793841600b90a98da70032984680c851bb4b8d55112110e0d8e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "f2ff92834b73b03b15fece97622ce7c1774b58740fb54fc901ac2200e8fbd2bf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "6e356f129e2b049217b997c303364a062970ab21a06d1d2a91a729211b041423",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/entries.js",
+    "sha256": "46a665aef134c376fa32342ab4d22b31b9c13caa9746a67fa97cd48cbb8646b3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/length.js",
+    "sha256": "55b6d0cf677201528f19239a6270d0c2f7f7aeb4291ef46823d6301edda886d4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/name.js",
+    "sha256": "d6e1be256139c93610257e5d44d978c404375a2946c17f2735aebb1a1c6a9e4b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/returns-iterator-empty.js",
+    "sha256": "d4f30fecf83ec25955569d88a39b244dd1941680dbb8ed64689ccc1f4aef5090",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/returns-iterator.js",
+    "sha256": "708f2335a4caf5eacaa3c55df6ad086e296b4a90c214c17b6829e8c07a21888a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-boolean.js",
+    "sha256": "6479c5fa2559e496e77c0ead4a05cb1830279de2adb1895ab5319eddcbe2c0a7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-null.js",
+    "sha256": "17454db4adcb47932ad778edcfff74612569857c1fa81230f5a09b99a2963fb8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-number.js",
+    "sha256": "a925ad4ed9b340709ed8cd7fe8acdd6c0bbc4ac030081efaa1a9b29d934cbfb5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-string.js",
+    "sha256": "4187130b14f177e9d81b3434f41348b82d0ae204ecc57e79e7d9f5fedfe0e751",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-symbol.js",
+    "sha256": "ca8db1fe558017c575aabfff5a73fcb645f0568184e0203d157206c3451bdcba",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/entries/this-not-object-throw-undefined.js",
+    "sha256": "f304ebddaf961d5c256be0a130666a3b4eb6f7f1ed17b04bdb5d2c4dd3424ba7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-boolean.js",
+    "sha256": "ff07d3b172229cfb15cf76f88e9107df9b75da7d1efd7666c01248116c359c60",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-null.js",
+    "sha256": "31d93461fe238956ad9db8aa50fdbfbb55e189e78ba221e73466944372c68378",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-number.js",
+    "sha256": "9f0cbbd97e01141c62b1f2ecf7833cce30552662357a420cb4e1e8e59d044a12",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-string.js",
+    "sha256": "e39ee4cdb41a6f3576b074aa61ebf1f821e5455fe8e83ac1a67d5eb4a5fbd3e6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-symbol.js",
+    "sha256": "a7d84341cd1ef6455daf51ed03e57a28b9e213cd99c4b0d2200df6bf7ab91096",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/callback-not-callable-undefined.js",
+    "sha256": "b51480364500fbc6594a7fe096facfb2ee156b2237d843af0df6ad4028f90a1a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "ebdbc4437b81805a87291caaddb95620f37db458f6b2a3f1bf60a516d84f8b6c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "a8e2ea31b52c6aea87a6ad44597f0e846a73583d43f86dd9a1266897e4d11a2a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "aa24ba3933ab820577c03d3ff319633361b2699ad69c3ffe5e47474171c8a568",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "825ca75ba37afd18ca5da39a3f426e9e490fb81013bbe6c97b3e7b96fafc9f09",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "81033a5dd2f29c29ba05c0792309bac8e2f75675af17fc7dc8298151db613e1a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/forEach.js",
+    "sha256": "d2aff97936c546b83211e0b7753feabe29b3382db9f9e9f43fdd6c30734e2969",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-in-insertion-order.js",
+    "sha256": "15148f8ec7ceb18d23655ae73048048481839c56fb729aa2cb6a512eb07fd974",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-in-iterable-entry-order.js",
+    "sha256": "073a52ed289a0591c7854c1881c2b8cf1bf3c14c0e1653f5a999253c12d70b0d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-values-added-after-foreach-begins.js",
+    "sha256": "845af320de7cb8a6ae9ce650c46e3c4e5913e7b405de7079de1803b83dfb9d5e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-values-deleted-then-readded.js",
+    "sha256": "6446976cdc4d715dd5f4edffa21a6e5351e9354b9f7c27cd1a649beeed14f2df",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-values-not-deleted.js",
+    "sha256": "107e306da0e1a30d5ba642137e452e24f62db916b82dca1752dc679f5d840212",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/iterates-values-revisits-after-delete-re-add.js",
+    "sha256": "e29da9813435cb72606a4056a15b57d4da121597a99de856989caf567c005f59",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/length.js",
+    "sha256": "54e238585361cc7a6c1535164e0d5c4ebc85e1ca97bc5cf6655a392a9a0224a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/name.js",
+    "sha256": "fd537f03c70cb33384939ef7090cea4329a6b39b05a39c55f3d3d403d4800630",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/returns-undefined.js",
+    "sha256": "e57cc24dfefa0854a098cbf7a075af0b4e4b08386ce4b825e173c07b6f2686b3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-arg-explicit-cannot-override-lexical-this-arrow.js",
+    "sha256": "fe3adb04f16768e136e1d67a90ec1982df84780241a47d8ec0d048c9cd9d1e6a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-arg-explicit.js",
+    "sha256": "75c38efad8bdfa04ed9cea4beb1e4640f8e0374b30218074f78a2e8eb9a9537b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-non-strict.js",
+    "sha256": "d5ad7f802469753b9bdca9f29a31a979315390b16c4997f93ef277e865a16c15",
+    "variants": [
+      "sloppy"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-boolean.js",
+    "sha256": "985602343dc4146ec3b449ca33bd8bcdbf2b75084f205494dccadc87aa52e622",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-null.js",
+    "sha256": "3286b303b7046efc8a4e0755aa1dc3f99fe5db550beb23f7471e54e4f3a12ae6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-number.js",
+    "sha256": "0d49dc59c653c150778e5c938357fee9474d4945d22ff01b792245ce1f4b3810",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-string.js",
+    "sha256": "f17ec75a056540d74290edef5052f4e94ba31a5f4b0b41401eb7c014816b9fb4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-symbol.js",
+    "sha256": "31c16a8d16ff611d1f330004b36711b5fa06571c65fb89ac380e352cd6c3e784",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-not-object-throw-undefined.js",
+    "sha256": "68a0fcd345eaae9e0e3344e6792a781fab65fc93308faa4d5daecbf3403620a5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/this-strict.js",
+    "sha256": "ce85d761b09072c79cb03cb839a94fbae5f41f6a089cc7763e51e5bd59b13bd1",
+    "variants": [
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/forEach/throws-when-callback-throws.js",
+    "sha256": "23b4a3ba95216176fc892fb35b5cda9808b4d9341ed7ab7b3ba967bbeeec11af",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "047afcb93cb4dc9779c6fb197e8bc80374e330aa41aab8fd75ba11cec7c024c8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "6887fa8917c044ba77ad9a82ff9fccddc16785e99d29e8fb85127b2491013cd5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "ec79f6f850f727e390775beceb751bf72596054afc9d59e4d54bd731bbe1df3a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "72debf361d85e80a71cafeb2654aca33a566e63af578044c5ab4cf3531c72dec",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "bf5b3d26faeea2a681735dd6c2c91502ec864be4a95aaeb10af4e04e5f6e2463",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/has.js",
+    "sha256": "d0b8fcce184f4335d470852293513f3a4488f86e7ba907f0375723da0a9cf58f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/length.js",
+    "sha256": "92f352f7ef9b90b2508cc10dd0982b586394162b93532d1dbc6dce15e5940935",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/name.js",
+    "sha256": "c3e230a571bca9e42e2c3bcd826f4e6fe4ceab5fd3373770f27ee7f9c464b4e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-undefined-added-deleted-not-present-undefined.js",
+    "sha256": "0d1c7b94fdb8ae72b87642007587215ae979e64b4404b7af6ac801f3067cc895",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-boolean.js",
+    "sha256": "94f8f2f228ebe7dfa5c22a19f1059e45147d36eef7bd2a6b36c39e76b81ef748",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-nan.js",
+    "sha256": "e3cc6cb361fcc5473943455d648dacd8021623ed413d7af2f2c51e3d205d85c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-null.js",
+    "sha256": "3c23ba47b4797b35fee15ab1a78bd2fdd32551ff68ea9144b94ac2efa27d0207",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-number.js",
+    "sha256": "4f2b9c77c80a4f8301df0dfaa666c756f2cdd6d3123ba5d8bc1aa3a950217600",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-string.js",
+    "sha256": "87f3666375bb5b05bfb602d57fe4f87040f9cf66a3036df897b18fd54f057e65",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-symbol.js",
+    "sha256": "e984bf8e5477d1b25eb5f59123eecff0dcdbe4b7f64f62921eb0572f0faf6185",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-false-when-value-not-present-undefined.js",
+    "sha256": "093eb1c861d6b9a12dfa8128686c5501b8bb2f54d262dacce4798e6c96b6337c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-boolean.js",
+    "sha256": "8c744c7c2e3c59717bd6cdbd37069c198cbb975a50144293309d789c901a4abf",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-nan.js",
+    "sha256": "271bbaa3dda94825ae500cb3471042f7f8a1088d6a0ef1d0ebcfeeaa7b507c22",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-null.js",
+    "sha256": "14b518c415b42a3a59629279ee9af0e7647c3616fdcb1d6e45b75595b3ea5fff",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-number.js",
+    "sha256": "3f64c1d0bcc430d571c591e9d767852cc27f81e591fe0a33a0df55a2d834f8a9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-string.js",
+    "sha256": "1b4b3f67fd2fb5ac2217346ecc02a4019717b585342e71a78937b6a14dc3321d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-symbol.js",
+    "sha256": "e2fe510613c44fbde01d869f18838bddcc5eeb6de7e93803b84c407788c6aaf5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/returns-true-when-value-present-undefined.js",
+    "sha256": "6f52a67b80b952acad63bc4f432b3a6cb8943201ca44da6aed8aece3c339093e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-boolean.js",
+    "sha256": "313d1ffec13e3dbeaca10ce600c0f38c43e444e3f1a4e8c2b6b14890bd8399e1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-null.js",
+    "sha256": "e45d2b32265c2c881ec0057d76ecc93ff341269ab0f2a991d08d7aeb306000e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-number.js",
+    "sha256": "0a133dc5806e34867b99f5eb91fd84cbc0302a6b81f9c5600f06bf5fbbe7ea55",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-string.js",
+    "sha256": "d2e57366cdc1df520a92a7140d42d23a8a68feff1c23ea11163f5fdcbe852fb6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-symbol.js",
+    "sha256": "2e49842c8ca1a06666b292b19626c34c92fdba2aff2788c18f7e434641222549",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/has/this-not-object-throw-undefined.js",
+    "sha256": "222b579b3fb47834aeb31e0a149ba1719eb5731b54f4a0094303429acce8a7ee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/keys/keys.js",
+    "sha256": "f94bad7ae5fd9610d8a05c5172cee74a64a9c20fb35349b0840bd4ff20ac485e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/set-prototype.js",
+    "sha256": "b98091b4078a2d014086c5b4b7e3edbc3827f2d3b9c06c8593891eaea661d2c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/length.js",
+    "sha256": "7c900b204a610cbfc2fca4815b09ed122c716cec732faac61ca94c8e0bd49faa",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/name.js",
+    "sha256": "5bc93e03900b36e4b488b45407f4e191713bf6b4c6cf532078ad940b1a558b41",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/returns-count-of-present-values-before-after-add-delete.js",
+    "sha256": "f734bd71f762c40301b981feee4b0ac66e0941cc83eeb962ee54d70473e32fa2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/returns-count-of-present-values-by-insertion.js",
+    "sha256": "114203177d5dcd09b7725387dbcd661d2311f9f88a354dc4b30e36aec6b6c331",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/returns-count-of-present-values-by-iterable.js",
+    "sha256": "b23b102d785d73e7964beab299c8d1a6b4194864901bc885c77c6d1f477cdc81",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/size/size.js",
+    "sha256": "0fd32bfa6ff4a39860b6ee9c60597b612283dd68728220182548c8bdd74ede79",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-array.js",
+    "sha256": "f5602cf7a08740e428853f1000502470fcabb1398b0079460e637b526f384ee8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-map.js",
+    "sha256": "010337328b7c3512e8e6e2f8d77316bd91d87c0a31ef16bd0cb15543344a7b69",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-object.js",
+    "sha256": "4d8ba7a176e1aa2a2c0ecc76b64aeed3a06aca7f9906bd1e59bac20852f0f3c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-set-prototype.js",
+    "sha256": "aa0aa861879934489aa1682e9713e0e5f4ffebd3047ed013c53d072e3b5dce54",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-weakset.js",
+    "sha256": "3760d12ff3651cccbe071a5a7844e6f6912453bb02d0be0ab76f353ef51a08fd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/length.js",
+    "sha256": "9828e683b11deb116b7370d15675089e9af021897937eb24752d864fa06b1b63",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/name.js",
+    "sha256": "aff52aa08577f6f8236fdbb4d5e6bcfe791ec0671812beca7c7591c127156725",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/returns-iterator-empty.js",
+    "sha256": "308a5f8a7c1a5368ec26614550a0368884158c1b78d25794b7e6b75bc56dc853",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/returns-iterator.js",
+    "sha256": "7ec7f614f0f978236db2d471c97d9d4430f9c43ef05ebbd2f0633b13bebb21ed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-boolean.js",
+    "sha256": "748d2acaed0797044a2eb386be5adb180386e652f6f079f4f0f96901e215dee1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-null.js",
+    "sha256": "8ca6da64ab664dce5691319bea3c038a038af005c6c7cf0f63e7b7e50f253c3f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-number.js",
+    "sha256": "73a1b2fdc2243fba87b7d4efc2dec943761fadbdc9c5c34249f5b0e2add8945c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-string.js",
+    "sha256": "85e154123bad1bbac8c54e0eaab72c069a905f1eb955036518e27d2b02d51fd4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-symbol.js",
+    "sha256": "9bd58da5538eb14f0bf51113bf6e494de24c33c8585d2db8399b70bc26d55ee2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/this-not-object-throw-undefined.js",
+    "sha256": "76071b58c288097e288f003f9fa4bf0cd6cc5693c3d9141a3fe84d66a0d7a23c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/values-iteration-mutable.js",
+    "sha256": "c5e4ae8cc0395d5d647f65a3ff5385d253f49288a7ae21c523fb3a1c54555f3d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/prototype/values/values.js",
+    "sha256": "c583dd5c69cb5a539bbfb71b3fc5b335635c3e3155d17307d7f5c7d01e8c34a7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-does-not-throw-when-add-is-not-callable.js",
+    "sha256": "6e2bc0ebe6b70d2c95d5acd3d3f043102e158547c2e9f52410b17295a240b03c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-get-add-method-failure.js",
+    "sha256": "6b2898e48adc07678ffb579c8bba76410fde49879e8f88003d3afa7598d5679b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterable-calls-add.js",
+    "sha256": "cce1535632d8e13d2971d5d7aafad1006eb3b08fe6cf59192d2676e225e014c1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterable-empty-does-not-call-add.js",
+    "sha256": "9967a2fff972c0e8637f89faa828361d1087b815748b900ca78c66d38cf81695",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterable-throws-when-add-is-not-callable.js",
+    "sha256": "e8deda95520e275977f5a3313af75ba3df9244649bc6663411a7c9b9d561ec41",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterable.js",
+    "sha256": "567dfcba3cf556c1758c08b630dc1f2be9f095295297006a6b931f8b3a9c1623",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterator-close-after-add-failure.js",
+    "sha256": "73aac2ddde1cb6e0181dcb35ae2eb3d868c49f6135662fb5e38a2457cafbe7bb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterator-next-failure.js",
+    "sha256": "93a31383bb9b47d0beb9ab41df3c637890b344c14db27a14e7148910322478a5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-iterator-value-failure.js",
+    "sha256": "6892799a821843d9ab073f02bf61187be11c3de3ed4035c7a91beef93131fec1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-newtarget.js",
+    "sha256": "bade86ecd804e8cd4e699bd69ef921f182f84b3b6183dc5fb338699666b1ab3d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-no-iterable.js",
+    "sha256": "4ede11ebe662218571f4258610565a812f08cc818b99e00e9948354fd648a563",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set-undefined-newtarget.js",
+    "sha256": "c75fd1f75a5ee0db7c724c00eab5879679a5d540f74ba53c4253610c5797332f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/set.js",
+    "sha256": "b98091b4078a2d014086c5b4b7e3edbc3827f2d3b9c06c8593891eaea661d2c5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/Set/symbol-as-entry.js",
+    "sha256": "510eba122ce9c9e191b840a83f1e8a1c55b57f62de98611a0de883155ccaf403",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/Symbol.toStringTag.js",
+    "sha256": "50c43c2d4653a20593c6dff184c0a6313863bccb7c76e9a0ddb60cd59f3790a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/does-not-have-mapiterator-internal-slots-set.js",
+    "sha256": "cf54733060485c856a1aaa1ef1aa1082ca0c398876942f8091a75bd380bf4437",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/does-not-have-mapiterator-internal-slots.js",
+    "sha256": "0c6d9aa5c2c27882a3f8bd400d472975e43a67c778d334ca10a4082e8b97aa64",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/iteration-mutable.js",
+    "sha256": "b16e45afc80a50005416e66a90cd0929c56901296c1189c5390f4e63b993bf62",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/iteration.js",
+    "sha256": "5464be018e05c76d18447fd7fc42a2b89e42731bc5a6493e76ee81d9381c6913",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/length.js",
+    "sha256": "4b4287396668d507a909e51c579b2e8b7f038f443e78bac4cc971f37a39542f7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/name.js",
+    "sha256": "139dc8416a6e6bc6e174664fafc26e746f6ed7d2da23e08d25a72b6c362472d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/this-not-object-throw-entries.js",
+    "sha256": "1a5967c42ddf28f542642acc70850235b7651bee23c53bbd028f2d099eb017ca",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/this-not-object-throw-keys.js",
+    "sha256": "4dc066785e9f592af16677d353333685c630f8be1e5db47bf372ea4f8bb8d7dc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/this-not-object-throw-prototype-iterator.js",
+    "sha256": "536c2ae56edc70367316656329e962d0b4dc36d933e764454b033f12b1a86338",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/SetIteratorPrototype/next/this-not-object-throw-values.js",
+    "sha256": "2eddbd5402e8a95639231f04855625bf8e3da8cb9bedafd9b32df2c4e395b7d8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/constructor.js",
+    "sha256": "b553d6637093d36d72fc94e2aef4def7a5d8ce94811cdb1adf840b332ebb24a1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/empty-iterable.js",
+    "sha256": "64b0524f56793fc6ec434402a73b7812e20a0596d6c58ebd959bf1321aaf07c2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/get-set-method-failure.js",
+    "sha256": "c1564d9b430b034ed48f37be933393b260af51b1d0b95f9f720f9c317d0f8923",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterable-failure.js",
+    "sha256": "156e7b725c566dbaa210b719e0f469dd9f4161dd181082c1e2f57c4d5cce648c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterable.js",
+    "sha256": "0fe15a60404e64810d5a2d17fc382ceb73a5e4a8eab76eb40fdd297630d7f6fc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-close-after-set-failure.js",
+    "sha256": "59f2e9e79a806c53eab5c7b688aca40ca54ef882507e2dd8a55c1410625616e9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-item-first-entry-returns-abrupt.js",
+    "sha256": "d8af6f96c7038309bbb480d418ae30100baa6e2e45222dbadd370e1e2556686e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-item-second-entry-returns-abrupt.js",
+    "sha256": "21f2ff0ac824ad308fe18cc9299892ac64687afc1569b90560394ef71ae747f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-items-are-not-object-close-iterator.js",
+    "sha256": "43022ffb175707fc0a076b7b695372a8cbe0f4342ece8fb3f743f948e930a752",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-items-are-not-object.js",
+    "sha256": "3fc21f50b8d04d9a6b1705f5fe33735c4f846f792edf8ed3ef075c226fbc5c31",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-next-failure.js",
+    "sha256": "28b4b92338926d23d44d3da456f6b2fd236ab53a499eac503b61a2eb89507403",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/iterator-value-failure.js",
+    "sha256": "1418319c0428de729bfa1ff720178f4e51521f4083daff7d723c38bc55985a66",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/length.js",
+    "sha256": "75397b79ee84c420ca042547bfde2878df310c10b5836027b7d7d173fd2d202d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/name.js",
+    "sha256": "76a2c41a7ac4b4c7c050c4752f2b862fd990d5b2e001eadd1fd34d47843723d3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/no-iterable.js",
+    "sha256": "7a36abd23c3eddd056ef3a870b81d78fd3e02fc7dafa999a66b2c9a65196581e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/properties-of-map-instances.js",
+    "sha256": "1241aba5462bbeaf24bcd9deb49cd553e3e4b1b9024e3ef09733719f030f9cdd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/properties-of-the-weakmap-prototype-object.js",
+    "sha256": "69f919068b78aafc26c5dfeec6203e4daa47a748b83f8f2d932572a68a9401c3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/proto-from-ctor-realm.js",
+    "sha256": "397d442a54733828cfe38516e03cce36a98f2c08caadcbfcbd386cfa092b8161",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype-of-weakmap.js",
+    "sha256": "5644db715289e77eaa0174021d5184d3366a1aa1c181f3f4ffc2a8463199717f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/Symbol.toStringTag.js",
+    "sha256": "8cf55501c663c0b683992cf4ab29adf72049d6837ab5084a2322ae30079ea2ae",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/constructor.js",
+    "sha256": "c60cb389391a4477a2b5d88115064312ce3b3fe7967255bd1e52a15708c6bde0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/delete-entry-initial-iterable.js",
+    "sha256": "a6d9fa1a6ca9c73c97defed96fd6eb89e9c391769984a000a3f46eda4843bc1f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/delete-entry.js",
+    "sha256": "296f3b9d89471a58d033d39c8e9273328c29b84f19b8273f3b36b768a1ba6ffc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/delete.js",
+    "sha256": "77531632eb380726ed6866be2ddc775384d3470e447c6114f6ab7d58b8e6f77c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/does-not-have-weakmapdata-internal-slot-array.js",
+    "sha256": "1fff3aee8d155fadd2ea22370a8d3b57f91bee36a94774a12dc25d419c1c763b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/does-not-have-weakmapdata-internal-slot-map.js",
+    "sha256": "64e43620e5959aba127461046b7e2b6ea6a1d10424dce0bae8058fe8cbe9baef",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/does-not-have-weakmapdata-internal-slot-object.js",
+    "sha256": "2dc753352394e61cf48e308e53ad2529eea6eee8e74dfa3b547127cc4a9217b8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/does-not-have-weakmapdata-internal-slot-set.js",
+    "sha256": "8422bad504d60e75024685e788a959d4debd08bb91bcaf4386a93c1935c297f7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/does-not-have-weakmapdata-internal-slot-weakmap-prototype.js",
+    "sha256": "df8d41e3a5672f86a4857a18380a38ff5ccc94d5366bcb7de16e8221632b523b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/length.js",
+    "sha256": "2cf240404b8e1cad281f68be892d8197a981c139b7c0364322146ce5bc46f055",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/name.js",
+    "sha256": "cbcbeab746812b48588bb2f64c5a51aacd36fa6ab6d1fa498729295ca3d1832d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/returns-false-value-is-not-object.js",
+    "sha256": "0744aa5d60bed92b94ce1f08b7451c8e5253348bfe42d3b2f0f6e4abd455a12b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/returns-false-when-delete-is-noop.js",
+    "sha256": "ffa5015aee173d9af86ea1f3cb488921f96e664b0fa4e72383759e93bdb08c64",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-boolean.js",
+    "sha256": "98550ef45094aaca3d64c1291d5c34b9c2e72600550dea4f762dc9ab0df3b250",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-null.js",
+    "sha256": "31e4721ca768fc40c0e6521427a6de41c629fd0b6ce8674fd5303053535fe727",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-number.js",
+    "sha256": "586178f76ef2892d5a1ca8e5570135ea73aa687c8cc4dead8677aea5c7536ee0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-string.js",
+    "sha256": "a9356fd1da8c4667f8da684fd9d119cc3a261fee11b004225402a9389df77efe",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-symbol.js",
+    "sha256": "45b78de556d97b78a97859151532d717cfe5db6656b366adb5774fb0f17168c0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/delete/this-not-object-throw-undefined.js",
+    "sha256": "a39c74f68dda3771c0124cc76778e746ad80271904f1f976945bd800be7448c7",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/does-not-have-weakmapdata-internal-slot-map.js",
+    "sha256": "3862e1847847a4c385b21739d5d8a6b9fec103b106114d4a8f0e19e1354e7eed",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/does-not-have-weakmapdata-internal-slot-set.js",
+    "sha256": "af8de23a0072edf7170b275009bdf75123029e62c062026298b0d5d9fcf7ab33",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/does-not-have-weakmapdata-internal-slot.js",
+    "sha256": "25de0ae3ea61d1f3fc6fd8a2427a957024dc759a132bb23993e3b4b385cc7e9a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/get.js",
+    "sha256": "7232aaee056cb195e7e79c0f3c1abdac3011b61a2fdac4bee7f79538435228b5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/length.js",
+    "sha256": "6b6d1c358f0769db6de7a9fa9d38852994e7e6ccfe6394653564c86e8261556d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/name.js",
+    "sha256": "3288c3884271e9dce619702c64edc7bc7676c201385c67ecd0daf9812d8d2aab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/returns-undefined-key-is-not-object.js",
+    "sha256": "2c777afd19a393f54cd5f8e6b856182099b20f5e573894a8cfef96b1c63cc9f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/returns-undefined.js",
+    "sha256": "e84d1baec3eeedd91627c4acc7040fe1357ea42cba53d228bfaf37d210117d3f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/returns-value.js",
+    "sha256": "f2e660218417cf4e35808dd186fde3fe4acfc698c81f0c4bd3bff1f15e61e45b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/get/this-not-object-throw.js",
+    "sha256": "e16975b6926575e015f35b6973ba54962bb2caa1f9a8b0d99f04368770ba887e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/does-not-have-weakmapdata-internal-slot-array.js",
+    "sha256": "e7406d39ada827c33100b903eb04dabe946c82f81625a569b3ddd75452c31320",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/does-not-have-weakmapdata-internal-slot-map.js",
+    "sha256": "9b5628bec652b9ae4c155f1fe88955f9d9d84eb123dcc359f93cb431a8bd90e8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/does-not-have-weakmapdata-internal-slot-object.js",
+    "sha256": "7c46b4ca50d69c0c1af74005e1cb5f143f9f85a1bd1499bbd5ffdf53e7afc917",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/does-not-have-weakmapdata-internal-slot-set.js",
+    "sha256": "8aa678209fea207821b1c26a747569d760ebd3d321281708d71e0e651ea14258",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/does-not-have-weakmapdata-internal-slot-weakmap-prototype.js",
+    "sha256": "338da46fca2cde95193573218aab576a6a9bd5ca8c763a0ad344a14d91d3c3bb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/has.js",
+    "sha256": "fa52f5edf0a7d5661fd22b6a82a4508742e1ba53da1d063b03ae64d36860be98",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/length.js",
+    "sha256": "a05b0831197ca101e93f56e9fdf93fb4a98d1ca036cfa3a97825edd0d41f92ce",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/name.js",
+    "sha256": "975e1793b22a469e38b9ebde65d94c2d395b731b7442ff33986ed5834ff63565",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/returns-false-when-value-is-not-object.js",
+    "sha256": "091cff2d9f7e8dd3db11efc5aa12d94f8d8e53cd51357c066138c1af71e040db",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/returns-false-when-value-not-present.js",
+    "sha256": "7beb68f2b3d57c1e1c9caea1f8eaa483b3d34f444a567c0f783bfd24110715a2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/returns-true-when-value-present.js",
+    "sha256": "6c472017d6a2b1dbc137a48975e9b5db7fb397a47138e5f583f807bc8fd93964",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-boolean.js",
+    "sha256": "82ac03a4f0c581af09c2266cdc879ecfc5a1d3fdbbac9b643f70c8efbc0abc82",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-null.js",
+    "sha256": "037546e7e6a55cebd4c4113b0d19e4c2a52fbf516e51bd4a0f9baa4e4a6b4926",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-number.js",
+    "sha256": "f85dc25597570eb2d795388e59273969b9a5bae339aa3980239eb75035ed3efc",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-string.js",
+    "sha256": "69ac957dca9da168e21b18fbc298bee4b26b06b8b752e11526437a975ae91a4f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-symbol.js",
+    "sha256": "226c664c788f903556262b511d7fe0c655c3c54c2127cc7b139598a772542a9c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/has/this-not-object-throw-undefined.js",
+    "sha256": "cdd475bf08e77ded7814db10a237794f2356a46a1ccece6c9903dfbc5b50c0a0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/prototype-attributes.js",
+    "sha256": "598704a9efaea7c5a25f118f807bfb9574b0749b36310240fd52944760b2c3b4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/adds-element.js",
+    "sha256": "53ca8502329bedc2563c1d659c7775702fb3c200d70c375debb27ca7a4ac329a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/does-not-have-weakmapdata-internal-slot-array.js",
+    "sha256": "2a98dc2ca008e50c9d31d2fc63d54c1047ca33eb75df0cbfb96a75abbb8bd460",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/does-not-have-weakmapdata-internal-slot-map.js",
+    "sha256": "9f60c28880f929826d5a816d0c8baeec0894c28dab880dab3ad6ffc260726a74",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/does-not-have-weakmapdata-internal-slot-object.js",
+    "sha256": "6dd481e2564a6cd7ba81a9ef5e642cd1f2507be09d84662ef9d132ef187f6e38",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/does-not-have-weakmapdata-internal-slot-set.js",
+    "sha256": "e346f62b3beb4d13f0b5e688baa8a0847ce7325d8c2ad590e401b6f25711a0f3",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/does-not-have-weakmapdata-internal-slot-weakmap-prototype.js",
+    "sha256": "27e776c503c78f6915d8498987310b8e572a51744dbded6570b19b7e5156a7bd",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/key-not-object-throw.js",
+    "sha256": "3dfe3a94f17ece243bd1980059e8f32f5d149266166d964763a2ffb2a240d9d1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+      "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+    ]
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/length.js",
+    "sha256": "ff5b7f9dcce4b620cf883feb0b395b24b2624bcd352da0418c77d902c185abce",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/name.js",
+    "sha256": "d1e7327cd03994926fe430ff74a2f096fd52569b56a08c7f9a1b4cefdce070bb",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/returns-this-when-ignoring-duplicate.js",
+    "sha256": "98eb2c7db5ee0f6a6c3ccce8578230424057d06a06c9ebc701b91d9a52bb2cb2",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/returns-this.js",
+    "sha256": "25d884dd4b0a4b6b8ca263c852b1435679b29682a390af401388993b12e99ad6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/set.js",
+    "sha256": "cbcd536e45ee1ef8d59d121226f6c92c49733e594e295164c15ba8a3f13ca18c",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-boolean.js",
+    "sha256": "3764651f363be958abf7c74b5651ec59cdc59ffd367f8ec4af8b0df367d2460e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-null.js",
+    "sha256": "83e5a9a69284b3594b1dbd82ba7ab72a84cae37eed1ca71575af345b74e88162",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-number.js",
+    "sha256": "68b5102f82084f4e57e34b79b59c0711e92e2219074e7694e539a720a005ce38",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-string.js",
+    "sha256": "8cfe49ee70576a2a22edc1f9e7237cb8e61cfa4d6b964671e201ae74f9078cb5",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-symbol.js",
+    "sha256": "c1ef8380651deceb6fd14bd7f85ea0809bb14b8f4b61b287f43b9e6385ce4b3a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/prototype/set/this-not-object-throw-undefined.js",
+    "sha256": "a1485a36dd72042a1d5e847deb0db0825eb8c087d71f1f0ce6454479e9aafdab",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/set-not-callable-throws.js",
+    "sha256": "f7ddd6d321d998865fc5907eb43ff787e8ea4c68d490dc1acfe08ee97c5dd867",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/undefined-newtarget.js",
+    "sha256": "e9759ad844ef77bc94eeb7d19f41ed5fc3631305c7b5b8516bd158cb3a437238",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/WeakMap/weakmap.js",
+    "sha256": "47d0fdc8f94b1df62cf49343c1aa139b93a07f4657324dfef09ff285777acdb8",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

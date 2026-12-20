@@ -350,3 +350,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P206 Collection property ownership and reflection](../agent-tasks/P206-collection-reflection/task.md) — Ownership is different from inherited presence. The getter function still inherits properties from the current Function prototype.
 
 - [P207 Conditional side-channel membership and caller effects](../agent-tasks/P207-channel-effect/task.md) — The caller decides how to use a membership result. Its next effect can remain conditional after the library returns.
+
+- [P208 Live-key WeakMap operations](../agent-tasks/P208-weak-map/task.md) — A weak entry cannot silently acquire strong reachability when histories join.

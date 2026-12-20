@@ -3641,3 +3641,9 @@ No stable gap closes.
 REPORT-001, SYM-001 and TEST-001 retain wider input and event domains. The example supplies a synthetic label and two removal choices. It does not ascribe an environment read to the library itself.
 TEST-001 retains [46 historical skips](agent-tasks/P207-channel-effect/test262-inventory.json).
 No stable gap closes.
+
+## P208 reconciliation — Live-key WeakMap operations
+
+LIB-001, SYM-001 and TEST-001 retain collector and lifetime effects, unsupported symbol provenance, iterable construction, arbitrary key domains and bounded storage. The graph marks weak associations without claiming that the key remains reachable after collection. See the [survey](agent-tasks/P208-weak-map/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P208-weak-map/test262-inventory.json).
+No stable gap closes.

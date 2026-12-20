@@ -1,0 +1,50 @@
+{
+  "task": "P208",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "8078624cb8b5fe0618b29097bcf323bec77fd09b",
+  "head": "1b4a43ac47f78a698cc6eea9620aa867ce44a05f",
+  "verified": "1b4a43ac47f78a698cc6eea9620aa867ce44a05f",
+  "before": {
+    "src/Object/symbol-probes.ts": "89d832b1b528d5d843b9c22feb6c1cee33871b3e19508b7b288073e2ce36b290",
+    "src/Object/symbol-value.ts": "abab729ab550d4c2875a68e418ec4a7ad1cb5f86c59994210b12c9072801271b",
+    "src/collection/intrinsics.ts": "2141a2a5b531f15bcbe2169aba7100d4258a099ddde0a67abf522361ed8184bc",
+    "src/collection/map-data.ts": "d7aab468807996d2d5be8fef4b7e6a37d762b685158b0feec78d263606b60435",
+    "src/collection/map.ts": "5231fb2d42f4621f86a97b6ea5c2b2c35bbb5bfc8654f87a2a01bce4908eb71d",
+    "test/test262.spec.ts": "bc2150de134040cd5897e8b424f5c9ff2dfafe32008e5d5968c6ebdf4d093bd2",
+    "test/weak-map-entries.spec.ts": "aaae3d633c7e9e265a2e00fa39f4a933a5f8ad906c4c7712e369be713963fe24"
+  },
+  "after": {
+    "src/Object/symbol-probes.ts": "89d832b1b528d5d843b9c22feb6c1cee33871b3e19508b7b288073e2ce36b290",
+    "src/Object/symbol-value.ts": "abab729ab550d4c2875a68e418ec4a7ad1cb5f86c59994210b12c9072801271b",
+    "src/collection/intrinsics.ts": "2141a2a5b531f15bcbe2169aba7100d4258a099ddde0a67abf522361ed8184bc",
+    "src/collection/map-data.ts": "d7aab468807996d2d5be8fef4b7e6a37d762b685158b0feec78d263606b60435",
+    "src/collection/map.ts": "5231fb2d42f4621f86a97b6ea5c2b2c35bbb5bfc8654f87a2a01bce4908eb71d",
+    "test/test262.spec.ts": "bc2150de134040cd5897e8b424f5c9ff2dfafe32008e5d5968c6ebdf4d093bd2",
+    "test/weak-map-entries.spec.ts": "aaae3d633c7e9e265a2e00fa39f4a933a5f8ad906c4c7712e369be713963fe24"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen archive typecheck, 362 focused checks including collection, symbol, CLI and unchanged side-channel-weakmap. Cold CLI live object + symbol WeakMap completion true, one weak-tagged record. Verified direct package against pinned native and source hashes.",
+    "Independent fresh surveys on 8078624 and 1b4a43a. 473 files, 719 attempted VM modes, 107 metadata blocked, all 142 green active files passed 284/284 modes. 61 newly green and none lost. Native replay 933 modes. Only inactive historical WeakMap rejection of symbol key failed on pinned Node. All 142 active green files pass natively.",
+    "13 extra controls passed including seven pinned comparisons, independent persistent snapshots, symbolic deletion, conditional graph, cross brands, unverified symbol provenance and capacity guard.",
+    "The fourteenth extra control verifies an explicit stop on an inconsistent nonempty strong association record embedded in a branded WeakMap.",
+    "Two further review-branch.ts controls confirmed a stale non-empty association rejects only its own branch for both Map and WeakMap. Both preserve the complementary normal insertion and successful read."
+  ],
+  "survey": {
+    "head": "1b4a43ac47f78a698cc6eea9620aa867ce44a05f",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 473,
+    "modes": 719,
+    "green": 142,
+    "metadataBlocked": 107,
+    "active": 142,
+    "inactiveGreen": [],
+    "activeRed": []
+  },
+  "limitations": [
+    "No GC, arbitrary liveness, iterable initializer or full Express analysis claims. No full suite.",
+    "Parent reports pre-existing direct Heap import cycle. Tests use normal runtime initialization, including fresh CLI."
+  ]
+}

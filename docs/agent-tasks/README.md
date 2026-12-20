@@ -31,6 +31,12 @@ Published [P187 through P192](P192-module-format/publication.json) together on m
 
 Published [P193 through P196](P196-express-forwarding/publication.json) together on master at `4e09436` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50560363061).
 
+## P208 Live-key WeakMap operations
+
+[Task](P208-weak-map/task.md), [review](P208-weak-map/review.md)
+and [validation](P208-weak-map/evidence.json). Codex uppercase_review implemented WeakMap and symbol provenance. Codex root corrected incompatible heap admission found by independent review.
+Codex exec_review independently reviewed the change.
+
 ## P207 Conditional side-channel membership and caller effects
 
 [Task](P207-channel-effect/task.md), [review](P207-channel-effect/review.md)

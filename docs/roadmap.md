@@ -1338,3 +1338,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P206](agent-tasks/P206-collection-reflection/task.md) Check package-level Map membership and removal across a symbolic input.
 
 [P207](agent-tasks/P207-channel-effect/task.md) Check how the generic channel selects weak and strong stores for different key types.
+
+[P208](agent-tasks/P208-weak-map/task.md) Compare removal of object and string keys through the real package wrappers.

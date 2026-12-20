@@ -1,0 +1,52 @@
+{
+  "task": "P208",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "a2ac96318b80ea25281e520b230edb03086be047",
+  "head": "a2ac96318b80ea25281e520b230edb03086be047",
+  "base": "b8f79839596e794f01fc457672e223bff3552bf5",
+  "before": {
+    "src/Object/symbol-probes.ts": "89d832b1b528d5d843b9c22feb6c1cee33871b3e19508b7b288073e2ce36b290",
+    "src/Object/symbol-value.ts": "abab729ab550d4c2875a68e418ec4a7ad1cb5f86c59994210b12c9072801271b",
+    "src/collection/intrinsics.ts": "2141a2a5b531f15bcbe2169aba7100d4258a099ddde0a67abf522361ed8184bc",
+    "src/collection/map-data.ts": "d7aab468807996d2d5be8fef4b7e6a37d762b685158b0feec78d263606b60435",
+    "src/collection/map.ts": "489c420dd091377b2aa52739ad0d91cf93c0061d9516f42e7810828117e43525",
+    "test/test262.spec.ts": "bc2150de134040cd5897e8b424f5c9ff2dfafe32008e5d5968c6ebdf4d093bd2",
+    "test/weak-map-entries.spec.ts": "859c8c86fca5999fdc50b27a565cf3cdd031c5213027674af89fb33a3b88677e"
+  },
+  "after": {
+    "src/Object/symbol-probes.ts": "89d832b1b528d5d843b9c22feb6c1cee33871b3e19508b7b288073e2ce36b290",
+    "src/Object/symbol-value.ts": "abab729ab550d4c2875a68e418ec4a7ad1cb5f86c59994210b12c9072801271b",
+    "src/collection/intrinsics.ts": "2141a2a5b531f15bcbe2169aba7100d4258a099ddde0a67abf522361ed8184bc",
+    "src/collection/map-data.ts": "d7aab468807996d2d5be8fef4b7e6a37d762b685158b0feec78d263606b60435",
+    "src/collection/map.ts": "489c420dd091377b2aa52739ad0d91cf93c0061d9516f42e7810828117e43525",
+    "test/test262.spec.ts": "bc2150de134040cd5897e8b424f5c9ff2dfafe32008e5d5968c6ebdf4d093bd2",
+    "test/weak-map-entries.spec.ts": "859c8c86fca5999fdc50b27a565cf3cdd031c5213027674af89fb33a3b88677e"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "21 new tests failed before implementation. Final 280/280 tests passed across nine focused suites, including native comparisons, persistent weak associations and graph identity, symbolic key and receiver joins, primitive TypeErrors and unsupported branches. tsc --noEmit and git diff --check passed.",
+    "473 complete upstream files in WeakMap, Map, Set, ArrayIteratorPrototype, MapIteratorPrototype, SetIteratorPrototype and IteratorPrototype directories verified from yarn.lock revision 47bf9d1db9f6e7632120ac1b1946ad092e6c214e and archive hashes. Baseline 81 green, final 142, no losses, all 61 additions activated. 284 active modes passed. 331 files still inactive including 107 blocked on harness metadata. Pinned Node 931/933 modes passed. Both failures in one inactive file requiring rejection of fresh symbol keys, obsolete on Node v24.21.0.",
+    "Isolated Jest probe on unchanged side-channel-weakmap, pinned Express tree 689 files SHA-256 f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a. Native Node and Prophet agree on true for live key set/get/has/delete. Baseline stopped at Unmodeled property presence for 'get'. Final reached 65 source paths including entry."
+  ],
+  "limitations": [
+    "Nullish or absent constructor input. Eligible keys are references and symbols known to be outside the global symbol registry. Unknown symbol membership stays unsupported. Symbol.for itself remains unsupported. Primitive nonkeys return misses except for set, which throws TypeError.",
+    "Live-key observations only. No reachability/GC inference, weak enumeration, dereferencing or finalization. Persistent mapData leaves mark weak associations. At most 256 entries, 32 split levels and 256 visits per operation. No new iterator or weak collection operations beyond WeakMap get, set, has and delete.",
+    "No Express or whole application coverage claim. No full suite run by implementer."
+  ],
+  "nativeMismatches": [
+    {
+      "file": "built-ins/WeakMap/prototype/set/key-not-object-throw.js",
+      "sha256": "3dfe3a94f17ece243bd1980059e8f32f5d149266166d964763a2ffb2a240d9d1",
+      "variants": [
+        "sloppy",
+        "strict"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected a TypeError to be thrown but no exception was thrown at all",
+        "strict Test262Error: Expected a TypeError to be thrown but no exception was thrown at all"
+      ]
+    }
+  ]
+}

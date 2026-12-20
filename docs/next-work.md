@@ -1,8 +1,8 @@
-# Next work after P207
+# Next work after P208
 
 ## Current checkpoint
 
-Check how the generic channel selects weak and strong stores for different key types.
+Compare removal of object and string keys through the real package wrappers.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

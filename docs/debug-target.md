@@ -410,3 +410,7 @@ Registered collection fields participate in descriptor and presence checks witho
 ## Conditional side-channel membership and caller effects
 
 One path returns removed. The other reads TICKET_LABEL and returns issued. Both outcomes retain the earlier REMOVE read.
+
+## Live-key WeakMap operations
+
+WeakMap get, set, has and delete operate on live keys under explicit eligibility and storage bounds.
