@@ -7,16 +7,37 @@ export type ArithmeticOperator = "+" | "-" | "*" | "/" | "%";
 // particular [0, 0] includes both signs of zero and must not become ESNumber(0).
 type Interval = { lower: number; upper: number };
 
-function finiteInterval(value: TESNumber, knowledge: Knowledge): Interval | undefined {
+// The nearest representable value above a strict lower endpoint. Increasing
+// a positive binary64 bit pattern moves up, increasing a negative one moves
+// down. Handle both zeros together because ordered comparisons cannot tell
+// their signs apart. The symmetric predecessor of x is -successor(-x).
+function successor(x: number): number {
+  if (x === Infinity) return Infinity;
+  if (x === 0) return Number.MIN_VALUE;
+  const bits = new DataView(new ArrayBuffer(8));
+  bits.setFloat64(0, x);
+  const high = bits.getUint32(0), low = bits.getUint32(4);
+  if (x > 0) {
+    bits.setUint32(4, low + 1);
+    if (low === 0xffffffff) bits.setUint32(0, high + 1);
+  } else {
+    bits.setUint32(4, low - 1);
+    if (low === 0) bits.setUint32(0, high - 1);
+  }
+  return bits.getFloat64(0);
+}
+
+export function finiteInterval(value: TESNumber, knowledge: Knowledge = []): Interval | undefined {
   const bounds = numberBounds(value, knowledge);
   const finite = isFiniteNumber(value, knowledge);
-  const lower = Math.max(bounds.lower ? bounds.lower.value : -Infinity,
+  const lo = bounds.lower, hi = bounds.upper;
+  const lower = Math.max(!lo ? -Infinity : lo.inclusive ? lo.value : successor(lo.value),
     finite ? -Number.MAX_VALUE : -Infinity);
-  const upper = Math.min(bounds.upper ? bounds.upper.value : Infinity,
+  const upper = Math.min(!hi ? Infinity : hi.inclusive ? hi.value : -successor(-hi.value),
     finite ? Number.MAX_VALUE : Infinity);
   if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower > upper) return undefined;
-  // Two order bounds themselves exclude NaN and infinity; a separate finite
-  // fact is unnecessary. Open endpoints are deliberately included below.
+  // Two order bounds themselves exclude NaN and infinity. Tighten open
+  // inputs before arithmetic, never by assuming the rounded result is strict.
   return { lower, upper };
 }
 

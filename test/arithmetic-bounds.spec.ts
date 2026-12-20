@@ -169,3 +169,34 @@ test("an order interval containing zero does not choose its sign", () => {
   expect(1 / (-0 * 2)).toBe(-Infinity);
   expect(1 / (0 * 2)).toBe(Infinity);
 });
+
+test("strict operands move to adjacent binary64 values before multiplication rounds", () => {
+  const scope = run(`
+    const scaled = Math.random() * 10;
+    const reflected = Math.random() * -10;
+    const safe = scaled < 10 && reflected > -10;
+    const rounded = Math.random() * 5e-324;
+  `);
+  expect(scope.safe).toMatchObject({value:true});
+  const previous = 1 - Number.EPSILON / 2;
+  expect(numberBounds(scope.scaled as TESNumber).upper).toEqual({value:previous*10,inclusive:true});
+  expect(numberBounds(scope.reflected as TESNumber).lower).toEqual({value:previous*-10,inclusive:true});
+  expect(numberBounds(scope.rounded as TESNumber).upper).toEqual({value:Number.MIN_VALUE,inclusive:true});
+});
+
+test("open binary64 endpoints span exponent transitions, subnormals, and the finite limits", () => {
+  for (const [bound, previous] of [
+    [Infinity,Number.MAX_VALUE], [2,2-Number.EPSILON], [1,1-Number.EPSILON/2],
+    [Number.MIN_VALUE,0], [0,-Number.MIN_VALUE], [-0,-Number.MIN_VALUE],
+    [-Number.MIN_VALUE,-2*Number.MIN_VALUE], [-1,-1-Number.EPSILON]
+  ]) {
+    const a=ESNumber(), b=ESNumber();
+    a.knowledge=[{kind:"order",left:a,right:ESNumber(bound),strict:true},
+      {kind:"order",left:ESNumber(-Number.MAX_VALUE),right:a,strict:false}];
+    b.knowledge=[{kind:"order",left:ESNumber(-bound),right:b,strict:true},
+      {kind:"order",left:b,right:ESNumber(Number.MAX_VALUE),strict:false}];
+    const scope=run("const lower=b*1, upper=a*1;",{a,b});
+    expect(numberBounds(scope.upper as TESNumber).upper!.value===previous).toBe(true);
+    expect(numberBounds(scope.lower as TESNumber).lower!.value===-previous).toBe(true);
+  }
+});
