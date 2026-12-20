@@ -537,6 +537,12 @@ const activeCorpus = [
   "built-ins/RegExp/unicode_restricted_octal_escape.js",
   "built-ins/RegExp/unicode_restricted_quantifier_without_atom.js",
   // P202 ordered assertions, capture reuse and decimal backreferences.
+  // P222 Annex B literals and rejected Unicode or misplaced quantifiers.
+  "annexB/language/literals/regexp/extended-pattern-char.js",
+  "language/literals/regexp/invalid-braced-quantifier-exact.js",
+  "language/literals/regexp/invalid-braced-quantifier-lower.js",
+  "language/literals/regexp/invalid-braced-quantifier-range.js",
+  "language/literals/regexp/u-invalid-extended-pattern-char.js",
   "annexB/language/literals/regexp/quantifiable-assertion-followed-by.js",
   "built-ins/RegExp/S15.10.2.11_A1_T4.js",
   "built-ins/RegExp/S15.10.2.11_A1_T5.js",
