@@ -211,19 +211,19 @@ test("conditional lazy access preserves the callable sibling in the CLI graph",(
   }
 },90000);
 
-test("Express loads the Router and imports side-channel-map and reaches the WeakMap helper",()=>{
+test("Express loads side-channel and reaches the qs hexadecimal table",()=>{
   writeFileSync(join(directory,entry),'module.exports=require("express");');
   expect(native()).toEqual({type:"function",arity:0,bodyType:"function",names:parsers,
     descriptors:true,loaded:parsers,same:true,hierarchy:true,classes:41});
   const result=analyze();
   expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe("Unmodeled property presence for 'get'");
+  expect(result.diagnostic).toBe("Value is not callable");
   const cli=transport(result.diagnostic);
   for(const done of [result.completion,cli.completion]){
     expect(done).toMatchObject({type:"ExecutionBoundary",kind:"unsupported",message:result.diagnostic});
-    if(!isExecutionBoundary(done))throw Error("Expected the WeakMap lookup boundary");
-    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/get-intrinsic/index.js"),
-      node:{type:"BinaryExpression",loc:{start:{line:341}}}});
+    if(!isExecutionBoundary(done))throw Error("Expected the numeric method boundary");
+    expect(done.frames[0]).toMatchObject({sourceFile:join(directory,"node_modules/express/node_modules/qs/lib/utils.js"),
+      node:{type:"CallExpression",loc:{start:{line:34,column:59}}}});
   }
   const reached=["express/package.json","express/index.js","express/lib/express.js",
     "body-parser/package.json","body-parser/index.js","depd/package.json","depd/index.js",
@@ -264,7 +264,8 @@ test("Express loads the Router and imports side-channel-map and reaches the Weak
     "generator-function/package.json","generator-function/require.mjs","generator-function/index.js",
     "async-generator-function/package.json","async-generator-function/require.mjs","async-generator-function/index.js",
     "hasown/package.json","hasown/index.js","call-bound/package.json","call-bound/index.js",
-    "side-channel-weakmap/package.json","side-channel-weakmap/index.js"].map(file=>"node_modules/"+file);
+    "side-channel-weakmap/package.json","side-channel-weakmap/index.js",
+    "express/node_modules/qs/lib/utils.js","express/node_modules/qs/lib/formats.js"].map(file=>"node_modules/"+file);
   checkSources(result.input.sources,reached);
   checkSources(cli.program.sources,reached);
   for(const ctx of [result.current,cli.current]) {
@@ -273,14 +274,14 @@ test("Express loads the Router and imports side-channel-map and reaches the Weak
   }
 },30000);
 
-test("a skipped Express import completes alongside an unsupported WeakMap lookup",()=>{
+test("a skipped Express import completes alongside an unsupported numeric method call",()=>{
   writeFileSync(join(directory,entry),
     'module.exports=process.env.LOAD==="yes"?require("express"):false;');
   expect(native({LOAD:"no"})).toEqual({value:false,cached:false});
   expect(native({LOAD:"yes"})).toMatchObject({type:"function",same:true});
   const result=analyze({LOAD:{select:{condition:{symbolic:"boolean"},then:"yes",else:"no"}}});
   expect(result.status).toBe("analysis-stop");
-  const diagnostic="Unmodeled property presence for 'get'";
+  const diagnostic="Value is not callable";
   for(const {completion} of [result,transport(diagnostic)]){
     if(!isForkedCompletion(completion))throw Error("Expected both import paths");
     expect(completion.state).toBe("partial");
@@ -441,3 +442,26 @@ test("only a surviving side-channel entry causes the caller to read TICKET_LABEL
     expect(labels.sort()).toEqual(["issued","removed"]);
   }
 },30000);
+
+for (const pkg of ["side-channel-weakmap","side-channel"]) {
+  test(pkg+" distinguishes object and primitive keys across conditional deletion",()=>{
+    writeFileSync(join(directory,entry),`
+      const make=require("${pkg}");
+      const channel=make(), a={}, b={}, name="token";
+      channel.set(a,11);
+      channel.set(name,22);
+      const byObject=process.env.KEY==="object";
+      const selected=byObject?a:name;
+      const before=channel.get(selected);
+      const removed=channel.delete(selected);
+      const left=byObject?name:a;
+      module.exports=removed && !channel.has(b) && !channel.has(selected) &&
+        channel.get(selected)===undefined && channel.has(left) &&
+        (byObject?before===11 && channel.get(left)===22:before===22 && channel.get(left)===11);
+    `);
+    for(const KEY of ["object","string"])expect(native({KEY})).toEqual({value:true,cached:false});
+    const result=analyze({KEY:{select:{condition:{symbolic:"boolean"},then:"object",else:"string"}}});
+    expect(result.diagnostic).toBeUndefined();
+    for(const {completion} of [result,transport()]) expect(completion).toMatchObject({value:true});
+  },30000);
+}
