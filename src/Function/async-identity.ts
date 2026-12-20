@@ -1,0 +1,43 @@
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { opaqueReference } from "../execution-context/opaque-reference";
+import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
+import { ESString } from "../string/String";
+import { ESNumber, WithProperties } from "../types";
+import { ESBuiltinFunction, ESFunction, FunctionConstructor } from "./Function";
+import { getFunctionPrototype } from "./prototype";
+
+function protectIdentity<T extends WithProperties>(target: T, parent: WithProperties, label: string) {
+  return opaqueReference(markUnsupportedBoundaryObject(Object.assign(target, {
+    prototype: parent,
+    modeledPrototype: true,
+    knownAbsentOwnSymbols: [hasInstanceSymbol],
+    unknownProperties: label + " API",
+    modeledInheritedProperties: ["constructor", "prototype", "call", "apply"],
+    unmodeledPropertyWrites: ["name", "length", "constructor", "prototype", "call", "apply"],
+    unmodeledOwnPropertyInspection: label + " descriptors"
+  })));
+}
+
+// The intrinsic pair is shared like Function and Function.prototype. Its
+// constructor inherits from Function itself. Its prototype is not callable.
+function createIntrinsicPrototype(name: string) {
+  const operation = "Dynamic " + name + " compilation";
+  const ctor = ESFunction(function*() { throw new UnsupportedAnalysisError(operation); });
+  Object.assign(ctor.properties, { name: ESString(name), length: ESNumber(1) });
+  Object.assign(ctor, { unmodeledConstruct: operation });
+  protectIdentity(ctor, FunctionConstructor, name);
+  return protectIdentity(ctor.properties.prototype, getFunctionPrototype(), name + ".prototype");
+}
+
+let asyncPrototype: ReturnType<typeof createIntrinsicPrototype> | undefined;
+
+// Only empty, parameterless expressions reach here. An ordinary definition
+// would incorrectly permit synchronous invocation and ordinary summaries.
+export function createEmptyAsyncFunction(name: string) {
+  if (!asyncPrototype) asyncPrototype = createIntrinsicPrototype("AsyncFunction");
+  const fn = ESBuiltinFunction(function*() {
+    throw new UnsupportedAnalysisError("Async function invocation");
+  });
+  Object.assign(fn.properties, { name: ESString(name), length: ESNumber(0) });
+  return protectIdentity(fn, asyncPrototype, "Async function");
+}

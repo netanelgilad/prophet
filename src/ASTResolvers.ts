@@ -9,6 +9,7 @@ import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisErro
 import { ESString, TESString } from "./string/String";
 import { stringIteratorMethod } from "./string/iterator";
 import { calleeAccessor } from "./Function/arguments-callee";
+import { createEmptyAsyncFunction } from "./Function/async-identity";
 import { functionDefinition } from "./Function/definition";
 import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
 import {
@@ -732,6 +733,11 @@ function objectLiteralKey(value: Any, context: TExecutionContext): string {
 }
 
 function evaluatePropertyValue(property: ESTree.Property, name: string, context: TExecutionContext): BranchResult {
+  // The parser represents concise methods using a FunctionExpression too.
+  if (property.method && property.value && property.value.type === "FunctionExpression" &&
+      property.value.async && !property.value.generator) {
+    throw new UnsupportedAnalysisError("Async functions are not yet supported");
+  }
   const result = evaluateNamed(property.value!, name, context);
   if (!property.method) return result;
   // Concise methods have normal dynamic receivers but no [[Construct]].
@@ -833,6 +839,9 @@ export const ConditionalExpressionResolver: ASTResolver<ESTree.ConditionalExpres
       branch => evaluate(ast.consequent, branch), branch => evaluate(ast.alternate, branch)));
 
 export const FunctionExpressionResolver: ASTResolver<ESTree.FunctionExpression> = (ast, context) => {
+  if (ast.async && !ast.generator && !ast.params.length && !ast.body.body.length) {
+    return tuple(createEmptyAsyncFunction(ast.id ? identifierName(ast.id) : ""), context);
+  }
   if (!ast.id) return tuple(createFunction(ast.body.body, ast.params, context, ast), context);
   const name = identifierName(ast.id);
   let local = declareBinding(enterEnvironment(context, "named-function"), name, "name");
