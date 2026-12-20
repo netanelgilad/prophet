@@ -17,7 +17,7 @@ import { symbolicTCPBind } from "../node/bind";
 import { installErrorStackHooks } from "../node/error-stack";
 import { createNetModel } from "../node/net";
 import { createEventEmitterModel } from "../node/events";
-import { createHTTPModel } from "../node/http";
+import { createHTTPModel, createHTTPSModule } from "../node/http";
 import { createOpaqueBuiltinModule, createOpaqueHostFunction, createStreamModule } from "../node/opaque";
 import { createUtilModule } from "../node/util";
 import { createTTYModule } from "../node/tty";
@@ -131,7 +131,7 @@ export function runFile(options: RuntimeOptions, cwd: string): FileExecution {
       console: consoleModel.module, http: http.module, events: events.module, net: net.module,
       // Public Node models share identities and one persistent job queue.
       // Filesystem facts are acquired separately from program source.
-      https: createOpaqueBuiltinModule("https"), fs: filesystem.module,
+      https: createHTTPSModule(), fs: filesystem.module,
       buffer: buffer.module, stream: createStreamModule(), zlib: createOpaqueBuiltinModule("zlib"),
       os: createOpaqueBuiltinModule("os"), async_hooks: createOpaqueBuiltinModule("async_hooks"),
       tty: createTTYModule(environment && environment.pipes), util: createUtilModule(),

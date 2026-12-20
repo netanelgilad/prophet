@@ -1,3 +1,4 @@
+import { choiceOf, resolveBoolean } from "../src/symbolic";
 import { decodeGraph } from "./decode-cli-graph";
 import { isForkedCompletion } from "../src";
 import { spawnSync } from "child_process";
@@ -579,3 +580,116 @@ test("crypto member lookup stops before call arguments in the public CLI graph",
   expect(outputs(completion.consequent[1])).toEqual([[]]);
   expect(completion.alternate[0]).toMatchObject({value:true});
 },40000);
+
+test("HTTP client exports preserve aliases without starting requests",()=>{
+  const result=run({"entry.cjs":`
+    const a=require("http"),b=require("node:https");
+    module.exports=typeof a.get==="function" && typeof b.get==="function" &&
+      typeof a.request==="function" && typeof b.request==="function" &&
+      a.get===require("node:http").get && b.request===require("https").request &&
+      a.get!==a.request && b.get!==b.request && a.get!==b.get && a.request!==b.request;
+    console.log(module.exports?"same":"wrong");
+  `});
+  expect(nativeOutput()).toBe("same\n");
+  expect(result.diagnostic).toBeUndefined();
+  expect(outputs(result.current)).toEqual([["same\n"]]);
+});
+
+for(const protocol of ["http","https"])for(const method of ["get","request"]){
+  const name=protocol+"."+method;
+  test(name+" retains an invocation in the calling dependency and an untouched alternative",()=>{
+    const result=run({
+      "entry.cjs":'const check=require("check");module.exports=Math.random()<0.5?check():false;',
+      "node_modules/check/package.json":'{"name":"check","version":"1.0.0","main":"index.js"}',
+      "node_modules/check/index.js":`
+        const client=require("node:${protocol}");
+        module.exports=function check(){
+          function arg(){console.log("argument");return "${protocol}://example.invalid/test";}
+          try {client.${method}(arg(),function(){console.log("response");});}
+          catch(e){console.log("caught");}
+          console.log("after");
+        };
+      `
+    });
+    expect(result.status).toBe("analysis-stop");
+    if(!isForkedCompletion(result.completion))throw Error("Missing client fork");
+    const [[stop,active],[skip,idle]]=[result.completion.consequent,result.completion.alternate];
+    expect(stop).toMatchObject({kind:"unsupported",message:"Unimplemented host operation '"+name+"'"});
+    expect(skip).toMatchObject({value:false});
+    expect(outputs(active)).toEqual([["argument\n"]]);
+    expect(outputs(idle)).toEqual([[]]);
+    const events=effectPaths(active.value.effects,active.value.knowledge)[0].events;
+    const calls=events.filter(e=>e.call.operation===name);
+    expect(calls.map(e=>e.kind)).toEqual(["call"]);
+    expect(events[events.length-1]).toBe(calls[0]);
+    expect(calls[0].call.origin.sourceFile).toBe(join(directory,"node_modules/check/index.js"));
+    expect(calls[0].call.args[0]).toMatchObject({value:protocol+"://example.invalid/test"});
+    expect(calls[0].call.args).toHaveLength(2);
+    expect(effectPaths(idle.value.effects,idle.value.knowledge)[0].events.some(e=>e.call.operation===name)).toBe(false);
+  });
+  test(name+" sees no invocation when evaluation of the argument throws",()=>{
+    const result=run({"entry.cjs":`
+      const client=require("${protocol}");
+      function fail(){throw 42;}
+      try{client.${method}(fail());}catch(s){module.exports=s===42;}
+    `});
+    expect(result.diagnostic).toBeUndefined();
+    expect(result.completion).toMatchObject({value:true});
+    expect(effectPaths(result.current.value.effects)[0].events.some(e=>e.call.operation===name)).toBe(false);
+  });
+}
+
+for(const domain of ["finite","open"])test("CLI preserves "+domain+" URL input at a transitive HTTPS call",()=>{
+  const script="node_modules/client/node_modules/transport/index.js";
+  const urls=["https://one.invalid/info","https://two.invalid/info"];
+  write({
+    "entry.cjs":'module.exports=require("client")();',
+    "node_modules/client/package.json":'{"name":"client","version":"1.0.0","main":"index.js"}',
+    "node_modules/client/index.js":'module.exports=require("transport");',
+    "node_modules/client/node_modules/transport/package.json":'{"name":"transport","version":"1.0.0","main":"index.js"}',
+    [script]:`
+      const get=require("node:https").get;
+      module.exports=function check(){
+        if(process.env.MODE==="skip")return "offline";
+        return get(process.env.DESTINATION);
+      };
+    `,
+    "env.json":JSON.stringify({version:1,values:{},process:{env:{
+      MODE:{select:{condition:{symbolic:"boolean"},then:"skip",else:"go"}},
+      DESTINATION:domain==="finite"?{select:{condition:{symbolic:"boolean"},then:urls[0],else:urls[1]}}:{symbolic:"string"}
+    },envComplete:true,stdout:"pipe",stderr:"pipe"}})
+  });
+  const child=spawnSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    [resolve("bin/prophet.js"),"--environment","env.json","--","entry.cjs"],
+    {encoding:"utf8",cwd:directory,timeout:30000,maxBuffer:8*1024*1024,env:{...process.env,NODE_OPTIONS:"",NODE_PATH:""}});
+  expect(child.error).toBeUndefined();
+  expect(child.stderr).toBe("prophet: Unimplemented host operation 'https.get'\n");
+  expect(child.status).toBe(2);
+  const graph=JSON.parse(child.stdout);
+  expect(Object.keys(graph).sort()).toEqual(["nodes","roots"]);
+  const {completion}=decodeGraph(graph);
+  if(!isForkedCompletion(completion))throw Error("Expected a conditional call");
+  const [[skip,idle],[stop,active]]=[completion.consequent,completion.alternate];
+  expect(skip).toMatchObject({value:"offline"});
+  expect(stop).toMatchObject({kind:"unsupported"});
+  const events=(ctx:TExecutionContext)=>effectPaths(ctx.value.effects,ctx.value.knowledge)[0].events;
+  expect(events(idle).map(e=>e.call.operation)).toEqual(["process.env.get","process.env.get"]);
+  const trace=events(active);
+  expect(trace.map(e=>e.kind)).toEqual(["call","return","call","return","call"]);
+  expect(trace[4].call.operation).toBe("https.get");
+  expect(trace[4].call.origin.sourceFile).toBe(join(directory,script));
+  expect(trace[2].call.args[0]).toMatchObject({value:"DESTINATION"});
+  const read=trace[3];
+  if(read.kind!=="return")throw Error("Expected destination read");
+  const url=trace[4].call.args[0];
+  expect(url).toBe(read.value);
+  const endpoints=choiceOf(url);
+  if(domain==="open"){
+    expect(endpoints).toBeUndefined();
+    expect((url as {value?:string}).value).toBeUndefined();
+  }else{
+    if(!endpoints)throw Error("Expected both URLs");
+    expect(resolveBoolean(endpoints.condition,active.value.knowledge)).toBeUndefined();
+    expect([endpoints.consequent,endpoints.alternate].map(v=>(v as {value?:string}).value)).toEqual(urls);
+  }
+},30000);

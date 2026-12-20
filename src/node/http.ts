@@ -1,3 +1,4 @@
+import { createOpaqueBuiltinModule, createOpaqueHostFunction } from "./opaque";
 import { invoke, readMember } from "../ASTResolvers";
 import { isESFunction } from "../Function/Function";
 import { getFunctionPrototype } from "../Function/prototype";
@@ -28,6 +29,23 @@ import { createEventEmitterModel } from "./events";
 import { withHTTPChunk, appendHTTPChunk, consumeHTTPBody } from "./http-body";
 import { createHTTPStatusCodes } from "./http-status-codes";
 import { headerError, invalidHeaderText, mergeStoredHeaders, overlayRawHeaders, serializeResponseHeaders, withHeaderText } from "./http-headers";
+
+// Capture the public entry point after argument evaluation. The opaque call
+// stops before overload validation, DNS, connection, delivery or callbacks.
+function clientExports(protocol: "http" | "https") {
+  return {
+    get: createOpaqueHostFunction(protocol + ".get"),
+    request: createOpaqueHostFunction(protocol + ".request")
+  };
+}
+
+export function createHTTPSModule() {
+  const module = createOpaqueBuiltinModule("https");
+  const client = clientExports("https");
+  Object.assign(module.properties, client);
+  module.unmodeledPropertyWrites = Object.keys(client);
+  return module;
+}
 
 export type IncomingRequestInput = {
   method: TESString;
@@ -664,7 +682,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
   ].map(name => ESString(name)));
 
   return {
-    module: Object.assign(ESObject({ createServer, METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" }),
+    module: Object.assign(ESObject({ createServer, ...clientExports("http"), METHODS: methods, STATUS_CODES: statusCodes }), { unknownProperties: "Node HTTP module API" }),
     eventsModule: events.module,
     completeListen,
     deliverRequest,
