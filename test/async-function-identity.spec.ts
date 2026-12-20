@@ -80,7 +80,7 @@ for (const operation of [
 });
 
 for (const source of ["async function f(){}", "(async function(x){})", "(async function(){return 1;})",
-  "({async m(){}})", "(async function*(){})", "(async () => {})"]) {
+  "({async m(){}})", "(async () => {})"]) {
   test("unmodeled creation stays unsupported for " + source, () => {
     expect(evaluateCode(source, nodeInitialExecutionContext)[0]).toMatchObject({kind:"unsupported"});
   });

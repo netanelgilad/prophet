@@ -79,15 +79,19 @@ export const FunctionConstructor = ESFunction(function*(
   return tuple(createFunction(definition.body.body, definition.params, creationContext, definition), execContext);
 });
 
-export function createFunction(
-  statements: ESTree.Statement[], params: Array<ESTree.Pattern>, creationContext: TExecutionContext,
-  kind: { async?: boolean; generator?: boolean; arrow?: boolean; type?: string; id?: ESTree.Identifier | null } = {}
-) {
+export function requireOrdinaryFunctionKind(kind: { async?: boolean; generator?: boolean }) {
   // These kinds change invocation even when their bodies contain no await or
   // yield. Until modeled, never silently create an ordinary synchronous call.
   if (kind.async && kind.generator) throw new UnsupportedAnalysisError("Async generator functions are not yet supported");
   if (kind.async) throw new UnsupportedAnalysisError("Async functions are not yet supported");
   if (kind.generator) throw new UnsupportedAnalysisError("Generator functions are not yet supported");
+}
+
+export function createFunction(
+  statements: ESTree.Statement[], params: Array<ESTree.Pattern>, creationContext: TExecutionContext,
+  kind: { async?: boolean; generator?: boolean; arrow?: boolean; type?: string; id?: ESTree.Identifier | null } = {}
+) {
+  requireOrdinaryFunctionKind(kind);
   const environment = creationContext.value.environment;
   const lexicalThis = creationContext.value.thisValue;
   const sourceFile = creationContext.value.sourceFile;

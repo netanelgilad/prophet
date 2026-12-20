@@ -15,13 +15,24 @@ function iteratorObject(prototype: Any) {
 
 type IteratorKind = "String" | "Array" | "Map" | "Set";
 const prototypes = new Map<IteratorKind, Any>();
-let shared: Any | undefined;
+let shared: ReturnType<typeof iteratorObject> | undefined;
+let asyncShared: ReturnType<typeof iteratorObject> | undefined;
+
+// Generator prototypes share the same sync iterator ancestor as arrays,
+// strings and collections. Async generators use a separate intrinsic.
+export function getIteratorPrototype(async: boolean) {
+  if (async) {
+    if (!asyncShared) asyncShared = iteratorObject(getObjectPrototype());
+    return asyncShared;
+  }
+  if (!shared) shared = iteratorObject(getObjectPrototype());
+  return shared;
+}
 
 export function createIterator(kind: IteratorKind) {
-  if (!shared) shared = iteratorObject(getObjectPrototype());
   let prototype = prototypes.get(kind);
   if (!prototype) {
-    prototype = iteratorObject(shared);
+    prototype = iteratorObject(getIteratorPrototype(false));
     prototypes.set(kind, prototype);
   }
   return iteratorObject(prototype);

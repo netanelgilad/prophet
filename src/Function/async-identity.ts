@@ -1,18 +1,23 @@
 import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { opaqueReference } from "../execution-context/opaque-reference";
+import { getIteratorPrototype } from "../iterator";
+import { ESObject } from "../Object";
 import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { ESString } from "../string/String";
 import { ESNumber, WithProperties } from "../types";
 import { ESBuiltinFunction, ESFunction, FunctionConstructor } from "./Function";
 import { getFunctionPrototype } from "./prototype";
 
-function protectIdentity<T extends WithProperties>(target: T, parent: WithProperties, label: string) {
+function protectIdentity<T extends WithProperties>(
+  target: T, parent: WithProperties, label: string,
+  modeledInheritedProperties: string[] = ["constructor", "prototype", "call", "apply"]
+) {
   return opaqueReference(markUnsupportedBoundaryObject(Object.assign(target, {
     prototype: parent,
     modeledPrototype: true,
     knownAbsentOwnSymbols: [hasInstanceSymbol],
     unknownProperties: label + " API",
-    modeledInheritedProperties: ["constructor", "prototype", "call", "apply"],
+    modeledInheritedProperties,
     unmodeledPropertyWrites: ["name", "length", "constructor", "prototype", "call", "apply"],
     unmodeledOwnPropertyInspection: label + " descriptors"
   })));
@@ -40,4 +45,31 @@ export function createEmptyAsyncFunction(name: string) {
   });
   Object.assign(fn.properties, { name: ESString(name), length: ESNumber(0) });
   return protectIdentity(fn, asyncPrototype, "Async function");
+}
+
+const generators = new Map<string, { functionPrototype: WithProperties; generatorPrototype: WithProperties }>();
+
+export function createEmptyGeneratorFunction(name: string, async: boolean) {
+  const kind = async ? "AsyncGeneratorFunction" : "GeneratorFunction";
+  let pair = generators.get(kind);
+  if (!pair) {
+    const functionPrototype = createIntrinsicPrototype(kind);
+    const generatorPrototype = protectIdentity(
+      ESObject({ constructor: functionPrototype }, "unmodeled"),
+      getIteratorPrototype(async), kind + ".prototype.prototype", []
+    );
+    Object.assign(functionPrototype.properties, { prototype: generatorPrototype });
+    pair = { functionPrototype, generatorPrototype };
+    generators.set(kind, pair);
+  }
+
+  // A generator function has no [[Construct]], but each evaluation creates
+  // a fresh own prototype. Its constructor is inherited from %GeneratorPrototype%.
+  const fn = ESBuiltinFunction(function*() {
+    throw new UnsupportedAnalysisError(kind + " instance invocation");
+  });
+  const prototype = protectIdentity(ESObject(undefined, "unmodeled"), pair.generatorPrototype,
+    kind + " instance prototype", ["constructor"]);
+  Object.assign(fn.properties, { name: ESString(name), length: ESNumber(0), prototype });
+  return protectIdentity(fn, pair.functionPrototype, kind + " instance");
 }
