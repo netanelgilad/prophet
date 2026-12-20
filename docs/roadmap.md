@@ -1364,3 +1364,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P219](agent-tasks/P219-number-match/task.md) Check cold execution as well as import success.
 
 [P220](agent-tasks/P220-buffer-parent/task.md) Check alias identity across multiple physical package copies.
+
+[P221](agent-tasks/P221-cold-match/task.md) Exercise additional package expressions against the shared matcher.

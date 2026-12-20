@@ -376,3 +376,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P219 Numeric pattern and replacement protocol lookup](../agent-tasks/P219-number-match/task.md) — Prototype registration affects more than ordinary reads. The symbol protocol can consult an inherited hook before converting the receiver.
 
 - [P220 Guarded inheritance from Buffer.prototype](../agent-tasks/P220-buffer-parent/task.md) — A known prototype identity permits a new link without establishing arbitrary inherited data or effects.
+
+- [P221 First-import string matcher execution](../agent-tasks/P221-cold-match/task.md) — Successful imports alone do not show that stored method implementations are callable.

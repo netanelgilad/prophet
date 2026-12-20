@@ -462,3 +462,7 @@ Numeric patterns again reach RegExp creation when their prototype chain has no m
 ## Guarded inheritance from Buffer.prototype
 
 Object.create can retain a verified Buffer prototype link. Unsupported descriptors and unmodeled inherited fields stay guarded.
+
+## First-import string matcher execution
+
+String matching is verified by execution after cold initialization.

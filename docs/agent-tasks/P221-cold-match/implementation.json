@@ -1,0 +1,26 @@
+{
+  "task": "P221",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "7601f5861897402523beeaa4720e757720ac7ba4",
+  "head": "3e97ffca95954d3b914e28f810975d66454d534b",
+  "verified": "3e97ffca95954d3b914e28f810975d66454d534b",
+  "before": {
+    "src/string/match.ts": "70fe786dab8da23188d27dbff75f4a9f26767c946ccb319f9a7d70de6b9c1e4b",
+    "test/cold-runtime.spec.ts": "11e02542f7d32f7dd3824b55212f7f794edb7cc7920374fe74ad9b6bd99b2885"
+  },
+  "after": {
+    "src/string/match.ts": "70fe786dab8da23188d27dbff75f4a9f26767c946ccb319f9a7d70de6b9c1e4b",
+    "test/cold-runtime.spec.ts": "11e02542f7d32f7dd3824b55212f7f794edb7cc7920374fe74ad9b6bd99b2885"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "red.log retained failing string/match first import, green 42/42 after hoisting declaration.",
+    "Frozen tsc clean, 617 checks across 21 suites, 244 focused active Test262 modes.",
+    "All 207 first imports passed numeric match and Number.prototype check in cold.json. Direct first import via pinned Node startup bootstrap evaluated both numeric and string patterns successfully. CLI graph completion matched pinned Node boolean true."
+  ],
+  "limitations": [
+    "Only initialization order for existing match behavior. No new language coverage or Test262 changes. No full suite or push."
+  ]
+}

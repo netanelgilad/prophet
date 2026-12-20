@@ -3719,3 +3719,9 @@ No stable gap closes.
 LIB-001 retains opaque Buffer behaviors, prototype mutation and descriptor enumeration. The added shadowable key is limited to toString. See the [survey](agent-tasks/P220-buffer-parent/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P220-buffer-parent/test262-inventory.json).
 No stable gap closes.
+
+## P221 reconciliation — First-import string matcher execution
+
+LIB-001 retains other intrinsic bootstrap cycles outside verified entry orders. No new regex language semantics are inferred from this initialization fix.
+TEST-001 retains [46 historical skips](agent-tasks/P221-cold-match/test262-inventory.json).
+No stable gap closes.
