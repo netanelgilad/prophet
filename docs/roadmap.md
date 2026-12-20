@@ -28,13 +28,45 @@ Automatic witness generation is another consumer of execution results.
 
 The [two-event Express Router check](real-world-target.md#express-router-over-two-events)
 now isolates the exact request order that reads an environment value.
-The [body-parser checks](real-world-target.md#express-imports) prove
-when the JSON middleware passes a 415 charset error to its callback.
-Empty and already processed requests also complete. The full Express
-import reaches the AggregateError presence check in get-intrinsic. Next,
-follow the remaining intrinsic probes through application creation.
-Separately, model body delivery and check parsing and failure paths
-against pinned Node.
+The [JSON package check](real-world-target.md#conditional-json-data) proves
+nested and duplicate property values for two valid texts through unchanged
+package code. The [middleware check](real-world-target.md#express-imports)
+proves a conditional charset error before any body bytes are consumed.
+
+The current full Express import stops at empty Map construction. Next,
+model empty collections and their iterators, then follow the remaining
+intrinsic checks. Preserve the completed alternative that skips the import.
+After loading, check application creation and middleware registration
+before delivering requests. Keep the two-input proofs and bounded event
+histories as controls throughout.
+
+## What can be checked today
+
+Prophet can answer a specific question about a package when the caller
+declares the entry point, inputs and event horizon. A result applies only
+to the paths that completed. For a universal claim, every relevant path
+must complete and satisfy the assertion. Retain the condition and the
+first unfinished operation for each unresolved path.
+
+| Question | Evidence | Remaining limit |
+| --- | --- | --- |
+| Which input selects a file read? | [sirv](sirv-target.md#p060-one-symbolic-get) distinguishes a 404 with no stream from a 200 with an HTML read. | Two unrestricted URL paths remain unresolved. |
+| Which event order reads an environment variable? | [Express Router](real-world-target.md#express-router-over-two-events) isolates GET then POST. | One route, two methods and at most two parsed events. |
+| Which request leads to a 415 error? | [body-parser](real-world-target.md#express-imports) distinguishes two content types with the same charset. | This observes the next callback before body consumption. |
+| Can an assertion about parsed data be proved or disproved? | [json-parse-better-errors](real-world-target.md#conditional-json-data) produces true, false or a result dependent on the chosen input. | Two valid texts. The error formatter is untested. |
+| Does the full Express entry load? | [The import spec](../test/express-import.spec.ts) records the last reached operation and a successful skipped import. | The load path remains unfinished. |
+
+Track a package by entry point and outcome. Count an import, a factory
+call and a delivered event separately. Extending the input domain should
+retain the earlier concrete comparisons and introduce a negative control.
+The number of enabled language tests cannot estimate npm coverage.
+
+For a first useful dependency review, choose a pinned package update,
+compare install, import and use histories, and show any new effect with
+the responsible package, input condition and source location. Report
+incomplete analysis alongside observed effects. See the
+[security consumer plan](agent-security-analysis.md) for the remaining
+work on outbound effects and incident validation.
 
 ## Earlier checkpoint — 2026-10-21
 

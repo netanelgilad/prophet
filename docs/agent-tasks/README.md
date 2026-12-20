@@ -23,6 +23,8 @@ Published [P158 through P163](P163-parser-exports/publication.json) together on 
 
 Published [P164 through P168](P168-middleware-skips/publication.json) together on master at `0756046` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50553985027).
 
+Published [P169 through P175](P175-json-charset/publication.json) together on master at `e28ab89` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50556029379).
+
 ## P186 Conditional JSON data through a real dependency
 
 [Task](P186-json-package/task.md), [review](P186-json-package/review.md)

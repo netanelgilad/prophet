@@ -572,3 +572,34 @@ The Express import passes Reflect.apply and reaches the AggregateError
 presence check in get-intrinsic after the same 104 pinned dependency
 files. The VM and CLI preserve the unfinished path and the completed
 alternative that skips loading Express.
+
+At P186 the import of Express 4.22.1 retains the same 104 dependency files
+and ordered startup observations. It now reaches the empty Map constructor
+in get-intrinsic at line 98 (line 99 inside the CommonJS wrapper). On a
+conditional load the CLI preserves both this unfinished execution and the
+completed alternative. The package import, application initialization and
+subsequent requests remain separate milestones.
+
+## Conditional JSON data
+
+The [package spec](../test/json-package.spec.ts) checks hashes for both
+installed files of json-parse-better-errors 1.0.2, compares two concrete
+Node runs and supplies one symbolic Boolean to the CLI runtime. Both texts
+are valid JSON. For each of them an own `__proto__` data key leaves the
+ordinary prototype intact. The final duplicate key and the nested array
+contents depend on the selected text.
+
+The [independent review](agent-tasks/P186-json-package/independent-review.json)
+also varied the expected final duplicate value on each branch.
+
+| Expected when FIRST=yes | Expected when FIRST=no | Joint assertion |
+| --- | --- | --- |
+| 3 | 5 | True |
+| 1 | 5 | Depends on the input |
+| 3 | 3 | Depends on the input |
+| 1 | 3 | False |
+
+This check covers two declared strings. Invalid JSON can enter the
+package's separate error-rewriting path. A guest SyntaxError in the
+[parser spec](../test/json-parse.spec.ts) alone does not establish that
+the package rewrites its message correctly.
