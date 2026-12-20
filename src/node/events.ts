@@ -1,3 +1,5 @@
+import { registerProtectedNames } from "../execution-context/protected-names";
+import { eventEmitterPrototypeNames } from "./event-fields";
 import { invoke, readMember } from "../ASTResolvers";
 import { Array as ESArray, TArray } from "../array/Array";
 import { ESBoolean } from "../boolean/ESBoolean";
@@ -194,7 +196,7 @@ export function createEventEmitterModel() {
   // table attached to other host instances with their own prototype links.
   const prototype = Object.assign(ESObject({ ...methods }), {
     unknownProperties: "Node EventEmitter prototype API",
-    unmodeledPropertyWrites: [...protectedFields, "constructor"],
+    unmodeledPropertyWrites: [...eventEmitterPrototypeNames],
     unmodeledOwnPropertyInspection: "Node EventEmitter prototype descriptors"
   });
   const initialize = (target: TESObject, context: TExecutionContext, policy: EmitterPolicy = {}) => {
@@ -233,6 +235,8 @@ export function createEventEmitterModel() {
   markUnsupportedBoundaryObject(EventEmitter);
   Object.assign(EventEmitter.properties, { prototype, EventEmitter });
   Object.assign(prototype.properties, { constructor: EventEmitter });
+  markUnsupportedBoundaryObject(prototype);
+  registerProtectedNames(prototype, eventEmitterPrototypeNames);
   return {
     module: EventEmitter,
     attach(target: TESObject, context: TExecutionContext, policy: EmitterPolicy = {}) {

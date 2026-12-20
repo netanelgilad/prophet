@@ -1,3 +1,4 @@
+import { eventEmitterPrototypeNames } from "./event-fields";
 import { registerOpaqueDataChain, opaqueReference, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { createHostFunction } from "../effects";
 import { captureExecutionBoundary, UnsupportedAnalysisError, markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
@@ -69,11 +70,7 @@ export function createStreamModule() {
     })));
   // Node 24.21.0 Stream.prototype and EventEmitter.prototype, excluding
   // Object.prototype. All own string descriptors at both levels are writable data.
-  registerOpaqueDataChain(base, [
-    "_events", "_eventsCount", "_maxListeners", "addListener", "constructor", "emit", "eventNames",
-    "getMaxListeners", "listenerCount", "listeners", "off", "on", "once", "pipe", "prependListener",
-    "prependOnceListener", "rawListeners", "removeAllListeners", "removeListener", "setMaxListeners"
-  ]);
+  registerOpaqueDataChain(base, ["pipe", ...eventEmitterPrototypeNames]);
   parents.set(stream, base);
   Object.assign(stream.properties, { Stream: stream, Transform: transform, prototype: base });
   stream.unmodeledPropertyWrites.push("Stream", "Transform", "prototype");

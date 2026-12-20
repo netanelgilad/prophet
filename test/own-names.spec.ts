@@ -164,10 +164,10 @@ test("malformed orders and host accessors do not supply ordinary own names",()=>
   expect(read).toBe(false);
 });
 
-test("a partial EventEmitter prototype never exposes just the modeled methods",()=>{
+test("a partial EventEmitter instance never exposes just the modeled methods",()=>{
   const [result]=createCommonJSLoader({"/app/test.cjs":`
     const E=require("events");
-    if(Math.random()<0.5)Object.getOwnPropertyNames(E.prototype);
+    if(Math.random()<0.5)Object.getOwnPropertyNames(new E());
     else module.exports=Object.getOwnPropertyNames({ok:1})[0]==="ok";
   `},{builtins:{events:createEventEmitterModel().module}}).load("/app/test.cjs",nodeInitialExecutionContext);
   if(!isForkedCompletion(result))throw Error("Expected an unsupported host prototype");

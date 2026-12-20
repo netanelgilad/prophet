@@ -1,3 +1,4 @@
+import { protectedNames } from "../execution-context/protected-names";
 import { Array as ESArray, ArrayValue } from "../array/Array";
 import { assertJoinedExpression } from "../array/joined-write";
 import { arrayOwnKeys } from "../array/own-keys";
@@ -21,7 +22,7 @@ function incomplete(): never {
   throw new UnsupportedAnalysisError("Object.getOwnPropertyNames requires complete own string keys");
 }
 
-function snapshot(keys: string[]) {
+function snapshot(keys: ReadonlyArray<string>) {
   if (keys.length > maxArrayVectorLength) throw new ExecutionBudgetError("Object.getOwnPropertyNames exceeds result budget");
   return ESArray(keys.map(key => ESString(key)));
 }
@@ -125,6 +126,11 @@ export function ownPropertyNames(input: Any, context: TExecutionContext): Branch
       return [snapshot(keys), branch];
     }
     if (isArray(target)) return arrayOwnKeys(target as ArrayValue, branch, "Object.getOwnPropertyNames");
+    const names = protectedNames(target, branch);
+    if (names) return withKeyObservation(target, branch, (started, finish) => {
+      const result = snapshot(names);
+      return [result, finish(result, started)];
+    });
     if (!isESObject(target) || target.ownPropertyModel !== "enumerable-data" || !ordinaryPrototype(target)) return incomplete();
     return ordinaryNames(target, branch);
   });

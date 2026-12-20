@@ -643,3 +643,54 @@ test("a conditional listener.apply override preserves its intrinsic dispatch sib
   expect(done.consequent[0]).toMatchObject({kind:"unsupported",message:expect.stringContaining("custom listener apply")});
   expect(done.alternate[0]).toMatchObject({value:3});
 });
+test("the actual Node EventEmitter prototype exposes every own string in native order",()=>{
+  compare(`
+    const E=require("events"), p=E.prototype;
+    const a=Object.getOwnPropertyNames(p),b=Object.getOwnPropertyNames(require("node:events").EventEmitter.prototype);
+    a[0]="edited";
+    module.exports=p===require("node:events").prototype && a!==b && b.length===19 &&
+      b.join(",")==="constructor,_events,_eventsCount,_maxListeners,setMaxListeners,getMaxListeners,emit,addListener,on,prependListener,once,prependOnceListener,removeListener,off,removeAllListeners,listeners,rawListeners,listenerCount,eventNames" &&
+      p.on===p.addListener && p.off===p.removeListener;
+  `);
+});
+
+test("the entire prototype name sequence follows the selected receiver",()=>{
+  symbolic(`
+    const p=require("events").prototype;
+    const names=Object.getOwnPropertyNames(selected?p:{op:1});
+    module.exports={first:selected?names[0]==="constructor":names[0]==="op",
+      last:selected?names[18]==="eventNames":names[18]===undefined,uncertain:names.length===19};
+  `);
+});
+
+for(const expr of ["Object.getOwnPropertyNames(E)", "Object.getOwnPropertyNames(new E())",
+  "Object.getOwnPropertyDescriptor(p,'constructor')", "Object.getOwnPropertyDescriptor(p,'listeners')",
+  "Object.getOwnPropertySymbols(p)", "Object.keys(p)", "p.on=42", "p.listeners=42", "p.extra=42", "p.listeners"]) {
+  test("known prototype names cannot authorize "+expr,()=>{
+    const filename="/app/keys.cjs";
+    const [result]=createCommonJSLoader({[filename]:`
+      const E=require("events"),p=E.prototype;
+      if(Math.random()<0.5){${expr};}
+      else module.exports=Object.getOwnPropertyNames(p)[18]==="eventNames";
+    `},{builtins:{events:createEventEmitterModel().module}}).load(filename,nodeInitialExecutionContext);
+    if(!isForkedCompletion(result))throw Error("missing guarded sibling");
+    expect(result.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(result.alternate[0]).toMatchObject({value:true});
+  });
+}
+
+for(const change of ["copy","heap","presence","new","getter","slot","table"]) {
+  test("prototype names require pristine registered state: "+change,()=>{
+    const p:any=createEventEmitterModel().module.properties.prototype;
+    let reads=0;
+    if(change==="getter")Object.defineProperty(p.properties,"on",{get(){reads++;throw Error("unexpected host getter");}});
+    if(change==="slot")p.properties.on=p.properties.once;
+    if(change==="new")p.properties.extra=ESBoolean(true);
+    if(change==="table")p.properties={...p.properties};
+    const ctx=change==="heap" || change==="presence" ? ExecutionContext({...nodeInitialExecutionContext.value,
+      heap:new Map([[p,{properties:p.properties,...change==="presence"&&{presence:{on:ESBoolean(false)}}}]])}):nodeInitialExecutionContext;
+    const [done]=evaluateCode("Object.getOwnPropertyNames(target);",setVariablesInScope(ctx,{target:change==="copy"?{...p}:p}));
+    expect(reads).toBe(0);
+    expect(done).toMatchObject({kind:"unsupported"});
+  });
+}
