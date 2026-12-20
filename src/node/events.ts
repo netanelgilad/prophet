@@ -1,3 +1,5 @@
+import { firstFunctionListener } from "./function-listener";
+import { functionDefinition } from "../Function/definition";
 import { createOpaqueHostFunction } from "./opaque";
 import { registerProtectedNames } from "../execution-context/protected-names";
 import { eventEmitterPrototypeNames } from "./event-fields";
@@ -96,9 +98,13 @@ export function createEventEmitterModel() {
     });
   };
   const add = (once: boolean) => operation(once ? "once" : "on", (call, context) =>
-    withListener(call.args[1] || Undefined, context, (listener, after) =>
-      withName(call.args[0] || Undefined, after, (name, branch) =>
-        register(call.receiver, name, listener, once, branch))));
+    withListener(call.args[1] || Undefined, context, (listener, after) => {
+      if (!once && functionDefinition(call.receiver)) {
+        return firstFunctionListener(call.receiver as WithProperties, call.args[0] || Undefined, listener, after);
+      }
+      return withName(call.args[0] || Undefined, after, (name, branch) =>
+        register(call.receiver, name, listener, once, branch));
+    }));
   const on = add(false), once = add(true);
 
   const matches = (entry: TESObject, listener: Any, context: TExecutionContext,
