@@ -11,6 +11,7 @@ import { getProperties, writeProperty } from "../execution-context/Heap";
 import { isESFunction } from "../Function/Function";
 import { instanceOf } from "../Function/instanceof";
 import { ESObject, isESObject, TESObject } from "../Object";
+import { registerOrdinaryNames } from "../Object/ordinary-names";
 import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { createOpaqueHostFunction } from "./opaque";
 import { ESString, getStringPrototype } from "../string/String";
@@ -133,6 +134,14 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
     modeledInheritedProperties: ["hasOwnProperty"],
     unmodeledOwnPropertyInspection: "Node Url prototype descriptors"
   }));
+  // Node 24.21.0 Url.prototype inherits directly from Object.prototype.
+  // Keep native methods and legacy Object names behind existing API guards.
+  // Other reads can fall through to the live Object.prototype. This grants
+  // neither prototype extensions nor authority to model the native methods.
+  const reserved = new Set(["constructor", "parse", "format", "resolve", "resolveObject", "parseHost",
+    "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString", "toString", "valueOf",
+    "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"]);
+  registerOrdinaryNames(prototype, key => !reserved.has(key), false);
   function initialize(receiver: TESObject, current: TExecutionContext) {
     for (const name of fieldNames) current = writeProperty(receiver, name, ESNull, current);
     return current;

@@ -523,3 +523,87 @@ test("HTTP parsing keeps literal escaped delimiters and escapes ASCII in all suf
       search: "?" + escaped, query: escaped, hash: "#" + escaped, path: "/" + escaped + "?" + escaped,
       href: "http://a/" + escaped + "?" + escaped + "#" + escaped });
 });
+
+test("pinned Url prototype inventory ends at Object.prototype with writable data keys", () => {
+  const script = `
+    const prototype = require('url').Url.prototype;
+    const descriptors = Object.getOwnPropertyDescriptors(prototype);
+    process.stdout.write(JSON.stringify({
+      keys: Reflect.ownKeys(prototype).map(String).sort(),
+      data: Object.values(descriptors).every(d => 'value' in d && d.writable && d.configurable),
+      parent: Object.getPrototypeOf(prototype) === Object.prototype,
+      inherited: Reflect.ownKeys(Object.prototype).map(String).sort()
+    }));
+  `;
+  const info = execFileSync(process.env.PROPHET_NODE_BINARY || process.execPath,
+    ["--no-global-search-paths", "-e", script], { encoding: "utf8", timeout: 10000,
+      env: { ...process.env, NODE_OPTIONS: "", NODE_PATH: "" } });
+  expect(JSON.parse(info)).toEqual({
+    keys: ["constructor", "format", "parse", "parseHost", "resolve", "resolveObject"], data: true, parent: true,
+    inherited: ["__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__", "__proto__",
+      "constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString", "toString", "valueOf"]
+  });
+});
+
+test("legacy URL extension reads reach Object.prototype and own writes shadow inherited values", () => {
+  compare(`
+    const a = url.parse("https://uploads.invalid/send"), b = new url.Url();
+    const absent = a.headers === undefined && !("headers" in a) && a.timeout === undefined &&
+      b.headers === undefined && url.Url.prototype.protocol === undefined;
+    Object.prototype.headers = "inherited";
+    const inherited = "headers" in a && b.headers === "inherited" && a.headers === "inherited";
+    a.headers = "local";
+    const local = a.hasOwnProperty("headers") && a.headers === "local" && b.headers === "inherited";
+    delete a.headers;
+    const restored = a.headers === "inherited";
+    module.exports = absent && inherited && local && restored && !a.hasOwnProperty("headers") &&
+      a.host === "uploads.invalid" && a.constructor === url.Url && "parse" in b && b.host === null;`, true);
+});
+
+test("ordinary Url instance writes may shadow a writable native method without revealing it", () => {
+  compare(`
+    const a = new url.Url();
+    a.resolve = function(){ return this; };
+    module.exports = a.resolve() === a && a.hasOwnProperty("resolve");
+  `, true);
+});
+
+for (const body of [
+  'Object.prototype.headers = true; delete Object.prototype.headers;',
+  'url.Url.prototype.headers = true;', 'new url.Url().format;', 'new url.Url().resolveObject;',
+  'new url.Url().parseHost;', 'new url.Url().__lookupGetter__;', '"format" in new url.Url();',
+  'Object.keys(url.Url.prototype);', 'Object.getOwnPropertyDescriptor(url.Url.prototype,"headers");'
+]) test("guarded Url prototype operation " + body, () => {
+  expect(load(body).value).toMatchObject({ type:"ExecutionBoundary", kind:"unsupported" });
+});
+
+test("selected native lookup stops while a missing extension returns undefined", () => {
+  const model = createLegacyURLModel();
+  const initial = ExecutionContext({ ...nodeInitialExecutionContext.value,
+    global: ESObject({ ...nodeInitialExecutionContext.value.global.properties, flag: ESBoolean() }) });
+  const file = "/app/url.cjs";
+  const [done] = createCommonJSLoader({ [file]: source(`
+    const u = new url.Url();
+    if (flag) u.resolve; else module.exports = u.timeout === undefined;
+  `) }, { builtins: { url: model.module } }).load(file, initial);
+  if (!isForkedCompletion(done)) throw Error("Expected conditional lookup boundary");
+  expect(done.consequent[0]).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported" });
+  expect(done.alternate[0]).toMatchObject({ type: "boolean", value: true });
+});
+
+test("a conditional own Url extension keeps the inherited alternative", () => {
+  const body = `
+    const parsed = url.parse("http://a.test");
+    Object.prototype.timeout = 5;
+    Object.prototype.host = "other.test";
+    if (selected) parsed.timeout = 1;
+    module.exports = { proof: parsed.host === "a.test" && "timeout" in parsed &&
+      (selected ? parsed.timeout === 1 : parsed.timeout === 5), open: parsed.timeout === 1 };
+  `;
+  for (const choice of [true, false]) compare(`const selected = ${choice};${body}module.exports = module.exports.proof;`, true);
+  const { value, context } = load(body, { selected: ESBoolean() });
+  if (!isESObject(value)) throw new Error("Expected conditional extension result");
+  const properties = getProperties(value, context);
+  expect(resolveBoolean(properties.proof as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBe(true);
+  expect(resolveBoolean(properties.open as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBeUndefined();
+});
