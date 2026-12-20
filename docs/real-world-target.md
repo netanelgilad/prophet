@@ -859,3 +859,10 @@ The Express query parser is an interpreted function. For-in can verify an empty 
 ## Register a route on the returned Express application
 
 At P264 the factory test registers GET /ticket on unchanged Express. The application retains the query, expressInit and bound dispatch layers in that order. The route holds the original ticket handler. The registration returns the same application and never calls the handler. No incoming event is delivered.
+
+The P264 test extends the same factory run with registration. An independent
+review used /receipt and two handlers with the same name to check reference
+identity. In a separate direct-call probe with plain objects, Express reached
+its initialization middleware and stopped when changing the request prototype
+at express/lib/middleware/init.js line 35. No complete Express HTTP dispatch
+or network behavior follows from these checks.

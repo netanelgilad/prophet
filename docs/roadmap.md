@@ -61,12 +61,17 @@ now calls the returned factory. The result links the request and response
 prototypes to the app, initializes default settings and holds one mount
 listener. It has not received a request.
 
-1. Register a GET route. The first probe of this code reaches a for-in loop
-   in utils-merge while Express configures its query middleware. Verify own
-   and inherited enumerable function keys before continuing.
-2. Exercise matching and nonmatching paths with a declared request and
-   response. Treat this direct call separately from a modeled incoming
-   HTTP event. Then check binding and real dispatch through the shared queue.
+The [GET registration check](real-world-target.md#register-a-route-on-the-returned-express-application)
+retains the original handler after Express creates the query, initialization
+and dispatch layers. The handler has not run.
+
+1. Support persistent prototype changes for ordinary objects. A direct
+   request probe reaches Object.setPrototypeOf in Express initialization.
+   Verify the changed receiver and all aliases on that path while preserving
+   the earlier state and the alternative that skips the change.
+2. Check matching and nonmatching requests against Node with explicit
+   request and response objects. Then deliver real modeled incoming events
+   through the shared queue. Keep direct calls and server dispatch separate.
 3. Compare client argument validation with offline native controls. Preserve
    synchronous errors separately from successful calls and later delivery.
 4. Measure runtime, graph size and uncertainty for these same fixtures as
