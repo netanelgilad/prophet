@@ -5,7 +5,7 @@ import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, relative, resolve } from "path";
 import { effectPaths, effectContext, isForkedCompletion } from "../src";
-import { Any, WithProperties } from "../src/types";
+import { Any, WithProperties, isThrownValue } from "../src/types";
 import { getProperties } from "../src/execution-context/Heap";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
@@ -919,5 +919,52 @@ test("direct Express application call passes a parsed ticket to the registered G
       return url;
     });
     expect(inputs.sort()).toEqual([open,closed].sort());
+  }
+},300000);
+
+test("Express listen retains the waiting server and unhandled bind failure before any request",()=>{
+  writeFileSync(join(directory,entry),`
+    const app=require("express")();
+    app.get("/ticket",function ticket(req,res){res.end(process.env.LABEL);});
+    module.exports=app.listen(0);
+  `);
+  // Inspect Node's listener identity and forwarded arguments without binding.
+  const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+    ["--no-global-search-paths","-e",`
+      const http=require("node:http"),net=require("node:net");
+      let receiver,ports;
+      net.Server.prototype.listen=function(){throw Error("Unexpected bind");};
+      http.Server.prototype.listen=function(){receiver=this;ports=Array.from(arguments);return this;};
+      const server=require("./entry.cjs");
+      const listeners=server.listeners("request");
+      process.stdout.write(JSON.stringify([receiver===server,ports,listeners.length,typeof listeners[0].get]));
+    `],{cwd:directory,env:{},encoding:"utf8",timeout:10000});
+  expect(JSON.parse(observed)).toEqual([true,[0],1,"function"]);
+  const result=analyze();
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.status).toBe("evaluated");
+  for(const {completion} of [result,transport()]){
+    if(!isForkedCompletion(completion))throw Error("Expected both bind outcomes");
+    const [[server,waiting],[error,failed]]= [completion.consequent,completion.alternate];
+    if(!server||isThrownValue(server)||!error||!isThrownValue(error))throw Error("Expected a listening server or error");
+    for(const current of [waiting,failed]){
+      const success=current===waiting;
+      expect(resolveBoolean(completion.condition,current.value.knowledge)).toBe(success);
+      const calls=callsIn(current);
+      expect(calls.length).toBe(1179);
+      const [create,listen,bind,notify,outcome]=calls.slice(-5);
+      expect([create,listen,bind,notify,outcome].map(call=>call.operation)).toEqual([
+        "http.createServer","http.server.listen","http.server.bind","http.server.notify",
+        success?"http.server.listening":"http.server.error"]);
+      expect(create.origin.sourceFile).toBe(join(directory,"node_modules/express/lib/application.js"));
+      expect(create.args[0]).toMatchObject({type:"function"});
+      expect(listen.args).toMatchObject([{value:0}]);
+      expect(listen.receiver===server).toBe(true);
+      expect(getProperties(server as WithProperties,current).listening).toMatchObject({value:success});
+      expect(calls.some(call=>call.operation==="http.server.request"||
+        call.operation==="process.env.get"&&(call.args[0] as {value?:string}).value==="LABEL")).toBe(false);
+      const events=effectPaths(current.value.effects,current.value.knowledge)[0].events;
+      expect(events.slice(-2).map(e=>e.kind)).toEqual(success?["return","return"]:["throw","throw"]);
+    }
   }
 },300000);
