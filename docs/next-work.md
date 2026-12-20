@@ -1,8 +1,8 @@
-# Next work after P253
+# Next work after P254
 
 ## Current checkpoint
 
-Verify descriptor flags and native method identities.
+Preserve source relationships for additional request options without assuming validation or success.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

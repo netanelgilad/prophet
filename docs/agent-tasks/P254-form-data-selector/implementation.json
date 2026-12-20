@@ -1,0 +1,25 @@
+{
+  "task": "P254",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "091a291e7c313036cf6a8d9d0640e33f5f120866",
+  "head": "091a291e7c313036cf6a8d9d0640e33f5f120866",
+  "base": "dd5f3f76a748c63c17a74327a69bc038f624f270",
+  "before": {
+    "test/form-data-import.spec.ts": "2bd066c3992ec79397398e99fd942d0ff0e853dacb03080ca589ed05060f7bdc"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "2bd066c3992ec79397398e99fd942d0ff0e853dacb03080ca589ed05060f7bdc"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Pure integration spec on dd5f3f7. First added test already green with existing runtime. Frozen suite all 5 passed, including both fixed URI controls, automatic CLI invocation and graph decoding. Typecheck, tracked hash integrity and diff checks passed.",
+    "Pinned Node v24.21.0 four-case native matrix SEND yes/no crossed with DESTINATION https://secure.invalid/receipt or http://archive.invalid/upload. Both request factories intercepted before module load. Exact 0/1 attempts, source scope and no DNS, TLS, socket or agent transport. Unchanged installed closure checked by 50-file fixture hash 4e9048a4e58a820fcf5504ee293c52b24a4330ceade00f48d9950ce139278271 and VM and CLI source digests.",
+    "VM and decoded CLI retain one shared SEND read, separate skipped branch, one destination read after inheritance and one shared parse call with its exact input identity. Each reached branch resolves source selector, URL and request snapshot to its correct host, method, path, protocol, content type, 24 numeric draw nodes and unsupported callsite. Exact event sequences preclude extra client calls.",
+    "Negative test in a disposable candidate archive swapping the expected selector-to-client mapping failed at the mismatched request boundary as intended. See swapped.log."
+  ],
+  "limitations": [
+    "One unmodified package version and two finite URL choices, no client implementation, network or transport outcomes. No claims about open URL strings, independence or distribution of random draws, or runtime enforcement. Integration-only spec, no new language semantics or Test262 changes."
+  ]
+}

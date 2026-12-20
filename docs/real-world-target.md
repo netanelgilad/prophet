@@ -827,3 +827,7 @@ The Express application factory now stops explicitly because EventEmitter.protot
 ## Conditional client calls in unchanged form-data
 
 At P252 form-data 2.3.3 reaches http.request or https.request itself with a POST to uploads.invalid/test. The fixture selects submission using SEND. Skipping reads only SEND. The 50-character multipart boundary contains 26 dashes and 24 symbolic decimal digits. The pending invocation retains its package file, arguments and order. No connection or delivery has been established.
+
+## Conditional form submission and destination selection
+
+With independent SEND and DESTINATION choices, the form-data fixture keeps the selected protocol, host and path together. The skipped branch reads only SEND. Native interception and the decoded graph agree on which client is invoked.

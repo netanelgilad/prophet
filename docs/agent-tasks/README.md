@@ -41,6 +41,12 @@ Published [P229 through P236](P236-instance-enumeration/publication.json) togeth
 
 Published [P237 through P240](P240-express-protocol/publication.json) together on master at `4f722d8` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50567737407).
 
+## P254 Conditional form submission and destination selection
+
+[Task](P254-form-data-selector/task.md), [review](P254-form-data-selector/review.md)
+and [validation](P254-form-data-selector/evidence.json). Codex uppercase_review combined independent environment selectors, native interceptors and decoded histories.
+Codex exec_review independently reviewed the change.
+
 ## P253 EventEmitter prototype name order
 
 [Task](P253-protected-names/task.md), [review](P253-protected-names/review.md)

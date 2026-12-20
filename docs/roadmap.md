@@ -1451,3 +1451,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P252](agent-tasks/P252-form-data-client/task.md) Track additional symbolic inputs through request options and preserve failures before delivery.
 
 [P253](agent-tasks/P253-protected-names/task.md) Verify descriptor flags and native method identities.
+
+[P254](agent-tasks/P254-form-data-selector/task.md) Preserve source relationships for additional request options without assuming validation or success.

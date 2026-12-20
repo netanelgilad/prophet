@@ -3917,3 +3917,9 @@ No stable gap closes.
 LIB-001 and HTTP-005 retain symbol enumeration and uncertified native keys. Changes to supplied storage invalidate a name certificate.
 TEST-001 retains [46 historical skips](agent-tasks/P253-protected-names/test262-inventory.json).
 No stable gap closes.
+
+## P254 reconciliation — Conditional form submission and destination selection
+
+HTTP-005 and TARGET-001 retain the empty body, two declared URLs, pre-validation client boundary and absence of a delivery result.
+TEST-001 retains [46 historical skips](agent-tasks/P254-form-data-selector/test262-inventory.json).
+No stable gap closes.

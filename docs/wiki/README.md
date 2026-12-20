@@ -442,3 +442,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P252 Conditional client calls in unchanged form-data](../agent-tasks/P252-form-data-client/task.md) — The operation belongs to the dependency. Its caller supplies both the destination and the condition. Unknown header digits need not obscure either fact.
 
 - [P253 EventEmitter prototype name order](../agent-tasks/P253-protected-names/task.md) — A complete name inventory can exist before individual descriptors are available.
+
+- [P254 Conditional form submission and destination selection](../agent-tasks/P254-form-data-selector/task.md) — The destination and decision to submit are separate inputs. Reading one should not force a read of the other.
