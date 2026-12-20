@@ -1,3 +1,5 @@
+import { hasIntrinsicMethod } from "./intrinsic-methods";
+import { symbolDescription } from "./symbol-value";
 import { calleeDescriptor } from "../Function/arguments-callee";
 import { collectionSizeDescriptor } from "../collection/intrinsics";
 import { ESBoolean } from "../boolean/ESBoolean";
@@ -54,6 +56,7 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
       !metadata && model.unmodeledPropertyWrites && model.unmodeledPropertyWrites.includes(name)) {
     return unsupported("requires a modeled own descriptor");
   }
+  if (hasIntrinsicMethod(model, name)) return intrinsicMethodDescriptor(model, name, context);
   if (isArray(target) && name === "length") return arrayLengthDescriptor(target as ArrayValue, context);
   if (fn ? name === "prototype" : !isESObject(target) || model.ownPropertyModel !== "enumerable-data") {
     return unsupported("requires a modeled own descriptor");
@@ -75,6 +78,28 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
       const writable = attributes ? attributes.writable : ESBoolean(true);
       return [ESObject({ value, writable, enumerable, configurable }), ready];
     }), absent => [Undefined, absent]);
+}
+
+// Only ordinary assignment is supported for registered methods. Deletion and
+// redefinition require separate tracking of the current property attributes.
+function intrinsicMethodDescriptor(model: WithProperties, name: string, context: TExecutionContext): BranchResult {
+  const table = dataAttributes(model, context);
+  const current = getProperties(model, context);
+  if (isOpaqueReference(model) || table && table.has(name) ||
+      ownPropertyPresence(model, name, context).value !== true ||
+      !Object.prototype.hasOwnProperty.call(current, name) || !current[name]) {
+    return unsupported("requires ordinary intrinsic method storage");
+  }
+  return withValue(current[name], context, (value, ready) => {
+    // Never expose a VM accessor record or unclassified slot as guest data.
+    if (!isESString(value) && !isESNumber(value) && !isESBoolean(value) && !isESNull(value) &&
+        !isUndefined(value) && !isArray(value) && !isESObject(value) &&
+        (value as {type:string}).type !== "function" && symbolDescription(value) === undefined) {
+      return unsupported("requires a data value for an intrinsic method");
+    }
+    return [ESObject({ value, writable: ESBoolean(true), enumerable: ESBoolean(false),
+      configurable: ESBoolean(true) }), ready];
+  });
 }
 
 // A sparse or branch-joined array may no longer have an elements vector.

@@ -1,3 +1,4 @@
+import { registerIntrinsicMethods } from "../Object/intrinsic-methods";
 import { symbolDescription } from "../Object/symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
 import { split } from "./split";
@@ -192,6 +193,7 @@ export function getStringPrototype(): TESObject {
       unmodeledPropertyWrites: ["length", "name"]
     });
     Object.assign(prototype.properties, { toString: stringValue("toString"), valueOf: stringValue("valueOf") });
+    registerIntrinsicMethods(prototype);
   }
   return stringPrototype;
 }
