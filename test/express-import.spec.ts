@@ -852,3 +852,72 @@ test("Express factory links the app, retains a mount listener and registers GET 
     expect(getProperties(completion as WithProperties,effectContext(registration[1],current))._eventsCount).toMatchObject({value:1});
   }
 },300000);
+
+test("direct Express application call passes a parsed ticket to the registered GET handler",()=>{
+  writeFileSync(join(directory,entry),`
+    const app=require("express")();
+    let hits=0,finished=0,body="",headers="",linked=false;
+    const req={method:"GET",url:process.env.URL,headers:{}};
+    const res={
+      setHeader:function(name,value){headers+=name+"="+value;},
+      end:function(value){body=value;}
+    };
+    app.get("/ticket",function ticket(request,response){
+      hits++;
+      linked=request===req && response===res && request.res===response && response.req===request &&
+        Object.getPrototypeOf(request)===app.request && Object.getPrototypeOf(response)===app.response;
+      response.end(request.query.ticket==="open"?process.env.LABEL:"closed");
+    });
+    app(req,res,function(err){finished++;if(err)throw err;});
+    module.exports=hits===1 && finished===0 && linked && headers==="X-Powered-By=Express"?body:"wrong";
+  `);
+  const open="/ticket?ticket=open",closed="/ticket?ticket=shut";
+  for(const URL of [open,closed]){
+    const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+      ["--no-global-search-paths","-e",`
+        const net=require("node:net");
+        net.Server.prototype.listen=net.Socket.prototype.connect=()=>{throw Error("Unexpected network")};
+        process.stdout.write(JSON.stringify(require("./entry.cjs")));
+      `],{cwd:directory,env:{URL,LABEL:"issued"},encoding:"utf8",timeout:10000});
+    expect(JSON.parse(observed)).toBe(URL===open?"issued":"closed");
+  }
+  const result=analyze({URL:{select:{condition:{symbolic:"boolean"},then:open,else:closed}},LABEL:"issued"});
+  expect(result.diagnostic).toBeUndefined();
+  expect(result.status).toBe("evaluated");
+  for(const {completion,current} of [result,transport()]){
+    const output=completion && choiceOf(completion);
+    if(!output)throw Error("Expected a conditional response");
+    expect(resolveBoolean(output.condition,current.value.knowledge)).toBeUndefined();
+    const paths=effectPaths(current.value.effects,current.value.knowledge);
+    expect(paths.length).toBe(2);
+    const inputs=paths.map(path=>{
+      // The factory and registration contribute 1174 call/return pairs.
+      const tail=path.events.slice(2348);
+      const first=tail[1];
+      if(!first||first.kind!=="return")throw Error("Expected the URL read");
+      expect(first.call.args[0]).toMatchObject({value:"URL"});
+      const input=choiceOf(first.value);
+      if(!input)throw Error("Expected the original URL choice");
+      const selected=resolveBoolean(input.condition,path.knowledge);
+      const branch=resolveBoolean(output.condition,path.knowledge);
+      expect(selected).toBeDefined();
+      expect(branch).toBeDefined();
+      const url=((selected?input.consequent:input.alternate) as {value?:string}).value;
+      const issued=url===open;
+      const ops=["process.env.get","url.Url",...(issued?["process.env.get"]:[])];
+      expect(tail.map(e=>e.call.operation)).toEqual(ops.reduce<string[]>((a,op)=>a.concat(op,op),[]));
+      for(let i=0;i<tail.length;i+=2){
+        expect(tail[i].kind).toBe("call");
+        expect(tail[i+1].kind).toBe("return");
+        expect(tail[i].call===tail[i+1].call).toBe(true);
+      }
+      if(issued){
+        expect(tail[4].call.args[0]).toMatchObject({value:"LABEL"});
+        expect(tail[4].call.origin.sourceFile).toBe(join(directory,entry));
+      }
+      expect(branch?output.consequent:output.alternate).toMatchObject({value:issued?"issued":"closed"});
+      return url;
+    });
+    expect(inputs.sort()).toEqual([open,closed].sort());
+  }
+},300000);
