@@ -3893,3 +3893,9 @@ No stable gap closes.
 LIB-001 and TARGET-001 retain partial host key sets, bounds and incomplete EventEmitter prototype names. Application creation reaches an explicit stop at merge-descriptors/index.js physical line 48. See the [survey](agent-tasks/P249-own-names/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P249-own-names/test262-inventory.json).
 No stable gap closes.
+
+## P250 reconciliation — Symbolic floor and representable endpoints
+
+SYM-001 retains nonfinite and open rounding, unsupported arithmetic and distributional uncertainty. Strict endpoints are adjusted before the rounded operation. No probability claim follows. See the [survey](agent-tasks/P250-bounded-floor/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P250-bounded-floor/test262-inventory.json).
+No stable gap closes.

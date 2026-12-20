@@ -1441,3 +1441,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P248](agent-tasks/P248-stream-misses/task.md) Preserve the actual symbolic number used to build multipart headers.
 
 [P249](agent-tasks/P249-own-names/task.md) Reconcile actual EventEmitter own names and descriptors with native Node.
+
+[P250](agent-tasks/P250-bounded-floor/task.md) Render a single provable radix digit without enumerating every possible value.

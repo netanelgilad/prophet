@@ -526,3 +526,7 @@ Creating missing var bindings together reduces environment copying on startup. T
 ## Fresh getters and inherited receivers
 
 Fresh ordinary getters run with their original receiver on each read. Later spread keys are checked for current visibility after earlier getters run.
+
+## Symbolic floor and representable endpoints
+
+Math.floor on a finite bounded input retains a unary expression and integer bounds. A distinct operand is preserved for each random draw.

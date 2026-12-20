@@ -434,3 +434,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P248 Stream inherited lookup through verified data keys](../agent-tasks/P248-stream-misses/task.md) — A missing own Stream property can still resolve on the live Object prototype.
 
 - [P249 Conditional own string names and reflection limits](../agent-tasks/P249-own-names/task.md) — Enumerating names requires complete key metadata. Reading an accessor is a different operation.
+
+- [P250 Symbolic floor and representable endpoints](../agent-tasks/P250-bounded-floor/task.md) — An open real bound can become an attained floating-point result after rounding. Use representable operands and closed output bounds.

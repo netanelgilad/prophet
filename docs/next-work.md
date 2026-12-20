@@ -1,8 +1,8 @@
-# Next work after P249
+# Next work after P250
 
 ## Current checkpoint
 
-Reconcile actual EventEmitter own names and descriptors with native Node.
+Render a single provable radix digit without enumerating every possible value.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

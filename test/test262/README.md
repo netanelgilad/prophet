@@ -748,3 +748,5 @@ property key twice. Prophet uses the key captured on the first read.
 [P241 survey](../../docs/agent-tasks/P241-ordinary-getters/candidates.json) — 524 of 1792 complete files pass. The active corpus grows by 136 files and 272 variants.
 
 [P249 survey](../../docs/agent-tasks/P249-own-names/candidates.json) — 16 of 37 complete files pass. The active corpus grows by 16 files and 32 variants.
+
+[P250 survey](../../docs/agent-tasks/P250-bounded-floor/candidates.json) — 6 of 10 complete files pass. The active corpus grows by 0 files and 0 variants.

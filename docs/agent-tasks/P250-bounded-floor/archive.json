@@ -1,0 +1,24 @@
+{
+  "revision": "47bf9d1db9f6e7632120ac1b1946ad092e6c214e",
+  "sha512": "6d7931ea3ca8cfb5aa086540ce80c121ad07e3a44ce99f6a38357defd0df2d29fba9c2ab1679dab5434f35e3f0f5fbc151625d1d83cf50ffc9e4eb17f350402b",
+  "files": {
+    "built-ins/Math/floor/S15.8.2.9_A1.js": "b7f8668c0b8b8533043a6e54e469c3dc6a6ac93593dcad8a2cbc813cbeb366a8",
+    "built-ins/Math/floor/S15.8.2.9_A2.js": "637d4d81eefcdeea1c6ed64962b465e5494bfb992b9d3d18f699ff60d79c417d",
+    "built-ins/Math/floor/S15.8.2.9_A3.js": "895ceeb2d4ae505d08e9246888c2e4a4526779d9edac16320ebf629330f56929",
+    "built-ins/Math/floor/S15.8.2.9_A4.js": "9561a3bf0dec7d681f650909a6814114b2efcf5d88ae5c69e752240c8a5185d7",
+    "built-ins/Math/floor/S15.8.2.9_A5.js": "90c0d89fe5809d3fad04b1a99d4585d8719f73827dce91136e1b4fc9eabe2d40",
+    "built-ins/Math/floor/S15.8.2.9_A6.js": "36478b45b5a6609425dce4ae18dc8926cbdc14036dd168127e283c8d97c82cc5",
+    "built-ins/Math/floor/S15.8.2.9_A7.js": "47e944b0a87ef3d64ef2a1b8be16f5db81859289162ad173aab180948e8f2852",
+    "built-ins/Math/floor/length.js": "c5330899868d502097f25e4137141ec1a49c50d2474df1ed1764771b57648508",
+    "built-ins/Math/floor/name.js": "9801c048c2fe7abc0816d1095933bb21be553f652a0cb330117628ff8400cba6",
+    "built-ins/Math/floor/prop-desc.js": "30725d8e517ba8242b51badd9d929e10be9f67140c5c2f44fb178255a3dbb944"
+  },
+  "harness": {
+    "assert.js": "5f848d534157828f14832efa02bcc4711ea2ae652aacfdfc715240a03da41a46",
+    "compareArray.js": "a83b0e9cec2afa8571c5b6260403cf1c81761111e8004e5a15a45c28c8a32dcd",
+    "detachArrayBuffer.js": "d0e1f6420f96ad49a08452df4889f4cbf77fc62c7fde2db848e4a42d5b2115d5",
+    "propertyHelper.js": "9558728c06981963024e3b22d5ca136f6baf9f2a479aba435bde058bdae3c3c5",
+    "sta.js": "1fd6f14ff6f11d76c651def3248c2f33dd5193ad17c43da3d748be1271a177b5",
+    "testTypedArray.js": "a3d4a37cb5b946a857b513c06196f085e898f0b468fe56adf23d185767642fec"
+  }
+}

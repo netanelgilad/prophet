@@ -1,0 +1,31 @@
+{
+  "task": "P250",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "head": "9046d5bc5d8f015fa996a2f0aacc21510d06e0d9",
+  "verified": "9046d5bc5d8f015fa996a2f0aacc21510d06e0d9",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "before": {
+    "src/math/floor.ts": "67ea8440c5a6c46a35f5808ec58a854d577b7efb82dcd908fead562da6c3e17b",
+    "src/symbolic/arithmetic.ts": "898de41679c74e4ec8031af965dfd353f78925b1c919e3323df167f636498d5b",
+    "test/arithmetic-bounds.spec.ts": "9d7d516c13dd0ad4fef8a4bbc1821b6f7b84e8c59295bb37678b12eed2abe9fc",
+    "test/math-floor.spec.ts": "6ce54ac481c561052940b86d2f5fce435077bef12a0fe9502897497936bff184"
+  },
+  "after": {
+    "src/math/floor.ts": "67ea8440c5a6c46a35f5808ec58a854d577b7efb82dcd908fead562da6c3e17b",
+    "src/symbolic/arithmetic.ts": "898de41679c74e4ec8031af965dfd353f78925b1c919e3323df167f636498d5b",
+    "test/arithmetic-bounds.spec.ts": "9d7d516c13dd0ad4fef8a4bbc1821b6f7b84e8c59295bb37678b12eed2abe9fc",
+    "test/math-floor.spec.ts": "6ce54ac481c561052940b86d2f5fce435077bef12a0fe9502897497936bff184"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen clean source via git archive, 4 SHA256 hashes before and after matched exact commit and implementation record. Typecheck clean, 666/666 focused across 36 suites, 12/12 selected Test262 Math.floor variants. Pinned Node survey record 20/20 across 10 files. No changed Test262 selection.",
+    "Independent Buffer BigUInt64 neighbor oracle on pinned Node including \u00b10, min/max finite and subnormal values, both signs and adjacent values of every binary64 power of two, plus deterministic bit patterns. Checked 18397 finite open intervals bracketing one numeric value. All closed bounds matched. For 594 of these, interpreted Math.floor returned symbolic enclosures matching native rounded witnesses.",
+    "19347 direct pinned arithmetic results over three adjacent admitted values and varied factors including extreme magnitudes, underflow and overflow remained inside symbolic bounds. Additional interpreted \u00b10 reciprocal sign and independent digit equality remained unknown. review-floor.txt and review-extra.log.",
+    "Inspected 32-bit increment carry and decrement borrow, sign and infinity endpoints, strict pre-rounding and non-strict closed products, coercion and unknown boundaries. No identified blockers."
+  ],
+  "limitations": [
+    "Finite intervals only. No distribution, statistical independence, exhaustive bit-pattern test or complete arithmetic solver claimed. Open or infinite domains without finite enclosure still unsupported. Native survey record checked from implementation; independent differential tests used pinned Node directly."
+  ]
+}

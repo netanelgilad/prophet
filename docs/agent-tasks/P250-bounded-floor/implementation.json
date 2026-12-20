@@ -1,0 +1,33 @@
+{
+  "task": "P250",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "9046d5bc5d8f015fa996a2f0aacc21510d06e0d9",
+  "head": "9046d5bc5d8f015fa996a2f0aacc21510d06e0d9",
+  "base": "54df7ae1a0005266d722d051e7656732a7a36751",
+  "before": {
+    "src/math/floor.ts": "67ea8440c5a6c46a35f5808ec58a854d577b7efb82dcd908fead562da6c3e17b",
+    "src/symbolic/arithmetic.ts": "898de41679c74e4ec8031af965dfd353f78925b1c919e3323df167f636498d5b",
+    "test/arithmetic-bounds.spec.ts": "9d7d516c13dd0ad4fef8a4bbc1821b6f7b84e8c59295bb37678b12eed2abe9fc",
+    "test/math-floor.spec.ts": "6ce54ac481c561052940b86d2f5fce435077bef12a0fe9502897497936bff184"
+  },
+  "after": {
+    "src/math/floor.ts": "67ea8440c5a6c46a35f5808ec58a854d577b7efb82dcd908fead562da6c3e17b",
+    "src/symbolic/arithmetic.ts": "898de41679c74e4ec8031af965dfd353f78925b1c919e3323df167f636498d5b",
+    "test/arithmetic-bounds.spec.ts": "9d7d516c13dd0ad4fef8a4bbc1821b6f7b84e8c59295bb37678b12eed2abe9fc",
+    "test/math-floor.spec.ts": "6ce54ac481c561052940b86d2f5fce435077bef12a0fe9502897497936bff184"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "6 initial red tests on 54df7ae including strict endpoints, known digit bounds, overflow sibling and signed zero. 142 focused green before two further controls for branch-local facts and rounded products.",
+    "24 actual Math.random calls retain separate source nodes under multiplication and floor. Integer implies finite in src/symbolic/index.ts. Both equality of different results and zero remain unknown. No branch enumeration or statistical claims.",
+    "Pinned native Node 24.21.0 controls and independent endpoint witnesses. 666 focused tests across 36 suites and 12 active Math.floor Test262 modes. Typecheck, CLI startup, integrity and diff checks clean.",
+    "All 10 complete Test262 Math/floor files checked against locked revision and harness hashes before and after. All 20 native modes passed. Six files green, already active. Three metadata blocks on propertyHelper.js, one unfinished execution. No changes to activations."
+  ],
+  "limitations": [
+    "Floor applies to proven finite intervals, including the full binary64 range when finiteness is known. Inconclusive, potentially unbounded, nonfinite and empty symbolic enclosures stop. Concrete NaN and infinities retain prior Node behavior. No singleton substitution for signed zero.",
+    "Adjacent binary64 endpoint handling tightens shared +, -, *, / transfer, with rounded corners still closed. Remainder remains unchanged. No later refinement of previously calculated enclosures.",
+    "No radix formatting, string precision or unchanged form-data assertion edits. Parent tracks integration separately."
+  ]
+}

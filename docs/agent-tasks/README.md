@@ -39,6 +39,12 @@ Published [P224 through P228](P228-array-pop/publication.json) together on maste
 
 Published [P229 through P236](P236-instance-enumeration/publication.json) together on master at `9bd1386` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50566998258).
 
+## P250 Symbolic floor and representable endpoints
+
+[Task](P250-bounded-floor/task.md), [review](P250-bounded-floor/review.md)
+and [validation](P250-bounded-floor/evidence.json). Codex uppercase_review implemented bounded rounding and strict endpoint handling.
+Codex lookahead_review independently reviewed the change.
+
 ## P249 Conditional own string names and reflection limits
 
 [Task](P249-own-names/task.md), [review](P249-own-names/review.md)
