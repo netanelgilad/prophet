@@ -9,6 +9,7 @@ import { isSearchValue } from './search';
 import { Any, ESNumber, FunctionBinding, isArray, isESNumber, ThrownValue, Undefined } from '../types';
 import { ESString } from '../string/String';
 import { Array as ESArray, ArrayValue, TArray } from './Array';
+import { pop } from './pop';
 import { push } from './push';
 import { splice } from './splice';
 import { unshift } from './unshift';
@@ -58,7 +59,7 @@ export function arrayBoundary(detail: string): never {
 // the shared Symbol boundary. Arbitrary absent string properties stay absent.
 const deferred = ['at', 'copyWithin', 'entries', 'fill',
   'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap',
-  'includes', 'keys', 'lastIndexOf', 'pop', 'reduceRight',
+  'includes', 'keys', 'lastIndexOf', 'reduceRight',
   'shift', 'sort', 'toLocaleString', 'toReversed', 'toSorted',
   'toSpliced', 'toString', 'with'];
 
@@ -94,6 +95,7 @@ export function getArrayPrototype(): ArrayValue {
     values: Object.assign(valuesMethod, {unmodeledPropertyWrites: [
       ...valuesMethod.unmodeledPropertyWrites, "call", "apply", "prototype", "constructor"
     ]}),
+    pop: method('pop', 0, function*(self, _args, context) { return pop(self, context); }),
     push: method('push', 1, function*(self, args, context) { return push(self, args, context); }),
     splice: method('splice', 2, function*(self, args, context) { return splice(self, args, context); }),
     unshift: method('unshift', 1, function*(self, args, context) { return unshift(self, args, context); }),
