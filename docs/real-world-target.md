@@ -750,3 +750,44 @@ The direct CLI graph for that load measured about 120 MiB locally. The
 test's 192 MiB capture limit leaves room for the entire graph. Heap versions
 and repeated property metadata contribute to this cost. Future changes must
 retain intermediate values, identity, caller origins and branch order.
+
+## Query-controlled HTTPS invocation
+
+The CLI executes a caller using the unchanged Express query middleware. Two
+URL inputs differ only in repeated parameter order. The caller tests the second
+parsed value. An independent choice supplies the endpoint.
+
+| Input | Caller reads | Result |
+| --- | --- | --- |
+| `/t?ticket=open&ticket=closed` | URL | Returns `done` |
+| `/t?ticket=closed&ticket=open` | URL, ENDPOINT | Calls `https.get` and stops before validation |
+
+On the active path the argument is the original ENDPOINT value, either
+`https://first.invalid/info` or `https://second.invalid/info`. The caller
+owns the read and the call. Express and its parser compute the condition.
+The native controls intercept the public API for all four combinations.
+No DNS, socket, delivery or callback behavior follows from these checks.
+The flat and nested controls also cover `ticket.state` via bracket syntax,
+including percent-encoded brackets. See `test/express-import.spec.ts`.
+
+A separate fixture in `test/cli-imports.spec.ts` attributes a call to
+`client/node_modules/transport/index.js` under the installed tree. One
+test keeps both URLs. Another retains an open string. The skipped path
+reads only MODE. This controlled example checks depth and origin without
+claiming full coverage of dependency resolution or install scripts.
+
+### Full import checkpoint
+
+At P236 the unchanged Express import reaches 179 dependency files plus
+the entry. It loads `send` and reaches `http.IncomingMessage.prototype`
+in `express/lib/request.js` at physical line 31 (wrapper line 32). The
+typed stop retains the other branch, which reads LOAD and returns false.
+The fixture now allows 300000 evaluations and zero external events. The
+earlier 100000 limit stopped in MIME initialization. No successful application
+creation, server binding or Express dispatch is implied.
+
+For the earlier import through `send`, an isolated comparison retained
+2279 events and 1188 distinct heaps. Deriving ordinary membership and key
+order from the stored own table reduced serialized node data from 125847412
+to 70730937 bytes. These figures exclude the envelope and roots and apply
+to that earlier checkpoint. Larger histories still incur repeated copies.

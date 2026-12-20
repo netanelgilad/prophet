@@ -25,14 +25,17 @@ changes, process execution or other behavior against an external policy.
 "Malicious" is not a runtime primitive. A consumer must explain its decision
 using the symbolic state, conditions, observable history and execution limits.
 
-Today the VM exposes scoped internal TypeScript APIs, supplied CommonJS graphs,
-host models, state, completions and effect traces. The [static-server milestone](real-world-target.md)
-has bounded proofs and native witnesses. The full explicit-environment contract,
-security scanner, npm admission wrapper, outbound-network model and original
-Shai-Hulud benchmark are not implemented. Known legacy semantics gaps limit all
-uses of the engine; they must be repaired or exposed as unsupported behavior,
-not silently accepted outside a special security mode. REPORT-001 and
-SECURITY-001/002 in the [gap register](implementation-gaps.md) retain these gaps.
+The CLI exposes program sources, conditional state, completions and ordered
+effects. The [query example](real-world-target.md#query-controlled-https-invocation)
+shows when a caller invokes HTTPS. A separate transitive fixture retains the
+dependency source and an exact, finite or open argument. The runtime stops
+before validating that argument. The [network model](node-net.md) separately
+covers a bounded IPv4 submission prefix.
+
+The full explicit-environment contract, npm admission wrapper, comprehensive
+outbound transport, security scanner and original Shai-Hulud benchmark remain
+open. A missing continuation leaves possible later effects unknown. See
+REPORT-001 and SECURITY-001/002 in the [gap register](implementation-gaps.md).
 
 ## Owner product clarification — 2026-10-21
 

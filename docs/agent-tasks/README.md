@@ -33,6 +33,8 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
+
 ## P236 Guarded original prototype enumeration
 
 [Task](P236-instance-enumeration/task.md), [review](P236-instance-enumeration/review.md)

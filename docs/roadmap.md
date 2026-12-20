@@ -36,19 +36,22 @@ proves a conditional charset error before any body bytes are consumed.
 The [collection checks](real-world-target.md#conditional-collection-effects)
 show how deleting a key changes later reads. The [query serialization checks](real-world-target.md#express-query-serialization)
 trace conditional values through the complete nested `qs` import and encoder.
-The [middleware check](real-world-target.md#conditional-query-reads) follows
-one URL choice into a second caller read. Both merged Unicode inputs now
-yield exact results with bounded array layout reconstruction. The Express
-import passes `etag` and reaches stream inheritance in `send`.
+The [query middleware check](real-world-target.md#conditional-query-reads)
+follows flat, nested and repeated keys through real package code. A
+[caller using the parsed value](real-world-target.md#query-controlled-https-invocation)
+can skip an HTTPS call or reach it with one of two possible URLs. The graph
+retains the calling module and argument identity. Transport remains unresolved.
 
-1. Model the stream prototype chain needed by `util.inherits` without
-   assuming stream construction, I/O or callbacks have run.
-2. Check nested and repeated query keys through the unchanged parser.
-   Exercise the downstream caller on both a skipped and a selected effect.
-3. Measure the cost of retained histories as tables grow. Preserve the
-   identity and order of observations while reducing redundant metadata.
-4. Continue through application creation, middleware registration and
-   request dispatch. Keep the input domain explicit at each step.
+1. Continue the full Express import from the request prototype lookup at
+   `express/lib/request.js` line 31. Check live request identity, inherited
+   accessors, writes and descriptor guards against Node.
+2. Check a complete dependency that calls a client method itself. Preserve
+   validation errors and distinguish a public invocation from an actual
+   network attempt before modeling DNS, sockets or transfer.
+3. Keep measuring memory and evaluation time on unchanged imports. Repeated
+   property updates still copy large tables even after the metadata reduction.
+4. Check application creation, middleware registration and bounded request
+   dispatch separately. Capture a concrete replay for each new condition.
 
 ## What can be checked today
 
@@ -61,6 +64,7 @@ first unfinished operation for each unresolved path.
 | Question | Evidence | Remaining limit |
 | --- | --- | --- |
 | What does the query encoder emit? | [Nested qs](real-world-target.md#express-query-serialization) preserves conditional date and text serialization and rejects swapped ASCII expectations. | Bounded ordinary layouts only. Unknown conversions can stop. |
+| Which ordering reaches an HTTPS call? | [Repeated ticket values](real-world-target.md#query-controlled-https-invocation) select an endpoint read and a call only when the second value is open. | Two query orders, two destinations, no transport. |
 | Which parsed query triggers a second caller read? | [Express query middleware](real-world-target.md#conditional-query-reads) selects the label only for the open ticket. | Direct middleware invocation over two URLs. |
 | Can deleting a key prevent a later environment read? | [side-channel-map](real-world-target.md#conditional-collection-effects) preserves both histories. Only the surviving key triggers the caller’s second read. | Two deletion choices and one object key. |
 | Which input selects a file read? | [sirv](sirv-target.md#p060-one-symbolic-get) distinguishes a 404 with no stream from a 200 with an HTML read. | Two unrestricted URL paths remain unresolved. |

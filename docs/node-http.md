@@ -559,3 +559,17 @@ The http and node:http aliases share the same writable METHODS array within a la
 ## Application properties on parsed requests
 
 The [native request comparison](../test/node-http-server.spec.ts) checks the public property surface of a fresh default HTTP server request against the extension rule. The request can hold ordinary application data with ASCII alphanumeric names starting with a letter, excluding the pinned reserved names. Declared fields retain their existing models. Missing stream APIs produce a path-local unsupported result. In the [Express comparison](../test/debug-import.spec.ts), Route.dispatch writes its route onto the actual request and the handler reads the same identity. The comparison checks calls to end on one parsed arrival, without establishing wire output.
+
+## Client invocation boundary
+
+The Node CLI recognizes `http.get`, `http.request`, `https.get` and
+`https.request` through bare and prefixed imports. Aliases preserve identity.
+The same call trace used for other host operations retains the caller,
+evaluated arguments, receiver, heap and conditions. An argument that throws
+prevents the call. Merely importing or reading the function does not invoke it.
+
+Each invocation currently stops before processing the overload or validating
+the URL. The call has no modeled return or guest throw. Neither an attempted
+connection nor delivery, callback execution or a subsequent effect is proven.
+Unknown arguments remain unknown. The [query example](real-world-target.md#query-controlled-https-invocation)
+and `test/cli-imports.spec.ts` exercise this distinction with no network traffic.
