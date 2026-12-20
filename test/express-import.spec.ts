@@ -4,8 +4,9 @@ import { mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } f
 import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, relative, resolve } from "path";
-import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
-import { Any } from "../src/types";
+import { effectPaths, effectContext, isForkedCompletion } from "../src";
+import { Any, WithProperties } from "../src/types";
+import { getProperties } from "../src/execution-context/Heap";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
 import { choiceOf, resolveBoolean } from "../src/symbolic";
@@ -778,7 +779,7 @@ test("inherited Express secure and protocol getters condition a caller read",()=
   }
 },90000);
 
-test("Express factory reads NODE_ENV then attempts to register its mount listener",()=>{
+test("Express factory returns an application with linked prototypes and a pending mount listener",()=>{
   writeFileSync(join(directory,entry),'const express=require("express");module.exports=express();');
   const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
     ["--no-global-search-paths","-e",`
@@ -790,28 +791,44 @@ test("Express factory reads NODE_ENV then attempts to register its mount listene
     `],{cwd:directory,env:{},encoding:"utf8",timeout:10000});
   expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false,1]);
   const result=analyze();
-  const diagnostic="EventEmitter receiver is not initialized in this execution state";
-  expect(result.status).toBe("analysis-stop");
-  expect(result.diagnostic).toBe(diagnostic);
-  for(const {completion,current} of [result,transport(diagnostic)]){
-    if(!isExecutionBoundary(completion))throw Error("Expected a listener registration boundary");
-    expect(completion.kind).toBe("unsupported");
-    expect(completion.message).toBe(diagnostic);
+  expect(result.status).toBe("evaluated");
+  expect(result.diagnostic).toBeUndefined();
+  for(const {completion,current} of [result,transport()]){
+    if(!completion||completion.type!=="function")throw Error("Expected the application function");
+    const fields=getProperties(completion as WithProperties,current);
+    const readObject=(value:Any)=>getProperties(value as WithProperties,current);
+    expect(readObject(fields.request).app===completion).toBe(true);
+    expect(readObject(fields.response).app===completion).toBe(true);
+    expect(readObject(fields.locals).settings===fields.settings).toBe(true);
+    const settings=readObject(fields.settings);
+    expect(settings.env).toMatchObject({value:"development"});
+    expect(settings["trust proxy"]).toMatchObject({value:false});
+    expect(settings["@@symbol:trust_proxy_default"]).toMatchObject({value:true});
+    expect(fields.mountpath).toMatchObject({value:"/"});
     const application=join(directory,"node_modules/express/lib/application.js");
-    expect(completion.frames[0]).toMatchObject({sourceFile:application,
-      node:{type:"CallExpression",loc:{start:{line:97,column:2}}}});
     const calls=callsIn(current);
-    expect(calls.length).toBe(1172);
-    const [read,listen]=calls.slice(-2);
+    expect(calls.length).toBe(1174);
+    const [read,listen,views,cwd]=calls.slice(-4);
     expect(read.operation).toBe("process.env.get");
     expect(read.origin.sourceFile).toBe(application);
     expect(read.args[0]).toMatchObject({value:"NODE_ENV"});
     expect(listen.operation).toBe("events.on");
     expect(listen.origin.sourceFile).toBe(application);
-    expect(listen.receiver).toMatchObject({type:"function"});
+    expect(listen.receiver===completion).toBe(true);
     expect(listen.args[0]).toMatchObject({value:"mount"});
     expect(listen.args[1]).toMatchObject({type:"function",properties:{name:{value:"onmount"}}});
+    expect(views.operation).toBe("path.posix.resolve");
+    expect(views.args[0]).toMatchObject({value:"views"});
+    expect(cwd.operation).toBe("process.cwd");
+    expect(fields._eventsCount).toMatchObject({value:1});
+    const listeners=readObject(fields._events);
+    expect(Object.keys(listeners)).toEqual(["mount"]);
+    expect(listeners.mount===listen.args[1]).toBe(true);
     const events=effectPaths(current.value.effects,current.value.knowledge)[0].events;
-    expect(events[events.length-1].kind).toBe("call");
+    expect(events.some(e=>e.call.operation==="events.emit")).toBe(false);
+    const registration=events.filter(e=>e.call===listen);
+    expect(registration.map(e=>e.kind)).toEqual(["call","return"]);
+    expect(getProperties(completion as WithProperties,effectContext(registration[0],current))._eventsCount).toMatchObject({value:0});
+    expect(getProperties(completion as WithProperties,effectContext(registration[1],current))._eventsCount).toMatchObject({value:1});
   }
 },300000);
