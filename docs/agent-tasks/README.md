@@ -35,6 +35,12 @@ Published [P197 through P203](P203-intrinsic-lookup/publication.json) together o
 
 Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
 
+## P238 Conditional form-data import and offline submission controls
+
+[Task](P238-form-data-import/task.md), [review](P238-form-data-import/review.md)
+and [validation](P238-form-data-import/evidence.json). Codex uppercase_review pinned the installed package tree and intercepted native client calls.
+Codex root independently reviewed the change.
+
 ## P237 IncomingMessage identity and inherited property checks
 
 [Task](P237-incoming-message/task.md), [review](P237-incoming-message/review.md)

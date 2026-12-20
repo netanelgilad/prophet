@@ -1,0 +1,52 @@
+{
+  "task": "P238",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "c555584bbbfa33b54dc3a4fd0b2de194c76eeed7",
+  "head": "c555584bbbfa33b54dc3a4fd0b2de194c76eeed7",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "before": {
+    "test/form-data-import.spec.ts": "c4775327280c28de2eb8ebbdb765d509b0bd2b0c4bc7d700bdb7c58a34521855"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "c4775327280c28de2eb8ebbdb765d509b0bd2b0c4bc7d700bdb7c58a34521855"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "All 50 files in the isolated fixture matched six local Yarn archives and SHA512 checksums in yarn.lock. Installed runtime dependency closure includes mime-types/node_modules/mime-db 1.38.0. File contents and relative names hashed before loading.",
+    "Native Node in fresh subprocesses verified import, descriptor flags, constructor state and two protocol selections against uploads.invalid/test. Both request constructors intercepted before loading dependencies. A sentinel stopped each selected request before any ClientRequest or callback. Independent tripwires detected zero transport attempts.",
+    "VM and actual CLI graph each retained conditional skipped result and exact typed stop, condition knowledge, ordered process.env.get and util.inherits events, source and location. No simulated request claim.",
+    "60/60 focused tests in 4 suites, including all four new cases. Fresh CLI help, typecheck and diff check passed. Node package test only, no runtime edits or Test262 impact."
+  ],
+  "limitations": [
+    "First unsupported path in delayed-stream 1.0.0 lib/delayed_stream.js line 41, wrapper line 42 column 0. Object.defineProperty on original instance prototype with readable getter after util.inherits requires an ordinary data target. Import is incomplete. Prophet does not yet reach form construction, submit or a client effect. Native request dispatch observed only at the intercepted options boundary. No full suite by implementer."
+  ],
+  "packages": {
+    "form-data": {
+      "version": "2.3.3",
+      "sha512": "10c1780fa13dbe1ff3100114c2ce1f9307f8be10b14bf16e103815356ff567b6be39d70fc4a40f8990b9660012dc24b0f5e1dde1b6426166eb23a445ba068ca3"
+    },
+    "combined-stream": {
+      "version": "1.0.7",
+      "sha512": "cfbc0c35030b8b54e72c4387f812aace669a123fa5920d9636fe7ba72529ed71e52a94b41815862178e4d6ff634072dcb709fbef507458e7dc678ba56bc509e8"
+    },
+    "delayed-stream": {
+      "version": "1.0.0",
+      "sha512": "46fe6e83e2cb1d85ba50bd52803c68be9bd953282fa7096f51fc29edd5d67ff84ff753c51966061e5ba7cb5e47ef6d36a91924eddb7f3f3483b1c560f77a0020"
+    },
+    "asynckit": {
+      "version": "0.4.0",
+      "sha512": "7b78c451df768adba04e2d02e63e2d0bf3b07adcd6e42b4cf665cb7ce899bedd344c69a1dcbce355b5f972d597b25aaa1c1742b52cffd9caccb22f348114f6be"
+    },
+    "mime-types": {
+      "version": "2.1.22",
+      "sha512": "9a605f49fa51e774d07a45c5478a7231c3efe0eb850640b451f72ade42709f74b78eb137e19352da3efe035e45f14a281d2894bebc654127a446fbd47c5b118b"
+    },
+    "mime-types/node_modules/mime-db": {
+      "version": "1.38.0",
+      "sha512": "b7bef34003fcf1e934ceb3f2d9a1c1f44683c33451dfea50e960425963a9b390b17a4310f3418eb6a1e8c2d86266f7c4e4e5fbf627310f33a08e4d515f9aa041"
+    }
+  },
+  "treeSha256": "4e9048a4e58a820fcf5504ee293c52b24a4330ceade00f48d9950ce139278271"
+}

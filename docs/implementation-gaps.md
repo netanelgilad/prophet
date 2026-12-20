@@ -3821,3 +3821,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain hidden stream links, native accessors and changed heap descriptors. Constructor identity does not establish native execution.
 TEST-001 retains [46 historical skips](agent-tasks/P237-incoming-message/test262-inventory.json).
 No stable gap closes.
+
+## P238 reconciliation — Conditional form-data import and offline submission controls
+
+TARGET-001, LIB-001 and HTTP-005 retain the delayed-stream readable accessor, subsequent submission and client behavior. Both transport choices were intercepted in native controls. Prophet has yet to reach submission.
+TEST-001 retains [46 historical skips](agent-tasks/P238-form-data-import/test262-inventory.json).
+No stable gap closes.

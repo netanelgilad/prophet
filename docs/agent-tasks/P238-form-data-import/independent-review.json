@@ -1,0 +1,21 @@
+{
+  "task": "P238",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "head": "c555584bbbfa33b54dc3a4fd0b2de194c76eeed7",
+  "verified": "c555584bbbfa33b54dc3a4fd0b2de194c76eeed7",
+  "before": {
+    "test/form-data-import.spec.ts": "c4775327280c28de2eb8ebbdb765d509b0bd2b0c4bc7d700bdb7c58a34521855"
+  },
+  "after": {
+    "test/form-data-import.spec.ts": "c4775327280c28de2eb8ebbdb765d509b0bd2b0c4bc7d700bdb7c58a34521855"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed the installed tree fingerprint, dependency paths, native request interception and transport tripwires. All four package checks passed. An inverted selector also preserved the skipped export and unresolved getter branch with the same six dependency sources."
+  ],
+  "limitations": [
+    "No completed package submission in Prophet. An unresolved getter definition prevents both ordinary initialization and the later client call. No TLS or HTTP connection was made."
+  ]
+}

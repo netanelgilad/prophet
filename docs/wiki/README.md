@@ -410,3 +410,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P236 Guarded original prototype enumeration](../agent-tasks/P236-instance-enumeration/task.md) — A nonenumerable constructor slot is sufficient reason to avoid enumerating a raw property bag.
 
 - [P237 IncomingMessage identity and inherited property checks](../agent-tasks/P237-incoming-message/task.md) — Inherited write permissions depend on the current descriptor. An embedding can replace it before evaluation.
+
+- [P238 Conditional form-data import and offline submission controls](../agent-tasks/P238-form-data-import/task.md) — The import path can encounter stream prototype accessors before a caller creates a form.

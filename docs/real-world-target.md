@@ -791,3 +791,7 @@ For the earlier import through `send`, an isolated comparison retained
 order from the stored own table reduced serialized node data from 125847412
 to 70730937 bytes. These figures exclude the envelope and roots and apply
 to that earlier checkpoint. Larger histories still incur repeated copies.
+
+## Conditional form-data import and offline submission controls
+
+The pinned form-data 2.3.3 tree stops at the delayed-stream readable getter. Native controls intercept HTTP and HTTPS before transport. The skipped alternative remains observable.
