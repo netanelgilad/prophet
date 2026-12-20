@@ -2,11 +2,12 @@ import { execFileSync } from "child_process";
 import { createCommonJSLoader, createLegacyURLModel, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { ExecutionContext } from "../src/execution-context/ExecutionContext";
-import { getProperties } from "../src/execution-context/Heap";
+import { defineDataProperty, getProperties } from "../src/execution-context/Heap";
+import { getObjectPrototype } from "../src/Object/prototype";
 import { ESObject, isESObject } from "../src/Object";
 import { ESString } from "../src/string/String";
 import { resolveBoolean } from "../src/symbolic";
-import { Any, ESNumber, isThrownValue } from "../src/types";
+import { Any, ESNumber, isThrownValue, WithProperties } from "../src/types";
 import { assertPinnedNode, nodeModuleObservation, withModuleFixture, withModuleGraphFixture } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
@@ -606,4 +607,68 @@ test("a conditional own Url extension keeps the inherited alternative", () => {
   const properties = getProperties(value, context);
   expect(resolveBoolean(properties.proof as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBe(true);
   expect(resolveBoolean(properties.open as ReturnType<typeof ESBoolean>, context.value.knowledge)).toBeUndefined();
+});
+
+for (const strict of [false, true]) {
+  test("Url writes obey inherited non-writable Object data with strict=" + strict, () => {
+    const body = `module.exports = (function(){
+      ${strict ? '"use strict";' : ""}
+      const u = url.parse("HTTP://a.test");
+      let caught = false, calls = 0;
+      try { u.tag = ++calls; } catch(e) { caught = e instanceof TypeError; }
+      return caught === ${strict} && calls === 1 && u.tag === 3 && !u.hasOwnProperty("tag");
+    })();`;
+    withModuleFixture(source('Object.defineProperty(Object.prototype,"tag",{value:3});' + body), filename => {
+      expect(nodeModuleObservation(filename)).toEqual({ kind: "return", value: encoded(true) });
+    });
+    const inherited = defineDataProperty(getObjectPrototype(), "tag", ESNumber(3), {
+      writable: ESBoolean(false), enumerable: ESBoolean(false), configurable: ESBoolean(false)
+    }, nodeInitialExecutionContext);
+    const file = "/app/url.cjs";
+    const [done] = createCommonJSLoader({ [file]: source(body) },
+      { builtins: { url: createLegacyURLModel().module } }).load(file, inherited);
+    expect(done).toMatchObject({ type: "boolean", value: true });
+  });
+}
+
+for (const parent of ["Object", "url.Url"]) {
+  for (const expression of ["new url.Url()", 'url.parse("http://a.test")',
+    '(url.Url.prototype.parse = function(){ called = true; }, url.parse("/"))']) {
+    test("guard inherited native Url initialization on " + parent + " for " + expression, () => {
+      const body = `let called = false, denied = false;
+        try { ${expression}; } catch (e) { denied = e instanceof TypeError; }
+        module.exports = denied && !called;`;
+      withModuleFixture(source(`Object.defineProperty(${parent}.prototype,"host",{value:3});` + body), filename => {
+        expect(nodeModuleObservation(filename)).toEqual({ kind: "return", value: encoded(true) });
+      });
+      const model = createLegacyURLModel();
+      const target = parent === "Object" ? getObjectPrototype() :
+        (model.module.properties.Url as WithProperties).properties.prototype as WithProperties;
+      const initial = defineDataProperty(target, "host", ESNumber(3), {
+        writable: ESBoolean(false), enumerable: ESBoolean(false), configurable: ESBoolean(false)
+      }, nodeInitialExecutionContext);
+      const file = "/app/url.cjs";
+      const [done] = createCommonJSLoader({ [file]: source(body) },
+        { builtins: { url: model.module } }).load(file, initial);
+      expect(done).toMatchObject({ type: "ExecutionBoundary", kind: "unsupported",
+        message: expect.stringMatching(/Url initialization.*host/) });
+    });
+  }
+}
+
+test("only proven writable inherited fields allow direct Url initialization", () => {
+  const file = "/app/url.cjs";
+  const body = 'const u = url.parse("http://a.test"); module.exports = u.host === "a.test" && u.hasOwnProperty("host");';
+  withModuleFixture(source('Object.defineProperty(Object.prototype,"host",{value:3,writable:true});' + body), filename => {
+    expect(nodeModuleObservation(filename)).toEqual({ kind: "return", value: encoded(true) });
+  });
+  for (const known of [true, false]) {
+    const initial = defineDataProperty(getObjectPrototype(), "host", ESNumber(3), {
+      writable: known ? ESBoolean(true) : ESBoolean(), enumerable: ESBoolean(false), configurable: ESBoolean(false)
+    }, nodeInitialExecutionContext);
+    const [done] = createCommonJSLoader({ [file]: source(body) },
+      { builtins: { url: createLegacyURLModel().module } }).load(file, initial);
+    expect(done).toMatchObject(known ? { type: "boolean", value: true } :
+      { type: "ExecutionBoundary", kind: "unsupported", message: expect.stringMatching(/Url initialization.*host/) });
+  }
 });

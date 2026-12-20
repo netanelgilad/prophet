@@ -7,10 +7,11 @@ import { createError } from "../error/Error";
 import { bindNormal } from "../evaluate";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { BranchResult, evaluateBranches } from "../execution-context/branches";
-import { getProperties, writeProperty } from "../execution-context/Heap";
+import { dataAttributes, getProperties, writeProperty } from "../execution-context/Heap";
 import { isESFunction } from "../Function/Function";
 import { instanceOf } from "../Function/instanceof";
 import { ESObject, isESObject, TESObject } from "../Object";
+import { getObjectPrototype } from "../Object/prototype";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
 import { hasInstanceSymbol } from "../Object/wellKnownSymbols";
 import { createOpaqueHostFunction } from "./opaque";
@@ -130,6 +131,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
   Object.assign(originalParse.properties, { name: ESString("parse"), length: ESNumber(3) });
   originalParse.unmodeledPropertyWrites = ["name", "length", "call"];
   const prototype = markUnsupportedBoundaryObject(Object.assign(ESObject({ parse: originalParse }, "unmodeled"), {
+    prototype: getObjectPrototype(),
     unknownProperties: "Node Url prototype API", modeledPrototype: true,
     modeledInheritedProperties: ["hasOwnProperty"],
     unmodeledOwnPropertyInspection: "Node Url prototype descriptors"
@@ -142,6 +144,20 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
     "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString", "toString", "valueOf",
     "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__"]);
   registerOrdinaryNames(prototype, key => !reserved.has(key), false);
+  // The native constructor assigns every field before the parser is read.
+  // A direct heap initialization is only sound for inherited writable data.
+  function checkInitialization(current: TExecutionContext) {
+    for (const parent of [prototype, getObjectPrototype()]) {
+      const attributes = dataAttributes(parent, current);
+      if (!attributes) continue;
+      for (const name of fieldNames) {
+        const descriptor = attributes.get(name);
+        if (descriptor && resolveBoolean(descriptor.writable, current.value.knowledge) !== true) {
+          return unsupported("Url initialization with inherited descriptor for " + name);
+        }
+      }
+    }
+  }
   function initialize(receiver: TESObject, current: TExecutionContext) {
     for (const name of fieldNames) current = writeProperty(receiver, name, ESNull, current);
     return current;
@@ -158,6 +174,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
         receiver.propertyAccess || receiver.unknownProperties || Object.keys(getProperties(receiver, current)).length) {
       return unsupported("Url initialization on a non-fresh receiver");
     }
+    checkInitialization(current);
     return [Undefined, initialize(receiver, current)];
   }), {
     nonConstructible: false, modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
@@ -172,8 +189,9 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
   // advancing the VM's statement budget. Count only live synchronous
   // overrides, releasing each slot even when a callback throws or stops.
   let overrideDepth = 0;
-  const parseFresh = (value: Any, args: ReadonlyArray<Any>, branch: TExecutionContext): BranchResult =>
-    bindNormal(readMember(prototype, "parse", branch), (method, after) =>
+  const parseFresh = (value: Any, args: ReadonlyArray<Any>, branch: TExecutionContext): BranchResult => {
+    checkInitialization(branch);
+    return bindNormal(readMember(prototype, "parse", branch), (method, after) =>
       withValue(method, after, (selected, ready) => {
         if (selected !== originalParse) {
           if (!callable(selected)) {
@@ -199,6 +217,7 @@ export function createLegacyURLModel(warnings = createWarningModel()) {
               evaluateBranches(coerceToBoolean(args[2] || Undefined, afterQuery.value.knowledge), afterQuery,
                 after => parseString(input.value, true, after), after => parseString(input.value, false, after))));
       }));
+  };
   const parseInput = (args: ReadonlyArray<Any>, context: TExecutionContext): BranchResult =>
     withValue(args[0] || Undefined, context, (value, branch) => {
       if (!isObjectValue(value)) return parseFresh(value, args, branch);
