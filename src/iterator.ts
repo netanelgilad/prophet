@@ -13,7 +13,7 @@ function iteratorObject(prototype: Any) {
   })));
 }
 
-type IteratorKind = "Array" | "Map" | "Set";
+type IteratorKind = "String" | "Array" | "Map" | "Set";
 const prototypes = new Map<IteratorKind, Any>();
 let shared: Any | undefined;
 

@@ -7,6 +7,7 @@ import { hasOrdinaryName } from "./Object/ordinary-names";
 import { ExecutionBudgetError, unsupportedPropertyError, UnsupportedAnalysisError } from "./execution-context/analysis-failure";
 
 import { ESString, TESString } from "./string/String";
+import { stringIteratorMethod } from "./string/iterator";
 import { calleeAccessor } from "./Function/arguments-callee";
 import { functionDefinition } from "./Function/definition";
 import { isStackAccessor, readStackAccessor } from "./error/stack-accessor";
@@ -214,7 +215,7 @@ export function withMemberReference(
   return withMemberOperands(ast, context, (object, key, branch) => {
     if (iteratorRead && iteratorKeys.has(key)) {
       return withValue(object, branch, (receiver, selected) => {
-        const method = collectionIteratorMethod(receiver, selected);
+        const method = collectionIteratorMethod(receiver, selected) || stringIteratorMethod(receiver, selected);
         if (method) return iteratorRead(receiver, method, selected);
         checkValuesReceiver(receiver, selected);
         return iteratorRead(receiver, getArrayValuesMethod(), selected);
