@@ -470,3 +470,7 @@ String matching is verified by execution after cold initialization.
 ## Extended non-Unicode pattern characters
 
 The nested parser can now recognize query key delimiters with an unescaped closing bracket.
+
+## Nested safe-buffer aliases and the etag import
+
+Both nested safe-buffer copies resolve to the same native module. Express reaches etag through send.

@@ -1,8 +1,8 @@
-# Next work after P222
+# Next work after P223
 
 ## Current checkpoint
 
-Use the complete query parser from the Express middleware.
+Continue through etag, checking builtin identity and unsupported operations independently.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

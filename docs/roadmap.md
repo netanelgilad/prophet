@@ -1368,3 +1368,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P221](agent-tasks/P221-cold-match/task.md) Exercise additional package expressions against the shared matcher.
 
 [P222](agent-tasks/P222-pattern-characters/task.md) Use the complete query parser from the Express middleware.
+
+[P223](agent-tasks/P223-buffer-aliases/task.md) Continue through etag, checking builtin identity and unsupported operations independently.

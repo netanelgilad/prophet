@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P223 Nested safe-buffer aliases and the etag import
+
+[Task](P223-buffer-aliases/task.md), [review](P223-buffer-aliases/review.md)
+and [validation](P223-buffer-aliases/evidence.json). Codex root added the combined package and Express checks. Root also corrected the older Symbol join assertion after the combined run revealed a retained numeric alternative.
+Codex lookahead_review independently reviewed the change.
+
 ## P222 Extended non-Unicode pattern characters
 
 [Task](P222-pattern-characters/task.md), [review](P222-pattern-characters/review.md)

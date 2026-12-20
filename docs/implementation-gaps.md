@@ -3731,3 +3731,9 @@ No stable gap closes.
 LIB-001 retains unsupported legacy syntax and Unicode modes. Existing repetition and matching budgets remain in force. See the [survey](agent-tasks/P222-pattern-characters/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P222-pattern-characters/test262-inventory.json).
 No stable gap closes.
+
+## P223 reconciliation — Nested safe-buffer aliases and the etag import
+
+LIB-001 and REPORT-001 retain the unregistered crypto import at this revision and incomplete application setup. No Buffer operations are inferred from the shared identity.
+TEST-001 retains [46 historical skips](agent-tasks/P223-buffer-aliases/test262-inventory.json).
+No stable gap closes.
