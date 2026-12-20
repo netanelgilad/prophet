@@ -2948,6 +2948,10 @@ const activeCorpus = [
   "language/literals/regexp/u-invalid-identity-escape.js",
 
 
+  // P228 ordinary pop, sparse truncation and non-construction.
+  "built-ins/Array/prototype/pop/S15.4.4.6_A1.1_T1.js",
+  "built-ins/Array/prototype/pop/S15.4.4.6_A1.2_T1.js",
+  "built-ins/Array/prototype/pop/S15.4.4.6_A5.7.js",
   // Complete shared push calls and the builtin's non-construction rule.
   "built-ins/Array/prototype/push/S15.4.4.7_A1_T1.js",
   "built-ins/Array/prototype/push/S15.4.4.7_A6.7.js",
