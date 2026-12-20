@@ -778,7 +778,7 @@ test("inherited Express secure and protocol getters condition a caller read",()=
   }
 },90000);
 
-test("Express factory reads NODE_ENV before redefining the trust proxy default",()=>{
+test("Express factory reads NODE_ENV then attempts to register its mount listener",()=>{
   writeFileSync(join(directory,entry),'const express=require("express");module.exports=express();');
   const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
     ["--no-global-search-paths","-e",`
@@ -786,25 +786,32 @@ test("Express factory reads NODE_ENV before redefining the trust proxy default",
       const d=Object.getOwnPropertyDescriptor(app.settings,"@@symbol:trust_proxy_default");
       process.stdout.write(JSON.stringify([typeof app,app.get("env"),app.get("trust proxy"),
         app.on===require("node:events").prototype.on,app.request.app===app,app.response.app===app,
-        d.value,d.configurable,d.writable,d.enumerable]));
+        d.value,d.configurable,d.writable,d.enumerable,app.listenerCount("mount")]));
     `],{cwd:directory,env:{},encoding:"utf8",timeout:10000});
-  expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false]);
+  expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false,1]);
   const result=analyze();
-  const diagnostic="Object.defineProperty redefinition of an existing property";
+  const diagnostic="EventEmitter receiver is not initialized in this execution state";
   expect(result.status).toBe("analysis-stop");
   expect(result.diagnostic).toBe(diagnostic);
   for(const {completion,current} of [result,transport(diagnostic)]){
-    if(!isExecutionBoundary(completion))throw Error("Expected a descriptor boundary");
+    if(!isExecutionBoundary(completion))throw Error("Expected a listener registration boundary");
     expect(completion.kind).toBe("unsupported");
     expect(completion.message).toBe(diagnostic);
     const application=join(directory,"node_modules/express/lib/application.js");
     expect(completion.frames[0]).toMatchObject({sourceFile:application,
-      node:{type:"CallExpression",loc:{start:{line:90,column:2}}}});
+      node:{type:"CallExpression",loc:{start:{line:97,column:2}}}});
     const calls=callsIn(current);
-    expect(calls.length).toBe(1171);
-    const last=calls[calls.length-1];
-    expect(last.operation).toBe("process.env.get");
-    expect(last.origin.sourceFile).toBe(application);
-    expect(last.args[0]).toMatchObject({value:"NODE_ENV"});
+    expect(calls.length).toBe(1172);
+    const [read,listen]=calls.slice(-2);
+    expect(read.operation).toBe("process.env.get");
+    expect(read.origin.sourceFile).toBe(application);
+    expect(read.args[0]).toMatchObject({value:"NODE_ENV"});
+    expect(listen.operation).toBe("events.on");
+    expect(listen.origin.sourceFile).toBe(application);
+    expect(listen.receiver).toMatchObject({type:"function"});
+    expect(listen.args[0]).toMatchObject({value:"mount"});
+    expect(listen.args[1]).toMatchObject({type:"function",properties:{name:{value:"onmount"}}});
+    const events=effectPaths(current.value.effects,current.value.knowledge)[0].events;
+    expect(events[events.length-1].kind).toBe("call");
   }
 },300000);
