@@ -330,3 +330,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P196 Express reaches an async function expression](../agent-tasks/P196-express-forwarding/task.md) — Track the first unfinished expression inside a dependency alongside all of the sources actually reached.
 
 - [P197 Async function identity without invocation](../agent-tasks/P197-async-expression/task.md) — A package can read a function constructor without scheduling a single asynchronous operation.
+
+- [P198 Generator and async generator identities](../agent-tasks/P198-generator-identities/task.md) — A generator expression has an own prototype even though the function cannot be used as a constructor.

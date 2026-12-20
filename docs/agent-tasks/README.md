@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P198 Generator and async generator identities
+
+[Task](P198-generator-identities/task.md), [review](P198-generator-identities/review.md)
+and [validation](P198-generator-identities/evidence.json). Codex uppercase_review implemented both generator kinds and verified the installed packages and upstream cases.
+Codex lookahead_review independently reviewed the change.
+
 ## P197 Async function identity without invocation
 
 [Task](P197-async-expression/task.md), [review](P197-async-expression/review.md)

@@ -3581,3 +3581,9 @@ No stable gap closes.
 LANG-005, REPORT-001 and TEST-001 retain async declarations, arrows, methods, parameters, nonempty bodies, invocation, dynamic compilation, promise scheduling, descriptor inspection, mutation and source conversion. Ordinary construction of the expression throws a guest TypeError after argument evaluation. See the [survey](agent-tasks/P197-async-expression/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P197-async-expression/test262-inventory.json).
 No stable gap closes.
+
+## P198 reconciliation — Generator and async generator identities
+
+LANG-005 and TEST-001 retain declarations, invocation, iteration, yield, suspension, nonempty bodies and parameters. Prototype mutation and unmodeled reflection remain explicit. See the [survey](agent-tasks/P198-generator-identities/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P198-generator-identities/test262-inventory.json).
+No stable gap closes.

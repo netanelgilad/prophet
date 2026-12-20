@@ -1,8 +1,8 @@
-# Next work after P197
+# Next work after P198
 
 ## Current checkpoint
 
-Model generator function identities and their distinct prototype objects.
+Check constructor lookups through all three unmodified forwarding modules.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

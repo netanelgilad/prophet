@@ -370,3 +370,7 @@ The selected async-function wrapper reaches index.js line 4, line 5 in the Commo
 ## Async function identity without invocation
 
 Empty parameterless async function expressions expose the shared constructor through their real prototype chain. Invoking one still stops analysis.
+
+## Generator and async generator identities
+
+Empty generator expressions have separate function and iterator prototype chains. No iterator advancement or async body execution is inferred.

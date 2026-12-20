@@ -1,0 +1,129 @@
+{
+  "task": "P198",
+  "implementer": "Codex uppercase_review",
+  "status": "verified",
+  "verified": "31daeb86e15eda58e03ea246464bc44f99696d25",
+  "head": "31daeb86e15eda58e03ea246464bc44f99696d25",
+  "base": "3dcdbf8eef0b1a12f0ca5287f5ba864ebc47f291",
+  "before": {
+    "src/ASTResolvers.ts": "958baf01d63fc47021118360ebdb81587924dd033ee81bc718e11242c1b4a87f",
+    "src/Function/Function.ts": "4388849a7db0314ca3341eb1e3992754b04a92707ad47aa827fa7c8765b385de",
+    "src/Function/async-identity.ts": "d97f036b88f85feb1c725e41cda34afa8f13cff92d2d3110510df319e1ce99ea",
+    "src/iterator.ts": "8fe8704afe75455c616fba0bf08631c649f497aaba9a33d033a6f125ffe4a554",
+    "test/async-function-identity.spec.ts": "f24d71c1fd837f6f456881a2c605b87c23afed59e544fc9dce5e59f252b6906f",
+    "test/generator-identity.spec.ts": "ecfb519de4ac9e5e3d7a106f47d1dca64a7c43a658295fcf6a2563b284126864",
+    "test/test262.spec.ts": "3aa5e06d65d2b399aa71a313ae866eb46218dec824572c28698e3346a23986f3"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "958baf01d63fc47021118360ebdb81587924dd033ee81bc718e11242c1b4a87f",
+    "src/Function/Function.ts": "4388849a7db0314ca3341eb1e3992754b04a92707ad47aa827fa7c8765b385de",
+    "src/Function/async-identity.ts": "d97f036b88f85feb1c725e41cda34afa8f13cff92d2d3110510df319e1ce99ea",
+    "src/iterator.ts": "8fe8704afe75455c616fba0bf08631c649f497aaba9a33d033a6f125ffe4a554",
+    "test/async-function-identity.spec.ts": "f24d71c1fd837f6f456881a2c605b87c23afed59e544fc9dce5e59f252b6906f",
+    "test/generator-identity.spec.ts": "ecfb519de4ac9e5e3d7a106f47d1dca64a7c43a658295fcf6a2563b284126864",
+    "test/test262.spec.ts": "3aa5e06d65d2b399aa71a313ae866eb46218dec824572c28698e3346a23986f3"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "64 new failing tests before implementation. 210 focused passing tests across 7 suites after implementation, plus clean tsc --noEmit and git diff --check.",
+    "Locked unchanged generator-function 2.0.1 and async-generator-function 1.0.0 module-sync facades match native identity and cache aliases. Conditional choices retain prototype correlations. Unsupported branches preserve argument effects and successful alternatives. Nonconstructible calls check argument and TypeError order.",
+    "990 full Test262 files verified and surveyed before and after. VM attempted 926 modes, 513 metadata-blocked files, 90 to 94 fully green. Activated 4 new whole cases plus 88 pre-existing negative files. 175 selected modes passed in final frozen archive. No lost green.",
+    "Pinned native replay of all 990 files, 1948 modes. All selected cases passed. 8 inactive historical files had 12 mode mismatches. Details in native-summary.json.",
+    "Locked get-intrinsic dependency tree matched across probes, 15 packages and 71 files. Native returned true. VM advances from generator-function/index.js wrapper line 5 to get-intrinsic/index.js wrapper line 242 at Array.prototype.splice."
+  ],
+  "limitations": [
+    "Only named and anonymous empty parameterless nonmethod generator and async-generator function expressions. Declaration, method, body, parameter and dynamic compilation paths remain unsupported. No invocation, iteration, coroutine suspension or Promise execution modeled.",
+    "Protected immutable prototype model. Writes, descriptors, symbols, binding, branding, custom inheritance and unknown members stay guarded. Single shared intrinsic realm only. No full get-intrinsic or Express completion."
+  ],
+  "nativeMismatches": [
+    {
+      "file": "language/expressions/async-generator/early-errors-expression-not-simple-assignment-target.js",
+      "sha256": "1428ea351fab9e37aa76394189f29ec626a9c72ab6772edb230abc463f9eebf4",
+      "variants": [
+        "sloppy",
+        "strict"
+      ],
+      "errors": [
+        "sloppy SyntaxError: Invalid left-hand side in assignment",
+        "strict SyntaxError: Invalid left-hand side in assignment"
+      ]
+    },
+    {
+      "file": "language/expressions/async-generator/generator-created-after-decl-inst.js",
+      "sha256": "0d47c2d617b6897535920cd4be93bc7c8c06e91f9bfda037a87a7db2448395cf",
+      "variants": [
+        "sloppy",
+        "strict"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00ab[object AsyncGenerator]\u00bb, \u00ab[object AsyncGenerator]\u00bb) to be false",
+        "strict Test262Error: Expected SameValue(\u00ab[object AsyncGenerator]\u00bb, \u00ab[object AsyncGenerator]\u00bb) to be false"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/generator-created-after-decl-inst.js",
+      "sha256": "a6bdb8d0cf09651c17984c0c6e52518743b6d84ee34e6298a76fdefebe6e3770",
+      "variants": [
+        "sloppy",
+        "strict"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00ab[object Generator]\u00bb, \u00ab[object Generator]\u00bb) to be false",
+        "strict Test262Error: Expected SameValue(\u00ab[object Generator]\u00bb, \u00ab[object Generator]\u00bb) to be false"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/name.js",
+      "sha256": "232ce9e126fc450334e73235aa7c14a317a2147ff9be0b20c4409e533aa52580",
+      "variants": [
+        "sloppy",
+        "strict"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true",
+        "strict Test262Error: Expected SameValue(\u00abtrue\u00bb, \u00abfalse\u00bb) to be true"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/scope-param-elem-var-close.js",
+      "sha256": "9ad80a21f49bbd69563b4baa5d1f645cf999cc556f0ea730d019aefd0982baa8",
+      "variants": [
+        "sloppy"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00abinside\u00bb, \u00aboutside\u00bb) to be true"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/scope-param-elem-var-open.js",
+      "sha256": "d7942fbe05cb52880357cf06b5ff5d1b9d0865ce308aa8f808346037b3efa971",
+      "variants": [
+        "sloppy"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00abinside\u00bb, \u00aboutside\u00bb) to be true"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/scope-param-rest-elem-var-close.js",
+      "sha256": "bdea3c61115d375793174e6de220566112b67f2257aba83b610f0dc3168df56f",
+      "variants": [
+        "sloppy"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00abinside\u00bb, \u00aboutside\u00bb) to be true"
+      ]
+    },
+    {
+      "file": "language/expressions/generators/scope-param-rest-elem-var-open.js",
+      "sha256": "e64665f7a4c3a6e49341f48e2ca62f99561397c6c0acf0486603abc34ff256f9",
+      "variants": [
+        "sloppy"
+      ],
+      "errors": [
+        "sloppy Test262Error: Expected SameValue(\u00abinside\u00bb, \u00aboutside\u00bb) to be true"
+      ]
+    }
+  ]
+}

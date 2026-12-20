@@ -1317,3 +1317,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P196](agent-tasks/P196-express-forwarding/task.md) Support async function creation and constructor identity, with explicit boundaries on unmodeled invocation.
 
 [P197](agent-tasks/P197-async-expression/task.md) Model generator function identities and their distinct prototype objects.
+
+[P198](agent-tasks/P198-generator-identities/task.md) Check constructor lookups through all three unmodified forwarding modules.
