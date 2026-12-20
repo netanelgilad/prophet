@@ -29,6 +29,10 @@ export function pop(receiver: Any, context: TExecutionContext): BranchResult {
     if (!isArray(value)) return arrayBoundary('generic non-array pop receivers');
     const array = value as ArrayValue;
     assertOrdinaryArrayWrite(array);
+    const properties = getProperties(array, branch);
+    if (!properties || !Object.prototype.hasOwnProperty.call(properties, 'length') || !properties.length) {
+      return arrayBoundary('pop requires an own length value');
+    }
     if (isOpaqueReference(array) || array.hostSlots || array.ownPropertyModel !== 'unmodeled' ||
         !array.modeledPrototype || prototypeOf(array, branch) !== getArrayPrototype() || dataAttributes(array, branch) ||
         resolveBoolean(ownPropertyPresence(array, 'length', branch), branch.value.knowledge) !== true) {
@@ -62,6 +66,18 @@ function assertStorage(array: ArrayValue, count: number, current: TExecutionCont
   }
   const properties = getProperties(array, current);
   let keys = 0;
+  // A supplied heap can claim a slot is present without supplying a
+  // corresponding value. Do not let Get hand a host undefined to the VM.
+  const entry = current.value.heap && current.value.heap.get(array);
+  const presence = entry && entry.presence;
+  if (presence) for (const key in presence) {
+    if (!Object.prototype.hasOwnProperty.call(presence, key)) continue;
+    if (++keys > 4096) return arrayBoundary('pop exceeds the supported storage limit');
+    if (isArrayIndex(key) && !Object.prototype.hasOwnProperty.call(properties, key) &&
+        resolveBoolean(presence[key], current.value.knowledge) !== false) {
+      return arrayBoundary('missing pop element value');
+    }
+  }
   for (const key in properties) {
     if (!Object.prototype.hasOwnProperty.call(properties, key)) continue;
     if (++keys > 4096) return arrayBoundary('pop exceeds the supported storage limit');

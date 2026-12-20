@@ -76,7 +76,12 @@ test('incoherent array storage stops before returning or deleting a slot',()=>{
     {properties:{length:ESNumber(1), "0":item},elements:{0:item,length:1}},
     {properties:{length:ESNumber(1), "0":item},elements:[item],presence:{0:ESBoolean(false)}},
     {properties:{length:ESNumber(1), "0":item},elements:[item],presence:{length:ESBoolean(false)}},
-    {properties:{length:ESNumber(1)},elements:[item]}
+    {properties:{length:ESNumber(1)},elements:[item]},
+    {properties:{length:ESNumber(1)},presence:{'0':ESBoolean(true)}},
+    {properties:{length:ESNumber(1)},elements:new Array(1),presence:{'0':ESBoolean(true)}},
+    {properties:{length:ESNumber(1)},presence:{'2':ESBoolean(true)}},
+    {properties:{length:ESNumber(1)},presence:{'0':ESBoolean()}},
+    {properties:{},presence:{length:ESBoolean(true)}}
   ]) {
     const a=ESArray([item]);
     const ctx=ExecutionContext({...nodeInitialExecutionContext.value,heap:new Map([[a,entry]])});
