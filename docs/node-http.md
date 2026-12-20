@@ -573,3 +573,7 @@ the URL. The call has no modeled return or guest throw. Neither an attempted
 connection nor delivery, callback execution or a subsequent effect is proven.
 Unknown arguments remain unknown. The [query example](real-world-target.md#query-controlled-https-invocation)
 and `test/cli-imports.spec.ts` exercise this distinction with no network traffic.
+
+## IncomingMessage identity and inherited property checks
+
+The HTTP module exposes IncomingMessage identity. Proven extension misses resume at the current Object.prototype. Hidden stream members and changed native chains remain uncertain.

@@ -1406,3 +1406,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P235](agent-tasks/P235-query-client/task.md) Continue through the public request prototype while retaining unsupported members.
 
 [P236](agent-tasks/P236-instance-enumeration/task.md) Preserve guarded writes and reads on host request prototypes.
+
+[P237](agent-tasks/P237-incoming-message/task.md) Keep the protected request chain intact when defining ordinary getters.

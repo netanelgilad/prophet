@@ -35,6 +35,12 @@ Published [P197 through P203](P203-intrinsic-lookup/publication.json) together o
 
 Published [P204 through P223](P223-buffer-aliases/publication.json) together on master at `408c6be` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50564998281).
 
+## P237 IncomingMessage identity and inherited property checks
+
+[Task](P237-incoming-message/task.md), [review](P237-incoming-message/review.md)
+and [validation](P237-incoming-message/evidence.json). Codex lookahead_review modeled the native prefix. Codex exec_review found and corrected an inherited write error. Root verified the correction.
+Codex root independently reviewed the change.
+
 ## P236 Guarded original prototype enumeration
 
 [Task](P236-instance-enumeration/task.md), [review](P236-instance-enumeration/review.md)

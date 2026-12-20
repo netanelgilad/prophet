@@ -1,0 +1,35 @@
+{
+  "task": "P237",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "head": "d1357c0c37c974b651c6b287c9f47c3fcebf7c76",
+  "verified": "d1357c0c37c974b651c6b287c9f47c3fcebf7c76",
+  "before": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "3e02a46a59bc5ce1511dace42b47af1fe43978a7c9a16e48d305acca18102bc6",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "68ad062c8eee9d07d364ab7743d744d22b51aca71af120c7e9b9ba2c4155e5ff"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "3e02a46a59bc5ce1511dace42b47af1fe43978a7c9a16e48d305acca18102bc6",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "68ad062c8eee9d07d364ab7743d744d22b51aca71af120c7e9b9ba2c4155e5ff"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Codex exec_review found an inherited-write error on changed constructor descriptors in bea5bbb. Reviewed the correction and all eight files. 144 checks passed including independent inverted grandchild cases with and without a heap override. Both equivalent outcomes collapse to true on the pristine chain. The changed chain retains a stopped write and its completed sibling."
+  ],
+  "limitations": [
+    "Opaque protected links do not model Readable or EventEmitter execution. A changed heap invalidates the original descriptor proof, even for unrelated changes."
+  ]
+}

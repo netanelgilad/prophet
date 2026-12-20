@@ -1,13 +1,8 @@
-# Next work after P236
+# Next work after P237
 
 ## Current checkpoint
 
-At P236 the full Express import reaches the request prototype. Preserve
-the skipped import and the exact history while modeling its identity.
-The [separate query test](real-world-target.md#query-controlled-https-invocation)
-reaches a caller's public HTTPS operation under a specific input. Follow
-the [next steps](roadmap.md#current-package-milestone) for dependency-origin
-calls, protocol validation and the remaining server startup work.
+Keep the protected request chain intact when defining ordinary getters.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

@@ -1,0 +1,48 @@
+{
+  "task": "P237",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "verified": "bea5bbbe01fb4084ef14490e9fcbde49ed494a44",
+  "head": "bea5bbbe01fb4084ef14490e9fcbde49ed494a44",
+  "before": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "bbc7c4fefa62fd0ee92a3ab07b3f1fd6c3f13dd4735722a961e166170ab3f65e",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "05e5e1c8aa9b4531cf0f14f03a50a36e070f7e0ccbfee32980a744149a26d2d3"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "bbc7c4fefa62fd0ee92a3ab07b3f1fd6c3f13dd4735722a961e166170ab3f65e",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "05e5e1c8aa9b4531cf0f14f03a50a36e070f7e0ccbfee32980a744149a26d2d3"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Per-launch http/node:http IncomingMessage identity, prototype and constructor cycle; same prototype for delivered parsed requests. Native inherited ordinary @@hasInstance only for exact constructor.",
+    "Protected IncomingMessage -> Readable -> Stream -> EventEmitter prefix. Misses resume Get, HasProperty and inherited Set at live Object.prototype only for the existing verified request-extension predicate. No claimed direct parent. Native constructor descriptor verified writable. Non-writable inherited fields and changed storage retain guards.",
+    "Existing parsed method, url, headers and extension semantics continue. No Express-specific runtime code."
+  ],
+  "checks": [
+    "Before implementation red.log 29 failing, 1 pinned chain check passing. First green.log 30 passing. More identity, embedding, joined and unsupported controls in more.log 37 passing.",
+    "One previously unsupported CLI sentinel failed after deliberate support. test/cli-imports.spec.ts now uses http.Agent. final.log 814/814 in 32 suites including native and modeled HTTP, CLI, host and object reflection.",
+    "Node 24.21.0 subprocess verified the four-level chain, extension predicate against own string names, constructor descriptor and accessor presence, inherited @@hasInstance, identity and live non-writable assignment.",
+    "No direct Test262 cases for Node APIs. test262.log 206/206 existing active Object.create and in operator regression tests. Other suites excluded by filter.",
+    "types.log tsc --noEmit exited 0. cold.json 211/211 independent runtime module initializations.",
+    "probe.txt and probe.log 3/3 with 689 immutable installed dependency files and pinned tree hash f6884d6c5c8aa0023a886daf9a58ca265bf907968e888af83931229926b9512a. Native exports observed. runFile maxSteps=300000 maxEvents=0 for express/lib/request and express. Both reach Object.defineProperty accessor descriptors at request.js:521 via protocol at line 307. Separate successful CLI identity decode with 353954 graph bytes."
+  ],
+  "limitations": [
+    "No construction, method, stream, socket or actual HTTP behavior inferred from the prototype. Native constructor metadata and unverified ancestry, native accessors, descriptors and mutations stay unsupported. Existing parsed headers abstraction retained.",
+    "Only explicitly checked extension names and a writable constructor shadow are admitted. Private, numeric, reserved, accessor and host keys remain guarded. No arbitrary prototype mutation.",
+    "Express remains incomplete. Express integration fixtures, docs, full suite, independent review and push owned separately by root."
+  ]
+}

@@ -3815,3 +3815,9 @@ No stable gap closes.
 LIB-001 and SYM-001 retain unknown instance descriptors, spread visibility and inherited enumeration. This increment preserves uncertainty. See the [survey](agent-tasks/P236-instance-enumeration/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P236-instance-enumeration/test262-inventory.json).
 No stable gap closes.
+
+## P237 reconciliation — IncomingMessage identity and inherited property checks
+
+HTTP-005 and LIB-001 retain hidden stream links, native accessors and changed heap descriptors. Constructor identity does not establish native execution.
+TEST-001 retains [46 historical skips](agent-tasks/P237-incoming-message/test262-inventory.json).
+No stable gap closes.

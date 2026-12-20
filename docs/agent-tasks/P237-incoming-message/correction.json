@@ -1,0 +1,25 @@
+{
+  "task": "P237 correction",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "bea5bbbe01fb4084ef14490e9fcbde49ed494a44",
+  "head": "d1357c0c37c974b651c6b287c9f47c3fcebf7c76",
+  "verified": "d1357c0c37c974b651c6b287c9f47c3fcebf7c76",
+  "before": {
+    "src/Object/prototype.ts": "3e02a46a59bc5ce1511dace42b47af1fe43978a7c9a16e48d305acca18102bc6",
+    "test/node-incoming-message.spec.ts": "68ad062c8eee9d07d364ab7743d744d22b51aca71af120c7e9b9ba2c4155e5ff"
+  },
+  "after": {
+    "src/Object/prototype.ts": "3e02a46a59bc5ce1511dace42b47af1fe43978a7c9a16e48d305acca18102bc6",
+    "test/node-incoming-message.spec.ts": "68ad062c8eee9d07d364ab7743d744d22b51aca71af120c7e9b9ba2c4155e5ff"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Both new red controls then all 39 passing. Pinned native nonwritable prototype constructor ignores sloppy assignment and throws on strict assignment. Guarded analysis retains RHS increment, unchanged sibling and no catch execution.",
+    "Frozen tsc and 725 focused checks in 28 suites including review-controls.ts, plus 308 active Test262 modes. No upstream activation changes for a guarded supplied heap state."
+  ],
+  "limitations": [
+    "Conservatively stop inherited writes if an opaque registered prototype has a current heap record. No support for executing its modified descriptors. No full suite or push. Original review is separate; independent corrected review by root."
+  ]
+}

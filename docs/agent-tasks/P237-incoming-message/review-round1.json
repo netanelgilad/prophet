@@ -1,0 +1,36 @@
+{
+  "task": "P237",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "f84ed57cca0288df4d0ad536ebd273cc44adb218",
+  "head": "bea5bbbe01fb4084ef14490e9fcbde49ed494a44",
+  "verified": "bea5bbbe01fb4084ef14490e9fcbde49ed494a44",
+  "before": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "bbc7c4fefa62fd0ee92a3ab07b3f1fd6c3f13dd4735722a961e166170ab3f65e",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "05e5e1c8aa9b4531cf0f14f03a50a36e070f7e0ccbfee32980a744149a26d2d3"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "e7d255c3a8b5c2a094d30c28a214caef81f2c3602c8bd9abb14d9a2be1e51e43",
+    "src/Object/prototype.ts": "bbc7c4fefa62fd0ee92a3ab07b3f1fd6c3f13dd4735722a961e166170ab3f65e",
+    "src/execution-context/opaque-reference.ts": "1627038494b26a0f7c1d921576e643c726048a4b1dd8c9faaa4ed3a7bd6ca3e1",
+    "src/node/http.ts": "1d29d9ac99c2758d6796ce69c284e204b88535b103c67c0720a8f43896fd8e9c",
+    "src/node/incoming-message.ts": "ef7e4bbd3c2eb99b7f97ff71d6407dad4ed0b32ba77f76056eeea433fdcfc6d7",
+    "src/operators/hasProperty.ts": "cdd015296efaf2b1915df979dcfe9d9576ddf0c87ac8009d250d29399bfd546c",
+    "test/cli-imports.spec.ts": "3b0fe2c53d64d29852962f9da4d0c5d2346c7cbd789efcd7f631c770585d79c6",
+    "test/node-incoming-message.spec.ts": "05e5e1c8aa9b4531cf0f14f03a50a36e070f7e0ccbfee32980a744149a26d2d3"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc, 633 focused checks across 26 suites, 308 active modes. 16 additional CLI, aliasing, prototype and sibling controls passed. Independent source check verified request expression on pinned source and opaque prefix limits."
+  ],
+  "limitations": [
+    "Changed embedding non-writable constructor descriptor inherited by Object.create(http.IncomingMessage.prototype) was bypassed by opaque shadow permission. Native sloppy assignment is ignored and strict assignment throws. VM produced a false assignment proof. Reproduced in review-controls.ts final probe."
+  ]
+}
