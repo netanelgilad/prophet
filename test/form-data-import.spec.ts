@@ -47,7 +47,7 @@ function analyze(source:string) {
   return runFile({script:entry,args:[],runtime:"node@24.21.0",maxSteps:300000,maxEvents:0,environment},directory);
 }
 
-const diagnostic="Legacy URL analysis is not yet supported: protocol URLs";
+const diagnostic="Function prototype has an unmodeled host property '_boundary': stream.Stream prototype API";
 const delayed="node_modules/delayed-stream/lib/delayed_stream.js";
 const combined="node_modules/combined-stream/lib/combined_stream.js";
 const formData="node_modules/form-data/lib/form_data.js";
@@ -113,7 +113,7 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
   expect(events.map(e=>e.kind+" "+e.call.operation)).toEqual([
     ...(url?pair("process.env.get"):[]),
     ...pair("util.inherits"),...pair("util.inherits"),...pair("util.inherits"),
-    ...(url?["call url.parse"]:[])
+    ...(url?pair("url.parse"):[])
   ]);
   const links=[delayed,combined,formData].map((file,i)=>{
     const index=(url?2:0)+i*2;
@@ -128,7 +128,13 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
   expect(links[0].parent===links[1].parent).toBe(true);
   expect(links[2].parent===links[1].child).toBe(true);
   if(url){
-    const parse=events[events.length-1].call;
+    const parse=events[events.length-2].call;
+    const returned=events[events.length-1];
+    if(returned.kind!=="return")throw Error("Expected a parsed URL");
+    expect(returned.call===parse).toBe(true);
+    const parsed=getProperties(returned.value as WithProperties,effectContext(returned,ctx));
+    expect(parsed).toMatchObject({protocol:{value:url.split("/")[0]},host:{value:"uploads.invalid"},
+      pathname:{value:"/test"},path:{value:"/test"},href:{value:url}});
     expect(parse.origin.sourceFile).toBe(join(directory,formData));
     expect(parse.args).toMatchObject([{type:"string",value:url}]);
   }
@@ -136,13 +142,13 @@ function checkEffects(ctx:TExecutionContext,url?:string) {
 }
 
 function checkStop(stop:Any|undefined,ctx:TExecutionContext,url:string) {
-  if (!isExecutionBoundary(stop)) throw Error("Expected the submission URL boundary");
+  if (!isExecutionBoundary(stop)) throw Error("Expected the multipart boundary lookup");
   expect(stop.kind).toBe("unsupported");
   expect(stop.message).toBe(diagnostic);
   // CommonJS wrapper locations include an extra line above the package text.
   expect(stop.frames[0].sourceFile).toBe(join(directory,formData));
-  expect(stop.frames[0].node.type).toBe("CallExpression");
-  expect(stop.frames[0].node.loc!.start).toEqual({line:400,column:13});
+  expect(stop.frames[0].node.type).toBe("MemberExpression");
+  expect(stop.frames[0].node.loc!.start).toEqual({line:310,column:7});
   checkEffects(ctx,url);
 }
 
@@ -173,7 +179,7 @@ for(const [stage,source] of [
   if(stage==="export inspection")expect(getProperties(ctor,result.current).super_).toMatchObject({type:"null"});
 },60000);
 
-for(const client of ["http","https"])test("a skipped "+client+" submission completes alongside the unfinished URL parse",()=>{
+for(const client of ["http","https"])test("a skipped "+client+" submission completes alongside the multipart boundary lookup after parsing",()=>{
   const result=analyze(`
     if(process.env.SEND==="yes"){
       const FormData=require("form-data");
