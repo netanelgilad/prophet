@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P219 Numeric pattern and replacement protocol lookup
+
+[Task](P219-number-match/task.md), [review](P219-number-match/review.md)
+and [validation](P219-number-match/evidence.json). Codex exec_review bisected and corrected the numeric intrinsic regression found during P214 review.
+Codex root independently reviewed the change.
+
 ## P218 Unicode query serialization and safe-buffer import boundary
 
 [Task](P218-qs-unicode/task.md), [review](P218-qs-unicode/review.md)

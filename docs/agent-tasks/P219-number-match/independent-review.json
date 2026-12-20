@@ -1,0 +1,27 @@
+{
+  "task": "P219",
+  "status": "approved",
+  "reviewer": "Codex root",
+  "base": "f7ef73e7435408a13133e97ee7f78d055ecfcfa5",
+  "head": "51b82234a1707dbaac514dc50fb4fd5adb69534c",
+  "verified": "51b82234a1707dbaac514dc50fb4fd5adb69534c",
+  "before": {
+    "test/string-match.spec.ts": "c403a959ea5bb54fc3b8a8981d4f302d75143fad674676c8236029e4fc53fe65",
+    "src/number/toString.ts": "89a38525d3b6800d792d416bc6d08634636dac4ffb2b65858b042a5c274a4a14",
+    "src/string/replace.ts": "100ac7a3e58f097e23384a00effb566c9e40f54189fdab6bc68795fff3d352a5",
+    "test/string-replace.spec.ts": "cb457e5f60d9830ab39b2d25f4e7d904c5fe957f0c7f63af127a9b64c8ae64df"
+  },
+  "after": {
+    "src/number/toString.ts": "89a38525d3b6800d792d416bc6d08634636dac4ffb2b65858b042a5c274a4a14",
+    "src/string/replace.ts": "100ac7a3e58f097e23384a00effb566c9e40f54189fdab6bc68795fff3d352a5",
+    "test/string-match.spec.ts": "c403a959ea5bb54fc3b8a8981d4f302d75143fad674676c8236029e4fc53fe65",
+    "test/string-replace.spec.ts": "cb457e5f60d9830ab39b2d25f4e7d904c5fe957f0c7f63af127a9b64c8ae64df"
+  },
+  "node": "24.21.0",
+  "checks": [
+    "Reviewed numeric prototype lookup for match and replace including inherited hooks. The first review covered 64 extra numeric comparisons. After the replace correction 140 focused tests passed including the unchanged non-string boundary assertion. Rechecked all four frozen source and test files."
+  ],
+  "limitations": [
+    "Custom replacement dispatch and open numeric patterns remain unsupported."
+  ]
+}

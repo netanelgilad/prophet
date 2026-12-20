@@ -454,3 +454,7 @@ Express View now reads both component operations. POSIX-only behavior remains ex
 ## Unicode query serialization and safe-buffer import boundary
 
 The multibyte probe separates guarded calls from a single merged argument that changes the loop count.
+
+## Numeric pattern and replacement protocol lookup
+
+Numeric patterns again reach RegExp creation when their prototype chain has no matching hook.

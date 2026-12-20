@@ -3707,3 +3707,9 @@ No stable gap closes.
 SYM-001 retains arrays whose length depends on a branch. LIB-001 retains the Buffer prototype as a parent of a newly created object at this step.
 TEST-001 retains [46 historical skips](agent-tasks/P218-qs-unicode/test262-inventory.json).
 No stable gap closes.
+
+## P219 reconciliation — Numeric pattern and replacement protocol lookup
+
+LIB-001 and SYM-001 retain open numeric patterns and unsupported intrinsic properties. First-import execution of the string matcher is tracked separately. Custom replacement dispatch and non-string searches remain unsupported. See the [survey](agent-tasks/P219-number-match/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P219-number-match/test262-inventory.json).
+No stable gap closes.

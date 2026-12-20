@@ -715,3 +715,5 @@ records nine variants that differ from pinned Node.
 [P214 survey](../../docs/agent-tasks/P214-bitwise/candidates.json) — 160 of 550 complete files pass. The active corpus grows by 79 files and 134 variants.
 
 [P216 survey](../../docs/agent-tasks/P216-join-choices/candidates.json) — 8 of 19 complete files pass. The active corpus grows by 8 files and 16 variants.
+
+[P219 survey](../../docs/agent-tasks/P219-number-match/candidates.json) — 27 of 42 complete files pass. The active corpus grows by 0 files and 0 variants.

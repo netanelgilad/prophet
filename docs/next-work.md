@@ -1,8 +1,8 @@
-# Next work after P218
+# Next work after P219
 
 ## Current checkpoint
 
-Bound the variable-length case without losing holes or conversions.
+Check cold execution as well as import success.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

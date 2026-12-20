@@ -1,0 +1,420 @@
+[
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T10.js",
+    "sha256": "3d902860c484d2b225b922b5adc398315a440c7af419af8dde99081bc2c6530a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T11.js",
+    "sha256": "369746f2813ba1e0545edee7adb98bc278453296c7a3cd78baaafcb781438c64",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T12.js",
+    "sha256": "e8e545c1891b383cfb7958c0fdbc5da75029709fc41e3729affde967c7bf1310",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: String wrapper construction is not yet supported",
+      "strict Error: String wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T13.js",
+    "sha256": "54a62a9c00a23a4b287691886675596f7412a65dd7daab2bf984612367f79421",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T14.js",
+    "sha256": "117284c0732c2c1071763b3deee8228a87f4f7b7c4786eff4a39bccc7895ff4a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T3.js",
+    "sha256": "aa2d347ff79c3757e30f91add169724140120868a2448a25398bc902fe28c956",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T4.js",
+    "sha256": "2651f197a8bd7cd80976308ebe8df87bc6a2aa605651c1ccc3c9537170af96af",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T5.js",
+    "sha256": "cad40381d9849f4a37fc89c630392726e83a6cf9409922128ce8aab4f065b94b",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T6.js",
+    "sha256": "02c8248a0cba30b4c6d8504903c021c8c2176326943fc7df77b5b85a4e8b0d6e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: String wrapper construction is not yet supported",
+      "strict Error: String wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T7.js",
+    "sha256": "e57e7cd1c9c754f3932dfdad8ab86bbd5fccb5d778e946453fc377007eb1add1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T8.js",
+    "sha256": "a873a8fb6aacd0ff0166e199abd4d015d246040c81354d1b6c071cd7f8d5a00f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A1_T9.js",
+    "sha256": "5d4caa503e0bf1b9fee17b69e939ebd0f26b0d5c6e2d815359cbf87ec9a96885",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: String wrapper construction is not yet supported",
+      "strict Error: String wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T1.js",
+    "sha256": "d019cd156344bc0a6aaf4d9671f13d182cb836694b4599e943e35bdb30ade095",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T10.js",
+    "sha256": "035fe77d6a57cc5154522b6e8a8c4644c3417a274c3941c97ae82415416efd6f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T11.js",
+    "sha256": "8a026aca35f07c111217a4ec0e779c2f49a49ed05f4e9340329907f2276c540a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T12.js",
+    "sha256": "169a69f9f81560008442a62c2a3e6d77c027a03fafb2a04562ef46be25990203",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T13.js",
+    "sha256": "c389722152adbe231c8b83b1863fe41dad29dbd06da7dbac852dc4899220864f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T14.js",
+    "sha256": "db2fc64119d3b0c43478b3558f186798c49b59368bb5f51e88c16ba20239f6b6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T15.js",
+    "sha256": "a016b4a8a4348ca0b96954a22b0bc42f685bef76f447cff4c97ba60b9fb3388e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T16.js",
+    "sha256": "47b1a44fabddc27b692a4dd218e5f18648e0bdd8719b02ce57b74526ea889776",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T17.js",
+    "sha256": "ed0611c308bffc45c16882fc670de419363750e5a93b05919bf06019e6f7aa98",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T18.js",
+    "sha256": "126c7ee3c68806e6aa3c4c74f393dbba1f479b154f7cc0810bca9aadf8332780",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T2.js",
+    "sha256": "24b758f9a3dff0a2a680398d0e677ff2e0054110b31f455137d7d9dd14d0c57f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T3.js",
+    "sha256": "09896ed06dcc6f107098af18ec52e31db999cde1e297288364a768b3dc3e33ae",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T4.js",
+    "sha256": "2f21d933dca41c844e407dd923ac42d843b0d87202e98116e8109d2a462c1740",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T5.js",
+    "sha256": "9c541703d0494dbb37b5c577b8b716ac5f8f43015a6c27ee4b6ca671eeebea2a",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T6.js",
+    "sha256": "4aa316f8028e936b667f8944ee0c5aefeb637028c4a3c83b583164a50b6f4fb9",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T7.js",
+    "sha256": "c1e6a1f96d564a42ee153f3f50e32620009e2b7055061415f698b7c5456c1c01",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T8.js",
+    "sha256": "64246a43dd21629d1fdf2ddefe96b31083826ca6ae13e5663ff384ed8d2a99d0",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A2_T9.js",
+    "sha256": "5836a97907d5cd69b5459a7f9f232cf5c1365e799513ccedc488a9f19541dfe6",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A6.js",
+    "sha256": "3654ca3ad3c5846b32f9117c75cbf9cd5d491ccdefd69a0fbd2704b0120aa089",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A7.js",
+    "sha256": "d390b9bb40ab27f80acac778f78480dce51d682f3f7cfd1fd4c5ff5138d29cee",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A8.js",
+    "sha256": "6fc213384d64e042b2d9d7c97aaf9bd1e01a4a0fe044e8a9ca60a2cb0a0822f4",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/S15.5.4.10_A9.js",
+    "sha256": "10c86d3bd5470d05d9a9e70f6646e9e5d1a4b0e0db0fa631f8d651bfcba56de1",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/cstm-matcher-get-err.js",
+    "sha256": "7baeed4c7605e505d3b0f17e98ef700155ae99e88b8088af9876dcd900d14841",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/cstm-matcher-invocation.js",
+    "sha256": "603c9e4580f6e8fa02f241ac70aadd5e9c3b0b7bd3b994f0fc921b625ddb4b1e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/invoke-builtin-match.js",
+    "sha256": "87d6c895e1fa9d6ee12239093ab7c8d25e4afbf83678ac7b3ef494571994c89f",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Unfinished execution in Test262 test",
+      "strict Error: Unfinished execution in Test262 test"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/length.js",
+    "sha256": "523f3ff65053e50926cd0a9b8cd42ca7a5d0ea99cf59473487aeb74ae512e3ff",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/name.js",
+    "sha256": "d204d8357d33cf5d0e09d273f4911ac25d0414aca43f7e9c6494a2e3785b5fd0",
+    "variants": [],
+    "errors": [
+      "Error: Unsupported Test262 includes: propertyHelper.js"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/this-val-bool.js",
+    "sha256": "bc208950e7b46ddc39076efb12f3ca25c04ca1770787172ab48155cda6b7c079",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Boolean wrapper construction is not yet supported",
+      "strict Error: Boolean wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/this-val-obj.js",
+    "sha256": "190c4a8a52b95d249a860a22934fb707edfd3d253a88fc19b1a0ebbffb87735e",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": [
+      "sloppy Error: Object primitive wrapper construction is not yet supported",
+      "strict Error: Object primitive wrapper construction is not yet supported"
+    ]
+  },
+  {
+    "file": "built-ins/String/prototype/match/this-value-not-obj-coercible.js",
+    "sha256": "b5dabc1c1bba086b0a24361e30aa2436eb516ed50698300dbd68c363a810999d",
+    "variants": [
+      "sloppy",
+      "strict"
+    ],
+    "errors": []
+  }
+]

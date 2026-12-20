@@ -1,0 +1,61 @@
+{
+  "task": "P219",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "f7ef73e7435408a13133e97ee7f78d055ecfcfa5",
+  "head": "7601f5861897402523beeaa4720e757720ac7ba4",
+  "verified": "7601f5861897402523beeaa4720e757720ac7ba4",
+  "before": {
+    "src/number/toString.ts": "bca3a52aad8b1e2eccde9c989941f603a65b32394289d9d12ccf2a925179316c",
+    "test/string-match.spec.ts": "c403a959ea5bb54fc3b8a8981d4f302d75143fad674676c8236029e4fc53fe65"
+  },
+  "after": {
+    "src/number/toString.ts": "bca3a52aad8b1e2eccde9c989941f603a65b32394289d9d12ccf2a925179316c",
+    "test/string-match.spec.ts": "c403a959ea5bb54fc3b8a8981d4f302d75143fad674676c8236029e4fc53fe65"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Exact first bad commit 00bba15 vs d7f11d7. S15.5.4.10_A2_T1.js strict and sloppy passed on direct parent, both unfinished on 00bba15 and f7ef73e. Three added red tests reproduced Number prototype symbol protocol stop.",
+    "Frozen typecheck, 616/616 in 21 suites. 244 active Number, Object.getPrototypeOf and String.match modes pass. All 42 String.match files surveyed before and after. 26 to 27 whole green, only previous regression newly passing. Native all 84 modes pass. Existing corpus unchanged.",
+    "Extra cold-order check on numeric matching passes after 206/207 first imports. Verified separate direct string/match first cycle already on f7ef73e even for string pattern."
+  ],
+  "red": {
+    "head": "f7ef73e7435408a13133e97ee7f78d055ecfcfa5",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 42,
+    "modes": 80,
+    "green": 26,
+    "metadataBlocked": 2,
+    "active": 27,
+    "inactiveGreen": [],
+    "activeRed": [
+      "built-ins/String/prototype/match/S15.5.4.10_A2_T1.js"
+    ]
+  },
+  "survey": {
+    "head": "7601f5861897402523beeaa4720e757720ac7ba4",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 42,
+    "modes": 80,
+    "green": 27,
+    "metadataBlocked": 2,
+    "active": 27,
+    "inactiveGreen": [],
+    "activeRed": [],
+    "newGreen": [
+      "built-ins/String/prototype/match/S15.5.4.10_A2_T1.js"
+    ],
+    "lostGreen": []
+  },
+  "native": {
+    "node": "v24.21.0",
+    "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+    "total": 42,
+    "modes": 84,
+    "failed": []
+  },
+  "limitations": [
+    "Only Symbol.match absence on Number.prototype. Preserves inherited hook order and unknown numeric pattern guard. No public symbol writes or open pattern support. Direct src/string/match first import has pre-existing initialization cycle. No full suite or push."
+  ]
+}
