@@ -1,9 +1,11 @@
-import { markUnsupportedBoundaryObject } from "../execution-context/analysis-failure";
-import { opaqueReference, registerFixedOpaquePrefix, registerOpaquePrototype } from "../execution-context/opaque-reference";
+import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { getObjectPrototype } from "../Object/prototype";
+import { markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { fixedOpaquePrefixDepth, opaqueReference, registerFixedOpaquePrefix, registerOpaquePrototype } from "../execution-context/opaque-reference";
 import { getFunctionPrototype } from "../Function/prototype";
 import { ESObject } from "../Object";
 import { hasInstanceSymbol, registerInheritedSymbols } from "../Object/wellKnownSymbols";
-import { WithProperties } from "../types";
+import { ESNull, WithProperties } from "../types";
 import { createOpaqueHostFunction } from "./opaque";
 import { isRequestExtension } from "./request-properties";
 import { isResponseExtension } from "./response-properties";
@@ -42,4 +44,39 @@ export function createIncomingMessage() {
 export function createServerResponse() {
   const { constructor: ServerResponse, prototype } = createHTTPMessage("ServerResponse");
   return { ServerResponse, prototype };
+}
+
+// Node 24.21.0 initializes this.req by strict assignment. The four native
+// levels above Object.prototype have no req descriptor. A changed prefix,
+// setter or uncertain inherited write must stop before any listener runs.
+export function checkResponseRequestWrite(prototype: WithProperties, context: TExecutionContext) {
+  function stop(): never {
+    throw new UnsupportedAnalysisError("ServerResponse.req initialization requires a writable inherited path");
+  }
+  // Embeddings can supply raw storage. Never invoke a host accessor while
+  // checking a guest descriptor, including a getter on the writable flag.
+  function data(record: unknown, name: string): unknown {
+    if (!record || typeof record !== "object") return stop();
+    const slot = Object.getOwnPropertyDescriptor(record, name);
+    if (!slot) return name in (record as object) ? stop() : undefined;
+    if (!("value" in slot)) return stop();
+    return slot.value;
+  }
+  const heap = context.value.heap;
+  if (fixedOpaquePrefixDepth(prototype) !== 4 || heap && heap.has(prototype)) return stop();
+  const tail = getObjectPrototype();
+  const entry = heap && heap.get(tail);
+  if (data(tail, "prototype") !== ESNull || data(tail, "propertyAccess") ||
+      entry && data(entry, "functionPrototype") !== undefined) return stop();
+  const table = data(entry || tail, "properties");
+  const inherited = data(table, "req");
+  if (inherited !== undefined && data(inherited, "type") === "function-getter") return stop();
+  const attributes = entry && data(entry, "attributes");
+  if (attributes === undefined) return;
+  if (!(attributes instanceof Map)) return stop();
+  const descriptor = Map.prototype.get.call(attributes, "req");
+  if (descriptor !== undefined) {
+    const writable = data(descriptor, "writable");
+    if (data(writable, "type") !== "boolean" || data(writable, "value") !== true) return stop();
+  }
 }

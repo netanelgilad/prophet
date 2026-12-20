@@ -6,14 +6,14 @@ import { Array as ESArray } from "../array/Array";
 import { ESObject, TESObject } from "../Object";
 import { withEnumerableOwnProperties, withKeyOrder } from "../Object/enumeration";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
-import { createIncomingMessage, createServerResponse } from "./incoming-message";
+import { checkResponseRequestWrite, createIncomingMessage, createServerResponse } from "./incoming-message";
 import { isResponseExtension } from "./response-properties";
 import { isRequestExtension } from "./request-properties";
 import { getObjectPrototype } from "../Object/prototype";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
 import { ordinarySpreadElements } from "../array/spread";
 import { readWellKnownSymbol, toPrimitiveSymbol } from "../Object/wellKnownSymbols";
-import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { captureExecutionBoundary, ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { isObjectValue, toString, withValue } from "../conversion/toString";
 import { createHostFunction, HostModel } from "../effects";
 import { createError } from "../error/Error";
@@ -668,9 +668,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       });
       markUnsupportedBoundaryObject(request);
       registerOrdinaryNames(request, isRequestExtension, true);
-      // ServerResponse owns a writable link to this arrival's request.
-      // Rebinding it must not change the method captured for HEAD below.
-      const response = Object.assign(ESObject({ req: request, statusCode: ESNumber(200), statusMessage: Undefined,
+      const response = Object.assign(ESObject({ statusCode: ESNumber(200), statusMessage: Undefined,
         writableEnded: ESBoolean(false), writableFinished: ESBoolean(false),
         headersSent: ESBoolean(false), writeHead, write, end,
         getHeader, setHeader, getHeaderNames, getHeaders, hasHeader, removeHeader
@@ -690,14 +688,17 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
         stored: Object.assign(ESObject(Object.create(null)), { prototype: ESNull }) });
       responses.set(response, state);
       response.hostSlots = Object.freeze({ "node.http.response": state });
-      const initialized = events.attach(response, context, responseEvents);
-      // Select a conditional parsed URL once for the entire listener dispatch.
-      // Keep request/response identities shared, but retain each URL's precise
-      // string facts and cache writes through nested calls before the join.
-      // The original value remains on the request. The path condition alone
-      // selects its alternative, preserving shared inputs across arrivals.
-      const result = withValue(input.url, initialized, (_url, branch) =>
-        invoke(requestEvent, [server, request, response], branch));
+      const result = captureExecutionBoundary(context, () => {
+        checkResponseRequestWrite(responsePrototype, context);
+        // Rebinding this public data property does not change the method
+        // captured for HEAD by the native constructor.
+        const linked = writeProperty(response, "req", request, context);
+        const initialized = events.attach(response, linked, responseEvents);
+        // Select a conditional parsed URL once for the entire listener dispatch.
+        // Keep the original value on the request and share the two identities.
+        return withValue(input.url, initialized, (_url, branch) =>
+          invoke(requestEvent, [server, request, response], branch));
+      });
       return { request, response, result };
   }
 

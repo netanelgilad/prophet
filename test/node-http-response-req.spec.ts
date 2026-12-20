@@ -1,10 +1,11 @@
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope, TExecutionContext } from "../src/execution-context/ExecutionContext";
-import { getProperties } from "../src/execution-context/Heap";
+import { defineDataProperty, getProperties } from "../src/execution-context/Heap";
 import { createHTTPModel } from "../src/node/http";
 import { ESString } from "../src/string/String";
-import { Any, Undefined } from "../src/types";
+import { getObjectPrototype } from "../src/Object/prototype";
+import { Any, Undefined, WithProperties } from "../src/types";
 import { assertPinnedNode, nodeModuleObservation, withModuleFixture } from "./commonjs/oracle";
 
 beforeAll(assertPinnedNode);
@@ -132,3 +133,66 @@ for (const action of ["res.req.socket", "res.req.on('data', function() {})", "re
     expect(model.inspectResponse(response, alternate[1]).body).toMatchObject({ value: "/first" });
   });
 }
+
+for (const writable of [true, false, undefined]) {
+  test("response initialization checks inherited Object.prototype.req writable=" + writable, () => {
+    if (writable !== undefined) {
+      const source = `
+        const http = require("node:http");
+        const req = new http.IncomingMessage(null);
+        Object.defineProperty(Object.prototype, "req", { value: "old", writable: ${writable}, configurable: true });
+        try {
+          module.exports = new http.ServerResponse(req).req === req && ${writable};
+        } catch (e) {
+          module.exports = e instanceof TypeError && !${writable};
+        } finally { delete Object.prototype.req; }
+      `;
+      withModuleFixture(source, file => {
+        expect(nodeModuleObservation(file)).toEqual({ kind: "return", value: { type: "boolean", value: true } });
+      });
+    }
+    const { ready, send } = listen("res.checked = res.req === req;");
+    const initial = defineDataProperty(getObjectPrototype(), "req", ESString("old"), {
+      writable: ESBoolean(writable), configurable: ESBoolean(true), enumerable: ESBoolean(false)
+    }, ready);
+    const { response, result } = send(initial);
+    if (writable) {
+      expect(result[0] === Undefined).toBe(true);
+      expect(getProperties(response, result[1]).checked).toMatchObject({ value: true });
+    } else {
+      expect(result[0]).toMatchObject({ kind: "unsupported", message: expect.stringMatching(/ServerResponse.req/) });
+      expect(result[1] === initial).toBe(true);
+      expect(getProperties(response, result[1]).checked).toBeUndefined();
+    }
+    expect(send(ready).result[0] === Undefined).toBe(true);
+  });
+}
+
+for (const change of ["raw getter", "heap"]) {
+  test("response initialization guards a modified native prefix: " + change, () => {
+    const { ready, model, send } = listen("res.checked = true;");
+    const prototype = (model.module.properties.ServerResponse as WithProperties).properties.prototype as WithProperties;
+    let reads = 0;
+    if (change === "raw getter") Object.defineProperty(prototype.properties, "req", { get() { reads++; } });
+    const initial = change === "heap" ? defineDataProperty(prototype, "req", ESString("old"), {
+      writable: ESBoolean(false), configurable: ESBoolean(true), enumerable: ESBoolean(false)
+    }, ready) : ready;
+    const { result } = send(initial);
+    expect(reads).toBe(0);
+    expect(result[0]).toMatchObject({ kind: "unsupported", message: expect.stringMatching(/ServerResponse.req/) });
+    expect(result[1] === initial).toBe(true);
+  });
+}
+
+test("a supplied host getter on the inherited writable flag is never executed", () => {
+  const { ready, send } = listen("res.checked = true;");
+  let reads = 0;
+  const initial = defineDataProperty(getObjectPrototype(), "req", ESString("old"), {
+    get writable() { reads++; return ESBoolean(true); },
+    configurable: ESBoolean(true), enumerable: ESBoolean(false)
+  }, ready);
+  const { result } = send(initial);
+  expect(reads).toBe(0);
+  expect(result[0]).toMatchObject({ kind: "unsupported" });
+  expect(result[1] === initial).toBe(true);
+});
