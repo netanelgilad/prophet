@@ -426,3 +426,7 @@ The qs loop builds hexadecimal strings through numeric method dispatch for all 2
 ## Cold loading of the heap and boxed primitives
 
 Cold-start tests exercise the heap and boxed primitive initialization order before interpreting application code.
+
+## Conditional overflow markers and percent encoding
+
+The hexadecimal table completes. The independent marker and encoding checks expose the different precision of separate calls and a merged input.

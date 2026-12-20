@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P212 Conditional overflow markers and percent encoding
+
+[Task](P212-qs-overflow/task.md), [review](P212-qs-overflow/review.md)
+and [validation](P212-qs-overflow/evidence.json). Codex root added native and graph controls for unchanged nested qs.
+Codex uppercase_review independently reviewed the change.
+
 ## P211 Cold loading of the heap and boxed primitives
 
 [Task](P211-cold-heap/task.md), [review](P211-cold-heap/review.md)

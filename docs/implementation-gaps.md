@@ -3665,3 +3665,9 @@ No stable gap closes.
 LIB-001 retains unsupported prototype inspection on sloppy boxed strings. The survey covers this source tree and loader configuration only.
 TEST-001 retains [46 historical skips](agent-tasks/P211-cold-heap/test262-inventory.json).
 No stable gap closes.
+
+## P212 reconciliation — Conditional overflow markers and percent encoding
+
+SYM-001 retains merged input precision through array joining. LIB-001 retains the date serializer lookup and the full Express import. Unicode text needs additional bitwise operations.
+TEST-001 retains [46 historical skips](agent-tasks/P212-qs-overflow/test262-inventory.json).
+No stable gap closes.

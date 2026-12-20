@@ -1,8 +1,8 @@
-# Next work after P211
+# Next work after P212
 
 ## Current checkpoint
 
-Retain cold imports alongside integration checks for interpreted packages.
+Model the missing date serializer and recover finite choices inside join.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

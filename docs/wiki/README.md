@@ -358,3 +358,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P210 Number receivers and radix conversion](../agent-tasks/P210-number-radix/task.md) — Base conversion has to observe the receiver before coercing the radix. Invalid bases can throw inside the guest program.
 
 - [P211 Cold loading of the heap and boxed primitives](../agent-tasks/P211-cold-heap/task.md) — A warm runtime can hide a circular dependency. Passing the string factory when boxing a receiver avoids accessing it during module initialization.
+
+- [P212 Conditional overflow markers and percent encoding](../agent-tasks/P212-qs-overflow/task.md) — Two equivalent caller expressions can expose different precision in the VM. Keep the merged form as a regression target.

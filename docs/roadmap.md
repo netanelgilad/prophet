@@ -1346,3 +1346,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P210](agent-tasks/P210-number-radix/task.md) Exercise the table in unchanged qs utilities.
 
 [P211](agent-tasks/P211-cold-heap/task.md) Retain cold imports alongside integration checks for interpreted packages.
+
+[P212](agent-tasks/P212-qs-overflow/task.md) Model the missing date serializer and recover finite choices inside join.
