@@ -5,7 +5,7 @@ import { defineCreatedProperties, defineProperty } from "./defineProperty";
 import { resolveBoolean } from "../symbolic";
 import { ExecutionBudgetError, markUnsupportedBoundaryObject, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
 import { ESFunction, ESBuiltinFunction } from "../Function/Function";
-import { Any, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
+import { Any, isArray, Undefined, ThrownValue, ESNumber, isUndefined, isESNull, isESString, isESBoolean, isESNumber } from "../types";
 import { tuple } from "@deaven/tuple";
 import { isObjectValue, withValue } from "../conversion/toString";
 import { ESObject, isESObject } from "../Object";
@@ -14,7 +14,8 @@ import { ordinaryPrototype, setPrototypeOf } from "./setPrototypeOf";
 import { withEnumerableOwnProperties } from "./enumeration";
 import { createError, isErrorPrototype, isConstructedError } from "../error/Error";
 import { ESString } from "../string/String";
-import { Array as ESArray } from "../array/Array";
+import { arrayOwnKeys } from "../array/own-keys";
+import { Array as ESArray, ArrayValue } from "../array/Array";
 import { ownPropertyPresence } from "../execution-context/Heap";
 import { assumeInContext, BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
@@ -63,6 +64,7 @@ const objectKeys = ESBuiltinFunction(function*(_self, args, context) {
     if (isUndefined(value) || isESNull(value)) {
       return [ThrownValue(createError("TypeError", ESString("Cannot convert undefined or null to object"))), initial];
     }
+    if (isArray(value)) return arrayOwnKeys(value as ArrayValue, initial);
     const listed = opaqueStrings(value);
     if (listed) return [ESArray(listed.map(key => ESString(key))), initial];
     let remainingForks = 128;

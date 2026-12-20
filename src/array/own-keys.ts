@@ -1,0 +1,117 @@
+import { withKeyObservation } from "../effects";
+import { ExecutionBudgetError, UnsupportedAnalysisError } from "../execution-context/analysis-failure";
+import { BranchResult } from "../execution-context/branches";
+import { TExecutionContext } from "../execution-context/ExecutionContext";
+import { dataAttributes, getArrayElements, getProperties, getPropertyKeys, isArrayIndex,
+  maxArrayVectorLength, ownPropertyPresence } from "../execution-context/Heap";
+import { isOpaqueReference } from "../execution-context/opaque-reference";
+import { PropertyKeys } from "../execution-context/PropertyKeys";
+import { withKeyOrder } from "../Object/enumeration";
+import { ESString } from "../string/String";
+import { choiceOf, resolveBoolean } from "../symbolic";
+import { isESNumber } from "../types";
+import { Array as ESArray, ArrayValue, getArrayPrototype } from "./Array";
+import { assertJoinedExpression } from "./joined-write";
+
+function unsupported(): never {
+  throw new UnsupportedAnalysisError("Object.keys requires complete ordinary array storage");
+}
+
+// Object.keys needs enumerable own string names only. For ordinary array
+// assignments every such key except length is enumerable. Do not read values,
+// walk prototypes, or authorize other consumers such as spread and for-in.
+export function arrayOwnKeys(array: ArrayValue, context: TExecutionContext): BranchResult {
+  return withKeyObservation(array, context, (started, finish) => {
+    if (isOpaqueReference(array) || !array.shape || array.shape.kind !== "elements" ||
+        !Array.isArray(array.value) || !array.properties || !array.properties.length ||
+        array.properties.length.value !== array.value.length || !array.modeledPrototype ||
+        array.prototype !== getArrayPrototype() || array.ownPropertyModel !== "unmodeled" ||
+        array.propertyAccess || array.hostSlots || array.unknownProperties || array.unmodeledPrototype ||
+        array.unmodeledOwnPropertyInspection || array.unmodeledPropertyReads && array.unmodeledPropertyReads.length ||
+        array.unmodeledPropertyWrites && array.unmodeledPropertyWrites.length || dataAttributes(array, started)) {
+      return unsupported();
+    }
+    let remaining = 262144;
+    function charge() {
+      if (--remaining < 0) throw new ExecutionBudgetError("Object.keys exceeds array storage budget");
+    }
+    const entry = started.value.heap && started.value.heap.get(array);
+    const properties = getProperties(array, started);
+    const elements = getArrayElements(array, started);
+    if (!properties || !Object.prototype.hasOwnProperty.call(properties, "length") ||
+        !properties.length || entry && entry.symbolicArray || elements && !Array.isArray(elements) ||
+        !elements && !(entry && entry.keyOrder && entry.presence)) return unsupported();
+    // Bound stored keys, never the length or the number of holes.
+    const stored: string[] = [];
+    for (const name in properties) if (Object.prototype.hasOwnProperty.call(properties, name)) {
+      charge();
+      if (!Object.getOwnPropertyDescriptor(properties, name)!.value) return unsupported();
+      stored.push(name);
+    }
+    // A supplied heap may claim an extra own key without its value slot.
+    const presence = entry && entry.presence;
+    if (presence) for (const name in presence) if (Object.prototype.hasOwnProperty.call(presence, name)) {
+      charge();
+      if (!Object.prototype.hasOwnProperty.call(properties, name)) {
+        if (!presence[name]) return unsupported();
+        assertJoinedExpression(presence[name], charge);
+        if (resolveBoolean(presence[name], started.value.knowledge) !== false) return unsupported();
+      }
+    }
+    if (elements) {
+      for (const index in elements) if (Object.prototype.hasOwnProperty.call(elements, index)) {
+        charge();
+        if (!Object.prototype.hasOwnProperty.call(properties, index)) return unsupported();
+      }
+    }
+    const order = getPropertyKeys(array, started);
+    let choices = 128;
+    function verify(node: PropertyKeys, depth: number): void {
+      if (node.kind === "keys") return;
+      if (depth >= 16 || --choices < 0) throw new ExecutionBudgetError("Object.keys exceeds array order budget");
+      assertJoinedExpression(node.condition, charge);
+      verify(node.consequent, depth + 1);
+      verify(node.alternate, depth + 1);
+    }
+    verify(order, 0);
+    assertJoinedExpression(properties.length, charge);
+    return withKeyOrder(order, started, (keys, branch) => {
+      let length = properties.length;
+      for (;;) {
+        const choice = choiceOf(length);
+        if (!choice) break;
+        const known = resolveBoolean(choice.condition, branch.value.knowledge);
+        if (known === undefined) return unsupported();
+        length = known ? choice.consequent : choice.alternate;
+      }
+      if (!isESNumber(length) || typeof length.value !== "number" || !Number.isInteger(length.value) ||
+          length.value < 0 || length.value > 0xffffffff || elements && elements.length !== length.value) return unsupported();
+      const present = new Set<string>();
+      for (const name of stored) {
+        const presence = ownPropertyPresence(array, name, branch);
+        if (!presence) return unsupported();
+        assertJoinedExpression(presence, charge);
+        const known = resolveBoolean(presence, branch.value.knowledge);
+        if (known === undefined || isArrayIndex(name) && (known && Number(name) >= length.value ||
+            elements && Object.prototype.hasOwnProperty.call(elements, name) !== known)) return unsupported();
+        if (known) present.add(name);
+      }
+      if (!present.has("length")) return unsupported();
+      const names: string[] = [];
+      let previous = -1;
+      for (const key of keys) {
+        charge();
+        if (!present.delete(key)) return unsupported();
+        if (isArrayIndex(key)) {
+          if (Number(key) <= previous) return unsupported();
+          previous = Number(key);
+        } else previous = Infinity;
+        if (key !== "length") names.push(key);
+      }
+      if (present.size) return unsupported();
+      if (names.length > maxArrayVectorLength) throw new ExecutionBudgetError("Object.keys exceeds array result budget");
+      const result = ESArray(names.map(key => ESString(key)));
+      return [result, finish(result, branch)];
+    });
+  });
+}

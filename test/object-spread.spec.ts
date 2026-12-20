@@ -355,7 +355,14 @@ test("accessor source creation stays an explicit gap until getter and descriptor
     nodeInitialExecutionContext)).toThrow(/accessor/i);
 });
 
-for (const source of ["[1, 2]", "function() {}", "Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
+test("array keys are known independently of object spread", () => {
+  expect(() => evaluateCode("const copy = {...[1,2]};", nodeInitialExecutionContext))
+    .toThrow(/enumerat|spread|propert/i);
+  const [,ctx]=evaluateCode("const result=Object.keys([1,2]).join() === '0,1';",nodeInitialExecutionContext);
+  expect(ctx.value.scope.result).toMatchObject({value:true});
+});
+
+for (const source of ["function() {}", "Object.prototype", "Function.prototype", "Error.prototype", "this"]) {
   test(`unmodeled descriptor layouts cannot be guessed from a VM property dictionary: ${source}`, () => {
     expect(() => evaluateCode(`const copy = { ...(${source}) };`, nodeInitialExecutionContext))
       .toThrow(/enumerat|spread|propert/i);
