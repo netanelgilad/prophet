@@ -154,13 +154,13 @@ function templateText(raw: string, cooked: string): string {
   });
 }
 
-export function propertyName(key: Any): string {
+export function propertyName(key: Any, guarded = false): string {
   if (symbolDescription(key) !== undefined) throw new UnsupportedAnalysisError("Computed symbol keys are not yet supported");
-  assert(
-    (isESNumber(key) && typeof key.value === "number") ||
-      (isESString(key) && typeof key.value === "string"),
-    "Computed property access requires a concrete number or string"
-  );
+  const concrete = (isESNumber(key) && typeof key.value === "number") ||
+    (isESString(key) && typeof key.value === "string");
+  const reason = "Computed property access requires a concrete number or string";
+  if (guarded && !concrete) throw new UnsupportedAnalysisError(reason);
+  assert(concrete, reason);
   return String(unsafeCast<TESNumber | TESString>(key).value);
 }
 
@@ -196,12 +196,21 @@ function withMemberChoices(value: Any, context: TExecutionContext,
 // Preserve the evaluated base and raw key until the reference is consumed.
 // A nullish base must throw before the observable ToPropertyKey conversion.
 function withMemberOperands(ast: ESTree.MemberExpression, context: TExecutionContext,
-  next: (object: Any, key: Any, context: TExecutionContext) => BranchResult): BranchResult {
-  return bindNormal(evaluate(ast.object, context), (object, afterObject) =>
-    ast.computed
-      ? bindNormal(evaluate(ast.property, afterObject), (key, afterKey) =>
-        withMemberChoices(key, afterKey, (selected, branch) => next(object, selected, branch)))
-      : next(object, ESString(unsafeCast<ESTree.Identifier>(ast.property).name), afterObject));
+  next: (object: Any, key: Any, context: TExecutionContext, guarded: boolean) => BranchResult,
+  mode: "read" | "write" = "write"): BranchResult {
+  return bindNormal(evaluate(ast.object, context), (object, afterObject) => {
+    const consume = (key: Any, afterKey: TExecutionContext) => {
+      const dispatch = (receiver: Any, current: TExecutionContext) =>
+        withMemberChoices(key, current, (selected, branch) => next(receiver, selected, branch, !!choiceOf(object)));
+      if (mode === "write") return dispatch(object, afterKey);
+      return withValue(object, afterKey, (receiver, selected) => {
+        if (isUndefined(receiver) || isESNull(receiver)) return nullishReadError(selected);
+        return dispatch(receiver, selected);
+      });
+    };
+    return ast.computed ? bindNormal(evaluate(ast.property, afterObject), consume) :
+      consume(ESString(unsafeCast<ESTree.Identifier>(ast.property).name), afterObject);
+  });
 }
 
 // A reference is VM bookkeeping, not a JavaScript value. Consume it within
@@ -209,12 +218,12 @@ function withMemberOperands(ast: ESTree.MemberExpression, context: TExecutionCon
 export function withMemberReference(
   ast: ESTree.MemberExpression, context: TExecutionContext,
   continuation: (object: Any, name: string, context: TExecutionContext) => BranchResult,
-  symbolicRead?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult
+  symbolicWrite?: (object: Any, index: TESNumber, context: TExecutionContext) => BranchResult
 ): BranchResult {
   return withMemberOperands(ast, context, (object, key, branch) => {
-    if (symbolicRead && isESNumber(key) && key.value === undefined &&
+    if (symbolicWrite && isESNumber(key) && key.value === undefined &&
         (getSymbolicArrayShape(object, branch) || choiceOf(object))) {
-      return symbolicRead(object, key, branch);
+      return symbolicWrite(object, key, branch);
     }
     return continuation(object, propertyName(key), branch);
   });
@@ -224,24 +233,22 @@ export function withMemberReference(
 // ToPropertyKey or call arguments. Assignment has a different RHS order.
 function withMemberRead(ast: ESTree.MemberExpression, context: TExecutionContext,
   call?: (callee: Any, context: TExecutionContext, receiver: Any) => BranchResult): BranchResult {
-  return withMemberOperands(ast, context, (object, key, branch) =>
-    withValue(object, branch, (receiver, selected) => {
-      if (isUndefined(receiver) || isESNull(receiver)) return nullishReadError(selected);
-      if (iteratorKeys.has(key)) {
-        let method = collectionIteratorMethod(receiver, selected) || stringIteratorMethod(receiver, selected);
-        if (!method) {
-          checkValuesReceiver(receiver, selected);
-          method = getArrayValuesMethod();
-        }
-        return call ? call(method, selected, receiver) : [method, selected];
+  return withMemberOperands(ast, context, (receiver, key, selected, guarded) => {
+    if (iteratorKeys.has(key)) {
+      let method = collectionIteratorMethod(receiver, selected) || stringIteratorMethod(receiver, selected);
+      if (!method) {
+        checkValuesReceiver(receiver, selected);
+        method = getArrayValuesMethod();
       }
-      if (!call && isESNumber(key) && key.value === undefined &&
-          (getSymbolicArrayShape(receiver, selected) || choiceOf(object))) {
-        return readSymbolicMember(receiver, key, selected);
-      }
-      const read = readMember(receiver, propertyName(key), selected);
-      return call ? bindNormal(read, (callee, after) => call(callee, after, receiver)) : read;
-    }));
+      return call ? call(method, selected, receiver) : [method, selected];
+    }
+    if (!call && isESNumber(key) && key.value === undefined &&
+        (getSymbolicArrayShape(receiver, selected) || guarded)) {
+      return readSymbolicMember(receiver, key, selected);
+    }
+    const read = readMember(receiver, propertyName(key, guarded), selected);
+    return call ? bindNormal(read, (callee, after) => call(callee, after, receiver)) : read;
+  }, "read");
 }
 
 export const MemberExpressionResolver: ASTResolver<ESTree.MemberExpression> = (ast, context) =>

@@ -2,6 +2,7 @@ import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from ".
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { ESString } from "../src/string/String";
+import { selectValue } from "../src/symbolic";
 import { ESNumber, isThrownValue, Undefined } from "../src/types";
 import { assertPinnedNode, compareModule } from "./commonjs/oracle";
 
@@ -74,4 +75,23 @@ test("unclassified embedding values retain a stopped branch beside a catchable n
   if(!isForkedCompletion(done))throw Error("Expected a guarded result");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.caught).toMatchObject({value:true});
+});
+
+for (const key of [ESString(),ESNumber(),{},ESBoolean(true)]) {
+  test("an unsupported computed read preserves the caught nullish sibling",()=>{
+    const [done]=evaluateCode(`
+      const x=flag?null:{};let caught=false;
+      try{x[key];}catch(e){caught=e instanceof TypeError;}
+    `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean(),key}));
+    if(!isForkedCompletion(done))throw Error("Expected both branches");
+    expect(done.consequent[1].value.scope.caught).toMatchObject({value:true});
+    expect(done.alternate[0]).toMatchObject({kind:"unsupported"});
+  });
+}
+
+test("key alternatives need no dispatch after an unconditional nullish read",()=>{
+  let key=ESNumber(0);
+  for(let i=1;i<=20;i++) key=selectValue(ESBoolean(),key,ESNumber(i)) as typeof key;
+  const [done]=evaluateCode("null[key];",setVariablesInScope(nodeInitialExecutionContext,{key}));
+  expect(isThrownValue(done)).toBe(true);
 });
