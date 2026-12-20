@@ -1,3 +1,4 @@
+import { protectedField } from "../execution-context/protected-names";
 import { originalInstancePrototype } from "./setPrototypeOf";
 import { isGetterSlot } from "./getter";
 import { hasIntrinsicMethod } from "./intrinsic-methods";
@@ -36,6 +37,10 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
   if (name === "__proto__" && target === getObjectPrototype()) return [legacyPrototypeDescriptor(), context];
   const callee = name === "callee" && calleeDescriptor(target);
   if (callee) return [callee, context];
+  const data = protectedField(target, name, context);
+  if (data === null) return [Undefined, context];
+  if (data) return [ESObject({ value: data.value, writable: ESBoolean(true),
+    enumerable: ESBoolean(data.enumerable), configurable: ESBoolean(true) }), context];
   const field = collectionField(target, name, context);
   if (field === null) return [Undefined, context];
   if (field) {

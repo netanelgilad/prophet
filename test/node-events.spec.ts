@@ -664,8 +664,8 @@ test("the entire prototype name sequence follows the selected receiver",()=>{
 });
 
 for(const expr of ["Object.getOwnPropertyNames(E)", "Object.getOwnPropertyNames(new E())",
-  "Object.getOwnPropertyDescriptor(p,'constructor')", "Object.getOwnPropertyDescriptor(p,'listeners')",
-  "Object.getOwnPropertySymbols(p)", "Object.keys(p)", "p.on=42", "p.listeners=42", "p.extra=42", "p.listeners"]) {
+  "Object.getOwnPropertyDescriptor(E,'prototype')", "Object.getOwnPropertyDescriptor(new E(),'on')",
+  "Object.getOwnPropertySymbols(p)", "Object.keys(p)", "p.on=42", "p.listeners=42", "p.extra=42", "p.listeners()"]) {
   test("known prototype names cannot authorize "+expr,()=>{
     const filename="/app/keys.cjs";
     const [result]=createCommonJSLoader({[filename]:`
@@ -696,8 +696,89 @@ for(const change of ["copy","heap","presence","new","getter","slot","table","ord
     if(change==="table")p.properties={...p.properties};
     const ctx=change==="heap" || change==="presence" ? ExecutionContext({...nodeInitialExecutionContext.value,
       heap:new Map([[p,{properties:p.properties,...change==="presence"&&{presence:{on:ESBoolean(false)}}}]])}):nodeInitialExecutionContext;
-    const [done]=evaluateCode("Object.getOwnPropertyNames(target);",setVariablesInScope(ctx,{target:change==="copy"?{...p}:p}));
-    expect(reads).toBe(0);
-    expect(done).toMatchObject({kind:"unsupported"});
+    for(const source of ["Object.getOwnPropertyNames(target);","Object.getOwnPropertyDescriptor(target,'on');",
+      "Object.getOwnPropertyDescriptor(target,'notPresent');"]){
+      const [done]=evaluateCode(source,setVariablesInScope(ctx,{target:change==="copy"?{...p}:p}));
+      expect(reads).toBe(0);
+      expect(done).toMatchObject({kind:"unsupported"});
+    }
+  });
+}
+
+test("all nineteen own string data descriptors agree with Node, including identity, absence and order",()=>{
+  compare(`
+    const E=require("events"),p=E.prototype,names=Object.getOwnPropertyNames(p);
+    const get=Object.getOwnPropertyDescriptor;
+    let ok=names.length===19 && p.constructor===E && p._events===undefined &&
+      p._maxListeners===undefined && p._eventsCount===0 && get(p,"__proto__")===undefined &&
+      get(p,"toString")===undefined && get(p,"absent")===undefined;
+    names.forEach(function(name){
+      const d=get(p,name),again=get(require("node:events").prototype,name);
+      ok=ok && d!==again && d.value===again.value && d.value===p[name] &&
+        Object.keys(d).join(",")==="value,writable,enumerable,configurable" &&
+        d.writable===true && d.configurable===true && d.enumerable===(name!=="constructor");
+      if(name[0]!=="_")ok=ok && typeof d.value==="function";
+      d.value=17;
+      ok=ok && get(p,name).value===again.value;
+    });
+    module.exports=ok;
+  `);
+});
+
+test("reflected functions preserve the native alias groups",()=>{
+  const methods=["constructor","setMaxListeners","getMaxListeners","emit","addListener","prependListener",
+    "once","prependOnceListener","removeListener","removeAllListeners","listeners","rawListeners","listenerCount","eventNames"];
+  compare(`
+    const p=require("events").prototype;
+    function method(name){return Object.getOwnPropertyDescriptor(p,name).value;}
+    let distinct=method("addListener")===method("on") && method("removeListener")===method("off");
+    const methods=${JSON.stringify(methods)};
+    methods.forEach(function(a){methods.forEach(function(b){
+      if(a!==b && method(a)===method(b))distinct=false;
+    });});
+    module.exports=distinct;
+  `);
+});
+
+test("reflected constructor and borrowed listeners use the existing emitter state",()=>{
+  compare(`
+    const p=require("events").prototype;
+    function lookup(name){return Object.getOwnPropertyDescriptor(p,name).value;}
+    const E=lookup("constructor"),e=new E();
+    let n=0;
+    function handler(x){if(this===e)n=n+x;}
+    lookup("on").call(e,"x",handler);
+    lookup("once").call(e,"x",handler);
+    lookup("emit").call(e,"x",3);
+    lookup("off").call(e,"x",handler);
+    module.exports=n===6 && lookup("listenerCount").call(e,"x")===0 &&
+      e.listeners===lookup("listeners") && e.eventNames===lookup("eventNames");
+  `);
+});
+
+test("finite keys, key conversion and fresh descriptor writes preserve correlation",()=>{
+  symbolic(`
+    const E=require('events'),p=E.prototype;
+    let hits=0;
+    const d=Object.getOwnPropertyDescriptor(p,{toString:function(){hits++;return selected?"constructor":"listeners";}});
+    const ok=selected?d.value===E:d.value===p.listeners;
+    const uncertain=d.enumerable;
+    d.value=0;
+    module.exports={ok:ok, count:hits===1, unchanged:typeof p.listeners==="function", uncertain:uncertain};
+  `);
+});
+
+for(const op of ["fn()", "fn.call(new E())", "new fn()", "fn.name", "fn.call=1", "p.on.call({},'x',function(){})",
+  "Object.getOwnPropertyDescriptor(fn,'length')","Object.getOwnPropertyDescriptor(p,'emit').value.call({},'x')",
+  "Object.getOwnPropertyDescriptor(p,'constructor').value()"]) {
+  test("protected descriptor values keep a completed sibling for "+op,()=>{
+    const file="/app/check.cjs";
+    const [done]=createCommonJSLoader({[file]:`
+      const E=require('events'),p=E.prototype,fn=Object.getOwnPropertyDescriptor(p,"listeners").value;
+      if(Math.random()<0.5){${op};}else module.exports=fn===p.listeners;
+    `},{builtins:{events:createEventEmitterModel().module}}).load(file,nodeInitialExecutionContext);
+    if(!isForkedCompletion(done))throw Error("Expected typed stop");
+    expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+    expect(done.alternate[0]).toMatchObject({value:true});
   });
 }

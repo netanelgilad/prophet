@@ -1,4 +1,4 @@
-import { WithProperties } from "../types";
+import { Any, WithProperties } from "../types";
 import { TExecutionContext } from "./ExecutionContext";
 import { UnsupportedAnalysisError } from "./analysis-failure";
 
@@ -8,13 +8,15 @@ import { UnsupportedAnalysisError } from "./analysis-failure";
 const certificates = new WeakMap<object, {
   names: ReadonlyArray<string>;
   table: object;
-  slots: [string, unknown][];
+  slots: [string, Any][];
+  writableData?: ReadonlyMap<string, { value: Any; enumerable: boolean }>;
 }>();
 
-export function registerProtectedNames(target: WithProperties, names: ReadonlyArray<string>): void {
+export function registerProtectedNames(target: WithProperties, names: ReadonlyArray<string>,
+  writableConfigurableData?: { nonEnumerable: string[] }): void {
   const keys = new Set(names);
   const table = target.properties;
-  const slots = Object.getOwnPropertyNames(table).map((name): [string, unknown] => {
+  const slots = Object.getOwnPropertyNames(table).map((name): [string, Any] => {
     const slot = Object.getOwnPropertyDescriptor(table, name)!;
     if (!keys.has(name) || !("value" in slot) || !slot.writable || !slot.enumerable || !slot.configurable) {
       throw Error("Missing protected host property evidence");
@@ -22,10 +24,21 @@ export function registerProtectedNames(target: WithProperties, names: ReadonlyAr
     return [name, slot.value];
   });
   if (keys.size !== names.length || certificates.has(target)) throw Error("Duplicate protected host property evidence");
-  certificates.set(target, { names: Object.freeze(names.slice()), table, slots });
+  // Descriptor knowledge is separate from ordered names. Opt in only when
+  // every string field has a value and is both writable and configurable.
+  let writableData: Map<string, { value: Any; enumerable: boolean }> | undefined;
+  if (writableConfigurableData) {
+    const hidden = new Set(writableConfigurableData.nonEnumerable);
+    if (slots.length !== keys.size || Array.from(hidden).some(name => !keys.has(name))) {
+      throw Error("Incomplete protected data descriptors");
+    }
+    writableData = new Map();
+    for (const [key, value] of slots) writableData.set(key, { value, enumerable: !hidden.has(key) });
+  }
+  certificates.set(target, { names: Object.freeze(names.slice()), table, slots, writableData });
 }
 
-export function protectedNames(target: object, context: TExecutionContext): ReadonlyArray<string> | undefined {
+function checked(target: object, context: TExecutionContext) {
   const record = certificates.get(target);
   if (!record) return undefined;
   const {table, slots} = record;
@@ -39,7 +52,20 @@ export function protectedNames(target: object, context: TExecutionContext): Read
         return currentNames[index] !== name || !current || !("value" in current) ||
           !current.writable || !current.enumerable || !current.configurable || current.value !== original;
       })) {
-    throw new UnsupportedAnalysisError("Object.getOwnPropertyNames requires an unchanged protected host object");
+    throw new UnsupportedAnalysisError("Reflection requires an unchanged protected host object");
   }
-  return record.names;
+  return record;
+}
+
+export function protectedNames(target: object, context: TExecutionContext): ReadonlyArray<string> | undefined {
+  const record = checked(target, context);
+  return record && record.names;
+}
+
+// A null result proves absence. Undefined leaves the normal guard in force.
+export function protectedField(target: object, name: string, context: TExecutionContext) {
+  const record = checked(target, context);
+  if (!record || !record.writableData) return undefined;
+  const field = record.writableData.get(name);
+  return field ? { ...field } : null;
 }

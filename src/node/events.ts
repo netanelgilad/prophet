@@ -1,3 +1,4 @@
+import { createOpaqueHostFunction } from "./opaque";
 import { registerProtectedNames } from "../execution-context/protected-names";
 import { eventEmitterPrototypeNames } from "./event-fields";
 import { invoke, readMember } from "../ASTResolvers";
@@ -38,7 +39,7 @@ export function createEventEmitterModel() {
     const record = states.get(target);
     if (!record || resolveBoolean(getProperties(record.state, context).initialized as TESBoolean ||
       ESBoolean(false), context.value.knowledge) !== true) {
-      return unsupported("receiver is not an initialized emitter in this execution state");
+      throw new UnsupportedAnalysisError("EventEmitter receiver is not initialized in this execution state");
     }
     return record;
   };
@@ -191,10 +192,25 @@ export function createEventEmitterModel() {
     return withListeners(call.receiver, name, branch, (entries, after) => [ESNumber(entries.length), after]);
   }));
   const methods = { on, addListener: on, once, removeListener, off: removeListener, emit, listenerCount };
+  // Preserve identity without inventing listener introspection or state changes.
+  // Only genuine EventEmitter instances inherit this exact prototype. Other
+  // attached host objects can override any of these operations.
+  const deferred = {
+    setMaxListeners: createOpaqueHostFunction("events.setMaxListeners"),
+    getMaxListeners: createOpaqueHostFunction("events.getMaxListeners"),
+    prependListener: createOpaqueHostFunction("events.prependListener"),
+    prependOnceListener: createOpaqueHostFunction("events.prependOnceListener"),
+    removeAllListeners: createOpaqueHostFunction("events.removeAllListeners"),
+    listeners: createOpaqueHostFunction("events.listeners"),
+    rawListeners: createOpaqueHostFunction("events.rawListeners"),
+    eventNames: createOpaqueHostFunction("events.eventNames")
+  };
   const protectedFields = [...Object.keys(methods), "_events", "_eventsCount", "_maxListeners"];
   // The constructor belongs to EventEmitter.prototype, not to the method
   // table attached to other host instances with their own prototype links.
-  const prototype = Object.assign(ESObject({ ...methods }), {
+  const prototype = Object.assign(ESObject({
+    ...methods, ...deferred, _events: Undefined, _eventsCount: ESNumber(0), _maxListeners: Undefined
+  }), {
     unknownProperties: "Node EventEmitter prototype API",
     unmodeledPropertyWrites: [...eventEmitterPrototypeNames],
     unmodeledOwnPropertyInspection: "Node EventEmitter prototype descriptors"
@@ -221,8 +237,11 @@ export function createEventEmitterModel() {
   const EventEmitter = Object.assign(createHostFunction("events.EventEmitter", (call, context) => {
     if (call.args.some(argument => !isUndefined(argument))) return unsupported("EventEmitter constructor options");
     const receiver = call.receiver as TESObject;
-    if (receiver.type !== "object" || receiver.prototype !== prototype) return unsupported("EventEmitter calls without new or custom receivers");
-    receiver.modeledInheritedProperties = ["constructor"];
+    if (receiver.type !== "object" || receiver.prototype !== prototype) {
+      throw new UnsupportedAnalysisError("EventEmitter calls without new or custom receivers");
+    }
+    receiver.modeledInheritedProperties = ["constructor", ...Object.keys(deferred)];
+    receiver.unmodeledPropertyWrites = Object.keys(deferred);
     return [receiver, initialize(receiver, context)];
   }), {
     nonConstructible: false,
@@ -236,7 +255,7 @@ export function createEventEmitterModel() {
   Object.assign(EventEmitter.properties, { prototype, EventEmitter });
   Object.assign(prototype.properties, { constructor: EventEmitter });
   markUnsupportedBoundaryObject(prototype);
-  registerProtectedNames(prototype, eventEmitterPrototypeNames);
+  registerProtectedNames(prototype, eventEmitterPrototypeNames, { nonEnumerable: ["constructor"] });
   return {
     module: EventEmitter,
     attach(target: TESObject, context: TExecutionContext, policy: EmitterPolicy = {}) {
