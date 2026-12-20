@@ -11,15 +11,18 @@ export type FunctionDefinition = {
 const definitions = new WeakMap<object, FunctionDefinition>();
 // Retain the original metadata table privately. A replacement supplied by
 // an embedding has no evidence about its original key attributes.
-const initialTables = new WeakMap<object, object>();
-export function hasInitialFunctionTable(value: object): boolean {
-  const table = initialTables.get(value);
-  return !!table && (Object.getOwnPropertyDescriptor(value, "properties") || {}).value === table;
+const initialTables = new WeakMap<object, { table: object; hasPrototype: boolean }>();
+export function initialFunctionKeys(value: object): string[] | undefined {
+  const initial = initialTables.get(value);
+  if (!initial || (Object.getOwnPropertyDescriptor(value, "properties") || {}).value !== initial.table) return undefined;
+  return initial.hasPrototype ? ["prototype", "length", "name"] : ["length", "name"];
 }
 export function registerDefinition(value: object, definition: FunctionDefinition): void {
   definitions.set(value, definition);
   const table = Object.getOwnPropertyDescriptor(value, "properties");
-  if (table && table.value) initialTables.set(value, table.value);
+  if (table && table.value && Object.prototype.hasOwnProperty.call(table.value, "name")) {
+    initialTables.set(value, { table: table.value, hasPrototype: Object.prototype.hasOwnProperty.call(table.value, "prototype") });
+  }
 }
 export function functionDefinition(value: object): FunctionDefinition | undefined {
   return definitions.get(value);

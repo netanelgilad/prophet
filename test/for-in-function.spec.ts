@@ -1,4 +1,8 @@
+import { execFileSync } from "child_process";
 import { evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
+import { ESNumber } from "../src/types";
+import { getObjectPrototype } from "../src/Object/prototype";
+import { getFunctionPrototype } from "../src/Function/prototype";
 import { ESBoolean } from "../src/boolean/ESBoolean";
 import { setVariablesInScope } from "../src/execution-context/ExecutionContext";
 import { opaqueReference } from "../src/execution-context/opaque-reference";
@@ -62,5 +66,43 @@ for(const mutation of ["hidden","getter","copy","opaque","replacement","wrong pr
     const [done]=evaluateCode("for(var k in f)throw k;",initial);
     expect(reads).toBe(0);
     expect((done as any).kind).toBe("unsupported");
+  });
+}
+
+test("an arrow with an added prototype may expose an enumerable property",()=>{
+  const source='const f=()=>0;f.prototype=1;let seen="";for(const key in f)seen+=key;process.stdout.write(seen);';
+  expect(execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,["-e",source],
+    {encoding:"utf8",env:{},timeout:5000})).toBe("prototype");
+  const [,ctx]=evaluateCode("const f=()=>0;",nodeInitialExecutionContext);
+  const fn=ctx.value.scope.f as any;
+  fn.properties.prototype=ESNumber(1);
+  expect((evaluateCode("for(const k in f)throw k;",ctx)[0] as any).kind).toBe("unsupported");
+});
+
+for(const change of ["missing prototype","wrapper flags","slot flags","host getter","custom read","host state",
+  "unknown descriptor","partial parent","partial root","parent table","root table"]){
+  test("require pristine function and ancestor metadata: "+change,()=>{
+    const [,ctx]=evaluateCode("function f(){}",nodeInitialExecutionContext);
+    const f=ctx.value.scope.f as any;
+    const target=change.includes("parent")?getFunctionPrototype():change.includes("root")?getObjectPrototype():f;
+    const key=change.includes("table")?"properties":change==="custom read"?"propertyAccess":
+      change==="host state"?"hostSlots":change==="unknown descriptor"?"unmodeledOwnPropertyInspection":"unknownProperties";
+    const previous=Object.getOwnPropertyDescriptor(target,key);
+    let reads=0;
+    try{
+      if(change==="missing prototype")delete f.properties.prototype;
+      else if(change==="wrapper flags")Object.defineProperty(f,"properties",{writable:false});
+      else if(change==="slot flags")Object.defineProperty(f.properties,"name",{configurable:false});
+      else if(target===f)Object.defineProperty(f,key,{get(){reads++;throw Error("unexpected metadata read");}});
+      else Object.defineProperty(target,key,{value:key==="properties"?{}:"partial",configurable:true});
+      const [done]=evaluateCode("for(const k in f)throw k;",ctx);
+      expect(reads).toBe(0);
+      expect((done as any).kind).toBe("unsupported");
+    }finally{
+      if(target!==f){
+        if(previous)Object.defineProperty(target,key,previous);
+        else delete target[key];
+      }
+    }
   });
 }

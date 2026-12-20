@@ -1,5 +1,5 @@
 import { getFunctionPrototype } from "../Function/prototype";
-import { functionDefinition, hasInitialFunctionTable } from "../Function/definition";
+import { functionDefinition, initialFunctionKeys } from "../Function/definition";
 import { isOpaqueReference, opaqueStrings } from "../execution-context/opaque-reference";
 import { loopCompletion } from "./completion";
 import { ESTree } from "cherow";
@@ -108,26 +108,27 @@ function requireEmptyFunctionChain(value: Any, context: TExecutionContext): void
   const fn = value as WithProperties;
   const parent = getFunctionPrototype(), root = getObjectPrototype();
   const heap = context.value.heap;
-  function metadata(target: WithProperties, allowed: string[]) {
+  const expected = initialFunctionKeys(fn);
+  function metadata(target: WithProperties, names: string[]) {
+    if (isOpaqueReference(target) || "unknownProperties" in target || "propertyAccess" in target ||
+        "hostSlots" in target || "unmodeledPrototype" in target || "unmodeledOwnPropertyInspection" in target) return false;
     const wrapper = Object.getOwnPropertyDescriptor(target, "properties");
-    const table = wrapper && wrapper.value;
-    if (!table || typeof table !== "object" || isOpaqueReference(target) ||
-        Object.getPrototypeOf(table) !== Object.prototype) return false;
-    if (target === fn && (!Object.prototype.hasOwnProperty.call(table, "name") ||
-        !Object.prototype.hasOwnProperty.call(table, "length"))) return false;
-    return Reflect.ownKeys(table).every(key => {
-      const slot = Object.getOwnPropertyDescriptor(table, key)!;
-      return typeof key === "string" && allowed.includes(key) && !!slot.enumerable && !!slot.value;
+    if (!wrapper || !wrapper.enumerable || !wrapper.writable || !wrapper.configurable) return false;
+    const table = wrapper.value;
+    if (!table || typeof table !== "object" || Object.getPrototypeOf(table) !== Object.prototype ||
+        Reflect.ownKeys(table).length !== names.length) return false;
+    return names.every(name => {
+      const slot = Object.getOwnPropertyDescriptor(table, name);
+      return !!slot && !!slot.enumerable && !!slot.configurable && !!slot.writable && !!slot.value;
     });
   }
   const parentLink = Object.getOwnPropertyDescriptor(parent, "prototype");
   const rootLink = Object.getOwnPropertyDescriptor(root, "prototype");
-  if (!hasInitialFunctionTable(fn) || fn.unknownProperties || fn.propertyAccess || fn.hostSlots ||
-      fn.unmodeledPrototype || fn.unmodeledOwnPropertyInspection || fn.wellKnownSymbols ||
+  if (!expected || "wellKnownSymbols" in fn ||
       heap && (heap.has(fn) || heap.has(parent) || heap.has(root)) ||
       "prototype" in fn || !parentLink || parentLink.value !== root ||
       !rootLink || !rootLink.value || !isESNull(rootLink.value) ||
-      !metadata(fn, ["length", "name", "prototype"]) ||
+      !metadata(fn, expected) ||
       !metadata(parent, ["constructor", "bind", "call", "apply", "toString"]) ||
       !metadata(root, ["constructor", "__proto__", "valueOf", "toString", "hasOwnProperty", "propertyIsEnumerable"])) {
     throw new UnsupportedAnalysisError("For-in requires an unchanged interpreted function and intrinsic prototypes");
