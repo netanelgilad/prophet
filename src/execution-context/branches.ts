@@ -119,7 +119,12 @@ export function mergeContexts(
       const no = getArrayElements(value as TArray<any>, alternate);
       if (yes && no && yes.length === no.length &&
           Object.keys(yes).join(",") === Object.keys(no).join(",")) {
-        entry.elements = yes.map((item, index) => select(item, no[index]));
+        // Reuse the selected property for each coherent array index. Repeating
+        // select would allocate a different symbolic value for the same slot.
+        const left = getProperties(object, consequent), right = getProperties(object, alternate);
+        entry.elements = yes.map((item, index) =>
+          item === left[index] && no[index] === right[index]
+            ? entry.properties[index] : select(item, no[index]));
       }
     }
     heap.set(value, entry);

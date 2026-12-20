@@ -3,7 +3,7 @@ import { createError } from '../error/Error';
 import { ExecutionBudgetError } from '../execution-context/analysis-failure';
 import { BranchResult } from '../execution-context/branches';
 import { TExecutionContext } from '../execution-context/ExecutionContext';
-import { dataAttributes, getArrayElements, getProperties, ownPropertyPresence, writeArrayElements } from '../execution-context/Heap';
+import { dataAttributes, getArrayElements, getProperties, isArrayIndex, ownPropertyPresence, writeArrayElements } from '../execution-context/Heap';
 import { isOpaqueReference } from '../execution-context/opaque-reference';
 import { getObjectPrototype, prototypeOf } from '../Object/prototype';
 import { ESString } from '../string/String';
@@ -39,8 +39,11 @@ export function splice(receiver: Any, args: Any[], context: TExecutionContext): 
       dataAttributes(array, branch) || (array.wellKnownSymbols && array.wellKnownSymbols.size)) {
       return arrayBoundary('exotic or custom descriptor splice receivers');
     }
-    const elements = getArrayElements(array, branch), length = getProperties(array, branch).length;
-    if (!elements || !length || !isESNumber(length) || length.value !== elements.length) {
+    const elements = getArrayElements(array, branch), properties = getProperties(array, branch);
+    const length = properties.length;
+    if (!Array.isArray(elements) || !length || !isESNumber(length) || length.value !== elements.length ||
+      resolveBoolean(ownPropertyPresence(array, "length", branch), branch.value.knowledge) !== true ||
+      Object.keys(properties).some(key => isArrayIndex(key) && Number(key) >= elements.length)) {
       return arrayBoundary('splice requires a known current length and element vector');
     }
     const count = elements.length, inserted = Math.max(0, args.length - 2);
@@ -54,6 +57,7 @@ export function splice(receiver: Any, args: Any[], context: TExecutionContext): 
         assertDefaultSpecies(array, afterDelete, 'splice');
         for (let i = 0; i < count; i++) {
           if (!Object.prototype.hasOwnProperty.call(elements, i) ||
+            !Object.prototype.hasOwnProperty.call(properties, i) || !elements[i] || elements[i] !== properties[i] ||
             resolveBoolean(ownPropertyPresence(array, String(i), afterDelete), afterDelete.value.knowledge) !== true) {
             return arrayBoundary('sparse or conditional-presence splice receivers');
           }
