@@ -229,8 +229,13 @@ for (const parameters of ["...values", "{ value }", "[value]"]) {
 }
 
 test("async arrows remain an explicit function-kind gap even with no await", () => {
-  expect(() => evaluateCode(`const callback = async () => 7;`, nodeInitialExecutionContext))
-    .toThrow(/Async.*not yet supported/i);
+  const [done] = evaluateCode(`
+    const callback = flag ? async () => 7 : () => 8;
+    const answer = callback();
+  `, setVariablesInScope(nodeInitialExecutionContext, { flag: ESBoolean() }));
+  if (!isForkedCompletion(done)) throw Error("Expected both function-kind branches");
+  expect(done.consequent[0]).toMatchObject({ kind: "unsupported", message: "Async functions are not yet supported" });
+  expect(done.alternate[1].value.scope.answer).toMatchObject({ value: 8 });
 });
 
 test("conditional arrow calls preserve the branch condition and current captured values", () => {
