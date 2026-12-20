@@ -29,11 +29,21 @@ specs handle local/nested imports, JSON, package main and supported exports rule
 including finite symbolic choices of module names. This does not scan only
 literal `require` syntax: computed names and saved require functions use the
 same loading path. `.cjs` selects CommonJS directly; `.js` consults captured
-package-format metadata. An explicit `.mjs` or a `.js` selected under
-`"type":"module"` now produces a typed unsupported completion. In a conditional
-load the completed sibling and earlier effects survive. A selected
-`module-sync` target cannot be replaced with a later default export.
-The [CLI import tests](../test/cli-imports.spec.ts) check this behavior.
+package-format metadata.
+
+A nested `.mjs` can forward one default import from an exact sibling
+CommonJS file as the quoted `module.exports` export. It may also export
+that binding as the default. Each path retains the original value or
+exception even if a later direct require replaces the child's exports
+or retries initialization. See the [Node comparisons](../test/commonjs-sync-module.spec.ts).
+
+The loader stops on unsupported module syntax, a missing sibling, cycles
+through the wrapper, a preloaded child or another wrapper for that child.
+Entry `.mjs` files and `.js` under `"type":"module"` remain unsupported.
+An ambiguous JavaScript file that fails CommonJS parsing also stops.
+A conditional load retains earlier effects and the completed alternative.
+The [CLI import tests](../test/cli-imports.spec.ts) check that selecting
+an unsupported `module-sync` target never runs the fallback.
 Native addons and other formats can still reach legacy failures.
 
 Each first file/directory/missing probe and each file's first bytes/SHA-256 hash

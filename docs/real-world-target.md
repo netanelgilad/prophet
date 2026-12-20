@@ -613,15 +613,23 @@ read on null raises a guest TypeError, so the package can catch it and
 walk its prototype chain. The next require reaches the async-function
 manifest on line 154 of get-intrinsic (wrapper line 155).
 
-Node selects the `module-sync` target `./require.mjs`. The analyzer stops
-before evaluating that file. The alternative that skips Express still
-completes with the single environment read. The [format control](../test/cli-imports.spec.ts)
-checks a smaller package with a different default export. Node prints the
-pre-import line and the selected module's line. Prophet retains only the
-pre-import output on the stopped path. The completion records an analysis
-limit, so the guest catch block never runs.
+Node and Prophet select the `module-sync` target `./require.mjs`.
+At P196 the acquisition order includes that wrapper and its sibling
+`./index.js`, for 107 dependency files plus the entry. The wrapper binds
+one default import and exposes it as both the default and the quoted
+`module.exports` export. The [declaration reader](../test/module-syntax.spec.ts)
+retains source offsets. [Loader checks](../test/commonjs-sync-module.spec.ts)
+compare export identity, replacement and failure caching with Node.
 
-The next loader milestone needs a default import from CommonJS, an ES
-default export and a quoted `module.exports` export. The pinned Cherow
-parser rejects that quoted export syntax in each of the three installed
-function-constructor helpers. Parsing and execution need separate tests.
+Node completes the import. Prophet stops when creating the async function
+on line 4 of `async-function/index.js` (wrapper line 5). The package reads
+the function's constructor without calling the function. This makes
+identity and prototype lookup the next step. Neither a promise result
+nor execution of an async body is needed for that lookup.
+
+The alternative that skips Express still completes with the single
+environment read. A [separate format control](../test/cli-imports.spec.ts)
+uses a module with a top-level logging call outside the supported syntax.
+Node prints the pre-import line and the selected module's line. Prophet
+retains the pre-import output on the stopped path. The guest catch block
+never runs for an analysis limit.

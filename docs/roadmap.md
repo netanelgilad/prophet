@@ -34,21 +34,18 @@ package code. The [middleware check](real-world-target.md#express-imports)
 proves a conditional charset error before any body bytes are consumed.
 
 The [full Express import](real-world-target.md#express-module-format)
-passes the Map, Set and string iterator probes. The first unfinished step
-is the synchronous ES module selected by the async-function package.
-Keep the successful alternative that skips the import.
+passes the Map, Set and string iterator probes and follows the selected
+ES module into its CommonJS child. It stops at the async function
+expression in `async-function/index.js`. The skipped import completes.
+Next, model the function's identity and constructor chain separately
+from invocation and promise scheduling.
 
-1. Parse the module under the module grammar, including quoted export
-   names. Preserve source locations and distinguish unsupported syntax
-   from a guest syntax error.
-2. Resolve its static imports before running their bodies. Compare cache
-   identity, ordering and failure paths with pinned Node. Retain explicit
-   stops for unresolved cycles and asynchronous module graphs.
-3. Check the value returned to CommonJS for the special `module.exports`
-   export. Separately check creation of async and generator function
-   objects without executing the body on creation.
-4. Resume the full Express import and check application creation, middleware
-   registration and request delivery as separate milestones.
+1. Check async, generator and async generator constructor identities
+   against Node. Preserve an explicit boundary on unmodeled calls.
+2. Resume the full Express import. Check application creation, middleware
+   registration and request delivery separately.
+3. Expand module linking beyond the current single import. Check cycles,
+   shared dependencies and asynchronous graphs against pinned Node.
 
 ## What can be checked today
 
