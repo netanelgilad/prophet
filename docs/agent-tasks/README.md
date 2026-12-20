@@ -37,6 +37,12 @@ Published [P204 through P223](P223-buffer-aliases/publication.json) together on 
 
 Published [P224 through P228](P228-array-pop/publication.json) together on master at `fe2b799` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50565387089).
 
+## P241 Fresh getters and inherited receivers
+
+[Task](P241-ordinary-getters/task.md), [review](P241-ordinary-getters/review.md)
+and [validation](P241-ordinary-getters/evidence.json). Codex lookahead_review extended descriptor evaluation. Codex uppercase_review found three boundary failures and verified the repairs.
+Codex uppercase_review independently reviewed the change.
+
 ## P240 Protocol getter definition in unchanged Express
 
 [Task](P240-express-protocol/task.md), [review](P240-express-protocol/review.md)

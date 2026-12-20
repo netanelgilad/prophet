@@ -522,3 +522,7 @@ An unknown constructor prototype enumeration now preserves the completed sibling
 ## Batch creation of hoisted variable bindings
 
 Creating missing var bindings together reduces environment copying on startup. This leaves initializer evaluation and existing bindings in place.
+
+## Fresh getters and inherited receivers
+
+Fresh ordinary getters run with their original receiver on each read. Later spread keys are checked for current visibility after earlier getters run.

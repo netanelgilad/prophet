@@ -416,3 +416,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P239 Batch creation of hoisted variable bindings](../agent-tasks/P239-var-instantiation/task.md) — A group of absent bindings can be published before observable initializers run. Existing arguments and parameters keep their bindings.
 
 - [P240 Protocol getter definition in unchanged Express](../agent-tasks/P240-express-protocol/task.md) — Definition of a getter is a separate operation from calling it with a request receiver.
+
+- [P241 Fresh getters and inherited receivers](../agent-tasks/P241-ordinary-getters/task.md) — Reading a getter twice can cause two effects. Copying its internal record or caching the first result would both be wrong.

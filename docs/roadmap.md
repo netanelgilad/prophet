@@ -1414,3 +1414,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P239](agent-tasks/P239-var-instantiation/task.md) Profile parameter setup independently before changing calls.
 
 [P240](agent-tasks/P240-express-protocol/task.md) Evaluate fresh getter descriptors with inherited receivers.
+
+[P241](agent-tasks/P241-ordinary-getters/task.md) Exercise property access through unchanged package code and compare conditional effects.

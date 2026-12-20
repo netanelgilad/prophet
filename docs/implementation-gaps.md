@@ -3839,3 +3839,9 @@ No stable gap closes.
 TARGET-001 and LIB-001 retain getter installation, subsequent response initialization and dispatch. The 300000 step and zero event horizon still apply.
 TEST-001 retains [46 historical skips](agent-tasks/P240-express-protocol/test262-inventory.json).
 No stable gap closes.
+
+## P241 reconciliation — Fresh getters and inherited receivers
+
+LIB-001, SYM-001 and HTTP-005 retain setters, redefinitions, descriptor-map accessors and exotic objects. Spread checks visibility again after each getter. Legacy sandbox copies and stored header overlays stop when accessors or mutations prevent safe reads. Getter storage inspections stop after 512 checks. Review evidence records further recursion and spread limits. See the [survey](agent-tasks/P241-ordinary-getters/candidates.json).
+TEST-001 retains [46 historical skips](agent-tasks/P241-ordinary-getters/test262-inventory.json).
+No stable gap closes.

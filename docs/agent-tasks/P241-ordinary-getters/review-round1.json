@@ -1,0 +1,45 @@
+{
+  "task": "P241",
+  "reviewer": "Codex uppercase_review",
+  "status": "changes requested",
+  "verified": "886f6d05229b0b05e896be5a912f82b3468180c6",
+  "head": "886f6d05229b0b05e896be5a912f82b3468180c6",
+  "base": "0e5ca70ae496f98ae5663ab931601882ba2cdcf2",
+  "before": {
+    "src/ASTResolvers.ts": "01c8d819b15e83bdcf601acc8a681859986580485247d9f7560410dd256f13ed",
+    "src/Object/defineProperty.ts": "31968f4a85b5b2580667593df4fb0a12abea4353383f19ee77e668427a0b4d05",
+    "src/Object/enumeration.ts": "a64e5221488e2baf9525ea8eedfc6e09505ceca3b90aa85db24d0b125c94137a",
+    "src/Object/getOwnPropertyDescriptor.ts": "dd2e9a7c5472b6c2099b92c28d816a9cdb2871b8b4b0ed5354ebae076b78d354",
+    "src/Object/getter.ts": "d55985c6f24a16028722554b60b209ec11be5aa2b05cf1b211b98701f047489f",
+    "src/node-builtin-modules/vm.ts": "a8a8fbf1729fbe9e3c4b6f1937a114fb43b8c920b4c8778d08a0979bedf3592b",
+    "src/node/http-headers.ts": "31aee3e67a29a64da6d71cdfedc57105821b2a726e1d4b7a6f885e8491fc6bbf",
+    "test/define-property.spec.ts": "16c7dd4cf43b865eaf0913ab4d936a8d8c34aaf43807a1dde31d391d542f96a8",
+    "test/object-getter.spec.ts": "0a2a8cb641f9e16410d017e2ba0e707a8e3aa589d5ff94082c48e3e773ee45a3"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "01c8d819b15e83bdcf601acc8a681859986580485247d9f7560410dd256f13ed",
+    "src/Object/defineProperty.ts": "31968f4a85b5b2580667593df4fb0a12abea4353383f19ee77e668427a0b4d05",
+    "src/Object/enumeration.ts": "a64e5221488e2baf9525ea8eedfc6e09505ceca3b90aa85db24d0b125c94137a",
+    "src/Object/getOwnPropertyDescriptor.ts": "dd2e9a7c5472b6c2099b92c28d816a9cdb2871b8b4b0ed5354ebae076b78d354",
+    "src/Object/getter.ts": "d55985c6f24a16028722554b60b209ec11be5aa2b05cf1b211b98701f047489f",
+    "src/node-builtin-modules/vm.ts": "a8a8fbf1729fbe9e3c4b6f1937a114fb43b8c920b4c8778d08a0979bedf3592b",
+    "src/node/http-headers.ts": "31aee3e67a29a64da6d71cdfedc57105821b2a726e1d4b7a6f885e8491fc6bbf",
+    "test/define-property.spec.ts": "16c7dd4cf43b865eaf0913ab4d936a8d8c34aaf43807a1dde31d391d542f96a8",
+    "test/object-getter.spec.ts": "0a2a8cb641f9e16410d017e2ba0e707a8e3aa589d5ff94082c48e3e773ee45a3"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Installed package archive and harness hashes compared to yarn.lock. 1792 complete getOwnPropertyDescriptor, defineProperty, keys and create cases, baseline VM and 3572 native modes run.",
+    "114 compatibility checks passed after applying d1357c0 to scratch. Includes object getters, IncomingMessage/Stream inherited guards and array joins.",
+    "Independent native differential and symbolic checks passed for getter choices including absent and data siblings, thrown completion paths, assignments, conversion, method receivers, live visibility after redefinition and dynamic attributes. Unary plus still stops explicitly, Number(o) performs conversion."
+  ],
+  "findings": [
+    "Inherited vm sandbox getter disappears (three setups).",
+    "Hidden data spread of 1024 slots overflows the host stack, whereas 0e5ca70 filtered the names without recursion.",
+    "Two dynamic stored HTTP header overlay cases disagree with v24.21.0 getter counts when toString mutates the source. Four offline controls confirmed expected native results."
+  ],
+  "limitations": [
+    "No transport opened. Existing prototype data definitions, setters and descriptor-map accessors remain unsupported."
+  ]
+}

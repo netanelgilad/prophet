@@ -1,0 +1,50 @@
+{
+  "task": "P241",
+  "implementer": "Codex lookahead_review",
+  "status": "verified",
+  "base": "0e5ca70ae496f98ae5663ab931601882ba2cdcf2",
+  "verified": "3d34c9e610162d0d957766c7311baf9b2ddcb611",
+  "head": "3d34c9e610162d0d957766c7311baf9b2ddcb611",
+  "before": {
+    "src/ASTResolvers.ts": "01c8d819b15e83bdcf601acc8a681859986580485247d9f7560410dd256f13ed",
+    "src/Object/defineProperty.ts": "31968f4a85b5b2580667593df4fb0a12abea4353383f19ee77e668427a0b4d05",
+    "src/Object/enumeration.ts": "66f305551b173248ee551da47c812167b0079fa85e4c8da8a27840c3f4e09949",
+    "src/Object/getOwnPropertyDescriptor.ts": "dd2e9a7c5472b6c2099b92c28d816a9cdb2871b8b4b0ed5354ebae076b78d354",
+    "src/Object/getter.ts": "d55985c6f24a16028722554b60b209ec11be5aa2b05cf1b211b98701f047489f",
+    "src/node-builtin-modules/vm.ts": "f04afeb2b1bb761ef1abd16a0431ce6af4fd6823a53d020ae93db5294b9e680d",
+    "src/node/http-headers.ts": "73db1aad46101c4d800f1ad1e8d96c4a384af0009b9cc3a584d9972e5b4af0bb",
+    "test/define-property.spec.ts": "16c7dd4cf43b865eaf0913ab4d936a8d8c34aaf43807a1dde31d391d542f96a8",
+    "test/object-getter.spec.ts": "f0b2d511074b3e32f1dc7b196bbbbaefe65dbc7a86ddbb45af46df9b0701a520",
+    "test/test262.spec.ts": "eb6cb4474e0ec50a2a88c51679536fb8b49c134ff7ef57e939611a286f1b4f07"
+  },
+  "after": {
+    "src/ASTResolvers.ts": "01c8d819b15e83bdcf601acc8a681859986580485247d9f7560410dd256f13ed",
+    "src/Object/defineProperty.ts": "31968f4a85b5b2580667593df4fb0a12abea4353383f19ee77e668427a0b4d05",
+    "src/Object/enumeration.ts": "66f305551b173248ee551da47c812167b0079fa85e4c8da8a27840c3f4e09949",
+    "src/Object/getOwnPropertyDescriptor.ts": "dd2e9a7c5472b6c2099b92c28d816a9cdb2871b8b4b0ed5354ebae076b78d354",
+    "src/Object/getter.ts": "d55985c6f24a16028722554b60b209ec11be5aa2b05cf1b211b98701f047489f",
+    "src/node-builtin-modules/vm.ts": "f04afeb2b1bb761ef1abd16a0431ce6af4fd6823a53d020ae93db5294b9e680d",
+    "src/node/http-headers.ts": "73db1aad46101c4d800f1ad1e8d96c4a384af0009b9cc3a584d9972e5b4af0bb",
+    "test/define-property.spec.ts": "16c7dd4cf43b865eaf0913ab4d936a8d8c34aaf43807a1dde31d391d542f96a8",
+    "test/object-getter.spec.ts": "f0b2d511074b3e32f1dc7b196bbbbaefe65dbc7a86ddbb45af46df9b0701a520",
+    "test/test262.spec.ts": "eb6cb4474e0ec50a2a88c51679536fb8b49c134ff7ef57e939611a286f1b4f07"
+  },
+  "node": "v24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "domain": [
+    "Fresh string-key getter-only Object.defineProperty on eligible ordinary object targets and verified original interpreted instance prototypes. Interpreted getter or explicit undefined, configurable/enumerable flags, fresh descriptor objects, guarded assignments and normal deletion on ordinary targets.",
+    "Inherited receiver handed through existing readMember. Getter slots and lazy stacks, absent entries and data alternatives select under the current guard. Spread snapshots keys once and rechecks presence and visibility before each read.",
+    "Object.create accessor target descriptors still unsupported. The newly passing Object.create cases use getter-bearing descriptor sources or invalid descriptor controls."
+  ],
+  "checks": [
+    "First spec run red.log 11 failed and 4 passed; red2.log adds host overlay control, 12 failed. 53 targeted passed after correcting an unbound Item in the HTTP fixture. Additional inherited-sandbox, hidden-spread and overlay red controls vm-red.log, hidden-red.log, header-red.log; corrected in 3d34c9e after uppercase_review findings.",
+    "Pinned Node module and runFile controls include ordinary native parent and util.inherits constructor prototypes. header-controls.cjs offline Node four scenarios, one late map mutation throws TypeError on reconversion. VM overlay explicitly stops before replay.",
+    "Final checks {'final-focused': 'Tests:       945 passed, 945 total', 'final-test262': 'Tests:       46 skipped, 7014 passed, 7060 total'}; final-types.log tsc --noEmit 0. final-cold.json 212 isolated runtime imports passed.",
+    "archive.json verifies locked 47bf9d1db9f6e7632120ac1b1946ad092e6c214e and SHA512 from yarn.lock. All 1792 source files under built-ins/Object/{create,defineProperty,getOwnPropertyDescriptor,keys}. Native success 3572 modes. VM 2762 runnable modes, 410 metadata-blocked files. 391 to 524 passing whole files, 0 losses. 136 activated files (133 new greens and three previously inactive successes). See summary.json for activation lists, verified-summary.json for exact replay."
+  ],
+  "limitations": [
+    "No setter implementations, accessor redefinitions, Object.create accessor targets, object literal getter syntax or exotic targets. Only exact fresh accessor entries on original instance prototypes gain support, broad prototype enumeration, modification and deletion remain separate.",
+    "16 getter nesting limit. Spread visibility limit 128 unresolved steps and 32 pending completion depth. Legacy vm.runInContext custom prototypes and accessor-bearing sandbox copies guarded; existing own-data sandbox behavior retained. HTTP writeHead overlays stop on accessor maps or source heap changes during validation. Storage inspection capped at 512 nodes.",
+    "No whole-application or event-processing claims. Parent owns unchanged import checkpoints, integrated full suite, docs and publication."
+  ]
+}
