@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P230 Encoded nested keys in the Express middleware
+
+[Task](P230-nested-queries/task.md), [review](P230-nested-queries/review.md)
+and [validation](P230-nested-queries/evidence.json). Codex root exercised the unchanged default parser with plain and encoded brackets.
+Codex exec_review independently reviewed the change.
+
 ## P229 Verified stream inheritance and prototype identity
 
 [Task](P229-stream-parent/task.md), [review](P229-stream-parent/review.md)

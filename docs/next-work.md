@@ -1,8 +1,8 @@
-# Next work after P229
+# Next work after P230
 
 ## Current checkpoint
 
-Check the middleware with encoded nested keys and the network classifier imported by request.js.
+Check repeated values entering array enumeration.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

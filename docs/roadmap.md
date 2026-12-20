@@ -1388,3 +1388,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P228](agent-tasks/P228-array-pop/task.md) Check nested URL keys through the middleware, including percent-encoded delimiters.
 
 [P229](agent-tasks/P229-stream-parent/task.md) Check the middleware with encoded nested keys and the network classifier imported by request.js.
+
+[P230](agent-tasks/P230-nested-queries/task.md) Check repeated values entering array enumeration.

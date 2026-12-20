@@ -1,0 +1,22 @@
+{
+  "task": "P230",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "d374028cc2d04e0e52fe931e352aea247764226f",
+  "head": "169d5e4745d21cf6f26da8681a9180732be7a84d",
+  "verified": "169d5e4745d21cf6f26da8681a9180732be7a84d",
+  "before": {
+    "test/express-import.spec.ts": "d2ecc4263d3511288bdbf53e28199cdc30e64f7357a1efe94090c9d6e7822f6c"
+  },
+  "after": {
+    "test/express-import.spec.ts": "d2ecc4263d3511288bdbf53e28199cdc30e64f7357a1efe94090c9d6e7822f6c"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Frozen tsc, both native/CLI/symbolic middleware checks and independent reverse choice with percent-encoded closed key, unencoded open key, changed label and native environment observation passed. Label read gated by query state."
+  ],
+  "limitations": [
+    "Only specified query domains. No full Express import, request dispatch or full suite."
+  ]
+}

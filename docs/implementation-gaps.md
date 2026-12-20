@@ -3773,3 +3773,9 @@ No stable gap closes.
 LIB-001 and HOST-002 retain stream operations, descriptor reflection, construction and unclassified parents. Inherited writes require verified keys and live tail checks. Prototype enumeration is tracked in P236. See the [survey](agent-tasks/P229-stream-parent/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P229-stream-parent/test262-inventory.json).
 No stable gap closes.
+
+## P230 reconciliation — Encoded nested keys in the Express middleware
+
+SYM-001 and HTTP-005 retain arbitrary keys, repeated inputs at this stage, direct invocation and absent HTTP dispatch.
+TEST-001 retains [46 historical skips](agent-tasks/P230-nested-queries/test262-inventory.json).
+No stable gap closes.

@@ -498,3 +498,7 @@ The query parser can compact a nested value using ordinary pop. Untrusted or inc
 ## Verified stream inheritance and prototype identity
 
 The send import can link its interpreted constructor to the original Stream prototype. No transport or event callback has run.
+
+## Encoded nested keys in the Express middleware
+
+A nested state field selects the caller read for both bare and encoded bracket syntax in the tested domain.
