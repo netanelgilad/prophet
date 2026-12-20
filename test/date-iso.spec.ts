@@ -93,3 +93,15 @@ for(const op of ["new Date(open)", "new Date('2024-01')", "new Date()", "iso.cal
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
+
+test("both sloppy and strict arguments objects lack Date slots",()=>{
+  expect(compareModule(`
+    function check(obj) {
+      try{Date.prototype.toISOString.call(obj);}catch(e){return e instanceof TypeError;}
+      return false;
+    }
+    function sloppy(){return check(arguments);}
+    function strict(){'use strict';return check(arguments);}
+    module.exports=sloppy() && strict();
+  `).loaded).toMatchObject({value:true});
+});

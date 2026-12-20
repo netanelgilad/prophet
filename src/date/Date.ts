@@ -2,6 +2,7 @@ import { withValue } from "../conversion/toString";
 import { createHostFunction, HostModel } from "../effects";
 import { ESFunction } from "../Function/Function";
 import { createError } from "../error/Error";
+import { calleeAccessor } from "../Function/arguments-callee";
 import { boxedPrimitive } from "../Function/boxing";
 import { functionDefinition } from "../Function/definition";
 import { ordinaryPrototype } from "../Object/setPrototypeOf";
@@ -18,12 +19,18 @@ import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, 
 // ECMAScript TimeClip: a Date time value is an integral millisecond count
 // within +/- 8.64e15 of the epoch. Observed fractional counts truncate the
 // same way new Date(milliseconds) clips.
+function timeClip(milliseconds: number): number {
+  if (typeof milliseconds !== "number" || Math.abs(milliseconds) > 8.64e15) return NaN;
+  return Math.trunc(milliseconds) + 0;
+}
+
+// Invalid guest dates are allowed, invalid file observations are not.
 export function validateDateMilliseconds(milliseconds: number): number {
-  if (typeof milliseconds !== "number" || !Number.isFinite(milliseconds) || Math.abs(milliseconds) > 8.64e15) {
+  const clipped = timeClip(milliseconds);
+  if (Number.isNaN(clipped)) {
     throw new Error("Date observations require finite milliseconds within the ECMAScript Date range");
   }
-  // TimeClip also normalizes negative zero to positive zero.
-  return Math.trunc(milliseconds) + 0;
+  return clipped;
 }
 
 const dateValues = new WeakMap<object, number>();
@@ -106,7 +113,7 @@ function dateMethod(name: string, produce: (milliseconds: number) => Any) {
       if (milliseconds !== undefined) return [produce(milliseconds), branch];
       if (receiver === datePrototype || isUndefined(receiver) || isESNull(receiver) ||
           isESNumber(receiver) || isESString(receiver) || isESBoolean(receiver) ||
-          symbolDescription(receiver) !== undefined || boxedPrimitive(receiver) ||
+          symbolDescription(receiver) !== undefined || boxedPrimitive(receiver) || calleeAccessor(receiver) ||
           (!isOpaqueReference(receiver) && (isArray(receiver) || ordinaryPrototype(receiver) ||
             functionDefinition(receiver) || (receiver as {argumentsData?:boolean}).argumentsData))) {
         // The host-specific display of an arbitrary receiver is not known.
@@ -145,7 +152,7 @@ export function boundedDate(milliseconds: number): TESObject {
     unmodeledOwnPropertyInspection: "Date instance descriptors",
     unmodeledPropertyWrites: ["__proto__"]
   }));
-  dateValues.set(result, Math.abs(milliseconds) <= 8.64e15 ? Math.trunc(milliseconds) + 0 : NaN);
+  dateValues.set(result, timeClip(milliseconds));
   return result;
 }
 
