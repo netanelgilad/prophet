@@ -581,20 +581,23 @@ test("nested safe-buffer copies export the same builtin despite distinct sources
   for(const {completion} of [result,transport()])expect((completion as any).value).toBe(true);
 },30000);
 
-test("Express query middleware gates the caller's label read on a parsed query",()=>{
+for(const [name,field,openURL,closedURL] of [
+  ["flat","ticket","/t?ticket=open","/t?ticket=closed"],
+  ["nested","ticket.state","/t?ticket%5Bstate%5D=open","/t?ticket[state]=closed"],
+])test("Express query middleware gates the caller's label read on a "+name+" query",()=>{
   writeFileSync(join(directory,entry),`
     const query=require("express/lib/middleware/query")();
     const req={url:process.env.URL};
     let result="missing";
     query(req,{},function(){
-      result=req.query.ticket==="open"?process.env.TICKET_LABEL:"closed";
+      result=req.query.${field}==="open"?process.env.TICKET_LABEL:"closed";
     });
     module.exports=result;
   `);
-  for(const [URL,value] of [["/t?ticket=open","issued"],["/t?ticket=closed","closed"]]){
+  for(const [URL,value] of [[openURL,"issued"],[closedURL,"closed"]]){
     expect(native({URL,TICKET_LABEL:"issued"})).toEqual({value,cached:false});
   }
-  const result=analyze({URL:{select:{condition:{symbolic:"boolean"},then:"/t?ticket=open",else:"/t?ticket=closed"}},TICKET_LABEL:"issued"});
+  const result=analyze({URL:{select:{condition:{symbolic:"boolean"},then:openURL,else:closedURL}},TICKET_LABEL:"issued"});
   expect(result.status).toBe("evaluated");
   expect(result.diagnostic).toBeUndefined();
   for(const {completion,current} of [result,transport()]){
@@ -609,16 +612,16 @@ test("Express query middleware gates the caller's label read on a parsed query",
       const input=choiceOf(first.value);
       if(!input)throw Error("Expected symbolic URL");
       const selected=resolveBoolean(input.condition,path.knowledge);
-      const issued=resolveBoolean(output.condition,path.knowledge);
+      const selectedOutput=resolveBoolean(output.condition,path.knowledge);
       expect(selected).toBeDefined();
-      expect(issued).toBeDefined();
+      expect(selectedOutput).toBeDefined();
       const url=((selected?input.consequent:input.alternate) as {value?:string}).value;
-      const open=url==="/t?ticket=open";
+      const open=url===openURL;
       expect(reads.map(e=>(e.call.args[0] as {value?:string}).value))
         .toEqual(open?["URL","TICKET_LABEL"]:["URL"]);
-      expect((issued?output.consequent:output.alternate) as {value?:string}).toMatchObject({value:open?"issued":"closed"});
+      expect((selectedOutput?output.consequent:output.alternate) as {value?:string}).toMatchObject({value:open?"issued":"closed"});
       return url;
     });
-    expect(urls.sort()).toEqual(["/t?ticket=closed","/t?ticket=open"]);
+    expect(urls.sort()).toEqual([closedURL,openURL].sort());
   }
 },30000);
