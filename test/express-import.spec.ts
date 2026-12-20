@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } f
 import { copySync, removeSync } from "fs-extra";
 import { tmpdir } from "os";
 import { join, relative, resolve } from "path";
-import { effectPaths, isForkedCompletion } from "../src";
+import { effectPaths, isExecutionBoundary, isForkedCompletion } from "../src";
 import { Any } from "../src/types";
 import { TExecutionContext } from "../src/execution-context/ExecutionContext";
 import { runFile } from "../src/cli/runtime";
@@ -777,3 +777,34 @@ test("inherited Express secure and protocol getters condition a caller read",()=
     expect(inputs.sort()).toEqual(["no","yes"]);
   }
 },90000);
+
+test("Express factory reads NODE_ENV before redefining the trust proxy default",()=>{
+  writeFileSync(join(directory,entry),'const express=require("express");module.exports=express();');
+  const observed=execFileSync(process.env.PROPHET_NODE_BINARY||process.execPath,
+    ["--no-global-search-paths","-e",`
+      const app=require("./entry.cjs");
+      const d=Object.getOwnPropertyDescriptor(app.settings,"@@symbol:trust_proxy_default");
+      process.stdout.write(JSON.stringify([typeof app,app.get("env"),app.get("trust proxy"),
+        app.on===require("node:events").prototype.on,app.request.app===app,app.response.app===app,
+        d.value,d.configurable,d.writable,d.enumerable]));
+    `],{cwd:directory,env:{},encoding:"utf8",timeout:10000});
+  expect(JSON.parse(observed)).toEqual(["function","development",false,true,true,true,true,true,false,false]);
+  const result=analyze();
+  const diagnostic="Object.defineProperty redefinition of an existing property";
+  expect(result.status).toBe("analysis-stop");
+  expect(result.diagnostic).toBe(diagnostic);
+  for(const {completion,current} of [result,transport(diagnostic)]){
+    if(!isExecutionBoundary(completion))throw Error("Expected a descriptor boundary");
+    expect(completion.kind).toBe("unsupported");
+    expect(completion.message).toBe(diagnostic);
+    const application=join(directory,"node_modules/express/lib/application.js");
+    expect(completion.frames[0]).toMatchObject({sourceFile:application,
+      node:{type:"CallExpression",loc:{start:{line:90,column:2}}}});
+    const calls=callsIn(current);
+    expect(calls.length).toBe(1171);
+    const last=calls[calls.length-1];
+    expect(last.operation).toBe("process.env.get");
+    expect(last.origin.sourceFile).toBe(application);
+    expect(last.args[0]).toMatchObject({value:"NODE_ENV"});
+  }
+},300000);
