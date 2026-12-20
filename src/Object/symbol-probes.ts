@@ -71,7 +71,8 @@ export function createSymbolRealm() {
     });
     // Rendering both the empty string and an absent description produces
     // Symbol(). The guest identity keeps the original description separately.
-    registerSymbol(value,description === undefined ? "" : description);
+    // Only fresh and well-known symbols are created here.
+    registerSymbol(value,description === undefined ? "" : description,true);
     return value;
   };
   const ctor=opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESBuiltinFunction(function*(_self,args,context){

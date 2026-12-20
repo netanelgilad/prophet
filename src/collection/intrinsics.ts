@@ -23,7 +23,7 @@ const sizeGetters = new WeakMap<object, Any>();
 const intrinsics = new WeakSet<object>();
 
 // Brands are immutable identities. Mutable Map entries live in the context heap.
-type StrongCollection = "Map" | "Set";
+type ConstructibleCollection = "Map" | "Set" | "WeakMap";
 const instances = new WeakMap<object, WithProperties>();
 const iteratorMethods = new WeakMap<object, Any>();
 
@@ -37,16 +37,17 @@ export function collectionIteratorMethod(receiver: Any, context: TExecutionConte
   return method;
 }
 
-function emptyCollection(name: StrongCollection, prototype: WithProperties) {
+function emptyCollection(name: ConstructibleCollection, prototype: WithProperties) {
   const object = opaqueReference(markUnsupportedBoundaryObject(Object.assign(ESObject(undefined, "unmodeled"), {
     prototype, modeledPrototype: true,
     unknownProperties: name + " instance API",
-    modeledInheritedProperties: ["constructor", "keys", "values", "entries", "forEach",
-      ...(name === "Map" ? ["get", "set", "has", "delete"] : [])],
+    modeledInheritedProperties: ["constructor",
+      ...(name === "WeakMap" ? [] : ["keys", "values", "entries", "forEach"]),
+      ...(name === "Set" ? [] : ["get", "set", "has", "delete"])],
     unmodeledOwnPropertyInspection: name + " instance descriptors",
     propertyAccess: {
       read(key: string, context: TExecutionContext, receiver?: Any): BranchResult | undefined {
-        if (key !== "size") return;
+        if (key !== "size" || name === "WeakMap") return;
         if (receiver !== object || prototypeOf(object, context) !== prototype) {
           throw new UnsupportedAnalysisError(name + " size requires the original receiver and prototype");
         }
@@ -98,17 +99,19 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
   const prototype = ctor.properties.prototype;
   const method = (key: string, length: number) => metadata(ESBuiltinFunction(function*(self, args, context) {
     return withValue(self, context, (receiver, branch) => {
-      if ((name !== "Map" && name !== "Set") || instances.get(receiver) !== prototype) {
+      if (name === "WeakSet" || name === "WeakRef" || instances.get(receiver) !== prototype) {
         return checkReceiver(receiver, branch);
       }
       if (key === "forEach") throw new UnsupportedAnalysisError(name + " iteration callbacks");
-      if (name === "Map") return mapOperation(receiver as WithProperties, key, args, branch);
+      if (name === "Map" || name === "WeakMap") {
+        return mapOperation(receiver as WithProperties, key, args, branch, name);
+      }
       if (key === "get size") return [ESNumber(0), branch];
       return [createIterator(name), branch];
     });
   }), key, length);
   intrinsics.add(prototype);
-  if (name === "Map" || name === "Set") {
+  if (name === "Map" || name === "Set" || name === "WeakMap") {
     Object.assign(ctor, {
       modeledPrototype: true, knownAbsentOwnSymbols: [hasInstanceSymbol],
       construct(args: Any[], context: TExecutionContext): BranchResult {
@@ -119,14 +122,16 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
       }
     });
     Object.assign(prototype, {modeledPrototype: true});
-    if (name === "Map") Object.assign(prototype.properties, {
+    if (name !== "Set") Object.assign(prototype.properties, {
       get: method("get", 1), set: method("set", 2), has: method("has", 1), delete: method("delete", 1)
     });
-    sizeGetters.set(prototype, method("get size", 0));
-    const entries = method("entries", 0), values = method("values", 0);
-    const keys = name === "Set" ? values : method("keys", 0);
-    iteratorMethods.set(prototype, name === "Set" ? values : entries);
-    Object.assign(prototype.properties, { entries, keys, values, forEach: method("forEach", 1) });
+    if (name !== "WeakMap") {
+      sizeGetters.set(prototype, method("get size", 0));
+      const entries = method("entries", 0), values = method("values", 0);
+      const keys = name === "Set" ? values : method("keys", 0);
+      iteratorMethods.set(prototype, name === "Set" ? values : entries);
+      Object.assign(prototype.properties, { entries, keys, values, forEach: method("forEach", 1) });
+    }
   } else {
     Object.assign(ctor, { unmodeledConstruct: name + " construction" });
     Object.assign(prototype.properties, name === "WeakRef" ? { deref: method("deref", 0) } : { has: method("has", 1) });

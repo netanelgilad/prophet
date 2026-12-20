@@ -4,7 +4,7 @@ import { Any, TESBoolean } from "../types";
 // equivalent to a present entry whose value happens to be undefined.
 export type MapEntries = ReadonlyArray<{ key: Any; value: Any }>;
 export type MapData =
-  | { kind: "entries"; entries: MapEntries }
+  | { kind: "entries"; entries: MapEntries; weak?: true }
   | { kind: "choice"; condition: TESBoolean; consequent: MapData; alternate: MapData };
 
 export const emptyMapData: MapData = { kind: "entries", entries: [] };

@@ -5,9 +5,11 @@ import { BranchResult, evaluateBranches } from "../execution-context/branches";
 import { TExecutionContext } from "../execution-context/ExecutionContext";
 import { writeMapData } from "../execution-context/Heap";
 import { createIterator } from "../iterator";
-import { symbolDescription } from "../Object/symbol-value";
+import { createError } from "../error/Error";
+import { ESString } from "../string/String";
+import { isNonRegistrySymbol, symbolDescription } from "../Object/symbol-value";
 import { choiceOf, strictEquality } from "../symbolic";
-import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, Undefined, WithProperties } from "../types";
+import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
 import { emptyMapData, MapData, MapEntries } from "./map-data";
 
 function sameValueZero(a: Any, b: Any) {
@@ -19,11 +21,12 @@ function sameValueZero(a: Any, b: Any) {
 
 // Only branded receivers reach this operation. Split finite keys and stored
 // alternatives under the same assumptions before consulting an entry list.
-export function mapOperation(target: WithProperties, method: string, args: Any[], context: TExecutionContext): BranchResult {
+export function mapOperation(target: WithProperties, method: string, args: Any[], context: TExecutionContext,
+  name: "Map" | "WeakMap" = "Map"): BranchResult {
   const prior = context.value.heap && context.value.heap.get(target);
   let remaining = 256;
   function visit(data: MapData, key: Any, branch: TExecutionContext, depth: number): BranchResult {
-    if (depth > 32 || --remaining < 0) throw new ExecutionBudgetError("Map exceeds 32 levels or 256 visits");
+    if (depth > 32 || --remaining < 0) throw new ExecutionBudgetError(name + " exceeds 32 levels or 256 visits");
     if (data.kind === "choice") return evaluateBranches(data.condition, branch,
       yes => visit(data.consequent, key, yes, depth + 1),
       no => visit(data.alternate, key, no, depth + 1));
@@ -37,6 +40,15 @@ export function mapOperation(target: WithProperties, method: string, args: Any[]
     if (choice) return evaluateBranches(choice.condition, branch,
       yes => visit(data, choice.consequent, yes, depth + 1),
       no => visit(data, choice.alternate, no, depth + 1));
+    // Weak associations are observable only by presenting a live key. Retain
+    // the association for such lookups without inferring GC or enumeration.
+    if (name === "WeakMap" && !isObjectValue(key) && !isNonRegistrySymbol(key)) {
+      if (!(isUndefined(key) || isESNull(key) || isESNumber(key) || isESString(key) || isESBoolean(key))) {
+        throw new UnsupportedAnalysisError("Unclassified WeakMap key or symbol registry membership");
+      }
+      if (method === "set") return [ThrownValue(createError("TypeError", ESString())), branch];
+      return [method === "get" ? Undefined : ESBoolean(false), branch];
+    }
     if (isESBoolean(key) && typeof key.value !== "boolean") return evaluateBranches(key, branch,
       yes => visit(data, ESBoolean(true), yes, depth + 1),
       no => visit(data, ESBoolean(false), no, depth + 1));
@@ -46,13 +58,14 @@ export function mapOperation(target: WithProperties, method: string, args: Any[]
       throw new UnsupportedAnalysisError("Open or unclassified Map key");
     }
     const index = entries.findIndex(entry => sameValueZero(entry.key, key));
-    const write = (next: MapEntries) => writeMapData(target, {kind:"entries", entries:next}, branch);
+    const write = (next: MapEntries) => writeMapData(target, name === "WeakMap"
+      ? {kind:"entries", entries:next, weak:true} : {kind:"entries", entries:next}, branch);
     switch (method) {
       case "get": return [index < 0 ? Undefined : entries[index].value, branch];
       case "has": return [ESBoolean(index >= 0), branch];
       case "delete": return [ESBoolean(index >= 0), index < 0 ? branch : write(entries.filter((_, i) => i !== index))];
       case "set": {
-        if (index < 0 && entries.length >= 256) throw new ExecutionBudgetError("Map exceeds 256 entries");
+        if (index < 0 && entries.length >= 256) throw new ExecutionBudgetError(name + " exceeds 256 entries");
         const next = entries.slice();
         const canonical = isESNumber(key) && Object.is(key.value, -0) ? ESNumber(0) : key;
         next[index < 0 ? next.length : index] = { key:index < 0 ? canonical : entries[index].key, value:args[1] || Undefined };
