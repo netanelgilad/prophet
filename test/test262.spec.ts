@@ -142,6 +142,15 @@ const activeCorpus = [
   "language/arguments-object/10.6-14-1-s.js",
   "language/arguments-object/10.6-14-c-4-s.js",
   "language/arguments-object/10.6-2gs.js",
+  // P216 existing green whole Array.prototype.join cases.
+  "built-ins/Array/prototype/join/S15.4.4.5_A1.1_T1.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T1.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A1.2_T2.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A1.3_T1.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A3.1_T1.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A3.2_T1.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A6.6.js",
+  "built-ins/Array/prototype/join/S15.4.4.5_A6.7.js",
   // P098 complete Array.prototype.slice cases.
   "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T1.js",
   "built-ins/Array/prototype/slice/S15.4.4.10_A1.1_T2.js",
