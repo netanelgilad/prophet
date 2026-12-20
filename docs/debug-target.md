@@ -450,3 +450,7 @@ The same ASCII text choice now survives one call into the encoder. Swapping the 
 ## POSIX directory and base name operations
 
 Express View now reads both component operations. POSIX-only behavior remains explicit.
+
+## Unicode query serialization and safe-buffer import boundary
+
+The multibyte probe separates guarded calls from a single merged argument that changes the loop count.

@@ -3701,3 +3701,9 @@ No stable gap closes.
 PATH-001 and PATH-002 retain non-POSIX platforms, open strings and diagnostic formatting that could trigger conversion hooks.
 TEST-001 retains [46 historical skips](agent-tasks/P217-path-components/test262-inventory.json).
 No stable gap closes.
+
+## P218 reconciliation — Unicode query serialization and safe-buffer import boundary
+
+SYM-001 retains arrays whose length depends on a branch. LIB-001 retains the Buffer prototype as a parent of a newly created object at this step.
+TEST-001 retains [46 historical skips](agent-tasks/P218-qs-unicode/test262-inventory.json).
+No stable gap closes.

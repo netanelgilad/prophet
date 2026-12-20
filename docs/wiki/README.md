@@ -370,3 +370,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P216 Finite primitive choices in array joins](../agent-tasks/P216-join-choices/task.md) — A missing element vector can represent a conditional write. Losing the vector does not establish an empty array or effect-free conversion.
 
 - [P217 POSIX directory and base name operations](../agent-tasks/P217-path-components/task.md) — The basename suffix is validated before the path. A suffix matching the component can behave differently from one matching the full path.
+
+- [P218 Unicode query serialization and safe-buffer import boundary](../agent-tasks/P218-qs-unicode/task.md) — A surrogate pair needs two input code units but emits one array element. The other two-unit string emits two. Finite choices alone do not recover a missing vector.

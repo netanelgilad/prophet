@@ -1,8 +1,8 @@
-# Next work after P217
+# Next work after P218
 
 ## Current checkpoint
 
-Follow the unchanged Express View import.
+Bound the variable-length case without losing holes or conversions.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

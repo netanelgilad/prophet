@@ -33,6 +33,12 @@ Published [P193 through P196](P196-express-forwarding/publication.json) together
 
 Published [P197 through P203](P203-intrinsic-lookup/publication.json) together on master at `b4a9cea` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50561746392).
 
+## P218 Unicode query serialization and safe-buffer import boundary
+
+[Task](P218-qs-unicode/task.md), [review](P218-qs-unicode/review.md)
+and [validation](P218-qs-unicode/evidence.json). Codex root added multibyte query cases and verified the first unresolved operation after View loads.
+Codex exec_review independently reviewed the change.
+
 ## P217 POSIX directory and base name operations
 
 [Task](P217-path-components/task.md), [review](P217-path-components/review.md)
