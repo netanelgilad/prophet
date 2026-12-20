@@ -1,0 +1,45 @@
+{
+  "task": "P195",
+  "reviewer": "Codex lookahead_review",
+  "status": "approved",
+  "verified": "e32e7cb8ab36503b10d200dcb8052a62a09c1cc5",
+  "head": "e32e7cb8ab36503b10d200dcb8052a62a09c1cc5",
+  "base": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "before": {
+    "src/Function/Function.ts": "2a79fb2c88f2f21464a725d65595cddedd736ee06a6f2e1ef156bd3ddb7161bd",
+    "test/arrow-functions.spec.ts": "b17a3bd6a12c36ad42666bbd576998663877c3bffa22903c22a9cec8bf51d175",
+    "test/function-kind-gaps.spec.ts": "da9ce9f49758d233039d09c4396d4d1da2b285a1b3e7f3d562edb0f27dcbe001"
+  },
+  "after": {
+    "src/Function/Function.ts": "2a79fb2c88f2f21464a725d65595cddedd736ee06a6f2e1ef156bd3ddb7161bd",
+    "test/arrow-functions.spec.ts": "b17a3bd6a12c36ad42666bbd576998663877c3bffa22903c22a9cec8bf51d175",
+    "test/function-kind-gaps.spec.ts": "da9ce9f49758d233039d09c4396d4d1da2b285a1b3e7f3d562edb0f27dcbe001"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "sources": {
+    "node_modules/async-function/index.js": "8167d703cbd274159fa63ea8609000abc3bf9c2cfeafddde0a880047bc5403db",
+    "node_modules/async-generator-function/index.js": "4d9606f7ca628dc32f18c47dcbcad74f58bb3f6969ebc8eaaa7f000bdd1be42e",
+    "node_modules/generator-function/index.js": "7902fa3a4c4b078308905cd66362f28ae7b34a2915d7193908d2a02880163147"
+  },
+  "checks": [
+    "Fresh git archive verified before/after exact hashes. tsc --noEmit and git diff --check clean. 92 passed across function-kind-gaps, arrow-functions, execution-boundaries, commonjs-symbolic and conditional-member-keys.",
+    "9 independent extra checks. Six expressions across anonymous, named, arrow and object method forms retain evaluated prefix and sibling without catch/finally continuation on analysis boundary.",
+    "Three direct unchanged index.js files verified against Yarn package hashes (P193 evidence). Both pinned Node outcomes compared to runFile and real CLI conditional require. CLI exit 2 and exact diagnostic. Typed unsupported creation branch plus normal false, guard undecided before selection and true/false on corresponding siblings. Existing syntax error precedence and synchronous functions preserved."
+  ],
+  "limitations": [
+    "No actual async/generator function construction, invocation, suspension or resumption modeled. Direct index.js checks bypass ESM package selection and do not claim full import support. No full suite or push."
+  ],
+  "findings": [],
+  "artifacts": [
+    "review-focused.log",
+    "review-types.log",
+    "review-extra.log",
+    "review-extra.txt"
+  ],
+  "exits": {
+    "review-types.exit": 0,
+    "review-extra.exit": 0,
+    "review-focused.exit": 0
+  }
+}

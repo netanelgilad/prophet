@@ -358,3 +358,7 @@ A bounded declaration reader retains original UTF-16 offsets and links local exp
 ## Synchronous CommonJS export forwarding
 
 The loader follows exact synchronous default imports forwarded to module.exports, including a repeated throw. Unmodeled linking and ambiguous syntax retain incomplete histories.
+
+## Conditional async and generator boundaries
+
+Unsupported async and generator creation preserves earlier effects and sibling completions. Function bodies remain unevaluated.

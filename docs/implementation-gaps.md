@@ -3563,3 +3563,9 @@ No stable gap closes.
 CJS-004, REPORT-001 and TEST-001 retain entry modules, general linking, namespace construction, complex URLs, cycles, preloaded children, shared targets across wrappers, asynchronous loading and syntax detection. Missing siblings and directory imports stop without guessing a guest error.
 TEST-001 retains [46 historical skips](agent-tasks/P194-module-forwarding/test262-inventory.json).
 No stable gap closes.
+
+## P195 reconciliation — Conditional async and generator boundaries
+
+LANG-005, TEST-001 and REPORT-001 retain unmodeled function creation and invocation, including promises, suspension, iterator protocols and async scheduling. A typed stop supplies no result for the function itself.
+TEST-001 retains [46 historical skips](agent-tasks/P195-function-boundaries/test262-inventory.json).
+No stable gap closes.

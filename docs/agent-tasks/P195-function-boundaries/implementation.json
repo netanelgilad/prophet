@@ -1,0 +1,29 @@
+{
+  "task": "P195",
+  "status": "implemented",
+  "implementer": "Codex exec_review",
+  "base": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "head": "e32e7cb8ab36503b10d200dcb8052a62a09c1cc5",
+  "verified": "e32e7cb8ab36503b10d200dcb8052a62a09c1cc5",
+  "before": {
+    "src/Function/Function.ts": "2a79fb2c88f2f21464a725d65595cddedd736ee06a6f2e1ef156bd3ddb7161bd",
+    "test/arrow-functions.spec.ts": "b17a3bd6a12c36ad42666bbd576998663877c3bffa22903c22a9cec8bf51d175",
+    "test/function-kind-gaps.spec.ts": "da9ce9f49758d233039d09c4396d4d1da2b285a1b3e7f3d562edb0f27dcbe001"
+  },
+  "after": {
+    "src/Function/Function.ts": "2a79fb2c88f2f21464a725d65595cddedd736ee06a6f2e1ef156bd3ddb7161bd",
+    "test/arrow-functions.spec.ts": "b17a3bd6a12c36ad42666bbd576998663877c3bffa22903c22a9cec8bf51d175",
+    "test/function-kind-gaps.spec.ts": "da9ce9f49758d233039d09c4396d4d1da2b285a1b3e7f3d562edb0f27dcbe001"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Spec first red: 16 failed, 5 passed. Converted three createFunction errors to UnsupportedAnalysisError. All 21 function-kind tests then passed. Broader checks found one stale async arrow expectation, migrated to a conditional call preserving its synchronous result.",
+    "Final 508/508 checks in 23 focused suites, tsc --noEmit and git diff --check green. Replayed function-kind suite in frozen archive plus three pinned Node CommonJS leaf observations.",
+    "Unmodified async-function@1.0.0, generator-function@2.0.1 and async-generator-function@1.0.0 index.js validated against P193 locked hashes. Native require returns a function, Prophet keeps the matching unsupported branch and skipped import."
+  ],
+  "limitations": [
+    "Only changes analysis failure classification, no new syntax, identity, invocation or execution support for asynchronous functions, generators or async generators. No Test262 coverage expansion claimed.",
+    "Package checks only exercise the direct CommonJS index.js leaves. No changes to ESM loading or Express."
+  ]
+}

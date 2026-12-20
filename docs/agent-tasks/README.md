@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P195 Conditional async and generator boundaries
+
+[Task](P195-function-boundaries/task.md), [review](P195-function-boundaries/review.md)
+and [validation](P195-function-boundaries/evidence.json). Codex exec_review changed function creation and existing rejection specs.
+Codex lookahead_review independently reviewed the change.
+
 ## P194 Synchronous CommonJS export forwarding
 
 [Task](P194-module-forwarding/task.md), [review](P194-module-forwarding/review.md)

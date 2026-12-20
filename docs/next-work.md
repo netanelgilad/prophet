@@ -1,8 +1,8 @@
-# Next work after P194
+# Next work after P195
 
 ## Current checkpoint
 
-Trace the selected wrappers through the JavaScript function constructors they import.
+Model the callable identity and constructor chain before interpreting suspension.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

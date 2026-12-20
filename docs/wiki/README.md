@@ -324,3 +324,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P193 Static module declarations and source spans](../agent-tasks/P193-module-declarations/task.md) — A valid export name may be a string that cannot appear as an identifier.
 
 - [P194 Synchronous CommonJS export forwarding](../agent-tasks/P194-module-forwarding/task.md) — ES module snapshots and mutable CommonJS module records need separate identities. A relative ESM file URL cannot use the CommonJS package search algorithm.
+
+- [P195 Conditional async and generator boundaries](../agent-tasks/P195-function-boundaries/task.md) — Preserving a completed alternative gives a useful partial answer even before the selected function kind can be created.
