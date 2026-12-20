@@ -1,0 +1,24 @@
+{
+  "task": "P270",
+  "status": "approved",
+  "reviewer": "Codex exec_review",
+  "base": "770c1564d1c487d2f2c32005ade49588b8cd2c38",
+  "head": "1b681ac5e22fe16ed92625add401ca4ea51bc3ba",
+  "verified": "1b681ac5e22fe16ed92625add401ca4ea51bc3ba",
+  "before": {
+    "test/express-import.spec.ts": "b4fcc39b2d795296bd5ff7ee30c291cd8b34a007439ee9fa006ef7be3d998754"
+  },
+  "after": {
+    "test/express-import.spec.ts": "b4fcc39b2d795296bd5ff7ee30c291cd8b34a007439ee9fa006ef7be3d998754"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "checks": [
+    "Typecheck and exact changed Express listen spec passed on 1b681ac. Verified immutable 689-file fixture hash, source application.js lines 633-636. Inspected both VM result and decoded CLI roots/nodes at max-events=0, 1179 ordered calls, both bind conditions and no LABEL read or incoming request.",
+    "Independently reran augmented spec against corrected P268 http.ts from 69c997a. Verified generated server identity across bind, notify and outcome, return identity on success and identical thrown error with syscall listen through two throw effects in VM and CLI. See review-addendum.txt, review-joined.log.",
+    "Both pinned Node runs intercepted http.Server.prototype.listen with net.Server.prototype.listen disabled before loading the app. Independently wrapped createServer to verify exact request listener reference and that no handle was listening."
+  ],
+  "limitations": [
+    "No real network operations. Native evidence restricted to creation and forwarding. Bind, callback and failure outcomes here are modeled. No HTTP dispatch or all-path claim. Filtered to the one changed test, 32 unaffected tests excluded."
+  ]
+}

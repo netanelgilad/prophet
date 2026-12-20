@@ -874,3 +874,7 @@ Ordinary prototype reassignment now preserves prior and branch-local links. The 
 ## Conditional GET handler effects through the Express application
 
 At P267, Express 4.22.1 registers GET /ticket and receives a direct application call on plain objects. For /ticket?ticket=open the handler reads LABEL and ends with issued. For /ticket?ticket=shut it ends with closed without reading LABEL. Both paths require exactly one handler invocation, no fallthrough, the expected header, linked request and response prototypes and mutual references. The graph preserves the two URL choices, parsing effects and conditional label read. The harness starts no server.
+
+## Express startup and conditional bind outcomes
+
+At P270 the original app.listen(0) reaches HTTP server creation, listen, bind and notification. One branch returns the waiting server and the other retains the unhandled error. Neither invokes the route or reads LABEL. Native controls intercept listen before binding. These checks use a zero incoming-event horizon.

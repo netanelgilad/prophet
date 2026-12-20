@@ -1499,3 +1499,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P268](agent-tasks/P268-http-apply/task.md) Exercise the actual application listen method through the CLI.
 
 [P269](agent-tasks/P269-response-request/task.md) Recheck the initialization middleware with actual delivered messages and live aliases.
+
+[P270](agent-tasks/P270-express-listen/task.md) Preserve live native message links and property ownership during request prototype changes before evaluating incoming GET events.

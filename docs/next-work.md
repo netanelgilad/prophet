@@ -1,8 +1,8 @@
-# Next work after P269
+# Next work after P270
 
 ## Current checkpoint
 
-Recheck the initialization middleware with actual delivered messages and live aliases.
+Preserve live native message links and property ownership during request prototype changes before evaluating incoming GET events.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop

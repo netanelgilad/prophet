@@ -474,3 +474,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P268 Inherited apply for HTTP server setup](../agent-tasks/P268-http-apply/task.md) — The receiver supplied to apply and the function that provided the method can differ. Inspect both before changing server state.
 
 - [P269 Response link to the arriving request](../agent-tasks/P269-response-request/task.md) — A public link may change while an earlier decision such as HEAD body suppression still depends on the original request.
+
+- [P270 Express startup and conditional bind outcomes](../agent-tasks/P270-express-listen/task.md) — A complete listen call and a later failed bind notification can both occur. A registered route has no request effects until delivery.

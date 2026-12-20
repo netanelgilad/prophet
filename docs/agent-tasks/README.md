@@ -47,6 +47,12 @@ Published [P244 through P247](P247-form-data-destinations/publication.json) toge
 
 Published [P248 through P252](P252-form-data-client/publication.json) together on master at `3169df5` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50570275929).
 
+## P270 Express startup and conditional bind outcomes
+
+[Task](P270-express-listen/task.md), [review](P270-express-listen/review.md)
+and [validation](P270-express-listen/evidence.json). Codex root added an offline Node control and validated startup through the actual Express listen method.
+Codex exec_review independently reviewed the change.
+
 ## P269 Response link to the arriving request
 
 [Task](P269-response-request/task.md), [review](P269-response-request/review.md)

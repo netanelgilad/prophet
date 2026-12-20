@@ -4013,3 +4013,9 @@ No stable gap closes.
 HTTP-005 and LIB-001 retain native descriptors, deletion, redefinition, request stream behavior and subsequent changes to native message prototype links. Unsupported initialization does not imply request delivery.
 TEST-001 retains [46 historical skips](agent-tasks/P269-response-request/test262-inventory.json).
 No stable gap closes.
+
+## P270 reconciliation — Express startup and conditional bind outcomes
+
+HTTP-005 and TARGET-001 retain modeled binding and the zero incoming-event horizon. A separate one-event probe stops at the first modeled request prototype change. There is no Express server request-completion or network delivery proof.
+TEST-001 retains [46 historical skips](agent-tasks/P270-express-listen/test262-inventory.json).
+No stable gap closes.
