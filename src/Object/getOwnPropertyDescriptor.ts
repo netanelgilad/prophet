@@ -1,7 +1,7 @@
+import { collectionField } from "../collection/reflection";
 import { hasIntrinsicMethod } from "./intrinsic-methods";
 import { symbolDescription } from "./symbol-value";
 import { calleeDescriptor } from "../Function/arguments-callee";
-import { collectionSizeDescriptor } from "../collection/intrinsics";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { withValue } from "../conversion/toString";
 import { createError } from "../error/Error";
@@ -34,8 +34,15 @@ function inspect(target: Any, name: string, context: TExecutionContext): BranchR
   if (name === "__proto__" && target === getObjectPrototype()) return [legacyPrototypeDescriptor(), context];
   const callee = name === "callee" && calleeDescriptor(target);
   if (callee) return [callee, context];
-  const size = name === "size" && collectionSizeDescriptor(target);
-  if (size) return [size, context];
+  const field = collectionField(target, name, context);
+  if (field === null) return [Undefined, context];
+  if (field) {
+    const enumerable = ESBoolean(false);
+    return [ESObject("get" in field
+      ? {get: field.get, set: Undefined, enumerable, configurable: ESBoolean(true)}
+      : {value: field.value, writable: ESBoolean(field.writable), enumerable, configurable: ESBoolean(field.configurable)}
+    ), context];
+  }
   if (isESNumber(target) || isESBoolean(target)) return [Undefined, context];
   if (isESString(target)) {
     if (name !== "length" && !isArrayIndex(name)) return [Undefined, context];

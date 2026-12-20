@@ -1,7 +1,7 @@
 import { functionDefinition } from "../Function/definition";
 import { symbolDescription } from "../Object/symbol-value";
 import { mapOperation } from "./map";
-import { ESBoolean } from "../boolean/ESBoolean";
+import { registerCollectionFields } from "./reflection";
 import { withValue } from "../conversion/toString";
 import { isOpaqueReference, opaqueReference } from "../execution-context/opaque-reference";
 import { createIterator } from "../iterator";
@@ -61,11 +61,6 @@ function emptyCollection(name: StrongCollection, prototype: WithProperties) {
 
 export function isCollectionIntrinsic(value: Any) {
   return intrinsics.has(value);
-}
-
-export function collectionSizeDescriptor(target: Any) {
-  const get = sizeGetters.get(target);
-  if (get) return ESObject({ get, set: Undefined, enumerable: ESBoolean(false), configurable: ESBoolean(true) });
 }
 
 function typeError(context: TExecutionContext): BranchResult {
@@ -146,5 +141,6 @@ export function createCollectionConstructor(name: "Map" | "Set" | "WeakMap" | "W
       write() { throw new UnsupportedAnalysisError(name + ".prototype mutation"); }
     }
   }));
+  registerCollectionFields(ctor, prototype, sizeGetters.get(prototype));
   return metadata(ctor, name, name === "WeakRef" ? 1 : 0);
 }

@@ -1,3 +1,4 @@
+import { collectionField } from "../collection/reflection";
 import { hasOrdinaryName } from "../Object/ordinary-names";
 import { withPropertyObservation } from "../effects";
 import { classifiedMethod } from "../conversion/classifiedNumber";
@@ -74,6 +75,9 @@ function presence(value: Any, name: string, context: TExecutionContext, seen: An
 }
 
 function selectedPresence(receiver: Any, name: string, branch: TExecutionContext, seen: Any[]): BranchResult {
+  const field = collectionField(receiver, name, branch);
+  if (field) return [ESBoolean(true), branch];
+  if (field === null) return presence(prototypeOf(receiver, branch), name, branch, seen.concat([receiver]));
   const model = receiver as WithProperties;
   if (!model.properties || (model.propertyAccess && !hasDefaultArrayPrototypeIndexedLookup(receiver)) ||
       (model.unmodeledPropertyReads && model.unmodeledPropertyReads.includes(name))) {

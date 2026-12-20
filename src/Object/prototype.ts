@@ -1,3 +1,4 @@
+import { collectionField } from "../collection/reflection";
 import { propertyKey } from "../operators/hasProperty";
 import { symbolDescription } from "./symbol-value";
 import { boxedPrimitive, sloppyBoxPrototypes } from "../Function/boxing";
@@ -82,6 +83,8 @@ export function getObjectPrototype(): TESObject {
         if ((self as Type<string>).type === "symbol") throw new UnsupportedAnalysisError("Symbol boxing");
         if (!isObjectValue(self)) throw new Error("Primitive receiver boxing is not yet supported for hasOwnProperty");
         if (typeof (name as TESString).value !== "string") throw new Error("Property keys require a concrete string");
+        const field = collectionField(self, (name as TESString).value as string, branch);
+        if (field !== undefined) return [ESBoolean(field !== null), branch];
         const listed = opaqueStrings(self);
         if (listed && listed.includes((name as TESString).value as string)) return [ESBoolean(true), branch];
         const ownership = (self as WithProperties).unmodeledOwnPropertyInspection;
