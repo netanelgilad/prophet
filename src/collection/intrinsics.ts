@@ -1,3 +1,5 @@
+import { functionDefinition } from "../Function/definition";
+import { symbolDescription } from "../Object/symbol-value";
 import { mapOperation } from "./map";
 import { ESBoolean } from "../boolean/ESBoolean";
 import { withValue } from "../conversion/toString";
@@ -13,7 +15,7 @@ import { ESBuiltinFunction, ESFunction } from "../Function/Function";
 import { ESObject } from "../Object";
 import { ordinaryPrototype } from "../Object/setPrototypeOf";
 import { ESString } from "../string/String";
-import { Any, ESNumber, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
+import { Any, ESNumber, isArray, isESBoolean, isESNull, isESNumber, isESString, isUndefined, ThrownValue, Undefined, WithProperties } from "../types";
 
 // Only these identities have the trusted immutable model. A shape match or
 // inherited constructor reference cannot establish an intrinsic descriptor.
@@ -76,7 +78,8 @@ function typeError(context: TExecutionContext): BranchResult {
 function checkReceiver(receiver: Any, context: TExecutionContext): BranchResult {
   if (instances.has(receiver) || intrinsics.has(receiver) || isUndefined(receiver) || isESNull(receiver) ||
       isESNumber(receiver) || isESBoolean(receiver) || isESString(receiver) ||
-      (!isOpaqueReference(receiver) && ordinaryPrototype(receiver))) return typeError(context);
+      symbolDescription(receiver) !== undefined ||
+      (!isOpaqueReference(receiver) && (isArray(receiver) || functionDefinition(receiver) || ordinaryPrototype(receiver)))) return typeError(context);
   throw new UnsupportedAnalysisError("Collection receiver internal slots are not modeled");
 }
 

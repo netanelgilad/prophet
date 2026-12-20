@@ -32,7 +32,10 @@ test("Map methods validate receivers after argument evaluation", () => {
     try{ p.has.call(new Set()); }catch(e){ if(e instanceof TypeError)n++; }
     try{ p.get.call(null); }catch(e){ if(e instanceof TypeError)n++; }
     try{ p.delete(1); }catch(e){ if(e instanceof TypeError)n++; }
-    module.exports=n===6 && p.set.length===2 && p.delete.name==='delete' &&
+    try{ p.set.call([],1,2); }catch(e){ if(e instanceof TypeError)n++; }
+    try{ p.has.call(Symbol()); }catch(e){ if(e instanceof TypeError)n++; }
+    try{ p.get.call(function(){}); }catch(e){ if(e instanceof TypeError)n++; }
+    module.exports=n===9 && p.set.length===2 && p.delete.name==='delete' &&
       p.set.call(m,1,2)===m && p.get.call(m,1)===2 && p.has.call(m,1) && p.delete.call(m,1);
   `).loaded).toMatchObject({value:true});
 });
@@ -73,4 +76,30 @@ for(const op of ["m.set(1,2).entries()", "m.set(1,2)[Symbol.iterator]()", "m.set
   if(!isForkedCompletion(done)) throw Error("Expected a guarded completion");
   expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
   expect(done.alternate[1].value.scope.ok).toMatchObject({value:true});
+});
+
+test("Map limits count distinct keys and preserve the last supported snapshot",()=>{
+  const [done]=evaluateCode(`
+    const m=new Map();
+    for(let i=0;i<256;i++)m.set(i,i);
+    m.set(0,300);
+    let proof=false;
+    if(flag)m.set(256,0);
+    else proof=m.size===256 && m.get(0)===300 && m.delete(255) && m.set(256,0).size===256;
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  if(!isForkedCompletion(done)) throw Error("Expected an entry limit");
+  expect(done.consequent[0]).toMatchObject({kind:"budget"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
+});
+
+test("iteration over a joined Map stops only where entries exist",()=>{
+  const [done]=evaluateCode(`
+    const m=new Map();
+    if(flag)m.set("k",m);
+    const it=m.values();
+    const proof=m.size===0 && it!==m.entries();
+  `,setVariablesInScope(nodeInitialExecutionContext,{flag:ESBoolean()}));
+  if(!isForkedCompletion(done)) throw Error("Expected a guarded completion");
+  expect(done.consequent[0]).toMatchObject({kind:"unsupported"});
+  expect(done.alternate[1].value.scope.proof).toMatchObject({value:true});
 });
