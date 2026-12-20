@@ -6,7 +6,8 @@ import { Array as ESArray } from "../array/Array";
 import { ESObject, TESObject } from "../Object";
 import { withEnumerableOwnProperties, withKeyOrder } from "../Object/enumeration";
 import { registerOrdinaryNames } from "../Object/ordinary-names";
-import { createIncomingMessage } from "./incoming-message";
+import { createHTTPMessage } from "./http-message";
+import { isResponseExtension } from "./response-properties";
 import { isRequestExtension } from "./request-properties";
 import { getObjectPrototype } from "../Object/prototype";
 import { coerceToBoolean, ESBoolean } from "../boolean/ESBoolean";
@@ -522,6 +523,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
         unmodeledPropertyWrites: ["listening"]
       });
       const state = ESObject();
+      markUnsupportedBoundaryObject(server);
       servers.set(server, state);
       server.hostSlots = Object.freeze({ "node.http.server": state });
       const created = change(state, { phase: ESString("created"), bound: ESBoolean(false), pending: Undefined }, events.attach(server, branch, serverEvents));
@@ -622,7 +624,8 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     deliverRequest(call.receiver, requestInput === undefined
       ? { method: ESString(), url: ESString() } : requestInput(), context).result);
 
-  const { IncomingMessage, prototype: requestPrototype } = createIncomingMessage();
+  const { constructor: IncomingMessage, prototype: requestPrototype } = createHTTPMessage("IncomingMessage");
+  const { constructor: ServerResponse, prototype: responsePrototype } = createHTTPMessage("ServerResponse");
 
   function deliverRequest(server: Any, input: IncomingRequestInput, context: TExecutionContext) {
       if (!isESString(input.method) || !isESString(input.url)) unsupported("request method and URL must be strings");
@@ -656,10 +659,15 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
         headersSent: ESBoolean(false), writeHead, write, end,
         getHeader, setHeader, getHeaderNames, getHeaders, hasHeader, removeHeader
       }), {
+        prototype: responsePrototype,
+        modeledPrototype: true,
+        modeledInheritedProperties: ["constructor"],
         unknownProperties: "Node HTTP response API",
         unmodeledOwnPropertyInspection: "Node HTTP response descriptors",
         unmodeledPropertyWrites: ["writableEnded", "writableFinished", "headersSent", "writeHead"]
       });
+      markUnsupportedBoundaryObject(response);
+      registerOrdinaryNames(response, isResponseExtension, true);
       const state = ESObject({ head: strictEquality(input.method, ESString("HEAD"), context.value.knowledge),
         body: Undefined, bodyBytes: Undefined, chunks: ESNull, statusCode: Undefined, statusMessage: Undefined, headers: Undefined,
         headerStored: ESBoolean(false), bodySuppressed: ESBoolean(false), storeCreated: ESBoolean(false),
@@ -689,9 +697,9 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
 
   return {
     module: markUnsupportedBoundaryObject(Object.assign(ESObject({ createServer, ...clientExports("http"),
-      IncomingMessage, METHODS: methods, STATUS_CODES: statusCodes }), {
+      IncomingMessage, ServerResponse, METHODS: methods, STATUS_CODES: statusCodes }), {
       unknownProperties: "Node HTTP module API",
-      unmodeledPropertyWrites: ["IncomingMessage"]
+      unmodeledPropertyWrites: ["IncomingMessage", "ServerResponse"]
     })),
     eventsModule: events.module,
     completeListen,

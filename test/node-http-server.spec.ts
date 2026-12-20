@@ -1,4 +1,5 @@
 import { execFileSync } from "child_process";
+import { isResponseExtension } from "../src/node/response-properties";
 import { isRequestExtension } from "../src/node/request-properties";
 import { createCommonJSLoader, evaluateCode, isForkedCompletion, nodeInitialExecutionContext } from "../src";
 import { ESBoolean } from "../src/boolean/ESBoolean";
@@ -297,4 +298,41 @@ test("native parsed request names stay outside the application property domain",
   expect(names).toEqual(expect.arrayContaining(["socket","rawHeaders","pipe","on","setTimeout","constructor"]));
   for (const name of names) expect(isRequestExtension(name)).toBe(false);
   expect(isRequestExtension("visitorTag")).toBe(true);
+});
+
+test("real response delivery shares the HTTP export and branch-specific application properties",()=>{
+  const source=`
+    const http=require("http"),R=require("node:http").ServerResponse;
+    const server=http.createServer(function(req,res){
+      const alias=res;
+      const identity=R===http.ServerResponse&&Object.getPrototypeOf(res)===R.prototype&&
+        res.constructor===R&&res instanceof R&&!("visitorTag" in res)&&res.visitorTag===undefined;
+      if(req.url==="/assign")alias.visitorTag=req.url;
+      const valid=req.url==="/assign" ? res.visitorTag==="/assign" : !("visitorTag" in res);
+      res.end(identity&&valid&&res.statusCode===200&&!res.writableEnded?"ok":"wrong");
+    });
+    server.listen(0,"127.0.0.1");
+    module.exports=server;
+  `;
+  for(const path of ["/assign","/skip"])expect(realServerObservation("GET",path,source).response.body).toBe("ok");
+  const url=selectValue(ESBoolean(),ESString("/assign"),ESString("/skip")) as TESString;
+  expect(modeledServer(ESString("GET"),url,source).wire.body).toMatchObject({value:"ok"});
+});
+
+test("native response fields and inherited hooks stay outside the application key domain",()=>{
+  const source=`
+    const server=require("http").createServer(function(req,res){
+      const names=new Set();
+      for(let obj=res;obj;obj=Object.getPrototypeOf(obj)){
+        for(const name of Object.getOwnPropertyNames(obj))names.add(name);
+      }
+      res.end(JSON.stringify([...names].sort()));
+    });
+    server.listen(0,"127.0.0.1");
+    module.exports=server;
+  `;
+  const names:string[]=JSON.parse(realServerObservation("GET","/",source).response.body);
+  expect(names).toEqual(expect.arrayContaining(["socket","connection","headersSent","writeHead","req","on","constructor"]));
+  expect(names.filter(isResponseExtension)).toEqual([]);
+  expect(isResponseExtension("visitorTag")).toBe(true);
 });

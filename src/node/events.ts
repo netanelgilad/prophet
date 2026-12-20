@@ -190,7 +190,9 @@ export function createEventEmitterModel() {
   }));
   const methods = { on, addListener: on, once, removeListener, off: removeListener, emit, listenerCount };
   const protectedFields = [...Object.keys(methods), "_events", "_eventsCount", "_maxListeners"];
-  const prototype = Object.assign(ESObject(methods), {
+  // The constructor belongs to EventEmitter.prototype, not to the method
+  // table attached to other host instances with their own prototype links.
+  const prototype = Object.assign(ESObject({ ...methods }), {
     unknownProperties: "Node EventEmitter prototype API",
     unmodeledPropertyWrites: [...protectedFields, "constructor"],
     unmodeledOwnPropertyInspection: "Node EventEmitter prototype descriptors"
@@ -218,6 +220,7 @@ export function createEventEmitterModel() {
     if (call.args.some(argument => !isUndefined(argument))) return unsupported("EventEmitter constructor options");
     const receiver = call.receiver as TESObject;
     if (receiver.type !== "object" || receiver.prototype !== prototype) return unsupported("EventEmitter calls without new or custom receivers");
+    receiver.modeledInheritedProperties = ["constructor"];
     return [receiver, initialize(receiver, context)];
   }), {
     nonConstructible: false,
