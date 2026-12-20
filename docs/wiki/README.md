@@ -322,3 +322,5 @@ until review is recorded; a model-generated article is not independent evidence.
 - [P192 Conditional ES module boundary](../agent-tasks/P192-module-format/task.md) — A chosen file format is an observation. An unsupported loader cannot silently substitute another export condition.
 
 - [P193 Static module declarations and source spans](../agent-tasks/P193-module-declarations/task.md) — A valid export name may be a string that cannot appear as an identifier.
+
+- [P194 Synchronous CommonJS export forwarding](../agent-tasks/P194-module-forwarding/task.md) — ES module snapshots and mutable CommonJS module records need separate identities. A relative ESM file URL cannot use the CommonJS package search algorithm.

@@ -3557,3 +3557,9 @@ No stable gap closes.
 CJS-004 and TEST-001 retain the full module grammar, loader and execution. The strict token reader accepts a limited declaration grammar with optional initial string directives. Unsupported syntax stops before guest effects. No Test262 case was activated by parsing alone. See the [survey](agent-tasks/P193-module-declarations/candidates.json).
 TEST-001 retains [46 historical skips](agent-tasks/P193-module-declarations/test262-inventory.json).
 No stable gap closes.
+
+## P194 reconciliation — Synchronous CommonJS export forwarding
+
+CJS-004, REPORT-001 and TEST-001 retain entry modules, general linking, namespace construction, complex URLs, cycles, preloaded children, shared targets across wrappers, asynchronous loading and syntax detection. Missing siblings and directory imports stop without guessing a guest error.
+TEST-001 retains [46 historical skips](agent-tasks/P194-module-forwarding/test262-inventory.json).
+No stable gap closes.

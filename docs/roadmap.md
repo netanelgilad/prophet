@@ -1312,3 +1312,5 @@ See the [real package checkpoint](real-world-target.md#real-package-checkpoint-a
 [P192](agent-tasks/P192-module-format/task.md) Model synchronous ES module linking and evaluation with explicit cycle and asynchronous boundaries.
 
 [P193](agent-tasks/P193-module-declarations/task.md) Resolve the selected static binding to a CommonJS dependency under explicit format limits.
+
+[P194](agent-tasks/P194-module-forwarding/task.md) Trace the selected wrappers through the JavaScript function constructors they import.

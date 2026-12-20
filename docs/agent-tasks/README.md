@@ -27,6 +27,12 @@ Published [P169 through P175](P175-json-charset/publication.json) together on ma
 
 Published [P176 through P186](P186-json-package/publication.json) together on master at `301a2fd` after [candidate validation](https://github.com/netanelgilad/prophet/actions/runs/50557500799).
 
+## P194 Synchronous CommonJS export forwarding
+
+[Task](P194-module-forwarding/task.md), [review](P194-module-forwarding/review.md)
+and [validation](P194-module-forwarding/evidence.json). Codex root implemented the loader and integrated Codex exec_review’s exact sibling and ambiguous syntax regression cases.
+Codex exec_review independently reviewed the change.
+
 ## P193 Static module declarations and source spans
 
 [Task](P193-module-declarations/task.md), [review](P193-module-declarations/review.md)

@@ -354,3 +354,7 @@ The selected module-sync branch now retains a typed unsupported completion. No E
 ## Static module declarations and source spans
 
 A bounded declaration reader retains original UTF-16 offsets and links local export references to their default imports. Runtime loading is separate.
+
+## Synchronous CommonJS export forwarding
+
+The loader follows exact synchronous default imports forwarded to module.exports, including a repeated throw. Unmodeled linking and ambiguous syntax retain incomplete histories.

@@ -1,0 +1,32 @@
+{
+  "task": "P194",
+  "status": "changes requested",
+  "reviewer": "Codex exec_review",
+  "base": "fc4ce79e5bf7e48dc8c601c23c4793430a5cf503",
+  "head": "14756dc77d93924776bc52ed655f90649526701d",
+  "verified": "14756dc77d93924776bc52ed655f90649526701d",
+  "before": {
+    "src/require/forwarding.ts": "4ec289afef9dc3046b4625661ef6ece65b725757d4d6c22da0654c02f42e72cf",
+    "src/require/loader.ts": "4ebe660e43ea5571e05f96b10c9ad0a3cb80f7df1ce025a855dc536b432089c9",
+    "test/commonjs-sync-module.spec.ts": "73b23013e08045e7217b158bb56506d9397f9405c638e6bca01d79f9a5e7817f"
+  },
+  "after": {
+    "src/require/forwarding.ts": "4ec289afef9dc3046b4625661ef6ece65b725757d4d6c22da0654c02f42e72cf",
+    "src/require/loader.ts": "4ebe660e43ea5571e05f96b10c9ad0a3cb80f7df1ce025a855dc536b432089c9",
+    "test/commonjs-sync-module.spec.ts": "73b23013e08045e7217b158bb56506d9397f9405c638e6bca01d79f9a5e7817f"
+  },
+  "node": "24.21.0",
+  "nodeSha256": "e4b5a3af0e05c75de2eae013904145f40fe7fc2a6e6f17510128bf45cca4e79b",
+  "scope": "P194 only. P193 and P195 present in archive but independently reviewed.",
+  "checks": [
+    "493/493 checks in 15 suites and tsc passed in isolated archive.",
+    "23 independent checks passed, 3/6 resolution checks failed and 3/3 ambiguous child controls failed."
+  ],
+  "findings": [
+    "targetFor uses CJS resolver semantics for an exact ESM sibling. Broken and malformed directory metadata give wrong guest MODULE_NOT_FOUND or host Error instead of ERR_UNSUPPORTED_DIR_IMPORT or a typed guard. A relative-sounding package self reference can mask an existing sibling. See review-resolution.txt.",
+    "Ambiguous .js child with ESM syntax, await or invalid grammar can throw a raw syntax detection Error, losing a valid sibling. See review-ambiguous.txt."
+  ],
+  "limitations": [
+    "One synchronous default CJS import with module.exports forwarding only. No claim of arbitrary ES modules, namespaces, async execution, cycles, prior-loaded children or distinct wrappers of the same target."
+  ]
+}

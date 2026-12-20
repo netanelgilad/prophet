@@ -1,8 +1,8 @@
-# Next work after P193
+# Next work after P194
 
 ## Current checkpoint
 
-Resolve the selected static binding to a CommonJS dependency under explicit format limits.
+Trace the selected wrappers through the JavaScript function constructors they import.
 
 [Unchanged supports-color](supports-color-target.md) now branches on declared
 environment presence and launch flags. Numeric overrides also pass for two declared strings. The CI marker loop
