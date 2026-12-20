@@ -16,13 +16,18 @@ const request = { method: ESString("GET"), url: ESString("/") };
 // Model domain: a primary Node process where valid socket binding succeeds.
 // Event delivery stays explicit. This does not prove real port availability;
 // the independent native cases below select available ports for their runs.
-function load(source: string, inputs: { [name: string]: Any } = {}) {
+function initialize(source: string, inputs: { [name: string]: Any } = {}) {
   const model = createHTTPModel();
   const filename = "/app/listen.cjs";
   const initial = ExecutionContext({ ...nodeInitialExecutionContext.value,
     global: ESObject({ ...nodeInitialExecutionContext.value.global.properties, ...inputs }, "unmodeled") });
   const [exports, context] = createCommonJSLoader({ [filename]: source },
     { builtins: { http: model.module, events: model.eventsModule } }).load(filename, initial);
+  return { model, exports, context };
+}
+
+function load(source: string, inputs: { [name: string]: Any } = {}) {
+  const {model, exports, context} = initialize(source, inputs);
   expect(isThrownValue(exports)).toBe(false);
   expect(isForkedCompletion(exports)).toBe(false);
   if (!isESObject(exports)) throw new Error("Expected object exports");
@@ -259,8 +264,8 @@ test("a server used with a context preceding its creation reports an explicit li
     const http = require("node:http");
     module.exports = { server: http.createServer() };
   `);
-  expect(() => evaluateCode("server.listen(0);", setVariablesInScope(nodeInitialExecutionContext, { server })))
-    .toThrow(/HTTP analysis is not yet supported/);
+  expect(evaluateCode("server.listen(0);", setVariablesInScope(nodeInitialExecutionContext, { server }))[0])
+    .toMatchObject({kind:"unsupported",message:expect.stringContaining("not initialized")});
 });
 
 test("overlapping explicit-host lookup remains a gap instead of inventing a bound-handle duplicate error", () => {
@@ -289,12 +294,12 @@ test("immediate binding does not bypass the declared listening-event-before-requ
 });
 
 test("an unbounded symbolic number remains an explicit port-analysis gap", () => {
-  expect(() => load(`
+  expect(initialize(`
     const http = require("node:http");
     const server = http.createServer();
     server.listen(port);
     module.exports = { server: server };
-  `, { port: ESNumber() })).toThrow(/HTTP/);
+  `, { port: ESNumber() }).exports).toMatchObject({kind:"unsupported",message:expect.stringContaining("HTTP analysis")});
 });
 
 for (const mutation of [
@@ -316,27 +321,27 @@ for (const mutation of [
     expect(withModuleFixture(source, filename => nodeModuleObservation(filename))).toEqual({
       kind: "return", value: { type: "string", value: "callback conversion:false" }
     });
-    expect(() => load(source)).toThrow(/HTTP/);
+    expect(initialize(source).exports).toMatchObject({kind:"unsupported",message:expect.stringContaining("HTTP analysis")});
   });
 }
 
 test("inherited listen options remain an explicit gap instead of silently changing startup timing", () => {
-  expect(() => load(`
+  expect(initialize(`
     const http = require("node:http");
     const server = http.createServer();
     Object.prototype.host = "127.0.0.1";
     server.listen(0);
     module.exports = { server: server };
-  `)).toThrow(/HTTP/);
+  `).exports).toMatchObject({kind:"unsupported",message:expect.stringContaining("HTTP analysis")});
 });
 
 for (const argumentsSource of ['"3000"', '{ port: 0 }', '0, "localhost"', '0, "127.0.0.1", 128']) {
   test(`broader listen overloads remain explicit gaps: ${argumentsSource}`, () => {
-    expect(() => load(`
+    expect(initialize(`
       const http = require("node:http");
       const server = http.createServer();
       server.listen(${argumentsSource});
       module.exports = { server: server };
-    `)).toThrow(/HTTP/);
+    `).exports).toMatchObject({kind:"unsupported",message:expect.stringContaining("HTTP analysis")});
   });
 }

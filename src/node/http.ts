@@ -82,6 +82,19 @@ function operation(name: string, model: HostModel) {
   });
 }
 
+// Only the two public server setup operations have audited apply semantics.
+// Resolve the inherited function live, including replacements on Function.prototype.
+function startupOperation(name: string, model: HostModel) {
+  return markUnsupportedBoundaryObject(Object.assign(operation(name, model), {
+    modeledInheritedProperties: ["apply"],
+    unmodeledPropertyWrites: ["apply"]
+  }));
+}
+
+function unsupportedStartup(detail: string): never {
+  throw new UnsupportedAnalysisError("HTTP analysis is not yet supported: " + detail);
+}
+
 function change(object: TESObject, properties: { [name: string]: Any }, context: TExecutionContext) {
   let result = context;
   for (const name of Object.keys(properties)) result = writeProperty(object, name, properties[name], result);
@@ -175,8 +188,9 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       : result;
   };
 
-  const listen = operation("http.server.listen", (call, context) => {
-    const state = serverState(call.receiver);
+  const listen = startupOperation("http.server.listen", (call, context) => {
+    const state = servers.get(call.receiver);
+    if (!state) return unsupportedStartup("receiver is not a server from this HTTP environment");
     const failure = (name: "Error" | "RangeError", code: string, message: string,
       branch: TExecutionContext): BranchResult => {
       const error = createError(name, ESString(message));
@@ -188,20 +202,20 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
       const explicitHost = args.length >= 2 && isESString(args[1]) && args[1].value === "127.0.0.1";
       const callback = args[explicitHost ? 2 : 1] || Undefined;
       if (!port || !isESNumber(port) || typeof port.value !== "number") {
-        return unsupported("listen requires a concrete numeric port; unknown numbers and other port forms");
+        return unsupportedStartup("listen requires a concrete numeric port; unknown numbers and other port forms");
       }
       const portNumber = port.value;
       if (args.length > (explicitHost ? 3 : 2) ||
           (!isUndefined(callback) && !isESFunction(callback)) ||
           (!explicitHost && args.length > 1 && !isESFunction(args[1]))) {
-        return unsupported("listen overloads other than (port[, callback]) or (port, '127.0.0.1'[, callback])");
+        return unsupportedStartup("listen overloads other than (port[, callback]) or (port, '127.0.0.1'[, callback])");
       }
       // Node builds ordinary normalized options. Inherited options can alter
       // binding, even when this public call supplies only a numeric port.
       const defaults = getProperties(getObjectPrototype(), branch);
       if (["host", "_handle", "handle", "fd", "backlog", "reusePort", "exclusive", "ipv6Only", "signal", "blockList"]
         .some(name => Object.prototype.hasOwnProperty.call(defaults, name))) {
-        return unsupported("inherited listen options on Object.prototype");
+        return unsupportedStartup("inherited listen options on Object.prototype");
       }
       const validate = (after: TExecutionContext): BranchResult => {
         if (!Number.isInteger(portNumber) || portNumber < 0 || portNumber > 65535) {
@@ -228,7 +242,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
           bindNormal(readMember(callback, "toString", afterValueOf), (toString, afterToString) => {
             if (valueOf !== getObjectPrototype().properties.valueOf ||
                 toString !== getFunctionPrototype().properties.toString) {
-              return unsupported("custom listen callback backlog conversion");
+              return unsupportedStartup("custom listen callback backlog conversion");
             }
             return validate(afterToString);
           }));
@@ -242,7 +256,7 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     // Node checks an existing handle before registering another callback or
     // validating its port. Pending explicit-host lookup has no handle yet.
     const bound = getProperties(state, context).bound;
-    if (!bound) return unsupported("server state is not initialized in this context");
+    if (!bound) return unsupportedStartup("server state is not initialized in this context");
     return evaluateBranches(bound as TESBoolean, context,
       branch => failure("Error", "ERR_SERVER_ALREADY_LISTEN", "Listen method has been called more than once without closing.", branch),
       branch => {
@@ -513,10 +527,10 @@ export function createHTTPModel(events = createEventEmitterModel(), options: HTT
     });
   });
 
-  const createServer = operation("http.createServer", (call, context) => {
-    if (call.args.length > 1) return unsupported("createServer options overloads");
+  const createServer = startupOperation("http.createServer", (call, context) => {
+    if (call.args.length > 1) return unsupportedStartup("createServer options overloads");
     return withValue(call.args[0] || Undefined, context, (listener, branch) => {
-      if (!isESFunction(listener) && !isUndefined(listener)) return unsupported("createServer options and non-function listeners");
+      if (!isESFunction(listener) && !isUndefined(listener)) return unsupportedStartup("createServer options and non-function listeners");
       const server = Object.assign(ESObject({ listening: ESBoolean(false), listen }), {
         unknownProperties: "Node HTTP server API",
         unmodeledOwnPropertyInspection: "Node HTTP server descriptors",

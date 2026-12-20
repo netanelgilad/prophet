@@ -301,7 +301,9 @@ for (const source of [
   'require("node:http").createServer(function() {}).listen({ port: 3000 });'
 ]) {
   test(`unsupported HTTP overloads and APIs remain explicit gaps: ${source}`, () => {
-    expect(() => load(source)).toThrow(/HTTP|host property/);
+    const filename="/app/options.cjs";
+    const [stop]=createCommonJSLoader({[filename]:source},{builtins:{http:createHTTPModel().module}}).load(filename,nodeInitialExecutionContext);
+    expect(stop).toMatchObject({kind:"unsupported",message:expect.stringContaining("HTTP analysis")});
   });
 }
 
@@ -421,8 +423,8 @@ test("host field values do not fabricate unsupported own-property descriptor kno
     expect(stop).toMatchObject({type:"ExecutionBoundary", kind:"unsupported",
       message:"Unmodeled host own-property inspection: Node HTTP " + kind + " descriptors"});
   }
-  expect(() => evaluateCode('Object.prototype.hasOwnProperty.call(createServer, "prototype")', scope))
-    .toThrow("Unmodeled host own-property inspection: Node HTTP function descriptors");
+  expect(evaluateCode('Object.prototype.hasOwnProperty.call(createServer, "prototype")', scope)[0])
+    .toMatchObject({kind:"unsupported",message:"Unmodeled host own-property inspection: Node HTTP function descriptors"});
 });
 
 for (const invalidStatus of ["99", "1000", "NaN"]) {
